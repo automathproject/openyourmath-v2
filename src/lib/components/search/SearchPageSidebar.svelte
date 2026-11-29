@@ -2,7 +2,13 @@
   import { filters, filterCounts, suggestions, searchActions } from '$lib/stores/searchStore.js';
   import { formatDifficultyLabel } from '$lib/utils/filterUtils.js';
 
-  const LEVELS = ['L1', 'L2', 'L3'];
+  // value : valeur du filtre (champ level) ; label : texte du bouton.
+  const LEVELS = [
+    { value: 'Terminale', label: 'Tle', title: 'Terminale' },
+    { value: 'L1', label: 'L1', title: 'Licence 1' },
+    { value: 'L2', label: 'L2', title: 'Licence 2' },
+    { value: 'L3', label: 'L3', title: 'Licence 3' }
+  ];
   // Filières des programmes de CPGE (voir src/lib/db/cpge.js).
   const FILIERES = ['MPSI', 'MP2I', 'PCSI', 'PTSI', 'BCPST', 'MP', 'MPI', 'PC', 'PSI', 'PT'];
 
@@ -173,9 +179,12 @@
         <button
           type="button"
           class="sps-level-btn"
-          class:sps-level-btn--on={$filters.level === l}
-          on:click={() => setLevel(l)}
-        >{l}</button>
+          class:sps-level-btn--on={$filters.level === l.value}
+          title={l.title}
+          aria-label={l.title}
+          aria-pressed={$filters.level === l.value}
+          on:click={() => setLevel(l.value)}
+        >{l.label}</button>
       {/each}
     </div>
   </div>
@@ -448,7 +457,7 @@
   /* ── Niveau ── */
   .sps-level-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     overflow: hidden;
     border: 1.5px solid var(--color-interface-border-secondary);

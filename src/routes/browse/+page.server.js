@@ -5,6 +5,7 @@ import {
   searchExercises
 } from '$lib/db/queries.js';
 import { getCpgeArbre, getCpgeExerciseCount, getCpgeNoeud, getCpgeProgrammes } from '$lib/db/cpge.js';
+import { getLevelOrder } from '$lib/utils/levelOrder.js';
 
 const MAX_RESULTS = 100;
 
@@ -26,14 +27,6 @@ function getSelection(url) {
 
 function hasSelection(selection) {
   return Boolean(selection.level || selection.module || selection.chapter || selection.subchapter);
-}
-
-function getLevelOrder(value) {
-  if (!value) return 1000;
-  const label = String(value).trim().toUpperCase();
-  if (label.startsWith('L')) return parseInt(label.slice(1), 10) || 0;
-  if (label.startsWith('M')) return 100 + (parseInt(label.slice(1), 10) || 0);
-  return 1000;
 }
 
 function compareText(a, b) {

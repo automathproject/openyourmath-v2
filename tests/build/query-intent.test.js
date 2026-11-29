@@ -14,6 +14,15 @@ describe('interpretQuery', () => {
     expect(keys(r2)).toEqual({ qcm: '1', level: 'L1' });
   });
 
+  it('reconnaît Terminale et son abréviation Tle', () => {
+    const r = interpretQuery('probabilités terminale');
+    expect(r.remainingQuery).toBe('probabilités');
+    expect(keys(r)).toEqual({ level: 'Terminale' });
+
+    expect(keys(interpretQuery('suites Tle'))).toEqual({ level: 'Terminale' });
+    expect(interpretQuery('exercices de Terminale').remainingQuery).toBe('exercices');
+  });
+
   it('retire le mot de liaison qui précède', () => {
     expect(interpretQuery('exercices de L1').remainingQuery).toBe('exercices');
     expect(interpretQuery('suites en mpsi').remainingQuery).toBe('suites');

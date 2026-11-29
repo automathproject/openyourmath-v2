@@ -4,6 +4,7 @@
 //
 //   « suites MPSI »              → q = « suites », filière MPSI
 //   « qcm matrices L1 »          → q = « matrices », QCM, niveau L1
+//   « probabilités terminale »   → q = « probabilités », niveau Terminale
 //   « séries entières corrigées » → q = « séries entières », avec solution
 //
 // Seuls les mots sans ambiguïté sont pris (niveau 1 de confiance). Les modules,
@@ -14,7 +15,11 @@
 // Les valeurs produites sont celles du store client ('1' / '0' pour les
 // drapeaux) ; filterValueForServer() les convertit pour l'API.
 
-const LEVELS = new Set(['L1', 'L2', 'L3']);
+// Mot replié (sans accent, minuscules) → valeur du filtre de niveau.
+const LEVELS = new Map([
+  ['terminale', 'Terminale'], ['terminales', 'Terminale'], ['tle', 'Terminale'],
+  ['l1', 'L1'], ['l2', 'L2'], ['l3', 'L3']
+]);
 
 // Sigles courts ou homonymes d'un mot mathématique (ψ, produit…) : reconnus
 // seulement s'ils sont tapés en majuscules.
@@ -101,11 +106,11 @@ export function interpretQuery(query, filters = {}) {
       }
     }
 
-    const upper = w.text.toUpperCase();
-    if (LEVELS.has(upper) && !taken('level')) {
+    const level = LEVELS.get(w.folded);
+    if (level && !taken('level')) {
       const prev = i > 0 ? words[i - 1].folded : '';
       if (!LEVEL_GUARDS.has(prev)) {
-        take('level', upper, withLeadIn(i));
+        take('level', level, withLeadIn(i));
         continue;
       }
     }

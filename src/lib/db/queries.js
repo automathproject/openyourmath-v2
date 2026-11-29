@@ -4,6 +4,7 @@ import Database from 'better-sqlite3';
 import path from 'path';
 import { cpgeFilterClauses } from './cpge.js';
 import { resolveFtsQuery } from './ftsQuery.js';
+import { getLevelOrder } from '../utils/levelOrder.js';
 
 const DB_PATH = path.resolve('data/exercises.sqlite');
 
@@ -687,16 +688,7 @@ export async function getChapterStructure() {
           })).sort((a, b) => a.name.localeCompare(b.name))
         })).sort((a, b) => a.name.localeCompare(b.name))
       })).sort((a, b) => a.name.localeCompare(b.name))
-    })).sort((a, b) => {
-      // Tri intelligent des niveaux
-      const getOrder = (level) => {
-        if (!level) return 1000;
-        if (level.startsWith('L')) return parseInt(level.substring(1)) || 0;
-        if (level.startsWith('M')) return 100 + (parseInt(level.substring(1)) || 0);
-        return 1000;
-      };
-      return getOrder(a.name) - getOrder(b.name);
-    });
+    })).sort((a, b) => getLevelOrder(a.name) - getLevelOrder(b.name));
     
     console.log(`Chapter structure built: ${result.length} levels, ${rows.length} total combinations`);
     return result;
@@ -898,15 +890,7 @@ export async function getChapterStructureFiltered(query = '', filters = {}) {
           })).sort((a, b) => a.name.localeCompare(b.name))
         })).sort((a, b) => a.name.localeCompare(b.name))
       })).sort((a, b) => a.name.localeCompare(b.name))
-    })).sort((a, b) => {
-      const getOrder = (level) => {
-        if (!level) return 1000;
-        if (level.startsWith('L')) return parseInt(level.substring(1)) || 0;
-        if (level.startsWith('M')) return 100 + (parseInt(level.substring(1)) || 0);
-        return 1000;
-      };
-      return getOrder(a.name) - getOrder(b.name);
-    });
+    })).sort((a, b) => getLevelOrder(a.name) - getLevelOrder(b.name));
 
     return result;
   } catch (error) {

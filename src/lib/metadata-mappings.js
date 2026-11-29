@@ -659,9 +659,10 @@ export const domainHierarchy = {
 };
 
 export const levelHierarchy = {
-  "L1": { order: 1, name: "Licence 1", color: "green", icon: "🟢" },
-  "L2": { order: 2, name: "Licence 2", color: "blue", icon: "🔵" },
-  "L3": { order: 3, name: "Licence 3", color: "purple", icon: "🟣" },
-  "M1": { order: 4, name: "Master 1", color: "orange", icon: "🟠" },
-  "M2": { order: 5, name: "Master 2", color: "red", icon: "🔴" }
+  "Terminale": { order: 1, name: "Terminale", color: "yellow", icon: "🟡" },
+  "L1": { order: 2, name: "Licence 1", color: "green", icon: "🟢" },
+  "L2": { order: 3, name: "Licence 2", color: "blue", icon: "🔵" },
+  "L3": { order: 4, name: "Licence 3", color: "purple", icon: "🟣" },
+  "M1": { order: 5, name: "Master 1", color: "orange", icon: "🟠" },
+  "M2": { order: 6, name: "Master 2", color: "red", icon: "🔴" }
 };
