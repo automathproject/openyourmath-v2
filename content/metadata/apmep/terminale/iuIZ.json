@@ -1,0 +1,30 @@
+{
+  "uuid": "iuIZ",
+  "source_path": "apmep/terminale/iuIZ.tex",
+  "summary": "L'exercice étudie des suites définies par une relation de récurrence matricielle et montre qu'elles vérifient une équation diophantienne. On manipule des matrices et des suites pour démontrer des propriétés par récurrence.",
+  "concepts": [
+    "récurrence",
+    "matrice",
+    "suite récurrente",
+    "équation diophantienne",
+    "propriété héréditaire",
+    "initialisation",
+    "principe de récurrence",
+    "multiple"
+  ],
+  "methods": [
+    "calcul matriciel",
+    "développement algébrique",
+    "récurrence forte",
+    "détermination de puissances de matrice"
+  ],
+  "objects": [
+    "suite définie par récurrence matricielle",
+    "matrice 2x2",
+    "équation $x^2-5y^2=1$",
+    "puissance de matrice"
+  ],
+  "content_hash": "c28ae44ab0b22a4d5e2b1a0817917e869793c6d1d0ac6df61b9d54d4309d577a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:52:50.314Z"
+}

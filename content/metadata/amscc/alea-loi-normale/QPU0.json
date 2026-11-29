@@ -1,0 +1,29 @@
+{
+  "uuid": "QPU0",
+  "source_path": "amscc/alea-loi-normale/QPU0.tex",
+  "summary": "L'exercice demande d'approximer une loi binomiale par une loi normale en utilisant le théorème de Moivre-Laplace, avec application de la correction de continuité pour estimer des probabilités.",
+  "concepts": [
+    "théorème de Moivre-Laplace",
+    "loi binomiale",
+    "loi normale",
+    "correction de continuité",
+    "espérance",
+    "écart-type",
+    "fonction de répartition",
+    "approximation gaussienne"
+  ],
+  "methods": [
+    "standardisation",
+    "approximation gaussienne",
+    "correction de continuité"
+  ],
+  "objects": [
+    "variable aléatoire binomiale",
+    "variable aléatoire normale",
+    "espérance",
+    "écart-type"
+  ],
+  "content_hash": "144b54afcbc24a5f8e549ff204225696e361cf7144dd0e500f9ed3314e947fba",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:07:49.127Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "0s2X",
+  "source_path": "amscc/alea-loi-normale/0s2X.tex",
+  "summary": "Déterminer la loi de la variable aléatoire Y obtenue par transformation affine de X suivant une loi normale donnée.",
+  "concepts": [
+    "loi normale",
+    "transformation affine",
+    "espérance",
+    "écart-type",
+    "variance"
+  ],
+  "methods": [
+    "calcul de l'espérance",
+    "calcul de l'écart-type",
+    "transformation linéaire de variable aléatoire"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "transformation affine"
+  ],
+  "content_hash": "d57a53e2b666ffaa5938c8ff927c56e5233f632e81fde6062e42369dcd935e1f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:05:52.173Z"
+}

@@ -1,0 +1,35 @@
+{
+  "uuid": "nXL9",
+  "source_path": "apmep/terminale/nXL9.tex",
+  "summary": "L'exercice étudie une suite de nombres complexes définie par récurrence dans le plan complexe. Il demande de vérifier une égalité trigonométrique, d'exprimer les premiers termes sous forme exponentielle, de représenter graphiquement les points associés, de démontrer une propriété par récurrence, d'analyser la convergence d'une suite de modules et de calculer la limite d'une somme de distances.",
+  "concepts": [
+    "nombre complexe",
+    "forme exponentielle",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "suite récurrente",
+    "récurrence",
+    "suite géométrique",
+    "limite de suite",
+    "convergence"
+  ],
+  "methods": [
+    "standardisation",
+    "récurrence",
+    "calcul de module",
+    "calcul d'argument",
+    "développement en série géométrique",
+    "conjugaison"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "forme exponentielle",
+    "module",
+    "argument",
+    "ligne brisée",
+    "distance dans le plan complexe"
+  ],
+  "content_hash": "f16018a406d2aa0b85ee689d72f2c9cc14e7fe65ce77bb76805bcc9018b36deb",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:02:14.805Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "6Q1s",
+  "source_path": "amscc/alea-loi-normale/6Q1s.tex",
+  "summary": "L'exercice demande de déterminer quelles égalités de probabilités sont vraies pour une variable aléatoire suivant une loi normale centrée en 50 avec un écart-type de 10. Il s'agit d'évaluer des propriétés de standardisation et de symétrie de la loi normale.",
+  "concepts": [
+    "loi normale",
+    "standardisation",
+    "symétrie d'une loi normale",
+    "fonction de répartition",
+    "complémentaire d'un événement",
+    "variable aléatoire centrée réduite"
+  ],
+  "methods": [
+    "standardisation",
+    "utilisation de la symétrie de la loi normale",
+    "calcul de probabilité par complémentaire"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "fonction de répartition",
+    "écart-type",
+    "espérance"
+  ],
+  "content_hash": "74ed220291ac3a3c3151380e746159a3f9d39062eeb3c7b6cc185e06cdd3023e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:06:52.914Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "AC07",
+  "source_path": "apmep/terminale/AC07.tex",
+  "summary": "L'exercice étudie les propriétés des solutions entières naturelles de l'équation diophantienne x² - 5y² = 1. Il demande d'analyser la parité des solutions, leur caractère premier entre eux, et de déterminer les congruences possibles de x modulo 5.",
+  "concepts": [
+    "équation diophantienne",
+    "divisibilité",
+    "division euclidienne",
+    "parité",
+    "nombres premiers entre eux",
+    "congruences",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "analyse par cas de parité",
+    "décomposition en facteurs",
+    "utilisation du PGCD",
+    "tableau de congruences"
+  ],
+  "objects": [
+    "entiers naturels",
+    "couple solution",
+    "équation x² - 5y² = 1",
+    "congruences modulo 5"
+  ],
+  "content_hash": "0f5827697129da304c5e9a60123b23cd844bb2f0e7a517db86d9272ef5848d0c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:42:30.440Z"
+}

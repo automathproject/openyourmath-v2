@@ -1,0 +1,31 @@
+{
+  "uuid": "APVF",
+  "source_path": "apmep/terminale/APVF.tex",
+  "summary": "L'exercice demande de calculer les premiers termes de deux suites définies par récurrence, de déterminer la puissance d'une matrice donnée, de vérifier une relation matricielle, et d'étudier la diagonalisation d'une matrice via une matrice de passage. Il mobilise des suites et des matrices.",
+  "concepts": [
+    "matrice",
+    "puissance de matrice",
+    "relation de récurrence",
+    "diagonalisation",
+    "matrice inversible",
+    "matrice de passage",
+    "récurrence"
+  ],
+  "methods": [
+    "calcul de puissance matricielle",
+    "vérification de relation matricielle",
+    "diagonalisation",
+    "calcul d'inverse de matrice",
+    "récurrence"
+  ],
+  "objects": [
+    "matrice carrée",
+    "suite récurrente",
+    "matrice identité",
+    "matrice diagonale",
+    "matrice de passage"
+  ],
+  "content_hash": "a66845c626c2d5400101a806e96af313b3842e0388573246322afb27dcc0a8cf",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:49:50.449Z"
+}

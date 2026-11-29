@@ -1,0 +1,30 @@
+{
+  "uuid": "5kfx",
+  "source_path": "apmep/terminale/5kfx.tex",
+  "summary": "L'exercice demande de trouver les couples d'entiers naturels non nuls (u, v) vérifiant l'équation v² - 2u² = 1, issue d'une modélisation géométrique impliquant des triangles rectangles et leurs hypoténuses.",
+  "concepts": [
+    "théorème de Pythagore",
+    "équation diophantienne",
+    "parité d'un entier",
+    "matrice carrée",
+    "puissance de matrice",
+    "récurrence"
+  ],
+  "methods": [
+    "modélisation géométrique",
+    "résolution d'équation diophantienne",
+    "analyse de parité",
+    "calcul matriciel",
+    "récurrence mathématique"
+  ],
+  "objects": [
+    "équation v² - 2u² = 1",
+    "matrice 2x2",
+    "couple d'entiers naturels",
+    "puissance de matrice",
+    "triangle rectangle"
+  ],
+  "content_hash": "869343bb1ea14b7ec2c8d6977c73b652052d22e205d9993473d261220d3c3e90",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:41:03.142Z"
+}

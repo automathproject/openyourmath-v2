@@ -1,0 +1,25 @@
+{
+  "uuid": "3mp5",
+  "source_path": "apmep/terminale/3mp5.tex",
+  "summary": "L'exercice demande de démontrer que pour tout entier naturel k, 2^(4k) - 1 est divisible par 5, puis d'utiliser ce résultat pour montrer que 3a_n est divisible par 5 et enfin que a_n l'est aussi.",
+  "concepts": [
+    "divisibilité dans Z",
+    "théorème de Gauss",
+    "congruences",
+    "arithmétique modulaire",
+    "divisibilité par 5"
+  ],
+  "methods": [
+    "calcul de congruences",
+    "utilisation de la divisibilité",
+    "application du théorème de Gauss"
+  ],
+  "objects": [
+    "entier naturel",
+    "expression algébrique",
+    "congruence modulo 5"
+  ],
+  "content_hash": "733395fcb351de38f7fe535d1f0cbaee0f6663b75fb1f8a1a26cf1d9a559f27a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:40:11.329Z"
+}

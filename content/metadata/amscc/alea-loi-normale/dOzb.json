@@ -1,0 +1,24 @@
+{
+  "uuid": "dOzb",
+  "source_path": "amscc/alea-loi-normale/dOzb.tex",
+  "summary": "L'exercice demande de déterminer quelles affirmations sont vraies concernant la loi de la somme de trois variables indépendantes identiquement distribuées suivant une loi normale, et la loi d'une variable normale multipliée par un facteur.",
+  "concepts": [
+    "loi normale",
+    "indépendance",
+    "variance",
+    "écart-type",
+    "transformation affine"
+  ],
+  "methods": [
+    "calcul de variance",
+    "propriétés de la loi normale"
+  ],
+  "objects": [
+    "variables aléatoires indépendantes",
+    "somme de variables aléatoires",
+    "multiple d'une variable aléatoire"
+  ],
+  "content_hash": "0251324acd891dbf1b2e2ae099636d0c5adb1b240dca15ed93844da00f29a242",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:08:58.023Z"
+}

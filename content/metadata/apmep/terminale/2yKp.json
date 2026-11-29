@@ -1,0 +1,29 @@
+{
+  "uuid": "2yKp",
+  "source_path": "apmep/terminale/2yKp.tex",
+  "summary": "L'exercice demande d'évaluer la véracité de trois affirmations relatives à des équations diophantiennes et des propriétés arithmétiques. La première affirmation concerne les solutions d'une équation linéaire à deux variables entières, la deuxième porte sur le reste d'une division euclidienne, et la troisième traite de l'existence de solutions entières pour une équation polynomiale.",
+  "concepts": [
+    "théorème de Bézout",
+    "théorème de Gauss",
+    "divisibilité dans Z",
+    "division euclidienne",
+    "équation diophantienne",
+    "congruences"
+  ],
+  "methods": [
+    "résolution d'équation diophantienne",
+    "utilisation des congruences",
+    "test de divisibilité",
+    "vérification par substitution"
+  ],
+  "objects": [
+    "équation linéaire à deux variables",
+    "reste de division euclidienne",
+    "équation polynomiale",
+    "entiers relatifs",
+    "entiers naturels"
+  ],
+  "content_hash": "f5c7f85ec7ef74413c76d412ee8680164d9f5d11706eebb646f20ea9c3d31e58",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:39:58.054Z"
+}

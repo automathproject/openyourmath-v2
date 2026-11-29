@@ -1,0 +1,30 @@
+{
+  "uuid": "b6If",
+  "source_path": "apmep/terminale/b6If.tex",
+  "summary": "L'exercice porte sur la suite de Fibonacci définie par récurrence. Il demande de compléter un algorithme pour calculer le terme aₙ, puis d'étudier les propriétés arithmétiques de cette suite à travers des matrices et des relations de divisibilité.",
+  "concepts": [
+    "suite récurrente",
+    "matrice",
+    "puissance de matrice",
+    "divisibilité dans Z",
+    "nombre premier",
+    "récurrence forte",
+    "relation de divisibilité"
+  ],
+  "methods": [
+    "calcul de puissances de matrices",
+    "récurrence",
+    "développement par blocs",
+    "manipulation de relations de divisibilité"
+  ],
+  "objects": [
+    "suite de Fibonacci",
+    "matrice 2x2",
+    "terme de suite",
+    "entiers naturels",
+    "nombre premier"
+  ],
+  "content_hash": "db7b35af465ca05afd6944557a06c44a3e96e7b80bbeb0eb9c77b3ef73881df5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:45:12.714Z"
+}

@@ -1,0 +1,30 @@
+{
+  "uuid": "NXeN",
+  "source_path": "apmep/terminale/NXeN.tex",
+  "summary": "L'exercice étudie la notion de base dans l'ensemble des matrices colonnes à 2 lignes à coefficients entiers. Il illustre la propriété selon laquelle un couple de matrices (U, V) forme une base si et seulement si le déterminant de la matrice A associée est égal à 1. Plusieurs questions explorent cette propriété à travers des exemples concrets.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "déterminant d'une matrice",
+    "théorème de Gauss",
+    "inversibilité d'une matrice",
+    "système d'équations linéaires",
+    "arithmétique dans Z"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "résolution d'équation diophantienne",
+    "inversion de matrice",
+    "théorème de Gauss",
+    "algèbre linéaire"
+  ],
+  "objects": [
+    "matrice colonne",
+    "matrice carrée 2x2",
+    "système d'équations linéaires",
+    "équation diophantienne",
+    "base de l'espace vectoriel des matrices colonnes"
+  ],
+  "content_hash": "0f29159945f2d222e2ca120e17460508726dacf7dd90abb77de00bf68e282397",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:44:09.232Z"
+}

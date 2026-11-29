@@ -1,0 +1,22 @@
+{
+  "uuid": "msxR",
+  "source_path": "amscc/alea-loi-normale/msxR.tex",
+  "summary": "Trouver le quantile d'ordre 0,975 d'une variable aléatoire suivant une loi normale d'espérance 20 et d'écart-type 4.",
+  "concepts": [
+    "loi normale",
+    "fonction de répartition",
+    "standardisation",
+    "quantile"
+  ],
+  "methods": [
+    "standardisation",
+    "calcul de quantile"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "quantile"
+  ],
+  "content_hash": "1ed6ddd5804ae17979262c835dbad628e4161237e838b32e6279bb18930ed059",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:09:20.136Z"
+}

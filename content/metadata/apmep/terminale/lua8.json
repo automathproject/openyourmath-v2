@@ -1,0 +1,30 @@
+{
+  "uuid": "lua8",
+  "source_path": "apmep/terminale/lua8.tex",
+  "summary": "L'exercice demande d'évaluer la véracité de deux affirmations sur des matrices carrées. La première concerne l'existence de valeurs réelles pour lesquelles le carré d'une matrice 2x2 est égale à la matrice identité. La seconde porte sur une relation de récurrence pour les puissances d'une matrice 3x3.",
+  "concepts": [
+    "matrice carrée",
+    "matrice identité",
+    "puissance de matrice",
+    "récurrence",
+    "équation matricielle",
+    "déterminant",
+    "polynôme caractéristique"
+  ],
+  "methods": [
+    "calcul de produit matriciel",
+    "résolution d'équation polynomiale",
+    "récurrence forte",
+    "initialisation",
+    "hérédité"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "matrice 3x3",
+    "matrice identité",
+    "puissance de matrice"
+  ],
+  "content_hash": "93c0f19b45166f0e77b399921ddb5f943109c289f32f8e5a93808731c742c3a0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:53:07.847Z"
+}

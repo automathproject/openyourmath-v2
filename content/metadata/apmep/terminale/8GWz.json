@@ -1,0 +1,28 @@
+{
+  "uuid": "8GWz",
+  "source_path": "apmep/terminale/8GWz.tex",
+  "summary": "L'exercice étudie une suite de nombres complexes définie par récurrence et analyse ses propriétés géométriques dans le plan complexe. On demande d'exprimer une suite dérivée en fonction de son terme précédent, de démontrer sa forme explicite, de calculer des modules, de prouver une limite et d'interpréter géométriquement les résultats.",
+  "concepts": [
+    "suite récurrente",
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "limite de suite",
+    "géométrie dans le plan complexe"
+  ],
+  "methods": [
+    "réduction",
+    "calcul de module",
+    "calcul d'argument",
+    "détermination de la forme explicite d'une suite récurrente",
+    "interprétation géométrique"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "point d'affixe",
+    "droite d'équation réduite"
+  ],
+  "content_hash": "96ce0d3a36a97d0859d41260240bda4dd52de00190dddb1dbf3aae484b631542",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:55:01.228Z"
+}

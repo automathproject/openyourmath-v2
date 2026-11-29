@@ -1,0 +1,30 @@
+{
+  "uuid": "zWUt",
+  "source_path": "apmep/terminale/zWUt.tex",
+  "summary": "L'exercice demande de déterminer les valeurs réelles x et y > 1 telles que, dans le plan complexe, la distance OC soit égale au produit des distances OA et OB, et que la somme des angles entre les vecteurs OB et OC avec l'axe u soit égale à l'angle entre OA et u. On doit ensuite compléter un algorithme pour trouver les couples (x, y) entiers vérifiant ces conditions.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "relation trigonométrique dans le plan complexe",
+    "équation complexe",
+    "fonction polynomiale",
+    "fonction rationnelle"
+  ],
+  "methods": [
+    "calcul de module",
+    "calcul d'argument",
+    "manipulation d'équations complexes",
+    "résolution d'équation polynomiale",
+    "analyse de fonction",
+    "comparaison de fonctions"
+  ],
+  "objects": [
+    "nombres complexes",
+    "vecteurs dans le plan complexe",
+    "angles orientés",
+    "fonctions réelles"
+  ],
+  "content_hash": "ff3bf0bda04ef1680cc53cec0c886e75472040ae5eef06e2d438ecf2687a0baa",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:05:25.137Z"
+}

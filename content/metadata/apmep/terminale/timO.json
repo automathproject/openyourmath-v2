@@ -1,0 +1,31 @@
+{
+  "uuid": "timO",
+  "source_path": "apmep/terminale/timO.tex",
+  "summary": "L'exercice demande de résoudre une équation dans les nombres complexes et d'étudier les propriétés géométriques d'une transformation complexe. Il s'agit de déterminer les affixes des points dont l'image est donnée, de prouver une relation de milieu entre trois points, et d'analyser les propriétés d'un triangle formé par ces points.",
+  "concepts": [
+    "nombres complexes",
+    "géométrie dans le plan complexe",
+    "équation du second degré",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "transformation complexe",
+    "propriétés géométriques"
+  ],
+  "methods": [
+    "résolution d'équation quadratique",
+    "calcul de module et argument",
+    "construction géométrique avec règle et compas",
+    "démonstration de milieu d'un segment",
+    "analyse de triangle isocèle"
+  ],
+  "objects": [
+    "nombres complexes",
+    "points du plan complexe",
+    "segment",
+    "triangle",
+    "cercle"
+  ],
+  "content_hash": "5721665ac288c6daaf2eb3d122312fd168451c3d488c5ac0a969e25183443e2e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:04:42.653Z"
+}

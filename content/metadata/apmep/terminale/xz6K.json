@@ -1,0 +1,27 @@
+{
+  "uuid": "xz6K",
+  "source_path": "apmep/terminale/xz6K.tex",
+  "summary": "L'exercice étudie une suite de nombres complexes définie par une relation de récurrence. Il demande de démontrer l'alignement de points associés aux termes de la suite et d'étudier leur appartenance à un disque centré en O.",
+  "concepts": [
+    "suite géométrique",
+    "nombres complexes",
+    "colinéarité",
+    "module d'un nombre complexe",
+    "limite de suite",
+    "convergence"
+  ],
+  "methods": [
+    "calcul de module",
+    "relation de récurrence",
+    "colinéarité de vecteurs",
+    "résolution d'inéquation"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "vecteurs du plan complexe",
+    "disque dans le plan complexe"
+  ],
+  "content_hash": "032c4df295c1afce648bef3b05575b452ed6d41397c112889023a4380f11cd45",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:04:58.256Z"
+}

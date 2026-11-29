@@ -1,0 +1,30 @@
+{
+  "uuid": "mOvs",
+  "source_path": "apmep/terminale/mOvs.tex",
+  "summary": "L'exercice demande de calculer les premiers termes de la suite de Fibonacci et de conjecturer sur le PGCD de deux termes consécutifs. Il introduit ensuite une suite auxiliaire pour démontrer cette conjecture.",
+  "concepts": [
+    "suite récurrente",
+    "algorithme d'Euclide",
+    "plus grand commun diviseur",
+    "relation de récurrence",
+    "suite géométrique",
+    "combinaison linéaire",
+    "divisibilité dans Z"
+  ],
+  "methods": [
+    "calcul explicite de termes",
+    "conjecture par observation",
+    "définition de suite auxiliaire",
+    "démonstration par récurrence",
+    "utilisation de la relation de récurrence"
+  ],
+  "objects": [
+    "suite de Fibonacci",
+    "suite auxiliaire",
+    "PGCD de deux termes",
+    "combinaison linéaire de termes"
+  ],
+  "content_hash": "243f44ba0ed71f7a79cc2811092b5f03b1e1f00cb69a87195131fbc9b3a32f01",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:46:41.394Z"
+}

@@ -1,0 +1,33 @@
+{
+  "uuid": "iWoC",
+  "source_path": "apmep/terminale/iWoC.tex",
+  "summary": "L'exercice demande de déterminer les formes trigonométrique et exponentielle d'un nombre complexe j, puis d'en déduire les formes algébriques et exponentielles de trois points A', B' et C' obtenus en multipliant les affixes de A, B et C par j. Ensuite, il faut placer ces points sur un graphique, montrer qu'ils sont alignés et démontrer qu'un triangle formé par leurs milieux est isocèle.",
+  "concepts": [
+    "nombre complexe",
+    "forme algébrique",
+    "forme trigonométrique",
+    "forme exponentielle",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "colinéarité",
+    "symétrie centrale"
+  ],
+  "methods": [
+    "calcul du module",
+    "calcul de l'argument",
+    "transformation par multiplication complexe",
+    "placement de points dans un repère",
+    "démonstration de colinéarité",
+    "calcul des milieux de segments"
+  ],
+  "objects": [
+    "nombre complexe j",
+    "affixes de points",
+    "cercles concentriques",
+    "points A', B', C'",
+    "triangle MNP"
+  ],
+  "content_hash": "c8a6b0034edef8357dde4d7ea5021d12b0fc71624e77d6bc88d580f71dba2874",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:01:48.084Z"
+}

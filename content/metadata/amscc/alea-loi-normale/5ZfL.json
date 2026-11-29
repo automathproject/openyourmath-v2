@@ -1,0 +1,25 @@
+{
+  "uuid": "5ZfL",
+  "source_path": "amscc/alea-loi-normale/5ZfL.tex",
+  "summary": "L'exercice demande de déterminer la loi de la somme de deux variables aléatoires normales indépendantes, en identifiant correctement l'espérance et l'écart-type de cette somme.",
+  "concepts": [
+    "loi normale",
+    "espérance d'une variable aléatoire",
+    "variance d'une variable aléatoire",
+    "indépendance de variables aléatoires",
+    "somme de variables aléatoires indépendantes"
+  ],
+  "methods": [
+    "addition des espérances",
+    "addition des variances pour des variables indépendantes"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "espérance",
+    "variance",
+    "écart-type"
+  ],
+  "content_hash": "2f5405a748db0394c3bccd32a0d7c2ea4c9df71ba85ce1e24fbb30a0e6bdc06d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:06:38.633Z"
+}

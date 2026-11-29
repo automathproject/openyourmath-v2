@@ -1,0 +1,23 @@
+{
+  "uuid": "6act",
+  "source_path": "amscc/alea-loi-normale/6act.tex",
+  "summary": "Calculer la probabilité qu'une variable aléatoire normale X dépasse une autre variable aléatoire normale Y, indépendantes, en utilisant leur fonction de répartition.",
+  "concepts": [
+    "loi normale",
+    "fonction de répartition",
+    "variable aléatoire indépendante",
+    "standardisation",
+    "symétrie de la loi normale"
+  ],
+  "methods": [
+    "standardisation",
+    "calcul de l'espérance et de la variance d'une différence de variables aléatoires"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "différence de variables aléatoires"
+  ],
+  "content_hash": "17502660206cffbc2c2c014c537cc24d3402e5a986623b857eb77b37faf900a9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:07:04.497Z"
+}

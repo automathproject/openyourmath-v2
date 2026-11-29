@@ -1,0 +1,29 @@
+{
+  "uuid": "Fnys",
+  "source_path": "amscc/alea-loi-normale/Fnys.tex",
+  "summary": "L'exercice demande d'identifier les affirmations correctes concernant l'approximation de la somme de variables aléatoires indépendantes et identiquement distribuées par une loi normale, en utilisant le théorème central limite.",
+  "concepts": [
+    "théorème central limite",
+    "convergence en loi",
+    "loi normale",
+    "espérance",
+    "variance",
+    "écart-type",
+    "somme de variables aléatoires indépendantes"
+  ],
+  "methods": [
+    "standardisation",
+    "approximation gaussienne",
+    "calcul de l'espérance",
+    "calcul de la variance"
+  ],
+  "objects": [
+    "suite de variables aléatoires indépendantes",
+    "somme de variables aléatoires",
+    "loi normale",
+    "variable aléatoire standardisée"
+  ],
+  "content_hash": "e0e759482bf12d624d3573ea96aa7832e9246ced69f09e579b3a7fe87b2de361",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:07:34.349Z"
+}

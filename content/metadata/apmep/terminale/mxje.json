@@ -1,0 +1,31 @@
+{
+  "uuid": "mxje",
+  "source_path": "apmep/terminale/mxje.tex",
+  "summary": "L'exercice porte sur le cryptage et le décryptage d'un message à l'aide du chiffre de Rabin, un système cryptographique asymétrique. Il s'agit de coder des lettres de l'alphabet en nombres entiers selon une relation de congruence modulo 33, puis de résoudre cette congruence pour décrypter un message.",
+  "concepts": [
+    "arithmétique modulaire",
+    "congruences",
+    "théorème des restes chinois",
+    "division euclidienne",
+    "nombres premiers",
+    "cryptographie asymétrique",
+    "système d'équations congruentielles"
+  ],
+  "methods": [
+    "résolution de congruences",
+    "théorème de Gauss",
+    "décomposition en facteurs premiers",
+    "calcul de congruences successives",
+    "application du théorème des restes chinois"
+  ],
+  "objects": [
+    "congruence quadratique",
+    "système de congruences",
+    "clé privée",
+    "message crypté",
+    "lettre codée"
+  ],
+  "content_hash": "448c823abe3b4e0cf88984747bd8c134a2861ed8a6fb81f15630a7d6b59ec077",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-11-29T22:11:12.826Z"
+}

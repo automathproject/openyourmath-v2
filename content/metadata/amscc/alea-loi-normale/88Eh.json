@@ -1,0 +1,25 @@
+{
+  "uuid": "88Eh",
+  "source_path": "amscc/alea-loi-normale/88Eh.tex",
+  "summary": "L'exercice demande de déterminer la constante de normalisation c pour que la fonction f(x) = c e^{-x^2} soit une densité de probabilité sur ℝ, en identifiant les paramètres de la loi normale sous-jacente.",
+  "concepts": [
+    "loi normale",
+    "densité de probabilité",
+    "constante de normalisation",
+    "intégrale de fonction exponentielle",
+    "paramètres d'une loi normale"
+  ],
+  "methods": [
+    "identification des paramètres",
+    "calcul de constante de normalisation",
+    "intégration de fonction exponentielle"
+  ],
+  "objects": [
+    "densité de probabilité",
+    "fonction exponentielle",
+    "loi normale centrée réduite"
+  ],
+  "content_hash": "5be4245bb7a8c295442fcaf79fadfd0b1f91ac51f5741fdb2a47bf0a98802e74",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:07:19.323Z"
+}

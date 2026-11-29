@@ -1,0 +1,30 @@
+{
+  "uuid": "5Id8",
+  "source_path": "apmep/terminale/5Id8.tex",
+  "summary": "L'exercice demande de démontrer une propriété arithmétique sur le PGCD, de calculer le PGCD de deux nombres spécifiques, et d'étudier une suite récurrente à l'aide de matrices. Il implique des manipulations de matrices, des calculs de déterminants, et des démonstrations par récurrence.",
+  "concepts": [
+    "PGCD",
+    "algorithme d'Euclide",
+    "matrices",
+    "inversibilité",
+    "déterminant",
+    "récurrence",
+    "diagonalisation",
+    "suites récurrentes"
+  ],
+  "methods": [
+    "calcul matriciel",
+    "récurrence",
+    "diagonalisation",
+    "algorithme d'Euclide"
+  ],
+  "objects": [
+    "matrice",
+    "matrice inverse",
+    "matrice diagonale",
+    "système d'équations"
+  ],
+  "content_hash": "a0bddc48758d80d9b7ece620fba387a601900a7094c7ebea48881b4084ecfaaa",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:40:38.171Z"
+}

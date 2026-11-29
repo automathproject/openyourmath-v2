@@ -1,0 +1,24 @@
+{
+  "uuid": "WPji",
+  "source_path": "amscc/alea-loi-normale/WPji.tex",
+  "summary": "L'exercice demande d'identifier parmi plusieurs propositions quelles transformations d'une variable aléatoire normale $\\mathcal{N}(\\mu,\\sigma)$ avec $\\mu \\neq 0$ et $\\sigma \\neq 1$ conduisent à une variable de loi normale centrée réduite $\\mathcal{N}(0,1)$.",
+  "concepts": [
+    "loi normale",
+    "standardisation",
+    "symétrie de la loi normale",
+    "espérance",
+    "écart-type",
+    "transformation affine"
+  ],
+  "methods": [
+    "standardisation",
+    "transformation affine"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "loi normale centrée réduite"
+  ],
+  "content_hash": "5d97801f4b209879227b715290bec698fd226d6119e34fce97bc17ec9b60ac8e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:08:46.598Z"
+}

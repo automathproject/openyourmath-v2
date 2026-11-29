@@ -1,0 +1,29 @@
+{
+  "uuid": "VtVU",
+  "source_path": "apmep/terminale/VtVU.tex",
+  "summary": "L'exercice porte sur le calcul de restes dans la division euclidienne de puissances de 8 modulo 55, puis sur la résolution d'une équation diophantienne pour déterminer un inverse modulo 40. Il illustre le fonctionnement du système de cryptage RSA avec des nombres premiers simples.",
+  "concepts": [
+    "division euclidienne",
+    "congruences",
+    "théorème de Bézout",
+    "théorème de Gauss",
+    "équation diophantienne",
+    "inverse modulo",
+    "cryptographie RSA"
+  ],
+  "methods": [
+    "calcul de puissances modulo",
+    "algorithme d'Euclide étendu",
+    "résolution d'équation diophantienne",
+    "recherche d'inverse modulo"
+  ],
+  "objects": [
+    "entiers naturels",
+    "congruences",
+    "équation linéaire diophantienne",
+    "clé publique RSA"
+  ],
+  "content_hash": "7e4c77f8d63acbcb8826f4fc4b9108f90ffb79d2cf214868e5035dced4f12908",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:44:51.213Z"
+}

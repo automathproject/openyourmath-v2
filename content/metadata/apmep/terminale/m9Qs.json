@@ -1,0 +1,31 @@
+{
+  "uuid": "m9Qs",
+  "source_path": "apmep/terminale/m9Qs.tex",
+  "summary": "L'exercice utilise une matrice et des suites définies par récurrence pour démontrer que √3 n'est pas rationnel. Il étudie les propriétés arithmétiques des termes d'une suite via des congruences modulo 5 et des propriétés de divisibilité.",
+  "concepts": [
+    "matrice",
+    "suite récurrente",
+    "inversibilité",
+    "congruence modulo n",
+    "rationalité des nombres",
+    "division euclidienne",
+    "arithmétique dans Z",
+    "récurrence"
+  ],
+  "methods": [
+    "calcul de puissance de matrice",
+    "récurrence forte",
+    "manipulation de congruences",
+    "raisonnement par l'absurde",
+    "calcul d'inverse de matrice"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "suite d'entiers naturels",
+    "couple d'entiers",
+    "congruence modulo 5"
+  ],
+  "content_hash": "f7b46283cfaf16413b5d491110f56fffb96f80d80a171fef6d880849a045fa4a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:46:19.087Z"
+}

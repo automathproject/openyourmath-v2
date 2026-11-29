@@ -1,0 +1,26 @@
+{
+  "uuid": "TESq",
+  "source_path": "amscc/alea-loi-normale/TESq.tex",
+  "summary": "L'exercice demande de déterminer quelles affirmations sont vraies concernant les probabilités d'une variable aléatoire suivant une loi normale centrée réduite, en utilisant des valeurs de la fonction de répartition fournies.",
+  "concepts": [
+    "loi normale",
+    "standardisation",
+    "fonction de répartition",
+    "écart-type",
+    "espérance",
+    "probabilité conditionnelle"
+  ],
+  "methods": [
+    "standardisation",
+    "calcul de probabilités à partir de la fonction de répartition",
+    "approximation gaussienne"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "fonction de répartition",
+    "intervalle de confiance"
+  ],
+  "content_hash": "2d77b1cd29ec9bdd08deab0ef8febd76c624403e18bd3d645c34e3309fd9418b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:08:14.232Z"
+}

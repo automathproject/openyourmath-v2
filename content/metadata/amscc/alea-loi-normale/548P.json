@@ -1,0 +1,23 @@
+{
+  "uuid": "548P",
+  "source_path": "amscc/alea-loi-normale/548P.tex",
+  "summary": "L'exercice demande de déterminer la valeur de h pour un intervalle centré de probabilité 0,95 autour de l'espérance d'une variable aléatoire suivant une loi normale, en utilisant les quantiles fournis.",
+  "concepts": [
+    "loi normale",
+    "fonction de répartition",
+    "quantile",
+    "intervalle centré de probabilité",
+    "standardisation"
+  ],
+  "methods": [
+    "standardisation",
+    "calcul de quantile"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "intervalle de confiance"
+  ],
+  "content_hash": "c1c4b52ac7bf45a521f1df165ee1adce85027d5417d3e7bcc2b093fc3adb3a73",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:06:27.381Z"
+}

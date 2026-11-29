@@ -1,0 +1,27 @@
+{
+  "uuid": "PEiJ",
+  "source_path": "apmep/terminale/PEiJ.tex",
+  "summary": "L'exercice propose quatre affirmations sur les nombres complexes à évaluer en vrai ou faux avec justification. Il s'appuie sur un nombre complexe donné en forme exponentielle et ses puissances, ainsi que sur des points du plan complexe définis par des affixes complexes.",
+  "concepts": [
+    "forme exponentielle d'un nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "alignement de points dans le plan complexe",
+    "relation d'Euler",
+    "somme des termes d'une suite géométrique"
+  ],
+  "methods": [
+    "calcul de module",
+    "calcul d'argument",
+    "vérification d'alignement par rapport de complexes",
+    "somme géométrique"
+  ],
+  "objects": [
+    "nombre complexe en forme exponentielle",
+    "affixe d'un point",
+    "suite géométrique"
+  ],
+  "content_hash": "5347eb05743d0bc977090deb87dabde321e4272b995e92070049b6222862b28f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:59:22.726Z"
+}

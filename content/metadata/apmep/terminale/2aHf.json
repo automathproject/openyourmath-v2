@@ -1,0 +1,23 @@
+{
+  "uuid": "2aHf",
+  "source_path": "apmep/terminale/2aHf.tex",
+  "summary": "L'exercice demande de résoudre une équation diophantienne de type Pell-Fermat et d'utiliser ses solutions pour démontrer l'existence d'une infinité de couples de nombres entiers naturels consécutifs et puissants. Une matrice est utilisée pour générer des solutions par récurrence.",
+  "concepts": [
+    "Équation diophantienne",
+    "Équation de Pell-Fermat",
+    "Récurrence",
+    "Nombres puissants",
+    "Matrice",
+    "Principe de récurrence"
+  ],
+  "methods": [],
+  "objects": [
+    "Équation x² - 8y² = 1",
+    "Suite de solutions (xₙ, yₙ)",
+    "Nombres consécutifs puissants",
+    "Matrice A = [[3, 8], [1, 3]]"
+  ],
+  "content_hash": "6f2367e036814c1da130fd60b2f4daf31dbf9f96bd59c4143ed94438f1a3a2b9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:39:18.000Z"
+}

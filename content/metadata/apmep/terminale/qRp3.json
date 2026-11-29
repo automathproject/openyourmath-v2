@@ -1,0 +1,27 @@
+{
+  "uuid": "qRp3",
+  "source_path": "apmep/terminale/qRp3.tex",
+  "summary": "L'exercice étudie une suite de nombres complexes définie par une relation récursive et demande de démontrer des propriétés géométriques dans le plan complexe. On montre que le rapport de termes espacés de 4 est réel, ce qui implique l'alignement de points associés, et on détermine pour quelles valeurs de n le terme est réel.",
+  "concepts": [
+    "nombres complexes",
+    "argument d'un nombre complexe",
+    "colinéarité de vecteurs",
+    "alignement de points dans le plan complexe",
+    "suite récurrente",
+    "module d'un nombre complexe"
+  ],
+  "methods": [
+    "calcul d'argument",
+    "développement d'expression complexe",
+    "utilisation de la colinéarité",
+    "résolution d'équation trigonométrique"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "vecteurs dans le plan complexe",
+    "points d'affixes complexes"
+  ],
+  "content_hash": "0dc834dd430a2d06bf07f0445117b50e189e8da61f87dfc7ee7123d89938a4cd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:03:50.204Z"
+}

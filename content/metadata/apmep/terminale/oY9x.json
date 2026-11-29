@@ -1,0 +1,31 @@
+{
+  "uuid": "oY9x",
+  "source_path": "apmep/terminale/oY9x.tex",
+  "summary": "L'exercice demande de déterminer le secteur d'un impact de foudre sur un écran radar modélisé par le plan complexe, en utilisant les propriétés des nombres complexes (module et argument). Il implique aussi des calculs de probabilités sur le module et l'argument d'un point d'impact réel, modélisés par des variables aléatoires normales indépendantes.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "loi normale",
+    "variable aléatoire indépendante",
+    "probabilité conditionnelle",
+    "intervalle de confiance"
+  ],
+  "methods": [
+    "calcul du module",
+    "calcul de l'argument",
+    "standardisation",
+    "approximation gaussienne",
+    "calcul de probabilité pour une loi normale"
+  ],
+  "objects": [
+    "affixe d'un point",
+    "variable aléatoire normale",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "secteur angulaire"
+  ],
+  "content_hash": "f32a8d3d1fe2db7b077d05e2ff2891b27f84f354ab7b6096d34ba7b42ebd63bb",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:03:06.012Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "RYXc",
+  "source_path": "amscc/alea-loi-normale/RYXc.tex",
+  "summary": "L'exercice demande de déterminer la loi de la moyenne empirique d'un échantillon de 25 variables aléatoires indépendantes suivant une loi normale, en identifiant la bonne réponse parmi plusieurs propositions.",
+  "concepts": [
+    "loi normale",
+    "moyenne empirique",
+    "somme de variables indépendantes",
+    "écart-type",
+    "variance",
+    "théorème de la limite centrale"
+  ],
+  "methods": [
+    "calcul de l'espérance et de l'écart-type d'une somme de variables aléatoires indépendantes",
+    "division par la taille de l'échantillon"
+  ],
+  "objects": [
+    "moyenne empirique",
+    "somme de variables aléatoires indépendantes",
+    "loi normale"
+  ],
+  "content_hash": "d6b1357be31858c44a80c6cc4ab48e457e3f82c312d0bd9375cec3a07e0b6d56",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:08:02.174Z"
+}

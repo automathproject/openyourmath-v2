@@ -1,0 +1,30 @@
+{
+  "uuid": "9nyx",
+  "source_path": "apmep/terminale/9nyx.tex",
+  "summary": "L'exercice porte sur une suite définie par récurrence et étudie ses propriétés arithmétiques. Il demande de démontrer des propriétés de divisibilité, de parité, et d'explorer des congruences modulo 5 et 7.",
+  "concepts": [
+    "suite récurrente",
+    "divisibilité",
+    "nombres premiers entre eux",
+    "parité",
+    "congruences",
+    "récurrence",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "calcul de congruences",
+    "analyse de parité",
+    "utilisation du théorème de Bézout",
+    "calcul de puissances modulaire"
+  ],
+  "objects": [
+    "suite (u_n)",
+    "nombres entiers",
+    "nombres premiers",
+    "congruences modulo 5 et 7"
+  ],
+  "content_hash": "9846b565ae3b6472765a21738980ae8d4cff84d5ce969fc4aeac9486723ccb3e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:42:11.353Z"
+}

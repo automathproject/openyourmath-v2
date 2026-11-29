@@ -1,0 +1,30 @@
+{
+  "uuid": "7H7d",
+  "source_path": "apmep/terminale/7H7d.tex",
+  "summary": "L'exercice demande de déterminer les formes exponentielle et trigonométrique des nombres complexes 1 + i et 1 - i, puis d'étudier la somme Sn = (1 + i)^n + (1 - i)^n pour un entier naturel n. Il faut enfin analyser deux affirmations sur les propriétés de Sn.",
+  "concepts": [
+    "nombre complexe",
+    "forme exponentielle",
+    "forme trigonométrique",
+    "conjugaison complexe",
+    "partie réelle",
+    "cosinus",
+    "périodicité trigonométrique"
+  ],
+  "methods": [
+    "passage en forme exponentielle",
+    "utilisation du conjugué",
+    "calcul de la partie réelle",
+    "étude de cas par périodicité",
+    "évaluation de la fonction cosinus"
+  ],
+  "objects": [
+    "nombre complexe 1 + i",
+    "nombre complexe 1 - i",
+    "somme Sn de puissances de nombres complexes",
+    "fonction cosinus"
+  ],
+  "content_hash": "1b4c60e42134d976407f4eb0b47fd185425904bc3dea87b7ab35822bf3e29058",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:54:26.510Z"
+}

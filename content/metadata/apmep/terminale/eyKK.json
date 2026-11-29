@@ -1,0 +1,28 @@
+{
+  "uuid": "eyKK",
+  "source_path": "apmep/terminale/eyKK.tex",
+  "summary": "L'exercice demande de déterminer le nombre de couples d'entiers (x, y) solutions de l'équation 19x - 6y = 1 avec x compris entre 2000 et 2100. Il demande aussi de prouver que deux entiers (2n + 3) et (n + 3) sont premiers entre eux si et seulement si n n'est pas un multiple de 3.",
+  "concepts": [
+    "théorème de Bézout",
+    "théorème de Gauss",
+    "pgcd",
+    "combinaison linéaire",
+    "diviseur commun",
+    "premiers entre eux"
+  ],
+  "methods": [
+    "résolution d'équation diophantienne",
+    "recherche de solutions paramétriques",
+    "analyse de divisibilité",
+    "combinaison linéaire de diviseurs"
+  ],
+  "objects": [
+    "équation diophantienne",
+    "entiers relatifs",
+    "diviseurs communs",
+    "combinaison linéaire"
+  ],
+  "content_hash": "f0d387063cedbf71fb71ed56dbcdc55029160aa3193ce5878210c34d22bee6ca",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:45:33.092Z"
+}

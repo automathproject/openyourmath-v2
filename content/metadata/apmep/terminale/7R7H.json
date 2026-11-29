@@ -1,0 +1,28 @@
+{
+  "uuid": "7R7H",
+  "source_path": "apmep/terminale/7R7H.tex",
+  "summary": "L'exercice demande de prouver des propriétés de divisibilité modulo 4 et 7 pour deux suites d'entiers définies par récurrence, et de déterminer leur PGCD. Il utilise des congruences et des propriétés arithmétiques.",
+  "concepts": [
+    "congruences dans Z",
+    "divisibilité",
+    "PGCD",
+    "arithmétique modulaire",
+    "propriétés des puissances",
+    "théorème des restes chinois"
+  ],
+  "methods": [
+    "calcul de congruences",
+    "simplification d'expressions",
+    "détermination du PGCD",
+    "utilisation de la divisibilité"
+  ],
+  "objects": [
+    "suites d'entiers",
+    "congruences modulo 4 et 7",
+    "PGCD de deux entiers",
+    "puissances de 5 et 2"
+  ],
+  "content_hash": "365fdc4ca10375ea469dd5e8b5290834a103fe886469242451ffe7b8bb4639bd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:41:48.609Z"
+}

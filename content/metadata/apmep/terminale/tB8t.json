@@ -1,0 +1,31 @@
+{
+  "uuid": "tB8t",
+  "source_path": "apmep/terminale/tB8t.tex",
+  "summary": "L'exercice demande de résoudre une équation cubique à coefficients complexes et d'en donner les solutions sous forme algébrique et exponentielle. Il utilise ensuite ces solutions pour démontrer des propriétés géométriques dans le plan complexe et déterminer les valeurs exactes de cos(3π/8) et sin(3π/8).",
+  "concepts": [
+    "équation polynomiale à coefficients complexes",
+    "racines complexes",
+    "forme exponentielle d'un nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "triangle isocèle",
+    "médiane et bissectrice dans un triangle"
+  ],
+  "methods": [
+    "factorisation d'un polynôme",
+    "calcul du discriminant",
+    "résolution d'une équation du second degré",
+    "calcul de module et argument",
+    "utilisation des propriétés des triangles isocèles"
+  ],
+  "objects": [
+    "équation cubique",
+    "nombre complexe",
+    "point du plan complexe",
+    "affixe d'un point",
+    "angle géométrique"
+  ],
+  "content_hash": "13194a866bcbc459e58e51800d91a0e818b14a497af7ff67225422842b4d723b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:04:17.900Z"
+}

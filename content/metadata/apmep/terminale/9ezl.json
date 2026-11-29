@@ -1,0 +1,29 @@
+{
+  "uuid": "9ezl",
+  "source_path": "apmep/terminale/9ezl.tex",
+  "summary": "L'exercice demande de déterminer une matrice carrée A telle que la relation de récurrence définissant deux suites (uₙ) et (vₙ) puisse s'exprimer sous forme matricielle. Il s'agit ensuite de prouver par récurrence une propriété sur le produit de matrices et d'établir une relation entre les suites et des expressions données.",
+  "concepts": [
+    "matrice carrée",
+    "relation de récurrence",
+    "produit de matrices",
+    "récurrence",
+    "plus grand commun diviseur",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "détermination de matrice de récurrence",
+    "récurrence forte",
+    "calcul de produit de matrices",
+    "simplification d'expressions algébriques",
+    "calcul de PGCD"
+  ],
+  "objects": [
+    "suite récurrente linéaire",
+    "matrice colonne",
+    "matrice carrée d'ordre 2",
+    "polynôme caractéristique"
+  ],
+  "content_hash": "2380fd8dd032eb008c9b939fe001904fc3d660edd9dbe384a435e4bc57dfa86e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T21:49:27.862Z"
+}

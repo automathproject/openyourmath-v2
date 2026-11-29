@@ -1,0 +1,30 @@
+{
+  "uuid": "oVpT",
+  "source_path": "apmep/terminale/oVpT.tex",
+  "summary": "L'exercice étudie un polygone régulier à n côtés de centre O et d'aire 1, composé de n triangles isocèles identiques. Il demande d'analyser des propriétés géométriques et algébriques de ces triangles, notamment leur aire, leur hauteur, et la décroissance d'une suite associée aux distances des sommets au centre.",
+  "concepts": [
+    "géométrie des polygones réguliers",
+    "triangle isocèle",
+    "aire d'un triangle",
+    "fonction trigonométrique",
+    "suite numérique",
+    "limite de suite",
+    "convergence"
+  ],
+  "methods": [
+    "calcul d'aire",
+    "utilisation de la trigonométrie",
+    "étude de la monotonie d'une suite",
+    "calcul de limite",
+    "algorithme de recherche"
+  ],
+  "objects": [
+    "polygone régulier",
+    "triangle isocèle",
+    "suite (r_n)",
+    "algorithme"
+  ],
+  "content_hash": "c892880c620af99fd58badbcdeb56348356cddf569ce8061f711d351fc7a4dba",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:02:39.995Z"
+}

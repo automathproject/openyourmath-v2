@@ -1,0 +1,27 @@
+{
+  "uuid": "TiZs",
+  "source_path": "amscc/alea-loi-normale/TiZs.tex",
+  "summary": "Calculer une probabilité liée à la somme de 100 variables exponentielles indépendantes en utilisant l'approximation normale donnée par le théorème central limite.",
+  "concepts": [
+    "théorème central limite",
+    "loi exponentielle",
+    "espérance",
+    "variance",
+    "loi normale",
+    "fonction de répartition"
+  ],
+  "methods": [
+    "standardisation",
+    "approximation gaussienne",
+    "calcul d'espérance",
+    "calcul de variance"
+  ],
+  "objects": [
+    "somme de variables aléatoires indépendantes",
+    "variable exponentielle",
+    "durée totale"
+  ],
+  "content_hash": "213867dae0fb13a3565c6773b9502c0b660f1332ad209d6b220ecfe82a303257",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:08:26.022Z"
+}

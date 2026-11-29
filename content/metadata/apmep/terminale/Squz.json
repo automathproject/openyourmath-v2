@@ -1,0 +1,31 @@
+{
+  "uuid": "Squz",
+  "source_path": "apmep/terminale/Squz.tex",
+  "summary": "L'exercice demande de manipuler des nombres complexes en calculant la forme algébrique et exponentielle d'un quotient de deux nombres complexes donnés, puis d'en déduire une valeur trigonométrique spécifique et de résoudre une équation trigonométrique.",
+  "concepts": [
+    "nombres complexes",
+    "forme algébrique",
+    "forme exponentielle",
+    "forme trigonométrique",
+    "argument d'un nombre complexe",
+    "module d'un nombre complexe",
+    "équation trigonométrique",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "division de nombres complexes",
+    "conjugué d'un nombre complexe",
+    "calcul du module",
+    "calcul de l'argument",
+    "transformation en forme exponentielle",
+    "résolution d'équation trigonométrique"
+  ],
+  "objects": [
+    "nombres complexes",
+    "quotient de nombres complexes",
+    "équation trigonométrique"
+  ],
+  "content_hash": "087eefd17e7ac613ec6ab5a9d57e53978c7816bbe51d7051cc955fcbcde4c5ed",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:00:07.030Z"
+}

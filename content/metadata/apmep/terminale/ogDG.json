@@ -1,0 +1,31 @@
+{
+  "uuid": "ogDG",
+  "source_path": "apmep/terminale/ogDG.tex",
+  "summary": "L'exercice demande de déterminer les nombres complexes non nuls z tels que les points d'affixes 1, z² et 1/z soient alignés dans un repère orthonormé direct. Il étudie des exemples spécifiques et établit une condition générale d'alignement.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "alignement de points",
+    "forme exponentielle",
+    "colinéarité",
+    "partie réelle d'un nombre complexe",
+    "équation du second degré à coefficients complexes"
+  ],
+  "methods": [
+    "développement d'une expression complexe",
+    "résolution d'équation complexe",
+    "analyse de colinéarité par affixes",
+    "détermination de la partie réelle",
+    "recherche des solutions d'une équation"
+  ],
+  "objects": [
+    "nombre complexe non nul",
+    "affixe d'un point",
+    "vecteurs colinéaires",
+    "droites d'équations",
+    "ensemble de points"
+  ],
+  "content_hash": "e3dfc017cee75340ccbc35e0bcaa79bc0d78f71f693829a5304f1142ef7e2fc6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:03:29.909Z"
+}

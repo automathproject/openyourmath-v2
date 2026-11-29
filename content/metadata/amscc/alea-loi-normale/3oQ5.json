@@ -1,0 +1,26 @@
+{
+  "uuid": "3oQ5",
+  "source_path": "amscc/alea-loi-normale/3oQ5.tex",
+  "summary": "L'exercice demande de déterminer quelles affirmations sont vraies concernant la loi de la variable Y = -X et la somme X + Y, où X suit une loi normale centrée réduite.",
+  "concepts": [
+    "loi normale",
+    "indépendance de variables aléatoires",
+    "densité de probabilité",
+    "variable aléatoire constante",
+    "espérance",
+    "variance"
+  ],
+  "methods": [
+    "analyse de la parité de la densité",
+    "vérification des propriétés de la loi normale",
+    "calcul de la somme de variables aléatoires"
+  ],
+  "objects": [
+    "variable aléatoire normale",
+    "variable aléatoire constante",
+    "somme de variables aléatoires"
+  ],
+  "content_hash": "0e7f5f5e74e4056edf25026452a05c50c47c3743220a7379edb7ec0a3afa2ac3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-29T22:06:16.330Z"
+}
