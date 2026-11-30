@@ -1,0 +1,31 @@
+{
+  "uuid": "gNBS",
+  "source_path": "apmep/terminale/gNBS.tex",
+  "summary": "L'exercice propose quatre affirmations sur les nombres complexes à évaluer comme vraies ou fausses. Il porte sur des propriétés algébriques et géométriques de nombres complexes donnés sous forme cartésienne ou polaire.",
+  "concepts": [
+    "nombres complexes",
+    "forme cartésienne",
+    "forme polaire",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "équation du second degré à coefficients complexes",
+    "symétrie dans le plan complexe",
+    "conjugaison complexe"
+  ],
+  "methods": [
+    "développement algébrique",
+    "calcul du module",
+    "passage en forme exponentielle",
+    "calcul de discriminant",
+    "identification de parties réelles et imaginaires"
+  ],
+  "objects": [
+    "nombre complexe",
+    "équation quadratique",
+    "point du plan complexe",
+    "affixe d'un point"
+  ],
+  "content_hash": "b217f216a48c65564be059dbab4c7f7079e75df5cd82ca7b31ef5a2002f2dac2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:33:24.846Z"
+}

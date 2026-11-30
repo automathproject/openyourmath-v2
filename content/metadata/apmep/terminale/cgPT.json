@@ -1,0 +1,28 @@
+{
+  "uuid": "cgPT",
+  "source_path": "apmep/terminale/cgPT.tex",
+  "summary": "L'exercice demande d'évaluer la véracité de deux affirmations concernant des nombres complexes. La première porte sur le module des solutions d'une équation polynomiale, la seconde sur la position d'un point dans le plan complexe.",
+  "concepts": [
+    "équation du second degré",
+    "racines complexes",
+    "module d'un nombre complexe",
+    "nombres complexes conjugués",
+    "discriminant",
+    "suites complexes"
+  ],
+  "methods": [
+    "résolution d'équation polynomiale",
+    "calcul du module",
+    "propriétés des conjugués",
+    "calcul de milieu dans le plan complexe"
+  ],
+  "objects": [
+    "équation polynomiale",
+    "nombres complexes",
+    "points du plan complexe",
+    "suite récurrente"
+  ],
+  "content_hash": "98b9d6f6f0944ae80db684f7a105a86f0c5e10c9ead4455fb0cdb80028401f8d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:32:53.439Z"
+}

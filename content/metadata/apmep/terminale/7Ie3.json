@@ -1,0 +1,28 @@
+{
+  "uuid": "7Ie3",
+  "source_path": "apmep/terminale/7Ie3.tex",
+  "summary": "L'exercice demande de déterminer si les solutions d'une équation complexe donnée sont les affixes de points appartenant à un même cercle de centre donné. L'équation est un produit de deux facteurs, un polynôme du second degré et une équation linéaire.",
+  "concepts": [
+    "équation du second degré dans ℂ",
+    "racine carrée d'un nombre complexe",
+    "module d'un nombre complexe",
+    "cercle dans le plan complexe",
+    "solutions complexes conjuguées",
+    "équation linéaire dans ℂ"
+  ],
+  "methods": [
+    "calcul du discriminant",
+    "résolution d'équation du second degré",
+    "calcul de module",
+    "vérification d'appartenance à un cercle"
+  ],
+  "objects": [
+    "équation polynomiale de degré 2",
+    "équation linéaire",
+    "affixe d'un point",
+    "cercle dans le plan complexe"
+  ],
+  "content_hash": "bf613b6b53366539ef5e2ee4a5c06bee9da25835c74ddfa13a9a027786bca06a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:32:04.935Z"
+}
