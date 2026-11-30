@@ -1,5 +1,5 @@
-\uuid{ufNi}
-\titre{Bac S – Nouvelle-Calédonie – Exercice 4 de spécialité, affirmation 5}
+\uuid{lua8}
+\titre{Bac S – Nouvelle-Calédonie – Exercice 4 de spécialité, affirmations 4 et 5}
 \auteur{APMEP}
 \organisation{APMEP}
 \datecreate{2026-11-30}
@@ -9,14 +9,43 @@
 \sousChapitre{Propriétés élémentaires, généralités}
 \difficulte{2}
 \theme{baccalauréat S, annales APMEP, spécialité, vrai ou faux}
+\serie{ordonnee}
 
 \contenu{
-\texte{On considère les matrices $A= \begin{pmatrix}0&1&-1\\-1&2&-1\\1&-1&2\end{pmatrix}$
- et $I_3 = \begin{pmatrix} 1&0&0\\0&1&0\\0&0&1\end{pmatrix}$.}
+\texte{Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse.}
 
 \begin{question}
 \qtype{truefalse}
 \qkeeporder
+Soit $t$ un nombre réel. On pose $A = \begin{pmatrix}t&3\\2t&-t\end{pmatrix}$.
+
+Il n'existe aucune valeur du réel $t$ pour laquelle $A^2 = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+\begin{answers}
+\bad{Vrai}
+\good{Faux}
+\end{answers}
+\begin{explanations}
+$A^2 = \begin{pmatrix}t&3\\2t&-t\end{pmatrix}\begin{pmatrix}t&3\\2t&-t\end{pmatrix}
+ = \begin{pmatrix}t^2+6t&3t-3t\\2t^2-2t^2&6t+t^2\end{pmatrix}
+  = \begin{pmatrix}t^2+6t&0\\0&t^2 +6t\end{pmatrix} $
+
+$A^2 = \begin{pmatrix}1&0\\0&1\end{pmatrix}
+\iff t^2+6t=1$
+
+$t^2+6t=1 \iff t^2+6t-1=0$; $\Delta= 6^2 -4\times 1\times (-1) = 40>0$ donc l'équation admet deux solutions distinctes; il y a donc deux valeurs de $t$ pour lesquelles  $A^2 = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+
+Ce sont $-3+\sqrt{10}$ et $-3-\sqrt{10}$.
+
+L'affirmation est donc fausse.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+On considère les matrices $A= \begin{pmatrix}0&1&-1\\-1&2&-1\\1&-1&2\end{pmatrix}$
+ et $I_3 = \begin{pmatrix} 1&0&0\\0&1&0\\0&0&1\end{pmatrix}$.
+
 Pour tout entier $n\geqslant  2$,\: $A^n = \left(2^n - 1\right)A + \left(2 - 2^n\right)I_3$.
 \begin{answers}
 \good{Vrai}

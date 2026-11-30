@@ -1,16 +1,19 @@
-\uuid{kUFy}
-\titre{Bac S – Nouvelle-Calédonie – Exercice 4 de spécialité, affirmation 1}
+\uuid{2yKp}
+\titre{Bac S – Nouvelle-Calédonie – Exercice 4 de spécialité, affirmations 1 à 3}
 \auteur{APMEP}
 \organisation{APMEP}
 \datecreate{2026-11-30}
 \niveau{Terminale}
 \module{Algèbre}
 \chapitre{Arithmétique dans Z}
-\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\sousChapitre{Divisibilité, division euclidienne}
 \difficulte{2}
 \theme{baccalauréat S, annales APMEP, spécialité, vrai ou faux}
+\serie{ordonnee}
 
 \contenu{
+\texte{Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse.}
+
 \begin{question}
 \qtype{truefalse}
 \qkeeporder
@@ -40,6 +43,43 @@ $7(x+1)=12(y+1)$ et $y+1=7k$ donc $7(x+1)=12\times 7k$ donc $x+1=12k$ ce qui veu
 Donc  les solutions de l'équation $7x - 12y = 5$, où $x$ et $y$ sont des entiers relatifs, sont les couples $(- 1  +12k~;~-1 +7k)$ où $k$ décrit l'ensemble des entiers relatifs.
 
 L'affirmation est donc vraie.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+Pour tout entier naturel $n$, le reste de la division euclidienne de $4 + 3\times 15^n$ par $3$ est égal à 1.
+\begin{answers}
+\good{Vrai}
+\bad{Faux}
+\end{answers}
+\begin{explanations}
+$3 \equiv 0 \pmod 3$ donc, pour tout $n$, on a $3\times 15^{n} \equiv 0 \pmod 3$.\\
+On en déduit que $4+3\times 15^{n} \equiv 4 \pmod 3$; or $4 \equiv 1 \pmod 3$ donc $4+3\times 15^{n} \equiv 1 \pmod 3$.\\
+Comme $0 \leqslant 1 <3$, on peut dire que pour tout $n$, le nombre 1 est le reste de la division de $4 + 3\times 15^n$ par $3$.
+
+L'affirmation est donc vraie.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+L'équation $n\left(2n^2 - 3n + 5\right) = 3$, où $n$ est un entier naturel, admet au moins une solution.
+\begin{answers}
+\bad{Vrai}
+\good{Faux}
+\end{answers}
+\begin{explanations}
+On a $n\left(2n^2 - 3n + 5\right) = 3$, où $n$ est un entier naturel ; donc $n\neq 0$ et $n$ divise 3, donc $n=1$ ou $n=3$.
+\begin{itemize}
+\item Si $n=1$, on a $n\left(2n^2 - 3n + 5\right) = 1\left ( 2-3+5\right )=4\neq 3$.
+\item Si $n=3$, on a $n\left(2n^2 - 3n + 5\right) = 3\left ( 18-9+5\right )=42\neq 3$.
+\end{itemize}
+L'équation n'a pas de solution.
+
+L'affirmation est donc fausse.
 \end{explanations}
 \end{question}
 }
