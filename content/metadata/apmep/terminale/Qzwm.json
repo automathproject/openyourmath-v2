@@ -1,0 +1,26 @@
+{
+  "uuid": "Qzwm",
+  "source_path": "apmep/terminale/Qzwm.tex",
+  "summary": "L'exercice demande de déterminer si l'affirmation selon laquelle il n'existe aucune valeur réelle t pour laquelle la matrice A au carré est égale à la matrice identité est vraie ou fausse.",
+  "concepts": [
+    "matrice carrée",
+    "matrice identité",
+    "puissance de matrice",
+    "équation matricielle",
+    "discriminant",
+    "équation du second degré"
+  ],
+  "methods": [
+    "calcul de produit matriciel",
+    "résolution d'équation du second degré",
+    "analyse du discriminant"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "matrice identité",
+    "équation quadratique"
+  ],
+  "content_hash": "ac5e6f972a61337c8f7ad735d8cd969abc9601569a6f68e5d3d4253c7e13a113",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:07:33.740Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "JLJs",
+  "source_path": "apmep/terminale/JLJs.tex",
+  "summary": "L'exercice demande de déterminer si les points M_n, O et M_{n+3} sont alignés pour une suite de nombres complexes définie par z_n = (1 - i√3)^n. Le contexte géométrique porte sur l'alignement de points dans le plan complexe.",
+  "concepts": [
+    "nombres complexes",
+    "forme polaire",
+    "argument d'un nombre complexe",
+    "alignement de points dans le plan complexe",
+    "module d'un nombre complexe",
+    "propriétés des puissances de nombres complexes"
+  ],
+  "methods": [
+    "calcul de l'argument",
+    "simplification d'expression complexe",
+    "utilisation des propriétés des angles"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "points d'affixe complexe",
+    "vecteurs dans le plan complexe"
+  ],
+  "content_hash": "360fe721baffc99a66ae240927582515025467913451581fc917408918442f5d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:09:42.489Z"
+}

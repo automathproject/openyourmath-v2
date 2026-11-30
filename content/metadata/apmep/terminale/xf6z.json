@@ -1,0 +1,23 @@
+{
+  "uuid": "xf6z",
+  "source_path": "apmep/terminale/xf6z.tex",
+  "summary": "L'exercice demande de déterminer si la somme des modules des puissances successives d'un nombre complexe donné est égale à une expression donnée. Le contexte utilise un nombre complexe en forme exponentielle et des points dans le plan complexe.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "forme exponentielle d'un nombre complexe",
+    "suite géométrique",
+    "somme des termes d'une suite géométrique"
+  ],
+  "methods": [
+    "calcul du module d'un nombre complexe",
+    "somme des termes d'une suite géométrique"
+  ],
+  "objects": [
+    "nombre complexe",
+    "suite géométrique",
+    "module d'un nombre complexe"
+  ],
+  "content_hash": "4709102b676be15ace40a7ed1637a659e647589c53a309b8f74e4739ee3329e7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:12:52.959Z"
+}

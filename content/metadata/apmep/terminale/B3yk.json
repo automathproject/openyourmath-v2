@@ -1,0 +1,25 @@
+{
+  "uuid": "B3yk",
+  "source_path": "apmep/terminale/B3yk.tex",
+  "summary": "L'exercice demande de vérifier si la forme exponentielle du nombre complexe 1 + e^(2ix) est bien 2cos(x)e^(-ix) pour x dans l'intervalle ]-π/2, π/2[.",
+  "concepts": [
+    "forme exponentielle d'un nombre complexe",
+    "formule d'Euler",
+    "identités trigonométriques",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe"
+  ],
+  "methods": [
+    "développement trigonométrique",
+    "factorisation",
+    "comparaison de modules et arguments"
+  ],
+  "objects": [
+    "nombre complexe",
+    "forme exponentielle",
+    "forme trigonométrique"
+  ],
+  "content_hash": "ccd0472cdb75bca4fc51cacc7ff21e60cb6732acda5df35cd2ae13db7bb2aea2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:09:03.784Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "kUFy",
+  "source_path": "apmep/terminale/kUFy.tex",
+  "summary": "L'exercice demande de vérifier si les solutions de l'équation diophantienne 7x - 12y = 5 sont bien les couples (-1 + 12k, -1 + 7k) pour k entier relatif.",
+  "concepts": [
+    "équation diophantienne",
+    "théorème de Bézout",
+    "théorème de Gauss",
+    "nombres premiers entre eux",
+    "divisibilité dans Z"
+  ],
+  "methods": [
+    "résolution d'équation diophantienne",
+    "utilisation du théorème de Bézout",
+    "utilisation du théorème de Gauss",
+    "manipulation d'équations linéaires"
+  ],
+  "objects": [
+    "équation linéaire à coefficients entiers",
+    "couples d'entiers relatifs",
+    "solution particulière",
+    "solution générale"
+  ],
+  "content_hash": "8ff500f5b321a3cbd631474963d8ed17bb756a659ce1c87f226af71312ae373c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:07:20.368Z"
+}

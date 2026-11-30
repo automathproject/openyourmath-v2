@@ -1,0 +1,25 @@
+{
+  "uuid": "5rDI",
+  "source_path": "apmep/terminale/5rDI.tex",
+  "summary": "L'exercice demande de déterminer si les points O, S et T, définis par leurs affixes complexes, sont alignés dans le plan complexe muni d'un repère orthonormé direct.",
+  "concepts": [
+    "nombre complexe",
+    "affixe d'un point",
+    "alignement de points",
+    "argument d'un nombre complexe",
+    "module d'un nombre complexe"
+  ],
+  "methods": [
+    "calcul de l'affixe d'un point",
+    "calcul du rapport de vecteurs",
+    "détermination de l'alignement par le rapport des affixes"
+  ],
+  "objects": [
+    "nombre complexe",
+    "affixes de points",
+    "vecteurs du plan complexe"
+  ],
+  "content_hash": "ea193032dd6a235f2fb2175580626ff7973960bdd2b006c0296a160d6a10540a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:08:24.739Z"
+}

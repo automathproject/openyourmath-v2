@@ -1,0 +1,24 @@
+{
+  "uuid": "B7Tn",
+  "source_path": "apmep/terminale/B7Tn.tex",
+  "summary": "L'exercice demande de déterminer si un point M d'affixe z, vérifiant la condition |z - i| = |z + 1|, appartient à la droite d'équation y = -x dans le plan complexe muni d'un repère orthonormé direct.",
+  "concepts": [
+    "géométrie dans le plan complexe",
+    "distance entre points",
+    "médiatrice d'un segment",
+    "repère orthonormé direct",
+    "affixe d'un point"
+  ],
+  "methods": [
+    "calcul de distance",
+    "propriété de la médiatrice"
+  ],
+  "objects": [
+    "point M",
+    "nombre complexe z",
+    "droite d'équation y = -x"
+  ],
+  "content_hash": "e72cd20237495a585f74e78a66394366f7c7a6ccb381f394d471fbe5be33eb9d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:09:16.365Z"
+}

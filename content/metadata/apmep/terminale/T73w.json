@@ -1,0 +1,26 @@
+{
+  "uuid": "T73w",
+  "source_path": "apmep/terminale/T73w.tex",
+  "summary": "L'exercice demande de déterminer si l'argument du nombre complexe z^2019, où z = 1 + i√3, est congru à 0 modulo 2π.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "forme exponentielle",
+    "argument d'un nombre complexe",
+    "congruence modulo 2π"
+  ],
+  "methods": [
+    "calcul du module",
+    "passage en forme exponentielle",
+    "calcul de la puissance d'un nombre complexe",
+    "simplification d'un argument"
+  ],
+  "objects": [
+    "nombre complexe z",
+    "puissance z^2019",
+    "argument de z^2019"
+  ],
+  "content_hash": "c83b34ed79d22f30e4e8f5cce1210807d896e8bc268fa275ab9fb70a31935432",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:10:17.810Z"
+}

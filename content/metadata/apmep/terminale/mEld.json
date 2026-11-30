@@ -1,0 +1,25 @@
+{
+  "uuid": "mEld",
+  "source_path": "apmep/terminale/mEld.tex",
+  "summary": "L'exercice demande de déterminer si le triangle OAB, formé par l'origine O et les points A et B dont les affixes sont les solutions d'une équation du second degré à coefficients complexes, est équilatéral.",
+  "concepts": [
+    "équation du second degré dans ℂ",
+    "racines complexes conjuguées",
+    "module d'un nombre complexe",
+    "triangle équilatéral"
+  ],
+  "methods": [
+    "calcul du discriminant",
+    "résolution d'équation du second degré",
+    "calcul de distance entre points du plan complexe"
+  ],
+  "objects": [
+    "équation du second degré",
+    "nombres complexes conjugués",
+    "points du plan complexe",
+    "triangle"
+  ],
+  "content_hash": "c61fb47cf59c6cd2fd82013aa44eb016f626a014a9a4688c155672004f7611d5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-11-30T08:12:04.628Z"
+}
