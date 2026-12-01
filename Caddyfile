@@ -5,9 +5,10 @@ openyourmath.org, www.openyourmath.org {
     reverse_proxy app:3000
 }
 
-# Atelier d'annotation de recherche.mathalea (coopmaths), déployé à part dans
-# ~/atelier-annotation sur le même VPS : son conteneur rejoint le réseau
-# openyourmath-v2_default sous le nom "atelier-annotation".
+# Sous-projet MathALÉA, hébergé ici sans faire partie d'openyourmath :
+# l'atelier d'annotation du dépôt coopmaths/recherche.mathalea, déployé à part
+# dans ~/mathalea-atelier sur le même VPS. Son conteneur rejoint le réseau
+# openyourmath-v2_default sous le nom "mathalea-atelier".
 atelier.openyourmath.org {
-    reverse_proxy atelier-annotation:3100
+    reverse_proxy mathalea-atelier:3100
 }
