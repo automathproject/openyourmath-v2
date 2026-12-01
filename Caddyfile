@@ -4,3 +4,10 @@ openyourmath.org, www.openyourmath.org {
     # Fait un reverse proxy vers le service Docker nommé "app" sur le port 3000
     reverse_proxy app:3000
 }
+
+# Atelier d'annotation de recherche.mathalea (coopmaths), déployé à part dans
+# ~/atelier-annotation sur le même VPS : son conteneur rejoint le réseau
+# openyourmath-v2_default sous le nom "atelier-annotation".
+atelier.openyourmath.org {
+    reverse_proxy atelier-annotation:3100
+}
