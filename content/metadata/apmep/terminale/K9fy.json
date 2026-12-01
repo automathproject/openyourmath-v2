@@ -1,0 +1,26 @@
+{
+  "uuid": "K9fy",
+  "source_path": "apmep/terminale/K9fy.tex",
+  "summary": "L'exercice demande de déterminer si les trois solutions complexes de l'équation z³ - 3z² + 3z = 0 forment un triangle équilatéral dans le plan complexe.",
+  "concepts": [
+    "équation du second degré à coefficients complexes",
+    "racines complexes conjuguées",
+    "module d'un nombre complexe",
+    "géométrie dans le plan complexe",
+    "triangle équilatéral"
+  ],
+  "methods": [
+    "factorisation",
+    "calcul du discriminant",
+    "calcul de module",
+    "calcul de distance entre points"
+  ],
+  "objects": [
+    "équation polynomiale de degré 3",
+    "nombre complexe",
+    "points du plan complexe"
+  ],
+  "content_hash": "7567889bdc0483cc3809ae057f9e32d2c14e76007ee14f5fb245662018f1655b",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:04.834Z"
+}

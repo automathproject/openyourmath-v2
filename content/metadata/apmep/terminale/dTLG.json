@@ -1,0 +1,32 @@
+{
+  "uuid": "dTLG",
+  "source_path": "apmep/terminale/dTLG.tex",
+  "summary": "L'exercice modélise un jeu utilisant un dé et trois pièces. Il demande d'analyser un algorithme simulant les lancers de dé et les retournements de pièces, puis d'étudier les probabilités des configurations possibles des pièces après n lancers. L'exercice aborde la construction d'une matrice de transition et son utilisation pour calculer des probabilités.",
+  "concepts": [
+    "probabilité conditionnelle",
+    "chaîne de Markov",
+    "matrice de transition",
+    "système d'équations linéaires",
+    "loi binomiale",
+    "probabilité totale",
+    "matrice stochastique",
+    "puissance de matrice"
+  ],
+  "methods": [
+    "calcul matriciel",
+    "résolution de système linéaire",
+    "calcul de probabilités conditionnelles",
+    "utilisation de la formule de récurrence",
+    "diagonalisation de matrice"
+  ],
+  "objects": [
+    "matrice ligne",
+    "matrice carrée",
+    "probabilité",
+    "variable aléatoire",
+    "arbre pondéré"
+  ],
+  "content_hash": "818ea47c616c74a942f1636f0880b086bf026609d474e45fea041cc7cd25a891",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:31.407Z"
+}

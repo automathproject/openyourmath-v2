@@ -1,0 +1,31 @@
+{
+  "uuid": "2GeK",
+  "source_path": "apmep/terminale/2GeK.tex",
+  "summary": "L'exercice demande de déterminer une condition nécessaire et suffisante sur les coefficients d'une droite rationnelle pour qu'elle admette au moins un point à coordonnées entières. Il explore les propriétés arithmétiques des équations de droites et utilise des théorèmes fondamentaux comme ceux de Bézout et Gauss.",
+  "concepts": [
+    "théorème de Bézout",
+    "théorème de Gauss",
+    "pgcd",
+    "ppcm",
+    "divisibilité dans Z",
+    "équations diophantiennes",
+    "algorithme d'Euclide"
+  ],
+  "methods": [
+    "manipulation d'équations linéaires",
+    "utilisation de la divisibilité",
+    "application du théorème de Bézout",
+    "application du théorème de Gauss",
+    "recherche de solutions entières"
+  ],
+  "objects": [
+    "droite rationnelle",
+    "coordonnées entières",
+    "équation de droite",
+    "entiers relatifs",
+    "coefficients irréductibles"
+  ],
+  "content_hash": "6edb82029f261385030108926a81c270ef21dee069c6da051d0c23bc70fed515",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:26.169Z"
+}

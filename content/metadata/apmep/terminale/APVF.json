@@ -1,31 +1,34 @@
 {
   "uuid": "APVF",
   "source_path": "apmep/terminale/APVF.tex",
-  "summary": "L'exercice demande de calculer les premiers termes de deux suites définies par récurrence, de déterminer la puissance d'une matrice donnée, de vérifier une relation matricielle, et d'étudier la diagonalisation d'une matrice via une matrice de passage. Il mobilise des suites et des matrices.",
+  "summary": "L'exercice étudie une matrice M et deux suites entières (aₙ) et (bₙ) définies par récurrence. Il demande de calculer les premiers termes des suites, de déterminer M² et de montrer une relation entre M², M et la matrice identité. Ensuite, il introduit une matrice A et une suite de matrices Xₙ, et explore les propriétés de diagonalisation de A via une matrice P.",
   "concepts": [
     "matrice",
+    "suite récurrente",
     "puissance de matrice",
-    "relation de récurrence",
+    "matrice identité",
     "diagonalisation",
-    "matrice inversible",
-    "matrice de passage",
-    "récurrence"
+    "inversibilité de matrice",
+    "relation de récurrence",
+    "matrice diagonale",
+    "principe de récurrence"
   ],
   "methods": [
-    "calcul de puissance matricielle",
+    "calcul matriciel",
     "vérification de relation matricielle",
     "diagonalisation",
-    "calcul d'inverse de matrice",
-    "récurrence"
+    "calcul de déterminant",
+    "récurrence",
+    "multiplication de matrices"
   ],
   "objects": [
-    "matrice carrée",
-    "suite récurrente",
+    "matrice 3x3",
+    "matrice 2x2",
+    "suite numérique",
     "matrice identité",
-    "matrice diagonale",
-    "matrice de passage"
+    "matrice diagonale"
   ],
-  "content_hash": "a66845c626c2d5400101a806e96af313b3842e0388573246322afb27dcc0a8cf",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:49:50.449Z"
+  "content_hash": "784ef87b7fbd64a988058e6ba8f21fe1ab644fac24bb0e3024e579b28efe6bb4",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:21.720Z"
 }

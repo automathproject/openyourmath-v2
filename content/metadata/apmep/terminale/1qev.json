@@ -1,0 +1,28 @@
+{
+  "uuid": "1qev",
+  "source_path": "apmep/terminale/1qev.tex",
+  "summary": "L'exercice étudie une suite de nombres complexes définie par une relation de récurrence. Il demande de calculer les premiers termes pour des valeurs initiales spécifiques, de conjecturer une propriété périodique et de prouver cette conjecture par récurrence. Une question explore aussi les cas où la suite est constante.",
+  "concepts": [
+    "suite récurrente",
+    "nombre complexe",
+    "périodicité",
+    "récurrence",
+    "équation du second degré",
+    "racines complexes"
+  ],
+  "methods": [
+    "calcul itératif",
+    "récurrence",
+    "factorisation",
+    "résolution d'équation quadratique"
+  ],
+  "objects": [
+    "suite complexe",
+    "relation de récurrence",
+    "termes de la suite",
+    "valeurs initiales"
+  ],
+  "content_hash": "1a7e673cc6e619efd2f71791a45caa91c725c850456f2c6f49c13b582bb0ba8e",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:49.757Z"
+}

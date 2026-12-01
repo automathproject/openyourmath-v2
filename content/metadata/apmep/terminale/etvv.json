@@ -1,0 +1,32 @@
+{
+  "uuid": "etvv",
+  "source_path": "apmep/terminale/etvv.tex",
+  "summary": "L'exercice propose cinq propositions vraies ou fausses portant sur des concepts d'arithmétique, de matrices, de suites et de probabilités. Il demande d'évaluer la validité de chaque affirmation en utilisant des propriétés algébriques, des calculs matriciels et des raisonnements sur les probabilités.",
+  "concepts": [
+    "divisibilité dans Z",
+    "chiffre des unités",
+    "convergence de suite",
+    "théorème des gendarmes",
+    "matrices carrées",
+    "commutativité de la multiplication matricielle",
+    "probabilité conditionnelle",
+    "formule des probabilités totales"
+  ],
+  "methods": [
+    "analyse des cas par le chiffre des unités",
+    "encadrement de suite",
+    "calcul matriciel",
+    "résolution d'équation linéaire",
+    "utilisation de la formule des probabilités totales"
+  ],
+  "objects": [
+    "suite numérique",
+    "matrice 2x2",
+    "probabilité conditionnelle",
+    "état initial",
+    "chiffre des unités d'un entier"
+  ],
+  "content_hash": "8d21bc3866a5b243ea922d56fb4247f139b4f77aceb054f1b4ff50d2c1256d22",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:06:12.902Z"
+}

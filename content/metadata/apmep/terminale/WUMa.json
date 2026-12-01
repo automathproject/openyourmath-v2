@@ -1,0 +1,33 @@
+{
+  "uuid": "WUMa",
+  "source_path": "apmep/terminale/WUMa.tex",
+  "summary": "L'exercice modélise une spirale de nautile dans le plan complexe à l'aide de points définis par des nombres complexes. Il demande de calculer des aires de triangles formés par ces points et d'étudier la convergence d'une suite d'aires totales.",
+  "concepts": [
+    "nombres complexes",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "forme algébrique",
+    "aire d'un triangle",
+    "suite numérique",
+    "convergence de suite",
+    "limite de suite"
+  ],
+  "methods": [
+    "calcul de module",
+    "calcul d'argument",
+    "calcul d'aire par formule trigonométrique",
+    "calcul de hauteur dans un triangle",
+    "somme de Riemann",
+    "approximation d'intégrale"
+  ],
+  "objects": [
+    "nombre complexe",
+    "point du plan complexe",
+    "triangle",
+    "suite d'aires",
+    "spirale logarithmique"
+  ],
+  "content_hash": "5d3c61b38145e436bbedcd9a143cb954c822d03ff8abb270632d2a21a198e704",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:22.966Z"
+}

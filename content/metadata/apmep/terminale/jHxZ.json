@@ -1,0 +1,31 @@
+{
+  "uuid": "jHxZ",
+  "source_path": "apmep/terminale/jHxZ.tex",
+  "summary": "L'exercice étudie une transformation complexe f(z) = z + 1/z appliquée à des nombres complexes z non nuls. Il demande de déterminer la forme exponentielle d'un nombre complexe donné, de résoudre une équation complexe, et de caractériser géométriquement l'ensemble des points M d'affixe z pour lesquels f(z) est réel.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "forme exponentielle",
+    "conjugué d'un nombre complexe",
+    "équation du second degré",
+    "partie réelle et imaginaire",
+    "géométrie dans le plan complexe"
+  ],
+  "methods": [
+    "calcul du module",
+    "passage en forme exponentielle",
+    "résolution d'équation du second degré",
+    "utilisation de la conjugaison",
+    "analyse de la partie imaginaire"
+  ],
+  "objects": [
+    "nombre complexe z",
+    "transformation f(z) = z + 1/z",
+    "cercle unité",
+    "axe des abscisses",
+    "point d'affixe a"
+  ],
+  "content_hash": "de6a9f51284d43ecc2541acfc2bf46e6099ed497a7a6723a0a17c240fd1f9e6f",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:48.863Z"
+}

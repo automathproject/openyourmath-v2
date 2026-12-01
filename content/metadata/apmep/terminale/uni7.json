@@ -1,0 +1,26 @@
+{
+  "uuid": "uni7",
+  "source_path": "apmep/terminale/uni7.tex",
+  "summary": "L'exercice propose trois affirmations vraies ou fausses concernant les solutions d'un système de congruences modulo 5 et modulo 4. Il s'agit de déterminer si un entier relatif n solution du système vérifie certaines propriétés arithmétiques.",
+  "concepts": [
+    "congruences",
+    "théorème des restes chinois",
+    "théorème de Gauss",
+    "divisibilité",
+    "nombres premiers entre eux",
+    "système de congruences"
+  ],
+  "methods": [
+    "calcul de congruences",
+    "utilisation du théorème de Gauss",
+    "résolution de systèmes de congruences"
+  ],
+  "objects": [
+    "entier relatif",
+    "système de congruences",
+    "solution d'un système"
+  ],
+  "content_hash": "19308b58ef6f3616cd1e2048f562a9634c6b5fedb58201aace1bec66a020560e",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:09.396Z"
+}

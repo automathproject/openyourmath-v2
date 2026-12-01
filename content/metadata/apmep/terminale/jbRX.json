@@ -1,0 +1,32 @@
+{
+  "uuid": "jbRX",
+  "source_path": "apmep/terminale/jbRX.tex",
+  "summary": "L'exercice porte sur les nombres de Mersenne de la forme 2^n - 1 et leur divisibilité. Il demande de prouver des propriétés arithmétiques, de corriger des affirmations erronées sur la divisibilité, et d'analyser un algorithme qui teste la primalité de ces nombres.",
+  "concepts": [
+    "divisibilité dans Z",
+    "théorème de Gauss",
+    "nombres premiers",
+    "arithmétique modulaire",
+    "division euclidienne",
+    "nombres de Mersenne",
+    "PGCD",
+    "congruences"
+  ],
+  "methods": [
+    "preuve par contradiction",
+    "calcul de congruences",
+    "test de primalité",
+    "algorithme de recherche de diviseurs",
+    "calcul de somme géométrique"
+  ],
+  "objects": [
+    "nombre de Mersenne",
+    "entiers naturels",
+    "diviseurs",
+    "somme géométrique",
+    "algorithme de test de primalité"
+  ],
+  "content_hash": "4edfdcd0af49c7a87c121435c44d7623e97940cfccb3ec8fcbb459ed9d5bdc6e",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:06:16.268Z"
+}

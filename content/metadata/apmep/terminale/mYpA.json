@@ -1,0 +1,32 @@
+{
+  "uuid": "mYpA",
+  "source_path": "apmep/terminale/mYpA.tex",
+  "summary": "L'exercice traite d'une équation diophantienne linéaire et d'un système de codage de lettres basé sur des opérations arithmétiques modulo 26. Il demande de trouver des solutions entières, de déterminer l'ensemble des solutions, et d'appliquer ces concepts à un problème de cryptage.",
+  "concepts": [
+    "théorème de Bézout",
+    "théorème de Gauss",
+    "division euclidienne",
+    "congruences",
+    "arithmétique modulaire",
+    "équation diophantienne",
+    "pgcd",
+    "nombres premiers entre eux"
+  ],
+  "methods": [
+    "recherche de solutions particulières",
+    "utilisation de la relation de Bézout",
+    "résolution d'équations modulo",
+    "calcul de restes",
+    "application de la division euclidienne"
+  ],
+  "objects": [
+    "équation diophantienne",
+    "couple solution",
+    "fonction de codage",
+    "reste de division",
+    "entiers relatifs"
+  ],
+  "content_hash": "61889ae8c05e508d1fc0452e7461aed3377f2ecfee2adea628c770c8e7faf2d2",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:06:52.062Z"
+}

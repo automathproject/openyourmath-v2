@@ -1,0 +1,34 @@
+{
+  "uuid": "lkSI",
+  "source_path": "apmep/terminale/lkSI.tex",
+  "summary": "L'exercice étudie le chiffrement de Hill, une méthode de cryptage utilisant une matrice 2x2 à coefficients entiers entre 0 et 25, avec un déterminant premier avec 26. Il aborde la résolution d'une équation diophantienne, la démonstration de propriétés arithmétiques, et l'application du chiffrement/déchiffrement sur des mots codés par des matrices colonnes.",
+  "concepts": [
+    "théorème de Bézout",
+    "théorème de Gauss",
+    "divisibilité dans Z",
+    "congruences",
+    "inversibilité de matrice",
+    "équation diophantienne",
+    "pgcd",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "résolution d'équation diophantienne",
+    "calcul de déterminant",
+    "inversion de matrice",
+    "calcul de congruences",
+    "multiplication de matrices",
+    "division euclidienne"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "matrice colonne",
+    "équation linéaire",
+    "couple d'entiers",
+    "mot codé",
+    "tableau de correspondance"
+  ],
+  "content_hash": "22ae0e820000b15e77f607cf52c2d4cc3270b9c3ef7c2ffb7450990a2a3eeed5",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:06:44.182Z"
+}

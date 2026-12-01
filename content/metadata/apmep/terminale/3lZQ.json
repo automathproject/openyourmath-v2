@@ -1,0 +1,33 @@
+{
+  "uuid": "3lZQ",
+  "source_path": "apmep/terminale/3lZQ.tex",
+  "summary": "L'exercice demande de résoudre une équation diophantienne linéaire dans ℤ, puis d'étudier une marche aléatoire sur un graphe à trois sommets modélisée par une matrice de transition. Il s'agit de déterminer les solutions entières de l'équation, d'analyser les probabilités de position du pion après n étapes, et de calculer les limites de ces probabilités.",
+  "concepts": [
+    "équation diophantienne",
+    "théorème de Gauss",
+    "divisibilité dans ℤ",
+    "système d'équations linéaires",
+    "matrice de transition",
+    "marche aléatoire",
+    "diagonalisation de matrice",
+    "limite de suite"
+  ],
+  "methods": [
+    "résolution d'équation diophantienne",
+    "théorème de Gauss",
+    "calcul matriciel",
+    "diagonalisation",
+    "calcul de limites de suites",
+    "modélisation par graphe probabiliste"
+  ],
+  "objects": [
+    "équation linéaire à coefficients entiers",
+    "matrice 3x3",
+    "suite de probabilités",
+    "matrice diagonale",
+    "vecteur ligne de probabilités"
+  ],
+  "content_hash": "7e662372cf91777655569c17f391a4ba7e728654454e32d2ef35ac8ce034d8af",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:35.085Z"
+}

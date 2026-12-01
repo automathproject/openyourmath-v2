@@ -1,0 +1,33 @@
+{
+  "uuid": "rIIP",
+  "source_path": "apmep/terminale/rIIP.tex",
+  "summary": "L'exercice propose deux parties indépendantes. La première porte sur un algorithme calculant le PGCD de deux entiers naturels via la division euclidienne, avec des questions sur sa modification pour tester la primalité. La seconde partie concerne un codage affine de lettres de l'alphabet modulo 26, avec des questions sur le décodage, la démonstration de propriétés arithmétiques et la détermination de paramètres de codage.",
+  "concepts": [
+    "division euclidienne",
+    "algorithme d'Euclide",
+    "PGCD",
+    "théorème de Bézout",
+    "arithmétique modulaire",
+    "codage affine",
+    "inverses modulaires",
+    "équations diophantiennes"
+  ],
+  "methods": [
+    "algorithme des restes successifs",
+    "modification de condition de sortie",
+    "calcul de congruences",
+    "résolution d'équations linéaires modulo n",
+    "inversion d'un codage affine"
+  ],
+  "objects": [
+    "entiers naturels",
+    "restes de division",
+    "PGCD",
+    "congruences modulo 26",
+    "système de codage affine",
+    "équation de Bézout"
+  ],
+  "content_hash": "671454ece69ab9e7de1be71589c6bf3c867e0f16656a890a4f108cc7bd437c03",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:06.153Z"
+}

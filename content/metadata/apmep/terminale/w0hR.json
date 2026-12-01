@@ -1,0 +1,33 @@
+{
+  "uuid": "w0hR",
+  "source_path": "apmep/terminale/w0hR.tex",
+  "summary": "L'exercice étudie une suite de points dans le plan définie par une relation de récurrence linéaire. Il demande de déterminer les coordonnées des premiers points, de compléter un algorithme de construction, et d'analyser les propriétés géométriques de la suite, notamment sa localisation sur un cercle.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "rotation dans le plan complexe",
+    "suite récurrente",
+    "matrice de rotation",
+    "géométrie analytique",
+    "trigonométrie"
+  ],
+  "methods": [
+    "récurrence",
+    "calcul matriciel",
+    "identification de rotation",
+    "calcul de module",
+    "détermination d'argument",
+    "construction géométrique de points"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "points dans le plan",
+    "matrice de transformation",
+    "algorithme de construction",
+    "cercle de rayon 5"
+  ],
+  "content_hash": "f547777c992c56adeb8dffd1170312c2eec34b6a21ec21f58422734db1b4cc9a",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:09:13.844Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "Ldj7",
+  "source_path": "apmep/terminale/Ldj7.tex",
+  "summary": "L'exercice modélise un processus de tirage successif entre deux urnes contenant des boules de couleurs différentes. Il demande d'étudier les probabilités conditionnelles, la relation de récurrence entre les états successifs, et la limite des probabilités lorsque le nombre de tirages tend vers l'infini.",
+  "concepts": [
+    "matrice stochastique",
+    "probabilité conditionnelle",
+    "chaîne de Markov",
+    "diagonalisation de matrice",
+    "récurrence",
+    "limite de suite",
+    "partition de l'univers"
+  ],
+  "methods": [
+    "calcul de probabilités conditionnelles",
+    "récurrence mathématique",
+    "diagonalisation",
+    "calcul matriciel",
+    "limite de suites numériques"
+  ],
+  "objects": [
+    "matrice de transition",
+    "variable aléatoire discrète",
+    "suite de matrices",
+    "probabilité de transition",
+    "états d'une chaîne de Markov"
+  ],
+  "content_hash": "f5a5bbc9f7ed9f81fa1b5288a21e2f9e83114139b71ec06ad6e0fba72c30cfd4",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:25.551Z"
+}

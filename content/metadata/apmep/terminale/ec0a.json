@@ -1,0 +1,30 @@
+{
+  "uuid": "ec0a",
+  "source_path": "apmep/terminale/ec0a.tex",
+  "summary": "L'exercice modélise la croissance d'une colonie de fourmis à l'aide d'une suite récurrente linéaire d'ordre 2. Il demande de démontrer des propriétés sur cette suite et d'utiliser des matrices pour exprimer et résoudre la relation de récurrence.",
+  "concepts": [
+    "relation de récurrence linéaire",
+    "matrice de passage",
+    "diagonalisation de matrice",
+    "inversibilité de matrice",
+    "principe de récurrence",
+    "limite de suite"
+  ],
+  "methods": [
+    "résolution de système matriciel",
+    "calcul d'inverse de matrice",
+    "diagonalisation",
+    "récurrence",
+    "calcul de puissance de matrice"
+  ],
+  "objects": [
+    "suite récurrente",
+    "matrice carrée",
+    "matrice diagonale",
+    "matrice inversible",
+    "système linéaire"
+  ],
+  "content_hash": "076cbb5d3b0415b42f0a1ec8d7b13492403603f1e991d7e22de4b9dc3c2e1425",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:34.625Z"
+}

@@ -1,30 +1,30 @@
 {
   "uuid": "zWUt",
   "source_path": "apmep/terminale/zWUt.tex",
-  "summary": "L'exercice demande de déterminer les valeurs réelles x et y > 1 telles que, dans le plan complexe, la distance OC soit égale au produit des distances OA et OB, et que la somme des angles entre les vecteurs OB et OC avec l'axe u soit égale à l'angle entre OA et u. On doit ensuite compléter un algorithme pour trouver les couples (x, y) entiers vérifiant ces conditions.",
+  "summary": "L'exercice demande de déterminer les valeurs réelles x et y > 1 telles que, dans le plan complexe, la distance OC soit égale au produit des distances OA et OB, et que la somme des angles entre les vecteurs OB et OC avec l'axe u soit égale à l'angle entre OA et u. Il faut ensuite compléter un algorithme pour trouver les couples (x, y) entiers vérifiant ces conditions.",
   "concepts": [
+    "nombres complexes",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "relation trigonométrique dans le plan complexe",
-    "équation complexe",
+    "équation trigonométrique",
     "fonction polynomiale",
-    "fonction rationnelle"
+    "équation différentielle"
   ],
   "methods": [
     "calcul de module",
     "calcul d'argument",
-    "manipulation d'équations complexes",
     "résolution d'équation polynomiale",
     "analyse de fonction",
     "comparaison de fonctions"
   ],
   "objects": [
-    "nombres complexes",
-    "vecteurs dans le plan complexe",
-    "angles orientés",
-    "fonctions réelles"
+    "nombre complexe",
+    "point du plan complexe",
+    "vecteur du plan complexe",
+    "fonction réelle",
+    "équation algébrique"
   ],
-  "content_hash": "ff3bf0bda04ef1680cc53cec0c886e75472040ae5eef06e2d438ecf2687a0baa",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T22:05:25.137Z"
+  "content_hash": "6d2e0cc0ed1e1b1fe66a4d042e2509aa44969bbd48c50e419f59a99aa9264009",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:09:17.382Z"
 }

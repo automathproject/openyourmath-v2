@@ -1,0 +1,32 @@
+{
+  "uuid": "Nr4W",
+  "source_path": "apmep/terminale/Nr4W.tex",
+  "summary": "L'exercice demande de déterminer la matrice carrée M², de vérifier une relation entre M³, M², M et la matrice identité I, puis d'utiliser ces résultats pour résoudre un problème d'interpolation polynomiale passant par trois points donnés. Il s'agit de trouver des coefficients entiers a, b, c d'une parabole y = ax² + bx + c passant par des points A, B, C, et d'étudier les conditions d'alignement de ces points.",
+  "concepts": [
+    "matrice carrée",
+    "inversibilité d'une matrice",
+    "calcul matriciel",
+    "interpolation polynomiale",
+    "arithmétique modulaire",
+    "système d'équations linéaires",
+    "alignement de points"
+  ],
+  "methods": [
+    "calcul de puissance de matrice",
+    "vérification d'identité matricielle",
+    "résolution de système linéaire",
+    "manipulation d'équations modulaires",
+    "calcul de déterminant",
+    "utilisation de la réciproque d'une matrice"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "système d'équations",
+    "parabole",
+    "points du plan",
+    "matrice identité"
+  ],
+  "content_hash": "cdfc83b3aece8abcc4bd36cc67744f4493ddb81ae79bbe2f0c3552f45a8316a3",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:06:09.438Z"
+}

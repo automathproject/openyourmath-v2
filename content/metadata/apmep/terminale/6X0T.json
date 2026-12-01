@@ -1,0 +1,32 @@
+{
+  "uuid": "6X0T",
+  "source_path": "apmep/terminale/6X0T.tex",
+  "summary": "L'exercice demande de déterminer les couples d'entiers (a, b) tels que le déterminant d'une matrice 2x2 soit égal à 3, puis d'utiliser cette matrice pour coder et décoder des mots à l'aide d'une transformation linéaire et d'une réduction modulo 26.",
+  "concepts": [
+    "déterminant d'une matrice",
+    "inverse d'une matrice",
+    "théorème de Gauss",
+    "division euclidienne",
+    "arithmétique modulaire",
+    "système d'équations linéaires",
+    "congruences"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "vérification d'inverse",
+    "résolution d'équation diophantienne",
+    "réduction modulo",
+    "calcul de congruences",
+    "transformation matricielle"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "couple d'entiers",
+    "système de congruences",
+    "mot codé",
+    "matrice inverse"
+  ],
+  "content_hash": "047ccecf63b37f4a92dcfd164ff38a1a2675bd3eb3723f3618723ae433f2a765",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:50.808Z"
+}

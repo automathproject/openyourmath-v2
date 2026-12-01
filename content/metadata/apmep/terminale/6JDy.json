@@ -1,28 +1,31 @@
 {
   "uuid": "6JDy",
   "source_path": "apmep/terminale/6JDy.tex",
-  "summary": "L'exercice demande d'étudier les nombres de Fermat, définis par $F_n = 2^{2^n} + 1$, en calculant les premiers termes, en testant la conjecture de Fermat sur leur primalité, et en prouvant que deux nombres de Fermat distincts sont premiers entre eux.",
+  "summary": "L'exercice étudie les nombres de Fermat définis par $F_n = 2^{2^n} + 1$. Il demande d'abord de calculer les premiers termes de cette suite et d'analyser la conjecture de Fermat selon laquelle tous les nombres de Fermat sont premiers. Ensuite, il s'agit de démontrer que deux nombres de Fermat distincts sont toujours premiers entre eux en utilisant des propriétés arithmétiques et une récurrence.",
   "concepts": [
     "nombres de Fermat",
-    "primalité",
+    "nombres premiers",
+    "premiers entre eux",
     "théorème de Bézout",
-    "plus grand commun diviseur",
     "récurrence",
-    "arithmétique dans Z"
+    "division euclidienne",
+    "PGCD"
   ],
   "methods": [
-    "calcul de puissances",
-    "algorithme de recherche de diviseurs",
-    "démonstration par récurrence",
+    "calcul de PGCD",
+    "récurrence",
+    "développement algébrique",
+    "division euclidienne",
     "utilisation du théorème de Bézout"
   ],
   "objects": [
-    "nombres de Fermat",
+    "suite de nombres de Fermat",
     "produit de nombres de Fermat",
-    "diviseurs",
-    "PGCD"
+    "diviseur",
+    "PGCD",
+    "entiers naturels"
   ],
-  "content_hash": "8723439140b4bccd39f80222391ac7ca29a6632075681ce4be3bfafd8247e560",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:41:30.067Z"
+  "content_hash": "ba14cbb6292163e730e7b8f40f0b8e221078eb38f1a649982124220a7d36ad66",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:46.989Z"
 }

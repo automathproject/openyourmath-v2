@@ -1,0 +1,33 @@
+{
+  "uuid": "nIcw",
+  "source_path": "apmep/terminale/nIcw.tex",
+  "summary": "L'exercice demande de déterminer des nombres triangulaires qui sont également des carrés parfaits, en utilisant des équations diophantiennes et des propriétés arithmétiques. Il explore le lien entre ces nombres et une équation de la forme x² - 8y² = 1, ainsi que des suites définies par des matrices.",
+  "concepts": [
+    "nombre triangulaire",
+    "carré parfait",
+    "équation diophantienne",
+    "pgcd",
+    "premiers entre eux",
+    "matrice inverse",
+    "récurrence",
+    "déterminant"
+  ],
+  "methods": [
+    "algorithme d'Euclide",
+    "calcul de déterminant",
+    "inversion de matrice",
+    "développement algébrique",
+    "récurrence forte",
+    "résolution d'équation quadratique"
+  ],
+  "objects": [
+    "nombre triangulaire",
+    "équation diophantienne",
+    "matrice 2x2",
+    "suite récurrente",
+    "couple d'entiers"
+  ],
+  "content_hash": "6d5b71cfb1dd52c5dff266cabe2f91b60539b70d307de5c346d52c93893484a8",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:06:55.714Z"
+}

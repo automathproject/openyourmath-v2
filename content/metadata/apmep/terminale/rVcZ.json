@@ -1,0 +1,30 @@
+{
+  "uuid": "rVcZ",
+  "source_path": "apmep/terminale/rVcZ.tex",
+  "summary": "L'exercice demande de déterminer l'écriture exponentielle d'un nombre complexe donné, puis d'exprimer un produit de ce nombre complexe avec un exponentiel sous forme algébrique et exponentielle. Enfin, il s'agit de déduire une identité trigonométrique à partir de ces résultats.",
+  "concepts": [
+    "nombre complexe",
+    "forme exponentielle",
+    "forme algébrique",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "identité trigonométrique",
+    "formule d'addition"
+  ],
+  "methods": [
+    "calcul du module",
+    "détermination de l'argument",
+    "développement d'un produit de nombres complexes",
+    "identification des parties réelles et imaginaires",
+    "utilisation de la formule de cosinus d'une différence"
+  ],
+  "objects": [
+    "nombre complexe 1 - i",
+    "exponentiel complexe e^(iθ)",
+    "produit de nombres complexes",
+    "identité trigonométrique"
+  ],
+  "content_hash": "1898cd1f36877ad0b4d5f0d3b74df82640ece25333049023769e453e001a7528",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:09:05.708Z"
+}

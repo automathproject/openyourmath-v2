@@ -1,0 +1,32 @@
+{
+  "uuid": "3XaI",
+  "source_path": "apmep/terminale/3XaI.tex",
+  "summary": "L'exercice porte sur le chiffrement affine de lettres de l'alphabet via une transformation arithmétique modulaire. Il demande de coder/décoder des lettres en utilisant des congruences et des suites récurrentes, avec des applications pratiques comme le déchiffrement de messages.",
+  "concepts": [
+    "chiffrement affine",
+    "division euclidienne",
+    "congruences dans Z",
+    "suites récurrentes linéaires",
+    "arithmétique modulaire",
+    "théorème de Bézout",
+    "inverses modulaires",
+    "récurrence"
+  ],
+  "methods": [
+    "calcul de reste dans la division euclidienne",
+    "résolution d'équations de congruence",
+    "démonstration par récurrence",
+    "utilisation de la formule explicite d'une suite récurrente",
+    "application itérée de fonctions"
+  ],
+  "objects": [
+    "chiffrement affine",
+    "suite récurrente linéaire",
+    "congruence modulaire",
+    "lettre codée",
+    "message chiffré"
+  ],
+  "content_hash": "7946f5187a9eb22db8636ab282f5c631933cd1bba8b5d67ee7370fd1d8e417ee",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:30.578Z"
+}

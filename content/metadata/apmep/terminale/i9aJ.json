@@ -1,0 +1,32 @@
+{
+  "uuid": "i9aJ",
+  "source_path": "apmep/terminale/i9aJ.tex",
+  "summary": "L'exercice étudie les nombres complexes dans le plan complexe. Il demande d'exprimer l'affixe d'un point R en fonction d'un nombre complexe z, de construire un point M' à partir de z, et d'analyser le comportement asymptotique d'une suite récurrente de nombres complexes en fonction de sa valeur initiale z₀.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "suite récurrente",
+    "inégalité triangulaire",
+    "théorème des gendarmes",
+    "convergence de suite",
+    "suite géométrique"
+  ],
+  "methods": [
+    "calcul de module",
+    "construction géométrique dans le plan complexe",
+    "récurrence",
+    "majoration de suite",
+    "application de l'inégalité triangulaire"
+  ],
+  "objects": [
+    "nombre complexe z",
+    "point M d'affixe z",
+    "point R d'affixe |z|",
+    "suite (zₙ)",
+    "module |zₙ|"
+  ],
+  "content_hash": "056fb87c92fe5acfc9446e9d7bc0f21509345a1d9c9cea15ce90f6a04b119956",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:45.236Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "nuJr",
+  "source_path": "apmep/terminale/nuJr.tex",
+  "summary": "L'exercice étudie une suite de nombres complexes définie par récurrence et son interprétation géométrique dans le plan complexe. On montre d'abord une relation de récurrence sur une suite auxiliaire, puis on en déduit une expression explicite par récurrence, et enfin on prouve l'alignement de points associés aux termes de la suite.",
+  "concepts": [
+    "suite récurrente",
+    "nombres complexes",
+    "géométrie dans le plan complexe",
+    "colinéarité",
+    "récurrence",
+    "affixe d'un point"
+  ],
+  "methods": [
+    "récurrence",
+    "calcul d'affixe",
+    "colinéarité de vecteurs",
+    "expression explicite d'une suite"
+  ],
+  "objects": [
+    "suite complexe",
+    "vecteurs colinéaires",
+    "points alignés",
+    "affixe",
+    "suite auxiliaire"
+  ],
+  "content_hash": "c1d63665f118663d5041082584ee1f32fde21359735d2bc2bf31f6e8f7145412",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:09:01.187Z"
+}

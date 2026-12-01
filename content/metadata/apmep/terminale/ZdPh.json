@@ -1,0 +1,25 @@
+{
+  "uuid": "ZdPh",
+  "source_path": "apmep/terminale/ZdPh.tex",
+  "summary": "L'exercice demande de déterminer si deux affirmations sur les nombres complexes sont vraies ou fausses. La première concerne l'ensemble des points du plan complexe dont l'affixe vérifie une condition de module égal à 1, et la seconde porte sur la condition pour qu'une expression complexe soit un imaginaire pur.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "conjugué d'un nombre complexe",
+    "géométrie dans le plan complexe",
+    "médiatrice d'un segment",
+    "condition d'imaginaire pur"
+  ],
+  "methods": [
+    "calcul de module",
+    "utilisation des propriétés des conjugués",
+    "géométrie des nombres complexes"
+  ],
+  "objects": [
+    "nombre complexe",
+    "affixe d'un point",
+    "segment dans le plan complexe"
+  ],
+  "content_hash": "82d1ef5284020f8d0f367e372f7d74f0e1e37772e15876db9d2830087415d62e",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:36.985Z"
+}

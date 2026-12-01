@@ -1,0 +1,30 @@
+{
+  "uuid": "Kb14",
+  "source_path": "apmep/terminale/Kb14.tex",
+  "summary": "L'exercice demande de justifier que l'ensemble des points d'affixe z vérifiant |z-2|=1 forme un cercle dans le plan complexe, puis de déterminer le nombre de points d'intersection entre ce cercle et une droite d'équation y=ax en fonction du réel a.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "équation cartésienne d'un cercle",
+    "géométrie dans le plan complexe",
+    "droite affine",
+    "discriminant d'une équation du second degré",
+    "tangente à un cercle"
+  ],
+  "methods": [
+    "calcul du module",
+    "passage en coordonnées cartésiennes",
+    "résolution d'équation du second degré",
+    "analyse du discriminant",
+    "interprétation géométrique"
+  ],
+  "objects": [
+    "cercle dans le plan complexe",
+    "droite affine",
+    "affixe d'un point",
+    "équation cartésienne"
+  ],
+  "content_hash": "7299f401d42053f5fe37a87e8cc987cd0acc8470a502575ac664dd9c89614ae3",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:08.036Z"
+}

@@ -1,0 +1,30 @@
+{
+  "uuid": "f23C",
+  "source_path": "apmep/terminale/f23C.tex",
+  "summary": "L'exercice propose trois questions indépendantes sur des suites définies par récurrence. La première question étudie la nature géométrique d'une suite de réels strictement positifs. La deuxième question examine la validité d'une proposition sur la majoration de suites. La troisième question détermine pour quels entiers naturels la norme d'une suite de nombres complexes devient inférieure ou égale à 10^-20.",
+  "concepts": [
+    "suite géométrique",
+    "fonction logarithme",
+    "majoration de suite",
+    "convergence de suite",
+    "module d'un nombre complexe",
+    "propriétés des suites géométriques"
+  ],
+  "methods": [
+    "calcul de raison d'une suite géométrique",
+    "utilisation des propriétés du logarithme",
+    "calcul de module d'un nombre complexe",
+    "résolution d'inéquation exponentielle",
+    "approximation numérique"
+  ],
+  "objects": [
+    "suite récurrente",
+    "nombre complexe",
+    "module d'une suite",
+    "suite majorée",
+    "suite décroissante"
+  ],
+  "content_hash": "f18e3e25471541d3af939956b2cb5ee28db930d6ecb9bf5924059a373f854867",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:41.587Z"
+}

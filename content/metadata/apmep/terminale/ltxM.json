@@ -1,0 +1,33 @@
+{
+  "uuid": "ltxM",
+  "source_path": "apmep/terminale/ltxM.tex",
+  "summary": "L'exercice étudie les propriétés d'une matrice carrée d'ordre 2 et son lien avec des suites récurrentes. Il demande de vérifier une relation matricielle, d'exprimer des puissances de la matrice, et de déterminer des expressions explicites pour des suites définies par récurrence.",
+  "concepts": [
+    "matrice carrée",
+    "puissance de matrice",
+    "suite récurrente linéaire",
+    "relation de récurrence",
+    "matrice identité",
+    "récurrence forte",
+    "suite géométrique",
+    "détermination explicite de suite"
+  ],
+  "methods": [
+    "calcul matriciel",
+    "récurrence",
+    "détermination explicite de suite",
+    "décomposition en cas géométrique",
+    "utilisation de la relation de récurrence"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "suite (r_n)",
+    "suite (s_n)",
+    "suite (k_n)",
+    "suite (t_n)",
+    "puissance de matrice"
+  ],
+  "content_hash": "162b1e40ec9ff21deb633b5f1fb6ecf152e3d105fcfe1d3f891e0473e70e0cf3",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:43.120Z"
+}

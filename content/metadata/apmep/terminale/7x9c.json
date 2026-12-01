@@ -1,0 +1,31 @@
+{
+  "uuid": "7x9c",
+  "source_path": "apmep/terminale/7x9c.tex",
+  "summary": "Un fumeur modélisé par une chaîne de Markov à deux états (fumer/ne pas fumer) est étudié via des matrices de transition. L'exercice demande de calculer des probabilités, de déterminer des formules de récurrence, de décomposer une matrice et d'étudier la limite d'une suite de matrices.",
+  "concepts": [
+    "chaîne de Markov",
+    "matrice de transition",
+    "probabilité conditionnelle",
+    "récurrence matricielle",
+    "décomposition de matrice",
+    "limite de suite matricielle",
+    "algèbre linéaire"
+  ],
+  "methods": [
+    "calcul de probabilités conditionnelles",
+    "récurrence",
+    "décomposition en matrices idempotentes",
+    "calcul matriciel",
+    "limite de suite"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "suite de matrices",
+    "probabilités de transition",
+    "vecteur d'état",
+    "matrices A et B"
+  ],
+  "content_hash": "d27e4d141cda0e2b4838ad0efc7f58c5ef673be4b90d6de2ff8df7690e473130",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:17.069Z"
+}

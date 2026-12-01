@@ -1,0 +1,33 @@
+{
+  "uuid": "jkDU",
+  "source_path": "apmep/terminale/jkDU.tex",
+  "summary": "L'exercice modélise l'évolution mensuelle du nombre d'internautes débutants et avancés sur un site d'apprentissage de langues à l'aide de suites et de matrices. Il demande de justifier des relations de récurrence, de déterminer des matrices associées, et d'étudier la limite de la fréquentation à long terme.",
+  "concepts": [
+    "système d'équations linéaires",
+    "matrice",
+    "suite récurrente linéaire",
+    "limite de suite",
+    "matrice inversible",
+    "nilpotence",
+    "récurrence",
+    "calcul matriciel"
+  ],
+  "methods": [
+    "résolution de système matriciel",
+    "récurrence",
+    "calcul de puissance de matrice",
+    "inversion de matrice",
+    "détermination de solution stationnaire",
+    "étude de limite de suite"
+  ],
+  "objects": [
+    "suite numérique",
+    "matrice 2x2",
+    "matrice colonne",
+    "solution stationnaire",
+    "puissance de matrice"
+  ],
+  "content_hash": "fad2d441d4f496f668eb687bbaa463478f031c17b59916ded760e9147756cfdf",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:39.300Z"
+}

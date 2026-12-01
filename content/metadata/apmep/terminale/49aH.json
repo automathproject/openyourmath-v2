@@ -1,0 +1,31 @@
+{
+  "uuid": "49aH",
+  "source_path": "apmep/terminale/49aH.tex",
+  "summary": "L'exercice porte sur la fonction S(n) qui associe à un entier naturel n non nul la somme de ses diviseurs positifs. Il explore les propriétés de S(n) selon la forme factorielle de n (produit de deux nombres premiers distincts, puissance d'un nombre premier, ou produit de puissances de nombres premiers distincts).",
+  "concepts": [
+    "diviseur d'un entier",
+    "nombre premier",
+    "décomposition en facteurs premiers",
+    "unicité de la décomposition en facteurs premiers",
+    "suite géométrique",
+    "somme des termes d'une suite géométrique",
+    "théorème de Gauss"
+  ],
+  "methods": [
+    "calcul de la somme des diviseurs",
+    "factorisation",
+    "utilisation de la formule de la somme d'une suite géométrique",
+    "décomposition en facteurs premiers",
+    "preuve par double implication"
+  ],
+  "objects": [
+    "fonction somme des diviseurs S(n)",
+    "entier naturel",
+    "nombre premier",
+    "puissance d'un nombre premier",
+    "produit de nombres premiers distincts"
+  ],
+  "content_hash": "727161c5a65c328902c8adeddfd6f5f0299d2bac3c0fff851ad74ec4b35fd28e",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:38.952Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "qv6u",
+  "source_path": "apmep/terminale/qv6u.tex",
+  "summary": "L'exercice étudie un chiffrement par matrice (méthode de Hill) appliqué à un mot. Il demande de chiffrer un mot donné en suivant des étapes de conversion lettre-nombre, multiplication matricielle, et réduction modulo 26. La partie B introduit des outils arithmétiques pour le déchiffrement, notamment l'algorithme d'Euclide étendu et les inverses modulaires. La partie C applique ces outils pour déchiffrer un mot chiffré.",
+  "concepts": [
+    "chiffrement de Hill",
+    "matrice carrée",
+    "division euclidienne",
+    "inverse modulo",
+    "théorème de Bézout",
+    "arithmétique modulaire",
+    "algèbre linéaire"
+  ],
+  "methods": [
+    "multiplication matricielle",
+    "réduction modulo",
+    "algorithme d'Euclide étendu",
+    "calcul d'inverse modulo",
+    "résolution de système linéaire"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "système d'équations linéaires",
+    "entiers relatifs",
+    "congruences",
+    "algorithme itératif"
+  ],
+  "content_hash": "ed42fdb7b27c08ec126c50d35a019f185e31eec792e88d8b71652b7ec8c20529",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:01.158Z"
+}

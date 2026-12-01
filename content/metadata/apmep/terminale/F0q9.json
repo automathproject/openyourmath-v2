@@ -1,0 +1,31 @@
+{
+  "uuid": "F0q9",
+  "source_path": "apmep/terminale/F0q9.tex",
+  "summary": "L'exercice étudie les propriétés arithmétiques des rep-units (nombres composés uniquement de chiffres 1), notamment leur divisibilité par 2, 3, 5 et 7, ainsi que leur impossibilité d'être des carrés parfaits. Il utilise des congruences modulo ces nombres premiers et des propriétés des suites géométriques.",
+  "concepts": [
+    "divisibilité dans Z",
+    "congruences",
+    "théorème de Gauss",
+    "suites géométriques",
+    "division euclidienne",
+    "arithmétique modulaire",
+    "théorème des restes chinois"
+  ],
+  "methods": [
+    "calcul de congruences",
+    "utilisation de la division euclidienne",
+    "somme de termes d'une suite géométrique",
+    "application du théorème de Gauss",
+    "analyse des chiffres des unités"
+  ],
+  "objects": [
+    "rep-units",
+    "entiers naturels",
+    "congruences modulo 3, 7, 10, 20",
+    "carrés parfaits",
+    "suites géométriques"
+  ],
+  "content_hash": "2e5bda84f2dab7427f9de4fefc96137790faf784aaaa598ba0f98bceb272c3cb",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:58.751Z"
+}

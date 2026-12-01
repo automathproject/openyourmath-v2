@@ -1,0 +1,27 @@
+{
+  "uuid": "KoIr",
+  "source_path": "apmep/terminale/KoIr.tex",
+  "summary": "L'exercice demande d'écrire le nombre complexe 1 + i sous forme exponentielle, puis de déterminer à partir de quel entier naturel n₀ les points Mₙ d'affixe zₙ = (1 + i)ⁿ sont situés à l'extérieur d'un carré ABCD centré en O dans le plan complexe.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "forme exponentielle",
+    "géométrie dans le plan complexe",
+    "inégalité",
+    "puissance d'un nombre complexe"
+  ],
+  "methods": [
+    "calcul du module",
+    "comparaison d'inégalités",
+    "résolution d'inéquation exponentielle"
+  ],
+  "objects": [
+    "nombre complexe 1 + i",
+    "point d'affixe zₙ",
+    "carré ABCD",
+    "distance OMₙ"
+  ],
+  "content_hash": "12461aab50bee34960eeaf6df05a70cd2343278ab3338adcec7ed420ee812f15",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:11.033Z"
+}

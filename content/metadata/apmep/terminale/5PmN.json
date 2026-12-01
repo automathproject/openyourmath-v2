@@ -1,0 +1,32 @@
+{
+  "uuid": "5PmN",
+  "source_path": "apmep/terminale/5PmN.tex",
+  "summary": "Étude d'une suite de nombres complexes définie par récurrence et représentation géométrique des points associés dans le plan complexe. L'exercice demande de vérifier une égalité complexe, d'exprimer les termes sous forme exponentielle, de déterminer les alignements, d'interpréter des distances et de prouver des propriétés géométriques.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "forme exponentielle",
+    "suite récurrente",
+    "géométrie dans le plan complexe",
+    "alignement de points",
+    "distance entre points"
+  ],
+  "methods": [
+    "calcul du module",
+    "détermination de l'argument",
+    "réécriture en forme exponentielle",
+    "récurrence",
+    "calcul de distance",
+    "propriétés des suites géométriques"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "points du plan complexe",
+    "distance entre points",
+    "triangle rectangle"
+  ],
+  "content_hash": "fcbe2d6ae02da52600fb3b4d3c2dc95b7dca8b4495477f6b368a1c508922bf54",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:54.130Z"
+}

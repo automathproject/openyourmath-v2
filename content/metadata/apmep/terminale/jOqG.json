@@ -1,0 +1,29 @@
+{
+  "uuid": "jOqG",
+  "source_path": "apmep/terminale/jOqG.tex",
+  "summary": "L'exercice propose deux affirmations à évaluer en vrai ou faux. La première concerne la caractérisation géométrique d'un ensemble de points dans le plan complexe, défini par deux conditions sur les modules de nombres complexes. La seconde porte sur la nature réelle d'une puissance d'un nombre complexe.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "médiatrice d'un segment",
+    "argument d'un nombre complexe",
+    "géométrie dans le plan complexe",
+    "intersection de lieux géométriques",
+    "puissance d'un nombre complexe"
+  ],
+  "methods": [
+    "calcul de module",
+    "détermination de l'argument",
+    "utilisation des propriétés géométriques des nombres complexes",
+    "résolution d'inéquation sur les modules"
+  ],
+  "objects": [
+    "nombre complexe",
+    "droite d'équation y = x",
+    "disque dans le plan complexe",
+    "segment de droite",
+    "affixe d'un point"
+  ],
+  "content_hash": "04b8248dd7bdc9583046af9566ac36605dc15978ea84b486bb1b671d76ccf67f",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:58.079Z"
+}

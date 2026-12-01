@@ -1,0 +1,31 @@
+{
+  "uuid": "6cmb",
+  "source_path": "apmep/terminale/6cmb.tex",
+  "summary": "L'exercice étudie les triplets pythagoriciens (x, y, z) vérifiant x² + y² = z², avec x < y < z. Il explore leurs propriétés arithmétiques, notamment en utilisant leur décomposition en facteurs premiers et la puissance de 2. L'objectif est de trouver des triplets contenant l'entier 2015.",
+  "concepts": [
+    "triplet pythagoricien",
+    "décomposition en facteurs premiers",
+    "puissance d'un nombre premier",
+    "parité",
+    "divisibilité",
+    "unicité de la décomposition en facteurs premiers",
+    "arithmétique dans Z"
+  ],
+  "methods": [
+    "décomposition en produit de facteurs premiers",
+    "analyse de parité",
+    "utilisation de la formule de génération de triplets pythagoriciens",
+    "résolution d'équations diophantiennes",
+    "multiplication d'un triplet pythagoricien par un entier"
+  ],
+  "objects": [
+    "triplet pythagoricien",
+    "entier naturel",
+    "décomposition en facteurs premiers",
+    "puissance de 2",
+    "équation diophantienne"
+  ],
+  "content_hash": "370d7bcfbd0d7e450b8686c5dc5beb6e99d2c870dab579fd8938be4b4618e5c4",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:54.711Z"
+}

@@ -1,0 +1,33 @@
+{
+  "uuid": "zLB1",
+  "source_path": "apmep/terminale/zLB1.tex",
+  "summary": "L'exercice modélise l'évolution de la proportion d'ordinateurs sains et défaillants dans un parc informatique au fil des jours, en utilisant des matrices et des suites récurrentes. Il demande de calculer les proportions après un certain nombre de jours et d'étudier le comportement à long terme.",
+  "concepts": [
+    "matrice de transition",
+    "suite récurrente linéaire",
+    "limite de suite",
+    "propriété de Markov",
+    "récurrence",
+    "diagonalisation",
+    "matrice identité",
+    "convergence"
+  ],
+  "methods": [
+    "récurrence",
+    "calcul matriciel",
+    "décomposition affine",
+    "diagonalisation",
+    "calcul de limite",
+    "résolution de système linéaire"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "suite de matrices",
+    "vecteur colonne",
+    "proportion",
+    "système d'équations récurrentes"
+  ],
+  "content_hash": "fbb5cc1de8604b82814d9e3f24c449672b3c5523b06a18bc8270b2c65b590f4d",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:07:46.685Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "vrOk",
+  "source_path": "apmep/terminale/vrOk.tex",
+  "summary": "Résoudre une équation du second degré à coefficients réels dans l'ensemble des nombres complexes. Calculer le module et un argument de nombres complexes donnés, puis montrer que trois points du plan complexe sont cocycliques. Étudier les propriétés géométriques d'un triangle formé par les milieux de segments.",
+  "concepts": [
+    "équation du second degré à coefficients réels",
+    "nombres complexes",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "cocyclicité",
+    "rotation dans le plan complexe",
+    "triangle équilatéral"
+  ],
+  "methods": [
+    "calcul du discriminant",
+    "forme exponentielle d'un nombre complexe",
+    "calcul de module et argument",
+    "propriétés des nombres complexes conjugués",
+    "calcul de distance dans le plan complexe"
+  ],
+  "objects": [
+    "équation quadratique",
+    "affixes de points",
+    "cercle de centre O",
+    "triangle RST",
+    "milieux de segments"
+  ],
+  "content_hash": "4b48594696a1a7b26973584b26b19c9cd7f90d00ced50d3ded988c8b8035820a",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:09:10.368Z"
+}

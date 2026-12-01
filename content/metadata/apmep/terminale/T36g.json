@@ -1,0 +1,32 @@
+{
+  "uuid": "T36g",
+  "source_path": "apmep/terminale/T36g.tex",
+  "summary": "L'exercice étudie les propriétés du nombre complexe j, solution de l'équation z² + z + 1 = 0, et met en évidence son lien avec les triangles équilatéraux dans le plan complexe. Il demande de déterminer le module et l'argument de j, sa forme exponentielle, et d'analyser les triangles formés par les images de j et de ses puissances.",
+  "concepts": [
+    "racines complexes d'un polynôme du second degré",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "forme exponentielle d'un nombre complexe",
+    "puissances d'un nombre complexe",
+    "triangle équilatéral dans le plan complexe",
+    "affixe d'un point"
+  ],
+  "methods": [
+    "résolution d'équation du second degré",
+    "calcul du module",
+    "détermination de l'argument",
+    "utilisation de la forme exponentielle",
+    "calcul de distances dans le plan complexe",
+    "manipulation algébrique de nombres complexes"
+  ],
+  "objects": [
+    "nombre complexe j",
+    "équation z² + z + 1 = 0",
+    "triangle PQR",
+    "triangle ABC",
+    "affixes a, b, c"
+  ],
+  "content_hash": "70a9dde4226795d110a6cbee5d139637226a8487ffc2d5acd75dd24cc173215b",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:15.569Z"
+}

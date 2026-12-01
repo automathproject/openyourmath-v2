@@ -1,0 +1,33 @@
+{
+  "uuid": "LVQa",
+  "source_path": "apmep/terminale/LVQa.tex",
+  "summary": "L'exercice étudie un système de codage basé sur une équation diophantienne linéaire. Il demande de justifier l'existence de solutions à l'équation 15x - 26k = m, de trouver une solution particulière, et d'analyser les solutions générales. Il applique ensuite ces résultats à un système de codage/décodage de lettres de l'alphabet.",
+  "concepts": [
+    "théorème de Bézout",
+    "nombres premiers entre eux",
+    "équation diophantienne",
+    "division euclidienne",
+    "théorème de Gauss",
+    "arithmétique modulaire",
+    "système de codage",
+    "bijectivité"
+  ],
+  "methods": [
+    "algorithme d'Euclide",
+    "combinaisons linéaires",
+    "résolution d'équation diophantienne",
+    "calcul de reste",
+    "décodage par congruence",
+    "vérification de bijectivité"
+  ],
+  "objects": [
+    "équation linéaire à coefficients entiers",
+    "couple d'entiers relatifs",
+    "reste de division euclidienne",
+    "système de codage/décodage",
+    "tableau de correspondance lettres-entiers"
+  ],
+  "content_hash": "addd54f2b7f969b50171929f1323537fb30612c8867309654950960068f247b5",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:06:04.994Z"
+}

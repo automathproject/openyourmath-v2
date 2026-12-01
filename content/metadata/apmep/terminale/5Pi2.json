@@ -1,0 +1,34 @@
+{
+  "uuid": "5Pi2",
+  "source_path": "apmep/terminale/5Pi2.tex",
+  "summary": "L'exercice demande de résoudre une équation diophantienne linéaire en entiers relatifs, puis d'étudier une suite de points dans le plan complexe définie par une relation de récurrence matricielle. Il implique des calculs sur les matrices et des démonstrations par récurrence.",
+  "concepts": [
+    "équation diophantienne",
+    "théorème de Gauss",
+    "pgcd",
+    "matrice",
+    "diagonalisation",
+    "récurrence",
+    "algèbre linéaire",
+    "suites récurrentes"
+  ],
+  "methods": [
+    "algorithme de recherche exhaustive",
+    "résolution d'équation diophantienne",
+    "calcul matriciel",
+    "diagonalisation de matrice",
+    "récurrence forte",
+    "calcul de puissances de matrice"
+  ],
+  "objects": [
+    "équation linéaire en entiers",
+    "matrice carrée",
+    "suite de points",
+    "vecteur colonne",
+    "matrice diagonale",
+    "solution particulière"
+  ],
+  "content_hash": "a0d8caddafaaae0c86ab3ca99d306dd29c7c338646d317b68185b28e9c32f6b4",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:05:43.058Z"
+}

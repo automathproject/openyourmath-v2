@@ -1,0 +1,31 @@
+{
+  "uuid": "Xx3v",
+  "source_path": "apmep/terminale/Xx3v.tex",
+  "summary": "L'exercice étudie une transformation complexe définie par z' = z² + 4z + 3 dans le plan complexe. Il demande de trouver les points invariants sous cette transformation, de prouver qu'un triangle formé par l'origine et deux points donnés est équilatéral, et de déterminer l'ensemble des points dont l'image est sur l'axe réel.",
+  "concepts": [
+    "nombres complexes",
+    "points invariants",
+    "module d'un nombre complexe",
+    "forme exponentielle",
+    "triangle équilatéral",
+    "équation du second degré",
+    "partie imaginaire"
+  ],
+  "methods": [
+    "résolution d'équation quadratique",
+    "calcul de module",
+    "passage en forme exponentielle",
+    "calcul de distance entre points",
+    "détermination de partie imaginaire nulle"
+  ],
+  "objects": [
+    "transformation complexe",
+    "points invariants",
+    "triangle OAB",
+    "ensemble de points M",
+    "axe des réels"
+  ],
+  "content_hash": "ae5e4d7cda15c361c94e675ff0bced57281ffefb0720226a996c411d2fefda79",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "indexed_at": "2026-12-01T10:08:27.433Z"
+}
