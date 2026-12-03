@@ -270,7 +270,7 @@ Au démarrage, `index-exercises.js` interroge Ollama via `checkOllamaAvailable()
 | Condition                            | Chat (résumé)                    | Embedding                     |
 | ------------------------------------ | -------------------------------- | ----------------------------- |
 | Ollama disponible + modèle installé  | Ollama (`OLLAMA_CHAT_MODEL`)     | Ollama (`OLLAMA_EMBED_MODEL`) |
-| Ollama indisponible ou modèle absent | Albert (`Mistral-Small-3.2-24B`) | Albert (`BAAI/bge-m3`)        |
+| Ollama indisponible ou modèle absent | Albert (`openweight-medium`)     | Albert (`BAAI/bge-m3`)        |
 
 Les modèles sont configurés dans `.env`. Les vecteurs produits par `bge-m3` via Ollama et via Albert sont identiques (même modèle).
 
@@ -280,7 +280,7 @@ Les modèles sont configurés dans `.env`. Les vecteurs produits par `bge-m3` vi
 | ------------- | ----------------------------------------------- |
 | Embedding     | `BAAI/bge-m3` (1024 dims)                       |
 | Reranker      | `BAAI/bge-reranker-v2-m3`                       |
-| Chat (résumé) | `mistralai/Mistral-Small-3.2-24B-Instruct-2506` |
+| Chat (résumé) | `openweight-medium` (sert `gemma-4-31b-it`) |
 
 ### Processus de résumé
 

@@ -1,7 +1,9 @@
 export const MODELS = {
   embedding: "BAAI/bge-m3",
   reranker: "BAAI/bge-reranker-v2-m3",
-  chat: "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  // Mistral Small 3.2 a été retiré le 1er décembre 2026 ; openweight-medium sert
+  // désormais gemma-4-31b-it (alias stable choisi par Albert pour le remplacer).
+  chat: "openweight-medium",
   chatLarge: "openai/gpt-oss-120b",
   chatSmall: "mistralai/Ministral-3-8B-Instruct-2512",
 };

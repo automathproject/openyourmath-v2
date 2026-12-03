@@ -58,12 +58,12 @@ Liste obtenue via `GET /v1/models` :
 | `BAAI/bge-m3` | text-embeddings-inference | Embeddings — 1024 dimensions |
 | `BAAI/bge-reranker-v2-m3` | text-classification | Reranker pour retrieval |
 | `openai/gpt-oss-120b` | text-generation | LLM — qualité max (résumés précis) |
-| `mistralai/Mistral-Small-3.2-24B-Instruct-2506` | image-text-to-text | LLM — équilibré (défaut recommandé) |
+| `openweight-medium` | text-generation | LLM — équilibré (défaut recommandé) : alias stable, qui sert `gemma-4-31b-it` depuis le retrait de Mistral Small 3.2 (`mistralai/Mistral-Small-3.2-24B-Instruct-2506`, 404 depuis le 1er décembre 2026) |
 | `mistralai/Ministral-3-8B-Instruct-2512` | image-text-to-text | LLM — rapide (tests, tâches simples) |
 | `Qwen/Qwen3-Coder-30B-A3B-Instruct` | text-generation | LLM — spécialisé code |
 | `openai/whisper-large-v3` | automatic-speech-recognition | Transcription audio (non utilisé ici) |
 
-⚠️ Utiliser les **identifiants complets** (`BAAI/bge-m3`, pas `bge-m3` ni `embeddings-small`). Les alias mentionnés sur le site marketing ne sont pas acceptés par l'API.
+⚠️ Les identifiants complets (`BAAI/bge-m3`…) restent acceptés pour l'embedding, le reranker, `gpt-oss-120b` et Ministral, mais plus pour Mistral Small 3.2, retiré : utiliser l'alias `openweight-medium`, qui pointe sur `gemma-4-31b-it` (voir https://guides.ia.numerique.gouv.fr/albert-api/modeles/available-models). Quota constaté en décembre 2026 dans les en-têtes `x-ratelimit-*` : 50 requêtes par jour et 10 000 tokens par minute, alors que le guide annonce 1 000 par jour pour l'ancien palier « Expérimentation ». En cas de 404 « Model … not found », comparer avec `GET /v1/models`.
 
 ## 4. Endpoint `/v1/embeddings`
 
@@ -190,7 +190,7 @@ Content-Type: application/json
 Authorization: Bearer VOTRE_CLE_API
 
 {
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "model": "openweight-medium",
   "messages": [
     { "role": "user", "content": "Résume cet exercice..." }
   ],
@@ -236,7 +236,7 @@ const ALBERT_API_KEY = process.env.ALBERT_API_KEY;
 export const MODELS = {
   embedding: 'BAAI/bge-m3',
   reranker: 'BAAI/bge-reranker-v2-m3',
-  chat: 'mistralai/Mistral-Small-3.2-24B-Instruct-2506',
+  chat: 'openweight-medium',
   chatLarge: 'openai/gpt-oss-120b',
   chatSmall: 'mistralai/Ministral-3-8B-Instruct-2512'
 };
