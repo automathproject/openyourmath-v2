@@ -1,0 +1,31 @@
+{
+  "uuid": "YUOb",
+  "source_path": "apmep/terminale/YUOb.tex",
+  "summary": "L'exercice demande de démontrer que l'orthocentre d'un triangle ABC, dont le centre du cercle circonscrit est à l'origine O, a pour affixe la somme des affixes des sommets. Il inclut une partie de restitution organisée de connaissances sur les nombres complexes et une étude de cas particulier.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "orthocentre",
+    "cercle circonscrit",
+    "conjugaison complexe",
+    "module d'un nombre complexe",
+    "géométrie dans le plan complexe"
+  ],
+  "methods": [
+    "utilisation des affixes",
+    "propriétés des nombres complexes",
+    "démonstration géométrique",
+    "calcul d'angles avec les complexes",
+    "vérification graphique"
+  ],
+  "objects": [
+    "triangle ABC",
+    "affixes a, b, c",
+    "point H",
+    "vecteurs dans le plan complexe",
+    "cercle circonscrit"
+  ],
+  "content_hash": "5f2eb2d8dde5d537db96e35d3579a3e3a8b2766bac064138e9756bb9eca168c3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:03:38.247Z"
+}

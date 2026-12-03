@@ -1,0 +1,29 @@
+{
+  "uuid": "sWsL",
+  "source_path": "apmep/terminale/sWsL.tex",
+  "summary": "L'exercice porte sur une transformation complexe définie par une application f qui associe à tout point M d'affixe z (distinct de i) un point M' d'affixe z' = (z - i)/(conjugué de z + i). On demande de calculer l'image d'un point spécifique, de démontrer l'absence de point invariant, et d'étudier les propriétés géométriques de cette transformation.",
+  "concepts": [
+    "nombre complexe",
+    "conjugaison",
+    "point invariant",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "transformation géométrique"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "démonstration par l'absurde",
+    "calcul de module",
+    "calcul d'argument",
+    "analyse de transformation"
+  ],
+  "objects": [
+    "point du plan complexe",
+    "droite du plan complexe",
+    "affixe complexe",
+    "vecteur directeur"
+  ],
+  "content_hash": "710ba84e5c8ecd2f25ce70457d680fe118f53366d39f790911a3454450cb573a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:12:07.683Z"
+}

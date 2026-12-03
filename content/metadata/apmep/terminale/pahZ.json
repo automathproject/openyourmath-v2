@@ -1,0 +1,30 @@
+{
+  "uuid": "pahZ",
+  "source_path": "apmep/terminale/pahZ.tex",
+  "summary": "L'exercice étudie une transformation complexe f dans le plan, définie par une formule impliquant les affixes des points. Il demande de déterminer des propriétés géométriques comme le parallélisme et la perpendicularité de droites, ainsi que de caractériser les points invariants par cette transformation.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "conjugaison complexe",
+    "transformation géométrique",
+    "points invariants",
+    "droites parallèles",
+    "droites perpendiculaires"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "analyse de transformation complexe",
+    "étude de parallélisme",
+    "étude de perpendicularité",
+    "recherche de points fixes"
+  ],
+  "objects": [
+    "points A et B",
+    "point M et son image M'",
+    "droites (AP), (BP), (AM), (BM')",
+    "affixe z"
+  ],
+  "content_hash": "d06a86cdb794ac09cd132e1372bdc1c75bbc11fc5255201b9799aa4d6a7733d1",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:08:42.096Z"
+}

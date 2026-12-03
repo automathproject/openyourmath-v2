@@ -1,0 +1,27 @@
+{
+  "uuid": "iRg8",
+  "source_path": "apmep/terminale/iRg8.tex",
+  "summary": "L'exercice étudie une transformation complexe f du plan et ses propriétés géométriques. On demande de placer des points donnés, de déterminer leurs images par f, de trouver le point fixe de f, et d'analyser les relations géométriques entre points et leurs images.",
+  "concepts": [
+    "transformation affine du plan complexe",
+    "point fixe",
+    "distance dans le plan complexe",
+    "angle entre vecteurs",
+    "géométrie complexe"
+  ],
+  "methods": [
+    "calcul d'image par transformation complexe",
+    "recherche de point fixe",
+    "analyse de rapport de distances",
+    "détermination d'angle entre vecteurs"
+  ],
+  "objects": [
+    "transformation complexe f",
+    "points A, B, C, D",
+    "point fixe Ω",
+    "vecteurs MM' et MΩ"
+  ],
+  "content_hash": "56b1ce8ba59859c162dca5b01c1ae22b13dbd3b315f8188bc855e9a848874deb",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:15:30.558Z"
+}

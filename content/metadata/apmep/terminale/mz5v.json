@@ -1,0 +1,28 @@
+{
+  "uuid": "mz5v",
+  "source_path": "apmep/terminale/mz5v.tex",
+  "summary": "L'exercice étudie l'ensemble des points du plan complexe dont le cube de l'affixe est un réel positif ou nul. Il demande de vérifier l'appartenance de points spécifiques à cet ensemble, de déterminer une condition sur l'argument de l'affixe, et de représenter géométriquement cet ensemble.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "argument d'un nombre complexe",
+    "forme polaire",
+    "forme cartésienne",
+    "géométrie dans le plan complexe"
+  ],
+  "methods": [
+    "calcul d'argument",
+    "vérification d'appartenance à un ensemble",
+    "représentation géométrique",
+    "condition nécessaire et suffisante"
+  ],
+  "objects": [
+    "ensemble de points du plan complexe",
+    "affixe",
+    "argument",
+    "demi-droites"
+  ],
+  "content_hash": "15c8fa5dcf71ccfbadce5fa2f7a1e73031a49232af69e28d940d08b91690530c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:33:06.230Z"
+}

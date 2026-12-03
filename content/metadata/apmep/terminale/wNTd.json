@@ -1,0 +1,30 @@
+{
+  "uuid": "wNTd",
+  "source_path": "apmep/terminale/wNTd.tex",
+  "summary": "L'exercice demande de construire géométriquement l'image d'un point M par une transformation complexe f définie par une formule algébrique, et d'étudier les propriétés de cette transformation.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "isobarycentre",
+    "point invariant",
+    "argument d'un complexe",
+    "géométrie dans le plan complexe"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "construction géométrique",
+    "détermination de points invariants",
+    "vérification d'égalité algébrique",
+    "calcul de rayon et de centre de cercle"
+  ],
+  "objects": [
+    "point M",
+    "point M'",
+    "isobarycentre G",
+    "cercle de centre A",
+    "affixe z"
+  ],
+  "content_hash": "1ead7685129f3b320bf0db5038a8928281b896048db5ea42f8d85b6131a05358",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:16:57.208Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "Sxgm",
+  "source_path": "apmep/terminale/Sxgm.tex",
+  "summary": "L'exercice demande de déterminer l'affixe d'un point F dans un repère orthonormal direct, puis de prouver que PQRS est un parallélogramme et un carré, et enfin de calculer l'aire de ce carré en fonction de paramètres donnés.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "triangle rectangle isocèle",
+    "parallélogramme",
+    "carré",
+    "module et argument d'un complexe",
+    "aire d'un carré"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "propriétés géométriques des complexes",
+    "calcul de module et argument",
+    "démonstration de propriétés géométriques"
+  ],
+  "objects": [
+    "points dans le plan complexe",
+    "affixes de points",
+    "segments",
+    "parallélogramme PQRS"
+  ],
+  "content_hash": "17a67da1a31e6b3436ceee57235d16a2e91d2923b1519274b4ecb7bcc8a10a46",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T15:57:37.595Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "uLxP",
+  "source_path": "apmep/terminale/uLxP.tex",
+  "summary": "L'exercice demande de manipuler des nombres complexes dans un plan géométrique pour étudier des rotations et des cercles. On considère des points A et B d'affixes données et on analyse leurs propriétés géométriques.",
+  "concepts": [
+    "nombres complexes",
+    "rotation dans le plan complexe",
+    "affixe d'un point",
+    "cercle dans le plan complexe",
+    "colinéarité de vecteurs",
+    "géométrie complexe"
+  ],
+  "methods": [
+    "forme exponentielle d'un nombre complexe",
+    "calcul d'argument",
+    "détermination de rotation complexe",
+    "calcul d'affixe de milieu",
+    "analyse de quadrilatère"
+  ],
+  "objects": [
+    "points A et B",
+    "rotation r",
+    "cercles Γ et Γ'",
+    "point C",
+    "point D",
+    "vecteurs DC et DD'"
+  ],
+  "content_hash": "e30f80978bc7110ca4f0827865f07656918155abc7901db12fd17512d84ccabb",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:14:29.523Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "yLzZ",
+  "source_path": "apmep/terminale/yLzZ.tex",
+  "summary": "L'exercice étudie une transformation complexe F définie par z' = -1/z̅ appliquée à des points du plan complexe. Il demande de déterminer les images de points spécifiques et de courbes (cercles) sous cette transformation, ainsi que de prouver des propriétés géométriques des images obtenues.",
+  "concepts": [
+    "nombre complexe",
+    "affixe d'un point",
+    "conjugaison complexe",
+    "module d'un complexe",
+    "transformation complexe",
+    "géométrie dans le plan complexe",
+    "cercle dans le plan complexe"
+  ],
+  "methods": [
+    "calcul d'affixe d'image",
+    "transformation inverse",
+    "calcul de module",
+    "détermination de lieu géométrique",
+    "utilisation de la conjugaison"
+  ],
+  "objects": [
+    "point du plan complexe",
+    "affixe complexe",
+    "cercle de centre O",
+    "transformation F",
+    "droite dans le plan complexe"
+  ],
+  "content_hash": "b12df33037127ff5a8be0a18ce0fef18c7d3f0953bb8cdc1bd1a4c3698838b35",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:19:46.558Z"
+}

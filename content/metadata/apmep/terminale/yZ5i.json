@@ -1,0 +1,25 @@
+{
+  "uuid": "yZ5i",
+  "source_path": "apmep/terminale/yZ5i.tex",
+  "summary": "L'exercice demande de manipuler des nombres complexes dans un plan complexe pour effectuer des transformations géométriques : rotation et translation de points donnés, puis de déterminer un argument complexe et de justifier une propriété géométrique.",
+  "concepts": [
+    "rotation dans le plan complexe",
+    "translation dans le plan complexe",
+    "affixe d'un point",
+    "argument d'un nombre complexe",
+    "médiatrice d'un triangle"
+  ],
+  "methods": [
+    "calcul d'affixe après rotation",
+    "calcul d'affixe après translation",
+    "calcul d'argument complexe"
+  ],
+  "objects": [
+    "points du plan complexe",
+    "affixes complexes",
+    "droite géométrique"
+  ],
+  "content_hash": "70ea70fe1fa27db08c5f8a83e2e06b5a41d72ddc1aadadbedeb8a74883760e41",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:20:43.260Z"
+}

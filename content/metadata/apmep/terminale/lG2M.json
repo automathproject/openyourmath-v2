@@ -1,0 +1,34 @@
+{
+  "uuid": "lG2M",
+  "source_path": "apmep/terminale/lG2M.tex",
+  "summary": "L'exercice demande de manipuler des nombres complexes dans le plan et dans l'espace, avec des questions sur les affixes, les angles, les vecteurs, les plans et les volumes. La partie A traite des nombres complexes sous forme algébrique et trigonométrique, tandis que la partie B aborde la géométrie dans l'espace avec des tétraèdres et des projections orthogonales.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "forme algébrique",
+    "forme trigonométrique",
+    "angle entre vecteurs",
+    "produit vectoriel",
+    "projection orthogonale",
+    "équation cartésienne d'un plan",
+    "volume d'un tétraèdre"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "standardisation",
+    "calcul d'angle",
+    "calcul de produit vectoriel",
+    "calcul de distance",
+    "calcul de volume"
+  ],
+  "objects": [
+    "points dans le plan complexe",
+    "vecteurs dans l'espace",
+    "plan cartésien",
+    "tétraèdre",
+    "projection orthogonale"
+  ],
+  "content_hash": "8bdde641a6c5ed3e922024a2be983aec6bcb88b7ade779d2077dbc20a402846f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:19:09.060Z"
+}

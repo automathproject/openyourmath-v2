@@ -1,0 +1,29 @@
+{
+  "uuid": "P64f",
+  "source_path": "apmep/terminale/P64f.tex",
+  "summary": "L'exercice propose un nombre complexe donné sous forme cartésienne et demande de déterminer sa forme algébrique après élévation au carré, sa forme exponentielle ainsi que celle du nombre initial. Il aborde aussi la relation entre les parties réelles et imaginaires et les angles trigonométriques.",
+  "concepts": [
+    "nombre complexe",
+    "forme cartésienne",
+    "forme exponentielle",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "calcul de module",
+    "détermination d'argument",
+    "identification de forme exponentielle",
+    "identification de forme algébrique"
+  ],
+  "objects": [
+    "nombre complexe",
+    "forme cartésienne",
+    "forme exponentielle",
+    "module",
+    "argument"
+  ],
+  "content_hash": "f000fd0a68d89955d21cf058afe1f5b33850f4f065ee73444213102cf7b4edb3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T15:51:10.229Z"
+}

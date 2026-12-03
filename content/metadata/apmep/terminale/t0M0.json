@@ -1,0 +1,29 @@
+{
+  "uuid": "t0M0",
+  "source_path": "apmep/terminale/t0M0.tex",
+  "summary": "L'exercice demande de construire géométriquement des points C et D à partir de points A et B donnés dans le plan complexe, en utilisant des transformations géométriques comme une rotation et une homothétie. Il s'agit ensuite de démontrer des propriétés géométriques liées à ces points.",
+  "concepts": [
+    "nombre complexe",
+    "affixe d'un point",
+    "rotation dans le plan complexe",
+    "homothétie",
+    "médiatrice d'un segment",
+    "forme exponentielle d'un nombre complexe"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "transformation géométrique",
+    "démonstration de colinéarité",
+    "calcul de module",
+    "utilisation de la forme exponentielle"
+  ],
+  "objects": [
+    "points du plan complexe",
+    "segments",
+    "cercle",
+    "droite"
+  ],
+  "content_hash": "157b0037656aa71a0b8daf966930b6426f80cc1d20b4428bb0f0f037493884b8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:13:20.720Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "3mxH",
+  "source_path": "apmep/terminale/3mxH.tex",
+  "summary": "L'exercice demande d'étudier la position de points sur un cercle dont les affixes forment une suite complexe. Il s'agit de démontrer des propriétés géométriques sur ces points et de calculer la probabilité de tirer trois points formant un triangle équilatéral parmi douze points donnés.",
+  "concepts": [
+    "nombre complexe",
+    "forme exponentielle",
+    "affixe d'un point",
+    "argument d'un nombre complexe",
+    "module d'un nombre complexe",
+    "probabilité",
+    "dénombrement"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "calcul de distance avec les modules",
+    "combinaisons",
+    "calcul de probabilité"
+  ],
+  "objects": [
+    "suite complexe",
+    "cercle trigonométrique",
+    "triangle équilatéral",
+    "combinaison de 3 éléments parmi 12"
+  ],
+  "content_hash": "2faf7500071e79d0a2751606822d4c039859ced9178e3456e9652cca8e335124",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-02T10:45:07.753Z"
+}

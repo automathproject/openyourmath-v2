@@ -1,33 +1,29 @@
 {
   "uuid": "LVQa",
   "source_path": "apmep/terminale/LVQa.tex",
-  "summary": "L'exercice étudie un système de codage basé sur une équation diophantienne linéaire. Il demande de justifier l'existence de solutions à l'équation 15x - 26k = m, de trouver une solution particulière, et d'analyser les solutions générales. Il applique ensuite ces résultats à un système de codage/décodage de lettres de l'alphabet.",
+  "summary": "L'exercice porte sur la résolution d'une équation diophantienne linéaire et son application à un système de codage et de décodage de lettres de l'alphabet basé sur des restes de divisions euclidiennes.",
   "concepts": [
-    "théorème de Bézout",
-    "nombres premiers entre eux",
     "équation diophantienne",
-    "division euclidienne",
+    "théorème de Bézout",
     "théorème de Gauss",
-    "arithmétique modulaire",
-    "système de codage",
-    "bijectivité"
+    "congruence",
+    "division euclidienne",
+    "nombres premiers entre eux",
+    "application injective"
   ],
   "methods": [
     "algorithme d'Euclide",
-    "combinaisons linéaires",
-    "résolution d'équation diophantienne",
-    "calcul de reste",
-    "décodage par congruence",
-    "vérification de bijectivité"
+    "recherche de solution particulière",
+    "résolution d'équation linéaire à deux inconnues",
+    "calcul de congruence"
   ],
   "objects": [
-    "équation linéaire à coefficients entiers",
-    "couple d'entiers relatifs",
-    "reste de division euclidienne",
-    "système de codage/décodage",
-    "tableau de correspondance lettres-entiers"
+    "entiers relatifs",
+    "couple d'entiers",
+    "paramètre entier",
+    "système de codage"
   ],
-  "content_hash": "addd54f2b7f969b50171929f1323537fb30612c8867309654950960068f247b5",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-12-01T10:06:04.994Z"
+  "content_hash": "a804fb8e2a8681c7143af27499780d8f9667facd3be99e34c5a8c99823ac72f7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:25:26.582Z"
 }

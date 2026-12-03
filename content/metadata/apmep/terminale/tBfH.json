@@ -1,0 +1,30 @@
+{
+  "uuid": "tBfH",
+  "source_path": "apmep/terminale/tBfH.tex",
+  "summary": "L'exercice porte sur des points du plan complexe avec des carrés construits extérieurement à un triangle. Il demande de déterminer des affixes, des propriétés géométriques (perpendicularité, égalité de longueurs), et des relations entre les points via des rotations et des hauteurs.",
+  "concepts": [
+    "rotation dans le plan complexe",
+    "affixe d'un point",
+    "géométrie des carrés",
+    "hauteur d'un triangle",
+    "alignement de points",
+    "angle entre vecteurs"
+  ],
+  "methods": [
+    "calcul d'affixe par rotation",
+    "vérification de perpendicularité",
+    "calcul de distance entre points",
+    "détermination de centre de carré",
+    "preuve d'alignement"
+  ],
+  "objects": [
+    "points du plan complexe",
+    "carrés extérieurs",
+    "vecteurs",
+    "droites",
+    "triangle"
+  ],
+  "content_hash": "2b63d7c75732155e2887a5ee34fd9b057febeef9570b576c048746daf5b086b2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:13:56.136Z"
+}

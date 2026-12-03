@@ -1,0 +1,27 @@
+{
+  "uuid": "yOqa",
+  "source_path": "apmep/terminale/yOqa.tex",
+  "summary": "L'exercice demande de déterminer la nature du triangle ABC défini par ses affixes complexes, puis d'étudier des propriétés géométriques liées à des rotations et des milieux de segments dans le plan complexe.",
+  "concepts": [
+    "rotation dans le plan complexe",
+    "affixe d'un point",
+    "milieu d'un segment",
+    "cercle circonscrit",
+    "concourance de droites",
+    "perpendicularité"
+  ],
+  "methods": [
+    "calcul d'affixe après rotation",
+    "vérification d'appartenance à un cercle",
+    "calcul de rapport complexe pour perpendicularité"
+  ],
+  "objects": [
+    "points du plan complexe",
+    "segments",
+    "droites",
+    "cercle circonscrit"
+  ],
+  "content_hash": "325fc51ef4eec5d756598205f9d73141a806e4dc4a4fb252614b18e102de2c8b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:20:15.585Z"
+}

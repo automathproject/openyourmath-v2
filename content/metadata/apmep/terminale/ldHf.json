@@ -1,0 +1,28 @@
+{
+  "uuid": "ldHf",
+  "source_path": "apmep/terminale/ldHf.tex",
+  "summary": "L'exercice étudie les propriétés géométriques et algébriques des nombres complexes dans le plan. Il demande d'analyser les relations entre un point M d'affixe z et son image M' d'affixe z' = -1/conjugué(z), notamment leurs modules et arguments, et de démontrer des propriétés d'alignement et d'égalité de distances.",
+  "concepts": [
+    "nombre complexe",
+    "conjugué d'un nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "géométrie dans le plan complexe",
+    "alignement de points"
+  ],
+  "methods": [
+    "calcul de module",
+    "calcul d'argument",
+    "démonstration d'alignement",
+    "utilisation de la relation de conjugaison"
+  ],
+  "objects": [
+    "point d'affixe z",
+    "point d'affixe z'",
+    "ensemble de points C",
+    "droite dans le plan complexe"
+  ],
+  "content_hash": "6d4fdbcc904ac45123cf52533bcc134316c400fd567e7156ef9ba247ea5097bd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:27:24.020Z"
+}

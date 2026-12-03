@@ -1,0 +1,27 @@
+{
+  "uuid": "ndq5",
+  "source_path": "apmep/terminale/ndq5.tex",
+  "summary": "L'exercice étudie une transformation du plan complexe définie par une application affine F(z) = (1 + i)z + 2. Il demande de déterminer des points fixes, d'analyser les propriétés géométriques de cette transformation et d'étudier l'image d'un cercle par F.",
+  "concepts": [
+    "transformation affine du plan complexe",
+    "point fixe",
+    "géométrie des nombres complexes",
+    "module d'un nombre complexe",
+    "équation de cercle dans le plan complexe"
+  ],
+  "methods": [
+    "résolution d'équation complexe",
+    "calcul de module",
+    "analyse de transformation géométrique",
+    "vérification d'appartenance à un ensemble"
+  ],
+  "objects": [
+    "application affine",
+    "point d'affixe",
+    "cercle dans le plan complexe",
+    "transformation géométrique"
+  ],
+  "content_hash": "53e8f5700599958db071d4c815d4ca2fc9c5fc518d10c5ca6987852676a23eac",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:41:28.116Z"
+}

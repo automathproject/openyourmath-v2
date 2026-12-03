@@ -1,0 +1,28 @@
+{
+  "uuid": "x4P3",
+  "source_path": "apmep/terminale/x4P3.tex",
+  "summary": "L'exercice porte sur des points du plan complexe et un cercle défini par un diamètre. Il demande de manipuler des affixes, de vérifier l'appartenance d'un point à un cercle, de déterminer des affixes spécifiques et d'étudier des propriétés géométriques de triangles formés par ces points.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "cercle dans le plan complexe",
+    "module d'un complexe",
+    "argument d'un complexe",
+    "géométrie dans le plan complexe"
+  ],
+  "methods": [
+    "calcul d'affixe sous forme algébrique",
+    "vérification d'appartenance à un cercle",
+    "calcul de module et argument",
+    "résolution d'équation complexe"
+  ],
+  "objects": [
+    "points du plan complexe",
+    "cercle de diamètre [IA]",
+    "affixe d'un point",
+    "triangle dans le plan complexe"
+  ],
+  "content_hash": "8ce78a53edd40e059556bec528e6ce8541e0c2d37e47894253c87c8c2a1c7889",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:18:38.155Z"
+}

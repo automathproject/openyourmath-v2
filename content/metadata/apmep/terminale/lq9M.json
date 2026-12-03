@@ -1,0 +1,29 @@
+{
+  "uuid": "lq9M",
+  "source_path": "apmep/terminale/lq9M.tex",
+  "summary": "L'exercice demande de déterminer des points M dans le plan complexe vérifiant diverses conditions géométriques et algébriques, notamment M'' = M, M'' = M', et l'alignement de M, M' et M''. Il utilise des transformations d'affixes et des propriétés géométriques dans le plan complexe.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "transformation géométrique",
+    "alignement de points",
+    "conjugaison complexe",
+    "forme exponentielle"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "résolution d'équation complexe",
+    "représentation graphique",
+    "utilisation de la forme exponentielle"
+  ],
+  "objects": [
+    "point M",
+    "affixe z",
+    "transformation z' = z - 2",
+    "transformation z'' = z²",
+    "axe des ordonnées"
+  ],
+  "content_hash": "3c010626b704af824904bd18c81f29c40271eb915f63e988442be6d83627b1d7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:30:22.613Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "nHxd",
+  "source_path": "apmep/terminale/nHxd.tex",
+  "summary": "L'exercice étudie une transformation complexe f définie par z' = (2 - r)e^(iα) où z = re^(iα). Il demande d'analyser les propriétés géométriques de cette transformation dans le plan complexe, notamment les images de points spécifiques et les ensembles de points vérifiant certaines conditions.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "transformation complexe",
+    "géométrie dans le plan complexe",
+    "forme exponentielle"
+  ],
+  "methods": [
+    "décomposition en module et argument",
+    "calcul d'affixe",
+    "représentation géométrique de nombres complexes"
+  ],
+  "objects": [
+    "point M d'affixe z",
+    "transformation f",
+    "cercle C1",
+    "point I milieu de segment"
+  ],
+  "content_hash": "93b8f56555a7542ce65fb0e162d32b63158cb19587c8b21d4d2a096001bce465",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:35:58.380Z"
+}

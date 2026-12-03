@@ -1,0 +1,31 @@
+{
+  "uuid": "nria",
+  "source_path": "apmep/terminale/nria.tex",
+  "summary": "L'exercice demande d'étudier une configuration géométrique dans le plan complexe avec des points définis par leurs affixes. Il s'agit de démontrer des propriétés géométriques comme l'équilatéralité d'un triangle, la concourance de droites, et d'utiliser des transformations comme les rotations.",
+  "concepts": [
+    "nombres complexes",
+    "rotation dans le plan",
+    "symétrie centrale",
+    "géométrie plane",
+    "affixe d'un point",
+    "module d'un nombre complexe",
+    "inégalité triangulaire"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "construction géométrique",
+    "démonstration de concourance",
+    "utilisation de l'inégalité triangulaire",
+    "calcul de distances"
+  ],
+  "objects": [
+    "points du plan complexe",
+    "rotation de centre A",
+    "symétrique de C par rapport à O",
+    "droites concourantes",
+    "triangle équilatéral"
+  ],
+  "content_hash": "2b66274fc3139dc49f6b10f85595a15d4e61d3a7211558b08ed8547dcc35abe2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-02T16:44:36.704Z"
+}

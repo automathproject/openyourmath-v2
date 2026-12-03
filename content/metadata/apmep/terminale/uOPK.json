@@ -1,0 +1,31 @@
+{
+  "uuid": "uOPK",
+  "source_path": "apmep/terminale/uOPK.tex",
+  "summary": "L'exercice demande de placer des points dans le plan complexe, d'interpréter géométriquement des rapports de nombres complexes, de déterminer la nature d'un quadrilatère et de calculer des aires de carrés construits itérativement à partir de ce quadrilatère.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "module et argument d'un complexe",
+    "géométrie dans le plan complexe",
+    "quadrilatère",
+    "suite numérique",
+    "convergence d'une suite"
+  ],
+  "methods": [
+    "calcul d'affixes",
+    "interprétation géométrique de rapports complexes",
+    "calcul d'aire de quadrilatère",
+    "construction itérative de figures géométriques",
+    "étude de convergence de suite"
+  ],
+  "objects": [
+    "points dans le plan complexe",
+    "quadrilatère ABCD",
+    "carrés construits itérativement",
+    "suite d'aires (s_n)",
+    "figure géométrique composée"
+  ],
+  "content_hash": "8fbdcb1678b3abd94ff41ce1dffceccc2dac08cb3359871ae3c2787afb0543bd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:15:45.318Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "ufOO",
+  "source_path": "apmep/terminale/ufOO.tex",
+  "summary": "L'exercice demande de résoudre une équation du second degré dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques des solutions dans le plan complexe. Il implique des calculs sur les affixes de points et des transformations géométriques comme les rotations.",
+  "concepts": [
+    "nombres complexes",
+    "équation du second degré",
+    "racine carrée dans C",
+    "rotation dans le plan complexe",
+    "affixe d'un point",
+    "module et argument"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "résolution d'équation du second degré",
+    "application de rotation",
+    "représentation graphique dans le plan complexe"
+  ],
+  "objects": [
+    "équation z² = -8i",
+    "point A d'affixe 2i",
+    "rotation d'angle 2π/3",
+    "affixes b et c",
+    "figure géométrique formée par les solutions"
+  ],
+  "content_hash": "f64553cfc580d5779d74f4be5efa17717139f9463e5400c9ddf5f6091f6fbcc7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:16:21.824Z"
+}

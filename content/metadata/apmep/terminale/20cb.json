@@ -1,28 +1,28 @@
 {
   "uuid": "20cb",
   "source_path": "apmep/terminale/20cb.tex",
-  "summary": "L'exercice modélise l'évolution de la population rurale et urbaine d'un pays à l'aide de matrices. Il demande de démontrer des relations matricielles, de calculer des puissances de matrices, et d'exprimer les effectifs en fonction du temps. L'objectif final est de déterminer quand la population urbaine dépassera la population rurale.",
+  "summary": "L'exercice modélise l'évolution des populations rurale et urbaine d'un pays à l'aide d'un système linéaire. Il demande d'exprimer cette évolution sous forme matricielle, de calculer les effectifs à long terme et de déterminer le moment où la population urbaine devient majoritaire.",
   "concepts": [
-    "matrice de transition",
-    "puissance de matrice",
+    "système linéaire",
+    "matrice inverse",
     "diagonalisation",
-    "inverse de matrice",
-    "récurrence matricielle",
-    "limite de suite"
+    "matrice diagonale",
+    "limite de suite",
+    "suite géométrique"
   ],
   "methods": [
     "calcul matriciel",
-    "diagonalisation de matrice",
-    "résolution d'inéquation",
-    "algorithme de calcul itératif"
+    "récurrence",
+    "changement de base",
+    "résolution d'inéquation"
   ],
   "objects": [
-    "matrice carrée",
-    "suite matricielle",
-    "vecteur d'état",
-    "matrice diagonale"
+    "matrice 2x2",
+    "vecteur colonne",
+    "suite numérique",
+    "algorithme"
   ],
-  "content_hash": "80878746e72d635845346f0ea19760ea0664649d3a1b93b0065aca2bebe08d49",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-12-01T10:07:13.140Z"
+  "content_hash": "39e9781301228d0dc3b54ffddfcb907514bb3a60cb40a39efbdf78d9a42f4916",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-02T10:44:07.815Z"
 }

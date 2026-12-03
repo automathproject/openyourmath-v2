@@ -1,0 +1,28 @@
+{
+  "uuid": "wT1r",
+  "source_path": "apmep/terminale/wT1r.tex",
+  "summary": "L'exercice étudie une transformation complexe f définie par z' = 1/(z - 1) et appliquée à des points d'un plan complexe. Il demande d'analyser les propriétés géométriques des images de points sous cette transformation, notamment pour des points situés sur un cercle centré en A.",
+  "concepts": [
+    "transformation complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "symétrie centrale",
+    "géométrie dans le plan complexe",
+    "cercle dans le plan complexe"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "passage en forme exponentielle",
+    "symétrie par rapport à un point",
+    "calcul de module et argument"
+  ],
+  "objects": [
+    "point d'affixe",
+    "cercle dans le plan complexe",
+    "transformation complexe",
+    "affixe complexe"
+  ],
+  "content_hash": "6e903901ba1afac2fa9885f3c7890d8fb8edb8d5c787dbdb1920613ee953d942",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:17:31.974Z"
+}

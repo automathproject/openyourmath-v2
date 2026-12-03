@@ -1,0 +1,30 @@
+{
+  "uuid": "qQg2",
+  "source_path": "apmep/terminale/qQg2.tex",
+  "summary": "L'exercice demande de résoudre une équation dans les nombres complexes, de placer des points dans un repère orthonormal, de calculer une expression complexe et d'en déduire la nature d'un triangle, puis de démontrer que quatre points appartiennent à un même cercle.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "conjugaison complexe",
+    "géométrie dans le plan complexe",
+    "équation du second degré à coefficients complexes",
+    "cercle circonscrit"
+  ],
+  "methods": [
+    "résolution d'équation du second degré",
+    "calcul d'affixes",
+    "placement de points dans un repère",
+    "calcul de rapport complexe",
+    "détermination de la nature d'un triangle",
+    "recherche du centre et du rayon d'un cercle"
+  ],
+  "objects": [
+    "points A, B, C, D",
+    "affixes complexes",
+    "triangle ABC",
+    "cercle Γ"
+  ],
+  "content_hash": "f644648921083a1af2fd0cc0f59fca9386cddbc8373e95ae04f3041735c7ee85",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-03T07:10:57.595Z"
+}
