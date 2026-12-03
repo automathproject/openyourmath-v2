@@ -181,6 +181,7 @@ export async function withRetry(fn, { maxAttempts = 3, delayMs = 1000 } = {}) {
  * @returns {boolean}
  */
 export function isQuotaExceeded(err) {
-  // Deux quotas journaliers : requêtes et jetons d'entrée.
-  return /(requests|input tokens) per day exceeded/i.test(err?.message ?? "");
+  // Deux quotas journaliers : requêtes et jetons d'entrée. Depuis décembre 2026,
+  // le quota de requêtes s'annonce aussi par « Request limit per day exceeded ».
+  return /(requests|input tokens) per day exceeded|request limit per day exceeded/i.test(err?.message ?? "");
 }

@@ -288,6 +288,12 @@ function validateSummary(obj) {
     if (!obj[field].every(x => typeof x === 'string' && x.trim().length > 0)) {
       throw new Error(`Résumé invalide : "${field}" contient des éléments non-string`);
     }
+    // Une liste vide vient d'un modèle qui a ignoré le schéma (ex. « concepts_math »
+    // au lieu de « concepts ») : la refuser plutôt que versionner une métadonnée creuse.
+    if (obj[field].length === 0) {
+      const keys = Object.keys(obj).filter(k => !['summary', 'concepts', 'methods', 'objects'].includes(k));
+      throw new Error(`Résumé invalide : "${field}" est vide${keys.length ? ` (clés inattendues : ${keys.join(', ')})` : ''}`);
+    }
   }
   return obj;
 }
