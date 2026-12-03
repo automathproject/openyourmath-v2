@@ -1,15 +1,29 @@
 {
   "uuid": "Ap4E",
   "source_path": "apmep/terminale/Ap4E.tex",
-  "summary": "L'exercice étudie une suite définie par récurrence et cherche à identifier les termes de cette suite qui sont des nombres parfaits. Il utilise des matrices pour exprimer la relation de récurrence et explore les propriétés arithmétiques des termes de la suite.",
+  "summary": "L'exercice demande d'étudier une suite numérique définie par une relation de récurrence linéaire d'ordre 2 et d'en déterminer l'expression générale à l'aide du calcul matriciel. Il s'agit ensuite d'analyser, via un algorithme et des propriétés arithmétiques, les conditions pour que les termes de cette suite soient des nombres parfaits.",
   "concepts": [
-    "décomposition en facteurs premiers",
+    "suite récurrente linéaire d'ordre 2",
+    "nombre parfait",
+    "nombre premier",
+    "diviseurs d'un entier",
     "somme des diviseurs",
-    "propriétés arithmétiques des puissances de 2"
+    "puissance de matrice"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "raisonnement par récurrence",
+    "calcul matriciel",
+    "expression explicite d'une suite",
+    "somme de progression géométrique",
+    "conjecture"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "suite numérique",
+    "matrice colonne",
+    "entier naturel"
+  ],
   "content_hash": "288728ad91ccb68dfb733138346887ea881430b0a71382d0371359d8b852b6af",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:42:52.025Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:50:47.533Z"
 }

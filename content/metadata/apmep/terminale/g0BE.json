@@ -1,16 +1,26 @@
 {
   "uuid": "g0BE",
   "source_path": "apmep/terminale/g0BE.tex",
-  "summary": "L'exercice porte sur le chiffrement et déchiffrement de messages à l'aide de matrices et de congruences modulo 5. Il utilise des opérations matricielles pour coder et décoder des lettres en exploitant les propriétés de congruence des matrices.",
+  "summary": "L'exercice porte sur un système de cryptographie utilisant des matrices carrées d'ordre 2 et des matrices colonnes à coefficients entiers. Il demande d'effectuer des opérations de codage et de décodage de messages en utilisant des congruences modulo 5.",
   "concepts": [
-    "Congruence de matrices modulo 5",
-    "Produit de matrices",
-    "Chiffrement et déchiffrement matriciel",
-    "Propriétés algébriques des congruences"
+    "congruence",
+    "arithmétique modulaire",
+    "matrice inverse",
+    "matrice identité",
+    "compatibilité des congruences"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "multiplication matricielle",
+    "calcul de reste de division euclidienne",
+    "raisonnement par l'absurde",
+    "vérification de congruence matricielle"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "matrice colonne",
+    "coefficients entiers"
+  ],
   "content_hash": "26036a1b0f84f673368d475fd1ad357c66468a41980aff1987838165b1bd9424",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:45:53.774Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:51:27.964Z"
 }

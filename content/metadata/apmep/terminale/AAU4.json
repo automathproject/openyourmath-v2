@@ -1,23 +1,30 @@
 {
   "uuid": "AAU4",
   "source_path": "apmep/terminale/AAU4.tex",
-  "summary": "L'exercice étudie une transformation complexe $f$ définie par $z' = -1/z$ et appliquée à des points du plan complexe. Il demande de déterminer les images de points donnés, de représenter graphiquement ces transformations, et de prouver des propriétés géométriques liées à cette transformation.",
+  "summary": "L'exercice étudie une transformation du plan complexe définie par la fonction $f(z) = -1/z$. Il demande de déterminer des images de points, d'analyser l'image d'un disque et de démontrer que l'image d'un cercle spécifique est une droite.",
   "concepts": [
-    "Transformation complexe",
-    "Module d'un nombre complexe",
-    "Forme exponentielle d'un nombre complexe",
-    "Équation cartésienne d'un cercle",
-    "Géométrie dans le plan complexe"
+    "nombre complexe",
+    "forme algébrique",
+    "forme exponentielle",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "équation cartésienne du cercle",
+    "image d'un ensemble par une application"
   ],
   "methods": [
-    "Conversion entre formes algébrique et exponentielle",
-    "Calcul de module",
-    "Représentation graphique dans le plan complexe",
-    "Preuve par équivalence d'inégalités",
-    "Détermination d'équations cartésiennes"
+    "multiplication par la quantité conjuguée",
+    "passage de la forme algébrique à la forme exponentielle",
+    "utilisation des propriétés du module",
+    "substitution de variables"
   ],
-  "objects": [],
+  "objects": [
+    "application complexe",
+    "affixe",
+    "cercle",
+    "disque",
+    "droite"
+  ],
   "content_hash": "9e57bc7d1569e505c7107e29ec5fcc59600a1668349e8a10dc40b49002ab1c95",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:55:27.523Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:50:40.875Z"
 }

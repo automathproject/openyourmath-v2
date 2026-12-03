@@ -1,18 +1,27 @@
 {
   "uuid": "0u4C",
   "source_path": "apmep/terminale/0u4C.tex",
-  "summary": "L'exercice modélise le déplacement d'une bouteille entre deux ports (A et B) et l'océan, avec des probabilités de transition données. Il demande de compléter un arbre pondéré, d'établir des relations de récurrence pour les probabilités, et d'utiliser des matrices pour résoudre le problème.",
+  "summary": "L'exercice étudie le déplacement d'une bouteille entre deux ports et l'océan à l'aide d'un modèle probabiliste. Il demande de modéliser l'évolution des probabilités de présence dans chaque lieu via un système linéaire et une suite matricielle.",
   "concepts": [
-    "probabilités conditionnelles",
-    "formule des probabilités totales",
-    "matrices de transition",
-    "récurrence",
-    "puissance de matrices",
-    "algèbre linéaire"
+    "chaîne de Markov",
+    "probabilités totales",
+    "système linéaire",
+    "puissance d'une matrice",
+    "probabilité conditionnelle"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "raisonnement par récurrence",
+    "calcul matriciel",
+    "écriture matricielle d'un système",
+    "utilisation d'un algorithme de type boucle tant que"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "vecteur colonne",
+    "arbre pondéré",
+    "suite matricielle"
+  ],
   "content_hash": "90964eedee0ee24bc0adb6070519baf303d7e535d41deb1dc9b0e0c72d1fabf1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:49:05.573Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:50:26.214Z"
 }

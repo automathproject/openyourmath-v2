@@ -1,18 +1,29 @@
 {
   "uuid": "gRr1",
   "source_path": "apmep/terminale/gRr1.tex",
-  "summary": "L'exercice modélise l'évolution quotidienne des conditions météorologiques d'un village avec trois états possibles (ensoleillé, nuageux, pluvieux) à l'aide de probabilités conditionnelles. Il demande de démontrer des relations de récurrence entre les probabilités des états, d'exprimer ces relations sous forme matricielle, et d'étudier la limite de ces probabilités.",
+  "summary": "L'exercice étudie l'évolution des probabilités d'états météorologiques quotidiens à l'aide d'un modèle matriciel. Il demande de déterminer l'expression analytique et la limite d'une suite de probabilités à partir d'un système d'équations récurrentes.",
   "concepts": [
-    "Chaîne de Markov",
-    "Probabilités conditionnelles",
-    "Formule des probabilités totales",
-    "Algèbre matricielle",
-    "Récurrence",
-    "Limite de suites"
+    "probabilités totales",
+    "chaîne de Markov",
+    "système d'équations linéaires",
+    "suite récurrente matricielle",
+    "limite de suite",
+    "convergence"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "raisonnement par récurrence",
+    "calcul matriciel",
+    "résolution de système linéaire",
+    "changement de variable",
+    "calcul de puissance de matrice"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "vecteur colonne",
+    "suite numérique",
+    "probabilité"
+  ],
   "content_hash": "b30e973e7d0e5e45f4c8d7fdffe2c353aae5ceebbbe684dc6d98eb72b856edf9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:52:04.857Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:51:34.102Z"
 }

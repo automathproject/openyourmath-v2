@@ -1,24 +1,28 @@
 {
   "uuid": "CYdA",
   "source_path": "apmep/terminale/CYdA.tex",
-  "summary": "L'exercice modélise un jeu avec deux urnes contenant des boules numérotées. On tire une boule de l'urne U, on note son nombre x, puis on la place dans l'urne V avant de tirer une boule de V et noter son nombre y. On associe à chaque partie le nombre complexe z = x + iy et on calcule des probabilités liées à z.",
+  "summary": "L'exercice demande de calculer les probabilités de plusieurs événements liés à la valeur d'un nombre complexe $z$ dont les parties réelle et imaginaire sont déterminées par des tirages successifs de boules dans deux urnes. Il s'agit également de démontrer une propriété sur une puissance élevée de ce nombre complexe.",
   "concepts": [
-    "probabilité conditionnelle",
-    "arbre pondéré",
+    "probabilités conditionnelles",
     "nombre complexe",
+    "équation du second degré",
     "module d'un nombre complexe",
-    "forme exponentielle d'un nombre complexe",
-    "équation du second degré à solutions complexes",
-    "géométrie dans le plan complexe",
-    "puissance d'un nombre complexe",
-    "trigonométrie",
-    "calcul algébrique",
-    "calcul exponentiel",
-    "calcul vectoriel"
+    "forme exponentielle",
+    "formule de Moivre"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "arbre pondéré",
+    "calcul de discriminant",
+    "passage à la forme trigonométrique",
+    "calcul de puissance de complexe"
+  ],
+  "objects": [
+    "variable aléatoire discrète",
+    "nombre complexe",
+    "équation quadratique",
+    "disque dans le plan complexe"
+  ],
   "content_hash": "d40ed716b25edc43613eb9a0e8c071093ca57ea62fa5f332adb52491b8c1a472",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:57:45.390Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:51:03.463Z"
 }

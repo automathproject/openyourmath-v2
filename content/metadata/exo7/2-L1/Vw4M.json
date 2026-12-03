@@ -1,28 +1,31 @@
 {
   "uuid": "Vw4M",
   "source_path": "exo7/2-L1/Vw4M.tex",
-  "summary": "L'exercice demande de démontrer l'existence et l'unicité d'une application continue ε associée à une fonction dérivable, puis d'étudier la convergence d'une suite de sommes harmoniques et de ses généralisations.",
+  "summary": "L'exercice demande d'étudier la convergence de sommes de termes du type $f(1/(n+k))$ en utilisant un développement limité à l'ordre 1 en zéro. Il s'agit notamment de déterminer la limite d'une somme harmonique partielle et de généraliser ce résultat à d'autres fonctions dérivables en zéro.",
   "concepts": [
     "dérivabilité",
     "continuité",
-    "suite numérique",
-    "somme de Riemann",
-    "limite de suite",
-    "inégalité de convergence",
-    "fonction logarithme"
+    "convergence de suite",
+    "développement limité",
+    "somme télescopique",
+    "théorème de convergence monotone"
   ],
-  "methods": [],
+  "methods": [
+    "encadrement",
+    "étude de la monotonie",
+    "calcul de limite",
+    "majoration",
+    "substitution"
+  ],
   "objects": [
-    "fonction f",
-    "application ε",
-    "suite (Sₙ)",
-    "suite (σₙ(f))",
-    "limite S",
-    "limite Sₚ"
+    "suite numérique",
+    "fonction réelle",
+    "somme finie",
+    "logarithme népérien"
   ],
   "content_hash": "7d509cc63ec67409dc579dbe39759c53a8922bbfb9632eaac4050f6d9ea03cb0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-30T09:48:34.851Z",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:52:15.790Z",
   "previous_content_hash": "6bd672e55d3d039313e2585c1c929c49ccd188bd3f328b4dd3e0e61b81ddcd03",
   "revalidated_at": "2026-09-01T13:56:30.067Z"
 }

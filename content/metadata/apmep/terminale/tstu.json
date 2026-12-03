@@ -1,18 +1,30 @@
 {
   "uuid": "tstu",
   "source_path": "apmep/terminale/tstu.tex",
-  "summary": "L'exercice étudie des matrices carrées 2x2 à coefficients entiers relatifs dont le déterminant vaut 1. Il demande de vérifier l'appartenance de matrices à cet ensemble, de résoudre des équations diophantiennes associées, et d'étudier les propriétés arithmétiques de suites définies par récurrence à l'aide de ces matrices.",
+  "summary": "L'exercice étudie un ensemble de matrices 2x2 à coefficients entiers dont le déterminant est égal à 1. Il s'agit de résoudre des équations diophantiennes, de manipuler des matrices inversibles et de démontrer l'invariance du PGCD de deux entiers lors d'une transformation matricielle appliquée à des suites.",
   "concepts": [
-    "Matrices à déterminant 1",
-    "Équations diophantiennes",
-    "Théorème de Bézout",
-    "Théorème de Gauss",
-    "PGCD de suites récurrentes",
-    "Inversibilité des matrices"
+    "équation diophantienne",
+    "théorème de Gauss",
+    "théorème de Bézout",
+    "plus grand commun diviseur",
+    "matrice inversible",
+    "déterminant",
+    "premiers entre eux"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "résolution d'équation linéaire dans Z",
+    "calcul de produit matriciel",
+    "calcul de matrice inverse",
+    "raisonnement par divisibilité",
+    "récurrence"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "couple d'entiers relatifs",
+    "suite d'entiers naturels",
+    "matrice identité"
+  ],
   "content_hash": "8a2ce20d773edf1744324b6489cf3506bf1cbbafc975d5a1e08b57d4d2498166",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:47:56.063Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:51:49.781Z"
 }

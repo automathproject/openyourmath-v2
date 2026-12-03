@@ -1,27 +1,31 @@
 {
   "uuid": "Fdnn",
   "source_path": "apmep/terminale/Fdnn.tex",
-  "summary": "Résoudre une équation polynomiale de degré 4 dans les nombres complexes et étudier les propriétés géométriques des points associés à ses racines.",
+  "summary": "L'exercice demande de résoudre une équation polynomiale dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques de points associés à des affixes. Il s'agit notamment de déterminer des formes exponentielles, de caractériser un losange et de calculer une valeur exacte de cosinus.",
   "concepts": [
-    "équation polynomiale",
-    "racines complexes",
-    "module d'un nombre complexe",
+    "nombre complexe",
+    "équation du second degré",
     "forme exponentielle",
+    "forme trigonométrique",
     "argument d'un nombre complexe",
-    "géométrie dans le plan complexe",
-    "cercle dans le plan complexe",
-    "losange"
+    "module d'un nombre complexe",
+    "interprétation géométrique des complexes"
   ],
-  "methods": [],
+  "methods": [
+    "résolution d'équation produit nul",
+    "calcul de module et d'argument",
+    "utilisation de la forme algébrique",
+    "méthode du parallélogramme",
+    "simplification d'expression avec racines imbriquées"
+  ],
   "objects": [
-    "équation polynomiale de degré 4",
-    "racines complexes",
-    "points A et B",
-    "point F",
-    "cercle de centre O et de rayon 2",
-    "losange OAFB"
+    "équation polynomiale",
+    "affixe de point",
+    "cercle",
+    "losange",
+    "angle orienté"
   ],
   "content_hash": "7abc927e513da5a44540a2b36de7a955810b136017ddfcd9045b0072b7411d1a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:58:08.163Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:51:16.491Z"
 }

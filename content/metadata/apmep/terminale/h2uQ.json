@@ -1,18 +1,29 @@
 {
   "uuid": "h2uQ",
   "source_path": "apmep/terminale/h2uQ.tex",
-  "summary": "L'exercice modélise les quantités d'eau dans deux bassins A et B à l'aide de suites et de matrices. Il s'agit de déterminer les limites des suites et la contenance nécessaire pour éviter tout débordement.",
+  "summary": "L'exercice demande de modéliser l'évolution des quantités d'eau dans deux bassins à l'aide d'un système de suites récurrentes linéaires. Il s'agit de déterminer les expressions explicites de ces suites et d'étudier leur convergence pour définir la capacité maximale des bassins.",
   "concepts": [
-    "systèmes d'équations linéaires",
-    "matrices",
-    "suites récurrentes",
-    "diagonalisation de matrices",
-    "limites de suites",
-    "croissance et majoration de suites"
+    "système de suites récurrentes",
+    "diagonalisation",
+    "matrice inversible",
+    "limite de suite",
+    "convergence",
+    "matrice diagonale"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "raisonnement par récurrence",
+    "changement de variable",
+    "calcul de puissance de matrice",
+    "étude de fonction",
+    "calcul de matrice inverse"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "vecteur colonne",
+    "suite numérique",
+    "système linéaire"
+  ],
   "content_hash": "f6fc7cd1d94b5d40d2155540db4b9f809898c960726dab0cc74e19263baabfcb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:52:28.181Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:51:41.279Z"
 }

@@ -1,21 +1,32 @@
 {
   "uuid": "gKy2",
   "source_path": "amscc/gKy2.tex",
-  "summary": "L'exercice porte sur une variable aléatoire X définie par une densité de probabilité f(x) = sin(x) sur l'intervalle ]0, π/2[. Plusieurs questions sont posées pour analyser les propriétés de X et de transformations associées.",
+  "summary": "L'exercice porte sur l'étude d'une variable aléatoire continue définie par une densité proportionnelle à la fonction sinus sur l'intervalle $]0, \frac{\\pi}{2}[$. Il demande le calcul de la constante de normalisation, de la fonction de répartition, de l'espérance, de la fonction caractéristique, ainsi que la détermination de la loi de transformations de cette variable et sa simulation numérique.",
   "concepts": [
-    "Variable aléatoire continue",
-    "Densité de probabilité",
-    "Fonction de répartition",
-    "Espérance",
-    "Fonction caractéristique",
-    "Transformation de variable",
-    "Loi uniforme"
+    "densité de probabilité",
+    "fonction de répartition",
+    "loi de Bernoulli",
+    "fonction caractéristique",
+    "espérance mathématique",
+    "loi uniforme",
+    "transformation de variable aléatoire",
+    "méthode d'inversion de la fonction de répartition"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "intégration par parties",
+    "changement de variable",
+    "formule d'Euler",
+    "calcul d'intégrale définie"
+  ],
+  "objects": [
+    "variable aléatoire continue",
+    "variable aléatoire discrète",
+    "fonction partie entière",
+    "loi uniforme sur [0, 1]"
+  ],
   "content_hash": "adb7d2983b4759fab50d4f8159b50eababd5277998c077ca9b9152f9d2d14700",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-30T11:55:02.643Z",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:50:19.858Z",
   "previous_content_hash": "f6db3f09a0d5c9d3c89e27a0722e2f937145ce08c37fc7a1d2280dd0db4e781c",
   "revalidated_at": "2026-11-08T17:04:11.018Z"
 }

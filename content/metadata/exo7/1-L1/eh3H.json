@@ -1,19 +1,29 @@
 {
   "uuid": "eh3H",
   "source_path": "exo7/1-L1/eh3H.tex",
-  "summary": "Décomposer des fractions rationnelles en éléments simples sur les corps réels ou complexes. Les exercices couvrent divers cas de polynômes au dénominateur, incluant des facteurs linéaires et quadratiques, ainsi que des racines complexes.",
+  "summary": "L'exercice demande la décomposition en éléments simples de diverses fractions rationnelles. Les calculs sont à effectuer alternativement sur les corps des réels et des complexes.",
   "concepts": [
-    "Décomposition en éléments simples",
-    "Fractions rationnelles",
-    "Polynômes irréductibles",
-    "Racines complexes",
-    "Corps des nombres réels et complexes"
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "corps des réels",
+    "corps des complexes",
+    "polynôme",
+    "racine d'un polynôme",
+    "multiplicité d'une racine"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "division euclidienne de polynômes",
+    "factorisation de polynôme",
+    "identification de coefficients"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme unitaire",
+    "polynôme complexe"
+  ],
   "content_hash": "49b75abc64f14ba53697e772565e9c653163dbf4c61b10b63a0d65b9247e72ff",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-30T09:57:35.136Z",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:51:56.019Z",
   "previous_content_hash": "1d79e611fa0316cff9e572ba397edc7dd9c37aabf8e478cf01346e4260b0e2ac",
   "revalidated_at": "2026-09-01T13:56:30.901Z"
 }

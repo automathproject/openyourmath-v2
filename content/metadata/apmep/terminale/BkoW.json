@@ -1,18 +1,29 @@
 {
   "uuid": "BkoW",
   "source_path": "apmep/terminale/BkoW.tex",
-  "summary": "L'exercice étudie une suite définie par une formule explicite et demande de calculer ses premiers termes, d'établir une relation de récurrence, de prouver son entier naturel, d'analyser ses propriétés de divisibilité et de démontrer que ses termes consécutifs sont premiers entre eux. Il utilise également une factorisation pour montrer qu'un terme de la suite n'est pas premier.",
+  "summary": "L'exercice porte sur l'étude d'une suite numérique définie par une expression fractionnaire. Il s'agit de démontrer des propriétés de divisibilité, de primalité et de déterminer le plus grand commun diviseur de termes consécutifs.",
   "concepts": [
-    "Suites définies par récurrence",
-    "Raisonnement par récurrence",
-    "Divisibilité et PGCD",
-    "Congruences modulo 3",
-    "Factorisation et identité remarquable",
-    "Nombres premiers"
+    "divisibilité",
+    "congruence",
+    "plus grand commun diviseur",
+    "nombres premiers",
+    "nombres premiers entre eux",
+    "théorème de Gauss",
+    "raisonnement par récurrence"
   ],
-  "methods": [],
-  "objects": [],
+  "methods": [
+    "calcul de terme de suite",
+    "démonstration par récurrence",
+    "étude des diviseurs",
+    "manipulation de congruences",
+    "factorisation"
+  ],
+  "objects": [
+    "suite numérique",
+    "entier naturel",
+    "produit de termes"
+  ],
   "content_hash": "b32e035c967e1caac89494bfeecad3bb32b003232a1093c454c8788da5b37fd2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-29T21:43:19.651Z"
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-03T07:50:55.303Z"
 }
