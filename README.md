@@ -197,6 +197,7 @@ générés localement et embarqués dans l'image Docker au moment de la construc
 
 Voir `/docs` pour plus de détails.
 
+- [Feuille de route](docs/feuille-de-route.md) : chantiers prévus, leurs tickets et les jalons de la forge.
 - [Ajouter et déployer un exercice](docs/ajouter-et-deployer-un-exercice.md) : procédure complète de contribution et publication.
 - [QCM et sessions en direct](docs/qcm.md) : type de contenu qcm, listes mixtes, sessions de classe sans compte et plafonds de charge.
 - [Classification CPGE](docs/classification-cpge.md) : conception du rattachement des exercices aux programmes de classes préparatoires (programmes officiels sous `content/referentials/cpge/`, importés d'exobase).
