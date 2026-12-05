@@ -1,0 +1,95 @@
+# Feuille de route
+
+Chantiers prévus pour OpenYourMath (openyourmath-v2 et exobase). Ce document
+décrit chaque chantier et ce qui le rend terminé ; le détail vit dans les
+tickets, l'avancement dans les jalons de la forge. Les chantiers ne sont pas
+ordonnés.
+
+État au 5 décembre 2026, version 2.14.16.
+
+| Chantier                             | Tickets                         |
+| ------------------------------------ | ------------------------------- |
+| En classe : copies et vidéoprojection | #9, #13                         |
+| Pertinence de la recherche           | #14                             |
+| Classification automatique           | #8, #6, #7, #3, #4, #5, #12     |
+| Console Python interactive           | #15, #10                        |
+
+## En classe : copies et vidéoprojection
+
+Les deux touchent le même écran : le mode Présenter de la séance
+(`src/lib/seance/`, `SeanceModeBar.svelte`).
+
+- **Partager une copie, V1** (#9) : l'élève photographie sa copie, l'enseignant
+  la projette, zoome, revient à l'énoncé. Design :
+  [partager-une-copie.md](partager-une-copie.md).
+- **Vidéoprojection** (#13) : lisibilité au fond de la salle (taille du texte et des
+  formules, contraste), navigation entre diapos, affichage des figures. Points
+  précis à relever pendant les séances.
+
+**Terminé quand** : une séance de TD complète se déroule au vidéoprojecteur
+sans retour au mode normal : énoncé, copies d'élèves, correction.
+
+## Pertinence de la recherche
+
+#14. La recherche est déjà hybride : BM25, vecteurs, fusion RRF et reranking
+(voir `src/lib/db/HYBRID_SEARCH_PIPELINE.md`). Rien ne mesure pourtant sa
+pertinence : chaque réglage se juge aujourd'hui à l'œil.
+
+- Un jeu de requêtes de référence (une cinquantaine de requêtes réelles, avec
+  les exercices attendus) et un script qui calcule un score.
+- Des améliorations jugées sur ce score : poids BM25 / vecteurs, seuil du
+  rerank, texte indexé, compréhension de la requête (`queryIntent.js`).
+
+**Terminé quand** : le score du jeu de référence est suivi dans les tests et
+a progressé.
+
+## Classification automatique
+
+Rattacher chaque exercice au bon endroit, à la création comme pour la base
+existante.
+
+- **CPGE** : #8 étiquetage L1-L2 avec Albert, #6 rattachements dans `/create`
+  et vue de validation (avec les signalements CPGE, comme exobase#2), #7
+  fiches par section de programme.
+- **Référentiel modules / chapitres / sous-chapitres** : #3 brancher le
+  référentiel, puis #4 s'en servir dans les suggestions et les listes de
+  `/create` ; #12 revoir `metadata-mappings.js`. Les sources d'exobase le
+  respectent déjà (constat du 5 décembre 2026) ; il s'agit d'empêcher les
+  nouveaux exercices de réintroduire des variantes. #5 se réduit à une
+  décision : crouzet et apmep gardent-ils leurs chapitres exo7 ?
+
+**Terminé quand** : `/create` propose le module, le chapitre et les
+rattachements CPGE, et les exercices L1-L2 sont rattachés et validés.
+
+## Console Python interactive
+
+#15. Exécuter dans le navigateur les blocs Python des exercices, pour les modifier
+et les relancer. Une dizaine d'exercices contiennent du Python aujourd'hui
+(`content/code/`).
+
+- Console dans la page d'exercice et en mode Présenter.
+- #10 Assistant `/create` : blocs Python (et figures TikZ).
+
+**Terminé quand** : un bloc Python d'exercice s'exécute et se modifie dans la
+page, sans serveur.
+
+## Idées en attente
+
+- #11 Autres filières CPGE (TSI, TPC, TB, ECG)
+- #8, partie L3-M1 avec un modèle payant : sur décision, coût annoncé avant
+- Partager une copie, V2 : aperçu sur le téléphone de l'enseignant
+
+## Organisation sur la forge
+
+- **Ticket** : une unité livrable, avec sa checklist.
+- **Jalon de groupe** (`automath`) : un chantier ci-dessus ; il regroupe des
+  tickets d'exobase et de v2. Les epics ne sont pas disponibles sur la forge.
+- **Tableau de groupe** « Development » : une colonne par priorité.
+- **Signalements** (exobase, créés depuis le site) : flux continu, hors jalon.
+
+## Rituel
+
+- Quand un chantier est terminé : fermer son jalon, mettre à jour ce document.
+- Régulièrement : trier les signalements.
+- Une idée nouvelle devient d'abord un ticket `priorité::basse`, dans les
+  idées en attente.
