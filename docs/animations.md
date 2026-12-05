@@ -317,8 +317,17 @@ suit la variable `--oym-font-size` (16 px) : une slide la porte par exemple à
 
 Les diaporamas OPTRN (`cours-OPTRN/slides`) le font : la liste `oym_widgets`
 de `deck.json` fait recopier en ligne par `build.py` `kit.css`, `kit.js` et
-chaque figure, lue dans `Exercices/animations/` ; une slide l'affiche par
-`<div data-widget="nom">`.
+chaque figure, lue dans le sous-module exobase du cours ; une slide l'affiche
+par `<div data-widget="nom">`. Le kit y est une copie conforme, rangée dans
+`slides/_commun/oym/` pour que la CI construise sans OpenYourMath : on ne la
+modifie jamais là-bas, `python3 build.py --maj-kit` la remplace par l'original,
+et chaque construction signale une copie qui en diffère. Le contrat de version
+rend une copie en retard sans danger : elle affiche les figures écrites pour
+elle.
+
+Un seul moteur : une nouvelle figure de diaporama s'écrit avec ce kit, et
+l'ancien noyau `slides/_commun/kit.js` disparaîtra quand plus aucun
+`widgets.js` ne s'en servira.
 
 ## Ajouter une animation à un exercice
 
@@ -348,8 +357,10 @@ Pour changer l'aspect de toutes les figures, on modifie `kit.css`.
 
 ## Limites connues
 
-- Dans les diaporamas OPTRN, seule la slide d'ebva passe par le kit : les autres
-  figures restent dans le `widgets.js` de chaque diaporama.
+- Dans les diaporamas OPTRN, seules les figures qui existent ici passent par le
+  kit (7 figures, TD 1 séances 1, 2 et 4) : les autres restent dans le
+  `widgets.js` de chaque diaporama, écrites avec l'ancien noyau, et se migrent
+  au fil des séances.
 - Les étiquettes d'un repère suivent sa réduction : sur un téléphone, un repère
   large reste lisible mais petit. Le bouton « Plein écran » du lecteur aide.
 - Une iframe hors du site n'a pas de hauteur automatique (voir « En iframe »).
