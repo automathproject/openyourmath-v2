@@ -13,6 +13,7 @@ ordonnés.
 | Pertinence de la recherche           | #14                             |
 | Classification automatique           | #8, #6, #7, #3, #4, #12         |
 | Console Python interactive           | #15, #10                        |
+| Plusieurs auteurs et contributions IA | exobase#4, #16 (urgent)        |
 
 ## En classe : copies et vidéoprojection
 
@@ -74,6 +75,23 @@ et les relancer. Une dizaine d'exercices contiennent du Python aujourd'hui
 
 **Terminé quand** : un bloc Python d'exercice s'exécute et se modifie dans la
 page, sans serveur.
+
+## Plusieurs auteurs et contributions IA
+
+Urgent. Un exercice peut avoir plusieurs auteurs, et une IA peut en avoir
+rédigé ou relu la correction : la source doit le dire, en nommant le modèle
+(par exemple Claude Opus 5.5 ou Mistral via Albert).
+
+- **Format** (exobase#4) : co-auteurs dans `\auteur{}`, séparés par `;`, et
+  un champ distinct pour l'IA (modèle, rôle, date). Une IA n'est pas un
+  auteur : elle n'entre pas dans `authors.json` et ne change pas la licence.
+  Syntaxe à valider dans le ticket.
+- **Site** (#16) : affichage des auteurs et de la mention IA, filtre par
+  co-auteur, export LaTeX, et `/create` qui renseigne le champ IA avec le
+  modèle utilisé par son assistant.
+
+**Terminé quand** : un exercice humain corrigé par une IA affiche ses auteurs
+et le nom du modèle, de la source jusqu'à la page.
 
 ## Idées en attente
 
