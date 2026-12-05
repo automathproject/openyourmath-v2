@@ -82,10 +82,11 @@ Urgent. Un exercice peut avoir plusieurs auteurs, et une IA peut en avoir
 rédigé ou relu la correction : la source doit le dire, en nommant le modèle
 (par exemple Claude Opus 5.5 ou Mistral via Albert).
 
-- **Format** (exobase#4) : co-auteurs dans `\auteur{}`, séparés par `;`, et
-  un champ distinct pour l'IA (modèle, rôle, date). Une IA n'est pas un
-  auteur : elle n'entre pas dans `authors.json` et ne change pas la licence.
-  Syntaxe à valider dans le ticket.
+- **Format** (exobase#4, validé le 5 décembre 2026) : co-auteurs dans
+  `\auteur{Maxime Nguyen ; Quentin Liard}`, et un champ distinct, répétable,
+  pour l'IA : `\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-05}`
+  (modèle et version, rôle, date). Une IA n'est pas un auteur : elle n'entre
+  pas dans `authors.json` et ne change pas la licence.
 - **Site** (#16) : affichage des auteurs et de la mention IA, filtre par
   co-auteur, export LaTeX, et `/create` qui renseigne le champ IA avec le
   modèle utilisé par son assistant.
