@@ -11,7 +11,7 @@ ordonnés.
 | ------------------------------------ | ------------------------------- |
 | En classe : copies et vidéoprojection | #9, #13                         |
 | Pertinence de la recherche           | #14                             |
-| Classification automatique           | #8, #6, #7, #3, #4, #5, #12     |
+| Classification automatique           | #8, #6, #7, #3, #4, #12         |
 | Console Python interactive           | #15, #10                        |
 
 ## En classe : copies et vidéoprojection
@@ -55,8 +55,10 @@ existante.
   référentiel, puis #4 s'en servir dans les suggestions et les listes de
   `/create` ; #12 revoir `metadata-mappings.js`. Les sources d'exobase le
   respectent déjà (constat du 5 décembre 2026) ; il s'agit d'empêcher les
-  nouveaux exercices de réintroduire des variantes. #5 se réduit à une
-  décision : crouzet et apmep gardent-ils leurs chapitres exo7 ?
+  nouveaux exercices de réintroduire des variantes. Ce référentiel concerne
+  amscc et exo7 : crouzet se classe par les programmes de CPGE, et apmep
+  relève du secondaire (Terminale) ; ni l'un ni l'autre n'y est aligné
+  (décision du 5 décembre 2026, #5).
 
 **Terminé quand** : `/create` propose le module, le chapitre et les
 rattachements CPGE, et les exercices L1-L2 sont rattachés et validés.
