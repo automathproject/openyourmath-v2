@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import { validateArtifactReferences } from '../../scripts/quality/check-artifacts.js';
+import { hasTikzPicture, validateArtifactReferences, validateTikzArtifacts } from '../../scripts/quality/check-artifacts.js';
 
 const temporaryDirectories = [];
 
@@ -63,5 +63,52 @@ describe('check-artifacts', () => {
     const issues = await validateArtifactReferences(data.entries, data);
     expect(issues).toHaveLength(1);
     expect(issues[0].code).toBe('missing-artifact-file');
+  });
+
+  describe('TikZ', () => {
+    async function tikzFixture({ manifest = true, figures = ['/artifacts/tikz/tikz01-tikz_1.svg'], files = figures } = {}) {
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), 'oym-tikz-'));
+      temporaryDirectories.push(root);
+      const staticRoot = path.join(root, 'static');
+      const artifactsRoot = path.join(staticRoot, 'artifacts');
+      await fs.mkdir(path.join(artifactsRoot, 'tikz'), { recursive: true });
+      if (manifest) {
+        await fs.writeFile(path.join(artifactsRoot, 'tikz01.json'), JSON.stringify({
+          tikz: figures.map((url, index) => ({ id: `tikz_${index + 1}`, url }))
+        }));
+      }
+      for (const url of files) await fs.writeFile(path.join(staticRoot, url.slice(1)), '<svg/>');
+      return {
+        artifactsRoot,
+        staticRoot,
+        entries: [{ filePath: 'content/exercises/amscc/tikz.tex', uuid: 'tikz01', imagePath: null }]
+      };
+    }
+
+    it('detects uncommented tikzpicture environments only', () => {
+      expect(hasTikzPicture('\\begin{tikzpicture}\\end{tikzpicture}')).toBe(true);
+      expect(hasTikzPicture('% \\begin{tikzpicture}')).toBe(false);
+    });
+
+    it('accepts figures whose SVG is present', async () => {
+      const data = await tikzFixture();
+      await expect(validateTikzArtifacts(data.entries, data)).resolves.toEqual([]);
+    });
+
+    it('reports a declared SVG missing from static', async () => {
+      const data = await tikzFixture({
+        figures: ['/artifacts/tikz/tikz01-tikz_1.svg', '/artifacts/tikz/tikz01-tikz_2.svg'],
+        files: ['/artifacts/tikz/tikz01-tikz_1.svg']
+      });
+      const issues = await validateTikzArtifacts(data.entries, data);
+      expect(issues.map(current => current.code)).toEqual(['missing-tikz-file']);
+    });
+
+    it('reports a TikZ exercise without manifest or without declared figure', async () => {
+      const withoutManifest = await tikzFixture({ manifest: false, files: [] });
+      expect((await validateTikzArtifacts(withoutManifest.entries, withoutManifest))[0].code).toBe('missing-artifact-manifest');
+      const withoutFigure = await tikzFixture({ figures: [] });
+      expect((await validateTikzArtifacts(withoutFigure.entries, withoutFigure))[0].code).toBe('missing-tikz-record');
+    });
   });
 });

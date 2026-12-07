@@ -110,6 +110,73 @@ export async function validateArtifactReferences(entries, {
   return issues;
 }
 
+export function hasTikzPicture(source) {
+  return /\\begin\{tikzpicture\}/.test(withoutComments(source));
+}
+
+function extractUuid(source) {
+  return withoutComments(source).match(/\\uuid\s*\{([^}]*)\}/)?.[1]?.trim() || null;
+}
+
+/**
+ * Vérifie que chaque exercice contenant du TikZ a un manifeste qui déclare ses
+ * figures, et que chaque SVG déclaré existe dans static/. Les SVG ne sont pas
+ * versionnés : un build incrémental fait dans un clone neuf ne compile que les
+ * TikZ des exercices modifiés et laisse les autres absents de l'image.
+ */
+export async function validateTikzArtifacts(tikzEntries, {
+  artifactsRoot = ARTIFACTS_ROOT,
+  staticRoot = STATIC_ROOT
+} = {}) {
+  const issues = [];
+
+  for (const entry of tikzEntries) {
+    const manifest = await readArtifact(entry.uuid, artifactsRoot);
+    if (!manifest) {
+      issues.push(issue(entry, 'missing-artifact-manifest', `Manifeste d'artefacts absent : ${entry.uuid}.json`));
+      continue;
+    }
+
+    const figures = Array.isArray(manifest.tikz) ? manifest.tikz : [];
+    if (figures.length === 0) {
+      issues.push(issue(entry, 'missing-tikz-record', 'Figure TikZ absente du manifeste d\'artefacts'));
+      continue;
+    }
+
+    for (const figure of figures) {
+      const publicPath = String(figure.url || '');
+      if (!publicPath.startsWith('/artifacts/tikz/')) {
+        issues.push(issue(entry, 'invalid-tikz-url', `URL de figure TikZ invalide : ${publicPath || '(vide)'}`));
+        continue;
+      }
+      const svgPath = path.join(staticRoot, publicPath.slice(1));
+      try {
+        await fs.access(svgPath);
+      } catch {
+        issues.push(issue(entry, 'missing-tikz-file', `SVG TikZ absent : ${path.relative(ROOT, svgPath)}`));
+      }
+    }
+  }
+
+  return issues;
+}
+
+export async function collectTikzEntries(filePaths) {
+  const entries = [];
+
+  for (const sourceFilePath of filePaths) {
+    const source = await fs.readFile(sourceFilePath, 'utf8');
+    if (!hasTikzPicture(source)) continue;
+    const filePath = path.relative(ROOT, sourceFilePath);
+    const uuid = extractUuid(source);
+    entries.push(uuid
+      ? { filePath, sourceFilePath, uuid, imagePath: null }
+      : { filePath, sourceFilePath, uuid: null, imagePath: null, invalidUuid: true });
+  }
+
+  return entries;
+}
+
 export async function collectArtifactEntries(filePaths, { exercisesRoot = EXERCISES_ROOT } = {}) {
   const entries = [];
 
@@ -160,8 +227,13 @@ async function main() {
     : requestedPaths.map(requestedPath => path.resolve(ROOT, requestedPath));
 
   const entries = await collectArtifactEntries(sourceFiles);
-  const invalidUuid = entries.filter(entry => entry.invalidUuid);
-  const issues = [...invalidUuid, ...await validateArtifactReferences(entries.filter(entry => !entry.invalidUuid))];
+  const tikzEntries = await collectTikzEntries(sourceFiles);
+  const invalidUuid = [...entries, ...tikzEntries].filter(entry => entry.invalidUuid);
+  const issues = [
+    ...invalidUuid,
+    ...await validateArtifactReferences(entries.filter(entry => !entry.invalidUuid)),
+    ...await validateTikzArtifacts(tikzEntries.filter(entry => !entry.invalidUuid))
+  ];
 
   if (issues.length > 0) {
     printIssues(issues);
@@ -170,7 +242,7 @@ async function main() {
     return;
   }
 
-  console.log(`✅ Artefacts d'images cohérents (${entries.length} \\includegraphics vérifié(s)).`);
+  console.log(`✅ Artefacts cohérents (${entries.length} \\includegraphics, ${tikzEntries.length} exercice(s) avec TikZ vérifié(s)).`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
