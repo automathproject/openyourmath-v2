@@ -1,32 +1,31 @@
 {
   "uuid": "Zf0f",
   "source_path": "apmep/terminale/Zf0f.tex",
-  "summary": "L'exercice demande de résoudre une équation du second degré à coefficients complexes et d'étudier les propriétés géométriques de points et de figures dans le plan complexe, notamment la nature d'un quadrilatère.",
+  "summary": "L'exercice demande de résoudre une équation du second degré à coefficients complexes et d'utiliser les nombres complexes pour caractériser des propriétés géométriques (triangles isocèles rectangles et nature d'un quadrilatère) dans le plan complexe.",
   "concepts": [
     "nombre complexe",
     "équation du second degré",
     "affixe d'un point",
     "affixe d'un vecteur",
-    "transformation géométrique",
-    "isométrie",
+    "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "module d'un nombre complexe"
+    "interprétation géométrique du quotient de complexes"
   ],
   "methods": [
     "résolution d'équation",
     "factorisation de polynôme",
-    "calcul d'affixe de milieu",
-    "interprétation géométrique du quotient d'affixes",
-    "caractérisation d'un carré"
+    "calcul de module",
+    "calcul d'argument",
+    "utilisation de la forme algébrique"
   ],
   "objects": [
-    "polynôme complexe",
+    "polynôme du second degré",
     "triangle isocèle rectangle",
     "parallélogramme",
-    "quadrilatère",
+    "carré",
     "plan complexe"
   ],
-  "content_hash": "c2319740d8733c6096c18565754f01f643f6497249d4e0333c4576f712d6e1f6",
+  "content_hash": "aa19790080a23cafb91962f3db485834b54712170f2296df3d4e9af0db2d1bf2",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:24:13.362Z"
+  "indexed_at": "2026-12-07T20:23:28.087Z"
 }

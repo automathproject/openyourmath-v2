@@ -1,29 +1,30 @@
 {
   "uuid": "ZhV1",
   "source_path": "apmep/terminale/ZhV1.tex",
-  "summary": "L'exercice demande de résoudre une équation polynomiale du troisième degré dans l'ensemble des nombres complexes. Il traite ensuite de transformations géométriques dans le plan complexe, notamment une rotation et une homothétie.",
+  "summary": "L'exercice demande de résoudre une équation polynomiale complexe du troisième degré et d'étudier des transformations géométriques dans le plan complexe. Il s'agit notamment de déterminer l'image d'un point par une rotation et de caractériser une homothétie reliant trois points.",
   "concepts": [
     "nombre complexe",
     "équation polynomiale",
     "racine d'un polynôme",
-    "rotation",
-    "homothétie",
+    "rotation dans le plan complexe",
+    "homothétie dans le plan complexe",
     "alignement de points",
     "affixe d'un point"
   ],
   "methods": [
-    "factorisation de polynôme",
     "identification de coefficients",
+    "calcul du discriminant",
     "résolution d'équation du second degré",
-    "écriture complexe d'une transformation"
+    "écriture complexe d'une transformation",
+    "utilisation de la forme exponentielle"
   ],
   "objects": [
-    "polynôme de degré 3",
+    "polynôme du troisième degré",
     "équation du second degré",
-    "plan complexe",
+    "point du plan complexe",
     "transformation géométrique"
   ],
-  "content_hash": "70b279868150a45793d6203adcbdf948e9175fadfd69aacc1e30501da092b799",
+  "content_hash": "e4b60b6c34c5f18c4abb7b5e0a09222c16f64358bfb732e71c318940db1de483",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:24:50.066Z"
+  "indexed_at": "2026-12-07T20:23:43.391Z"
 }

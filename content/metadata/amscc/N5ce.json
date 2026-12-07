@@ -1,0 +1,32 @@
+{
+  "uuid": "N5ce",
+  "source_path": "amscc/N5ce.tex",
+  "summary": "L'exercice demande de déterminer le noyau et l'image d'un endomorphisme de ℝ³ défini par une projection, puis d'étudier les propriétés de décomposition de ℝ³ en somme directe de ces deux sous-espaces.",
+  "concepts": [
+    "endomorphisme",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "somme directe de sous-espaces",
+    "théorème du rang",
+    "projection vectorielle",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "résolution d'un système d'équations linéaires",
+    "calcul de l'image d'une base",
+    "détermination de la dimension d'un espace",
+    "décomposition d'un vecteur en somme directe",
+    "vérification de l'orthogonalité"
+  ],
+  "objects": [
+    "endomorphisme de ℝ³",
+    "sous-espaces vectoriels",
+    "vecteurs générateurs",
+    "base canonique",
+    "décomposition en somme directe"
+  ],
+  "content_hash": "c0da8c379d21e9b5417316d7db74c90d76117f98628eea99fb1b734870f878b1",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:14:50.419Z"
+}

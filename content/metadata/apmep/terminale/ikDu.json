@@ -1,21 +1,21 @@
 {
   "uuid": "ikDu",
   "source_path": "apmep/terminale/ikDu.tex",
-  "summary": "L'exercice porte sur l'étude d'une application du plan complexe définie par une fonction rationnelle simple. Il demande de déterminer des images de points, des points invariants et d'analyser les propriétés géométriques liées aux modules et arguments.",
+  "summary": "L'exercice porte sur l'étude d'une application du plan complexe définie par une fonction rationnelle. Il demande de déterminer des images de points, des points invariants et d'analyser les propriétés géométriques liées aux modules et arguments.",
   "concepts": [
     "nombre complexe",
-    "affixe d'un point",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
     "forme exponentielle",
     "point invariant",
-    "transformation géométrique"
+    "affixe d'un point"
   ],
   "methods": [
     "calcul de module",
     "calcul d'argument",
-    "résolution d'équation complexe",
-    "utilisation des propriétés du module et de l'argument"
+    "résolution d'équation du second degré",
+    "utilisation de la quantité conjuguée",
+    "construction géométrique"
   ],
   "objects": [
     "application complexe",
@@ -23,7 +23,7 @@
     "droite",
     "point du plan complexe"
   ],
-  "content_hash": "f0bbf1d2c1bf22d20c49b7a65cd9684407adaae0b2dacbf531339d7d7dd27177",
+  "content_hash": "3a05d98caed54120ceadfeafad66537a5311d77659d5b7d9e855954b1201ceb7",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:29:19.559Z"
+  "indexed_at": "2026-12-07T20:25:05.350Z"
 }

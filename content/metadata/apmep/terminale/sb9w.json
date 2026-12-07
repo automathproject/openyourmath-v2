@@ -1,32 +1,32 @@
 {
   "uuid": "sb9w",
   "source_path": "apmep/terminale/sb9w.tex",
-  "summary": "L'exercice demande de résoudre une équation dans les nombres complexes et d'étudier des transformations géométriques dans le plan complexe. Il s'agit de déterminer les propriétés de points définis par leurs affixes complexes et d'analyser les relations géométriques entre eux.",
+  "summary": "L'exercice demande de résoudre une équation du second degré dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques de points définis par leurs affixes. Il s'agit notamment de caractériser un cercle, la nature d'un triangle et l'orthogonalité de deux droites via des transformations complexes.",
   "concepts": [
-    "nombres complexes",
+    "nombre complexe",
+    "équation du second degré",
+    "affixe d'un point",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
     "homothétie",
     "rotation",
-    "géométrie dans le plan complexe",
-    "affixe d'un point",
-    "équation du second degré dans C",
-    "cercle dans le plan complexe",
-    "triangle rectangle"
+    "orthogonalité"
   ],
   "methods": [
-    "résolution d'équation du second degré dans C",
-    "calcul d'affixes",
-    "analyse de transformations géométriques",
-    "calcul de distances et angles"
+    "calcul du discriminant",
+    "calcul de distance avec le module",
+    "division de nombres complexes",
+    "utilisation du produit scalaire",
+    "interprétation géométrique du quotient d'affixes"
   ],
   "objects": [
-    "points du plan complexe",
-    "affixes complexes",
-    "homothétie",
-    "rotation",
+    "équation quadratique",
+    "plan complexe",
+    "triangle rectangle isocèle",
     "cercle",
-    "triangle"
+    "droite"
   ],
-  "content_hash": "793aac798aec4da0ea294f8fd3981a2d5dab3d112d2f6ae4e31ad4130cce2c2f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:12:43.699Z"
+  "content_hash": "dc02ff80539eb53389c4118145c3df26d1990f36bb48c96488cf8ed4c1b9170d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:26:57.434Z"
 }

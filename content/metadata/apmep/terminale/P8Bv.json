@@ -1,32 +1,31 @@
 {
   "uuid": "P8Bv",
   "source_path": "apmep/terminale/P8Bv.tex",
-  "summary": "L'exercice porte sur l'étude géométrique de points dans le plan complexe. Il demande de déterminer la nature de triangles et de quadrilatères, ainsi que de caractériser des ensembles de points définis par des égalités de normes de combinaisons de vecteurs.",
+  "summary": "L'exercice demande d'étudier des propriétés géométriques dans le plan complexe à partir de points donnés. Il s'agit de déterminer la nature de triangles et de quadrilatères, ainsi que de caractériser des ensembles de points définis par des égalités de normes de vecteurs.",
   "concepts": [
+    "nombre complexe",
     "affixe d'un point",
-    "forme algébrique d'un nombre complexe",
     "homothétie",
     "barycentre",
-    "module d'un nombre complexe",
-    "caractérisation d'un cercle",
-    "nature d'un triangle"
+    "médiatrice",
+    "cercle",
+    "forme algébrique"
   ],
   "methods": [
     "calcul de quotient de nombres complexes",
-    "utilisation de l'argument pour la nature d'un triangle",
-    "formule de l'affixe d'une image par homothétie",
-    "formule du barycentre",
-    "simplification de combinaisons vectorielles",
-    "identification d'un lieu géométrique"
+    "interprétation géométrique du module et de l'argument",
+    "utilisation des propriétés vectorielles",
+    "caractérisation d'un carré",
+    "simplification d'expressions vectorielles"
   ],
   "objects": [
-    "nombre complexe",
     "point du plan complexe",
-    "ensemble de points",
+    "triangle",
     "quadrilatère",
+    "ensemble de points",
     "vecteur"
   ],
-  "content_hash": "13eb03e2df4ce6c4bd238b2589726a180e62e1ea3f6df43e045170f2fe703659",
+  "content_hash": "97cb9108696eeec27a28dce2ff6a352f1806c2f7d1faa6710dbe68eaab78db03",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:19:08.253Z"
+  "indexed_at": "2026-12-07T20:21:35.050Z"
 }

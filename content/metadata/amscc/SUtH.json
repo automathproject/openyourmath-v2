@@ -1,0 +1,32 @@
+{
+  "uuid": "SUtH",
+  "source_path": "amscc/SUtH.tex",
+  "summary": "L'exercice étudie une application linéaire de dérivation sur un espace vectoriel engendré par cinq fonctions trigonométriques. Il demande de prouver la linéarité de l'application, de calculer ses images sur une base, d'analyser la liberté de familles de vecteurs et de déterminer des bases pour le noyau et l'image de l'application.",
+  "concepts": [
+    "application linéaire",
+    "dérivation",
+    "famille libre",
+    "noyau d'une application",
+    "image d'une application",
+    "théorème du rang",
+    "polynôme",
+    "fonction constante"
+  ],
+  "methods": [
+    "calcul de dérivée",
+    "combinaison linéaire",
+    "restriction de fonction",
+    "utilisation de la relation fondamentale trigonométrique",
+    "théorème du rang"
+  ],
+  "objects": [
+    "espace vectoriel de fonctions",
+    "famille de fonctions trigonométriques",
+    "application de dérivation",
+    "noyau",
+    "image"
+  ],
+  "content_hash": "984cac8ba32242c0502b7929c153254abb0cfde1dcb1a11ab6f83c9887f740e0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:16:20.633Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "aoLz",
+  "source_path": "amscc/aoLz.tex",
+  "summary": "Calculer le rang d'une matrice dépendant d'un paramètre réel, puis déterminer les dimensions du noyau et de l'image de l'application linéaire associée. Pour une valeur spécifique du paramètre, expliciter des bases de ces espaces et vérifier la somme directe dans un cas particulier.",
+  "concepts": [
+    "théorème du rang",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "somme directe d'espaces vectoriels",
+    "déterminant d'une matrice",
+    "colinéarité de vecteurs",
+    "base d'un espace vectoriel"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "développement par ligne ou colonne",
+    "analyse des colonnes d'une matrice",
+    "explicitation de bases",
+    "vérification de la somme directe"
+  ],
+  "objects": [
+    "matrice carrée",
+    "application linéaire",
+    "noyau",
+    "image",
+    "base canonique"
+  ],
+  "content_hash": "59d9645364b43ce58ad6e846b0fe156377a27234e34312c01cc125243790f06d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:19:17.898Z"
+}

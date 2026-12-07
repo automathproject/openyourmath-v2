@@ -7,14 +7,15 @@
     "argument d'un nombre complexe",
     "module d'un nombre complexe",
     "rotation",
-    "caractérisation complexe du parallélogramme",
-    "caractérisation complexe du carré"
+    "caractérisation d'un parallélogramme",
+    "caractérisation d'un carré",
+    "angle orienté"
   ],
   "methods": [
-    "calcul d'affixe",
-    "utilisation de l'exponentielle complexe",
-    "égalité de vecteurs par les affixes",
-    "calcul de rapport de nombres complexes"
+    "utilisation de la forme exponentielle",
+    "calcul de différence d'affixes",
+    "interprétation géométrique du quotient de nombres complexes",
+    "égalité de vecteurs"
   ],
   "objects": [
     "quadrilatère",
@@ -22,7 +23,7 @@
     "nombre complexe",
     "vecteur"
   ],
-  "content_hash": "aebdfb222997b96c14d17854af1f9b7886818e5656dbe6070a0c5c7b2197e24f",
+  "content_hash": "5f86acb5b497269b63a976f3241b0b3f28057be2cba41c06202f211d3131030d",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:24:07.976Z"
+  "indexed_at": "2026-12-07T20:23:20.059Z"
 }

@@ -1,27 +1,27 @@
 {
   "uuid": "OLQ0",
   "source_path": "apmep/terminale/OLQ0.tex",
-  "summary": "L'exercice porte sur l'étude d'une suite complexe définie par une relation de récurrence linéaire d'ordre 1. Il s'agit d'exprimer le terme général de la suite et d'étudier les propriétés géométriques et la périodicité des points associés dans le plan complexe.",
+  "summary": "L'exercice porte sur l'étude d'une suite de nombres complexes définie par une relation de récurrence linéaire d'ordre 1. Il s'agit d'exprimer le terme général de la suite, d'étudier sa périodicité et d'interpréter géométriquement la transformation associée.",
   "concepts": [
     "nombre complexe",
     "suite complexe",
-    "transformation géométrique",
-    "rotation dans le plan complexe",
+    "rotation",
+    "point invariant",
     "affixe d'un point",
-    "suite périodique"
+    "périodicité"
   ],
   "methods": [
     "raisonnement par récurrence",
-    "calcul de somme géométrique",
-    "expression du terme général d'une suite arithmético-géométrique",
-    "caractérisation complexe d'une rotation"
+    "calcul de terme général",
+    "caractérisation complexe d'une rotation",
+    "résolution d'équation complexe"
   ],
   "objects": [
     "suite récurrente",
-    "nombre complexe",
-    "point du plan complexe"
+    "plan complexe",
+    "transformation géométrique"
   ],
-  "content_hash": "c8856aec49b783f7c5980f96324463c0cbf1cc8981828cbef0965b24176a58c7",
+  "content_hash": "03e056860dc91d59cf205ca0b8abf36be2f1827ff642bc1f51b3908374c87765",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:51:12.263Z"
+  "indexed_at": "2026-12-07T20:21:17.806Z"
 }

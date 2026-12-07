@@ -1,0 +1,31 @@
+{
+  "uuid": "LdGt",
+  "source_path": "amscc/LdGt.tex",
+  "summary": "L'exercice demande d'étudier la réduction d'un endomorphisme de $\\mathbb{R}^4$ donné par une matrice carrée. Il s'agit de déterminer ses valeurs propres, ses vecteurs propres, et de construire une base permettant sa trigonalisation.",
+  "concepts": [
+    "valeur propre",
+    "vecteur propre",
+    "multiplicité",
+    "sous-espace propre",
+    "diagonalisation",
+    "trigonalisation",
+    "polynôme caractéristique",
+    "polynôme minimal"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "résolution de système linéaire",
+    "recherche de vecteurs propres généralisés",
+    "changement de base",
+    "règle de Sarrus"
+  ],
+  "objects": [
+    "endomorphisme",
+    "matrice 4x4",
+    "base de $\\mathbb{R}^4$",
+    "matrice triangulaire supérieure"
+  ],
+  "content_hash": "ec48cd233b3171196bf6c027f496df70a467c3171ea1ea82a793fef230aaf641",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:29:47.028Z"
+}

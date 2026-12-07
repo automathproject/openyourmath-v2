@@ -1,28 +1,28 @@
 {
   "uuid": "6ZR6",
   "source_path": "apmep/terminale/6ZR6.tex",
-  "summary": "L'exercice demande de déterminer les affixes de points définissant des carrés construits sur les côtés d'un triangle OAB. Il s'agit ensuite de calculer des distances et un angle entre les centres de ces carrés et le milieu du segment [AB].",
+  "summary": "L'exercice demande de déterminer les affixes de points définissant des carrés construits sur les côtés d'un triangle OAB. Il s'agit ensuite d'étudier la nature du triangle formé par les centres de ces carrés et le milieu du segment [AB].",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "rotation dans le plan complexe",
-    "centre de gravité",
-    "module d'un nombre complexe",
-    "argument d'un nombre complexe"
+    "angle orienté",
+    "distance entre deux points",
+    "triangle rectangle isocèle"
   ],
   "methods": [
     "calcul d'affixe",
-    "utilisation de l'exponentielle complexe",
-    "calcul de distance entre deux points",
-    "calcul d'angle orienté"
+    "utilisation de l'exponentielle imaginaire",
+    "calcul de module",
+    "calcul d'argument"
   ],
   "objects": [
-    "point du plan complexe",
+    "affixe",
+    "vecteur",
     "segment",
-    "carré",
-    "angle orienté"
+    "angle"
   ],
-  "content_hash": "5f708316f582e99e45021cb6e23ba0ad503d1219993d6830191b78d86ab25226",
+  "content_hash": "563395b9ac1626a959bd47c1a70277c56bf861a206472044073f341d4776ed6d",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:45:33.841Z"
+  "indexed_at": "2026-12-07T16:41:03.931Z"
 }

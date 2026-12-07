@@ -1,0 +1,32 @@
+{
+  "uuid": "S2G5",
+  "source_path": "amscc/S2G5.tex",
+  "summary": "L'exercice demande de déterminer les expressions des termes généraux de deux suites réelles couplées définies par un système de récurrence linéaire. La résolution passe par une modélisation matricielle et l'étude de la matrice associée.",
+  "concepts": [
+    "suite récurrente linéaire",
+    "diagonalisation",
+    "valeur propre",
+    "vecteur propre",
+    "sous-espace vectoriel",
+    "noyau",
+    "rang d'une matrice",
+    "théorème du rang"
+  ],
+  "methods": [
+    "écriture matricielle",
+    "calcul de puissance de matrice",
+    "changement de base",
+    "récurrence",
+    "calcul de matrice inverse"
+  ],
+  "objects": [
+    "système de suites réelles",
+    "matrice 2x2",
+    "matrice de passage",
+    "matrice diagonale",
+    "vecteur colonne"
+  ],
+  "content_hash": "f071909da291d001ca46fc07c098f69ee11716c62c4bbd1b0d08313672c27ba7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:30:05.949Z"
+}

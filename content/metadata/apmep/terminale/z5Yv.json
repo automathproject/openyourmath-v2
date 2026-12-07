@@ -1,31 +1,30 @@
 {
   "uuid": "z5Yv",
   "source_path": "apmep/terminale/z5Yv.tex",
-  "summary": "L'exercice demande de manipuler des nombres complexes dans le plan complexe pour étudier des propriétés géométriques. On considère trois points A, B et C définis par leurs affixes complexes et on applique une transformation f à ces points pour analyser leurs images.",
+  "summary": "L'exercice porte sur l'étude de points du plan complexe et d'une application transformant ces points. Il demande de démontrer des propriétés géométriques (triangle équilatéral, alignement) et d'établir l'image d'une droite par une application quadratique.",
   "concepts": [
-    "nombres complexes",
-    "affixe d'un point",
+    "nombre complexe",
     "forme exponentielle",
+    "affixe d'un point",
     "isobarycentre",
-    "géométrie dans le plan complexe",
     "alignement de points",
-    "parabole"
+    "équation de droite",
+    "équation de parabole"
   ],
   "methods": [
-    "calcul d'affixe",
-    "transformation complexe",
-    "démonstration d'alignement",
-    "analyse de parabole"
+    "calcul de module et d'argument",
+    "calcul de distance entre deux points",
+    "comparaison d'arguments",
+    "substitution de variables",
+    "expression d'un point d'une droite par son affixe"
   ],
   "objects": [
-    "points A, B, C",
-    "affixes complexes",
-    "isobarycentre G",
-    "transformation f",
-    "droite (AB)",
-    "parabole"
+    "triangle équilatéral",
+    "application complexe",
+    "parabole",
+    "isobarycentre de quatre points"
   ],
-  "content_hash": "419f62eccfd2db365f4028ce68776d795acfefb3e4a0d1b99f92c90c1598c426",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:21:45.194Z"
+  "content_hash": "06f1de8d90cf87e416a0a91baab34642baf379c4de90d5e32897597d70be3406",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:28:38.130Z"
 }

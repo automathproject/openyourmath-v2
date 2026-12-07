@@ -1,0 +1,27 @@
+{
+  "uuid": "DcCa",
+  "source_path": "amscc/DcCa.tex",
+  "summary": "L'exercice demande de montrer qu'un ensemble de matrices réelles d'ordre 3 est un sous-espace vectoriel, puis de déterminer sa dimension et une base. L'ensemble est défini par une famille de matrices paramétrées par trois réels.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "famille génératrice",
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "espace vectoriel des matrices"
+  ],
+  "methods": [
+    "décomposition en matrices élémentaires",
+    "étude de la liberté d'une famille",
+    "détermination d'une base"
+  ],
+  "objects": [
+    "matrice réelle d'ordre 3",
+    "sous-espace vectoriel de matrices",
+    "famille de matrices génératrice",
+    "base de matrices"
+  ],
+  "content_hash": "7bf05089be9e6b7297e67db7c1be688697215359332ff4b3dfeb0e97ae36a5aa",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:24:19.883Z"
+}

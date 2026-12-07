@@ -1,30 +1,31 @@
 {
   "uuid": "XgJ4",
   "source_path": "apmep/terminale/XgJ4.tex",
-  "summary": "L'exercice porte sur l'étude géométrique de rotations dans le plan complexe. Il s'agit de démontrer, pour un cas particulier puis pour un cas général, que la droite reliant un point à son image par une rotation coupe le segment reliant un second point à son image en son milieu.",
+  "summary": "L'exercice demande d'étudier les propriétés géométriques de points et de droites dans le plan complexe, notamment après l'application d'une rotation de centre O et d'angle $\\theta$. L'objectif final est de démontrer que la droite reliant un point à son image par la rotation coupe le segment reliant un second point à son image en son milieu.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "rotation dans le plan complexe",
     "forme algébrique",
-    "triangle rectangle isocèle",
-    "milieu d'un segment",
-    "colinéarité",
+    "forme exponentielle",
+    "alignement de points",
     "orthogonalité"
   ],
   "methods": [
-    "calcul d'affixe",
-    "utilisation de l'exponentielle complexe",
-    "équation de droite",
-    "calcul de rapport de nombres complexes"
+    "calcul de quotient d'affixes",
+    "utilisation du conjugué",
+    "équation cartésienne de droite",
+    "formule du milieu d'un segment",
+    "interprétation géométrique du quotient d'affixes"
   ],
   "objects": [
     "point du plan complexe",
     "rotation",
+    "droite",
     "segment",
-    "droite"
+    "triangle rectangle isocèle"
   ],
-  "content_hash": "10caa60b4569242c64b44896cad1736964a63c3816c2b57bd1337b0bc3134bba",
+  "content_hash": "6b8d08cf4d2fa1c736efa551a8b0f70198541139e8e6f895e180bb7d5b1c20f6",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:22:40.400Z"
+  "indexed_at": "2026-12-07T20:23:05.082Z"
 }

@@ -1,28 +1,29 @@
 {
   "uuid": "h4BD",
   "source_path": "apmep/terminale/h4BD.tex",
-  "summary": "L'exercice demande de construire des points et des triangles rectangles isocèles directs dans le plan complexe, puis d'étudier les propriétés géométriques et algébriques de ces constructions. On manipule des affixes de points et des transformations géométriques.",
+  "summary": "L'exercice demande de déterminer les affixes de points formant des triangles rectangles isocèles directs et d'étudier les propriétés géométriques (perpendicularité et longueur) de segments reliant ces points.",
   "concepts": [
-    "nombres complexes",
+    "nombre complexe",
     "affixe d'un point",
-    "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "rotation dans le plan complexe",
-    "géométrie complexe"
+    "module d'un nombre complexe",
+    "triangle rectangle isocèle",
+    "transformation géométrique",
+    "perpendicularité"
   ],
   "methods": [
     "calcul d'affixe",
-    "construction géométrique",
-    "utilisation de la condition de perpendicularité",
-    "calcul de module et d'argument"
+    "utilisation du quotient d'affixes",
+    "interprétation géométrique du module et de l'argument",
+    "résolution d'équation complexe"
   ],
   "objects": [
-    "points du plan complexe",
-    "triangles rectangles isocèles",
-    "affixes de points",
-    "droites dans le plan complexe"
+    "point du plan complexe",
+    "segment",
+    "droite",
+    "triangle"
   ],
-  "content_hash": "c2feefd38e5378d6a79fe70b1547fb8bad6e9c6c6d5ffaac8fb27f7af0dbb1d8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-02T16:12:47.772Z"
+  "content_hash": "764c6fd267213edcb287c37a5a7eea0c96079406ad16b5c80ea9f8e02c505c6a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:24:38.933Z"
 }

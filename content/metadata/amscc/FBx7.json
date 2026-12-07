@@ -1,0 +1,29 @@
+{
+  "uuid": "FBx7",
+  "source_path": "amscc/FBx7.tex",
+  "summary": "L'exercice demande l'étude des propriétés spectrales d'une matrice carrée de taille 4 dépendant d'un paramètre réel k. Il s'agit de déterminer son rang, son polynôme caractéristique et son polynôme minimal, notamment pour une valeur spécifique de k.",
+  "concepts": [
+    "valeur propre",
+    "polynôme caractéristique",
+    "polynôme minimal",
+    "polynôme annulateur",
+    "théorème du rang",
+    "trace d'une matrice",
+    "multiplicité d'une valeur propre",
+    "diagonalisabilité"
+  ],
+  "methods": [
+    "calcul de rang",
+    "détermination du noyau",
+    "factorisation de polynôme",
+    "calcul matriciel"
+  ],
+  "objects": [
+    "matrice 4x4",
+    "paramètre réel",
+    "espace vectoriel"
+  ],
+  "content_hash": "3f6072d369b0cc38e023d4bb163845084125bd95589c63c5afad4aaae23845dc",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:29:15.937Z"
+}

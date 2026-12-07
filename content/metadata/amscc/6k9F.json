@@ -1,0 +1,28 @@
+{
+  "uuid": "6k9F",
+  "source_path": "amscc/6k9F.tex",
+  "summary": "L'exercice demande de construire une application linéaire de R³ dans R⁴ dont l'image est un sous-espace vectoriel V de R⁴ donné par deux équations linéaires, et dont le noyau est un sous-espace vectoriel de R³ donné par une équation linéaire.",
+  "concepts": [
+    "application linéaire",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "théorème du rang",
+    "dimension d'un espace vectoriel",
+    "base d'un espace vectoriel",
+    "sous-espace vectoriel"
+  ],
+  "methods": [
+    "construction d'une application linéaire par images de vecteurs de base",
+    "vérification par le théorème du rang",
+    "détermination de bases de sous-espaces vectoriels"
+  ],
+  "objects": [
+    "sous-espace vectoriel V de R⁴",
+    "noyau de l'application linéaire",
+    "base de R³",
+    "matrice d'une application linéaire"
+  ],
+  "content_hash": "c365cb350a8525de0860c683e1ddb1b22670a699e4cbb8086945a603d4819049",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:08:15.842Z"
+}

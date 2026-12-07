@@ -1,29 +1,31 @@
 {
   "uuid": "18Ry",
   "source_path": "apmep/terminale/18Ry.tex",
-  "summary": "L'exercice demande la résolution d'une équation polynomiale du troisième degré dans l'ensemble des nombres complexes. Il propose ensuite une étude géométrique dans le plan complexe impliquant des rotations, des parallélogrammes et la nature d'un triangle.",
+  "summary": "L'exercice demande la résolution d'une équation polynomiale du troisième degré dans l'ensemble des nombres complexes. Il propose ensuite une étude géométrique dans le plan complexe impliquant des rotations, des parallélogrammes et la caractérisation d'un triangle.",
   "concepts": [
     "équation polynomiale",
     "racine d'un polynôme",
-    "forme algébrique d'un nombre complexe",
-    "forme exponentielle d'un nombre complexe",
+    "forme algébrique",
+    "forme exponentielle",
     "affixe d'un point",
-    "rotation dans le plan complexe",
-    "caractérisation complexe d'un triangle rectangle isocèle"
+    "rotation",
+    "parallélogramme",
+    "triangle rectangle isocèle"
   ],
   "methods": [
     "factorisation de polynôme",
     "résolution d'équation du second degré",
     "calcul d'affixe",
-    "utilisation du rapport d'affixes"
+    "utilisation du rapport d'affixes",
+    "composition de rotation"
   ],
   "objects": [
-    "équation du troisième degré",
     "nombre complexe",
+    "polynôme du troisième degré",
     "plan complexe",
     "triangle"
   ],
-  "content_hash": "27f73a49ff7ade94f77b7392faa85f0068d009fdcec27af07f2234ad86b541a5",
+  "content_hash": "e06519070829135c91e4556a0f5ca671033f4508f7381ea65e9e0380bce2357b",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:45:01.157Z"
+  "indexed_at": "2026-12-07T16:40:38.453Z"
 }

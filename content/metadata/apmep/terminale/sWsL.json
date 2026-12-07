@@ -1,29 +1,30 @@
 {
   "uuid": "sWsL",
   "source_path": "apmep/terminale/sWsL.tex",
-  "summary": "L'exercice porte sur une transformation complexe définie par une application f qui associe à tout point M d'affixe z (distinct de i) un point M' d'affixe z' = (z - i)/(conjugué de z + i). On demande de calculer l'image d'un point spécifique, de démontrer l'absence de point invariant, et d'étudier les propriétés géométriques de cette transformation.",
+  "summary": "L'exercice étudie une application du plan complexe définie par un quotient impliquant un nombre complexe et son conjugué. Il s'agit d'analyser les points invariants de cette application, d'en déterminer les propriétés géométriques et de trouver l'image d'une droite spécifique.",
   "concepts": [
     "nombre complexe",
-    "conjugaison",
-    "point invariant",
+    "affixe",
+    "conjugaison complexe",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "transformation géométrique"
+    "point invariant",
+    "cercle trigonométrique"
   ],
   "methods": [
-    "calcul d'affixe",
-    "démonstration par l'absurde",
+    "résolution d'un système d'équations",
     "calcul de module",
     "calcul d'argument",
-    "analyse de transformation"
+    "interprétation géométrique",
+    "utilisation des propriétés du conjugué"
   ],
   "objects": [
-    "point du plan complexe",
-    "droite du plan complexe",
-    "affixe complexe",
+    "application complexe",
+    "droite",
+    "point",
     "vecteur directeur"
   ],
-  "content_hash": "710ba84e5c8ecd2f25ce70457d680fe118f53366d39f790911a3454450cb573a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:12:07.683Z"
+  "content_hash": "10d33bcb75d82ac1acd25b0ac672635a923b35da424641111b0f118a2de84b79",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:26:50.417Z"
 }

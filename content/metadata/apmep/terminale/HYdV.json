@@ -1,28 +1,28 @@
 {
   "uuid": "HYdV",
   "source_path": "apmep/terminale/HYdV.tex",
-  "summary": "L'exercice demande la manipulation de trois nombres complexes, notamment le calcul d'un quotient et d'une puissance élevée. Il s'agit également de déterminer des valeurs trigonométriques et de réaliser des constructions géométriques dans le plan complexe.",
+  "summary": "L'exercice demande la manipulation de trois nombres complexes, dont l'un est défini comme le quotient des deux autres. Il s'agit de déterminer leurs formes algébriques, polaires et exponentielles, d'en déduire des valeurs trigonométriques et de calculer une puissance élevée.",
   "concepts": [
+    "nombre complexe",
     "forme algébrique",
     "forme trigonométrique",
+    "forme exponentielle",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "formule de Moivre",
-    "interprétation géométrique des nombres complexes"
+    "affixe d'un point"
   ],
   "methods": [
-    "division de nombres complexes",
-    "calcul de module et d'argument",
-    "passage de la forme polaire à la forme algébrique",
-    "puissance d'un nombre complexe"
+    "multiplication par le conjugué",
+    "calcul de quotient de nombres complexes",
+    "formule de Moivre",
+    "simplification d'argument modulo 2pi"
   ],
   "objects": [
-    "nombre complexe",
     "quotient de nombres complexes",
-    "affixe de point",
+    "puissance de nombre complexe",
     "repère orthonormal"
   ],
-  "content_hash": "eea08fabdf41e0e1a0dd7a64c99767c9c82f25f0711e901f8aa32fb1e6370016",
+  "content_hash": "6d6d52550de4d9bfe7fa71efdfcd98278a10b187511e0b143bfba78fd21ead79",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:48:50.843Z"
+  "indexed_at": "2026-12-07T16:42:34.510Z"
 }

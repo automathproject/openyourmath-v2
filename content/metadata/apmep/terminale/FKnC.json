@@ -1,29 +1,31 @@
 {
   "uuid": "FKnC",
   "source_path": "apmep/terminale/FKnC.tex",
-  "summary": "L'exercice demande d'étudier les propriétés géométriques d'un triangle ABC dont l'origine est à la fois le centre de gravité et le centre du cercle circonscrit. Il s'agit de déterminer la nature du triangle en utilisant des affixes complexes.",
+  "summary": "L'exercice demande d'étudier les propriétés géométriques d'un triangle ABC dont l'origine du repère est à la fois le centre de gravité et le centre du cercle circonscrit. Il s'agit de démontrer que ce triangle est équilatéral en utilisant les affixes complexes des points.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "module d'un nombre complexe",
+    "argument d'un nombre complexe",
     "centre de gravité",
     "cercle circonscrit",
-    "triangle équilatéral",
-    "argument d'un nombre complexe"
+    "médiatrice",
+    "triangle équilatéral"
   ],
   "methods": [
     "interprétation géométrique du module",
-    "caractérisation du centre de gravité",
-    "calcul de quotient de nombres complexes",
-    "résolution d'équation modulaire"
+    "interprétation géométrique de l'argument",
+    "écriture exponentielle",
+    "caractérisation d'un ensemble de points",
+    "calcul de quotient de nombres complexes"
   ],
   "objects": [
-    "point d'affixe complexe",
-    "triangle",
+    "affixe",
     "cercle",
-    "droite médiatrice"
+    "triangle",
+    "droite"
   ],
-  "content_hash": "d42099c51613868e72f74a5c514144f98c7cee5043c788a1abb1dfa237629425",
+  "content_hash": "2b8bdbed12c080c6daa9895f44e76387b11cd7945c52e20b13b74d56deffe7bb",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:48:07.488Z"
+  "indexed_at": "2026-12-07T16:42:16.759Z"
 }

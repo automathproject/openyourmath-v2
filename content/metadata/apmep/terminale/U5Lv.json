@@ -1,28 +1,30 @@
 {
   "uuid": "U5Lv",
   "source_path": "apmep/terminale/U5Lv.tex",
-  "summary": "L'exercice porte sur l'utilisation des nombres complexes pour résoudre des problèmes de géométrie plane. Il demande d'établir des relations entre affixes et mesures d'angles, d'étudier une application complexe et de déterminer la nature d'une transformation géométrique.",
+  "summary": "L'exercice porte sur l'utilisation des nombres complexes pour résoudre des problèmes de géométrie plane. Il demande d'établir des relations entre affixes, angles et distances, et d'étudier les propriétés d'une application complexe, notamment son point invariant et la nature d'un triangle associé.",
   "concepts": [
-    "affixe d'un point",
-    "argument d'un nombre complexe",
-    "module d'un nombre complexe",
+    "affixe d'un vecteur",
+    "argument d'un quotient",
+    "module d'un quotient",
     "point invariant",
     "forme exponentielle",
-    "similitude directe"
+    "transformation complexe"
   ],
   "methods": [
     "calcul d'argument",
     "calcul de module",
     "résolution d'équation complexe",
-    "interprétation géométrique du quotient d'affixes"
+    "interprétation géométrique",
+    "relation de Chasles"
   ],
   "objects": [
     "nombre complexe",
     "application complexe",
-    "vecteur du plan",
-    "triangle"
+    "point invariant",
+    "triangle",
+    "plan complexe"
   ],
-  "content_hash": "b8f42e464d97a18f67aacfdd57d22cb53d24df88b18d4919a3aefd4058a499d4",
+  "content_hash": "7ca7c74a03d937967bafb7611900d3ea9207558eddee40d1b17f393ba6a37f65",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:21:37.406Z"
+  "indexed_at": "2026-12-07T20:22:24.015Z"
 }

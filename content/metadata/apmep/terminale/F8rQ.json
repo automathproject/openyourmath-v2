@@ -1,29 +1,29 @@
 {
   "uuid": "F8rQ",
   "source_path": "apmep/terminale/F8rQ.tex",
-  "summary": "L'exercice demande d'étudier les propriétés géométriques de points définis dans le plan complexe via des rotations et une homothétie. Il s'agit de déterminer des affixes, de caractériser la nature de triangles et d'analyser la position relative d'une droite et d'un cercle.",
+  "summary": "L'exercice demande d'étudier les propriétés géométriques de triangles formés par des points définis via des transformations complexes. Il s'agit de déterminer des affixes, de caractériser la nature de triangles et d'analyser la position relative d'une droite et d'un cercle.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "rotation",
     "homothétie",
-    "forme exponentielle",
-    "cercle circonscrit",
-    "triangle équilatéral"
+    "module d'un nombre complexe",
+    "triangle équilatéral",
+    "tangente à un cercle"
   ],
   "methods": [
-    "multiplication par un complexe de module 1",
     "écriture complexe d'une transformation",
-    "calcul de somme de nombres complexes",
-    "utilisation des propriétés de l'homothétie"
+    "calcul de distance avec le module",
+    "utilisation de la forme exponentielle",
+    "caractérisation du milieu d'un segment"
   ],
   "objects": [
-    "point du plan complexe",
-    "cercle unité",
+    "cercle",
     "triangle",
+    "affixe",
     "droite"
   ],
-  "content_hash": "d3302d0ab192d36f15f7e545f8ebdbdc7ad501547c51951b9688023667479265",
+  "content_hash": "43067c0e4aaad6007167a38fb5dede5c5615c163f2255d0c0a984ef5863556cb",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:48:01.601Z"
+  "indexed_at": "2026-12-07T16:42:09.713Z"
 }

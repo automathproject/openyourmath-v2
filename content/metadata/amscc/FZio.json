@@ -1,0 +1,28 @@
+{
+  "uuid": "FZio",
+  "source_path": "amscc/FZio.tex",
+  "summary": "L'exercice demande de déterminer la dimension du noyau d'un endomorphisme d'un espace vectoriel de dimension 3, selon la valeur d'un paramètre réel λ apparaissant dans la matrice de l'application linéaire.",
+  "concepts": [
+    "théorème du rang",
+    "déterminant d'une matrice",
+    "valeurs propres",
+    "rang d'une matrice",
+    "noyau d'un endomorphisme",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "développement par la dernière ligne",
+    "analyse des cas particuliers",
+    "calcul du rang d'une matrice"
+  ],
+  "objects": [
+    "matrice d'un endomorphisme",
+    "espace vectoriel de dimension 3",
+    "noyau d'une application linéaire",
+    "paramètre réel"
+  ],
+  "content_hash": "77261a5608ef5d579900c67219190d88525f7599fa5600db61ce531163af68f8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:11:48.901Z"
+}

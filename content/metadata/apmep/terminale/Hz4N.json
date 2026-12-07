@@ -1,31 +1,29 @@
 {
   "uuid": "Hz4N",
   "source_path": "apmep/terminale/Hz4N.tex",
-  "summary": "L'exercice étudie une transformation géométrique dans le plan complexe associant à un point M d'affixe z son image M' milieu du segment [MM1] où M1 a pour affixe 1/z. Il s'agit de déterminer des propriétés métriques, des affixes d'images et de caractériser des ensembles de points.",
+  "summary": "L'exercice étudie une transformation géométrique dans le plan complexe associant à un point M son image M', milieu du segment reliant M au point d'affixe inverse de celle de M. Il s'agit de déterminer des propriétés métriques, des images de points spécifiques et des ensembles de points particuliers.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "milieu d'un segment",
+    "inverse d'un nombre complexe",
     "ensemble de points",
-    "cercle",
-    "segment"
+    "forme exponentielle"
   ],
   "methods": [
-    "calcul d'affixe",
-    "utilisation des propriétés du module",
-    "utilisation des propriétés de l'argument",
-    "résolution d'équation complexe"
+    "calcul d'affixe de milieu",
+    "résolution d'équation complexe",
+    "utilisation des formules d'Euler",
+    "interprétation géométrique du module et de l'argument"
   ],
   "objects": [
     "plan complexe",
-    "affixe",
-    "nombre complexe inverse",
-    "cercle de centre O",
-    "segment"
+    "cercle",
+    "segment",
+    "nombre complexe"
   ],
-  "content_hash": "8f5e58cc572687c00de0764f03dbd380832a1e63e09eb02780ba8be6457bc2b0",
+  "content_hash": "dda7ea4816fc9197edbbaf58e6b16b62c7fb2894ea1780ed232ed55d753c8fda",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:49:24.738Z"
+  "indexed_at": "2026-12-07T20:20:42.595Z"
 }

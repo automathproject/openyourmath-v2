@@ -1,20 +1,21 @@
 {
   "uuid": "Zff1",
   "source_path": "apmep/terminale/Zff1.tex",
-  "summary": "L'exercice porte sur l'étude d'une application du plan complexe définie par une transformation homographique. Il s'agit de déterminer des images de points, d'étudier l'image d'un cercle et de droites spécifiques.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une transformation homographique. Il s'agit de déterminer des images de points, de caractériser l'image de cercles et de droites, et d'analyser des points invariants.",
   "concepts": [
     "nombre complexe",
     "transformation homographique",
     "affixe d'un point",
-    "image d'un ensemble par une application",
-    "imaginaire pur",
-    "module d'un nombre complexe"
+    "point invariant",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "imaginaire pur"
   ],
   "methods": [
-    "calcul d'image",
-    "manipulation algébrique de fractions complexes",
-    "caractérisation géométrique d'un cercle",
-    "étude d'une condition sur la partie réelle"
+    "calcul algébrique",
+    "interprétation géométrique",
+    "étude d'image d'un ensemble",
+    "résolution d'équation complexe"
   ],
   "objects": [
     "application complexe",
@@ -22,7 +23,7 @@
     "droite",
     "axe imaginaire"
   ],
-  "content_hash": "894a54bb72fea3809eaf327cf92b2f1afa1278482f83f00322a16cfee76cbefa",
+  "content_hash": "dd32907ce37bc7270f127fe96b8d9673c33f2de2fd0a111d7206a83110394748",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:24:22.217Z"
+  "indexed_at": "2026-12-07T20:23:35.926Z"
 }

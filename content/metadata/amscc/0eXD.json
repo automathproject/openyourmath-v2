@@ -1,0 +1,32 @@
+{
+  "uuid": "0eXD",
+  "source_path": "amscc/0eXD.tex",
+  "summary": "L'exercice porte sur l'étude de la réduction d'un endomorphisme de $\\mathbb{R}^4$ défini par une matrice carrée. Il demande la détermination des sous-espaces propres, des valeurs propres, de la diagonalisation et l'expression de l'inverse via le polynôme minimal.",
+  "concepts": [
+    "valeur propre",
+    "sous-espace propre",
+    "multiplicité",
+    "trace d'une matrice",
+    "polynôme caractéristique",
+    "diagonalisation",
+    "polynôme minimal",
+    "inversibilité"
+  ],
+  "methods": [
+    "résolution de système linéaire homogène",
+    "calcul de base de noyau",
+    "changement de base",
+    "décomposition du polynôme caractéristique",
+    "expression de l'inverse par le polynôme minimal"
+  ],
+  "objects": [
+    "matrice 4x4",
+    "endomorphisme",
+    "vecteur propre",
+    "matrice diagonale",
+    "matrice inversible"
+  ],
+  "content_hash": "522eeadf93890f8d9e9325d4aa331108cd19008d31d17f2c2f68af1964c217ce",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:28:46.568Z"
+}

@@ -1,30 +1,31 @@
 {
   "uuid": "fbgv",
   "source_path": "apmep/terminale/fbgv.tex",
-  "summary": "L'exercice demande de résoudre une équation du second degré à coefficients complexes, de calculer une puissance élevée d'un nombre complexe, d'étudier des propriétés géométriques de points définis par leurs affixes complexes, et de conjecturer une propriété sur une droite dans un triangle.",
+  "summary": "L'exercice demande la résolution d'une équation du second degré à coefficients réels et l'étude géométrique de points dans le plan complexe. Il s'agit notamment de manipuler des rotations et de démontrer une propriété d'orthogonalité entre deux droites.",
   "concepts": [
-    "équation du second degré à coefficients complexes",
-    "forme exponentielle d'un nombre complexe",
+    "nombre complexe",
+    "équation du second degré",
+    "forme algébrique",
+    "forme exponentielle",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
     "rotation dans le plan complexe",
-    "affixe d'un point",
-    "cercle dans le plan complexe",
-    "vecteur dans le plan complexe"
+    "orthogonalité"
   ],
   "methods": [
-    "résolution d'équation du second degré",
-    "calcul de puissance d'un nombre complexe",
-    "représentation géométrique des nombres complexes",
-    "calcul d'affixe de points transformés",
-    "conjecture géométrique"
+    "calcul du discriminant",
+    "formule de Moivre",
+    "calcul d'affixe",
+    "caractérisation d'un cercle",
+    "utilisation du quotient d'affixes"
   ],
   "objects": [
-    "équation complexe",
-    "nombre complexe",
-    "points A et B",
-    "rotation",
-    "vecteur"
+    "équation quadratique",
+    "point du plan complexe",
+    "vecteur complexe",
+    "rotation"
   ],
-  "content_hash": "7b7cf2684859d45180457ef4e81585037539a80b7ab1b1c7a650e727b68272da",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-02T16:09:53.933Z"
+  "content_hash": "2a393eeb28bf1c83efe5663984858d88a772249bf823f5c0418a63a72b9c5375",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:24:19.250Z"
 }

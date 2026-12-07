@@ -1,31 +1,31 @@
 {
   "uuid": "0h2P",
   "source_path": "apmep/terminale/0h2P.tex",
-  "summary": "L'exercice porte sur l'étude d'une application complexe $f$ définie par une transformation affine. Il s'agit d'en déterminer la nature géométrique, d'identifier ses éléments caractéristiques et d'étudier les propriétés d'un quadrilatère formé par les images de points donnés.",
+  "summary": "L'exercice porte sur l'étude d'une application complexe définie par une transformation affine. Il demande d'identifier la nature de cette transformation, de déterminer des images de points et de caractériser géométriquement un quadrilatère formé par des milieux de segments.",
   "concepts": [
     "nombre complexe",
-    "affixe d'un point",
     "rotation",
-    "point fixe",
-    "transformation complexe",
+    "affixe",
+    "point invariant",
+    "argument",
+    "module",
     "parallélogramme",
-    "argument d'un nombre complexe",
-    "module d'un nombre complexe"
+    "caractérisation d'un carré"
   ],
   "methods": [
     "résolution d'équation complexe",
-    "caractérisation complexe d'une rotation",
-    "calcul de milieu d'un segment",
     "calcul de quotient de nombres complexes",
-    "utilisation de la forme algébrique"
+    "utilisation de la forme exponentielle",
+    "calcul de milieu d'un segment",
+    "interprétation géométrique du quotient d'affixes"
   ],
   "objects": [
     "application complexe",
     "quadrilatère",
-    "point fixe",
-    "angle de rotation"
+    "plan complexe",
+    "droite"
   ],
-  "content_hash": "e88c6c7f8591bfad9c9b00c518995d27d525a0cdb66f03c09cfb217c03c1c35e",
+  "content_hash": "ded3f5e054c3ef060b817a59136fab28ca90de70452f8bcc1b2db9631b07cf83",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:44:25.112Z"
+  "indexed_at": "2026-12-07T16:40:29.305Z"
 }

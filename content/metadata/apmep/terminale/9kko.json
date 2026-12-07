@@ -1,30 +1,30 @@
 {
   "uuid": "9kko",
   "source_path": "apmep/terminale/9kko.tex",
-  "summary": "L'exercice étudie une application complexe envoyant un point M d'affixe z vers un point M' d'affixe z' définie par une fonction polynomiale. Il s'agit d'analyser les images de points donnés, de résoudre une équation complexe et d'étudier l'image d'un cercle par cette transformation.",
+  "summary": "L'exercice étudie une application complexe définie par $z' = z^2 - 4z$ et l'image d'un cercle par cette transformation. Il demande de déterminer des antécédents, d'établir des relations géométriques entre points et d'effectuer des constructions dans le plan complexe.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
     "forme exponentielle",
-    "transformation complexe",
-    "image d'un ensemble"
+    "équation du second degré",
+    "image d'un ensemble par une application"
   ],
   "methods": [
-    "résolution d'équation du second degré",
-    "calcul de module",
-    "calcul d'argument",
-    "utilisation de la forme canonique",
-    "construction géométrique"
+    "résolution d'équation quadratique",
+    "calcul de discriminant",
+    "utilisation des propriétés du module et de l'argument",
+    "construction géométrique",
+    "identification d'un cercle"
   ],
   "objects": [
     "application complexe",
     "cercle",
     "point du plan complexe",
-    "polynôme du second degré"
+    "vecteur"
   ],
-  "content_hash": "2cf8461b53604deb6152fe86f6c3df39f61ae0b3906b0e9195e3144ed79c7ed5",
+  "content_hash": "ce4e88e8f26f9145c652454a7fefbb3d4fb2b88a1f8c3f3e738fef2911e07405",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:46:28.499Z"
+  "indexed_at": "2026-12-07T16:41:42.791Z"
 }

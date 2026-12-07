@@ -1,0 +1,30 @@
+{
+  "uuid": "i2fO",
+  "source_path": "amscc/i2fO.tex",
+  "summary": "L'exercice demande de déterminer les dimensions et des bases de sous-espaces vectoriels de ℝ³ définis par des équations linéaires, de décomposer un vecteur comme somme de vecteurs de sous-espaces, de vérifier la somme directe de sous-espaces, et d'analyser la structure de la réunion de deux sous-espaces.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "base d'un espace vectoriel",
+    "somme directe d'espaces vectoriels",
+    "somme de sous-espaces vectoriels",
+    "formule de Grassmann"
+  ],
+  "methods": [
+    "résolution de systèmes d'équations linéaires",
+    "détermination de bases par génération et liberté",
+    "décomposition de vecteurs dans des sous-espaces",
+    "vérification de la somme directe",
+    "calcul de la dimension de la somme de sous-espaces"
+  ],
+  "objects": [
+    "sous-espaces vectoriels de ℝ³",
+    "vecteurs de ℝ³",
+    "bases de sous-espaces",
+    "intersection de sous-espaces",
+    "réunion de sous-espaces"
+  ],
+  "content_hash": "f02bb86c07a7eaec0e09bebd79363f38ec15a00c476794327405d3cab31e534b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:36:57.215Z"
+}

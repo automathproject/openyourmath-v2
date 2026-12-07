@@ -1,0 +1,31 @@
+{
+  "uuid": "GEc1",
+  "source_path": "amscc/GEc1.tex",
+  "summary": "L'exercice demande la diagonalisation d'une matrice carrée d'ordre 5. Il s'agit de déterminer ses valeurs propres, son polynôme caractéristique et une base de sous-espaces propres en utilisant un polynôme annulateur.",
+  "concepts": [
+    "diagonalisation",
+    "polynôme annulateur",
+    "valeur propre",
+    "polynôme caractéristique",
+    "théorème du rang",
+    "sous-espace propre",
+    "trace d'une matrice",
+    "inversibilité"
+  ],
+  "methods": [
+    "calcul de produit matriciel",
+    "détermination du rang",
+    "recherche de base de noyau",
+    "recherche de base d'image",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "matrice 5x5",
+    "polynôme scindé à racines simples",
+    "matrice de passage",
+    "matrice diagonale"
+  ],
+  "content_hash": "42ab5bf63566bde6cfa517ac2215993c85f22148a0791f18668e25a5d1985595",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:29:25.158Z"
+}

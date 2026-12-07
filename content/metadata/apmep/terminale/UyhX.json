@@ -1,31 +1,30 @@
 {
   "uuid": "UyhX",
   "source_path": "apmep/terminale/UyhX.tex",
-  "summary": "L'exercice porte sur l'étude d'une transformation complexe et la détermination d'un ensemble de points $\\mathcal{H}$ définis par une condition de réalité sur l'image. Il demande également d'analyser les propriétés géométriques d'un triangle formé par des rotations et d'étudier l'appartenance de points à un cercle et à l'ensemble $\\mathcal{H}$.",
+  "summary": "L'exercice étudie une transformation complexe associant un point M à un point M' et définit un ensemble de points $\\mathcal{H}$ où l'image est un nombre réel. Il s'agit ensuite de déterminer la nature d'un triangle formé par des points liés par une rotation et de vérifier leur appartenance à un cercle et à l'ensemble $\\mathcal{H}$.",
   "concepts": [
     "nombre complexe",
-    "affixe d'un point",
-    "partie réelle",
-    "partie imaginaire",
+    "affixe",
     "rotation",
     "isométrie",
     "triangle équilatéral",
-    "équation de cercle"
+    "représentation graphique d'une fonction",
+    "module d'un nombre complexe"
   ],
   "methods": [
     "décomposition en partie réelle et imaginaire",
-    "caractérisation d'un nombre réel",
     "calcul d'image par une rotation",
+    "caractérisation d'un nombre réel",
     "vérification d'appartenance à un ensemble"
   ],
   "objects": [
     "application complexe",
-    "ensemble de points",
     "cercle",
+    "fonction rationnelle",
     "triangle",
-    "fonction numérique"
+    "repère orthonormal"
   ],
-  "content_hash": "703c68bc68756b20cc37fd5b6a911d113c91e619e6aa36d1d7eb88c8fd7abdc3",
+  "content_hash": "cd14c130cd84dd7b57b718d0d4a535f37fa8f8970e559669a7ebe1e2e6fe70bf",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:21:43.605Z"
+  "indexed_at": "2026-12-07T20:22:32.641Z"
 }

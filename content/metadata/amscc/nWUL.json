@@ -1,0 +1,25 @@
+{
+  "uuid": "nWUL",
+  "source_path": "amscc/nWUL.tex",
+  "summary": "L'exercice demande de démontrer que les valeurs propres d'une matrice carrée sont conservées sous forme de puissances pour la matrice puissance, et sous forme d'inverse pour la matrice inverse.",
+  "concepts": [
+    "valeur propre",
+    "vecteur propre",
+    "matrice inversible",
+    "noyau d'un endomorphisme",
+    "puissance d'une matrice"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "raisonnement par l'absurde",
+    "manipulation matricielle"
+  ],
+  "objects": [
+    "matrice carrée",
+    "vecteur non nul",
+    "scalaire"
+  ],
+  "content_hash": "be48d39711de66d9c6012e463c4fc5abad793443e9c8768e93872267fe986218",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:31:09.530Z"
+}

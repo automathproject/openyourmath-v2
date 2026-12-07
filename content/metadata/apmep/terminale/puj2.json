@@ -1,30 +1,32 @@
 {
   "uuid": "puj2",
   "source_path": "apmep/terminale/puj2.tex",
-  "summary": "L'exercice demande de résoudre une équation cubique à coefficients complexes et d'analyser géométriquement des points du plan complexe. Il s'agit de trouver les racines de l'équation et d'étudier les propriétés géométriques associées.",
+  "summary": "L'exercice demande la résolution d'une équation polynomiale du troisième degré à coefficients complexes et l'étude géométrique de points définis par des affixes, incluant la détermination de la nature d'un triangle et d'un quadrilatère.",
   "concepts": [
-    "équation polynomiale à coefficients complexes",
-    "racines d'un polynôme",
-    "rotation dans le plan complexe",
+    "nombre complexe",
+    "équation polynomiale",
     "affixe d'un point",
-    "module et argument d'un nombre complexe",
-    "géométrie dans le plan complexe"
+    "module",
+    "argument",
+    "rotation",
+    "transformation géométrique",
+    "nature d'un triangle"
   ],
   "methods": [
+    "identification de parties réelle et imaginaire",
     "factorisation de polynôme",
-    "résolution d'équation polynomiale",
-    "calcul d'affixe après rotation",
-    "calcul de module et argument",
-    "analyse de configuration géométrique"
+    "multiplication par le conjugué",
+    "calcul d'affixe d'une image par rotation",
+    "interprétation géométrique du quotient d'affixes"
   ],
   "objects": [
-    "équation cubique",
+    "polynôme du troisième degré",
     "nombre complexe",
-    "points du plan complexe",
-    "rotation",
-    "triangle"
+    "triangle",
+    "quadrilatère",
+    "plan complexe"
   ],
-  "content_hash": "3f1b564c398a45117d099c0f7068e4a642179e2c2488b3ee1e1c59f1978a4886",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:09:18.336Z"
+  "content_hash": "60a912a1ee175ddffa62d93ed51a7eef0b07ba074be8d71fec88c004f863fe4c",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:26:15.792Z"
 }

@@ -1,7 +1,7 @@
 {
   "uuid": "Rqot",
   "source_path": "apmep/terminale/Rqot.tex",
-  "summary": "L'exercice demande la résolution d'une équation du second degré dans l'ensemble des nombres complexes et l'étude géométrique d'un quadrilatère PQRS. Il s'agit de déterminer des affixes via des transformations géométriques et d'analyser la nature du quadrilatère ainsi que ses propriétés liées à un cercle.",
+  "summary": "L'exercice demande de résoudre une équation du second degré dans l'ensemble des nombres complexes et d'effectuer diverses transformations géométriques (translation, homothétie, rotation) à l'aide des affixes. Il s'agit ensuite de déterminer la nature d'un quadrilatère et d'étudier les propriétés d'un cercle et d'une tangente.",
   "concepts": [
     "nombre complexe",
     "équation du second degré",
@@ -14,19 +14,18 @@
   ],
   "methods": [
     "calcul du discriminant",
-    "utilisation des affixes de transformations",
+    "utilisation des affixes",
     "calcul de quotient d'affixes",
-    "caractérisation vectorielle du parallélogramme",
-    "calcul de distance entre deux points"
+    "calcul de produit scalaire",
+    "caractérisation d'un carré"
   ],
   "objects": [
-    "équation quadratique",
-    "affixe de point",
-    "vecteur",
+    "affixe",
     "quadrilatère",
+    "vecteur",
     "cercle"
   ],
-  "content_hash": "b93d6e2aca7ce14e44fe1a3ed7492cfa168f13286084c2b5337f3b86be3113c8",
+  "content_hash": "e7a7649e8a5f683150d38954f434be2d5ffd97ab6aab98a3094b3a8fc2ed4001",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:20:19.633Z"
+  "indexed_at": "2026-12-07T20:21:50.371Z"
 }

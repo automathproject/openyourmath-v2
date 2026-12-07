@@ -1,28 +1,30 @@
 {
   "uuid": "ysEE",
   "source_path": "apmep/terminale/ysEE.tex",
-  "summary": "L'exercice demande de déterminer la validité de 18 affirmations concernant des transformations géométriques dans le plan complexe, incluant des rotations et des homothéties, ainsi que des propriétés des affixes de points.",
+  "summary": "L'exercice demande de déterminer les affixes de points images par une rotation et une homothétie dans le plan complexe. Il s'agit ensuite de valider une série d'affirmations portant sur des distances, des arguments et des propriétés géométriques liées à ces points.",
   "concepts": [
     "nombre complexe",
-    "rotation dans le plan complexe",
-    "homothétie dans le plan complexe",
+    "affixe d'un point",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "géométrie complexe"
-  ],
-  "methods": [
-    "calcul de module",
-    "calcul d'argument",
-    "transformation géométrique",
-    "vérification de propriétés géométriques"
-  ],
-  "objects": [
-    "affixe d'un point",
     "rotation",
     "homothétie",
-    "points dans le plan complexe"
+    "translation",
+    "forme exponentielle"
   ],
-  "content_hash": "0fb447154db00e089c11284897feeef41a1882c8228e6cd8342b096b27de43e1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:21:11.396Z"
+  "methods": [
+    "calcul d'affixe",
+    "utilisation de la forme exponentielle",
+    "calcul de quotient de nombres complexes",
+    "caractérisation complexe d'une transformation"
+  ],
+  "objects": [
+    "plan complexe",
+    "angle orienté",
+    "vecteur",
+    "point"
+  ],
+  "content_hash": "3bd8ace94b4db4b803a36a618f0b0d7265e9f5e93f33316a70c0355502fe6bac",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:28:27.619Z"
 }

@@ -1,31 +1,31 @@
 {
   "uuid": "RunD",
   "source_path": "apmep/terminale/RunD.tex",
-  "summary": "L'exercice porte sur l'étude d'une transformation complexe $f$ du plan. Il demande de déterminer des images de points par homothétie et rotation, d'identifier le point invariant de $f$ et de caractériser l'image d'un cercle par cette transformation.",
+  "summary": "L'exercice porte sur l'étude d'une transformation complexe du plan définie par une application affine. Il demande de déterminer des images de points, d'identifier un point invariant et de caractériser l'image d'un cercle par cette transformation.",
   "concepts": [
     "nombre complexe",
-    "affixe d'un point",
+    "affixe",
+    "transformation complexe",
+    "point invariant",
     "homothétie",
     "rotation",
-    "point invariant",
-    "transformation complexe",
+    "similitude directe",
     "module d'un nombre complexe",
     "argument d'un nombre complexe"
   ],
   "methods": [
     "calcul d'affixe",
     "résolution d'équation complexe",
-    "interprétation géométrique du module",
-    "interprétation géométrique de l'argument",
-    "caractérisation d'un cercle"
+    "interprétation géométrique du quotient d'affixes",
+    "caractérisation d'un cercle par le module"
   ],
   "objects": [
-    "application complexe",
-    "point du plan complexe",
+    "application affine complexe",
     "cercle",
+    "point du plan complexe",
     "angle orienté"
   ],
-  "content_hash": "c1d6c6dd77db28134ca0057c98705d9002f2ff7c73fdd05d311e688cc0cfec2d",
+  "content_hash": "44975a6175a9643f1181c9518b0ae1a26da1a4e3c67646a27bb41d3696dbdc9a",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:20:25.546Z"
+  "indexed_at": "2026-12-07T20:21:57.374Z"
 }

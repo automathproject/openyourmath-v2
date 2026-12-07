@@ -1,31 +1,31 @@
 {
   "uuid": "68LJ",
   "source_path": "apmep/terminale/68LJ.tex",
-  "summary": "L'exercice porte sur l'étude géométrique d'un triangle ABC dans le plan complexe. Il demande de déterminer des affixes de points remarquables et de démontrer des propriétés d'alignement et de perpendicularité liées à l'orthocentre, au centre de gravité et au centre du cercle circonscrit.",
+  "summary": "L'exercice demande d'étudier les propriétés géométriques d'un triangle et de points associés (orthocentre, centre de gravité, centre du cercle circonscrit) en utilisant les nombres complexes.",
   "concepts": [
     "affixe d'un point",
-    "centre de gravité d'un triangle",
-    "orthocentre",
-    "cercle circonscrit",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
     "alignement de points",
-    "perpendicularité",
-    "parallélogramme"
+    "orthogonalité de vecteurs",
+    "centre de gravité d'un triangle",
+    "cercle circonscrit",
+    "droite d'Euler"
   ],
   "methods": [
-    "calcul de distance",
-    "calcul de quotient de nombres complexes",
-    "utilisation de l'argument",
-    "calcul de milieu",
-    "caractérisation vectorielle du parallélogramme"
+    "calcul de distance avec le module",
+    "division de nombres complexes",
+    "caractérisation d'un imaginaire pur",
+    "utilisation de la colinéarité",
+    "formule du milieu"
   ],
   "objects": [
     "nombre complexe",
     "triangle",
-    "droite",
-    "cercle",
-    "quadrilatère"
+    "parallélogramme",
+    "affixe"
   ],
-  "content_hash": "c156e821b9f36d1606085e7653c3f962dbe5ecfc3be352241887c83647bde101",
+  "content_hash": "945a86e407be31581184f41e66d946b6a6e465350cca11daaddfa1dfdad92413",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:45:29.227Z"
+  "indexed_at": "2026-12-07T16:40:58.103Z"
 }

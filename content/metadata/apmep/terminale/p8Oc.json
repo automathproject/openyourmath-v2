@@ -1,30 +1,32 @@
 {
   "uuid": "p8Oc",
   "source_path": "apmep/terminale/p8Oc.tex",
-  "summary": "L'exercice demande d'étudier des propriétés géométriques de points définis par leurs affixes complexes dans un plan complexe. Il s'agit de déterminer des relations entre ces points, de caractériser des transformations complexes et d'analyser des configurations géométriques associées.",
+  "summary": "L'exercice porte sur l'étude d'une application complexe et l'utilisation des nombres complexes pour résoudre des problèmes de géométrie plane. Il demande notamment de déterminer la nature d'un triangle, de caractériser des images de points et d'établir des liens entre des ensembles de points et des lieux géométriques.",
   "concepts": [
-    "nombres complexes",
     "affixe d'un point",
-    "transformation complexe",
-    "géométrie dans le plan complexe",
-    "angle entre vecteurs",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "colinéarité",
+    "alignement de points",
     "médiatrice d'un segment",
-    "axe des imaginaires purs"
+    "cercle",
+    "transformation complexe"
   ],
   "methods": [
-    "calcul d'affixe",
-    "analyse de transformation géométrique",
-    "calcul d'angle",
-    "utilisation de propriétés géométriques"
+    "calcul de quotient de nombres complexes",
+    "résolution d'équation complexe",
+    "interprétation géométrique du module",
+    "interprétation géométrique de l'argument",
+    "caractérisation d'un imaginaire pur"
   ],
   "objects": [
-    "points d'affixes données",
-    "vecteurs dans le plan complexe",
-    "droite (AB)",
-    "médiatrice du segment [AB]",
-    "axe des imaginaires purs"
+    "nombre complexe",
+    "application complexe",
+    "triangle rectangle isocèle",
+    "droite",
+    "cercle"
   ],
-  "content_hash": "1c69287cf079a885c680370ab441269e2efc370a9eddaebc7c619d97462251b0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:08:02.227Z"
+  "content_hash": "349d68d0608c1004a8130e4ca264b1072ca37b9458b743104f8f2e7c5ec7a9ca",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:25:59.656Z"
 }

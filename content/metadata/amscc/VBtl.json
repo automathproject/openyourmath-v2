@@ -1,0 +1,26 @@
+{
+  "uuid": "VBtl",
+  "source_path": "amscc/VBtl.tex",
+  "summary": "Trouver l'équation cartésienne d'un plan de ℝ³ engendré par deux vecteurs donnés, en déterminant la condition nécessaire et suffisante sur les coordonnées d'un vecteur pour qu'il appartienne à ce plan.",
+  "concepts": [
+    "sous-espace vectoriel engendré",
+    "équation cartésienne d'un plan",
+    "système linéaire",
+    "combinaison linéaire",
+    "colinéarité",
+    "compatible"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "élimination de variables",
+    "condition de compatibilité"
+  ],
+  "objects": [
+    "vecteurs de ℝ³",
+    "système d'équations linéaires",
+    "plan vectoriel"
+  ],
+  "content_hash": "65ed9a9f8ad27cfb92dc1ff47d68d4adfc72298b61faf9affab43cd0c913bd4e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:30:50.420Z"
+}

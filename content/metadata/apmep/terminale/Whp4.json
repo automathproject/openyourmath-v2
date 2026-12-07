@@ -1,31 +1,31 @@
 {
   "uuid": "Whp4",
   "source_path": "apmep/terminale/Whp4.tex",
-  "summary": "L'exercice demande de déterminer l'ensemble des points M du plan complexe tels que le triangle formé par M, son image par la fonction carré et son image par la fonction cube soit rectangle en P. Il s'agit ensuite d'identifier les points de cet ensemble dont l'image par la fonction cube est un réel strictement positif.",
+  "summary": "L'exercice demande de déterminer l'ensemble des points M du plan complexe tels que le triangle formé par M et les points d'affixes $z^2$ et $z^3$ soit rectangle en P. Il s'agit également de caractériser l'ensemble des points pour lesquels l'affixe de P est un réel strictement positif.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "caractérisation géométrique du cercle",
-    "orthogonalité",
-    "triangle rectangle"
+    "forme exponentielle",
+    "caractérisation d'un cercle",
+    "théorème de Pythagore"
   ],
   "methods": [
-    "théorème de Pythagore",
-    "calcul de module",
+    "calcul de distance avec le module",
     "utilisation du conjugué",
     "résolution d'équation complexe",
-    "interprétation géométrique"
+    "interprétation géométrique",
+    "factorisation de polynômes"
   ],
   "objects": [
     "plan complexe",
-    "ensemble de points",
-    "triangle",
+    "triangle rectangle",
+    "cercle",
     "demi-droite",
-    "cercle"
+    "affixe"
   ],
-  "content_hash": "75943e611040d0f1a735e3528f6f833615208ebbd40df37f7b7df21ca480e18b",
+  "content_hash": "bcb602207f0bf701d290cf1d992b86b3f8311f8b7ae2d71ebf457ae7fdb4abbd",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:22:30.774Z"
+  "indexed_at": "2026-12-07T20:22:48.984Z"
 }

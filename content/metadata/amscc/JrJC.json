@@ -1,0 +1,27 @@
+{
+  "uuid": "JrJC",
+  "source_path": "amscc/JrJC.tex",
+  "summary": "L'exercice demande de déterminer le rang d'une famille de quatre vecteurs de ℝ⁴ et d'en donner une base. Il s'agit d'appliquer la méthode du pivot de Gauss à une matrice formée par ces vecteurs.",
+  "concepts": [
+    "espace vectoriel",
+    "rang d'une famille de vecteurs",
+    "base d'un espace vectoriel",
+    "matrice échelonnée",
+    "combinaison linéaire",
+    "famille libre",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "méthode du pivot de Gauss",
+    "échelonnement de matrice",
+    "calcul de déterminant"
+  ],
+  "objects": [
+    "vecteurs de ℝ⁴",
+    "matrice 4x4",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "fdd816938c21ba20331ab5731e99ac17ed363256ff94d7220c110923239aa985",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:27:34.320Z"
+}

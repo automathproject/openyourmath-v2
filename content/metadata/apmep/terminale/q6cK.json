@@ -1,31 +1,32 @@
 {
   "uuid": "q6cK",
   "source_path": "apmep/terminale/q6cK.tex",
-  "summary": "L'exercice demande de résoudre une équation du second degré à coefficients complexes, de déterminer les affixes de points obtenus par rotation dans le plan complexe, et d'étudier les propriétés géométriques d'un quadrilatère formé par ces points. Il aborde aussi le barycentre de points pondérés.",
+  "summary": "L'exercice demande la résolution d'une équation du second degré dans l'ensemble des nombres complexes et l'étude géométrique de points définis par des rotations et un barycentre. Il s'agit de déterminer la nature d'un quadrilatère et de caractériser des ensembles de points dans le plan complexe.",
   "concepts": [
-    "équation du second degré à coefficients complexes",
-    "forme cartésienne des nombres complexes",
-    "forme polaire des nombres complexes",
+    "nombre complexe",
+    "forme algébrique",
+    "forme trigonométrique",
     "rotation dans le plan complexe",
-    "barycentre pondéré",
-    "géométrie vectorielle",
-    "module d'un vecteur"
+    "barycentre",
+    "parallélogramme",
+    "lieu géométrique",
+    "module d'un nombre complexe"
   ],
   "methods": [
-    "résolution d'équation du second degré",
-    "passage de la forme cartésienne à la forme polaire",
-    "calcul d'affixe après rotation",
-    "calcul de barycentre",
-    "calcul de module de vecteur"
+    "calcul du discriminant",
+    "utilisation de l'affixe d'une rotation",
+    "propriété de Chasles",
+    "caractérisation vectorielle d'un parallélogramme",
+    "réduction d'une somme vectorielle"
   ],
   "objects": [
-    "équation complexe",
-    "points du plan complexe",
-    "vecteurs",
-    "barycentre",
-    "quadrilatère"
+    "équation du second degré",
+    "affixe",
+    "quadrilatère",
+    "cercle",
+    "droite"
   ],
-  "content_hash": "96f7eff7bdee4731498e45016aca24bbb3f5dc7291670f6e59940684ac3997c6",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:10:23.699Z"
+  "content_hash": "f92bb06b0edd76377b13f0eb4c363455ab68ced9092890ed2a8011af5fae5346",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:26:31.558Z"
 }

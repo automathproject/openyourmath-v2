@@ -1,28 +1,25 @@
 {
   "uuid": "1e8b",
   "source_path": "amscc/1e8b.tex",
-  "summary": "L'exercice demande de montrer qu'une fonction f(x,y) définie comme combinaison de deux fonctions g et h est de classe C², puis de calculer ses dérivées partielles premières et secondes. Enfin, il faut vérifier que f satisfait une équation aux dérivées partielles (EDP) d'ordre 2.",
+  "summary": "L'exercice demande de vérifier que and une fonction de deux variables définie à partir de fonctions d'une variable est de classe $\\mathcal{C}^2$. Il s'agit ensuite de calculer ses dérivées partielles d'ordre 1 et 2 pour démontrer que cette fonction est solution d'une équation aux dérivées partielles d'ordre 2.",
   "concepts": [
-    "fonction de classe C²",
-    "dérivées partielles",
-    "règle de la chaîne",
-    "équation aux dérivées partielles",
-    "dérivées secondes",
-    "régularité des fonctions"
+    "fonction de plusieurs variables",
+    "classe de différentiabilité",
+    "dérivée partielle",
+    "dérivées partielles d'ordre supérieur",
+    "équation aux dérivées partielles"
   ],
   "methods": [
+    "différentiation de fonctions composées",
     "calcul de dérivées partielles",
-    "application de la règle de la chaîne",
-    "développement des dérivées secondes",
-    "vérification d'une EDP"
+    "vérification de solution d'une EDP"
   ],
   "objects": [
     "fonction de deux variables",
-    "dérivées partielles premières",
-    "dérivées partielles secondes",
+    "fonction de classe C2",
     "EDP d'ordre 2"
   ],
-  "content_hash": "fd2aa9472abc9f47e7b292839bbc33ac16d778ce8db631eedc039f8973f47393",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-08-25T12:24:41.055Z"
+  "content_hash": "d0a2a4b0131183ea41d1e95c66686f982c560f7b6b4be151c17ed3cdfe8619b3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T16:40:16.289Z"
 }

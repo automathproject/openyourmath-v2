@@ -1,0 +1,31 @@
+{
+  "uuid": "1jgw",
+  "source_path": "amscc/1jgw.tex",
+  "summary": "L'exercice propose une série d'assertions sur la diagonalisation des matrices et des endomorphismes. Il s'agit de déterminer la véracité de ces propositions en mobilisant les propriétés des valeurs propres, des vecteurs propres et des matrices semblables.",
+  "concepts": [
+    "diagonalisation",
+    "valeur propre",
+    "vecteur propre",
+    "multiplicité d'une valeur propre",
+    "matrices semblables",
+    "sous-espace propre",
+    "indépendance linéaire",
+    "inversibilité"
+  ],
+  "methods": [
+    "recherche de contre-exemple",
+    "calcul de produit matrice-vecteur",
+    "utilisation du polynôme caractéristique",
+    "décomposition matricielle",
+    "preuve par l'absurde"
+  ],
+  "objects": [
+    "matrice carrée",
+    "endomorphisme",
+    "famille de vecteurs",
+    "base d'espace vectoriel"
+  ],
+  "content_hash": "9841f2f21ed29920c5dbe660b32eb4f0d6e5aa9c3fb5a9c6ba5c439f401bf6a0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:28:54.310Z"
+}

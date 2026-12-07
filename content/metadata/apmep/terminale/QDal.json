@@ -1,28 +1,28 @@
 {
   "uuid": "QDal",
   "source_path": "apmep/terminale/QDal.tex",
-  "summary": "L'exercice porte sur l'étude géométrique de points et d'un cercle dans le plan complexe. Il demande d'analyser une rotation, de caractériser un triangle et de démontrer l'alignement de points via des affixes.",
+  "summary": "L'exercice porte sur l'étude géométrique de points et d'un cercle dans le plan complexe. Il demande d'analyser une rotation, de déterminer l'image d'un cercle et de prouver l'alignement de trois points.",
   "concepts": [
-    "nombre complexe",
     "affixe d'un point",
     "rotation dans le plan complexe",
-    "argument d'un nombre complexe",
+    "caractérisation complexe du cercle",
     "alignement de points",
-    "caractérisation d'un triangle rectangle isocèle"
+    "forme exponentielle d'un nombre complexe",
+    "argument d'un nombre complexe"
   ],
   "methods": [
     "calcul de quotient d'affixes",
+    "factorisation par l'angle moitié",
     "utilisation de la forme exponentielle",
-    "expression analytique d'une rotation",
-    "interprétation géométrique du module et de l'argument"
+    "détermination de l'image d'un ensemble par une transformation"
   ],
   "objects": [
-    "point du plan complexe",
+    "nombre complexe",
     "cercle",
-    "triangle",
-    "angle de rotation"
+    "triangle rectangle isocèle",
+    "rotation"
   ],
-  "content_hash": "181dc48f2918e2454b16170297f7e4157e044015d358fe69fe4c53d6609ee05b",
+  "content_hash": "a73dc8d129f6bd075ed00e1859a745b3060f38cf34ebaf7071579c5f528d9e9a",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:19:30.550Z"
+  "indexed_at": "2026-12-07T20:21:41.154Z"
 }

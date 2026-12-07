@@ -1,0 +1,24 @@
+{
+  "uuid": "ktsY",
+  "source_path": "amscc/ktsY.tex",
+  "summary": "Trouver une équation cartésienne pour déterminer si un vecteur w appartient au sous-espace vectoriel engendré par deux vecteurs indépendants v1 et v2 dans ℝ³.",
+  "concepts": [
+    "sous-espace vectoriel engendré",
+    "famille libre",
+    "famille liée",
+    "déterminant",
+    "équation cartésienne d'un plan"
+  ],
+  "methods": [
+    "développement du déterminant",
+    "condition nécessaire et suffisante"
+  ],
+  "objects": [
+    "vecteurs de ℝ³",
+    "sous-espace vectoriel",
+    "déterminant"
+  ],
+  "content_hash": "b0be0a40a4c4999b8de2dfe3c42c804f95dda7115db40c663552e80d7e2c7517",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:38:37.629Z"
+}

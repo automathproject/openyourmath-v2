@@ -1,30 +1,32 @@
 {
   "uuid": "7qW5",
   "source_path": "apmep/terminale/7qW5.tex",
-  "summary": "L'exercice porte sur l'étude de transformations complexes et de lieux géométriques dans le plan complexe. Il demande la résolution d'une équation polynomiale, la détermination d'ensembles de points définis par des conditions sur un quotient de nombres complexes, ainsi que l'image de ces ensembles par une rotation.",
+  "summary": "L'exercice demande la résolution d'une équation polynomiale dans l'ensemble des nombres complexes et la détermination géométrique d'ensembles de points définis par des conditions sur le module et l'argument d'un quotient de complexes. Il traite également de l'image de ces ensembles par une rotation du plan complexe.",
   "concepts": [
     "nombre complexe",
     "forme algébrique",
     "forme exponentielle",
-    "imaginaire pur",
+    "argument d'un nombre complexe",
     "module d'un nombre complexe",
-    "rotation dans le plan complexe",
+    "transformation complexe",
+    "rotation",
     "lieu géométrique"
   ],
   "methods": [
-    "résolution d'équation du second degré",
-    "calcul de module",
-    "caractérisation d'un imaginaire pur",
-    "utilisation de l'affixe d'une rotation"
+    "calcul du discriminant",
+    "résolution d'équation produit",
+    "interprétation géométrique du module",
+    "interprétation géométrique de l'argument",
+    "utilisation de l'écriture complexe d'une rotation"
   ],
   "objects": [
-    "équation polynomiale",
+    "équation du second degré",
     "quotient de nombres complexes",
     "cercle",
-    "droite",
-    "affixe de point"
+    "médiatrice",
+    "affixe"
   ],
-  "content_hash": "31e9062fd33221577bae6a934414fbafa7ae76e3c497ed292f38d56b17f11fa5",
+  "content_hash": "07c0675046c55a981abb143d7f065da969542dd58815bf8ab3ea9d1ae074b2d2",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:45:58.191Z"
+  "indexed_at": "2026-12-07T16:41:17.916Z"
 }

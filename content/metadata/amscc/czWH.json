@@ -1,0 +1,26 @@
+{
+  "uuid": "czWH",
+  "source_path": "amscc/czWH.tex",
+  "summary": "Dans ℝ³, on considère trois vecteurs u, v et w. L'exercice demande de montrer que le sous-espace vectoriel engendré par ces trois vecteurs est égal au sous-espace engendré par n'importe laquelle des trois paires de vecteurs.",
+  "concepts": [
+    "combinaison linéaire",
+    "sous-espace vectoriel",
+    "famille génératrice",
+    "famille libre",
+    "base d'un espace vectoriel",
+    "colinéarité"
+  ],
+  "methods": [
+    "résolution d'un système d'équations linéaires",
+    "expression d'un vecteur comme combinaison linéaire d'autres vecteurs",
+    "inclusion de sous-espaces vectoriels"
+  ],
+  "objects": [
+    "vecteurs de ℝ³",
+    "sous-espace vectoriel de ℝ³",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "903777e5f3f618226e2761c49a863303dbee0688a643808036cdaba095cb2172",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:32:05.476Z"
+}

@@ -1,28 +1,29 @@
 {
   "uuid": "i1IU",
   "source_path": "apmep/terminale/i1IU.tex",
-  "summary": "L'exercice demande de déterminer les affixes de plusieurs points définis par des constructions géométriques (carrés et parallélogramme) dans le plan complexe. Il s'agit ensuite de démontrer que le triangle formé par trois de ces points est rectangle et isocèle.",
+  "summary": "L'exercice demande de déterminer les affixes de plusieurs points définis par la construction de carrés et d'un parallélogramme dans le plan complexe. Il s'agit ensuite de démontrer que le triangle formé par trois de ces points est rectangle et isocèle.",
   "concepts": [
     "affixe d'un point",
-    "écriture complexe d'une rotation",
-    "caractérisation complexe d'un parallélogramme",
-    "caractérisation complexe d'un triangle rectangle isocèle",
-    "partie imaginaire"
+    "rotation dans le plan complexe",
+    "caractérisation complexe du parallélogramme",
+    "caractérisation complexe du triangle rectangle isocèle",
+    "angle orienté",
+    "nombre complexe"
   ],
   "methods": [
-    "calcul d'affixe",
-    "utilisation de l'argument",
-    "manipulation d'expressions complexes",
-    "calcul de quotient de nombres complexes"
+    "écriture complexe d'une rotation",
+    "utilisation des vecteurs par les affixes",
+    "calcul de quotient d'affixes",
+    "interprétation géométrique du module et de l'argument"
   ],
   "objects": [
-    "nombre complexe",
+    "plan complexe",
+    "affixe",
     "rotation",
-    "triangle",
-    "parallélogramme",
-    "plan complexe"
+    "triangle rectangle isocèle",
+    "parallélogramme"
   ],
-  "content_hash": "8f6a9b6646608b979317ee17963cce55c342258647ded1bde9488f3e2a6d6507",
+  "content_hash": "ec064239ee31774c1672f90bf9f454578f769cd574180822ad72025f8d0c93bf",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:28:24.786Z"
+  "indexed_at": "2026-12-07T20:24:46.131Z"
 }

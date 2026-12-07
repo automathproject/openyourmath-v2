@@ -1,0 +1,29 @@
+{
+  "uuid": "Q4di",
+  "source_path": "amscc/Q4di.tex",
+  "summary": "L'exercice demande de déterminer la possibilité ou l'impossibilité de plusieurs configurations pour une matrice carrée d'ordre 4. Il s'agit de vérifier la cohérence entre le spectre, le polynôme caractéristique, le polynôme minimal et les dimensions des sous-espaces propres.",
+  "concepts": [
+    "valeur propre",
+    "spectre",
+    "polynôme caractéristique",
+    "polynôme minimal",
+    "polynôme annulateur",
+    "sous-espace propre",
+    "multiplicité algébrique",
+    "multiplicité géométrique"
+  ],
+  "methods": [
+    "comparaison de dimensions",
+    "étude des racines d'un polynôme",
+    "construction d'une matrice diagonale",
+    "vérification de l'inversibilité"
+  ],
+  "objects": [
+    "matrice 4x4",
+    "polynôme",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "e089cae61553ea5f8f7970bb4432ee5331078cccec205f503fbaa686b98000e3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:29:59.317Z"
+}

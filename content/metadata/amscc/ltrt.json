@@ -1,0 +1,25 @@
+{
+  "uuid": "ltrt",
+  "source_path": "amscc/ltrt.tex",
+  "summary": "L'exercice demande de vérifier l'appartenance de plusieurs éléments à deux ensembles donnés, l'un défini dans le plan réel et l'autre dans l'espace des polynômes. Il s'agit ensuite de déterminer si ces deux ensembles sont des sous-espaces vectoriels.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "espace vectoriel",
+    "espace des polynômes",
+    "combinaison linéaire",
+    "famille génératrice"
+  ],
+  "methods": [
+    "caractérisation d'un sous-espace vectoriel",
+    "vérification de l'appartenance",
+    "calcul de valeur de polynôme"
+  ],
+  "objects": [
+    "couple de réels",
+    "polynôme à coefficients réels",
+    "ensemble de vecteurs"
+  ],
+  "content_hash": "65c5fb62e0ba29add0eff0062aed84ecef7760fde54caa4dfc578a7357cd7ba7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T16:40:02.991Z"
+}

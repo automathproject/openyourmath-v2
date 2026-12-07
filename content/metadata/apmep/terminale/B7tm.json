@@ -1,31 +1,31 @@
 {
   "uuid": "B7tm",
   "source_path": "apmep/terminale/B7tm.tex",
-  "summary": "L'exercice propose plusieurs questions indépendantes sur les nombres complexes. Il demande la résolution d'une équation avec conjugué, la détermination de l'affixe d'un sommet de triangle équilatéral, la représentation d'ensembles de points définis par un argument ou un module, et la caractérisation d'un lieu géométrique lié à un quotient de complexes.",
+  "summary": "L'exercice propose plusieurs problèmes indépendants sur les nombres complexes, incluant la résolution d'une équation avec conjugué, la détermination d'un point formant un triangle équilatéral et l'étude d'ensembles de points définis par des conditions sur l'argument et le module.",
   "concepts": [
     "nombre complexe",
-    "conjugué d'un nombre complexe",
-    "argument d'un nombre complexe",
-    "module d'un nombre complexe",
     "forme algébrique",
     "forme exponentielle",
+    "argument d'un nombre complexe",
+    "module d'un nombre complexe",
+    "affixe d'un point",
     "transformation géométrique",
-    "lieu géométrique"
+    "médiatrice"
   ],
   "methods": [
-    "résolution d'équation avec conjugué",
-    "utilisation des rotations",
-    "interprétation géométrique de l'argument",
-    "interprétation géométrique du module"
+    "identification de parties réelle et imaginaire",
+    "rotation dans le plan complexe",
+    "interprétation géométrique du module",
+    "interprétation géométrique de l'argument"
   ],
   "objects": [
     "équation complexe",
     "triangle équilatéral",
     "demi-droite",
     "cercle",
-    "affixe de point"
+    "médiatrice"
   ],
-  "content_hash": "18e603fddef3e805e653c693a9fd12ddb3ecc8b3ed89b43f0d6eda27d510fb7e",
+  "content_hash": "6171c72bc3c8ccca80080ba0ea6250e4d0458f0fc5885a71f682d5221b9f38aa",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:47:06.194Z"
+  "indexed_at": "2026-12-07T16:41:58.400Z"
 }

@@ -1,0 +1,30 @@
+{
+  "uuid": "ceUM",
+  "source_path": "amscc/ceUM.tex",
+  "summary": "L'exercice demande de démontrer la diagonalisabilité et l'inversibilité d'une matrice carrée d'ordre 4. Il s'agit ensuite de déterminer son polynôme minimal et d'utiliser ce dernier pour calculer la matrice inverse.",
+  "concepts": [
+    "diagonalisation",
+    "polynôme minimal",
+    "valeur propre",
+    "sous-espace propre",
+    "théorème du rang",
+    "trace d'une matrice",
+    "matrice inversible",
+    "matrice symétrique réelle"
+  ],
+  "methods": [
+    "calcul de rang",
+    "détermination du polynôme caractéristique",
+    "utilisation de la trace",
+    "expression de l'inverse via un polynôme annulateur"
+  ],
+  "objects": [
+    "matrice 4x4",
+    "polynôme minimal",
+    "valeur propre",
+    "matrice inverse"
+  ],
+  "content_hash": "731ac9338a2a6278ba7b93cd9b6ae5142d01a6afae3041367cce7e34dab91937",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:30:57.505Z"
+}

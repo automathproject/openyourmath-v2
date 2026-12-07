@@ -1,30 +1,27 @@
 {
   "uuid": "nSSt",
   "source_path": "amscc/nSSt.tex",
-  "summary": "L'exercice demande de déterminer les dimensions optimales d'une boîte sans couvercle de volume donné pour minimiser la quantité de matière utilisée, en résolvant un problème d'optimisation d'une fonction de deux variables.",
+  "summary": "L'exercice demande de déterminer les dimensions d'un parallélépipède rectangle sans couvercle dont le volume est fixé, afin de minimiser l'aire totale de ses faces.",
   "concepts": [
-    "optimisation sous contrainte",
-    "extremums locaux",
-    "fonction de plusieurs variables",
-    "inégalité arithmético-géométrique",
-    "hessienne",
-    "dérivées partielles"
+    "optimisation",
+    "extremum local",
+    "point critique",
+    "matrice hessienne",
+    "inégalité arithmético-géométrique"
   ],
   "methods": [
-    "réduction de variables",
-    "calcul des dérivées partielles",
-    "test de la hessienne",
-    "application de l'inégalité arithmético-géométrique"
+    "calcul de dérivées partielles",
+    "étude du signe du déterminant de la hessienne",
+    "substitution de variable"
   ],
   "objects": [
     "fonction de deux variables",
-    "contrainte de volume",
-    "aire des faces",
-    "point critique"
+    "contrainte d'égalité",
+    "parallélépipède rectangle"
   ],
-  "content_hash": "f8f6debc7d62fa57688bfbd78eb672335ae65d8831bb227c7ed5a7593a166c27",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-10-21T17:57:01.805Z",
+  "content_hash": "fe27b93d4ec2928ada7f0d24eb92c889a67f318dc8d738c0ab5a816845ea653e",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T16:40:21.715Z",
   "previous_content_hash": "056592d308c1e6320ffa94276d36968bfef85877170a72b040f1ffad632a012e",
   "revalidated_at": "2026-11-24T20:54:44.869Z"
 }

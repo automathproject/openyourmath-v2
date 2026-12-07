@@ -1,28 +1,29 @@
 {
   "uuid": "yGmv",
   "source_path": "apmep/terminale/yGmv.tex",
-  "summary": "L'exercice demande de déterminer les images de points donnés par une transformation complexe, d'analyser les propriétés géométriques de cette transformation, et de construire l'image d'un point quelconque. Le contexte est géométrique dans le plan complexe.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une écriture complexe faisant intervenir le conjugué. Il s'agit de déterminer des images de points, de caractériser l'ensemble des points invariants et d'analyser les propriétés géométriques de la transformation.",
   "concepts": [
-    "nombre complexe",
+    "écriture complexe",
     "affixe d'un point",
-    "conjugué d'un nombre complexe",
-    "transformation complexe",
-    "droite dans le plan complexe",
-    "invariance par transformation"
+    "point invariant",
+    "colinéarité de vecteurs",
+    "partie réelle",
+    "partie imaginaire",
+    "conjugue d'un nombre complexe"
   ],
   "methods": [
-    "calcul d'affixe image",
-    "détermination d'équation de droite",
-    "analyse de parallélisme",
-    "construction géométrique"
+    "calcul algébrique avec les complexes",
+    "résolution de système d'équations linéaires",
+    "caractérisation d'un ensemble de points",
+    "utilisation du quotient d'affixes pour le parallélisme"
   ],
   "objects": [
-    "point du plan complexe",
-    "affixe",
-    "droite (D)",
-    "transformation f"
+    "application complexe",
+    "droite",
+    "nombre complexe",
+    "vecteur"
   ],
-  "content_hash": "dcbd8f1e40767c7f382d6145a7b2feaf1bf6395c28911a1d657941fa75db11f5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:19:10.423Z"
+  "content_hash": "001ba932bc592c5225f0b264c1eb88f96c51ceecaca42473b2c14c5732f26144",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:28:04.912Z"
 }

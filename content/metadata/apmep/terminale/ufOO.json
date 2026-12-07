@@ -1,29 +1,30 @@
 {
   "uuid": "ufOO",
   "source_path": "apmep/terminale/ufOO.tex",
-  "summary": "L'exercice demande de résoudre une équation du second degré dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques des solutions dans le plan complexe. Il implique des calculs sur les affixes de points et des transformations géométriques comme les rotations.",
+  "summary": "L'exercice demande de résoudre des équations de type $z^n = a$ dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques de points liés par une rotation.",
   "concepts": [
-    "nombres complexes",
-    "équation du second degré",
-    "racine carrée dans C",
-    "rotation dans le plan complexe",
+    "nombre complexe",
+    "forme algébrique",
+    "forme exponentielle",
+    "racine n-ième",
+    "rotation",
     "affixe d'un point",
-    "module et argument"
+    "triangle équilatéral",
+    "centre de gravité"
   ],
   "methods": [
-    "calcul d'affixe",
-    "résolution d'équation du second degré",
-    "application de rotation",
-    "représentation graphique dans le plan complexe"
+    "calcul de puissance",
+    "résolution d'équation polynomiale",
+    "multiplication de nombres complexes",
+    "représentation géométrique"
   ],
   "objects": [
-    "équation z² = -8i",
-    "point A d'affixe 2i",
-    "rotation d'angle 2π/3",
-    "affixes b et c",
-    "figure géométrique formée par les solutions"
+    "équation du second degré",
+    "équation du troisième degré",
+    "angle de rotation",
+    "point du plan complexe"
   ],
-  "content_hash": "f64553cfc580d5779d74f4be5efa17717139f9463e5400c9ddf5f6091f6fbcc7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:16:21.824Z"
+  "content_hash": "412c22ba5d065ca65f1e1755a6fa4fc5c90499f2f70918e160117df68a3ba96a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:27:27.798Z"
 }

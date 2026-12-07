@@ -1,32 +1,31 @@
 {
   "uuid": "IVMV",
   "source_path": "apmep/terminale/IVMV.tex",
-  "summary": "L'exercice étudie une application du plan complexe définie par une transformation rationnelle. Il s'agit de déterminer l'image de points spécifiques, de caractériser l'ensemble des antécédents de l'origine et d'analyser l'image du cercle unité par cette application.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une expression rationnelle. Il s'agit de déterminer l'image de points donnés, de caractériser l'ensemble des antécédents de l'origine et d'étudier l'image du cercle unité par cette application.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
-    "application complexe",
-    "forme exponentielle",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "équation du second degré",
-    "cercle unité"
+    "forme exponentielle",
+    "ensemble de points",
+    "image et antécédent"
   ],
   "methods": [
-    "calcul d'affixe",
-    "résolution d'équation complexe",
-    "factorisation de polynôme",
+    "résolution d'équation du second degré",
+    "calcul de quotient d'affixes",
     "utilisation des formules d'Euler",
-    "interprétation géométrique du quotient d'affixes"
+    "interprétation géométrique du quotient d'affixes",
+    "factorisation d'un trinôme"
   ],
   "objects": [
-    "application rationnelle",
-    "point du plan complexe",
-    "ensemble de points",
-    "triangle",
-    "segment"
+    "application complexe",
+    "cercle",
+    "segment",
+    "triangle rectangle",
+    "nombre imaginaire pur"
   ],
-  "content_hash": "91cf8fa6ebdcd30326e0cdade74e411ea77ccefbba76915d6cfb1077ec987960",
+  "content_hash": "aec3bfdbe2f4dc4153caf6b0bdaf3d786569c8d524ff6b56c416d4febc34cb9f",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:49:54.836Z"
+  "indexed_at": "2026-12-07T20:20:48.454Z"
 }

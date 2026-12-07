@@ -1,0 +1,25 @@
+{
+  "uuid": "64KC",
+  "source_path": "amscc/64KC.tex",
+  "summary": "L'exercice demande de déterminer si trois vecteurs donnés de ℝ³ forment une base de cet espace vectoriel.",
+  "concepts": [
+    "famille libre",
+    "famille liée",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "déterminant d'une matrice",
+    "relation de dépendance linéaire"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "résolution d'une équation vectorielle"
+  ],
+  "objects": [
+    "vecteurs de ℝ³",
+    "matrice carrée 3x3",
+    "relation linéaire"
+  ],
+  "content_hash": "e47f5657e10b8a37e56749212d1eb3ea321110d4fd55716b996e291af105a787",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:23:11.326Z"
+}

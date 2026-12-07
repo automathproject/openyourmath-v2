@@ -1,0 +1,26 @@
+{
+  "uuid": "IB6C",
+  "source_path": "amscc/IB6C.tex",
+  "summary": "L'exercice demande de montrer que trois vecteurs donnés de ℝ³ sont deux à deux non colinéaires, puis de déterminer si la famille formée par ces trois vecteurs est libre ou liée.",
+  "concepts": [
+    "colinéarité",
+    "famille libre",
+    "famille liée",
+    "système linéaire",
+    "combinaison linéaire",
+    "espace vectoriel"
+  ],
+  "methods": [
+    "comparaison des coordonnées",
+    "résolution de système linéaire",
+    "vérification de combinaison linéaire"
+  ],
+  "objects": [
+    "vecteurs de ℝ³",
+    "famille de vecteurs",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "31d4c7643bcac672a74c0317ecf131e5856cc8aa08395a89393fce1494479068",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:26:25.845Z"
+}

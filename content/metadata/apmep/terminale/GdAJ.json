@@ -1,28 +1,30 @@
 {
   "uuid": "GdAJ",
   "source_path": "apmep/terminale/GdAJ.tex",
-  "summary": "L'exercice porte sur l'étude de points du plan complexe et d'une rotation. Il demande de déterminer la nature d'un quadrilatère et de calculer l'image d'un point par une rotation donnée.",
+  "summary": "L'exercice porte sur l'étude de points du plan complexe et l'application d'une rotation. Il demande de déterminer la nature d'un quadrilatère et de calculer l'image de points par une transformation géométrique via les nombres complexes.",
   "concepts": [
     "nombre complexe",
     "forme algébrique",
     "forme exponentielle",
     "module",
     "argument",
-    "rotation dans le plan complexe",
-    "affixe d'un point"
+    "rotation",
+    "affixe",
+    "caractérisation d'un carré"
   ],
   "methods": [
-    "calcul de module et d'argument",
-    "utilisation de l'écriture complexe d'une rotation",
-    "caractérisation d'un quadrilatère par les affixes"
+    "passage forme algébrique forme exponentielle",
+    "écriture complexe d'une rotation",
+    "calcul d'affixe",
+    "utilisation du module et de l'argument d'un quotient"
   ],
   "objects": [
     "nombre complexe",
     "quadrilatère",
     "rotation",
-    "repère orthonormal direct"
+    "plan complexe"
   ],
-  "content_hash": "5f32ea5d03b86296950d1d6078b5be3ff2440f8628353b0812027a130eb8f479",
+  "content_hash": "0598b2aec800f914fc3a5a33f541fe66b7821a78875ed221637dff5bf1d890c0",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:48:36.243Z"
+  "indexed_at": "2026-12-07T16:42:28.578Z"
 }

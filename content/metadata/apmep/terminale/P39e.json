@@ -1,30 +1,30 @@
 {
   "uuid": "P39e",
   "source_path": "apmep/terminale/P39e.tex",
-  "summary": "L'exercice étudie une application complexe $f$ définie par $z' = \\frac{1}{2}(z + \\frac{1}{z})$. Il s'agit d'analyser les points fixes de cette application, les propriétés géométriques liées à la médiatrice d'un segment et à un cercle, ainsi que la recherche d'antécédents.",
+  "summary": "L'exercice étudie une application complexe $f$ définie par $z' = \\frac{1}{2}(z + \\frac{1}{z})$. Il s'agit d'analyser les points invariants, les images de figures géométriques (médiatrice, cercle) et l'existence d'antécédents pour des points de l'axe réel.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
-    "point fixe",
-    "antécédent",
-    "argument d'un nombre complexe",
+    "point invariant",
     "module d'un nombre complexe",
-    "ensemble de points",
-    "transformation complexe"
+    "argument d'un nombre complexe",
+    "équation du second degré",
+    "ensemble de points"
   ],
   "methods": [
-    "résolution d'équation du second degré",
     "calcul algébrique",
-    "interprétation géométrique du module",
-    "interprétation géométrique de l'argument"
+    "résolution d'équation",
+    "interprétation géométrique",
+    "utilisation de la forme exponentielle"
   ],
   "objects": [
     "application complexe",
-    "médiatrice",
     "cercle",
-    "droite"
+    "médiatrice",
+    "droite",
+    "nombre complexe"
   ],
-  "content_hash": "fcb1beb752b30396ee6ae183e05ab93d6c42c7841dc87b0020b1d1f4ad59d66b",
+  "content_hash": "04479a06cffeb0aea684fd86ecac3b24d3a19891b52fc1c17c4c029f08e8cbd8",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:52:03.965Z"
+  "indexed_at": "2026-12-07T20:21:27.270Z"
 }

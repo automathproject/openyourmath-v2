@@ -1,0 +1,25 @@
+{
+  "uuid": "SVRj",
+  "source_path": "amscc/SVRj.tex",
+  "summary": "L'exercice demande de déterminer les valeurs du paramètre réel a pour lesquelles deux vecteurs donnés de R³ sont linéairement indépendants.",
+  "concepts": [
+    "colinéarité",
+    "famille libre",
+    "famille liée",
+    "déterminant",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "calcul de déterminants 2x2",
+    "résolution de système linéaire",
+    "vérification de colinéarité"
+  ],
+  "objects": [
+    "vecteurs de R³",
+    "paramètre réel",
+    "déterminants 2x2"
+  ],
+  "content_hash": "db8ae67155aec9363f76bfce7e5246bd31133775410f6b9442f119c87518410a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:29:46.526Z"
+}

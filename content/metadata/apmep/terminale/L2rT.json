@@ -1,29 +1,29 @@
 {
   "uuid": "L2rT",
   "source_path": "apmep/terminale/L2rT.tex",
-  "summary": "L'exercice porte sur l'étude d'une application du plan complexe définie par une fonction homographique. Il s'agit de déterminer des points invariants, d'étudier des images de points et de caractériser des ensembles de points à partir de conditions sur l'argument et la nature du nombre complexe image.",
+  "summary": "L'exercice porte sur l'étude d'une application du plan complexe définie par une fonction homographique. Il s'agit de déterminer des points invariants, d'étudier des images de points et de caractériser des ensembles de points à l'aide d'arguments.",
   "concepts": [
     "nombre complexe",
     "argument d'un nombre complexe",
     "point invariant",
     "application homographique",
-    "imaginaire pur",
-    "cercle de diamètre donné",
-    "affixe d'un point"
+    "alignement de points",
+    "cercle de diamètre"
   ],
   "methods": [
-    "résolution d'équation complexe",
+    "résolution d'équation du second degré",
     "calcul d'argument",
-    "caractérisation d'un ensemble de points",
-    "utilisation des propriétés de l'argument"
+    "interprétation géométrique de l'argument",
+    "factorisation de complexe"
   ],
   "objects": [
     "application complexe",
-    "point du plan complexe",
     "ensemble de points",
-    "nombre complexe"
+    "affixe",
+    "axe des réels",
+    "axe des imaginaires"
   ],
-  "content_hash": "ae4272dd6a93dd812cd629f77c5346d0d80aef0bcc523c1a5821cc0e00904acf",
+  "content_hash": "4139ec38d42acd1d99558700333a97791a934b95166642643f8f8cc3fea1835d",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:50:39.487Z"
+  "indexed_at": "2026-12-07T20:21:03.395Z"
 }

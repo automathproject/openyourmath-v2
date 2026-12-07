@@ -1,30 +1,30 @@
 {
   "uuid": "7TsY",
   "source_path": "apmep/terminale/7TsY.tex",
-  "summary": "L'exercice demande de manipuler des nombres complexes pour effectuer des calculs de forme algébrique et exponentielle. Il s'agit ensuite de caractériser un ensemble de points invariant par la composition d'une rotation et d'une symétrie axiale.",
+  "summary": "L'exercice demande de manipuler des nombres complexes pour effectuer des conversions de formes et étudier des transformations géométriques dans le plan. Il s'agit de déterminer un ensemble de points invariant par la composition d'une rotation et d'une symétrie axiale.",
   "concepts": [
-    "nombre complexe",
-    "module",
-    "argument",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
     "forme algébrique",
     "forme exponentielle",
-    "rotation",
+    "rotation dans le plan complexe",
     "symétrie axiale",
     "affixe d'un point"
   ],
   "methods": [
-    "calcul de quotient de nombres complexes",
     "passage de la forme algébrique à la forme exponentielle",
-    "utilisation de la notation exponentielle pour les transformations",
-    "résolution d'équation complexe"
+    "multiplication de nombres complexes",
+    "division de nombres complexes",
+    "utilisation du conjugué",
+    "résolution d'équation trigonométrique"
   ],
   "objects": [
     "nombre complexe",
-    "point du plan complexe",
     "ensemble de points",
+    "droite",
     "angle"
   ],
-  "content_hash": "3fbba0157187c3f0bd369d2921f8277e31815e692f8677b5c78d099ad6f34604",
+  "content_hash": "7888dc95010261ffd93e996a59d12892e7bd959cb554fe546022e7964c07cde9",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:45:49.895Z"
+  "indexed_at": "2026-12-07T16:41:10.922Z"
 }

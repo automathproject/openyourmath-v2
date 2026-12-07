@@ -1,30 +1,29 @@
 {
   "uuid": "LF0Q",
   "source_path": "apmep/terminale/LF0Q.tex",
-  "summary": "L'exercice porte sur l'étude géométrique de points et de cercles dans le plan complexe. Il demande d'analyser la nature d'un triangle, de caractériser des ensembles de points et d'étudier les propriétés de rotations transformant un cercle en un autre.",
+  "summary": "L'exercice demande d'étudier les propriétés géométriques de points et de cercles dans le plan complexe, notamment la nature d'un triangle et l'effet de rotations sur des cercles.",
   "concepts": [
-    "nombre complexe",
     "affixe d'un point",
-    "rotation dans le plan complexe",
-    "cercle circonscrit",
-    "équation cartésienne du cercle",
-    "transformation géométrique",
-    "module d'un nombre complexe"
+    "nombre complexe",
+    "rotation",
+    "cercle",
+    "triangle équilatéral",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe"
   ],
   "methods": [
     "calcul de quotient d'affixes",
-    "utilisation de la forme exponentielle",
-    "caractérisation d'un cercle par son affixe",
-    "application d'une rotation",
-    "détermination d'une image de cercle"
+    "caractérisation complexe d'un cercle",
+    "expression complexe d'une rotation",
+    "utilisation de la forme exponentielle"
   ],
   "objects": [
-    "triangle",
+    "point",
     "cercle",
-    "affixe complexe",
-    "rotation"
+    "triangle",
+    "transformation complexe"
   ],
-  "content_hash": "6ffdbd8633b3b8c26d444a7ed2e1ed8369960ce994558fe9199700209777af33",
+  "content_hash": "baa4dcf2df592f8dd31d17ba5cdcfe1b143c8839068ad0c2a0f0ab2e5843d05d",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:50:55.511Z"
+  "indexed_at": "2026-12-07T20:21:10.312Z"
 }

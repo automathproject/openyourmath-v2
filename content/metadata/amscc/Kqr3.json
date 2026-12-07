@@ -1,0 +1,30 @@
+{
+  "uuid": "Kqr3",
+  "source_path": "amscc/Kqr3.tex",
+  "summary": "Exercice de vrai ou faux sur les propriétés des familles de vecteurs, des bases et de la dimension d'espaces vectoriels. Chaque affirmation doit être justifiée par un argument ou un contre-exemple.",
+  "concepts": [
+    "famille libre",
+    "famille génératrice",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "théorème de la base extraite",
+    "combinaison linéaire",
+    "sous-espace vectoriel"
+  ],
+  "methods": [
+    "argument par contre-exemple",
+    "utilisation du théorème de la base extraite",
+    "analyse de la dimension d'un espace vectoriel",
+    "vérification de l'indépendance linéaire"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "base canonique",
+    "espace vectoriel",
+    "polynôme",
+    "vecteurs deux à deux non colinéaires"
+  ],
+  "content_hash": "a6424b7200642bfaad0bc6675872cd900888bc0bf97a4a49b72ef6a9abb50a27",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:28:53.504Z"
+}

@@ -1,31 +1,30 @@
 {
   "uuid": "YUOb",
   "source_path": "apmep/terminale/YUOb.tex",
-  "summary": "L'exercice demande de démontrer que l'orthocentre d'un triangle ABC, dont le centre du cercle circonscrit est à l'origine O, a pour affixe la somme des affixes des sommets. Il inclut une partie de restitution organisée de connaissances sur les nombres complexes et une étude de cas particulier.",
+  "summary": "L'exercice demande de démontrer que dans un triangle dont le cercle circonscrit est centré à l'origine du plan complexe, l'orthocentre a pour affixe la somme des affixes des trois sommets. Cette propriété est étudiée d'abord sur un cas numérique puis dans le cas général.",
   "concepts": [
-    "nombres complexes",
-    "affixe d'un point",
+    "nombre complexe",
+    "affixe",
+    "module d'un nombre complexe",
+    "conjugué d'un nombre complexe",
+    "imaginaire pur",
     "orthocentre",
     "cercle circonscrit",
-    "conjugaison complexe",
-    "module d'un nombre complexe",
-    "géométrie dans le plan complexe"
+    "colinéarité et orthogonalité"
   ],
   "methods": [
-    "utilisation des affixes",
-    "propriétés des nombres complexes",
-    "démonstration géométrique",
-    "calcul d'angles avec les complexes",
-    "vérification graphique"
+    "caractérisation des réels et imaginaires purs par le conjugué",
+    "calcul d'affixe de vecteur",
+    "interprétation géométrique du quotient d'affixes",
+    "utilisation des propriétés du module"
   ],
   "objects": [
-    "triangle ABC",
-    "affixes a, b, c",
-    "point H",
-    "vecteurs dans le plan complexe",
-    "cercle circonscrit"
+    "triangle",
+    "plan complexe",
+    "affixe de point",
+    "vecteur"
   ],
-  "content_hash": "5f2eb2d8dde5d537db96e35d3579a3e3a8b2766bac064138e9756bb9eca168c3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-02T16:03:38.247Z"
+  "content_hash": "f9197640fed95cc4156b7aa8418113be3e0aec3157369ff3b12f92e96de7b945",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:23:12.701Z"
 }

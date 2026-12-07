@@ -1,31 +1,31 @@
 {
   "uuid": "A5id",
   "source_path": "apmep/terminale/A5id.tex",
-  "summary": "L'exercice étudie une application du plan complexe définie par une transformation homographique. Il s'agit de déterminer ses points invariants et d'analyser l'image d'un cercle par cette application via des propriétés de distances et d'angles.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une fonction homographique. Il s'agit de déterminer ses points invariants et d'analyser l'image d'un cercle par cette transformation via des propriétés géométriques.",
   "concepts": [
     "nombre complexe",
-    "application homographique",
+    "affixe",
     "point invariant",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "alignement de points",
     "forme exponentielle",
-    "conjugué d'un nombre complexe"
+    "conjugué d'un nombre complexe",
+    "alignement de points"
   ],
   "methods": [
-    "résolution d'équation complexe",
+    "résolution d'équation du second degré",
     "calcul de module",
     "calcul d'argument",
     "interprétation géométrique",
-    "caractérisation d'un cercle"
+    "utilisation des propriétés du produit de nombres complexes"
   ],
   "objects": [
-    "affixe",
-    "transformation complexe",
+    "application homographique",
     "cercle",
-    "point du plan complexe"
+    "plan complexe",
+    "nombre complexe"
   ],
-  "content_hash": "710095b67964bfecf31bb3f7da6c1c9417a8b28191b469b5589e226240a02397",
+  "content_hash": "a4eb4e18822ae42ea1f84c7f62ac10216849290894640da3fe46e72b3bcc243c",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:46:51.437Z"
+  "indexed_at": "2026-12-07T16:41:47.666Z"
 }

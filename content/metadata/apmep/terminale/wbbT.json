@@ -1,27 +1,31 @@
 {
   "uuid": "wbbT",
   "source_path": "apmep/terminale/wbbT.tex",
-  "summary": "L'exercice demande de résoudre une équation du second degré dans les nombres complexes et de manipuler des points du plan complexe à travers des transformations géométriques comme la symétrie, la rotation et la translation.",
+  "summary": "L'exercice demande de résoudre une équation du second degré dans l'ensemble des nombres complexes et d'effectuer diverses transformations géométriques dans le plan complexe. L'objectif final est de déterminer la nature d'un quadrilatère à partir des affixes de ses sommets.",
   "concepts": [
-    "nombres complexes",
+    "nombre complexe",
     "équation du second degré",
-    "symétrie centrale",
-    "rotation dans le plan",
+    "affixe d'un point",
+    "rotation",
     "translation",
-    "affixe d'un point"
+    "symétrie centrale",
+    "argument d'un nombre complexe",
+    "caractérisation d'un carré"
   ],
   "methods": [
-    "résolution d'équation du second degré",
-    "calcul d'affixe après transformation",
-    "vérification algébrique"
+    "calcul du discriminant",
+    "écriture complexe d'une rotation",
+    "formule du milieu",
+    "calcul de quotient d'affixes",
+    "utilisation de l'argument"
   ],
   "objects": [
-    "points du plan complexe",
-    "affixes complexes",
-    "rotation de centre O",
-    "translation de vecteur"
+    "équation quadratique",
+    "quadrilatère",
+    "plan complexe",
+    "vecteur de translation"
   ],
-  "content_hash": "bb8fc1947826419dc1745da61e97db53be419fe68c95ace4e46275652905ffd9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:18:00.289Z"
+  "content_hash": "ad5cf3fe5c3cb1c30731b8a0a95615fa967e27314e6eb9de5eeb202dff04e121",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:27:58.161Z"
 }

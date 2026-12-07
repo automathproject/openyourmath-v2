@@ -1,0 +1,28 @@
+{
+  "uuid": "v6qA",
+  "source_path": "amscc/v6qA.tex",
+  "summary": "L'exercice demande de démontrer que deux sous-ensembles de $\\mathbb{R}^4$ définis par des équations linéaires sont des sous-espaces vectoriels. Il s'agit ensuite de déterminer leurs bases, leurs dimensions, ainsi que celles de leur intersection, pour enfin étudier la nature de leur somme.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "base",
+    "dimension",
+    "intersection de sous-espaces",
+    "somme de sous-espaces",
+    "somme directe",
+    "formule de Grassmann"
+  ],
+  "methods": [
+    "résolution de système linéaire homogène",
+    "caractérisation d'un sous-espace par un générateur",
+    "vérification de la liberté d'une famille",
+    "calcul de dimension"
+  ],
+  "objects": [
+    "espace vectoriel $\\mathbb{R}^4$",
+    "sous-espace vectoriel",
+    "famille de vecteurs"
+  ],
+  "content_hash": "8c3509cc41ef0d751ad1025fedcba651172972db247e59683ee7819f2609027d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T16:40:10.052Z"
+}

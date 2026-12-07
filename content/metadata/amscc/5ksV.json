@@ -1,0 +1,31 @@
+{
+  "uuid": "5ksV",
+  "source_path": "amscc/5ksV.tex",
+  "summary": "L'exercice demande de calculer les images des vecteurs de la base canonique par une application linéaire donnée, de déterminer une base de l'image de cette application et son rang, de trouver la dimension du noyau et une base de celui-ci, et enfin de donner la matrice de l'application dans la base canonique.",
+  "concepts": [
+    "application linéaire",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "rang d'une application linéaire",
+    "théorème du rang",
+    "base d'un espace vectoriel",
+    "matrice d'une application linéaire",
+    "antisymétrie d'une matrice"
+  ],
+  "methods": [
+    "calcul des images des vecteurs de la base",
+    "détermination d'une base de l'image",
+    "calcul du rang",
+    "résolution d'un système linéaire",
+    "construction de la matrice d'une application linéaire"
+  ],
+  "objects": [
+    "application linéaire de ℝ³ dans ℝ³",
+    "base canonique de ℝ³",
+    "vecteurs de la base canonique",
+    "matrice d'une application linéaire"
+  ],
+  "content_hash": "0b2bf05d00e216115f099fa439128e3f3194eb5818ce74d3471448db7d19114c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:07:35.560Z"
+}

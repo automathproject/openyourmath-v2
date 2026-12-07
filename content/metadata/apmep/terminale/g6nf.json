@@ -1,30 +1,31 @@
 {
   "uuid": "g6nf",
   "source_path": "apmep/terminale/g6nf.tex",
-  "summary": "L'exercice demande d'étudier les propriétés géométriques de plusieurs points dans le plan complexe, notamment la nature d'un triangle et l'alignement de points. Il utilise des transformations géométriques comme la rotation et l'homothétie pour définir des points à partir d'affixes données.",
+  "summary": "L'exercice demande d'étudier les propriétés géométriques de plusieurs points définis par des affixes complexes, des rotations et des homothéties. Il s'agit de déterminer la nature d'un triangle, de justifier la position du centre d'un cercle circonscrit et de prouver l'alignement de trois points.",
   "concepts": [
+    "nombre complexe",
     "affixe d'un point",
-    "module d'un nombre complexe",
-    "argument d'un nombre complexe",
+    "module",
+    "argument",
     "rotation",
     "homothétie",
-    "alignement de points",
-    "cercle circonscrit"
+    "cercle circonscrit",
+    "colinéarité"
   ],
   "methods": [
     "calcul de quotient de nombres complexes",
-    "interprétation géométrique du quotient",
-    "utilisation de la formule de l'image par une rotation",
-    "utilisation de la formule de l'image par une homothétie",
-    "caractérisation du milieu d'un segment"
+    "utilisation de la forme exponentielle",
+    "caractérisation d'un triangle rectangle isocèle",
+    "théorème de Thalès",
+    "calcul de milieu de segment"
   ],
   "objects": [
-    "nombre complexe",
+    "plan complexe",
     "triangle",
     "droite",
-    "segment"
+    "vecteur"
   ],
-  "content_hash": "2f7d3677ba3f59759d64edd517c5a1f126b158cb53f105fd21fd7ae9836132f4",
+  "content_hash": "1bd2672e70ec7b5ca4f25c310de50af25534557fadadae0830ab0ae57bfbbe74",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:27:04.595Z"
+  "indexed_at": "2026-12-07T20:24:26.063Z"
 }

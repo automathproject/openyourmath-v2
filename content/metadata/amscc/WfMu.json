@@ -1,0 +1,31 @@
+{
+  "uuid": "WfMu",
+  "source_path": "amscc/WfMu.tex",
+  "summary": "L'exercice demande de calculer l'image des vecteurs de la base canonique de ℝ⁴ par une application linéaire donnée, puis de déterminer une base de l'image de cette application, son rang, la dimension de son noyau et une base de ce noyau.",
+  "concepts": [
+    "application linéaire",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "rang d'une application linéaire",
+    "théorème du rang",
+    "famille libre",
+    "famille génératrice",
+    "base d'un espace vectoriel"
+  ],
+  "methods": [
+    "calcul de l'image de vecteurs de base",
+    "recherche de relations de dépendance linéaire",
+    "résolution de système d'équations linéaires",
+    "méthode du pivot de Gauss"
+  ],
+  "objects": [
+    "application linéaire de ℝ⁴ dans ℝ³",
+    "vecteurs de la base canonique",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "matrice d'une application linéaire"
+  ],
+  "content_hash": "2e6d128308968df63817b2c3e9e2ec7ce26afa616a84950203a8b87176768ebe",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:17:53.870Z"
+}

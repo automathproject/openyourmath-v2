@@ -1,29 +1,31 @@
 {
   "uuid": "GDLX",
   "source_path": "apmep/terminale/GDLX.tex",
-  "summary": "L'exercice porte sur l'étude géométrique de points dans le plan complexe, incluant la nature d'un triangle et la détermination d'un ensemble de points. Il traite également de l'application d'une rotation et de la transformation d'axes de symétrie.",
+  "summary": "L'exercice porte sur l'étude géométrique d'un triangle ABC et de ses images par une rotation dans le plan complexe. Il demande de démontrer des propriétés de symétrie, de déterminer des ensembles de points et d'utiliser les écritures complexes des transformations.",
   "concepts": [
     "affixe d'un point",
-    "nature d'un triangle",
-    "alignement de points",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "forme trigonométrique",
     "rotation dans le plan complexe",
-    "écriture complexe d'une rotation",
-    "forme trigonométrique d'un nombre complexe",
-    "axe de symétrie"
+    "colinéarité",
+    "symétrie axiale",
+    "alignement de points"
   ],
   "methods": [
-    "calcul de distance",
-    "caractérisation des réels par l'argument",
-    "utilisation de l'affixe d'un vecteur",
-    "application d'une transformation complexe"
+    "calcul de distance via le module",
+    "caractérisation d'un réel par l'argument",
+    "écriture complexe d'une rotation",
+    "calcul d'affixe d'un milieu"
   ],
   "objects": [
     "nombre complexe",
     "triangle isocèle",
-    "rotation",
-    "droite"
+    "droite",
+    "axe des réels",
+    "vecteur"
   ],
-  "content_hash": "e351fab39ba9cdb46f107f20aa927b44b644cc50cb1feb9f980348abbd90cbc2",
+  "content_hash": "1635d78aa5f8e30f6b5ece65bd188c83c25579bbe6e5b3c8d3178fee6340946a",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:48:30.242Z"
+  "indexed_at": "2026-12-07T16:42:23.541Z"
 }

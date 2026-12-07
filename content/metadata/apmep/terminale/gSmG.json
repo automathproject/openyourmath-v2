@@ -1,30 +1,31 @@
 {
   "uuid": "gSmG",
   "source_path": "apmep/terminale/gSmG.tex",
-  "summary": "L'exercice étudie une application du plan complexe définie par une transformation quadratique des affixes. Il demande d'analyser les images de points donnés, de caractériser des configurations géométriques et d'étudier l'image d'un cercle par cette application.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une transformation quadratique des affixes. Il demande d'analyser les propriétés géométriques des images, de résoudre des équations complexes et de caractériser l'image d'un cercle.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "symétrie centrale",
     "parallélogramme",
-    "module d'un nombre complexe",
-    "argument d'un nombre complexe",
+    "équation du second degré",
     "forme trigonométrique",
-    "équation du second degré"
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe"
   ],
   "methods": [
     "résolution d'équation quadratique",
-    "calcul algébrique",
+    "calcul du discriminant",
+    "factorisation",
     "utilisation des propriétés du module et de l'argument",
-    "caractérisation vectorielle du parallélogramme"
+    "caractérisation d'un cercle par le module"
   ],
   "objects": [
     "application complexe",
     "cercle",
     "point du plan complexe",
-    "équation polynomiale"
+    "équation complexe"
   ],
-  "content_hash": "caa021b58cca96bc0f9352474d306555f0d9315d440b87a4e91e709d308d65b3",
+  "content_hash": "a515dadda5077865b933f1443472cf3baa5ce38a2ea265a8927cf133d6e38544",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:27:25.281Z"
+  "indexed_at": "2026-12-07T20:24:32.696Z"
 }

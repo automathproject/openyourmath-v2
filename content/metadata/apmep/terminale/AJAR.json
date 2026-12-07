@@ -1,30 +1,30 @@
 {
   "uuid": "AJAR",
   "source_path": "apmep/terminale/AJAR.tex",
-  "summary": "L'exercice porte sur l'étude de points dans le plan complexe, incluant la résolution d'une équation du second degré et l'étude de propriétés géométriques liées à un parallélogramme. Il demande également la détermination d'un ensemble de points défini par une norme et l'étude d'une rotation.",
+  "summary": "L'exercice porte sur l'étude géométrique de points dans le plan complexe, incluant la résolution d'une équation du second degré et la caractérisation d'un parallélogramme. Il demande également de déterminer un ensemble de points défini par une norme de somme vectorielle et d'étudier l'image d'un point par une rotation.",
   "concepts": [
     "nombre complexe",
     "équation du second degré",
     "affixe d'un point",
     "parallélogramme",
     "rotation",
-    "norme d'un nombre complexe",
+    "lieu géométrique",
     "colinéarité"
   ],
   "methods": [
     "calcul du discriminant",
-    "utilisation des propriétés vectorielles",
-    "calcul d'affixe",
-    "caractérisation d'un cercle",
-    "écriture complexe d'une rotation"
+    "utilisation de la relation de Chasles",
+    "caractérisation vectorielle du parallélogramme",
+    "formule complexe de la rotation",
+    "détermination d'une équation de droite"
   ],
   "objects": [
-    "équation quadratique",
-    "ensemble de points",
-    "affixe",
+    "polynôme du second degré",
+    "cercle",
+    "droite",
     "vecteur"
   ],
-  "content_hash": "19ba259137236557503baa6bfcb7679ca2d2537b1f25cb91b3b6f93b66fb6937",
+  "content_hash": "60d31c9d5d2dd6373cea7c920c8aaa8674f10b72f69d4c9320f066632244d2cc",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:46:58.515Z"
+  "indexed_at": "2026-12-07T16:41:53.222Z"
 }

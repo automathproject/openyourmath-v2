@@ -1,26 +1,28 @@
 {
   "uuid": "XGqH",
   "source_path": "apmep/terminale/XGqH.tex",
-  "summary": "L'exercice demande d'effectuer des calculs d'affixes de points et d'étudier les propriétés géométriques d'un triangle ABC, notamment la détermination de ses hauteurs et de son orthocentre via les nombres complexes.",
+  "summary": "L'exercice demande d'étudier les propriétés géométriques d'un triangle ABC à l'aide des nombres complexes. Il s'agit de déterminer des affixes de points définis comme barycentres et de démontrer que certains points sont les pieds des hauteurs et l'orthocentre du triangle.",
   "concepts": [
     "nombre complexe",
     "forme exponentielle",
-    "affixe d'un point",
     "barycentre",
+    "affixe d'un point",
     "orthocentre",
     "orthogonalité"
   ],
   "methods": [
     "calcul d'affixe de barycentre",
-    "calcul de quotient de nombres complexes",
-    "interprétation géométrique du module et de l'argument"
+    "interprétation géométrique du quotient d'affixes",
+    "propriété du barycentre partiel",
+    "passage de la forme algébrique à la forme exponentielle"
   ],
   "objects": [
-    "point du plan complexe",
     "triangle",
-    "droite"
+    "affixe",
+    "point barycentre",
+    "plan complexe"
   ],
-  "content_hash": "f8654283262c3ca62ef1dfadf18860ba919dc75f571209ce8f413a8a2171a5c5",
+  "content_hash": "949e604ff7b0552c1a99af1abe50d7e87b7f8265a61c2a366282b59f20e8d7c6",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:22:34.562Z"
+  "indexed_at": "2026-12-07T20:22:57.507Z"
 }

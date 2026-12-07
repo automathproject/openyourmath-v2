@@ -1,30 +1,30 @@
 {
   "uuid": "8EXZ",
   "source_path": "apmep/terminale/8EXZ.tex",
-  "summary": "L'exercice étudie une transformation ponctuelle du plan complexe définie par l'application $z' = z^2 + 1$. Il s'agit d'analyser les propriétés géométriques de cette transformation, notamment les points invariants, les antécédents et l'image d'un cercle unité.",
+  "summary": "L'exercice étudie une transformation ponctuelle du plan complexe définie par l'application $z' = z^2 + 1$. Il s'agit d'analyser les points invariants, les antécédents, les propriétés de symétrie et l'image d'un cercle unité par cette transformation.",
   "concepts": [
-    "nombres complexes",
-    "transformation ponctuelle",
+    "nombre complexe",
+    "affixe d'un point",
     "point invariant",
     "antécédent",
     "alignement de points",
-    "forme exponentielle",
     "symétrie centrale",
-    "symétrie axiale"
+    "symétrie axiale",
+    "équation de cercle"
   ],
   "methods": [
     "résolution d'équation du second degré",
-    "calcul d'affixe",
-    "utilisation des formules d'Euler",
-    "caractérisation vectorielle de l'alignement"
+    "calcul de module",
+    "utilisation de la forme exponentielle",
+    "linéarisation",
+    "utilisation du conjugué"
   ],
   "objects": [
-    "application complexe",
-    "cercle",
-    "affixe de point",
-    "vecteur"
+    "transformation ponctuelle",
+    "cercle trigonométrique",
+    "nombre complexe"
   ],
-  "content_hash": "752a4ffc30f08b3b9368235e17e8a4d539c5f9df26857402c0a8c9bfd9ff1be3",
+  "content_hash": "20bc185893b39c8040a2c1053db72996c8cf8f71066e4fa238d115b43eec4697",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:46:08.212Z"
+  "indexed_at": "2026-12-07T16:41:32.021Z"
 }

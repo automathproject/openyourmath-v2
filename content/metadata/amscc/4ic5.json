@@ -1,0 +1,30 @@
+{
+  "uuid": "4ic5",
+  "source_path": "amscc/4ic5.tex",
+  "summary": "L'exercice demande de vérifier que l'ensemble E = ℝ₊* × ℝ muni des lois ⊕ et ⊙ forme un ℝ-espace vectoriel, d'identifier son vecteur nul, et de déterminer la colinéarité de paires de vecteurs ainsi que les coefficients de décomposition d'un vecteur sur une base donnée.",
+  "concepts": [
+    "espace vectoriel",
+    "lois de groupe",
+    "loi externe",
+    "vecteur nul",
+    "colinéarité",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "vérification des axiomes d'espace vectoriel",
+    "calcul de symétrique",
+    "détermination de colinéarité",
+    "décomposition sur une base"
+  ],
+  "objects": [
+    "espace vectoriel E = ℝ₊* × ℝ",
+    "lois ⊕ et ⊙",
+    "vecteur nul",
+    "vecteurs colinéaires",
+    "base de E"
+  ],
+  "content_hash": "758f78392be77391ba0f34c5e102fb184dbd8661bc0abf719d96e1c9e38c59a0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:22:19.920Z"
+}

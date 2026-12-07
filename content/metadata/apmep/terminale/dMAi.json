@@ -1,30 +1,31 @@
 {
   "uuid": "dMAi",
   "source_path": "apmep/terminale/dMAi.tex",
-  "summary": "L'exercice demande d'étudier les propriétés géométriques d'une figure composée de deux carrés dont les sommets dépendent d'un point M mobile sur un cercle de diamètre [OA]. Il s'agit de démontrer l'existence de points invariants et de déterminer le lieu géométrique du point N.",
+  "summary": "L'exercice étudie les propriétés géométriques de points liés à deux carrés directs construits sur un point mobile M appartenant à un cercle de diamètre [OA]. Il s'agit de démontrer l'existence de points invariants et de déterminer le lieu géométrique du point N.",
   "concepts": [
     "affixe d'un point",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "caractérisation complexe du cercle",
     "transformation géométrique",
-    "translation",
-    "rotation"
+    "rotation",
+    "lieu géométrique",
+    "caractérisation d'un cercle"
   ],
   "methods": [
-    "calcul algébrique avec les nombres complexes",
-    "utilisation de l'expression complexe d'un carré",
-    "calcul de distance entre deux points",
-    "détermination d'un lieu géométrique"
+    "calcul d'affixe",
+    "utilisation du nombre i pour un quart de tour",
+    "calcul de distance avec le module",
+    "expression du milieu d'un segment",
+    "interprétation géométrique du quotient d'affixes"
   ],
   "objects": [
     "nombre complexe",
     "cercle",
-    "carré",
-    "triangle",
+    "carré direct",
+    "triangle rectangle isocèle",
     "segment"
   ],
-  "content_hash": "b6b72dfad774384625bf6c9f16e0698932b8ede2dacb160dcbe9bc11b37440f0",
+  "content_hash": "dcf9c6cce8d6d3c6aedc3a6267addaba7a04c79985090f6c54ece9c2fca721b4",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:26:08.179Z"
+  "indexed_at": "2026-12-07T20:24:11.805Z"
 }

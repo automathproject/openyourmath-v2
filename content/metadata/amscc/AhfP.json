@@ -1,0 +1,38 @@
+{
+  "uuid": "AhfP",
+  "source_path": "amscc/AhfP.tex",
+  "summary": "L'exercice demande de déterminer la matrice d'une application linéaire dans une base canonique, d'identifier des vecteurs propres et leurs valeurs propres, de calculer les rangs de matrices modifiées, et d'exprimer la matrice dans une nouvelle base pour calculer ses puissances.",
+  "concepts": [
+    "application linéaire",
+    "matrice d'une application linéaire",
+    "vecteur propre",
+    "valeur propre",
+    "rang d'une matrice",
+    "somme directe",
+    "matrice de passage",
+    "changement de base",
+    "diagonalisation"
+  ],
+  "methods": [
+    "calcul de matrice d'application linéaire",
+    "identification de vecteurs propres",
+    "calcul de rang par pivot de Gauss",
+    "théorème du rang",
+    "détermination de base de noyau",
+    "somme directe de sous-espaces",
+    "formule de changement de base",
+    "calcul de puissances de matrice diagonale",
+    "récurrence"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "vecteurs propres",
+    "valeurs propres",
+    "noyaux de matrices",
+    "matrice de passage",
+    "base de vecteurs propres"
+  ],
+  "content_hash": "eacb85ae954e15d186cc2cf43952ce9c1e5249305610b06fbb1089143cb41c86",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:09:10.775Z"
+}

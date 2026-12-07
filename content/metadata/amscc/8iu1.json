@@ -1,0 +1,27 @@
+{
+  "uuid": "8iu1",
+  "source_path": "amscc/8iu1.tex",
+  "summary": "L'exercice demande de déterminer le polynôme caractéristique et le polynôme minimal d'une matrice carrée d'ordre 3. À partir de ces résultats, il s'agit de calculer l'inverse de la matrice ainsi que l'expression générale de ses puissances n-ièmes.",
+  "concepts": [
+    "polynôme caractéristique",
+    "polynôme minimal",
+    "valeur propre",
+    "matrice inversible",
+    "diagonalisabilité",
+    "polynôme annulateur"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "division euclidienne de polynômes",
+    "identification de coefficients",
+    "développement selon une ligne"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "polynôme",
+    "suite de matrices"
+  ],
+  "content_hash": "cc133844c20ae2ec16d51bfc5591a6e54f004b54a25afe56820a6962c0b1e4e3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:29:01.436Z"
+}

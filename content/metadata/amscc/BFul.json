@@ -1,0 +1,30 @@
+{
+  "uuid": "BFul",
+  "source_path": "amscc/BFul.tex",
+  "summary": "L'exercice demande d'étudier l'évolution temporelle de la répartition de souris entre deux compartiments à l'aide d'un modèle matriciel. Il s'agit de déterminer l'état du système après n jours et d'analyser la répartition limite à long terme.",
+  "concepts": [
+    "diagonalisation",
+    "valeur propre",
+    "vecteur propre",
+    "sous-espace propre",
+    "polynôme caractéristique",
+    "matrice de transition",
+    "limite de suite matricielle"
+  ],
+  "methods": [
+    "calcul de polynôme caractéristique",
+    "détermination de matrice de passage",
+    "calcul de puissance de matrice",
+    "raisonnement par récurrence",
+    "calcul d'inverse de matrice"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "système dynamique linéaire",
+    "suite vectorielle",
+    "matrice diagonale"
+  ],
+  "content_hash": "9e78c0501a09ec87a94cdd10c388118b995c7dca654d2df2002bac9b07dbe667",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:29:07.655Z"
+}

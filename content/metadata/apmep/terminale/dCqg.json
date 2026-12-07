@@ -1,29 +1,30 @@
 {
   "uuid": "dCqg",
   "source_path": "apmep/terminale/dCqg.tex",
-  "summary": "L'exercice demande de caractériser géométriquement des ensembles de points à partir de conditions d'orthogonalité et d'alignement. Il s'agit notamment de déterminer l'ensemble des points M tels que les points O, N et P soient alignés, où N et P sont définis par des expressions complexes dépendant de l'affixe de M.",
+  "summary": "L'exercice demande de déterminer des ensembles de points dans le plan complexe en utilisant des conditions d'orthogonalité et d'alignement. Il s'agit d'étudier les positions relatives de points dont les affixes sont définies par des expressions algébriques en $z$.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "module d'un nombre complexe",
     "conjugué d'un nombre complexe",
-    "partie réelle",
-    "partie imaginaire",
     "colinéarité",
-    "orthogonalité"
+    "orthogonalité",
+    "partie réelle",
+    "partie imaginaire"
   ],
   "methods": [
+    "calcul de produit scalaire",
     "caractérisation complexe de l'alignement",
     "caractérisation complexe de l'orthogonalité",
-    "manipulation algébrique de nombres complexes",
-    "détermination d'un ensemble de points"
+    "résolution d'équation complexe"
   ],
   "objects": [
     "plan complexe",
     "vecteur",
-    "affixe"
+    "cercle",
+    "droite"
   ],
-  "content_hash": "b23a74e59bc606aab17c7a624e634e7a15c8f799773ee3313db6d5685f6563bb",
+  "content_hash": "ebc843f92e2f64719722d3d6b442b4680ed18b1114f796a612b9c716f551d40c",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:25:56.039Z"
+  "indexed_at": "2026-12-07T20:24:05.370Z"
 }

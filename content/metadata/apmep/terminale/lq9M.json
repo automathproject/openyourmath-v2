@@ -1,29 +1,31 @@
 {
   "uuid": "lq9M",
   "source_path": "apmep/terminale/lq9M.tex",
-  "summary": "L'exercice demande de déterminer des points M dans le plan complexe vérifiant diverses conditions géométriques et algébriques, notamment M'' = M, M'' = M', et l'alignement de M, M' et M''. Il utilise des transformations d'affixes et des propriétés géométriques dans le plan complexe.",
+  "summary": "L'exercice étudie les propriétés géométriques de points dont les affixes sont définies par des transformations complexes, notamment une translation et un carré. Il demande de déterminer des points fixes, des ensembles de points alignés et de caractériser des arcs de cercle ainsi que la nature d'un triangle.",
   "concepts": [
-    "nombres complexes",
+    "nombre complexe",
     "affixe d'un point",
-    "transformation géométrique",
     "alignement de points",
+    "forme algébrique",
+    "forme exponentielle",
     "conjugaison complexe",
-    "forme exponentielle"
+    "module et argument"
   ],
   "methods": [
-    "calcul d'affixe",
-    "résolution d'équation complexe",
-    "représentation graphique",
-    "utilisation de la forme exponentielle"
+    "résolution d'équation du second degré",
+    "calcul de quotient de nombres complexes",
+    "caractérisation d'un ensemble de points",
+    "utilisation de la partie réelle et imaginaire",
+    "étude de la nature d'un triangle"
   ],
   "objects": [
-    "point M",
-    "affixe z",
-    "transformation z' = z - 2",
-    "transformation z'' = z²",
-    "axe des ordonnées"
+    "plan complexe",
+    "arc de cercle",
+    "droite",
+    "triangle",
+    "nombre complexe"
   ],
-  "content_hash": "3c010626b704af824904bd18c81f29c40271eb915f63e988442be6d83627b1d7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-02T16:30:22.613Z"
+  "content_hash": "073885922edab8983fb4f9a2350bce926434990b5e1a2b3fe505f96f8ac5d7c7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:25:37.696Z"
 }

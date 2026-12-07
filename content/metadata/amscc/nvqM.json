@@ -1,0 +1,30 @@
+{
+  "uuid": "nvqM",
+  "source_path": "amscc/nvqM.tex",
+  "summary": "L'exercice demande de déterminer le polynôme caractéristique, le spectre et le polynôme minimal d'une matrice carrée de taille 3 dépendant d'un paramètre réel. Il s'agit ensuite de discuter la diagonalisabilité de cette matrice selon les valeurs de ce paramètre.",
+  "concepts": [
+    "polynôme caractéristique",
+    "spectre",
+    "valeur propre",
+    "multiplicité",
+    "polynôme minimal",
+    "polynôme annulateur",
+    "diagonalisabilité",
+    "théorème de Cayley-Hamilton"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "développement selon une ligne",
+    "factorisation de polynôme",
+    "discussion de cas",
+    "calcul matriciel"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "paramètre réel",
+    "polynôme"
+  ],
+  "content_hash": "cd81fcb12b6d8536571d94117983da9765e3b0e98f2d9daf6fd2839c451a7899",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:31:23.983Z"
+}

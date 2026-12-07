@@ -1,0 +1,31 @@
+{
+  "uuid": "sXMD",
+  "source_path": "amscc/sXMD.tex",
+  "summary": "L'exercice demande d'analyser le rang d'une famille de quatre vecteurs dans ℝ³, de déterminer l'image d'une application linéaire définie sur la base canonique, et d'étudier la dimension du noyau de cette application.",
+  "concepts": [
+    "rang d'une famille de vecteurs",
+    "application linéaire",
+    "image d'une application linéaire",
+    "noyau d'une application linéaire",
+    "théorème du rang",
+    "sous-espace vectoriel",
+    "base d'un espace vectoriel",
+    "colinéarité"
+  ],
+  "methods": [
+    "méthode du pivot",
+    "détermination de l'image par les images des vecteurs de la base",
+    "calcul de la dimension du noyau par le théorème du rang"
+  ],
+  "objects": [
+    "vecteurs de ℝ³",
+    "application linéaire",
+    "base canonique de ℝ³",
+    "famille de vecteurs",
+    "sous-espace vectoriel",
+    "noyau d'une application linéaire"
+  ],
+  "content_hash": "f7ead9756d797425490c36cd4d054d5302edbf549fc66dbf6561d9eeb8257277",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:20:47.760Z"
+}

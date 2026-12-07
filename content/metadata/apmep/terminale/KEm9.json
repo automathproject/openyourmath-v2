@@ -1,31 +1,31 @@
 {
   "uuid": "KEm9",
   "source_path": "apmep/terminale/KEm9.tex",
-  "summary": "L'exercice demande de résoudre des équations dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques de points et de figures (triangles, quadrilatères, alignement et orthogonalité) dans le plan complexe.",
+  "summary": "L'exercice demande de résoudre des équations dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques de points et de figures (triangles, quadrilatères, cercles) dans le plan complexe.",
   "concepts": [
     "nombre complexe",
     "forme algébrique",
     "forme exponentielle",
-    "affixe d'un point",
-    "rotation dans le plan complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "rotation",
     "alignement de points",
     "orthogonalité"
   ],
   "methods": [
     "résolution d'équation du second degré",
-    "calcul de module",
-    "calcul d'argument",
-    "utilisation du rapport d'affixes",
-    "caractérisation complexe d'une rotation"
+    "calcul de distance entre deux points",
+    "caractérisation vectorielle de l'alignement",
+    "utilisation de l'affixe d'une image par rotation"
   ],
   "objects": [
     "équation complexe",
     "triangle",
     "quadrilatère",
     "cercle",
-    "point du plan complexe"
+    "affixe"
   ],
-  "content_hash": "34a166cce10f39ed1bbfbb829b664b07c023fc6759a4c4a0bbcb06353577dd48",
+  "content_hash": "de4969cb184df77d8529fdc568394a323f0904a071e2e48ceef1efc8b793876d",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:50:28.120Z"
+  "indexed_at": "2026-12-07T20:20:54.829Z"
 }

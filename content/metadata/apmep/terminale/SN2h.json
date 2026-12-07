@@ -1,29 +1,30 @@
 {
   "uuid": "SN2h",
   "source_path": "apmep/terminale/SN2h.tex",
-  "summary": "L'exercice demande la résolution d'une équation du second degré dans l'ensemble des nombres complexes et l'étude géométrique de plusieurs points définis par des affixes, des rotations et des translations.",
+  "summary": "L'exercice demande de résoudre une équation du second degré dans l'ensemble des nombres complexes et d'étudier les propriétés géométriques de points définis par des affixes, des rotations et des translations.",
   "concepts": [
     "nombre complexe",
     "forme exponentielle",
-    "alignement de points",
-    "transformation géométrique",
     "rotation",
     "translation",
-    "triangle équilatéral"
+    "alignement de points",
+    "triangle équilatéral",
+    "médiatrice d'un segment"
   ],
   "methods": [
-    "résolution d'équation du second degré",
+    "calcul du discriminant",
     "calcul de module",
-    "calcul d'affixe",
-    "utilisation du discriminant"
+    "calcul d'argument",
+    "utilisation de l'affixe d'une image",
+    "calcul de distance entre deux points"
   ],
   "objects": [
-    "équation quadratique",
-    "affixe de point",
-    "vecteur de translation",
-    "angle de rotation"
+    "équation du second degré",
+    "affixe",
+    "point du plan complexe",
+    "vecteur"
   ],
-  "content_hash": "60d514b2c2dfd4a24a09fd1a60573409e75fad4ba1438b869395a8e0316a5350",
+  "content_hash": "7ec134009eb707e585401bf3ea1be6c68311cc1daaba2abfb3291bf723ef32ad",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:20:34.391Z"
+  "indexed_at": "2026-12-07T20:22:10.905Z"
 }

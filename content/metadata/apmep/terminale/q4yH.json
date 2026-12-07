@@ -1,28 +1,31 @@
 {
   "uuid": "q4yH",
   "source_path": "apmep/terminale/q4yH.tex",
-  "summary": "L'exercice demande de déterminer les points invariants d'une transformation complexe et d'étudier l'image d'un cercle par cette transformation. Il s'inscrit dans le cadre de la géométrie des nombres complexes.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une transformation homographique. Il s'agit de déterminer ses points invariants, l'image d'un cercle spécifique et d'établir un lien géométrique entre un point et son image.",
   "concepts": [
-    "transformation complexe",
-    "points invariants",
-    "géométrie complexe",
-    "conjugaison complexe",
+    "nombre complexe",
+    "transformation homographique",
+    "point invariant",
+    "affixe d'un point",
+    "symétrie axiale",
     "cercle dans le plan complexe",
-    "affixe d'un point"
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe"
   ],
   "methods": [
-    "résolution d'équation complexe",
-    "calcul d'affixe",
-    "utilisation de la conjugaison",
-    "analyse de transformation géométrique"
+    "résolution d'équation du second degré",
+    "paramétrisation d'un cercle",
+    "calcul algébrique avec les complexes",
+    "utilisation de la forme exponentielle",
+    "interprétation géométrique de l'affixe"
   ],
   "objects": [
+    "application complexe",
+    "cercle",
     "point invariant",
-    "cercle de diamètre",
-    "affixe d'un point",
-    "transformation complexe"
+    "affixe"
   ],
-  "content_hash": "fe97864b6c1fabb1f50005c6454d0e2dfe2d68123ff8fbf5ff40cdb101994a94",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:09:45.656Z"
+  "content_hash": "58239df1b90dccb7d57b51e01db201f37c1c8225b2055c66d47617395309a599",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:26:24.271Z"
 }

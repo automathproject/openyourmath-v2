@@ -1,30 +1,30 @@
 {
   "uuid": "pahZ",
   "source_path": "apmep/terminale/pahZ.tex",
-  "summary": "L'exercice étudie une transformation complexe f dans le plan, définie par une formule impliquant les affixes des points. Il demande de déterminer des propriétés géométriques comme le parallélisme et la perpendicularité de droites, ainsi que de caractériser les points invariants par cette transformation.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une expression rationnelle impliquant le conjugué de l'affixe. Il s'agit de déterminer des images de points, d'identifier l'ensemble des points invariants et de caractériser géométriquement l'image d'un point par des propriétés de parallélisme et de perpendicularité.",
   "concepts": [
-    "nombres complexes",
+    "nombre complexe",
     "affixe d'un point",
-    "conjugaison complexe",
-    "transformation géométrique",
-    "points invariants",
-    "droites parallèles",
-    "droites perpendiculaires"
+    "colinéarité",
+    "orthogonalité",
+    "point invariant",
+    "partie imaginaire",
+    "module d'un nombre complexe"
   ],
   "methods": [
-    "calcul d'affixe",
-    "analyse de transformation complexe",
-    "étude de parallélisme",
-    "étude de perpendicularité",
-    "recherche de points fixes"
+    "calcul algébrique avec les complexes",
+    "utilisation du conjugué",
+    "caractérisation du réel par le conjugué",
+    "caractérisation de l'imaginaire pur par le quotient",
+    "interprétation géométrique des affixes"
   ],
   "objects": [
-    "points A et B",
-    "point M et son image M'",
-    "droites (AP), (BP), (AM), (BM')",
-    "affixe z"
+    "application complexe",
+    "droite",
+    "axe des abscisses",
+    "vecteur"
   ],
-  "content_hash": "d06a86cdb794ac09cd132e1372bdc1c75bbc11fc5255201b9799aa4d6a7733d1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:08:42.096Z"
+  "content_hash": "b94d09261fe31a92a640ae014ef0481ad65480c744559c87ece81d98e4a8d818",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:26:08.419Z"
 }

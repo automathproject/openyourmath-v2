@@ -1,29 +1,30 @@
 {
   "uuid": "iM2U",
   "source_path": "apmep/terminale/iM2U.tex",
-  "summary": "L'exercice étudie une application transformant un point M d'affixe z en un point M' d'affixe z' définie par un quotient de nombres complexes. L'objectif est de caractériser l'ensemble des images des points d'une médiatrice et d'en proposer une construction géométrique utilisant un cercle et une tangente.",
+  "summary": "L'exercice étudie une application transformant un point M d'affixe z en un point M' d'affixe z' définie par un quotient de nombres complexes. Il s'agit de caractériser l'image d'un point et de démontrer que l'image de la médiatrice d'un segment est un cercle, avec une construction géométrique associée.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "médiatrice",
-    "tangente à un cercle",
-    "transformation complexe"
+    "angle orienté",
+    "symétrie axiale",
+    "propriétés du triangle isocèle"
   ],
   "methods": [
-    "calcul de forme algébrique",
+    "forme algébrique",
+    "multiplication par le conjugué",
     "interprétation géométrique du module",
-    "interprétation géométrique de l'argument",
-    "construction géométrique"
+    "interprétation géométrique de l'argument"
   ],
   "objects": [
-    "fraction homographique",
+    "application complexe",
     "cercle",
-    "droite",
-    "triangle isocèle"
+    "médiatrice",
+    "tangente",
+    "droite"
   ],
-  "content_hash": "78227828acaa2182c24e6a6a3cc6ae0e7ebab3840f143f105f085eb19aa4c4ed",
+  "content_hash": "857825c1e04ab878f0b2f69393845e7c4ddab90204b8dd22bac7d8902758de88",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:28:29.902Z"
+  "indexed_at": "2026-12-07T20:24:52.795Z"
 }

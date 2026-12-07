@@ -1,28 +1,30 @@
 {
   "uuid": "adUW",
   "source_path": "apmep/terminale/adUW.tex",
-  "summary": "L'exercice porte sur l'étude de transformations géométriques dans le plan complexe, notamment la multiplication par un nombre complexe. Il s'agit de caractériser l'ensemble des points A tels qu'un triangle OMM' soit rectangle en M', en lien avec un cercle de diamètre [OI].",
+  "summary": "L'exercice porte sur l'étude de transformations géométriques dans le plan complexe, notamment la caractérisation d'un cercle comme lieu géométrique et l'étude de l'orthogonalité via les affixes.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "argument d'un nombre complexe",
-    "interprétation géométrique du quotient de complexes",
-    "orthogonalité",
-    "cercle de diamètre"
+    "module d'un nombre complexe",
+    "interprétation géométrique du quotient d'affixes",
+    "lieu géométrique",
+    "orthogonalité"
   ],
   "methods": [
     "calcul d'affixe",
-    "utilisation de l'argument pour prouver la perpendicularité",
-    "caractérisation d'un ensemble de points",
-    "projection orthogonale"
+    "caractérisation d'un cercle par son centre et son rayon",
+    "utilisation des imaginaires purs pour l'orthogonalité",
+    "calcul d'angle orienté"
   ],
   "objects": [
     "plan complexe",
     "cercle",
     "triangle rectangle",
+    "projeté orthogonal",
     "droite"
   ],
-  "content_hash": "f0d6d2109957acddc803d8ad4ec20227fff0032a6d38de06dca33e7675c47848",
+  "content_hash": "0d8929c31f35c02b7cc158ab212f61cb47ed82fe9066b88fd45b2706ca5e56a6",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:25:01.624Z"
+  "indexed_at": "2026-12-07T20:23:49.004Z"
 }

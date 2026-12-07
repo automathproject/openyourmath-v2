@@ -1,27 +1,28 @@
 {
   "uuid": "8EQL",
   "source_path": "apmep/terminale/8EQL.tex",
-  "summary": "L'exercice demande de démontrer des propriétés fondamentales sur le module et l'argument du produit de deux nombres complexes, ainsi que de déterminer la véracité de plusieurs propositions portant sur les complexes, leurs conjugués et leurs puissances.",
+  "summary": "L'exercice demande de démontrer des propriétés fondamentales sur le produit de nombres complexes et de déterminer la véracité de plusieurs propositions portant sur les modules, les arguments et les conjugués.",
   "concepts": [
     "nombre complexe",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
     "forme trigonométrique",
     "conjugué d'un nombre complexe",
-    "formules d'addition du cosinus et du sinus"
+    "partie réelle",
+    "imaginaire pur"
   ],
   "methods": [
-    "démonstration directe",
+    "utilisation des formules d'addition de cosinus et sinus",
     "recherche de contre-exemple",
-    "calcul de puissance",
+    "calcul de puissance d'un nombre complexe",
     "résolution d'équation complexe"
   ],
   "objects": [
     "produit de nombres complexes",
-    "équation complexe",
-    "nombre complexe unitaire"
+    "somme de nombres complexes",
+    "inverse d'un nombre complexe"
   ],
-  "content_hash": "d5f66850951660bf5870c35ff491e5bd2178177f9ce4c669f569dc3bc4f06953",
+  "content_hash": "d7c1fd0b28f135ea71270f1ee226af260681e9ce9d9017f33ee3bf265c8700d1",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:46:03.767Z"
+  "indexed_at": "2026-12-07T16:41:23.924Z"
 }

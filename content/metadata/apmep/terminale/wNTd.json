@@ -1,30 +1,30 @@
 {
   "uuid": "wNTd",
   "source_path": "apmep/terminale/wNTd.tex",
-  "summary": "L'exercice demande de construire géométriquement l'image d'un point M par une transformation complexe f définie par une formule algébrique, et d'étudier les propriétés de cette transformation.",
+  "summary": "L'exercice demande l'étude d'une application complexe définie par une fraction rationnelle et la construction géométrique des images de points. Il s'agit notamment de déterminer des points invariants et d'utiliser les propriétés d'un isobarycentre pour construire l'image d'un point situé sur un cercle.",
   "concepts": [
-    "nombres complexes",
+    "nombre complexe",
     "affixe d'un point",
-    "isobarycentre",
     "point invariant",
-    "argument d'un complexe",
-    "géométrie dans le plan complexe"
+    "isobarycentre",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "cercle dans le plan complexe"
   ],
   "methods": [
-    "calcul d'affixe",
-    "construction géométrique",
-    "détermination de points invariants",
-    "vérification d'égalité algébrique",
-    "calcul de rayon et de centre de cercle"
+    "résolution d'équation complexe",
+    "calcul algébrique",
+    "interprétation géométrique du module",
+    "interprétation géométrique de l'argument",
+    "construction géométrique"
   ],
   "objects": [
-    "point M",
-    "point M'",
-    "isobarycentre G",
-    "cercle de centre A",
-    "affixe z"
+    "application complexe",
+    "fraction rationnelle",
+    "point du plan complexe",
+    "cercle"
   ],
-  "content_hash": "1ead7685129f3b320bf0db5038a8928281b896048db5ea42f8d85b6131a05358",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:16:57.208Z"
+  "content_hash": "18c77cad6d206446c38f9d95ae79012a39550d4c6a1822e7c1d653bef39a3962",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:27:37.508Z"
 }

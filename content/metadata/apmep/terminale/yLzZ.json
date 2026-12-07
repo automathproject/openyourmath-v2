@@ -1,31 +1,29 @@
 {
   "uuid": "yLzZ",
   "source_path": "apmep/terminale/yLzZ.tex",
-  "summary": "L'exercice étudie une transformation complexe F définie par z' = -1/z̅ appliquée à des points du plan complexe. Il demande de déterminer les images de points spécifiques et de courbes (cercles) sous cette transformation, ainsi que de prouver des propriétés géométriques des images obtenues.",
+  "summary": "L'exercice étudie une application du plan complexe définie par l'affixe $z' = -1/\\overline{z}$. Il demande de déterminer l'image de points et de cercles, et de démontrer que l'image d'un cercle spécifique est une droite.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
     "conjugaison complexe",
-    "module d'un complexe",
-    "transformation complexe",
-    "géométrie dans le plan complexe",
-    "cercle dans le plan complexe"
+    "médiatrice d'un segment",
+    "transformation géométrique"
   ],
   "methods": [
-    "calcul d'affixe d'image",
-    "transformation inverse",
+    "passage forme exponentielle forme algébrique",
     "calcul de module",
-    "détermination de lieu géométrique",
-    "utilisation de la conjugaison"
+    "caractérisation géométrique d'un ensemble de points",
+    "manipulation d'expressions complexes"
   ],
   "objects": [
-    "point du plan complexe",
-    "affixe complexe",
-    "cercle de centre O",
-    "transformation F",
-    "droite dans le plan complexe"
+    "application complexe",
+    "cercle",
+    "droite",
+    "point du plan complexe"
   ],
-  "content_hash": "b12df33037127ff5a8be0a18ce0fef18c7d3f0953bb8cdc1bd1a4c3698838b35",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:19:46.558Z"
+  "content_hash": "0f514be453e39d0045d7865e0d8b7c82773d80dbcd2eb971b0f2990336df5f86",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:28:13.494Z"
 }

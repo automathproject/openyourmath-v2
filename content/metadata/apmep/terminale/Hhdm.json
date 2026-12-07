@@ -1,29 +1,30 @@
 {
   "uuid": "Hhdm",
   "source_path": "apmep/terminale/Hhdm.tex",
-  "summary": "L'exercice étudie une application du plan complexe définie par l'expression $z'= 4/\\overline{z}$. Il s'agit de déterminer des ensembles de points (points invariants, antécédents, images de cercles) et d'interpréter géométriquement cette transformation.",
+  "summary": "L'exercice étudie une application du plan complexe définie par l'affixe $z' = 4/\\overline{z}$. Il demande de déterminer des ensembles de points invariants, des antécédents, ainsi que l'image de cercles et de points spécifiques par cette transformation.",
   "concepts": [
     "nombre complexe",
     "conjugue d'un nombre complexe",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "application complexe",
     "point invariant",
-    "image et antécédent"
+    "image et antécédent",
+    "partie réelle"
   ],
   "methods": [
     "résolution d'équation complexe",
     "interprétation géométrique",
-    "caractérisation d'un ensemble de points",
-    "calcul de module"
+    "utilisation des propriétés du module",
+    "utilisation des propriétés de l'argument",
+    "caractérisation analytique d'un cercle"
   ],
   "objects": [
-    "plan complexe",
+    "application complexe",
     "cercle",
     "droite",
     "affixe"
   ],
-  "content_hash": "87b36c66ce93ca1ce12afb9aa0d82dfd909388140b2a787caf690906536075aa",
+  "content_hash": "5376a01d09447457abe64b8b1d1f2f6da9da5aaf56157c874d8885f5f1b67c26",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T10:49:02.208Z"
+  "indexed_at": "2026-12-07T16:42:39.940Z"
 }

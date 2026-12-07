@@ -1,29 +1,29 @@
 {
   "uuid": "jYjd",
   "source_path": "apmep/terminale/jYjd.tex",
-  "summary": "L'exercice demande d'étudier des transformations géométriques dans le plan complexe et de déterminer le point M minimisant la somme des distances MA, MB et MC.",
+  "summary": "L'exercice demande de déterminer les affixes de points images par des rotations dans le plan complexe et de prouver la concourance de trois droites en l'origine. Il s'agit ensuite de démontrer que l'origine O est le point qui minimise la somme des distances aux points A, B et C.",
   "concepts": [
     "nombre complexe",
     "affixe d'un point",
     "rotation dans le plan complexe",
+    "argument d'un nombre complexe",
     "alignement de points",
-    "concourance de droites",
     "inégalité triangulaire",
     "module d'un nombre complexe"
   ],
   "methods": [
-    "calcul d'affixe",
-    "utilisation de la forme exponentielle",
-    "calcul de distance",
-    "minimisation d'une somme de modules"
+    "calcul de forme algébrique",
+    "calcul de forme exponentielle",
+    "utilisation des propriétés des racines troisièmes de l'unité",
+    "étude de la concourance de droites"
   ],
   "objects": [
     "point du plan complexe",
     "rotation",
-    "droite",
-    "somme de distances"
+    "somme de distances",
+    "nombre complexe exponentiel"
   ],
-  "content_hash": "888f56fb5cb394b98b0c36924aea23ebfc02a0816741555ab5b5578fa89dbd77",
+  "content_hash": "95125a4dc244f47d08eeb045af240293d3dbe298b54510859b3c0ae983e65c4c",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-02T15:29:35.105Z"
+  "indexed_at": "2026-12-07T20:25:12.098Z"
 }

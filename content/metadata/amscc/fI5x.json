@@ -1,0 +1,28 @@
+{
+  "uuid": "fI5x",
+  "source_path": "amscc/fI5x.tex",
+  "summary": "L'exercice demande de caractériser trois sous-ensembles de ℝ³, de prouver qu'ils sont des sous-espaces vectoriels, de les exprimer comme sous-espaces engendrés, et d'étudier leurs sommes et sommes directes.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "somme directe",
+    "sous-espace engendré",
+    "combinaison linéaire",
+    "intersection de sous-espaces",
+    "vecteur nul"
+  ],
+  "methods": [
+    "vérification de la stabilité par combinaison linéaire",
+    "décomposition en vecteurs de base",
+    "détermination de l'intersection de sous-espaces",
+    "décomposition d'un vecteur en somme de deux vecteurs"
+  ],
+  "objects": [
+    "sous-espaces vectoriels de ℝ³",
+    "vecteurs de ℝ³",
+    "familles de vecteurs génératrices",
+    "somme de sous-espaces"
+  ],
+  "content_hash": "22c917cdbd7a01b959cf8a7e3f26d8f5462d61f9cd6e909f3ce9285e061a9c05",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:35:02.291Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "AyNM",
+  "source_path": "amscc/AyNM.tex",
+  "summary": "L'exercice étudie une application linéaire entre espaces vectoriels réels de dimensions 5 et 4. Il demande de déterminer la matrice de cette application, d'analyser le noyau et l'image associés, et d'interpréter la compatibilité d'un système linéaire en termes d'image de l'application.",
+  "concepts": [
+    "application linéaire",
+    "noyau d'une application",
+    "image d'une application",
+    "sous-espace vectoriel",
+    "théorème du rang",
+    "matrice d'une application linéaire",
+    "système linéaire"
+  ],
+  "methods": [
+    "réduction par échelonnement",
+    "détermination d'une base",
+    "calcul de la dimension d'un noyau",
+    "analyse de la compatibilité d'un système"
+  ],
+  "objects": [
+    "application linéaire",
+    "matrice",
+    "système linéaire homogène",
+    "vecteurs de l'image",
+    "noyau",
+    "image"
+  ],
+  "content_hash": "ca1363c24ecb72c9bacd0d2da6310493682eb2f0921da23e108646555d005c1f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-07T16:10:38.373Z"
+}

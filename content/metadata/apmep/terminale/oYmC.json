@@ -1,27 +1,29 @@
 {
   "uuid": "oYmC",
   "source_path": "apmep/terminale/oYmC.tex",
-  "summary": "L'exercice porte sur les propriétés des nombres complexes dans le plan complexe. Il demande de démontrer plusieurs relations sur les arguments de nombres complexes, d'étudier une transformation spécifique et d'analyser les propriétés géométriques associées.",
+  "summary": "L'exercice étudie une application du plan complexe définie par l'affixe $z' = 1/\\overline{z}$. Il demande de démontrer des propriétés sur les arguments de quotients de nombres complexes et de déterminer l'image d'une droite par cette application.",
   "concepts": [
     "argument d'un nombre complexe",
-    "conjugaison complexe",
-    "transformation géométrique",
-    "alignement de points",
-    "droite dans le plan complexe"
+    "affixe d'un vecteur",
+    "colinéarité",
+    "orthogonalité",
+    "conjugué d'un nombre complexe",
+    "ensemble de points",
+    "point invariant"
   ],
   "methods": [
-    "manipulation d'arguments",
-    "utilisation de la conjugaison",
-    "analyse de transformations",
-    "démonstration géométrique"
+    "calcul d'argument",
+    "caractérisation géométrique d'un quotient réel",
+    "utilisation du module et du conjugué",
+    "interprétation géométrique de l'argument"
   ],
   "objects": [
-    "nombres complexes",
-    "points du plan complexe",
-    "droites dans le plan complexe",
-    "arguments de nombres complexes"
+    "application complexe",
+    "droite",
+    "cercle",
+    "nombre complexe"
   ],
-  "content_hash": "3bf6b6edfa3d10acc0bac893b5cb0bd16b261105e407d228a14f83984db59aa2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-02T16:47:34.231Z"
+  "content_hash": "5bdbbc753421cb0c5bb554f5bce536e54a761dfdfa33c8f6087fec6f726ffd58",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:25:51.560Z"
 }

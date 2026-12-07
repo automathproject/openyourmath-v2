@@ -1,28 +1,29 @@
 {
   "uuid": "wT1r",
   "source_path": "apmep/terminale/wT1r.tex",
-  "summary": "L'exercice étudie une transformation complexe f définie par z' = 1/(z - 1) et appliquée à des points d'un plan complexe. Il demande d'analyser les propriétés géométriques des images de points sous cette transformation, notamment pour des points situés sur un cercle centré en A.",
+  "summary": "L'exercice étudie une application du plan complexe définie par une fonction rationnelle simple. Il demande de déterminer des images et des antécimages, ainsi que de caractériser l'image d'un cercle par cette application.",
   "concepts": [
-    "transformation complexe",
+    "nombre complexe",
+    "forme algébrique",
+    "forme exponentielle",
     "module d'un nombre complexe",
     "argument d'un nombre complexe",
-    "symétrie centrale",
-    "géométrie dans le plan complexe",
-    "cercle dans le plan complexe"
+    "équation du cercle",
+    "symétrie centrale"
   ],
   "methods": [
-    "calcul d'affixe",
-    "passage en forme exponentielle",
-    "symétrie par rapport à un point",
-    "calcul de module et argument"
+    "multiplication par la quantité conjuguée",
+    "résolution d'équation du second degré",
+    "calcul de module et d'argument",
+    "construction géométrique"
   ],
   "objects": [
-    "point d'affixe",
-    "cercle dans le plan complexe",
-    "transformation complexe",
-    "affixe complexe"
+    "application complexe",
+    "affixe",
+    "cercle",
+    "plan complexe"
   ],
-  "content_hash": "6e903901ba1afac2fa9885f3c7890d8fb8edb8d5c787dbdb1920613ee953d942",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-03T07:17:31.974Z"
+  "content_hash": "d41bdc7214ecff6459b8347e167131a0ae74e0ea0bef9bc6424ac2b3be27b292",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:27:45.934Z"
 }

@@ -1,0 +1,30 @@
+{
+  "uuid": "JikR",
+  "source_path": "amscc/JikR.tex",
+  "summary": "L'exercice demande d'étudier la diagonalisabilité d'une matrice carrée d'ordre 3. Il s'agit de déterminer ses valeurs propres, ses sous-espaces propres et de construire la matrice de passage vers une forme diagonale.",
+  "concepts": [
+    "diagonalisation",
+    "valeur propre",
+    "polynôme caractéristique",
+    "sous-espace propre",
+    "matrice semblable",
+    "spectre d'une matrice",
+    "inversibilité"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "développement selon une colonne",
+    "résolution de système linéaire",
+    "recherche de racines de polynôme"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "polynôme",
+    "vecteur propre",
+    "matrice de passage",
+    "matrice diagonale"
+  ],
+  "content_hash": "b985a3efdb900b1a8a49791140845285a1739adbf40612e805f862b8b4d2d7ef",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-07T20:29:40.931Z"
+}
