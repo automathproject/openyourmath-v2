@@ -1,27 +1,29 @@
 {
   "uuid": "I34z",
   "source_path": "amscc/I34z.tex",
-  "summary": "L'exercice demande de déterminer le polynôme caractéristique d'une matrice inversible d'ordre 6 à partir d'un polynôme annulateur et de sa trace. Il s'agit de justifier la diagonalisabilité de la matrice et d'en déduire les multiplicités des valeurs propres.",
+  "summary": "L'exercice demande de démontrer que 0 n'est pas valeur propre d'une matrice inversible A de taille 6x6 vérifiant une relation polynomiale, puis d'en déduire son polynôme caractéristique en utilisant la trace.",
   "concepts": [
     "polynôme annulateur",
     "valeur propre",
-    "diagonalisabilité",
-    "polynôme caractéristique",
     "trace d'une matrice",
+    "diagonalisabilité",
     "spectre d'un endomorphisme",
-    "multiplicité"
+    "matrice inversible",
+    "polynôme caractéristique"
   ],
   "methods": [
     "factorisation de polynôme",
-    "résolution de système d'équations linéaires",
-    "utilisation du critère de diagonalisabilité par polynôme scindé à racines simples"
+    "utilisation du noyau",
+    "calcul de trace",
+    "détermination des multiplicités"
   ],
   "objects": [
     "matrice carrée",
-    "matrice inversible",
-    "polynôme"
+    "polynôme scindé",
+    "valeurs propres",
+    "vecteurs propres"
   ],
-  "content_hash": "f3815dee294c24942262e2c9961925fcd128393f2309e5ef6619a0013a933188",
-  "model": "openweight-medium",
-  "indexed_at": "2026-12-07T20:29:32.035Z"
+  "content_hash": "9ae16149bc644a6b85c5c74ee93904416f3b5726d9c05b20ad04d7b2434905c0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:28:01.385Z"
 }

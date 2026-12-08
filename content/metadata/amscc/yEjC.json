@@ -1,0 +1,29 @@
+{
+  "uuid": "yEjC",
+  "source_path": "amscc/yEjC.tex",
+  "summary": "L'exercice demande de déterminer si des affirmations concernant des matrices carrées réelles de taille 4 sont possibles ou impossibles, en justifiant la réponse. Chaque affirmation porte sur le spectre, les sous-espaces propres et les polynômes annulateurs de la matrice.",
+  "concepts": [
+    "polynôme caractéristique",
+    "valeur propre",
+    "sous-espace propre",
+    "multiplicité d'une valeur propre",
+    "polynôme annulateur",
+    "diagonalisation",
+    "inversibilité d'une matrice"
+  ],
+  "methods": [
+    "analyse de la multiplicité des valeurs propres",
+    "comparaison des dimensions des sous-espaces propres",
+    "utilisation des propriétés des polynômes annulateurs",
+    "construction explicite d'une matrice"
+  ],
+  "objects": [
+    "matrice carrée réelle",
+    "polynôme caractéristique",
+    "sous-espace propre",
+    "polynôme annulateur"
+  ],
+  "content_hash": "930a80c0c018c5aaf6310e485ebcca907d6ed43761a0f7b52ab1ea95ece82f04",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:30:15.318Z"
+}

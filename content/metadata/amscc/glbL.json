@@ -1,26 +1,29 @@
 {
   "uuid": "glbL",
   "source_path": "amscc/glbL.tex",
-  "summary": "L'exercice demande de calculer l'inverse d'une matrice carrée de dimension 3. La résolution doit s'appuyer spécifiquement sur l'utilisation du théorème de Cayley-Hamilton.",
+  "summary": "Calculer l'inverse d'une matrice 3x3 donnée en utilisant le théorème de Cayley-Hamilton. L'exercice demande d'abord de déterminer le polynôme caractéristique de la matrice, puis d'en déduire son inverse.",
   "concepts": [
     "théorème de Cayley-Hamilton",
     "polynôme caractéristique",
-    "matrice inversible",
-    "déterminant",
-    "trace d'une matrice"
+    "trace d'une matrice",
+    "déterminant d'une matrice",
+    "inversibilité d'une matrice",
+    "développement d'un déterminant"
   ],
   "methods": [
-    "développement d'un déterminant",
+    "développement selon une ligne",
     "calcul de polynôme caractéristique",
-    "calcul de puissance de matrice",
-    "combinaison linéaire de matrices"
+    "application du théorème de Cayley-Hamilton",
+    "calcul de puissances de matrice"
   ],
   "objects": [
     "matrice 3x3",
-    "polynôme",
-    "matrice identité"
+    "polynôme caractéristique",
+    "inverse d'une matrice",
+    "trace",
+    "déterminant"
   ],
-  "content_hash": "f68fdf9174dc27309586d153c9ca2552bfb1a1747274622bc9525a608f0badc4",
-  "model": "openweight-medium",
-  "indexed_at": "2026-12-07T20:31:03.461Z"
+  "content_hash": "1adfc06b25c99451660e15df1ee95696025b542bf6be6264c76d745803e81137",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:29:14.125Z"
 }

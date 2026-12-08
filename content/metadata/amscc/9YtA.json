@@ -1,0 +1,31 @@
+{
+  "uuid": "9YtA",
+  "source_path": "amscc/9YtA.tex",
+  "summary": "L'exercice demande de déterminer si des applications données sont linéaires, en justifiant par une preuve ou un contre-exemple. Les applications concernent des espaces vectoriels de fonctions continues ou de classe C1, ainsi que des espaces euclidiens.",
+  "concepts": [
+    "application linéaire",
+    "espace vectoriel",
+    "fonction continue",
+    "fonction dérivable",
+    "forme linéaire",
+    "matrice associée à une application linéaire"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "recherche de contre-exemple",
+    "utilisation de la définition de la dérivée",
+    "reconnaissance d'une application affine",
+    "calcul de la matrice associée"
+  ],
+  "objects": [
+    "fonction continue",
+    "fonction de classe C1",
+    "application affine",
+    "forme linéaire",
+    "matrice",
+    "espace vectoriel"
+  ],
+  "content_hash": "93fbb6da4ed4dad6db318877819153f0f41806a103dcb6a6e8cda3b7a177b468",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:25:42.060Z"
+}

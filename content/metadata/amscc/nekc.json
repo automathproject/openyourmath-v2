@@ -1,29 +1,32 @@
 {
   "uuid": "nekc",
   "source_path": "amscc/nekc.tex",
-  "summary": "L'exercice demande de diagonaliser une matrice carrée d'ordre 3 en utilisant une famille de vecteurs donnée. Il s'agit de vérifier que cette famille constitue une base de vecteurs propres pour en déduire les valeurs propres et la matrice diagonale associée.",
+  "summary": "L'exercice demande de diagonaliser une matrice 3x3 en utilisant une famille de vecteurs donnée comme base de vecteurs propres. Il s'agit de calculer les produits matrice-vecteur, de déterminer les valeurs propres et les noyaux associés, puis de construire la matrice de passage pour obtenir la forme diagonale.",
   "concepts": [
-    "diagonalisation",
     "vecteur propre",
     "valeur propre",
     "base de vecteurs propres",
     "matrice de passage",
-    "sous-espace propre",
-    "famille libre"
+    "diagonalisation",
+    "endomorphisme",
+    "noyau d'un endomorphisme",
+    "déterminant"
   ],
   "methods": [
-    "calcul de déterminant",
-    "résolution de système linéaire",
-    "développement d'un déterminant selon une colonne",
-    "calcul de noyau"
+    "calcul de produit matrice-vecteur",
+    "détermination des valeurs propres",
+    "calcul de noyau",
+    "construction de matrice de passage",
+    "diagonalisation"
   ],
   "objects": [
     "matrice 3x3",
-    "endomorphisme",
+    "endomorphisme de ℝ³",
     "famille de vecteurs",
+    "base de vecteurs propres",
     "matrice diagonale"
   ],
-  "content_hash": "cddcdfff3ad22e1c3d7ebd8eeed1c9968d2f298febb6dd8e246a97b9027cc360",
-  "model": "openweight-medium",
-  "indexed_at": "2026-12-07T20:31:17.713Z"
+  "content_hash": "cbdc74f617ded30377ef557e34e306efe73201b2892cb365cdb95d44e1293b36",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:29:35.492Z"
 }

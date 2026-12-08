@@ -1,31 +1,34 @@
 {
   "uuid": "1jgw",
   "source_path": "amscc/1jgw.tex",
-  "summary": "L'exercice propose une série d'assertions sur la diagonalisation des matrices et des endomorphismes. Il s'agit de déterminer la véracité de ces propositions en mobilisant les propriétés des valeurs propres, des vecteurs propres et des matrices semblables.",
+  "summary": "L'exercice propose six assertions sur la diagonalisation des matrices et des endomorphismes. Il demande de déterminer si chaque assertion est vraie ou fausse, en justifiant par une démonstration, un théorème ou un contre-exemple.",
   "concepts": [
     "diagonalisation",
-    "valeur propre",
-    "vecteur propre",
-    "multiplicité d'une valeur propre",
+    "valeurs propres",
+    "vecteurs propres",
     "matrices semblables",
-    "sous-espace propre",
-    "indépendance linéaire",
-    "inversibilité"
+    "polynôme caractéristique",
+    "base de vecteurs propres",
+    "multiplicité d'une valeur propre",
+    "sous-espace propre"
   ],
   "methods": [
-    "recherche de contre-exemple",
-    "calcul de produit matrice-vecteur",
-    "utilisation du polynôme caractéristique",
-    "décomposition matricielle",
-    "preuve par l'absurde"
+    "contre-exemple",
+    "calcul de produit matriciel",
+    "utilisation de la définition de vecteur propre",
+    "comparaison de multiplicité et dimension du sous-espace propre",
+    "analyse de la diagonalisabilité",
+    "utilisation de la base de vecteurs propres"
   ],
   "objects": [
     "matrice carrée",
     "endomorphisme",
-    "famille de vecteurs",
-    "base d'espace vectoriel"
+    "valeur propre multiple",
+    "vecteur propre",
+    "base de l'espace vectoriel",
+    "matrice de rotation"
   ],
-  "content_hash": "9841f2f21ed29920c5dbe660b32eb4f0d6e5aa9c3fb5a9c6ba5c439f401bf6a0",
-  "model": "openweight-medium",
-  "indexed_at": "2026-12-07T20:28:54.310Z"
+  "content_hash": "579ef8f51a1b042f040d6c7eb3c39214c1a7dbd927e2d1d37af3e51511e9b662",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:27:00.082Z"
 }

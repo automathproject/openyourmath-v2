@@ -1,0 +1,32 @@
+{
+  "uuid": "2oM7",
+  "source_path": "amscc/2oM7.tex",
+  "summary": "L'exercice demande de déterminer des bases de sous-espaces propres d'un endomorphisme donné par sa matrice, de trouver ses valeurs propres et leur multiplicité, de vérifier sa diagonalisabilité, et d'exprimer son inverse comme combinaison linéaire de puissances de la matrice.",
+  "concepts": [
+    "sous-espace propre",
+    "valeur propre",
+    "multiplicité d'une valeur propre",
+    "trace d'une matrice",
+    "polynôme caractéristique",
+    "diagonalisation",
+    "vecteur propre",
+    "inversibilité d'une matrice"
+  ],
+  "methods": [
+    "résolution de systèmes linéaires",
+    "calcul de la trace",
+    "utilisation du polynôme caractéristique",
+    "vérification de la diagonalisabilité",
+    "expression de l'inverse d'une matrice"
+  ],
+  "objects": [
+    "matrice carrée",
+    "sous-espace vectoriel",
+    "valeurs propres",
+    "vecteurs propres",
+    "polynôme annulateur"
+  ],
+  "content_hash": "c368ee07a8028a428a8d80459c3debdd4df80a603718ef0160fe6ae3e79ee78c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:27:11.151Z"
+}

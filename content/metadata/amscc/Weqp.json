@@ -1,0 +1,34 @@
+{
+  "uuid": "Weqp",
+  "source_path": "amscc/Weqp.tex",
+  "summary": "L'exercice demande de montrer qu'une application linéaire définie sur l'espace des polynômes de degré au plus 3 est un endomorphisme, puis de déterminer sa matrice dans la base canonique, les bases de son noyau et de son image, et enfin de calculer sa matrice dans une autre base à l'aide d'un changement de base.",
+  "concepts": [
+    "endomorphisme",
+    "espace vectoriel de polynômes",
+    "matrice d'une application linéaire",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "théorème du rang",
+    "changement de base",
+    "matrice de passage"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "calcul de la matrice d'une application linéaire",
+    "détermination du rang d'une matrice",
+    "utilisation du théorème du rang",
+    "calcul de la matrice de passage",
+    "changement de base"
+  ],
+  "objects": [
+    "polynôme de degré au plus 3",
+    "base canonique",
+    "matrice d'endomorphisme",
+    "noyau",
+    "image",
+    "matrice de passage"
+  ],
+  "content_hash": "a975b78d398b981d8664cd8a003388cd7c11c62fca3ee5d3d4bf0b7df5e8b600",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:26:23.711Z"
+}

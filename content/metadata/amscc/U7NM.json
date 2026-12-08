@@ -1,29 +1,31 @@
 {
   "uuid": "U7NM",
   "source_path": "amscc/U7NM.tex",
-  "summary": "L'exercice demande la diagonalisation de deux matrices carrées d'ordre 3. Il s'agit de déterminer s'elles sont diagonalisables et, le cas échéant, de trouver une matrice de passage et une matrice diagonale associée.",
+  "summary": "Diagonaliser deux matrices carrées d'ordre 3 en calculant leur polynôme caractéristique, leurs valeurs propres et leurs sous-espaces propres associés.",
   "concepts": [
-    "diagonalisation",
-    "valeur propre",
-    "vecteur propre",
     "polynôme caractéristique",
-    "sous-espace propre",
-    "multiplicité d'une valeur propre",
-    "matrice de passage"
+    "valeurs propres",
+    "sous-espaces propres",
+    "matrice diagonalisable",
+    "matrice de passage",
+    "déterminant",
+    "algèbre linéaire"
   ],
   "methods": [
     "calcul de polynôme caractéristique",
-    "règle de Sarrus",
-    "résolution de système linéaire",
-    "recherche de racines évidentes",
-    "calcul de rang"
+    "recherche de racines entières",
+    "résolution de systèmes linéaires",
+    "construction de matrice de passage",
+    "diagonalisation"
   ],
   "objects": [
     "matrice 3x3",
-    "matrice diagonale",
-    "polynôme"
+    "polynôme caractéristique",
+    "valeurs propres",
+    "sous-espaces propres",
+    "matrice diagonale"
   ],
-  "content_hash": "0702e8d886c574c387259808edfea72bcff9f92604e0a732b2c9ad211200e8e8",
-  "model": "openweight-medium",
-  "indexed_at": "2026-12-07T20:30:13.700Z"
+  "content_hash": "2e0c5ff1d8836420dbb8fc34bcca7a8e505adfe2415d84974296ebb2fe038917",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:28:55.806Z"
 }

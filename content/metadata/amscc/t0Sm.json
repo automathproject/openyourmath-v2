@@ -1,11 +1,9 @@
 {
   "uuid": "t0Sm",
   "source_path": "amscc/t0Sm.tex",
-  "summary": "L'exercice porte sur l'étude d'une matrice carrée de rang 1. Il demande de déterminer son rang, ses valeurs propres et de conclure sur sa diagonalisabilité.",
+  "summary": "L'exercice demande de déterminer le rang d'une matrice 3x3, d'en déduire la dimension de son noyau, d'identifier ses valeurs propres et de vérifier sa diagonalisabilité.",
   "concepts": [
-    "rang d'une matrice",
     "théorème du rang",
-    "noyau",
     "valeur propre",
     "sous-espace propre",
     "trace d'une matrice",
@@ -13,17 +11,17 @@
     "diagonalisation"
   ],
   "methods": [
-    "calcul de la trace",
-    "détermination de la dimension du noyau",
-    "comparaison multiplicité et dimension du sous-espace propre",
-    "recherche de base de sous-espace propre"
+    "calcul du rang",
+    "détermination du noyau",
+    "utilisation de la trace",
+    "analyse de la multiplicité des valeurs propres"
   ],
   "objects": [
     "matrice 3x3",
-    "endomorphisme",
-    "vecteur propre"
+    "sous-espace propre",
+    "polynôme caractéristique"
   ],
-  "content_hash": "127f3e2c4c409dea50dec65e25af32b8330bec93b59655df2b865dc4af415180",
-  "model": "openweight-medium",
-  "indexed_at": "2026-12-07T20:31:29.018Z"
+  "content_hash": "a47f5af9e2ba1dfadceea30760eae65b995eab8b1fec937fa984c4e68aad9b38",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:29:54.629Z"
 }

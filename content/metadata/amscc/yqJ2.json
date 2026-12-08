@@ -1,0 +1,31 @@
+{
+  "uuid": "yqJ2",
+  "source_path": "amscc/yqJ2.tex",
+  "summary": "L'exercice demande de déterminer le polynôme caractéristique d'une matrice paramétrée, d'en déduire son spectre et la diagonalisabilité selon la valeur du paramètre. Il utilise des techniques de calcul matriciel et de factorisation.",
+  "concepts": [
+    "polynôme caractéristique",
+    "valeur propre",
+    "multiplicité d'une valeur propre",
+    "diagonalisabilité",
+    "rang d'une matrice",
+    "sous-espace propre",
+    "polynôme annulateur",
+    "factorisation"
+  ],
+  "methods": [
+    "développement de déterminant",
+    "factorisation de polynôme",
+    "calcul de produit matriciel",
+    "analyse de rang",
+    "comparaison de dimensions"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "polynôme caractéristique",
+    "sous-espace propre",
+    "polynôme annulateur"
+  ],
+  "content_hash": "a911e49f4607006638f6ca3c78ff8f79197e607e303ff3f4c3076418796b0c6b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:30:24.958Z"
+}

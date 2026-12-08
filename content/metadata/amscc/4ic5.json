@@ -1,30 +1,32 @@
 {
   "uuid": "4ic5",
   "source_path": "amscc/4ic5.tex",
-  "summary": "L'exercice demande de vérifier que l'ensemble E = ℝ₊* × ℝ muni des lois ⊕ et ⊙ forme un ℝ-espace vectoriel, d'identifier son vecteur nul, et de déterminer la colinéarité de paires de vecteurs ainsi que les coefficients de décomposition d'un vecteur sur une base donnée.",
+  "summary": "L'exercice demande de manipuler une structure d'espace vectoriel définie sur l'ensemble $\\R_+^*\\times\\R$ avec des lois internes et externes inhabituelles. Il s'agit de calculer des opérations spécifiques, de vérifier les axiomes d'espace vectoriel, d'identifier le vecteur nul, de tester la colinéarité de vecteurs et de déterminer une base.",
   "concepts": [
     "espace vectoriel",
-    "lois de groupe",
-    "loi externe",
+    "loi de composition interne",
+    "loi de composition externe",
     "vecteur nul",
     "colinéarité",
     "base d'un espace vectoriel",
-    "dimension d'un espace vectoriel"
+    "axiomes d'espace vectoriel",
+    "groupe commutatif"
   ],
   "methods": [
-    "vérification des axiomes d'espace vectoriel",
-    "calcul de symétrique",
-    "détermination de colinéarité",
-    "décomposition sur une base"
+    "vérification des axiomes",
+    "calcul de combinaisons linéaires",
+    "identification du vecteur nul",
+    "test de colinéarité",
+    "détermination d'une base"
   ],
   "objects": [
-    "espace vectoriel E = ℝ₊* × ℝ",
-    "lois ⊕ et ⊙",
+    "espace vectoriel $E=\\R_+^*\\times\\R$",
+    "lois $\\oplus$ et $\\odot$",
+    "vecteurs de $E$",
     "vecteur nul",
-    "vecteurs colinéaires",
-    "base de E"
+    "base de $E$"
   ],
-  "content_hash": "758f78392be77391ba0f34c5e102fb184dbd8661bc0abf719d96e1c9e38c59a0",
+  "content_hash": "79297291423a21046dd9f171f422938b8b7b33529ca70bb714025f4696ade5e9",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-07T16:22:19.920Z"
+  "indexed_at": "2026-12-08T09:26:37.213Z"
 }

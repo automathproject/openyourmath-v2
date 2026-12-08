@@ -1,0 +1,32 @@
+{
+  "uuid": "SMQL",
+  "source_path": "amscc/SMQL.tex",
+  "summary": "L'exercice demande de déterminer le polynôme caractéristique d'une matrice 3x3 donnée, puis d'utiliser ce polynôme pour trouver un polynôme annulateur de degré 2 et vérifier la diagonalisabilité de la matrice. Ensuite, il s'agit de calculer l'inverse de la matrice et d'exprimer ses puissances n-ième pour tout entier naturel n.",
+  "concepts": [
+    "polynôme caractéristique",
+    "polynôme annulateur",
+    "diagonalisation",
+    "division euclidienne",
+    "déterminant",
+    "racines d'un polynôme",
+    "matrice inversible"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "factorisation de polynôme",
+    "vérification de diagonalisabilité",
+    "calcul d'inverse de matrice",
+    "calcul de puissances de matrice",
+    "division euclidienne de polynômes"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "polynôme scindé",
+    "polynôme annulateur de degré 2",
+    "inverse de matrice",
+    "puissances de matrice"
+  ],
+  "content_hash": "4046da7d265b2d740db131ece800cd17526b9375f321a8758677fddf5a96b4b5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:28:47.127Z"
+}

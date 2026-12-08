@@ -1,0 +1,30 @@
+{
+  "uuid": "j6Pp",
+  "source_path": "amscc/j6Pp.tex",
+  "summary": "L'exercice demande d'étudier la diagonalisation d'une matrice 3x3 réelle dépendant d'un paramètre a. On calcule son polynôme caractéristique, ses valeurs propres, et on analyse la dimension des sous-espaces propres associés pour déterminer les valeurs de a pour lesquelles la matrice est diagonalisable.",
+  "concepts": [
+    "polynôme caractéristique",
+    "valeur propre",
+    "sous-espace propre",
+    "multiplicité d'une valeur propre",
+    "matrice diagonalisable",
+    "dimension d'un sous-espace propre",
+    "théorème de diagonalisation"
+  ],
+  "methods": [
+    "calcul du polynôme caractéristique",
+    "détermination des valeurs propres",
+    "analyse de la dimension des sous-espaces propres",
+    "comparaison multiplicité-dimension"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "polynôme caractéristique",
+    "valeurs propres",
+    "sous-espaces propres",
+    "paramètre réel"
+  ],
+  "content_hash": "76ce7426e1af5e9572440e8c06677d358d843bf2ffc3daad03aaf30be7855542",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:29:24.213Z"
+}

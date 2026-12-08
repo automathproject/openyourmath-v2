@@ -1,0 +1,32 @@
+{
+  "uuid": "Di7E",
+  "source_path": "amscc/Di7E.tex",
+  "summary": "L'exercice demande de montrer qu'une matrice 4x4 donnée est diagonalisable et inversible, puis de calculer son inverse en utilisant un polynôme annulateur de degré 2 obtenu par une relation polynomiale vérifiée par la matrice.",
+  "concepts": [
+    "valeur propre",
+    "multiplicité d'une valeur propre",
+    "polynôme caractéristique",
+    "diagonalisabilité",
+    "trace d'une matrice",
+    "théorème du rang",
+    "sous-espace propre",
+    "polynôme annulateur"
+  ],
+  "methods": [
+    "calcul de valeurs propres",
+    "détermination de sous-espaces propres",
+    "utilisation de la trace pour trouver une valeur propre",
+    "calcul de polynôme annulateur",
+    "calcul d'inverse de matrice par polynôme annulateur"
+  ],
+  "objects": [
+    "matrice 4x4",
+    "polynôme annulateur",
+    "sous-espace propre",
+    "valeurs propres",
+    "inverse de matrice"
+  ],
+  "content_hash": "5621e141f1c49a167d158b9498a1ddef6c50ddd6b7b758093baa321df99cc093",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:27:40.701Z"
+}

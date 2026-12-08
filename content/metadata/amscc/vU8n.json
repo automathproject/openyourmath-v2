@@ -1,29 +1,34 @@
 {
   "uuid": "vU8n",
   "source_path": "amscc/vU8n.tex",
-  "summary": "L'exercice demande la diagonalisation d'une matrice carrée d'ordre 3. Il s'agit de déterminer son polynôme caractéristique, ses valeurs propres et les bases des sous-espaces propres associés pour construire la matrice de passage et la matrice diagonale.",
+  "summary": "L'exercice demande de déterminer le polynôme caractéristique d'une matrice 3x3, d'identifier ses valeurs propres (1 et 2), d'exprimer les vecteurs propres associés et de diagonaliser la matrice en trouvant une base de vecteurs propres et la matrice de passage correspondante.",
   "concepts": [
-    "diagonalisation",
     "polynôme caractéristique",
     "valeur propre",
     "sous-espace propre",
-    "multiplicité",
-    "spectre d'une matrice",
+    "diagonalisation",
+    "multiplicité d'une valeur propre",
+    "trace d'une matrice",
+    "base de vecteurs propres",
     "matrice de passage"
   ],
   "methods": [
-    "calcul de déterminant",
+    "calcul du déterminant",
+    "factorisation de polynôme",
     "résolution de système linéaire",
-    "méthode du pivot de Gauss",
-    "recherche de racines de polynôme"
+    "pivot de Gauss",
+    "vérification de la diagonalisabilité"
   ],
   "objects": [
     "matrice 3x3",
-    "vecteur propre",
+    "polynôme caractéristique",
+    "valeurs propres",
+    "vecteurs propres",
+    "sous-espaces propres",
     "base de vecteurs propres",
-    "matrice diagonale"
+    "matrice de passage"
   ],
-  "content_hash": "69ef73676538ffb10737fd5a6da0a070aac98aadfc56b4b8df869e6980bf311e",
-  "model": "openweight-medium",
-  "indexed_at": "2026-12-07T20:31:34.201Z"
+  "content_hash": "ea86466fbb06aabea15572409c325816f1b4dcaad6f8e6b6acc1848e9410e73d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:30:05.496Z"
 }

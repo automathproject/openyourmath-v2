@@ -1,0 +1,32 @@
+{
+  "uuid": "ZecC",
+  "source_path": "amscc/ZecC.tex",
+  "summary": "L'exercice demande de diagonaliser deux matrices 2x2 en calculant leurs valeurs propres et vecteurs propres associés, puis de vérifier la diagonalisation. Le contexte est purement algébrique sans application concrète.",
+  "concepts": [
+    "valeur propre",
+    "vecteur propre",
+    "trace d'une matrice",
+    "déterminant",
+    "diagonalisation",
+    "base de vecteurs propres",
+    "colinéarité",
+    "endomorphisme"
+  ],
+  "methods": [
+    "calcul de trace",
+    "calcul de déterminant",
+    "recherche de vecteurs propres",
+    "vérification de la diagonalisation",
+    "relation entre colonnes de matrice"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "vecteur propre",
+    "matrice diagonale",
+    "matrice inversible",
+    "base de vecteurs propres"
+  ],
+  "content_hash": "7990111d0ce231d36ea7915de82700f979c48d532e9c933c0fe2cfca374c6789",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:29:05.114Z"
+}

@@ -1,30 +1,31 @@
 {
   "uuid": "i2fO",
   "source_path": "amscc/i2fO.tex",
-  "summary": "L'exercice demande de déterminer les dimensions et des bases de sous-espaces vectoriels de ℝ³ définis par des équations linéaires, de décomposer un vecteur comme somme de vecteurs de sous-espaces, de vérifier la somme directe de sous-espaces, et d'analyser la structure de la réunion de deux sous-espaces.",
+  "summary": "L'exercice demande de déterminer les dimensions et des bases de sous-espaces vectoriels de ℝ³ (deux plans et une droite), puis d'étudier leurs intersections et sommes directes en utilisant la formule de Grassmann.",
   "concepts": [
     "sous-espace vectoriel",
     "dimension d'un espace vectoriel",
+    "formule de Grassmann",
+    "somme directe",
+    "intersection de sous-espaces",
     "base d'un espace vectoriel",
-    "somme directe d'espaces vectoriels",
-    "somme de sous-espaces vectoriels",
-    "formule de Grassmann"
+    "colinéarité"
   ],
   "methods": [
-    "résolution de systèmes d'équations linéaires",
-    "détermination de bases par génération et liberté",
-    "décomposition de vecteurs dans des sous-espaces",
-    "vérification de la somme directe",
-    "calcul de la dimension de la somme de sous-espaces"
+    "détermination de base par résolution d'équation",
+    "application de la formule de Grassmann",
+    "vérification de l'inclusion de vecteurs",
+    "décomposition d'un vecteur en somme directe"
   ],
   "objects": [
     "sous-espaces vectoriels de ℝ³",
-    "vecteurs de ℝ³",
-    "bases de sous-espaces",
+    "plans vectoriels",
+    "droite vectorielle",
+    "vecteurs générateurs",
     "intersection de sous-espaces",
-    "réunion de sous-espaces"
+    "somme directe de sous-espaces"
   ],
-  "content_hash": "f02bb86c07a7eaec0e09bebd79363f38ec15a00c476794327405d3cab31e534b",
+  "content_hash": "0e60a51f4f7c0ca9c959186c31e1e75dccd63eac6da2697823baf543c665c117",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-07T16:36:57.215Z"
+  "indexed_at": "2026-12-08T09:26:48.736Z"
 }

@@ -1,0 +1,28 @@
+{
+  "uuid": "p0Vi",
+  "source_path": "amscc/p0Vi.tex",
+  "summary": "L'exercice demande de démontrer que 1 et 2 sont des valeurs propres d'un endomorphisme de ℝ⁴, de déterminer ses vecteurs propres, de construire une base adaptée pour trigonaliser la matrice associée, et d'étudier la diagonalisabilité de cette matrice.",
+  "concepts": [
+    "valeur propre",
+    "vecteur propre",
+    "polynôme caractéristique",
+    "trigonalisation",
+    "sous-espace propre",
+    "multiplicité d'une valeur propre",
+    "base de ℝ⁴",
+    "matrice de passage"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "résolution de systèmes linéaires",
+    "construction de base adaptée",
+    "vérification de la trigonalisation",
+    "étude de la diagonalisabilité"
+  ],
+  "objects": [
+    "endomorphisme de ℝ⁴"
+  ],
+  "content_hash": "32b8fb928a62fb6d1c0b6f8669818b1fdad82fa1914ef7ea442c804f51cfafc1",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:29:46.938Z"
+}

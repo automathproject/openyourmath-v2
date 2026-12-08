@@ -1,0 +1,30 @@
+{
+  "uuid": "PkRt",
+  "source_path": "amscc/PkRt.tex",
+  "summary": "L'exercice demande de vérifier que 0 est une valeur propre d'une matrice paramétrée, de déterminer son rang, d'analyser la forme de son polynôme caractéristique, et de montrer la diagonalisabilité de la matrice pour un paramètre spécifique.",
+  "concepts": [
+    "valeur propre",
+    "polynôme caractéristique",
+    "trace d'une matrice",
+    "théorème du rang",
+    "multiplicité d'une valeur propre",
+    "polynôme annulateur",
+    "diagonalisabilité"
+  ],
+  "methods": [
+    "calcul de noyau",
+    "détermination de l'image",
+    "factorisation de polynôme",
+    "calcul de trace",
+    "vérification de la diagonalisabilité"
+  ],
+  "objects": [
+    "matrice 4x4",
+    "polynôme caractéristique",
+    "valeur propre nulle",
+    "polynôme annulateur"
+  ],
+  "content_hash": "42bdbb8fc6919ea08c1e029c97057c275b3ded553f3ccfe8f1416c3d6e623beb",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T09:28:35.666Z"
+}

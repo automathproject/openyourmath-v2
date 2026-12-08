@@ -1,32 +1,34 @@
 {
   "uuid": "N5ce",
   "source_path": "amscc/N5ce.tex",
-  "summary": "L'exercice demande de déterminer le noyau et l'image d'un endomorphisme de ℝ³ défini par une projection, puis d'étudier les propriétés de décomposition de ℝ³ en somme directe de ces deux sous-espaces.",
+  "summary": "L'exercice demande de déterminer le noyau et l'image d'une projection linéaire dans ℝ³, d'analyser la décomposition de l'espace en somme directe, et d'étudier les propriétés d'une symétrie associée.",
   "concepts": [
     "endomorphisme",
     "noyau d'une application linéaire",
     "image d'une application linéaire",
-    "somme directe de sous-espaces",
-    "théorème du rang",
+    "somme directe d'espaces vectoriels",
     "projection vectorielle",
-    "base d'un espace vectoriel",
-    "dimension d'un espace vectoriel"
+    "symétrie vectorielle",
+    "théorème du rang",
+    "base d'un espace vectoriel"
   ],
   "methods": [
-    "résolution d'un système d'équations linéaires",
-    "calcul de l'image d'une base",
-    "détermination de la dimension d'un espace",
-    "décomposition d'un vecteur en somme directe",
-    "vérification de l'orthogonalité"
+    "calcul de noyau",
+    "calcul d'image",
+    "détermination de base",
+    "décomposition en somme directe",
+    "vérification de linéarité",
+    "calcul de matrice"
   ],
   "objects": [
     "endomorphisme de ℝ³",
-    "sous-espaces vectoriels",
-    "vecteurs générateurs",
-    "base canonique",
-    "décomposition en somme directe"
+    "noyau Ker p",
+    "image Im p",
+    "vecteurs de ℝ³",
+    "somme directe Ker p ⊕ Im p",
+    "symétrie s"
   ],
-  "content_hash": "c0da8c379d21e9b5417316d7db74c90d76117f98628eea99fb1b734870f878b1",
+  "content_hash": "f3290af305764163074de626a537c78cc32bb5ead1d0a159bc19c6f346779566",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-07T16:14:50.419Z"
+  "indexed_at": "2026-12-08T09:26:11.175Z"
 }
