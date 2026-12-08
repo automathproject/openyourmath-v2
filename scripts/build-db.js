@@ -624,8 +624,13 @@ function insertExercises(db, exercises, authorsIdx, albertStore = loadAllAlbertM
   
   const invalidateIndexing = db.prepare(`UPDATE exercises SET indexed_at = NULL WHERE uuid = ?`);
 
-  // FTS5 ne supporte pas ON CONFLICT : on supprime puis réinsère
-  const deleteFTS = db.prepare(`DELETE FROM fts_exercises WHERE uuid = ?`);
+  // FTS5 ne supporte pas ON CONFLICT : on supprime puis réinsère.
+  // FTS5 n'indexe pas l'égalité sur une colonne : `WHERE uuid = ?` seul relirait
+  // toute la table pour chaque exercice. MATCH passe par l'index plein texte ;
+  // `uuid = ?` écarte ensuite les UUID qui ne diffèrent que par la casse,
+  // confondus par le tokenizer.
+  const deleteFTSStmt = db.prepare(`DELETE FROM fts_exercises WHERE fts_exercises MATCH ? AND uuid = ?`);
+  const deleteFTS = { run: (uuid) => deleteFTSStmt.run(`uuid:"${uuid.replaceAll('"', '""')}"`, uuid) };
   const insertFTS = db.prepare(`
     INSERT INTO fts_exercises (uuid, title, theme, chapter, module, level, difficulty, preview, content_text)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -958,6 +963,15 @@ async function main() {
         db.transaction((uuids) => { for (const uuid of uuids) deleteStmt.run(uuid); })(toDelete);
       } else {
         console.log('✅ Aucun exercice obsolète à supprimer');
+      }
+
+      // La table FTS n'a pas de clé étrangère : ses lignes survivent à la
+      // suppression de l'exercice et le feraient remonter dans la recherche.
+      const ftsOrphans = db.prepare(
+        'DELETE FROM fts_exercises WHERE uuid NOT IN (SELECT uuid FROM exercises)'
+      ).run().changes;
+      if (ftsOrphans > 0) {
+        console.log(`🗑️  ${ftsOrphans} entrée(s) de recherche sans exercice supprimée(s)`);
       }
 
       // Restaurer les embeddings depuis le cache local

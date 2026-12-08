@@ -1,4 +1,15 @@
 # ./Dockerfile
+# ---- Stage 0: Manifeste des dépendances ----
+# package.json change à chaque release pour son seul champ version. Copié tel
+# quel avant `pnpm install`, il invaliderait l'installation des dépendances (et
+# la compilation de better-sqlite3) à chaque version. On en retire la version :
+# le fichier produit est identique d'une release à l'autre, et BuildKit réutilise
+# les couches d'installation tant que les dépendances ne bougent pas.
+FROM node:22-alpine AS manifest
+WORKDIR /app
+COPY package.json ./
+RUN node -e "const fs = require('fs'); const p = JSON.parse(fs.readFileSync('package.json', 'utf8')); delete p.version; fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');"
+
 # ---- Stage 1: Builder ----
 # Ce stage sert à construire le build SvelteKit
 # Le contenu (DB, SVGs) est construit localement avant Docker
@@ -15,17 +26,18 @@ RUN apk add --no-cache \
 
 WORKDIR /app
 
-# Copier les fichiers de dépendances pour utiliser le cache Docker
-COPY --chown=sveltekit:nodejs pnpm-lock.yaml package.json ./
-# Copier le dossier scripts pour le hook preinstall
-COPY --chown=sveltekit:nodejs scripts ./scripts
+# Seuls les fichiers dont dépend l'installation : le manifeste sans version, le
+# lockfile, et ce qu'exécute le hook preinstall. Copier tout scripts/ ferait
+# réinstaller les dépendances à chaque modification d'un script.
+COPY --from=manifest /app/package.json ./package.json
+COPY pnpm-lock.yaml .nvmrc ./
+COPY scripts/check-node-version.js ./scripts/check-node-version.js
 
 # Corepack va automatiquement installer la bonne version de pnpm selon package.json
-# Installer les dépendances avec cache optimisé
-RUN pnpm fetch && \
-    pnpm install --frozen-lockfile --prod=false
+RUN pnpm install --frozen-lockfile --prod=false
 
 # Copier le code source ET les artéfacts pré-construits localement
+# (le vrai package.json, avec sa version, remplace ici le manifeste)
 COPY --chown=sveltekit:nodejs . .
 
 # Construire l'application SvelteKit uniquement
@@ -50,11 +62,12 @@ ENV NODE_ENV=production
 ENV NODE_OPTIONS="--enable-source-maps"
 ENV PORT=3000
 
-# Copier les fichiers de manifeste de dépendances
-COPY --chown=sveltekit:nodejs package.json pnpm-lock.yaml ./
+# Manifeste sans version (voir le stage manifest) et lockfile
+COPY --from=manifest /app/package.json ./package.json
+COPY pnpm-lock.yaml ./
 
 # Installer UNIQUEMENT les dépendances de production
-# Corepack utilisera automatiquement la version pnpm@9 définie dans package.json
+# Corepack utilisera automatiquement la version de pnpm définie dans package.json
 # better-sqlite3 sera installé et compilé pour cet environnement
 # Les outils de compilation sont ajoutés et retirés dans ce seul RUN : une couche
 # Docker est additive, donc les supprimer dans un RUN ultérieur les laisserait
@@ -66,10 +79,14 @@ RUN apk add --no-cache --virtual .build-deps python3 make g++ && \
     rm -rf ~/.pnpm-store && \
     apk del .build-deps
 
-# Copier les artéfacts de build depuis le stage 'builder'
+# Le vrai package.json, avec sa version, une fois les dépendances installées
+COPY --chown=sveltekit:nodejs package.json ./
+
+# Copier les artéfacts de build depuis le stage 'builder'.
+# static/ n'est pas copié : son contenu est déjà dans build/client, où le
+# serveur le sert et où exerciseFigures.js le cherche à défaut de static/.
 COPY --from=builder --chown=sveltekit:nodejs /app/build ./build
 COPY --from=builder --chown=sveltekit:nodejs /app/data ./data
-COPY --from=builder --chown=sveltekit:nodejs /app/static ./static
 
 # Passer à l'utilisateur non-root
 USER sveltekit

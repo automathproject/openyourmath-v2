@@ -26,4 +26,29 @@ tests/
 #
 !data/
 !static/artifacts/
-!cache/
+
+# --- Exclusions qui priment sur les exceptions ci-dessus ---
+# (dans .dockerignore, la dernière règle qui s'applique l'emporte)
+
+# Instantané de la base pour les autres postes : ~57 Mo qui finiraient dans
+# l'image et seraient renvoyés au registre à chaque push.
+/data/*.tgz
+
+# Caches du pipeline de contenu (exercices parsés, embeddings) : ni le build
+# Vite ni le serveur ne les lisent. Le serveur lit la base data/exercises.sqlite.
+/cache/
+
+# Sorties de builds locaux et de tests, reconstruites ou inutiles dans l'image
+/.svelte-kit/
+/build/
+/reports/
+/test-results/
+/tmp-avatar/
+
+# Secrets et configuration locale : l'application lit son environnement à
+# l'exécution (docker-compose), aucun $env/static ne les intègre au build.
+.env
+.env.*
+.claude/
+.codex/
+.vscode/
