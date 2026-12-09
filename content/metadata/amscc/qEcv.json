@@ -1,7 +1,7 @@
 {
   "uuid": "qEcv",
   "source_path": "amscc/qEcv.tex",
-  "summary": "L'exercice propose quatre affirmations sur les propriétés des familles de vecteurs dans un sous-espace vectoriel de ℝ⁵. Il demande de déterminer si chaque implication est vraie ou fausse en utilisant les concepts de famille libre, génératrice, base et maximalité.",
+  "summary": "L'exercice propose quatre affirmations à évaluer sur les propriétés des bases dans un sous-espace vectoriel A de ℝ⁵. Il s'agit de déterminer si des conditions données sur une partie B de A impliquent que B est une base de A.",
   "concepts": [
     "famille libre",
     "famille génératrice",
@@ -16,11 +16,11 @@
     "comparaison de dimensions"
   ],
   "objects": [
-    "sous-espace vectoriel de ℝ⁵",
+    "sous-espace vectoriel",
     "famille de vecteurs",
-    "vecteur nul"
+    "base canonique"
   ],
-  "content_hash": "b05709224e84db0c43e65f54ac056e3688667daa5943c4baf98f7169847c5f74",
+  "content_hash": "28dff860b423b6053883b334156a1f0727c4138ec38bf24013646573d751e376",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T08:16:32.404Z"
+  "indexed_at": "2026-12-09T08:27:05.423Z"
 }

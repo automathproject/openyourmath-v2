@@ -1,13 +1,13 @@
 {
   "uuid": "4rAm",
   "source_path": "amscc/4rAm.tex",
-  "summary": "L'exercice demande de déterminer la validité de deux implications concernant les sous-espaces vectoriels dans ℝ⁵. La première porte sur la cardinalité d'un sous-espace vectoriel, la seconde sur l'appartenance du vecteur nul.",
+  "summary": "L'exercice demande de déterminer la validité de deux affirmations concernant les sous-espaces vectoriels et le vecteur nul dans un espace vectoriel de dimension 5.",
   "concepts": [
     "sous-espace vectoriel",
     "vecteur nul",
     "dimension d'un espace vectoriel",
-    "cardinalité d'un ensemble",
-    "implication logique"
+    "implication logique",
+    "ensemble infini"
   ],
   "methods": [
     "raisonnement par l'absurde",
@@ -18,7 +18,7 @@
     "vecteur nul",
     "ensemble de vecteurs"
   ],
-  "content_hash": "b2b9be63f807b36a4bf4908248e7dfa51bbceddcf862fd5277dc0c9c8b21ee14",
+  "content_hash": "0b46b8000f2992e3828061a5fe3717aec4955a42ab7cdb8bc56c178910c88407",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T08:16:16.052Z"
+  "indexed_at": "2026-12-09T08:27:12.433Z"
 }

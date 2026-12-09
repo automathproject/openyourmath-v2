@@ -1,24 +1,27 @@
 {
   "uuid": "lhVt",
   "source_path": "amscc/lhVt.tex",
-  "summary": "L'exercice demande d'évaluer la véracité de trois affirmations concernant des parties libres dans un sous-espace vectoriel de ℝ⁵, en utilisant les notions de dimension et de cardinal.",
+  "summary": "L'exercice propose trois affirmations à évaluer sur la liberté d'une famille de vecteurs dans un sous-espace vectoriel de ℝ⁵. Il s'agit de déterminer si ces affirmations sont vraies ou fausses en utilisant les propriétés de dimension et de liberté des familles de vecteurs.",
   "concepts": [
     "famille libre",
     "dimension d'un espace vectoriel",
     "sous-espace vectoriel",
-    "cardinal d'une partie",
-    "théorème de la base incomplète"
+    "cardinal d'une famille",
+    "théorème de la base incomplète",
+    "inégalité de la dimension"
   ],
   "methods": [
     "comparaison de dimensions",
-    "utilisation de la base canonique"
+    "utilisation de la base canonique",
+    "analyse des implications logiques"
   ],
   "objects": [
     "sous-espace vectoriel de ℝ⁵",
-    "partie libre",
-    "vecteur nul"
+    "famille de vecteurs",
+    "vecteur nul",
+    "base canonique de ℝ⁵"
   ],
-  "content_hash": "c16334f678e37048daab525175d27a4410ad3b1bc96209b8f8bf320e8352d53f",
+  "content_hash": "95ad33f8defae46a4d2597ee5e655d87d728d02028dd6b0aac75d3c50d1bce3e",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T08:16:23.565Z"
+  "indexed_at": "2026-12-09T08:26:35.536Z"
 }

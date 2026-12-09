@@ -1,26 +1,27 @@
 {
   "uuid": "0Imv",
   "source_path": "amscc/0Imv.tex",
-  "summary": "L'exercice propose quatre affirmations vraies ou fausses sur les relations entre parties génératrices, dimension d'un sous-espace vectoriel et cardinal d'une famille génératrice dans ℝ⁵.",
+  "summary": "L'exercice propose quatre affirmations vraies ou fausses concernant les parties génératrices d'un sous-espace vectoriel A de ℝ⁵. Il s'agit d'analyser des implications logiques entre la cardinalité d'une partie B, sa propriété de génératrice, et la dimension de A.",
   "concepts": [
+    "sous-espace vectoriel",
     "famille génératrice",
     "dimension d'un espace vectoriel",
-    "sous-espace vectoriel",
     "famille libre",
-    "cardinal d'une famille",
-    "inclusion de sous-espaces"
+    "implication logique",
+    "cardinal d'un ensemble"
   ],
   "methods": [
-    "analyse de contre-exemples",
+    "analyse de contre-exemple",
     "utilisation de la base canonique",
     "comparaison de dimensions"
   ],
   "objects": [
     "sous-espace vectoriel de ℝ⁵",
-    "famille de vecteurs",
-    "vecteur nul"
+    "partie génératrice",
+    "vecteur nul",
+    "base canonique de ℝ⁵"
   ],
-  "content_hash": "fcd380976a687c75c556e1afba81988d4bcd308379a2ed3225194209e5da06f6",
+  "content_hash": "b89c96fa2cd740b0884c477d5ab902096dc2c1ec6946857942ad7b40696b9d3e",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T08:15:58.155Z"
+  "indexed_at": "2026-12-09T08:26:56.597Z"
 }
