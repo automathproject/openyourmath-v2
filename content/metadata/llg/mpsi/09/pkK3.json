@@ -1,0 +1,25 @@
+{
+  "uuid": "pkK3",
+  "source_path": "llg/mpsi/09/pkK3.tex",
+  "summary": "Démontrer que la fonction tangente est absolument croissante sur l'intervalle [0, π/2[ en montrant que toutes ses dérivées successives sont positives sur cet intervalle.",
+  "concepts": [
+    "fonction dérivable",
+    "dérivée n-ième",
+    "croissance absolue",
+    "fonction tangente",
+    "récurrence"
+  ],
+  "methods": [
+    "calcul de dérivées successives",
+    "récurrence mathématique",
+    "analyse de signe"
+  ],
+  "objects": [
+    "fonction tangente",
+    "dérivées successives",
+    "intervalle [0, π/2["
+  ],
+  "content_hash": "02632d5d7ed0a246980d5875238feeb230a2cf03b6008e96f3c2bcc9748e5c32",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:27:54.050Z"
+}

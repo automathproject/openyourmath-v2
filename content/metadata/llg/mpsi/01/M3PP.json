@@ -1,0 +1,24 @@
+{
+  "uuid": "M3PP",
+  "source_path": "llg/mpsi/01/M3PP.tex",
+  "summary": "On considère une suite d'entiers naturels injective et majorée par n. On demande de prouver que cette suite est nécessairement l'identité.",
+  "concepts": [
+    "injectivité",
+    "suite d'entiers naturels",
+    "principe de récurrence forte",
+    "majoration de suite",
+    "fonction identité"
+  ],
+  "methods": [
+    "raisonnement par récurrence forte",
+    "analyse des cas",
+    "utilisation de l'injectivité"
+  ],
+  "objects": [
+    "suite d'entiers naturels",
+    "fonction identité"
+  ],
+  "content_hash": "6456ee1bd8256a1753a693a4f9f8aff3b69425b7fded2f17e545f2be46c0f655",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:46:34.171Z"
+}

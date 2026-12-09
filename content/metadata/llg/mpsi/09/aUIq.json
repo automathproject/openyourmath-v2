@@ -1,0 +1,28 @@
+{
+  "uuid": "aUIq",
+  "source_path": "llg/mpsi/09/aUIq.tex",
+  "summary": "Résolution d'une équation polynomiale de degré 3 à coefficients complexes. On cherche les racines de l'équation 1 + iz - z² - iz³ = 0 dans l'ensemble des nombres complexes.",
+  "concepts": [
+    "équation polynomiale",
+    "racine complexe",
+    "factorisation",
+    "polynôme de degré 3",
+    "division euclidienne des polynômes",
+    "théorème des racines complexes"
+  ],
+  "methods": [
+    "recherche de racine évidente",
+    "factorisation",
+    "division polynomiale",
+    "résolution d'équation du second degré"
+  ],
+  "objects": [
+    "équation polynomiale de degré 3",
+    "racine évidente",
+    "polynôme factorisé",
+    "racines complexes"
+  ],
+  "content_hash": "caedf4784d67f8b4e76de860f59c833092685dd2a9b20a6ad17f5d75f9d4c1e6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:59:00.594Z"
+}

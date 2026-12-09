@@ -1,0 +1,27 @@
+{
+  "uuid": "J8KQ",
+  "source_path": "llg/mpsi/09/J8KQ.tex",
+  "summary": "On construit des triangles équilatéraux extérieurs sur les tiers centraux des côtés d'un triangle direct ABC. On demande de prouver que les triangles ABC et DEF ont le même centre de gravité et que DEF est équilatéral.",
+  "concepts": [
+    "nombres complexes",
+    "géométrie plane",
+    "rotation",
+    "centre de gravité",
+    "triangle équilatéral",
+    "affinité"
+  ],
+  "methods": [
+    "calcul vectoriel",
+    "propriétés des rotations",
+    "symétrie",
+    "calcul des centres de gravité"
+  ],
+  "objects": [
+    "triangle direct",
+    "points de division",
+    "triangles équilatéraux extérieurs"
+  ],
+  "content_hash": "dde6038c0b6097538cb6b3adb3618b6c067018fdd3c25b698be747c2157f87ef",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:56:23.582Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "K6QC",
+  "source_path": "llg/mpsi/01/K6QC.tex",
+  "summary": "L'exercice demande de résoudre l'équation sin(4x) = sin x sur ℝ, puis d'utiliser une antilinéarisation pour transformer cette équation en un polynôme de degré 3, et enfin de déterminer les solutions de ce polynôme pour trouver la valeur de cos(π/5).",
+  "concepts": [
+    "équation trigonométrique",
+    "antilinéarisation",
+    "polynôme de degré 3",
+    "résolution d'équation",
+    "trigonométrie",
+    "nombres complexes"
+  ],
+  "methods": [
+    "antilinéarisation",
+    "résolution de polynôme",
+    "factorisation",
+    "identité trigonométrique"
+  ],
+  "objects": [
+    "équation sin(4x) = sin x",
+    "polynôme 8X³ - 4X - 1 = 0",
+    "cosinus",
+    "angle π/5"
+  ],
+  "content_hash": "0978fab1baa1473f0cdedf816d6ce96427e412a598c3eec33479aa920fd8a205",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:56:34.570Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "loP2",
+  "source_path": "llg/mpsi/08/loP2.tex",
+  "summary": "L'exercice demande d'exprimer un produit télescopique de termes de la forme (1 + x^(2^k)) en fonction de n, puis de calculer la limite de cette suite lorsque n tend vers l'infini.",
+  "concepts": [
+    "produit télescopique",
+    "limite de suite",
+    "puissances de 2",
+    "produit infini",
+    "convergence de produit"
+  ],
+  "methods": [
+    "développement du produit",
+    "simplification télescopique",
+    "calcul de limite de produit"
+  ],
+  "objects": [
+    "suite de produits",
+    "termes de la forme (1 + x^(2^k))",
+    "produit infini"
+  ],
+  "content_hash": "7c6edd14ce1a07d6ffd3d427ffca2bd29492059eca3045660de69ff8fd9e6e14",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:07:20.282Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "lNNL",
+  "source_path": "llg/mpsi/07/lNNL.tex",
+  "summary": "On considère deux bijections de l'ensemble des entiers relatifs dans lui-même. On demande de montrer que leur produit n'est pas une bijection.",
+  "concepts": [
+    "bijection",
+    "injection",
+    "surjection",
+    "application composée",
+    "entiers relatifs",
+    "fonction"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "analyse des propriétés d'injectivité et surjectivité"
+  ],
+  "objects": [
+    "bijection de Z dans Z",
+    "application composée de bijections",
+    "produit de fonctions"
+  ],
+  "content_hash": "70c7f65a3b3f5bf1fe862e3824c92612865041efb5b5b3db353c8545040cb35f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:42:00.619Z"
+}

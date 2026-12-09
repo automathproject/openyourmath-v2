@@ -1,0 +1,25 @@
+{
+  "uuid": "2CEH",
+  "source_path": "llg/mpsi/08/2CEH.tex",
+  "summary": "Montrer qu'un sous-ensemble de n+1 entiers pris dans l'intervalle [1, 2n] contient nécessairement deux éléments dont l'un divise l'autre.",
+  "concepts": [
+    "principe des tiroirs",
+    "divisibilité",
+    "ensemble fini",
+    "intervalle d'entiers",
+    "relation d'ordre"
+  ],
+  "methods": [
+    "argument par l'absurde",
+    "construction explicite",
+    "utilisation de la division euclidienne"
+  ],
+  "objects": [
+    "sous-ensemble d'entiers",
+    "intervalle [1, 2n]",
+    "paire d'entiers (p, q)"
+  ],
+  "content_hash": "aadfbbea4ece4894bfcd126bf3caff30f44ed2d8ad373cf4f837b185e3aeb19e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T22:53:44.422Z"
+}

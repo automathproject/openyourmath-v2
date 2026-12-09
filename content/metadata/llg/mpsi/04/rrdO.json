@@ -1,0 +1,29 @@
+{
+  "uuid": "rrdO",
+  "source_path": "llg/mpsi/04/rrdO.tex",
+  "summary": "L'exercice demande de démontrer que la relation S définie à partir d'un préordre R est une relation d'équivalence, puis de montrer qu'une relation d'ordre quotient est correctement définie et est un ordre. Il applique ces concepts à la relation de divisibilité sur les entiers.",
+  "concepts": [
+    "préordre",
+    "relation d'équivalence",
+    "relation d'ordre",
+    "ensemble quotient",
+    "relation de divisibilité",
+    "relation d'ordre totale"
+  ],
+  "methods": [
+    "définition de relation d'équivalence",
+    "définition de relation d'ordre",
+    "construction d'ensemble quotient",
+    "vérification de la bonne définition d'une relation"
+  ],
+  "objects": [
+    "relation binaire",
+    "préordre",
+    "relation d'équivalence",
+    "relation d'ordre quotient",
+    "relation de divisibilité"
+  ],
+  "content_hash": "f8dffa7793624518dcfc210edf715ec0b50a8043f238f3a4712b782e37317cf8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:52:18.089Z"
+}

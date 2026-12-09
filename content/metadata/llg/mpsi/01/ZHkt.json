@@ -1,0 +1,25 @@
+{
+  "uuid": "ZHkt",
+  "source_path": "llg/mpsi/01/ZHkt.tex",
+  "summary": "Trouver toutes les fonctions réelles f vérifiant l'équation fonctionnelle f(x - f(y)) = 2 - x - y pour tout x, y réels.",
+  "concepts": [
+    "équation fonctionnelle",
+    "injection",
+    "surjection",
+    "bijection",
+    "fonction affine",
+    "résolution d'équation fonctionnelle"
+  ],
+  "methods": [
+    "analyse-synthèse",
+    "hypothèse de linéarité",
+    "vérification de la solution candidate"
+  ],
+  "objects": [
+    "fonction réelle",
+    "équation fonctionnelle"
+  ],
+  "content_hash": "6beba68666cf9228938bc26325a811fbd1fa632c80bbbb82019c0f0116463f06",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:40:48.097Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "8rPu",
+  "source_path": "llg/mpsi/01/8rPu.tex",
+  "summary": "L'exercice demande de prouver des implications entre les propriétés d'injectivité et de surjectivité des applications composées. On considère trois ensembles E, F, G et deux applications f:E→F et g:F→G.",
+  "concepts": [
+    "injectivité",
+    "surjectivité",
+    "composition d'applications",
+    "implications logiques",
+    "propriétés des applications"
+  ],
+  "methods": [
+    "raisonnement par contraposée",
+    "utilisation des définitions d'injectivité et surjectivité",
+    "analyse des implications"
+  ],
+  "objects": [
+    "application injective",
+    "application surjective",
+    "composition d'applications"
+  ],
+  "content_hash": "44e88230248edcc4151dfe23ec97296380bdca4276cbc85d52926a8171e509d7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:39:21.069Z"
+}

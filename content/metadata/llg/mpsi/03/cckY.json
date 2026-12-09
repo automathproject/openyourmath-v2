@@ -1,0 +1,29 @@
+{
+  "uuid": "cckY",
+  "source_path": "llg/mpsi/03/cckY.tex",
+  "summary": "L'exercice demande de démontrer des propriétés d'inclusion et d'égalité entre ensembles de parties, en utilisant des opérations d'union et d'intersection. Il s'agit d'étudier les relations entre les ensembles de parties de deux sous-ensembles A et B d'un ensemble E.",
+  "concepts": [
+    "ensemble des parties",
+    "union d'ensembles",
+    "intersection d'ensembles",
+    "inclusion d'ensembles",
+    "égalité d'ensembles",
+    "propriété d'inclusion",
+    "relation d'ordre sur les ensembles"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "utilisation des axiomes de la théorie des ensembles",
+    "manipulation des définitions d'union et d'intersection"
+  ],
+  "objects": [
+    "ensemble E",
+    "parties A et B de E",
+    "ensembles de parties P(A) et P(B)",
+    "union P(A) ∪ P(B)",
+    "intersection P(A) ∩ P(B)"
+  ],
+  "content_hash": "b6f6b9624a54f599eba8bd91ed25a9f1240ddac9c82aaaf9d8b347c2bd42b636",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:49:41.571Z"
+}

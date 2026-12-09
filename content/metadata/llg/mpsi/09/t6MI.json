@@ -1,0 +1,27 @@
+{
+  "uuid": "t6MI",
+  "source_path": "llg/mpsi/09/t6MI.tex",
+  "summary": "On construit des triangles rectangles isocèles directs sur chaque côté d'un quadrilatère. On doit prouver que les vecteurs reliant les sommets des triangles opposés sont orthogonaux et de même norme.",
+  "concepts": [
+    "nombres complexes",
+    "rotation",
+    "orthogonalité",
+    "norme d'un vecteur",
+    "triangle rectangle isocèle",
+    "géométrie plane"
+  ],
+  "methods": [
+    "représentation complexe des points",
+    "calcul de rotation",
+    "produit scalaire",
+    "module d'un nombre complexe"
+  ],
+  "objects": [
+    "quadrilatère",
+    "vecteurs",
+    "triangles rectangles isocèles"
+  ],
+  "content_hash": "41bf01eaf5ca8ea4a99594d7848e9252472ed72c515b1e22a38c5b67ef7dddde",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:02:29.250Z"
+}

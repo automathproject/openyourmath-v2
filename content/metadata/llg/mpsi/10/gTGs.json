@@ -1,0 +1,25 @@
+{
+  "uuid": "gTGs",
+  "source_path": "llg/mpsi/10/gTGs.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble ]-1,1[ muni de la loi de composition x*y = (x+y)/(1+xy) forme un groupe abélien.",
+  "concepts": [
+    "loi de composition interne",
+    "groupe abélien",
+    "élément neutre",
+    "symétrie",
+    "associativité",
+    "commutativité"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "recherche de l'élément neutre",
+    "calcul de l'inverse"
+  ],
+  "objects": [
+    "loi de composition",
+    "ensemble ]-1,1["
+  ],
+  "content_hash": "a243e45b4e342c40b228917b05d7656a66d7f9de637057227937abe67655d2b5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:35:04.883Z"
+}

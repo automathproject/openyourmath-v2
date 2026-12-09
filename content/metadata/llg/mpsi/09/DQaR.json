@@ -1,0 +1,25 @@
+{
+  "uuid": "DQaR",
+  "source_path": "llg/mpsi/09/DQaR.tex",
+  "summary": "Calculer une intégrale impliquant une puissance paire de la fonction sinus et une fonction cosinus avec un argument double. L'intégrale est évaluée sur l'intervalle [0, π].",
+  "concepts": [
+    "intégrale définie",
+    "linéarisation trigonométrique",
+    "formules d'Euler",
+    "polynôme trigonométrique",
+    "changement de variable"
+  ],
+  "methods": [
+    "linéarisation trigonométrique",
+    "changement de variable",
+    "intégration par parties"
+  ],
+  "objects": [
+    "fonction sinus",
+    "fonction cosinus",
+    "intégrale sur [0, π]"
+  ],
+  "content_hash": "938025f63d6fcae71183382ab339a402862d1bfe6c0d3dfdae91aa026496172a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:16:50.814Z"
+}

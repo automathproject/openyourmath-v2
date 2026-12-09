@@ -1,0 +1,25 @@
+{
+  "uuid": "uB6e",
+  "source_path": "llg/mpsi/05/uB6e.tex",
+  "summary": "On considère deux entiers naturels a et b congrus modulo n. On demande de montrer que leurs puissances n-èmes sont congrus modulo n².",
+  "concepts": [
+    "congruence",
+    "puissance d'un entier",
+    "division euclidienne",
+    "arithmétique modulaire",
+    "théorème du binôme"
+  ],
+  "methods": [
+    "développement binomial",
+    "réduction modulo n",
+    "manipulation d'inégalités"
+  ],
+  "objects": [
+    "entiers naturels",
+    "congruences",
+    "puissances"
+  ],
+  "content_hash": "8455bc9f09ecf9fb8446213aef0f9ec83c12688fc6c89086c5f2cfe2d4a79dc3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:15:36.426Z"
+}

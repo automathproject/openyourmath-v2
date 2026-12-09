@@ -1,0 +1,27 @@
+{
+  "uuid": "HKzS",
+  "source_path": "llg/mpsi/05/HKzS.tex",
+  "summary": "L'exercice demande de prouver que si un nombre premier p > 3 divise n² + 1, alors p ≡ 1 [4]. Il introduit une relation d'équivalence sur ℕ_{p-1} et utilise des congruences modulo p.",
+  "concepts": [
+    "relation d'équivalence",
+    "congruences dans ℤ",
+    "nombres premiers",
+    "divisibilité",
+    "arithmétique modulaire",
+    "théorème des restes chinois"
+  ],
+  "methods": [
+    "manipulation de congruences",
+    "analyse de cas",
+    "utilisation de propriétés des nombres premiers"
+  ],
+  "objects": [
+    "entiers naturels",
+    "congruences modulo p",
+    "relation binaire",
+    "nombres premiers p > 3"
+  ],
+  "content_hash": "7b26b908e233e214d777fdc379c063083119791cc59238386aa1215b1c43f04b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:11.981Z"
+}

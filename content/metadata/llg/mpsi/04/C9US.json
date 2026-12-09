@@ -1,0 +1,25 @@
+{
+  "uuid": "C9US",
+  "source_path": "llg/mpsi/04/C9US.tex",
+  "summary": "L'exercice demande de vérifier si la relation $\\preceq$ définie par $n\\preceq m$ si et seulement s'il existe un entier $p$ tel que $m=n^p$ est une relation d'ordre sur $\\mathbb{N}$. Il faut aussi déterminer si cet ordre est total.",
+  "concepts": [
+    "relation d'ordre",
+    "relation d'équivalence",
+    "ordre total",
+    "relation réflexive",
+    "relation antisymétrique",
+    "relation transitive",
+    "puissance entière"
+  ],
+  "methods": [
+    "vérification des propriétés d'une relation d'ordre",
+    "comparaison d'entiers naturels"
+  ],
+  "objects": [
+    "relation binaire sur $\\mathbb{N}$",
+    "entiers naturels"
+  ],
+  "content_hash": "aa0d8a417d66ad51cb64830dba966f89bb29d5074da2adc374f170f127de2d84",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:44:45.686Z"
+}

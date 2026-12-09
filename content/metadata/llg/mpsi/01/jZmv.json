@@ -1,0 +1,25 @@
+{
+  "uuid": "jZmv",
+  "source_path": "llg/mpsi/01/jZmv.tex",
+  "summary": "L'exercice demande de calculer l'itérée n-ième d'une fonction f définie par f(x) = x / √(1 + c x²), où c est un réel strictement positif. On cherche à exprimer la composée de f avec elle-même n fois.",
+  "concepts": [
+    "fonction composée",
+    "itérée de fonction",
+    "fonction rationnelle",
+    "fonction définie sur ℝ",
+    "récurrence"
+  ],
+  "methods": [
+    "calcul d'itérées",
+    "résolution de récurrence",
+    "simplification d'expression"
+  ],
+  "objects": [
+    "fonction f(x) = x / √(1 + c x²)",
+    "itérée de fonction",
+    "réel strictement positif"
+  ],
+  "content_hash": "3b3683195734430ba6c1ec54c3e01701fd78241a2948b3472b825af71e5fda46",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:41:53.869Z"
+}

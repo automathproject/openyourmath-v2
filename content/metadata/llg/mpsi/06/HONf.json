@@ -1,0 +1,28 @@
+{
+  "uuid": "HONf",
+  "source_path": "llg/mpsi/06/HONf.tex",
+  "summary": "L'exercice demande de montrer l'existence de solutions naturelles (a_n, b_n) pour l'équation (3+2√2)^n = a_n + b_n√2 pour tout entier naturel n, puis d'établir que l'ensemble des solutions naturelles de l'équation de Pell-Fermat x² − 2y² = 1 est infini.",
+  "concepts": [
+    "équation de Pell-Fermat",
+    "nombre irrationnel",
+    "développement en base entière",
+    "conjugué algébrique",
+    "divisibilité dans Z",
+    "suite récurrente"
+  ],
+  "methods": [
+    "développement binomial",
+    "récurrence",
+    "identification des coefficients",
+    "construction explicite de solutions"
+  ],
+  "objects": [
+    "nombre algébrique",
+    "équation diophantienne",
+    "suite de solutions",
+    "conjugué d'un nombre"
+  ],
+  "content_hash": "464e1cb04f18e5cae4b06fcf85218806f0fb8db2a3ebc73167a832782dfcc7ba",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:21.248Z"
+}

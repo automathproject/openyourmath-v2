@@ -1,0 +1,25 @@
+{
+  "uuid": "VUdN",
+  "source_path": "llg/mpsi/01/VUdN.tex",
+  "summary": "Trouver toutes les fonctions f définies sur l'intervalle [0,1] à valeurs dans [0,1] qui augmentent les distances entre points, c'est-à-dire telles que |f(x)-f(y)| ≥ |x-y| pour tous x,y ∈ [0,1].",
+  "concepts": [
+    "inégalité fonctionnelle",
+    "injectivité",
+    "fonction contractante",
+    "distance",
+    "application lipschitzienne"
+  ],
+  "methods": [
+    "analyse d'inégalité",
+    "étude de cas extrêmes",
+    "vérification de l'injectivité"
+  ],
+  "objects": [
+    "fonction réelle",
+    "intervalle [0,1]",
+    "distance euclidienne"
+  ],
+  "content_hash": "ff1383cc58ca0b30c4a31d0c9b63c1d5a814d30e27cafdabfaffe01002fb0c4b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:40:41.147Z"
+}

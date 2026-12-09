@@ -1,0 +1,26 @@
+{
+  "uuid": "AxKS",
+  "source_path": "llg/mpsi/05/AxKS.tex",
+  "summary": "Montrer que pour tout entier naturel n, 6 divise n(n² + 5). L'énoncé demande de prouver une propriété de divisibilité.",
+  "concepts": [
+    "divisibilité",
+    "congruences",
+    "arithmétique modulaire",
+    "divisibilité dans Z",
+    "propriétés des entiers naturels"
+  ],
+  "methods": [
+    "manipulation d'équations",
+    "utilisation de congruences",
+    "factorisation",
+    "preuve par cas"
+  ],
+  "objects": [
+    "entier naturel",
+    "expression polynomiale",
+    "diviseur"
+  ],
+  "content_hash": "b1d1dd8fb8f27d8e2de4975b5263ffd5b53f1f6f370f31e24de53d1cc6803fb0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:11:51.335Z"
+}

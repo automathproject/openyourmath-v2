@@ -1,0 +1,23 @@
+{
+  "uuid": "pMBN",
+  "source_path": "llg/mpsi/02/pMBN.tex",
+  "summary": "Calculer la limite en 0 de la valeur moyenne d'une fonction continue sur l'intervalle [0,x].",
+  "concepts": [
+    "limite de fonction",
+    "valeur moyenne d'une fonction",
+    "intégrale définie",
+    "continuité"
+  ],
+  "methods": [
+    "passage à la limite sous l'intégrale",
+    "utilisation de la définition de la dérivée"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale de fonction continue",
+    "valeur moyenne"
+  ],
+  "content_hash": "c528bda9f8fbc81a0887fcefda2deaa2631d0812f78a619555d457ed44fbfbc3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:19:31.793Z"
+}

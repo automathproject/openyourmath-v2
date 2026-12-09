@@ -1,0 +1,25 @@
+{
+  "uuid": "Hw03",
+  "source_path": "llg/mpsi/05/Hw03.tex",
+  "summary": "Montrer que 11 divise la somme des puissances 2^123 et 3^121.",
+  "concepts": [
+    "divisibilité",
+    "congruences",
+    "puissances",
+    "arithmétique modulaire",
+    "théorème de Fermat-Euler"
+  ],
+  "methods": [
+    "calcul de congruences",
+    "simplification modulaire",
+    "utilisation de propriétés exponentielles"
+  ],
+  "objects": [
+    "puissances entières",
+    "entiers naturels",
+    "diviseur"
+  ],
+  "content_hash": "fbc2deb9a29456bb85965ebc8f2d4780e23e5a2641c88312320c39703a1855b5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:27.026Z"
+}

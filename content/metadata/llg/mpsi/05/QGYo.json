@@ -1,0 +1,26 @@
+{
+  "uuid": "QGYo",
+  "source_path": "llg/mpsi/05/QGYo.tex",
+  "summary": "On considère une famille de 2022 entiers relatifs dont la somme est nulle. On demande de montrer que la somme de leurs puissances 37-ièmes est divisible par 399.",
+  "concepts": [
+    "petit théorème de Fermat",
+    "congruences",
+    "divisibilité",
+    "nombres premiers",
+    "arithmétique modulaire",
+    "factorisation"
+  ],
+  "methods": [
+    "factorisation",
+    "utilisation du petit théorème de Fermat",
+    "calcul de congruences"
+  ],
+  "objects": [
+    "somme d'entiers",
+    "puissance d'entiers",
+    "nombre premier"
+  ],
+  "content_hash": "8cbc86fee7d61c89c1825482b4672a35ccd94c976a12da8d0bd1e35e910adfb3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:13:30.827Z"
+}

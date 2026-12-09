@@ -1,0 +1,24 @@
+{
+  "uuid": "miY4",
+  "source_path": "llg/mpsi/05/miY4.tex",
+  "summary": "Montrer que trois nombres rationnels α, β et γ sont tous nuls s'ils vérifient l'équation α + β√2 + γ√3 = 0.",
+  "concepts": [
+    "indépendance linéaire",
+    "nombre rationnel",
+    "nombre irrationnel",
+    "racine carrée",
+    "combinaison linéaire"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "manipulation algébrique",
+    "utilisation de la propriété d'irrationnalité de √2 et √3"
+  ],
+  "objects": [
+    "combinaison linéaire de √2 et √3",
+    "nombres rationnels"
+  ],
+  "content_hash": "db5ee51c70668e3ce6d087d325e1899cbc0c4faf5a67f520ac2b0052b8437d8d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:07:28.519Z"
+}

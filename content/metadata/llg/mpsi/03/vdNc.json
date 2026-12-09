@@ -1,0 +1,28 @@
+{
+  "uuid": "vdNc",
+  "source_path": "llg/mpsi/03/vdNc.tex",
+  "summary": "L'exercice demande de prouver deux propriétés de la différence symétrique entre deux ensembles. La première montre que la différence symétrique est égale à l'intersection si et seulement si les ensembles sont tous deux vides. La seconde montre que la différence symétrique est vide si et seulement si les ensembles sont égaux.",
+  "concepts": [
+    "différence symétrique",
+    "intersection",
+    "ensemble vide",
+    "égalité d'ensembles",
+    "propriété caractéristique",
+    "logique ensembliste",
+    "inclusion d'ensembles"
+  ],
+  "methods": [
+    "raisonnement par double implication",
+    "manipulation d'ensembles",
+    "utilisation de la définition de la différence symétrique"
+  ],
+  "objects": [
+    "différence symétrique",
+    "intersection d'ensembles",
+    "ensemble vide",
+    "ensembles A et B"
+  ],
+  "content_hash": "29871d36b372a23f20f008fb72e81052791a5a81898b973fb6eb97bd668989ea",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:53:40.073Z"
+}

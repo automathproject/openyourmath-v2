@@ -1,0 +1,26 @@
+{
+  "uuid": "PUNz",
+  "source_path": "llg/mpsi/05/PUNz.tex",
+  "summary": "Montrer qu'un nombre premier p divise la différence entre un coefficient binomial et (-1)^k, pour k entre 1 et p-1.",
+  "concepts": [
+    "coefficient binomial",
+    "nombre premier",
+    "congruence",
+    "divisibilité",
+    "arithmétique modulaire",
+    "théorème de Fermat"
+  ],
+  "methods": [
+    "manipulation algébrique",
+    "utilisation des propriétés des nombres premiers",
+    "calcul de congruence"
+  ],
+  "objects": [
+    "coefficient binomial",
+    "nombre premier",
+    "entier naturel"
+  ],
+  "content_hash": "ee462ff148bfd7253811dd561cd825e4d795d493b835c68b63662c2407469d42",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:13:24.053Z"
+}

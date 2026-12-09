@@ -1,0 +1,22 @@
+{
+  "uuid": "jNat",
+  "source_path": "llg/mpsi/09/jNat.tex",
+  "summary": "Trouver les coefficients complexes a, b, c, d vérifiant l'identité az + b = (cz + d)z̄ pour tout z complexe.",
+  "concepts": [
+    "nombre complexe",
+    "conjugaison",
+    "identification de coefficients",
+    "polynôme du premier degré"
+  ],
+  "methods": [
+    "identification",
+    "comparaison de coefficients"
+  ],
+  "objects": [
+    "polynôme en z",
+    "conjugué d'un nombre complexe"
+  ],
+  "content_hash": "e762ef64243e55613870c4d5f341e75f294393acc7da765c2a3a5683a2b72027",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:01:18.318Z"
+}

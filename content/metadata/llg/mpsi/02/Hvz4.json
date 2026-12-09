@@ -1,0 +1,26 @@
+{
+  "uuid": "Hvz4",
+  "source_path": "llg/mpsi/02/Hvz4.tex",
+  "summary": "L'exercice demande de déterminer le minimum de l'expression P_f = (∫f)(∫1/f) pour f continue non nulle sur [a,b], et de montrer que l'ensemble des valeurs P_f n'est pas majoré.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "colinéarité",
+    "minimum d'une fonctionnelle"
+  ],
+  "methods": [
+    "application de l'inégalité de Cauchy-Schwarz",
+    "analyse de la colinéarité",
+    "construction de suite de fonctions"
+  ],
+  "objects": [
+    "fonction continue non nulle",
+    "intégrale",
+    "fonction constante",
+    "suite de fonctions"
+  ],
+  "content_hash": "2d46734cad181f323bd29b9f9276c019185f95fc3967f6398f73415912f9af00",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:17:20.012Z"
+}

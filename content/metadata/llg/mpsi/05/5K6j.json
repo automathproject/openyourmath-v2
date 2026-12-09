@@ -1,0 +1,23 @@
+{
+  "uuid": "5K6j",
+  "source_path": "llg/mpsi/05/5K6j.tex",
+  "summary": "Trouver n entiers consécutifs qui ne sont pas premiers, pour un entier n ≥ 2.",
+  "concepts": [
+    "nombres premiers",
+    "entiers consécutifs",
+    "factorielle",
+    "divisibilité",
+    "arithmétique dans Z"
+  ],
+  "methods": [
+    "utilisation de la factorielle",
+    "construction explicite de suite d'entiers"
+  ],
+  "objects": [
+    "suite d'entiers consécutifs",
+    "nombres composés"
+  ],
+  "content_hash": "6cb0219521b6659fe9950a262ef5a608351ce39a55c902a9abf2ca8006e9722c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T22:57:47.345Z"
+}

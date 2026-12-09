@@ -1,0 +1,28 @@
+{
+  "uuid": "srPH",
+  "source_path": "llg/mpsi/08/srPH.tex",
+  "summary": "L'exercice demande de déterminer le nombre de couples de parties d'un ensemble fini vérifiant des conditions d'inclusion ou de disjointedness, ainsi que le nombre de triplets de parties formant une partition de l'ensemble.",
+  "concepts": [
+    "ensemble fini",
+    "partie d'un ensemble",
+    "inclusion",
+    "disjointedness",
+    "partition d'un ensemble",
+    "cardinal d'un ensemble",
+    "ensemble des parties"
+  ],
+  "methods": [
+    "comptage par cas",
+    "utilisation de la formule du cardinal d'un ensemble des parties",
+    "décomposition en cas disjoints"
+  ],
+  "objects": [
+    "ensemble E",
+    "parties A, B, C",
+    "couples (A,B)",
+    "triplets (A,B,C)"
+  ],
+  "content_hash": "0dd8f4aeb1341ce8a7a818d3af763e4c5a1f587d0a64a3c0dc7d8cbaab8110f7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:26:31.761Z"
+}

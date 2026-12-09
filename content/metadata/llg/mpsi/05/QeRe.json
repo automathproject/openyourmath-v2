@@ -1,0 +1,26 @@
+{
+  "uuid": "QeRe",
+  "source_path": "llg/mpsi/05/QeRe.tex",
+  "summary": "L'exercice demande de prouver trois propriétés sur les nombres premiers de la forme aⁿ − 1 et aⁿ + 1, où a et n sont des entiers positifs.",
+  "concepts": [
+    "nombres premiers",
+    "nombres de Mersenne",
+    "nombres de Fermat",
+    "divisibilité dans Z",
+    "propriétés arithmétiques des entiers",
+    "théorème de Fermat sur les nombres premiers"
+  ],
+  "methods": [
+    "raisonnement par contraposée",
+    "analyse des facteurs",
+    "utilisation des propriétés des nombres premiers"
+  ],
+  "objects": [
+    "entiers naturels",
+    "nombres premiers",
+    "expressions polynomiales"
+  ],
+  "content_hash": "f0c6cb8e6305c70ac81f38d8f69df9db6a6eeb21e7587808dd72e9033eec3e52",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:13:38.161Z"
+}

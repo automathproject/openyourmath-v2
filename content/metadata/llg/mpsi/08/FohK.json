@@ -1,0 +1,26 @@
+{
+  "uuid": "FohK",
+  "source_path": "llg/mpsi/08/FohK.tex",
+  "summary": "L'exercice demande de dénombrer différentes configurations de mise à feu de fusées dans un feu d'artifice composé de 8 blocs de 4 fusées chacun. On considère les cas où 5 boutons sont actionnés simultanément, avec des contraintes sur la répartition des fusées entre les blocs.",
+  "concepts": [
+    "combinaison",
+    "partition d'un ensemble",
+    "cardinal d'un ensemble",
+    "arrangement",
+    "loi binomiale",
+    "probabilité"
+  ],
+  "methods": [
+    "calcul de coefficient binomial",
+    "méthode de dénombrement par cas",
+    "utilisation de la formule des combinaisons"
+  ],
+  "objects": [
+    "ensemble de boutons",
+    "blocs de fusées",
+    "configurations de mise à feu"
+  ],
+  "content_hash": "da6585de0af5a208247c0df76eb64eb7f57e6ef6140b8fd36ea47c959c56ed03",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:23:40.419Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "bfTY",
+  "source_path": "llg/mpsi/04/bfTY.tex",
+  "summary": "L'exercice demande de démontrer qu'une relation R définie sur l'ensemble des parties d'un ensemble E est une relation d'équivalence, puis de déterminer les classes d'équivalence spécifiques de l'ensemble vide et de E.",
+  "concepts": [
+    "relation d'équivalence",
+    "parties d'un ensemble",
+    "intersection",
+    "classe d'équivalence",
+    "famille filtrante",
+    "relation binaire",
+    "réflexivité",
+    "symétrie",
+    "transitivité"
+  ],
+  "methods": [
+    "vérification des propriétés d'une relation d'équivalence",
+    "détermination des classes d'équivalence"
+  ],
+  "objects": [
+    "ensemble E",
+    "famille de parties $\\mathcal{E}$",
+    "relation R",
+    "classes d'équivalence"
+  ],
+  "content_hash": "e3a6b792e643fca31074b8c0508b96ae9a3013b33caf20645eb85426d4402e69",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:49:29.886Z"
+}

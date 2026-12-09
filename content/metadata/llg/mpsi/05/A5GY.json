@@ -1,0 +1,26 @@
+{
+  "uuid": "A5GY",
+  "source_path": "llg/mpsi/05/A5GY.tex",
+  "summary": "On considère la factorielle d'un entier naturel non nul m, notée a = m!, et on définit une suite d'entiers α_i = a(i+1)+1 pour i variant de 0 à m. L'exercice demande de prouver que ces entiers sont deux à deux premiers entre eux.",
+  "concepts": [
+    "factorielle",
+    "nombres premiers entre eux",
+    "pgcd",
+    "divisibilité",
+    "arithmétique modulaire",
+    "propriétés des factoriels"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "utilisation du pgcd",
+    "analyse des diviseurs communs"
+  ],
+  "objects": [
+    "suite d'entiers",
+    "factorielle",
+    "pgcd"
+  ],
+  "content_hash": "7500be48a6182dcbf718d90649ffad218410218223381679c8f1b2d5f7b9ab72",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:11:34.355Z"
+}

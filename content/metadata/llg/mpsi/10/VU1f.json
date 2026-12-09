@@ -1,0 +1,27 @@
+{
+  "uuid": "VU1f",
+  "source_path": "llg/mpsi/10/VU1f.tex",
+  "summary": "Soit G un groupe fini et f un morphisme de G. On suppose que le nombre d'éléments x de G tels que f(x) = x⁻¹ est strictement supérieur à la moitié de l'ordre de G. Montrer que f est une involution, c'est-à-dire que f∘f est l'identité sur G.",
+  "concepts": [
+    "morphisme de groupe",
+    "groupe fini",
+    "involution",
+    "cardinal d'un ensemble",
+    "ordre d'un groupe",
+    "composition de fonctions"
+  ],
+  "methods": [
+    "utilisation de la linéarité",
+    "calcul de cardinal",
+    "preuve par contradiction"
+  ],
+  "objects": [
+    "morphisme de groupe",
+    "groupe fini",
+    "involution",
+    "fonction identité"
+  ],
+  "content_hash": "ed066172b36de8d1c26c474e91b6609d475ee4b8cfea063913f3673d43d79505",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:33:52.122Z"
+}

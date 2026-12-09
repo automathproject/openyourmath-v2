@@ -1,0 +1,26 @@
+{
+  "uuid": "L1eo",
+  "source_path": "llg/mpsi/08/L1eo.tex",
+  "summary": "L'exercice demande de prouver l'identité de Vandermonde par une méthode combinatoire, puis de généraliser cette formule. L'identité relie des sommes de produits de coefficients binomiaux à un coefficient binomial unique.",
+  "concepts": [
+    "coefficient binomial",
+    "identité de Vandermonde",
+    "preuve combinatoire",
+    "dénombrement",
+    "binôme de Newton",
+    "combinaisons"
+  ],
+  "methods": [
+    "preuve combinatoire",
+    "dénombrement d'ensembles",
+    "utilisation des propriétés des coefficients binomiaux"
+  ],
+  "objects": [
+    "coefficient binomial",
+    "somme de produits de coefficients binomiaux",
+    "ensembles finis"
+  ],
+  "content_hash": "5cd5bfd3535467a1db062718a7ca4300c945f25efcc8d2510f0c0c3ef9e358e7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:24:15.382Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "vXG8",
+  "source_path": "llg/mpsi/08/vXG8.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'une injection de ℕ dans un ensemble infini E, puis de montrer que le retrait d'un élément de E préserve la bijection avec E.",
+  "concepts": [
+    "ensemble infini",
+    "bijection",
+    "injection",
+    "cardinalité",
+    "théorème de Cantor-Bernstein",
+    "propriété des ensembles infinis dénombrables"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "construction explicite d'application",
+    "utilisation des propriétés des ensembles infinis"
+  ],
+  "objects": [
+    "ensemble infini E",
+    "ensemble ℕ",
+    "application injective",
+    "bijection"
+  ],
+  "content_hash": "a59ed88cb9ff55fd11872bd53c8f6a738994c6e3f1123c099f661d37cb751c2b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:53:30.106Z"
+}

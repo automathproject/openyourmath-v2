@@ -1,0 +1,24 @@
+{
+  "uuid": "Rziq",
+  "source_path": "llg/mpsi/02/Rziq.tex",
+  "summary": "Calcul des primitives de fonctions impliquant des exponentielles, des polynômes et des logarithmes. Les fonctions à intégrer sont des produits de polynômes et de fonctions exponentielles ou logarithmiques.",
+  "concepts": [
+    "primitive d'une fonction",
+    "fonction exponentielle",
+    "fonction logarithme",
+    "intégration de fonctions composées",
+    "intégration par parties"
+  ],
+  "methods": [
+    "intégration par parties",
+    "changement de variable"
+  ],
+  "objects": [
+    "fonction polynomiale",
+    "fonction exponentielle",
+    "fonction logarithme"
+  ],
+  "content_hash": "cb848cdbc6dbe592e608948c00f7a3df9b8d692029c11b87ccc29e5c42997046",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:17:51.315Z"
+}

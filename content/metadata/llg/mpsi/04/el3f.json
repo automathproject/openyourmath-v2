@@ -1,0 +1,23 @@
+{
+  "uuid": "el3f",
+  "source_path": "llg/mpsi/04/el3f.tex",
+  "summary": "L'exercice demande de démontrer un encadrement inférieur et supérieur d'une suite définie par une relation de récurrence impliquant la partie entière.",
+  "concepts": [
+    "relation de récurrence",
+    "partie entière",
+    "encadrement de suite",
+    "inégalité",
+    "récurrence forte"
+  ],
+  "methods": [
+    "récurrence forte",
+    "encadrement par inégalités"
+  ],
+  "objects": [
+    "suite numérique",
+    "partie entière"
+  ],
+  "content_hash": "b28662d88fe9cb09654d95004e43eaddca9db9390d18ee26d8c1fe0f62a67a90",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:09:33.603Z"
+}

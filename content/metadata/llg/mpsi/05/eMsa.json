@@ -1,0 +1,27 @@
+{
+  "uuid": "eMsa",
+  "source_path": "llg/mpsi/05/eMsa.tex",
+  "summary": "L'exercice demande de déterminer le nombre de zéros finaux dans l'écriture décimale de 100! en utilisant la valuation p-adique et la formule de Legendre.",
+  "concepts": [
+    "valuation p-adique",
+    "factorielle",
+    "formule de Legendre",
+    "décomposition en facteurs premiers",
+    "nombre premier",
+    "arithmétique dans Z"
+  ],
+  "methods": [
+    "décomposition en facteurs premiers",
+    "application de la formule de Legendre",
+    "calcul de valuation p-adique"
+  ],
+  "objects": [
+    "factorielle",
+    "valuation p-adique",
+    "nombre premier",
+    "entier naturel"
+  ],
+  "content_hash": "fe41c8e16499cdca3d856dd63154e8eb0d56175f1450ad6ce83ec0f9eb8e48d3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:14:39.850Z"
+}

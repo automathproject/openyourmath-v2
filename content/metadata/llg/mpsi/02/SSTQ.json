@@ -1,0 +1,25 @@
+{
+  "uuid": "SSTQ",
+  "source_path": "llg/mpsi/02/SSTQ.tex",
+  "summary": "Calculer la somme de deux intégrales impliquant les fonctions arcsin et arccos, avec des bornes dépendant de x.",
+  "concepts": [
+    "intégrale dépendant de ses bornes",
+    "fonction dérivée",
+    "fonction arcsin",
+    "fonction arccos",
+    "changement de variable"
+  ],
+  "methods": [
+    "intégration par parties",
+    "changement de variable",
+    "dérivation sous l'intégrale"
+  ],
+  "objects": [
+    "intégrale de fonction",
+    "fonction trigonométrique inverse",
+    "variable de bornes"
+  ],
+  "content_hash": "b68c0de0360b7e300e6ba85b83b8d39b8abb01c07b0ba6f17bddc94afc6cea0b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:17:58.330Z"
+}

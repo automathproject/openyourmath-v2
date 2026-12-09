@@ -1,0 +1,24 @@
+{
+  "uuid": "PK30",
+  "source_path": "llg/mpsi/02/PK30.tex",
+  "summary": "Calcul des dérivées n-ièmes de deux fonctions réelles : cos²x et 2x/(x²−1).",
+  "concepts": [
+    "dérivée n-ième",
+    "fonction trigonométrique",
+    "fonction rationnelle",
+    "décomposition en éléments simples",
+    "linéarisation"
+  ],
+  "methods": [
+    "décomposition en éléments simples",
+    "linéarisation",
+    "calcul de dérivées successives"
+  ],
+  "objects": [
+    "fonction cos²x",
+    "fonction rationnelle 2x/(x²−1)"
+  ],
+  "content_hash": "2baf5d00edf31adc59e8306146b74363735244b25886ddb136a674949fed8a33",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:27:06.625Z"
+}

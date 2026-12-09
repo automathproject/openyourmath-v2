@@ -1,0 +1,24 @@
+{
+  "uuid": "MCaZ",
+  "source_path": "llg/mpsi/07/MCaZ.tex",
+  "summary": "On considère quatre ensembles et des applications entre eux, dont une surjection et une injection. On doit montrer l'existence et l'unicité d'une application factorisant deux compositions d'applications.",
+  "concepts": [
+    "surjection",
+    "injection",
+    "factorisation d'application",
+    "unicité d'une application",
+    "composition d'applications",
+    "théorème de factorisation"
+  ],
+  "methods": [
+    "construction explicite d'application",
+    "utilisation des propriétés de surjection et injection"
+  ],
+  "objects": [
+    "applications entre ensembles",
+    "factorisation d'applications"
+  ],
+  "content_hash": "d0df39a6c71ff8ef4ba3047b536a449da081a1fabc0c11be04c194428360e738",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:40:16.739Z"
+}

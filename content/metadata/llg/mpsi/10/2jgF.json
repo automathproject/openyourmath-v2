@@ -1,0 +1,24 @@
+{
+  "uuid": "2jgF",
+  "source_path": "llg/mpsi/10/2jgF.tex",
+  "summary": "Soit G un groupe fini et A, B deux parties de G telles que la somme de leurs cardinaux est strictement supérieure au cardinal de G. Montrer que G est égal au produit AB.",
+  "concepts": [
+    "groupe fini",
+    "cardinal d'un ensemble",
+    "produit de parties",
+    "inclusion d'ensembles",
+    "théorème des tiroirs"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation du principe des tiroirs"
+  ],
+  "objects": [
+    "groupe G",
+    "parties A et B de G",
+    "produit AB"
+  ],
+  "content_hash": "59bd085886ae0612ddbfb6649307c3b1cca7023539a9410d3f1c421e549df4db",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:30:29.162Z"
+}

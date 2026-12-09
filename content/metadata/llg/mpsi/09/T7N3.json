@@ -1,0 +1,25 @@
+{
+  "uuid": "T7N3",
+  "source_path": "llg/mpsi/09/T7N3.tex",
+  "summary": "Calcul des primitives de deux fonctions : cos(ln x) et sh x sin x. L'énoncé demande d'appliquer deux méthodes distinctes de résolution : intégration par parties et utilisation des nombres complexes.",
+  "concepts": [
+    "intégration par parties",
+    "fonctions exponentielles complexes",
+    "fonctions trigonométriques",
+    "fonctions hyperboliques",
+    "changement de variable"
+  ],
+  "methods": [
+    "intégration par parties",
+    "utilisation des exponentielles complexes",
+    "changement de variable"
+  ],
+  "objects": [
+    "fonction cos(ln x)",
+    "fonction sh x sin x",
+    "primitive d'une fonction"
+  ],
+  "content_hash": "b6768b953c6a0359e0cb4c4d3aeccbbac9449a1aae9bce531c4ad5cc3136ea6b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:18:13.506Z"
+}

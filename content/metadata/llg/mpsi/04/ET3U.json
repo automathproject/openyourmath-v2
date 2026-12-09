@@ -1,0 +1,27 @@
+{
+  "uuid": "ET3U",
+  "source_path": "llg/mpsi/04/ET3U.tex",
+  "summary": "On considère une fonction f de l'ensemble des entiers naturels strictement positifs dans lui-même vérifiant l'inégalité f(n+1) > f(f(n)) pour tout n. On demande de prouver que f est la fonction identité.",
+  "concepts": [
+    "principe de récurrence",
+    "bon ordre",
+    "fonction identité",
+    "inégalité fonctionnelle",
+    "entiers naturels",
+    "application injective",
+    "raisonnement par l'absurde"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "utilisation du bon ordre",
+    "analyse d'inégalité fonctionnelle"
+  ],
+  "objects": [
+    "fonction définie sur les entiers naturels",
+    "inégalité fonctionnelle",
+    "fonction identité"
+  ],
+  "content_hash": "50ff8f749c05c5559b17c325012bc172a8e3cbdd6d059fcbaceb34565b910ca8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:45:25.740Z"
+}

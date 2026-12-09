@@ -1,0 +1,27 @@
+{
+  "uuid": "lazw",
+  "source_path": "llg/mpsi/10/lazw.tex",
+  "summary": "L'exercice demande de démontrer que le groupe symétrique Sn est engendré par les transpositions adjacentes (i, i+1) pour i allant de 1 à n-1. Il s'agit d'une propriété fondamentale des groupes de permutations.",
+  "concepts": [
+    "groupe symétrique",
+    "transposition",
+    "cycle",
+    "générateur de groupe",
+    "permutation",
+    "groupe de permutations"
+  ],
+  "methods": [
+    "décomposition en transpositions",
+    "génération de groupe",
+    "analyse des permutations"
+  ],
+  "objects": [
+    "transpositions adjacentes",
+    "groupe symétrique Sn",
+    "cycle (1,…,n)",
+    "permutations"
+  ],
+  "content_hash": "6850b54d0191b190ff39f7a93c605b127910d2201017755eca0901de3f9edf86",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:36:06.878Z"
+}

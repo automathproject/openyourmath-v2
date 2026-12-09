@@ -1,0 +1,26 @@
+{
+  "uuid": "FmWn",
+  "source_path": "llg/mpsi/04/FmWn.tex",
+  "summary": "L'exercice demande de prouver qu'il existe une décomposition de 1 en somme d'inverses d'entiers distincts et strictement croissants, pour tout entier n ≥ 3.",
+  "concepts": [
+    "principe des tiroirs",
+    "induction mathématique",
+    "fractions égyptiennes",
+    "somme d'inverses",
+    "entiers naturels",
+    "inégalité stricte"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "construction explicite",
+    "utilisation de l'hypothèse de récurrence"
+  ],
+  "objects": [
+    "somme d'inverses d'entiers",
+    "suite strictement croissante",
+    "entiers naturels"
+  ],
+  "content_hash": "98903bebfde8c3bc40f2b7d4be14de601ac78f9898d72c2ff4b9cc991b35bf87",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:45:42.634Z"
+}

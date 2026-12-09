@@ -1,0 +1,26 @@
+{
+  "uuid": "xHTm",
+  "source_path": "llg/mpsi/09/xHTm.tex",
+  "summary": "On considère un carré ABCD dans le plan complexe. On suppose que deux sommets consécutifs C et D ont des coordonnées entières. On demande de montrer que les deux autres sommets A et B ont aussi des coordonnées entières.",
+  "concepts": [
+    "nombres complexes",
+    "géométrie dans le plan complexe",
+    "rotation",
+    "translation",
+    "coordonnées entières",
+    "propriétés des carrés"
+  ],
+  "methods": [
+    "représentation géométrique des nombres complexes",
+    "calcul de rotation",
+    "calcul de translation"
+  ],
+  "objects": [
+    "carré",
+    "sommets",
+    "coordonnées entières"
+  ],
+  "content_hash": "334f156e644774e089d4dc4dfb8c1fac9358b3885e63e9be22ee02e71e74a787",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:02:47.535Z"
+}

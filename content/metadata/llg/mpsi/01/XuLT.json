@@ -1,0 +1,24 @@
+{
+  "uuid": "XuLT",
+  "source_path": "llg/mpsi/01/XuLT.tex",
+  "summary": "Soient deux nombres complexes a et b de module 1, avec ab ≠ -1. Montrer que le quotient (a + b)/(1 + ab) est un nombre réel.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "conjugaison",
+    "nombre réel",
+    "forme polaire",
+    "forme cartésienne"
+  ],
+  "methods": [
+    "utilisation de la forme polaire",
+    "propriétés des nombres de module 1",
+    "calcul algébrique"
+  ],
+  "objects": [
+    "nombres complexes",
+    "quotient de nombres complexes"
+  ],
+  "content_hash": "4b23cd385ae1682ed3f2bc87612e0b2fbd06805262d1e951a47dee42bc883998",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:58:05.069Z"
+}

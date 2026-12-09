@@ -1,0 +1,24 @@
+{
+  "uuid": "dJ5h",
+  "source_path": "llg/mpsi/09/dJ5h.tex",
+  "summary": "Montrer une inégalité impliquant le module de la somme de nombres complexes et le module de chaque nombre complexe individuellement.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "inégalité triangulaire",
+    "fonction croissante",
+    "inégalité de composition"
+  ],
+  "methods": [
+    "utilisation de l'inégalité triangulaire",
+    "comparaison terme à terme",
+    "analyse de la croissance de la fonction"
+  ],
+  "objects": [
+    "somme de nombres complexes",
+    "module d'un nombre complexe",
+    "fonction de la forme x/(1 + x)"
+  ],
+  "content_hash": "bd67226e89b4c5fa0bec4297a5f645cf456d18fca42506a81ac25dc577c55335",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:00:17.900Z"
+}

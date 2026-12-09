@@ -1,0 +1,26 @@
+{
+  "uuid": "Gk0p",
+  "source_path": "llg/mpsi/02/Gk0p.tex",
+  "summary": "Simplifier les expressions trigonométriques impliquant des fonctions circulaires inverses : cos(2 arccos x), sin(2 arccos x) et tan(2 arcsin x).",
+  "concepts": [
+    "fonctions circulaires inverses",
+    "formules de duplication",
+    "identités trigonométriques",
+    "simplification d'expressions"
+  ],
+  "methods": [
+    "utilisation des formules de duplication",
+    "substitution d'angles",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "fonction cosinus",
+    "fonction sinus",
+    "fonction tangente",
+    "fonction arccosinus",
+    "fonction arcsinus"
+  ],
+  "content_hash": "d9ac8ecd5f31e06d456275e3affc018ebd323c0d63c439f4fccd490b8df4330e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:28:34.866Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "8eBj",
+  "source_path": "llg/mpsi/02/8eBj.tex",
+  "summary": "L'exercice demande de montrer la convergence vers 0 d'une suite d'intégrales I_n = ∫₀¹ tⁿ f(t) dt lorsque n tend vers l'infini, puis de déterminer un équivalent de I_n sous une condition supplémentaire sur f.",
+  "concepts": [
+    "intégrale de Riemann",
+    "convergence de suite",
+    "équivalent asymptotique",
+    "fonction continue",
+    "fonction de classe C¹"
+  ],
+  "methods": [
+    "intégration par parties",
+    "estimation d'intégrale",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "suite d'intégrales",
+    "fonction continue",
+    "fonction dérivable"
+  ],
+  "content_hash": "87aab12c249a92115b78d564cc44d2f011effac79763701af3a499880c1c4142",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:16:35.996Z"
+}

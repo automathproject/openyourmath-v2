@@ -1,0 +1,25 @@
+{
+  "uuid": "WRd0",
+  "source_path": "llg/mpsi/05/WRd0.tex",
+  "summary": "Calculer le reste de la division euclidienne de 10^(10^n) par 7 pour tout entier naturel n. L'exercice porte sur les congruences et les puissances modulo 7.",
+  "concepts": [
+    "congruences",
+    "puissances modulo un entier",
+    "division euclidienne",
+    "arithmétique modulaire",
+    "périodicité des puissances"
+  ],
+  "methods": [
+    "calcul de puissances modulo n",
+    "recherche de cycles de congruences",
+    "utilisation des propriétés des congruences"
+  ],
+  "objects": [
+    "puissance entière",
+    "reste de division",
+    "entier naturel"
+  ],
+  "content_hash": "e23eb7553baa732545a4684afefcdfca668084631bc5dcb49a8a75ce24d90993",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:14:11.582Z"
+}

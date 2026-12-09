@@ -1,0 +1,25 @@
+{
+  "uuid": "JbWn",
+  "source_path": "llg/mpsi/09/JbWn.tex",
+  "summary": "Calcul des primitives de la fonction x ↦ e^(ax)cos(bx) pour a, b réels, en utilisant deux méthodes distinctes.",
+  "concepts": [
+    "intégration par parties",
+    "fonction exponentielle",
+    "fonction trigonométrique",
+    "primitive d'une fonction",
+    "intégrale indéfinie"
+  ],
+  "methods": [
+    "intégration par parties",
+    "changement de variable",
+    "décomposition en parties réelles et imaginaires"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "fonction cosinus",
+    "primitive"
+  ],
+  "content_hash": "a4720243fd034807a6ad497a205ac6a68e3d33e34854bf890363da0493541e9c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:17:36.806Z"
+}

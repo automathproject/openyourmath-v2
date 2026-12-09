@@ -1,0 +1,26 @@
+{
+  "uuid": "oCrS",
+  "source_path": "llg/mpsi/05/oCrS.tex",
+  "summary": "Montrer qu'il n'existe pas trois entiers consécutifs dont le produit est une puissance parfaite.",
+  "concepts": [
+    "divisibilité dans Z",
+    "nombres premiers",
+    "entiers consécutifs",
+    "puissance d'un entier",
+    "théorème d'Euclide",
+    "propriétés des nombres premiers"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "analyse de la divisibilité",
+    "utilisation des propriétés des nombres premiers"
+  ],
+  "objects": [
+    "entiers consécutifs",
+    "produit d'entiers",
+    "puissance d'un entier"
+  ],
+  "content_hash": "ae5184dfd69332458f14ad01169497f1a3f4f74cf67016621dc5a8fee896a104",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:15:08.611Z"
+}

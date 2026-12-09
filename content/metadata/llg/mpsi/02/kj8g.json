@@ -1,0 +1,24 @@
+{
+  "uuid": "kj8g",
+  "source_path": "llg/mpsi/02/kj8g.tex",
+  "summary": "On considère deux fonctions continues d'un intervalle unité dans lui-même qui commutent. On demande de prouver qu'elles coïncident en au moins un point.",
+  "concepts": [
+    "continuité",
+    "composition de fonctions",
+    "point fixe",
+    "théorème des valeurs intermédiaires",
+    "fonctions commutant"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonctions continues",
+    "intervalle [0,1]",
+    "point de coïncidence"
+  ],
+  "content_hash": "5ec7225fa6afb305d520c4dcd8ae2f3b591b8c81e9977ffeae02310e8043aaa6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:21:35.908Z"
+}

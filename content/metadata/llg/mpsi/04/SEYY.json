@@ -1,0 +1,28 @@
+{
+  "uuid": "SEYY",
+  "source_path": "llg/mpsi/04/SEYY.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'une bijection croissante entre un ensemble ordonné fini et un intervalle d'entiers naturels, puis d'en déduire une extension linéaire de l'ordre initial.",
+  "concepts": [
+    "relation d'ordre",
+    "ordre total",
+    "extension linéaire",
+    "bijection croissante",
+    "ensemble ordonné fini",
+    "cardinal d'un ensemble",
+    "relation d'ordre partiel"
+  ],
+  "methods": [
+    "construction explicite de bijection",
+    "définition d'ordre total",
+    "preuve par construction"
+  ],
+  "objects": [
+    "ensemble ordonné fini",
+    "bijection croissante",
+    "ordre total",
+    "extension linéaire"
+  ],
+  "content_hash": "2e36aceb033256c373e1058a8015fbe1ef36d8a43d2e1d288aef1bb4757118a9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:47:55.508Z"
+}

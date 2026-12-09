@@ -1,0 +1,26 @@
+{
+  "uuid": "eeoz",
+  "source_path": "llg/mpsi/03/eeoz.tex",
+  "summary": "L'exercice demande de démontrer que l'union d'un ensemble transitif avec son singleton et l'ensemble des parties d'un ensemble transitif sont également transitifs.",
+  "concepts": [
+    "ensemble transitif",
+    "appartenance",
+    "inclusion",
+    "ensemble des parties",
+    "union d'ensembles",
+    "singleton"
+  ],
+  "methods": [
+    "raisonnement par définition",
+    "manipulation d'ensembles"
+  ],
+  "objects": [
+    "ensemble transitif",
+    "ensemble des parties",
+    "union d'ensembles",
+    "singleton"
+  ],
+  "content_hash": "c47bb7e5f161ebc044ab6f2eb9c7023fcd45bad8e8a9b47e55f939f220b52c46",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:49:55.744Z"
+}

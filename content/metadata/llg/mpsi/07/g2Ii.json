@@ -1,0 +1,24 @@
+{
+  "uuid": "g2Ii",
+  "source_path": "llg/mpsi/07/g2Ii.tex",
+  "summary": "L'exercice demande de déterminer les conditions d'injectivité et de surjectivité de deux applications définies sur l'ensemble des parties d'un ensemble E, l'une associant à chaque partie X sa réunion avec une partie fixe A, l'autre associant à chaque partie X son intersection avec A.",
+  "concepts": [
+    "ensemble des parties",
+    "union d'ensembles",
+    "intersection d'ensembles",
+    "application injective",
+    "application surjective",
+    "condition nécessaire et suffisante"
+  ],
+  "methods": [
+    "analyse des définitions d'injectivité et surjectivité",
+    "étude des cas particuliers"
+  ],
+  "objects": [
+    "application de l'ensemble des parties dans lui-même",
+    "partie d'un ensemble"
+  ],
+  "content_hash": "e2468134301ba3eaae65470c63d47e91d7e1316076cecb0f2f9d4ec58e8cac98",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:41:22.215Z"
+}

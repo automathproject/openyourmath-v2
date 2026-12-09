@@ -1,0 +1,28 @@
+{
+  "uuid": "LEwx",
+  "source_path": "llg/mpsi/01/LEwx.tex",
+  "summary": "L'exercice demande de démontrer l'irrationalité de cos(2π/7) en utilisant les formules de multiplication pour cos(3θ) et cos(4θ) exprimées en fonction de cos(θ).",
+  "concepts": [
+    "formules de multiplication trigonométrique",
+    "irrationalité",
+    "nombres complexes",
+    "polynômes minimaux",
+    "racines de l'unité",
+    "trigonométrie"
+  ],
+  "methods": [
+    "développement polynomial",
+    "substitution",
+    "analyse des racines",
+    "réduction au même dénominateur"
+  ],
+  "objects": [
+    "cosinus",
+    "polynôme minimal",
+    "racine de l'unité",
+    "expression trigonométrique"
+  ],
+  "content_hash": "e9409fe9b2028b4b2f55c169668848bec5bb47341d765b3e92cc3fce29f331dd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:56:50.596Z"
+}

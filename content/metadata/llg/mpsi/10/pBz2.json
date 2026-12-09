@@ -1,0 +1,25 @@
+{
+  "uuid": "pBz2",
+  "source_path": "llg/mpsi/10/pBz2.tex",
+  "summary": "Pour un entier impair n, on considère l'ensemble des permutations de {1,...,n}. On demande de montrer que le produit des (s(i)² - i²) pour i de 1 à n est divisible par 4 pour toute permutation s.",
+  "concepts": [
+    "permutation",
+    "groupe symétrique",
+    "parité d'une permutation",
+    "divisibilité",
+    "produit de termes"
+  ],
+  "methods": [
+    "analyse de la parité",
+    "étude des cycles",
+    "utilisation des propriétés des permutations"
+  ],
+  "objects": [
+    "permutation",
+    "produit de termes",
+    "entier impair"
+  ],
+  "content_hash": "a2fc3e2f3758da750f13ebee4fb941cffce83bad1d7bf0790dfe69f8f26cd8c6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:36:29.287Z"
+}

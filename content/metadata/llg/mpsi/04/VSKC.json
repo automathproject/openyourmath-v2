@@ -1,0 +1,25 @@
+{
+  "uuid": "VSKC",
+  "source_path": "llg/mpsi/04/VSKC.tex",
+  "summary": "L'exercice demande de déterminer la borne inférieure de l'intégrale de la valeur absolue de la différence entre la dérivée et la fonction elle-même, sur l'ensemble des fonctions de classe C1 vérifiant f(0)=0 et f(1)=1.",
+  "concepts": [
+    "borne inférieure",
+    "intégrale",
+    "fonction de classe C1",
+    "continuité",
+    "dérivabilité",
+    "optimisation"
+  ],
+  "methods": [
+    "calcul variationnel",
+    "analyse des conditions aux limites"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "intégrale de fonction",
+    "ensemble de fonctions"
+  ],
+  "content_hash": "89805084fad66ab6c1adfffdfd00ad32f0d7d062c73b6d73480f0a25e59872a4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:18:40.118Z"
+}

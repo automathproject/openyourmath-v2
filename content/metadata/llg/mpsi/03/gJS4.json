@@ -1,0 +1,26 @@
+{
+  "uuid": "gJS4",
+  "source_path": "llg/mpsi/03/gJS4.tex",
+  "summary": "Résoudre trois équations ensemblistes en l'inconnue X : X ∪ A = B, X ∩ A = B, et X \\ A = B, où A et B sont des parties d'un ensemble E.",
+  "concepts": [
+    "inclusion d'ensembles",
+    "complémentaire d'un ensemble",
+    "opérations ensemblistes",
+    "équation ensembliste",
+    "partie d'un ensemble",
+    "lois de De Morgan"
+  ],
+  "methods": [
+    "manipulation des inclusions",
+    "transformation par complémentaire",
+    "réduction à un cas connu"
+  ],
+  "objects": [
+    "partie d'un ensemble",
+    "complémentaire d'un ensemble",
+    "équation ensembliste"
+  ],
+  "content_hash": "2762ada840f9c9535f72c4275f315eccf947cb2ed851577c29480ed0f952024b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:50:13.505Z"
+}

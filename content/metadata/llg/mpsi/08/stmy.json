@@ -1,0 +1,26 @@
+{
+  "uuid": "stmy",
+  "source_path": "llg/mpsi/08/stmy.tex",
+  "summary": "L'exercice demande de démontrer que la relation d'ordre produit sur ℕⁿ est bien une relation d'ordre, puis de montrer qu'une antichaîne dans ℕⁿ est finie.",
+  "concepts": [
+    "relation d'ordre",
+    "ordre produit",
+    "antichaîne",
+    "ensemble fini",
+    "comparabilité",
+    "relation de préordre"
+  ],
+  "methods": [
+    "définition d'une relation d'ordre",
+    "preuve par contraposée",
+    "utilisation de la définition d'antichaîne"
+  ],
+  "objects": [
+    "relation d'ordre produit",
+    "antichaîne dans ℕⁿ",
+    "éléments de ℕⁿ"
+  ],
+  "content_hash": "b5b90086dc647249187ac0ba85573acd34009a9f22d6cf57fa4f47dd7f322715",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:52:53.433Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "1RLz",
+  "source_path": "llg/mpsi/09/1RLz.tex",
+  "summary": "Dans un triangle direct ABC, on construit les centres D et E de deux carrés construits sur les côtés AB et BC. On demande de déterminer l'angle entre les droites AC et DE.",
+  "concepts": [
+    "géométrie dans le plan",
+    "nombres complexes",
+    "rotation",
+    "angle entre droites",
+    "centre d'un carré"
+  ],
+  "methods": [
+    "représentation complexe des points",
+    "calcul d'angle entre vecteurs",
+    "utilisation des propriétés des rotations"
+  ],
+  "objects": [
+    "triangle direct",
+    "centres de carrés",
+    "droites géométriques"
+  ],
+  "content_hash": "a23eb4388c6c4253aaab60a44976b8673c297bc0c01927f412fc3c4cb197f904",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:54:20.471Z"
+}

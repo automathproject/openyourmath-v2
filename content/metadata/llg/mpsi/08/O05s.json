@@ -1,0 +1,25 @@
+{
+  "uuid": "O05s",
+  "source_path": "llg/mpsi/08/O05s.tex",
+  "summary": "L'exercice demande de déterminer le nombre de solutions en entiers strictement positifs d'une équation de type x₁ + x₂ + ... + xₖ = n, où k et n sont des entiers naturels non nuls.",
+  "concepts": [
+    "équation diophantienne",
+    "combinaisons avec répétition",
+    "principe des tiroirs",
+    "fonction génératrice",
+    "nombre de compositions"
+  ],
+  "methods": [
+    "méthode des étoiles et barres",
+    "utilisation de coefficients binomiaux",
+    "calcul combinatoire"
+  ],
+  "objects": [
+    "équation linéaire à coefficients entiers",
+    "solution en entiers strictement positifs",
+    "nombre de solutions"
+  ],
+  "content_hash": "9991be94543259d27bd8b9ce26d24373f19c5690b1402bac4db7cea706c81cdf",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:24:23.819Z"
+}

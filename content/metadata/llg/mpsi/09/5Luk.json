@@ -1,0 +1,25 @@
+{
+  "uuid": "5Luk",
+  "source_path": "llg/mpsi/09/5Luk.tex",
+  "summary": "L'exercice demande de démontrer le théorème de l'angle au centre en utilisant les nombres complexes. On considère un cercle unité dans le plan complexe et trois points distincts sur ce cercle. Il s'agit d'exprimer les angles sous lesquels le centre et un point du cercle voient deux autres points du cercle, puis de montrer que l'angle au centre est le double de l'angle inscrit.",
+  "concepts": [
+    "géométrie dans le plan complexe",
+    "argument d'un nombre complexe",
+    "angle géométrique",
+    "cercle unité",
+    "théorème de l'angle au centre"
+  ],
+  "methods": [
+    "représentation complexe des points",
+    "calcul d'arguments",
+    "utilisation des propriétés des angles"
+  ],
+  "objects": [
+    "cercle unité",
+    "points sur un cercle",
+    "angles géométriques"
+  ],
+  "content_hash": "baf8377f5b261cd3035a22e2f3c609c4eb2266b93ef28b22142055b51c8309e4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:54:59.143Z"
+}

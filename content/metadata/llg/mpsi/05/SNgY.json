@@ -1,0 +1,26 @@
+{
+  "uuid": "SNgY",
+  "source_path": "llg/mpsi/05/SNgY.tex",
+  "summary": "L'exercice demande de prouver que la somme des carrés de deux entiers relatifs impairs ne peut pas être le carré d'un entier.",
+  "concepts": [
+    "parité",
+    "carré d'un entier",
+    "congruences",
+    "divisibilité",
+    "entiers relatifs",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "analyse de cas",
+    "modulo 4",
+    "preuve par contradiction"
+  ],
+  "objects": [
+    "entiers relatifs",
+    "carrés d'entiers",
+    "somme de carrés"
+  ],
+  "content_hash": "07b2e9bd22412a6ec8b6e9af53fa0b68d91017fc4911a5509bcb01dcf747f92c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:13:56.864Z"
+}

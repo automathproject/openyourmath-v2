@@ -1,0 +1,23 @@
+{
+  "uuid": "j21Q",
+  "source_path": "llg/mpsi/07/j21Q.tex",
+  "summary": "Construire une surjection de l'ensemble des entiers naturels sur lui-même où chaque entier a exactement p antécédents (p ≥ 1 fixé), puis une autre où chaque entier a une infinité d'antécédents.",
+  "concepts": [
+    "surjection",
+    "antécédent",
+    "ensemble des entiers naturels",
+    "cardinalité",
+    "fonction"
+  ],
+  "methods": [
+    "construction explicite de fonction",
+    "analyse des antécédents"
+  ],
+  "objects": [
+    "fonction de N dans N",
+    "antécédents d'un entier"
+  ],
+  "content_hash": "820486fce71e8d0dfb22b4a1d95b127c9109957efe93de14bff986de94e55034",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:41:44.531Z"
+}

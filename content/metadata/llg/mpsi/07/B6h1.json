@@ -1,0 +1,26 @@
+{
+  "uuid": "B6h1",
+  "source_path": "llg/mpsi/07/B6h1.tex",
+  "summary": "L'exercice étudie une application définie sur l'ensemble des parties d'un ensemble E, qui à une partie X associe le couple de ses intersections avec deux parties A et B de E. On demande des conditions nécessaires et suffisantes pour que cette application soit injective, surjective, puis de déterminer sa bijection réciproque lorsque c'est une bijection.",
+  "concepts": [
+    "application injective",
+    "application surjective",
+    "application bijective",
+    "bijection réciproque",
+    "ensemble des parties",
+    "intersection d'ensembles"
+  ],
+  "methods": [
+    "caractérisation d'injectivité",
+    "caractérisation de surjectivité",
+    "détermination de bijection réciproque"
+  ],
+  "objects": [
+    "application de l'ensemble des parties",
+    "couple d'intersections",
+    "parties d'un ensemble"
+  ],
+  "content_hash": "cf42484c677887de33b7b2253f9911cc391354338479375df6ebd59ce087b222",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:39:38.676Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "WfAh",
+  "source_path": "llg/mpsi/02/WfAh.tex",
+  "summary": "On considère une fonction continue sur [0,1] orthogonale à tous les monômes de degré strictement inférieur à n. On demande de prouver que cette fonction admet au moins n zéros dans l'intervalle.",
+  "concepts": [
+    "orthogonalité",
+    "polynômes",
+    "zéros d'une fonction",
+    "intégrale de Riemann",
+    "fonction continue",
+    "changement de signe"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation des propriétés des polynômes",
+    "analyse des intégrales"
+  ],
+  "objects": [
+    "fonction continue",
+    "monômes",
+    "zéros de fonction",
+    "intégrale"
+  ],
+  "content_hash": "442464cfb76f27efccbeb25cbbf4cfb62851c45ec5120f5bc1c70e22366ff478",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:18:55.469Z"
+}

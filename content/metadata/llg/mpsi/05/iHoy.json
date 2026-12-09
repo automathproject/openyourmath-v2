@@ -1,0 +1,26 @@
+{
+  "uuid": "iHoy",
+  "source_path": "llg/mpsi/05/iHoy.tex",
+  "summary": "L'exercice demande de démontrer une propriété sur les entiers premiers entre eux dont le produit est une puissance k-ième, puis de résoudre deux équations diophantiennes impliquant des puissances.",
+  "concepts": [
+    "nombres premiers entre eux",
+    "puissance k-ième",
+    "équation diophantienne",
+    "divisibilité dans Z",
+    "théorème de Gauss",
+    "factorisation unique"
+  ],
+  "methods": [
+    "décomposition en facteurs premiers",
+    "analyse de cas",
+    "utilisation de la relation de Bézout"
+  ],
+  "objects": [
+    "entiers relatifs",
+    "nombres premiers",
+    "équation diophantienne"
+  ],
+  "content_hash": "17f248938994d7d7610d4b433e4da02660f015fedd86763da8e299b359d8b135",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:14:54.320Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "62D4",
+  "source_path": "llg/mpsi/08/62D4.tex",
+  "summary": "Calculer la moyenne des valeurs minimales des parties de cardinal r d'un ensemble ordonné de taille n, en utilisant des techniques de dénombrement.",
+  "concepts": [
+    "coefficient binomial",
+    "combinaison",
+    "double comptage",
+    "moyenne arithmétique",
+    "partie d'un ensemble",
+    "dénombrement"
+  ],
+  "methods": [
+    "formule du binôme de Newton",
+    "calcul de moyenne",
+    "double comptage"
+  ],
+  "objects": [
+    "partie d'un ensemble",
+    "coefficient binomial",
+    "moyenne arithmétique"
+  ],
+  "content_hash": "47679e7aa10083ac8bbc593d57e99170eae3c38ec6c0461e7233db1c2f9fdc34",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:22:31.742Z"
+}

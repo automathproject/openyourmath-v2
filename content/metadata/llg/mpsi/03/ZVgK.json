@@ -1,0 +1,28 @@
+{
+  "uuid": "ZVgK",
+  "source_path": "llg/mpsi/03/ZVgK.tex",
+  "summary": "L'exercice demande de démontrer une égalité entre deux expressions ensemblistes : la réunion des intersections de paires de parties et une intersection de réunions de parties indexées par des sous-ensembles.",
+  "concepts": [
+    "algèbre ensembliste",
+    "réunion d'ensembles",
+    "intersection d'ensembles",
+    "famille de parties",
+    "distributivité",
+    "lois de De Morgan",
+    "inclusion d'ensembles"
+  ],
+  "methods": [
+    "preuve par double inclusion",
+    "manipulation d'expressions ensemblistes",
+    "utilisation des lois de De Morgan"
+  ],
+  "objects": [
+    "parties d'un ensemble",
+    "réunions d'ensembles",
+    "intersections d'ensembles",
+    "sous-ensembles indexés"
+  ],
+  "content_hash": "ed6e0c2f3f136bf9025bd58ba4715e60fc9ee9c0dd02ced7055b747b752517ce",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:48:49.064Z"
+}

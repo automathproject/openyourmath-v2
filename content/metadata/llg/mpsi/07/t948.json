@@ -1,0 +1,26 @@
+{
+  "uuid": "t948",
+  "source_path": "llg/mpsi/07/t948.tex",
+  "summary": "L'exercice demande d'étudier l'application F définie par (x, y) ↦ (x + y, xy) pour déterminer le nombre de solutions de l'équation F(x, y) = (S, P) et analyser les propriétés d'injectivité, de surjectivité et de bijectivité de F. Il propose ensuite de restreindre F pour la rendre bijective.",
+  "concepts": [
+    "application linéaire",
+    "injectivité",
+    "surjectivité",
+    "bijectivité",
+    "restriction d'application",
+    "équation polynomiale"
+  ],
+  "methods": [
+    "résolution d'équation polynomiale",
+    "analyse des propriétés d'application",
+    "restriction de domaine"
+  ],
+  "objects": [
+    "application de R² dans R²",
+    "équation F(x, y) = (S, P)",
+    "partie A de R²"
+  ],
+  "content_hash": "fdd72217dfd3ea7dbe243dd7b510680a0d40061e2e7380af6f6c648d961db713",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:42:44.451Z"
+}

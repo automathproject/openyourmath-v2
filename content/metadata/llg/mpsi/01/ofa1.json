@@ -1,0 +1,23 @@
+{
+  "uuid": "ofa1",
+  "source_path": "llg/mpsi/01/ofa1.tex",
+  "summary": "L'exercice demande de prouver que tout entier naturel supérieur ou égal à 2 peut être exprimé comme un produit de nombres premiers, en utilisant une démonstration par récurrence forte.",
+  "concepts": [
+    "principe de récurrence forte",
+    "décomposition en facteurs premiers",
+    "nombres premiers",
+    "entiers naturels",
+    "induction mathématique"
+  ],
+  "methods": [
+    "récurrence forte",
+    "décomposition en produits de facteurs premiers"
+  ],
+  "objects": [
+    "entiers naturels",
+    "nombres premiers"
+  ],
+  "content_hash": "c171c653bb8914e9b582d212b140c21714fc24b13bc10cb3a07856e95bcfbbb5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:51:20.038Z"
+}

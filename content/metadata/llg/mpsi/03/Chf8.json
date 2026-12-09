@@ -1,0 +1,27 @@
+{
+  "uuid": "Chf8",
+  "source_path": "llg/mpsi/03/Chf8.tex",
+  "summary": "Démontrer quatre identités sur la différence d'ensembles et les opérations booléennes de base. Les ensembles sont des parties d'un ensemble E.",
+  "concepts": [
+    "algèbre booléenne",
+    "différence d'ensembles",
+    "complémentaire d'un ensemble",
+    "intersection",
+    "réunion",
+    "lois de De Morgan"
+  ],
+  "methods": [
+    "manipulation d'égalités ensemblistes",
+    "utilisation des lois de De Morgan",
+    "démonstration par double inclusion"
+  ],
+  "objects": [
+    "parties d'un ensemble",
+    "différence d'ensembles",
+    "intersection",
+    "réunion"
+  ],
+  "content_hash": "25e15573f922081c68699865353b38bc3ff65a6b3def1dde5ed1bf6c48d1dbb4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:45:08.658Z"
+}

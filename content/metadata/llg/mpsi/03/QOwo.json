@@ -1,0 +1,26 @@
+{
+  "uuid": "QOwo",
+  "source_path": "llg/mpsi/03/QOwo.tex",
+  "summary": "Soient n un entier naturel non nul et A₁, ..., Aₙ des ensembles deux à deux distincts. Démontrer qu'il existe un ensemble parmi ces n ensembles qui ne contient aucun des autres.",
+  "concepts": [
+    "inclusion d'ensembles",
+    "ensemble maximal",
+    "principe des tiroirs",
+    "raisonnement par l'absurde",
+    "relation d'ordre partiel",
+    "ensemble fini"
+  ],
+  "methods": [
+    "raisonnement par contradiction",
+    "argument par maximalité",
+    "utilisation de l'axiome de choix"
+  ],
+  "objects": [
+    "ensembles distincts",
+    "ensemble maximal",
+    "relation d'inclusion"
+  ],
+  "content_hash": "35b9525a48a8112f1fc858cf174fe56b8b7107739129e53c717b3ed1ce1412b6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:47:47.181Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "JRK1",
+  "source_path": "llg/mpsi/05/JRK1.tex",
+  "summary": "Trouver un nombre à 4 chiffres dont tous les chiffres sont ≤6, qui est un carré parfait, et qui reste un carré parfait après ajout de 3 à chacun de ses chiffres.",
+  "concepts": [
+    "carré parfait",
+    "numération",
+    "factorisation",
+    "divisibilité",
+    "division euclidienne",
+    "arithmétique dans Z"
+  ],
+  "methods": [
+    "factorisation",
+    "vérification de carrés parfaits",
+    "analyse des chiffres"
+  ],
+  "objects": [
+    "nombre à 4 chiffres",
+    "carré parfait"
+  ],
+  "content_hash": "7e6623d60a54e7100ddad79ba1b0b0b14dd33c21eebcd0abf889c0303decde30",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:41.711Z"
+}

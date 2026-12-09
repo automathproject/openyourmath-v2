@@ -1,0 +1,28 @@
+{
+  "uuid": "RAnz",
+  "source_path": "llg/mpsi/10/RAnz.tex",
+  "summary": "L'exercice demande de déterminer l'ordre d'un produit d'éléments dans un groupe fini commutatif et l'ordre d'une puissance d'un élément, en utilisant les propriétés du ppcm et des nombres premiers entre eux.",
+  "concepts": [
+    "groupe commutatif",
+    "ordre d'un élément",
+    "plus petit commun multiple",
+    "nombres premiers entre eux",
+    "divisibilité",
+    "propriétés des groupes finis"
+  ],
+  "methods": [
+    "utilisation des propriétés de l'ordre dans les groupes",
+    "calcul du ppcm",
+    "décomposition en facteurs premiers",
+    "application du théorème de Lagrange"
+  ],
+  "objects": [
+    "groupe fini commutatif",
+    "élément d'un groupe",
+    "ordre d'un élément",
+    "produit d'éléments"
+  ],
+  "content_hash": "185ee4302de4dad9f9d7c4da46ecf0d5ca885c44b289e69660d8d88a56dd2948",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:32:44.286Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "xC31",
+  "source_path": "llg/mpsi/02/xC31.tex",
+  "summary": "Calculer la limite en 0 d'une intégrale dépendant de ses bornes, où l'intégrande est une fonction trigonométrique divisée par le carré de la variable.",
+  "concepts": [
+    "limite de fonction",
+    "intégrale dépendant de ses bornes",
+    "théorème des gendarmes",
+    "continuité sur un compact",
+    "fonction paire"
+  ],
+  "methods": [
+    "encadrement d'intégrale",
+    "principe des gendarmes",
+    "étude de la limite d'une fonction composée"
+  ],
+  "objects": [
+    "intégrale de fonction trigonométrique",
+    "fonction continue sur un intervalle",
+    "fonction positive sur un intervalle"
+  ],
+  "content_hash": "15c93c371688bd0c3496b1d622a2061a6657a5e065a9496c61701826365b641c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:20:21.475Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "m1ll",
+  "source_path": "llg/mpsi/09/m1ll.tex",
+  "summary": "Montrer une inégalité impliquant les modules de deux nombres complexes et déterminer les cas d'égalité.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "inégalité triangulaire",
+    "produit scalaire",
+    "identité de polarisation",
+    "inégalité de Cauchy-Schwarz"
+  ],
+  "methods": [
+    "développement algébrique",
+    "comparaison terme à terme",
+    "analyse des cas d'égalité"
+  ],
+  "objects": [
+    "nombres complexes",
+    "module",
+    "inégalité"
+  ],
+  "content_hash": "6115eeaf23eefc76d53b0f133f5325f23ce9cb049bc693ba618ce6221e426553",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:01:52.459Z"
+}

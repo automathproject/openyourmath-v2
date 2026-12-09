@@ -1,0 +1,24 @@
+{
+  "uuid": "9BdP",
+  "source_path": "llg/mpsi/03/9BdP.tex",
+  "summary": "Soit E un ensemble et deux familles de parties de E indexées par un ensemble non vide I. On suppose que pour tout i dans I, E est l'union de A_i et B_i. Montrer que E est égal à l'union de la réunion des A_i et de l'intersection des B_i.",
+  "concepts": [
+    "famille de parties d'un ensemble",
+    "réunion d'ensembles",
+    "intersection d'ensembles",
+    "inclusion d'ensembles",
+    "propriétés des opérations sur les ensembles"
+  ],
+  "methods": [
+    "manipulation des égalités ensemblistes",
+    "utilisation des propriétés de la réunion et de l'intersection"
+  ],
+  "objects": [
+    "ensemble E",
+    "familles de parties (A_i) et (B_i)",
+    "réunion et intersection d'ensembles"
+  ],
+  "content_hash": "c0ea3d5d0d2a6cb540b920075912b5354396c666c7c3dcf5e6bdc308460bc665",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:43:56.435Z"
+}

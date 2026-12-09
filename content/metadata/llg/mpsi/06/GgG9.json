@@ -1,0 +1,28 @@
+{
+  "uuid": "GgG9",
+  "source_path": "llg/mpsi/06/GgG9.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des nombres dyadiques, définis comme des rationnels de la forme m/2^k, est dense dans l'ensemble des réels.",
+  "concepts": [
+    "densité dans R",
+    "nombres rationnels",
+    "nombres dyadiques",
+    "topologie de R",
+    "propriété d'ordre dense",
+    "valeur absolue",
+    "intervalle ouvert"
+  ],
+  "methods": [
+    "approximation par les dyadiques",
+    "construction explicite de suite convergente",
+    "utilisation de la définition de la densité"
+  ],
+  "objects": [
+    "nombre dyadique",
+    "nombre réel",
+    "intervalle ouvert",
+    "suite de nombres dyadiques"
+  ],
+  "content_hash": "5b94eabe9bd071e0064217b0d4c6035e5ead9cabcb0783408d4eb4996557204d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:04:18.407Z"
+}

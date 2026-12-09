@@ -1,0 +1,27 @@
+{
+  "uuid": "Ch0J",
+  "source_path": "llg/mpsi/10/Ch0J.tex",
+  "summary": "L'exercice demande de prouver que la réunion d'une famille filtrante de sous-groupes d'un groupe G est elle-même un sous-groupe de G.",
+  "concepts": [
+    "famille filtrante",
+    "sous-groupe",
+    "réunion de sous-groupes",
+    "structure de groupe",
+    "axiomes de groupe",
+    "stabilité par composition",
+    "stabilité par passage à l'inverse"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "utilisation de la définition de sous-groupe",
+    "application de la propriété de famille filtrante"
+  ],
+  "objects": [
+    "groupe G",
+    "famille de sous-groupes (G_i)_{i∈I}",
+    "réunion ∪_{i∈I}G_i"
+  ],
+  "content_hash": "0d6e1c149d6dcdf8f60cf1c17c471a2c5bb2cb8d81820d1497b4955892ae906a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:31:42.905Z"
+}

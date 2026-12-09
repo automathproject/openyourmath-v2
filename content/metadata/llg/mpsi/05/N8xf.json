@@ -1,0 +1,26 @@
+{
+  "uuid": "N8xf",
+  "source_path": "llg/mpsi/05/N8xf.tex",
+  "summary": "Montrer qu'un nombre premier p ≠ 2,5 divise au moins un nombre de la forme 11...1 (rep-unit).",
+  "concepts": [
+    "nombre premier",
+    "divisibilité",
+    "congruence",
+    "principe des tiroirs",
+    "arithmétique modulaire",
+    "restes de division"
+  ],
+  "methods": [
+    "division euclidienne",
+    "analyse des restes",
+    "application du principe des tiroirs"
+  ],
+  "objects": [
+    "rep-unit",
+    "nombre premier",
+    "ensemble de nombres"
+  ],
+  "content_hash": "a150956be930b70517854cfde4f738911f6eabea63935f7a651253f33257af7d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:13:11.587Z"
+}

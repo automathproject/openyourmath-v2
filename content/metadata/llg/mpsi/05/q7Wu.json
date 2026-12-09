@@ -1,0 +1,26 @@
+{
+  "uuid": "q7Wu",
+  "source_path": "llg/mpsi/05/q7Wu.tex",
+  "summary": "On considère deux entiers naturels non nuls et premiers entre eux. On demande de prouver que leur produit et leur somme sont également premiers entre eux.",
+  "concepts": [
+    "nombres premiers entre eux",
+    "pgcd",
+    "divisibilité dans Z",
+    "théorème de Bézout",
+    "relation de coprimalité"
+  ],
+  "methods": [
+    "utilisation du théorème de Bézout",
+    "manipulation de congruences",
+    "preuve par l'absurde"
+  ],
+  "objects": [
+    "entiers naturels",
+    "pgcd",
+    "produit de deux entiers",
+    "somme de deux entiers"
+  ],
+  "content_hash": "f237aa106b3292a1a1b145c553535d562ca964f12a8ed0a952fe76672ab2deb2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:15:16.142Z"
+}

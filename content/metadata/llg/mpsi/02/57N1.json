@@ -1,0 +1,26 @@
+{
+  "uuid": "57N1",
+  "source_path": "llg/mpsi/02/57N1.tex",
+  "summary": "Calcul de la limite d'une fonction rationnelle impliquant arctan et cosinus lorsque x tend vers π/6.",
+  "concepts": [
+    "limite de fonctions",
+    "nombre dérivé",
+    "fonction arctangente",
+    "fonction trigonométrique",
+    "continuité",
+    "théorème de la limite d'un quotient"
+  ],
+  "methods": [
+    "développement limité",
+    "standardisation",
+    "approximation affine"
+  ],
+  "objects": [
+    "fonction composée",
+    "fonction rationnelle",
+    "limite en un point"
+  ],
+  "content_hash": "6a4631cf6f3fa02a7d37bdba3054886174ed064ce6656e65f2b54eae0fd25a8b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:20:49.413Z"
+}

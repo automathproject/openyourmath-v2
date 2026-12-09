@@ -1,0 +1,32 @@
+{
+  "uuid": "OLsO",
+  "source_path": "llg/mpsi/04/OLsO.tex",
+  "summary": "L'exercice demande de démontrer que la relation S est une relation d'équivalence sur l'ensemble des parties de Q, puis d'établir un lien entre cette relation et les bornes supérieures dans la droite réelle achevée. Il explore ensuite la construction d'une bijection entre l'ensemble quotient et la droite réelle achevée.",
+  "concepts": [
+    "relation d'équivalence",
+    "borne supérieure",
+    "ensemble quotient",
+    "droite réelle achevée",
+    "relation réflexive",
+    "relation symétrique",
+    "relation transitive",
+    "bijection"
+  ],
+  "methods": [
+    "définition de relation d'équivalence",
+    "preuve de réflexivité",
+    "preuve de symétrie",
+    "preuve de transitivité",
+    "construction d'une bijection"
+  ],
+  "objects": [
+    "ensemble des parties de Q",
+    "relation R",
+    "relation S",
+    "borne supérieure dans R̅",
+    "ensemble quotient P(Q)/S"
+  ],
+  "content_hash": "61d2251658471c583fe133deb24fe07291eb3c1cb78e3a59980b91308c1d249f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:47:08.919Z"
+}

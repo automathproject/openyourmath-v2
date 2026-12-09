@@ -1,0 +1,26 @@
+{
+  "uuid": "ZUmc",
+  "source_path": "llg/mpsi/05/ZUmc.tex",
+  "summary": "L'exercice demande de déterminer le chiffre des unités de la puissance 7^(7^7) en utilisant les propriétés des congruences modulo 10.",
+  "concepts": [
+    "congruences",
+    "chiffre des unités",
+    "puissances",
+    "divisibilité",
+    "division euclidienne",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "calcul modulo 10",
+    "propriétés des puissances",
+    "réduction modulo 10"
+  ],
+  "objects": [
+    "puissance entière",
+    "nombre entier",
+    "chiffre des unités"
+  ],
+  "content_hash": "de5d75552c3574188671daf7956c51f38bccd47be83dd620396c1c6da46ef94a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:14:18.346Z"
+}

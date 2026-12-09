@@ -1,0 +1,25 @@
+{
+  "uuid": "t4eu",
+  "source_path": "llg/mpsi/02/t4eu.tex",
+  "summary": "L'exercice demande de montrer la dérivabilité de fonctions définies par des intégrales dépendant d'une variable et de calculer leur dérivée. Les fonctions sont définies par des intégrales dont les bornes ou l'intégrande dépendent de la variable d'intégration.",
+  "concepts": [
+    "intégrale dépendant d'une variable",
+    "dérivabilité des fonctions définies par intégrales",
+    "théorème fondamental de l'analyse",
+    "fonction continue",
+    "primitive d'une fonction"
+  ],
+  "methods": [
+    "dérivation sous le signe intégral",
+    "changement de variable",
+    "règle de dérivation des intégrales à bornes variables"
+  ],
+  "objects": [
+    "fonction définie par intégrale",
+    "intégrale à bornes variables",
+    "intégrale à intégrande dépendant de la variable"
+  ],
+  "content_hash": "5f090bd535fad6e049e8b18983cf150fd8891372c1461c050e7082240c433354",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:19:49.060Z"
+}

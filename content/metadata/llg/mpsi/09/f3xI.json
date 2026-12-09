@@ -1,0 +1,31 @@
+{
+  "uuid": "f3xI",
+  "source_path": "llg/mpsi/09/f3xI.tex",
+  "summary": "L'exercice demande de démontrer qu'un quadrilatère formé par les milieux des côtés d'un quadrilatère donné est un parallélogramme. Il explore ensuite les propriétés des compositions de symétries centrales et leur nombre de solutions.",
+  "concepts": [
+    "symétrie centrale",
+    "composition de transformations",
+    "rotation",
+    "translation",
+    "point fixe",
+    "affixe d'un point",
+    "vecteur"
+  ],
+  "methods": [
+    "passage aux affixes",
+    "calcul vectoriel",
+    "composition de transformations géométriques",
+    "récurrence",
+    "analyse des points fixes"
+  ],
+  "objects": [
+    "quadrilatère",
+    "milieux des côtés",
+    "symétries centrales",
+    "rotations",
+    "translations"
+  ],
+  "content_hash": "cbb882c76775e020eed9fd16eb16040d0e0b0fd28fe9c31ed126b864c91f51f8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:00:43.669Z"
+}

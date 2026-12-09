@@ -1,0 +1,26 @@
+{
+  "uuid": "GUyt",
+  "source_path": "llg/mpsi/07/GUyt.tex",
+  "summary": "On considère une application p d'un ensemble E dans lui-même vérifiant p∘p∘p = p. On demande de prouver que p est injective si et seulement si p est surjective, puis que p∘p est l'identité si p est injective ou surjective.",
+  "concepts": [
+    "composition d'applications",
+    "injection",
+    "surjection",
+    "bijection",
+    "involution",
+    "application identité"
+  ],
+  "methods": [
+    "raisonnement par contraposée",
+    "utilisation de la condition p∘p∘p = p",
+    "analyse des propriétés d'injectivité et surjectivité"
+  ],
+  "objects": [
+    "application d'un ensemble dans lui-même",
+    "composition d'applications",
+    "application identité"
+  ],
+  "content_hash": "805e2233dc109bc37ef7db3af722b4ff2a77d0d062925477e2d09ed330a4d410",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:40:01.810Z"
+}

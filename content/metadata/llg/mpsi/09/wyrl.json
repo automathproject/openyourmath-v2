@@ -1,0 +1,27 @@
+{
+  "uuid": "wyrl",
+  "source_path": "llg/mpsi/09/wyrl.tex",
+  "summary": "L'exercice demande de déterminer les affixes du centre de gravité et de l'orthocentre d'un triangle inscrit dans le cercle unité du plan complexe, puis d'interpréter géométriquement la rotation d'un point du plan complexe.",
+  "concepts": [
+    "géométrie dans le plan complexe",
+    "centre de gravité d'un triangle",
+    "orthocentre d'un triangle",
+    "rotation dans le plan complexe",
+    "cercle circonscrit",
+    "droite d'Euler"
+  ],
+  "methods": [
+    "calcul d'affixe",
+    "propriétés des triangles inscrits dans un cercle",
+    "interprétation géométrique des transformations complexes"
+  ],
+  "objects": [
+    "triangle inscrit dans le cercle unité",
+    "affixe d'un point",
+    "centre de gravité",
+    "orthocentre"
+  ],
+  "content_hash": "2bfc77407b5a3c8763cdf5c95dea545221ed4beacd43eb44a2c3ba40a4159b59",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:02:39.343Z"
+}

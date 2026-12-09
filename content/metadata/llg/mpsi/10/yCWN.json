@@ -1,0 +1,26 @@
+{
+  "uuid": "yCWN",
+  "source_path": "llg/mpsi/10/yCWN.tex",
+  "summary": "L'exercice demande de montrer l'existence d'un conjugué de la transposition (1,2) pour toute transposition (a,b) dans le groupe symétrique Sn, puis de déterminer tous les morphismes de groupes de Sn vers le groupe {-1,1}.",
+  "concepts": [
+    "groupe symétrique",
+    "transposition",
+    "conjugaison",
+    "morphisme de groupes",
+    "signature d'une permutation",
+    "groupe quotient"
+  ],
+  "methods": [
+    "conjugaison de transpositions",
+    "analyse des morphismes sur les générateurs"
+  ],
+  "objects": [
+    "transposition (a,b)",
+    "permutation σ",
+    "groupe Sn",
+    "groupe {-1,1}"
+  ],
+  "content_hash": "b2ff39369da43490b0be373eea350d7213d896b30d678df05e539edd9b38bb7e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:38:02.726Z"
+}

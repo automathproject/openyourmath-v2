@@ -1,0 +1,26 @@
+{
+  "uuid": "JfNM",
+  "source_path": "llg/mpsi/08/JfNM.tex",
+  "summary": "L'exercice demande de déterminer le nombre d'applications croissantes de l'ensemble {1, ..., p} vers l'ensemble des parties de E, où E est un ensemble de cardinal n.",
+  "concepts": [
+    "application croissante",
+    "ensemble des parties",
+    "cardinal d'un ensemble",
+    "fonction injective",
+    "fonction strictement croissante",
+    "dénombrement"
+  ],
+  "methods": [
+    "utilisation des combinaisons",
+    "principe de dénombrement",
+    "recouvrement par cas"
+  ],
+  "objects": [
+    "ensemble fini",
+    "application",
+    "partie d'un ensemble"
+  ],
+  "content_hash": "77142fafc046552c0577c4d2e49380e3a86e99971a09221ed7f5b7b684fc794b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:24:07.193Z"
+}

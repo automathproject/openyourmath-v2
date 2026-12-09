@@ -1,0 +1,25 @@
+{
+  "uuid": "ID7l",
+  "source_path": "llg/mpsi/06/ID7l.tex",
+  "summary": "On considère une fonction continue sur ℝ dont la restriction aux rationnels est croissante. On demande de prouver que la fonction est globalement croissante sur ℝ.",
+  "concepts": [
+    "continuité",
+    "densité des rationnels",
+    "fonction croissante",
+    "restriction d'une fonction",
+    "propriété locale et globale"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la densité des rationnels",
+    "argument par continuité"
+  ],
+  "objects": [
+    "fonction réelle",
+    "ensemble des rationnels",
+    "ensemble des réels"
+  ],
+  "content_hash": "34daa78d8733bcf7cdc13a927c6c5c9996e816dddf44808ff5ab4f7a193aeec0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:21:01.874Z"
+}

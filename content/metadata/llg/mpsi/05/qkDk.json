@@ -1,0 +1,25 @@
+{
+  "uuid": "qkDk",
+  "source_path": "llg/mpsi/05/qkDk.tex",
+  "summary": "L'exercice demande de démontrer qu'un rationnel strictement compris entre 0 et 1 peut s'écrire comme somme d'inverses d'entiers naturels deux à deux distincts, appelées fractions égyptiennes. Il propose une méthode de décomposition et illustre par un exemple concret.",
+  "concepts": [
+    "division euclidienne",
+    "nombre rationnel",
+    "algorithme de décomposition",
+    "inverses d'entiers",
+    "somme de fractions unitaires"
+  ],
+  "methods": [
+    "décomposition en fractions égyptiennes",
+    "algorithme glouton",
+    "réduction de fraction"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "entiers naturels",
+    "somme de fractions"
+  ],
+  "content_hash": "95f88b602849636df313427b47c86bce50d7b9077d0c22d204225359f5a3f62b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:15:24.680Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "kmhF",
+  "source_path": "llg/mpsi/10/kmhF.tex",
+  "summary": "L'exercice demande de calculer le nombre de p-cycles dans le groupe symétrique Sn, c'est-à-dire le nombre de permutations de n éléments qui sont des cycles de longueur p.",
+  "concepts": [
+    "groupe symétrique",
+    "permutation",
+    "cycle",
+    "dénombrement",
+    "combinaisons",
+    "factorielles"
+  ],
+  "methods": [
+    "décomposition en cycles",
+    "calcul de combinaisons",
+    "formule de dénombrement"
+  ],
+  "objects": [
+    "p-cycle",
+    "permutation",
+    "groupe Sn"
+  ],
+  "content_hash": "5afd9a3876f81f86c4ab6338da1e031e7e04dee263355e487dd69c388ef0dfbe",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:35:58.472Z"
+}

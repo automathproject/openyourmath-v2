@@ -1,0 +1,22 @@
+{
+  "uuid": "KsXa",
+  "source_path": "llg/mpsi/01/KsXa.tex",
+  "summary": "Démontrer qu'au moins l'un des trois nombres 4b(1−c), 4c(1−a) et 4a(1−b) est inférieur ou égal à 1 pour des réels a, b, c positifs ou nuls.",
+  "concepts": [
+    "raisonnement par l'absurde",
+    "inégalité",
+    "produit de réels",
+    "propriétés des nombres réels"
+  ],
+  "methods": [
+    "raisonnement par contraposée",
+    "analyse de cas"
+  ],
+  "objects": [
+    "nombres réels positifs",
+    "expressions algébriques"
+  ],
+  "content_hash": "e32fafdf0b4b637cbbc063e3ead9e45a483ef40aafc8ce1b24207004a61c94a6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:05:24.756Z"
+}

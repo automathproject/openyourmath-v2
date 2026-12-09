@@ -1,0 +1,27 @@
+{
+  "uuid": "B1N6",
+  "source_path": "llg/mpsi/10/B1N6.tex",
+  "summary": "L'exercice demande de démontrer que le groupe alterné $\\mathcal{A}_n$ est engendré par les cycles de longueur 3, et plus précisément par les cycles $(1\\, 2\\, k)$ pour $k$ variant de 3 à $n$.",
+  "concepts": [
+    "groupe alterné",
+    "signature d'une permutation",
+    "cycle de longueur 3",
+    "générateur d'un groupe",
+    "groupe symétrique",
+    "permutation"
+  ],
+  "methods": [
+    "manipulation de cycles",
+    "décomposition en transpositions",
+    "calcul de signature"
+  ],
+  "objects": [
+    "permutation",
+    "cycle de longueur 3",
+    "groupe alterné $\\mathcal{A}_n$",
+    "groupe symétrique $\\mathcal{S}_n$"
+  ],
+  "content_hash": "89d18cd896e0cd70908cece79971467c7297f3e40436333cb62887136dd781b7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:31:24.373Z"
+}

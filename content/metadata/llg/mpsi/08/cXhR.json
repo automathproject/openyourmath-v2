@@ -1,0 +1,28 @@
+{
+  "uuid": "cXhR",
+  "source_path": "llg/mpsi/08/cXhR.tex",
+  "summary": "L'exercice demande de démontrer la formule du crible pour l'union de n ensembles finis et d'appliquer ce résultat pour calculer la probabilité qu'aucun mari ne danse avec sa femme lors d'une soirée dansante.",
+  "concepts": [
+    "formule du crible",
+    "principe d'inclusion-exclusion",
+    "dénombrement",
+    "probabilité",
+    "cardinal d'un ensemble",
+    "union d'ensembles",
+    "intersection d'ensembles"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "calcul de cardinal",
+    "application de la formule du crible"
+  ],
+  "objects": [
+    "ensembles finis",
+    "union d'ensembles",
+    "intersection d'ensembles",
+    "probabilité d'un événement"
+  ],
+  "content_hash": "ede847c48b2555c6e5445f1c4ae2be65237eec8be55774172003ff3486e76251",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:25:35.887Z"
+}

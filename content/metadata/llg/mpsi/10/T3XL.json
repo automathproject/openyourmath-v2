@@ -1,0 +1,27 @@
+{
+  "uuid": "T3XL",
+  "source_path": "llg/mpsi/10/T3XL.tex",
+  "summary": "L'exercice demande de montrer que la loi de composition interne définie par x⊤y = ³√(x³ + y³) fait de ℝ un groupe abélien isomorphe à (ℝ, +). Il généralise ensuite cette propriété à toute fonction f de ℝ dans ℝ.",
+  "concepts": [
+    "loi de composition interne",
+    "groupe abélien",
+    "isomorphisme de groupes",
+    "bijection",
+    "transport de structure",
+    "fonction réciproque"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "construction explicite d'isomorphisme",
+    "analyse de la condition d'isomorphisme"
+  ],
+  "objects": [
+    "loi de groupe",
+    "bijection réciproque",
+    "fonction cubique",
+    "isomorphisme de groupes"
+  ],
+  "content_hash": "b07369503b0bd047a7859a8ba3003fd78866bebe8c34346a31be95a2e768e9f9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:32:54.555Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "zuri",
+  "source_path": "llg/mpsi/08/zuri.tex",
+  "summary": "L'exercice demande de démontrer deux propriétés sur les ensembles : la cardinalité d'un ensemble I est finie ou dénombrable s'il existe une injection de I dans un ensemble J fini ou dénombrable, et réciproquement pour une surjection.",
+  "concepts": [
+    "ensemble fini",
+    "ensemble dénombrable",
+    "application injective",
+    "application surjective",
+    "cardinalité",
+    "théorème de Cantor-Schröder-Bernstein"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation des propriétés des injections et surjections"
+  ],
+  "objects": [
+    "ensembles I et J",
+    "application injective",
+    "application surjective"
+  ],
+  "content_hash": "44f8da11234b82f2f02fb0f225572b3492753a6fd30363d2411fd3caf7bd555e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:54:12.971Z"
+}

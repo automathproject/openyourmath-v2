@@ -1,0 +1,26 @@
+{
+  "uuid": "YEil",
+  "source_path": "llg/mpsi/08/YEil.tex",
+  "summary": "L'exercice demande de démontrer des relations de récurrence entre les cardinaux de deux ensembles de fonctions à valeurs naturelles, l'un avec une somme bornée et l'autre avec une somme fixée, puis d'en déduire des formules explicites pour ces cardinaux.",
+  "concepts": [
+    "combinatoire",
+    "cardinal d'un ensemble",
+    "récurrence",
+    "binôme de Newton",
+    "combinaisons avec répétition",
+    "fonction à valeurs naturelles"
+  ],
+  "methods": [
+    "preuve par récurrence",
+    "preuve combinatoire",
+    "décomposition d'ensemble"
+  ],
+  "objects": [
+    "ensemble de fonctions",
+    "cardinal",
+    "relation de récurrence"
+  ],
+  "content_hash": "aec522f103e620fc3d6baf193afa1be5538df8543a5e672d79666ed1997e261e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:25:20.153Z"
+}

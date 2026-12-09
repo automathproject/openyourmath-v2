@@ -1,0 +1,26 @@
+{
+  "uuid": "C6L7",
+  "source_path": "llg/mpsi/01/C6L7.tex",
+  "summary": "Montrer une inégalité sur le produit de factorielles impaires consécutives pour tout entier naturel n.",
+  "concepts": [
+    "factorielles",
+    "produit de termes",
+    "inégalité",
+    "principe de récurrence",
+    "majoration",
+    "entiers naturels"
+  ],
+  "methods": [
+    "récurrence forte",
+    "calcul de produit",
+    "comparaison terme à terme"
+  ],
+  "objects": [
+    "produit de factorielles",
+    "entier naturel",
+    "inégalité"
+  ],
+  "content_hash": "e3db134734d24216f6122ec687372c08589766dd3b19f716743eb1d563a4a223",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:44:28.240Z"
+}

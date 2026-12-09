@@ -1,0 +1,24 @@
+{
+  "uuid": "PxtW",
+  "source_path": "llg/mpsi/08/PxtW.tex",
+  "summary": "Calculer la somme des cardinaux des intersections de toutes les paires de parties d'un ensemble fini.",
+  "concepts": [
+    "cardinal d'un ensemble",
+    "partie d'un ensemble",
+    "double comptage",
+    "symétrie des intersections",
+    "somme sur les parties"
+  ],
+  "methods": [
+    "comptage par symétrie",
+    "utilisation de la formule du cardinal de l'intersection"
+  ],
+  "objects": [
+    "ensemble fini",
+    "parties d'un ensemble",
+    "intersections de parties"
+  ],
+  "content_hash": "114ef220b0ce47b31a35484f2da6a505b0f0684ad4f97812404899e3169b45fa",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:24:30.373Z"
+}

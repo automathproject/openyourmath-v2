@@ -1,0 +1,28 @@
+{
+  "uuid": "BiGM",
+  "source_path": "llg/mpsi/08/BiGM.tex",
+  "summary": "L'exercice demande de dénombrer les bijections et les applications de l'ensemble {1, ..., n} dans lui-même qui préservent la parité, c'est-à-dire qui envoient les éléments pairs sur des éléments pairs et les éléments impairs sur des éléments impairs.",
+  "concepts": [
+    "bijection",
+    "application",
+    "parité",
+    "cardinal d'un ensemble",
+    "permutation",
+    "fonction injective",
+    "fonction surjective"
+  ],
+  "methods": [
+    "décomposition en cas selon la parité",
+    "utilisation de la factorielle",
+    "combinaison de sous-ensembles"
+  ],
+  "objects": [
+    "ensemble fini",
+    "bijection",
+    "application",
+    "parité"
+  ],
+  "content_hash": "2ed9fa95fb14acf3e4d6f12f9404ae4b6c1597f6affb46147303a1205356f6a8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:23:08.188Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "ydzQ",
+  "source_path": "llg/mpsi/10/ydzQ.tex",
+  "summary": "On étudie les permutations d'un ensemble à n éléments qui commutent avec un n-cycle donné. L'objectif est de montrer que ces permutations sont nécessairement des puissances du n-cycle.",
+  "concepts": [
+    "groupe symétrique",
+    "n-cycle",
+    "commutation",
+    "puissance d'un cycle",
+    "permutation"
+  ],
+  "methods": [
+    "analyse de la structure des cycles",
+    "commutation de permutations",
+    "décomposition en cycles disjoints"
+  ],
+  "objects": [
+    "permutation",
+    "n-cycle",
+    "groupe symétrique"
+  ],
+  "content_hash": "c07ab7cade095bdbfc71dcb07e94c00489948b898ed4d77cf45286e642516488",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:38:15.208Z"
+}

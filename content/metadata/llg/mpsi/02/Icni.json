@@ -1,0 +1,28 @@
+{
+  "uuid": "Icni",
+  "source_path": "llg/mpsi/02/Icni.tex",
+  "summary": "Calculer l'intégrale I = ∫(x/sin x) dx entre π/3 et 2π/3 en utilisant un changement de variable u = x/2 puis t = tan u. La résolution implique aussi le calcul d'une intégrale auxiliaire K.",
+  "concepts": [
+    "changement de variable",
+    "intégration par parties",
+    "fonction arctangente",
+    "fonction logarithme",
+    "intégrale définie",
+    "primitive"
+  ],
+  "methods": [
+    "changement de variable",
+    "intégration par parties",
+    "substitution",
+    "linéarisation de l'intégrande"
+  ],
+  "objects": [
+    "intégrale définie",
+    "fonction rationnelle",
+    "fonction trigonométrique",
+    "fonction logarithmique"
+  ],
+  "content_hash": "cde127fe7afa8319b0fb44b217fdfc26cf43f0adcde12299f3974192764262f8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:17:29.716Z"
+}

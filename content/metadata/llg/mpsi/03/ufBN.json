@@ -1,0 +1,27 @@
+{
+  "uuid": "ufBN",
+  "source_path": "llg/mpsi/03/ufBN.tex",
+  "summary": "Résoudre une équation ensembliste mettant en jeu des intersections et des complémentaires, pour déterminer les parties X d'un ensemble E qui satisfont l'équation donnée.",
+  "concepts": [
+    "algèbre des ensembles",
+    "complémentaire d'un ensemble",
+    "ensemble vide",
+    "inclusion d'ensembles",
+    "lois de De Morgan",
+    "distributivité des opérations ensemblistes"
+  ],
+  "methods": [
+    "manipulation d'équations ensemblistes",
+    "utilisation des lois de De Morgan",
+    "analyse des cas d'inclusion"
+  ],
+  "objects": [
+    "parties d'un ensemble",
+    "intersection d'ensembles",
+    "union d'ensembles",
+    "complémentaire d'un ensemble"
+  ],
+  "content_hash": "45af3c7b514f317f95e1e8962e1e89a92a5af4c904e8767cd72596c693970f6b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:53:21.952Z"
+}

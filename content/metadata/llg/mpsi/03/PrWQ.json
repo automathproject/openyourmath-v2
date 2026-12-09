@@ -1,0 +1,26 @@
+{
+  "uuid": "PrWQ",
+  "source_path": "llg/mpsi/03/PrWQ.tex",
+  "summary": "L'exercice demande de déterminer une relation d'inclusion entre deux ensembles U et V définis par des opérations de réunion et d'intersection sur une famille de parties d'un ensemble E, puis de montrer que cette inclusion peut être stricte. Ensuite, sous une hypothèse supplémentaire d'incompatibilité entre certaines parties, il faut prouver l'égalité des ensembles U et V.",
+  "concepts": [
+    "algèbre des ensembles",
+    "réunion d'ensembles",
+    "intersection d'ensembles",
+    "inclusion d'ensembles",
+    "famille de parties",
+    "propriétés des opérations ensemblistes"
+  ],
+  "methods": [
+    "manipulation d'ensembles",
+    "démonstration par contre-exemple",
+    "utilisation de l'hypothèse d'incompatibilité"
+  ],
+  "objects": [
+    "ensemble E",
+    "famille de parties (A_{i,j})",
+    "ensembles U et V"
+  ],
+  "content_hash": "307dd86152041211c26eaa9340f08f0d224f2487ce26ab5da8406bd8db0648aa",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:47:38.978Z"
+}

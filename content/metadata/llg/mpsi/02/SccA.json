@@ -1,0 +1,25 @@
+{
+  "uuid": "SccA",
+  "source_path": "llg/mpsi/02/SccA.tex",
+  "summary": "Calculer l'intégrale de la fonction xⁿ√(1−x) sur l'intervalle [0,1] pour un entier naturel n.",
+  "concepts": [
+    "intégrale impropre",
+    "intégration par parties",
+    "relation de récurrence",
+    "fonction polynomiale",
+    "fonction racine carrée"
+  ],
+  "methods": [
+    "intégration par parties",
+    "résolution de relation de récurrence",
+    "changement de variable"
+  ],
+  "objects": [
+    "intégrale définie",
+    "fonction de variable réelle",
+    "polynôme"
+  ],
+  "content_hash": "7f54467a81b96cfeb828aa181865bd5bf43dc6fe24f98ecf1276b184764d8d69",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:18:05.364Z"
+}

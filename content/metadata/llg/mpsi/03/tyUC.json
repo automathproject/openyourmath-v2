@@ -1,0 +1,27 @@
+{
+  "uuid": "tyUC",
+  "source_path": "llg/mpsi/03/tyUC.tex",
+  "summary": "L'exercice demande de démontrer qu'il est possible d'énumérer les parties d'un ensemble fini de manière spécifique, en commençant par l'ensemble vide et en terminant par l'ensemble complet, avec chaque transition impliquant l'ajout ou le retrait d'un seul élément.",
+  "concepts": [
+    "ensemble fini",
+    "ensemble des parties",
+    "récurrence",
+    "code de Gray",
+    "relation de voisinage",
+    "graphe hamiltonien"
+  ],
+  "methods": [
+    "récurrence forte",
+    "construction explicite",
+    "induction"
+  ],
+  "objects": [
+    "ensemble fini",
+    "ensemble des parties",
+    "liste ordonnée",
+    "élément de transition"
+  ],
+  "content_hash": "ff02d48573fa55915ea99c0d83e776137c8093d0e6e4114d61b0417c743545a4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:53:01.754Z"
+}

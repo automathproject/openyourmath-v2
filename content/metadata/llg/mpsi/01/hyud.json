@@ -1,0 +1,25 @@
+{
+  "uuid": "hyud",
+  "source_path": "llg/mpsi/01/hyud.tex",
+  "summary": "L'exercice demande d'exprimer une différence Δₙ définie à partir de termes consécutifs de la suite de Fibonacci, puis de prouver que deux termes consécutifs de cette suite sont premiers entre eux.",
+  "concepts": [
+    "suite récurrente",
+    "identité de Cassini",
+    "nombres premiers entre eux",
+    "récurrence forte",
+    "propriété arithmétique"
+  ],
+  "methods": [
+    "récurrence",
+    "calcul explicite",
+    "utilisation d'une identité remarquable"
+  ],
+  "objects": [
+    "suite de Fibonacci",
+    "termes consécutifs",
+    "entiers naturels"
+  ],
+  "content_hash": "32ddf3c4d51238df5d9dae0d0ad5cf017eba8c5e770bcf4acbcb5ef7e230bcbc",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:50:28.337Z"
+}

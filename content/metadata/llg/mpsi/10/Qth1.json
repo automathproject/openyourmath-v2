@@ -1,0 +1,25 @@
+{
+  "uuid": "Qth1",
+  "source_path": "llg/mpsi/10/Qth1.tex",
+  "summary": "L'exercice demande de prouver que la réunion de deux sous-groupes H et K d'un groupe G est elle-même un groupe si et seulement si l'un des sous-groupes est inclus dans l'autre.",
+  "concepts": [
+    "sous-groupe",
+    "inclusion de sous-groupes",
+    "structure de groupe",
+    "réunion d'ensembles",
+    "propriétés algébriques"
+  ],
+  "methods": [
+    "raisonnement par double implication",
+    "vérification des axiomes de groupe",
+    "analyse des inclusions"
+  ],
+  "objects": [
+    "groupe G",
+    "sous-groupes H et K",
+    "réunion H ∪ K"
+  ],
+  "content_hash": "fec0677d22242c4bdee5da889228760db9f96eafddc1cd4112ca6e9b44c38655",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:32:25.590Z"
+}

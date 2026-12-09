@@ -1,0 +1,28 @@
+{
+  "uuid": "xJo1",
+  "source_path": "llg/mpsi/06/xJo1.tex",
+  "summary": "L'exercice demande de prouver que la réunion d'une famille d'intervalles non vides, où chaque intervalle a une intersection non vide avec un intervalle précédent, forme un intervalle. La première question traite le cas fini, la seconde le cas infini, et la troisième questionne la généralisation à l'ensemble des entiers relatifs.",
+  "concepts": [
+    "propriété des intervalles de R",
+    "réunion d'ensembles",
+    "récurrence",
+    "induction",
+    "structure d'ordre sur R",
+    "connexion par arcs"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "raisonnement par induction",
+    "utilisation de la définition d'intervalle",
+    "argument par l'absurde"
+  ],
+  "objects": [
+    "famille d'intervalles",
+    "réunion d'intervalles",
+    "entiers naturels",
+    "entiers relatifs"
+  ],
+  "content_hash": "6d285f2ab6831128ab94f3d1224d5ae8197f1b65c1000013d38586a7b7231429",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:08:24.896Z"
+}

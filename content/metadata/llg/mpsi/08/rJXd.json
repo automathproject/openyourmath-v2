@@ -1,0 +1,26 @@
+{
+  "uuid": "rJXd",
+  "source_path": "llg/mpsi/08/rJXd.tex",
+  "summary": "L'exercice demande de prouver par des arguments combinatoires deux identités impliquant des coefficients binomiaux. La première identité concerne la somme des coefficients binomiaux d'une variable, et la seconde une somme de produits de coefficients binomiaux.",
+  "concepts": [
+    "coefficient binomial",
+    "combinaison",
+    "somme de coefficients binomiaux",
+    "preuve combinatoire",
+    "parties d'un ensemble",
+    "ordre croissant"
+  ],
+  "methods": [
+    "comptage par cas",
+    "choix d'éléments dans un ensemble",
+    "utilisation de la convention des coefficients binomiaux"
+  ],
+  "objects": [
+    "coefficient binomial",
+    "somme de coefficients binomiaux",
+    "partie d'un ensemble"
+  ],
+  "content_hash": "f06f8c831a2fec42ab4444586937275e561b96b303984d3123ca98963cead0dd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:26:14.877Z"
+}

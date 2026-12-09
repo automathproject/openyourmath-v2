@@ -1,0 +1,26 @@
+{
+  "uuid": "SjsF",
+  "source_path": "llg/mpsi/05/SjsF.tex",
+  "summary": "L'exercice demande de prouver que le produit abc est divisible par 60 pour tout triplet pythagoricien (a, b, c) d'entiers naturels.",
+  "concepts": [
+    "triplet pythagoricien",
+    "divisibilité",
+    "congruences",
+    "arithmétique modulaire",
+    "théorème de Fermat",
+    "théorème de Gauss"
+  ],
+  "methods": [
+    "analyse par cas",
+    "utilisation des congruences",
+    "factorisation"
+  ],
+  "objects": [
+    "entiers naturels",
+    "triplet pythagoricien",
+    "produit abc"
+  ],
+  "content_hash": "4bc89d1ebaae232e539aae4d79ec09efce4e2e70cb1305d9a86326f6f5b2587c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:14:04.017Z"
+}

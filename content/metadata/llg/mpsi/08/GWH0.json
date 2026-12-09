@@ -1,0 +1,26 @@
+{
+  "uuid": "GWH0",
+  "source_path": "llg/mpsi/08/GWH0.tex",
+  "summary": "Soit E un ensemble infini et F un sous-ensemble infini dénombrable de E tel que E\\(F\\) est infini. Montrer qu'il existe une bijection entre E et E\\(F\\).",
+  "concepts": [
+    "ensemble infini",
+    "ensemble dénombrable",
+    "bijection",
+    "cardinalité",
+    "théorème de Cantor-Bernstein",
+    "ensemble quotient"
+  ],
+  "methods": [
+    "construction explicite de bijection",
+    "argument de cardinalité",
+    "utilisation de la dénombrabilité"
+  ],
+  "objects": [
+    "ensemble infini E",
+    "sous-ensemble dénombrable F",
+    "ensemble E\\(F\\)"
+  ],
+  "content_hash": "0aea8650a4108958904bb27480ca3fde3d404146b737a03df170ebc4bc65fee0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:45:59.178Z"
+}

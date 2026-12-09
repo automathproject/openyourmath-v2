@@ -1,0 +1,28 @@
+{
+  "uuid": "tC8a",
+  "source_path": "llg/mpsi/10/tC8a.tex",
+  "summary": "L'exercice demande de démontrer le lemme de Cauchy en montrant d'abord qu'une relation d'équivalence sur un ensemble de p-uplets est bien une relation d'équivalence, puis que les classes d'équivalence ont un cardinal 1 ou p, pour enfin conclure sur l'existence d'un élément d'ordre premier dans un groupe.",
+  "concepts": [
+    "relation d'équivalence",
+    "ordre d'un élément",
+    "groupe",
+    "nombre premier",
+    "cardinal d'une classe d'équivalence",
+    "action de groupe",
+    "théorème de Cauchy"
+  ],
+  "methods": [
+    "définition de relation d'équivalence",
+    "analyse des classes d'équivalence",
+    "utilisation de la divisibilité par un nombre premier"
+  ],
+  "objects": [
+    "ensemble de p-uplets",
+    "classes d'équivalence",
+    "élément d'ordre p",
+    "groupe fini"
+  ],
+  "content_hash": "21f9325f64ca14817a9e53f4eecb69d15d1c36d9500b208a864d88534b713681",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:37:03.666Z"
+}

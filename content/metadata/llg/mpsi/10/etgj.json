@@ -1,0 +1,29 @@
+{
+  "uuid": "etgj",
+  "source_path": "llg/mpsi/10/etgj.tex",
+  "summary": "L'exercice demande de démontrer que la relation définie par xRy si et seulement si x⁻¹y ∈ H est une relation d'équivalence et que les classes d'équivalence sont de la forme xH. Il s'agit ensuite de montrer que G/H est un groupe lorsque H est un sous-groupe distingué, et d'établir le premier théorème d'isomorphisme pour les morphismes de groupes.",
+  "concepts": [
+    "relation d'équivalence",
+    "sous-groupe distingué",
+    "groupe quotient",
+    "morphisme de groupes",
+    "noyau d'un morphisme",
+    "premier théorème d'isomorphisme"
+  ],
+  "methods": [
+    "définition de relation d'équivalence",
+    "vérification des propriétés de groupe",
+    "utilisation de la définition de noyau",
+    "construction d'isomorphisme"
+  ],
+  "objects": [
+    "groupe G",
+    "sous-groupe H",
+    "relation d'équivalence R",
+    "groupe quotient G/H",
+    "morphisme de groupes f"
+  ],
+  "content_hash": "16f20599140004861beda7fc0d9b0f1d5969e1f5aa355dcb21c9f010f8cafec6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:34:38.238Z"
+}

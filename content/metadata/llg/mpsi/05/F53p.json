@@ -1,0 +1,27 @@
+{
+  "uuid": "F53p",
+  "source_path": "llg/mpsi/05/F53p.tex",
+  "summary": "Montrer qu'un entier naturel n qui est simultanément un carré parfait et un cube parfait est une puissance sixième d'un entier.",
+  "concepts": [
+    "décomposition en facteurs premiers",
+    "valuation p-adique",
+    "puissances d'entiers",
+    "nombres premiers",
+    "PGCD",
+    "PPCM"
+  ],
+  "methods": [
+    "décomposition en facteurs premiers",
+    "analyse des exposants",
+    "comparaison des valuations"
+  ],
+  "objects": [
+    "entier naturel",
+    "carré parfait",
+    "cube parfait",
+    "puissance sixième"
+  ],
+  "content_hash": "d8118eeacfb04604242cf233da66bff2e8f78df60bc86f7da18eeb853a7261d5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:04.044Z"
+}

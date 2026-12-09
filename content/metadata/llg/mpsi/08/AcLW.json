@@ -1,0 +1,26 @@
+{
+  "uuid": "AcLW",
+  "source_path": "llg/mpsi/08/AcLW.tex",
+  "summary": "Déterminer le nombre de suites strictement croissantes de longueur p composées d'éléments de l'intervalle [1, n].",
+  "concepts": [
+    "combinaison",
+    "suite strictement croissante",
+    "cardinal d'un ensemble",
+    "fonction injective",
+    "principe des tiroirs",
+    "nombre de k-combinations"
+  ],
+  "methods": [
+    "choix successif",
+    "formule des combinaisons",
+    "bijectivité"
+  ],
+  "objects": [
+    "suite numérique",
+    "intervalle discret",
+    "entiers naturels"
+  ],
+  "content_hash": "ac04de87dd2cb456f952bdd603dd4909b276a2d1dc01e664083d33d6ba21cbe5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:22:59.136Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "khVn",
+  "source_path": "llg/mpsi/08/khVn.tex",
+  "summary": "L'exercice demande de montrer que le cardinal des puissances parfaites inférieures ou égales à N, divisé par la racine carrée de N, tend vers 1 lorsque N tend vers l'infini.",
+  "concepts": [
+    "cardinal d'un ensemble",
+    "limite de suite",
+    "croissances comparées",
+    "principe des gendarmes",
+    "encadrement de suite",
+    "puissances parfaites"
+  ],
+  "methods": [
+    "majoration",
+    "minoration",
+    "décomposition d'ensemble",
+    "somme discrète",
+    "passage à la limite"
+  ],
+  "objects": [
+    "ensemble des puissances parfaites",
+    "suite numérique",
+    "cardinal d'intersection",
+    "racine carrée"
+  ],
+  "content_hash": "b2274e47903a20aa2f130d4399f14fac03acc6353a5d08dbe76193df3eeb8127",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:25:58.192Z"
+}

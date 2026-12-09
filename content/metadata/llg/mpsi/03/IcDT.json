@@ -1,0 +1,31 @@
+{
+  "uuid": "IcDT",
+  "source_path": "llg/mpsi/03/IcDT.tex",
+  "summary": "L'exercice demande de démontrer deux propriétés fondamentales en théorie des ensembles : l'inexistence de suites d'ensembles cycliques sous l'axiome de fondation, et la satisfaction des axiomes de Peano par la construction de l'ensemble N à partir de l'axiome de l'infini.",
+  "concepts": [
+    "axiome de fondation",
+    "axiome de l'infini",
+    "axiomes de Peano",
+    "théorie des ensembles",
+    "relation d'appartenance",
+    "principe de récurrence",
+    "intersection d'ensembles",
+    "ensemble clos par successeur"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "construction par intersection",
+    "vérification des axiomes de Peano",
+    "utilisation de la relation d'appartenance"
+  ],
+  "objects": [
+    "suite d'ensembles",
+    "ensemble N",
+    "application successeur",
+    "partie d'un ensemble",
+    "ensemble clos par successeur"
+  ],
+  "content_hash": "20b1e1fd9d2e8d498e68c1cf4058b4a30ac234dbdd4a2d6cedb3413c5cd9e954",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:46:19.056Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "9tzp",
+  "source_path": "llg/mpsi/03/9tzp.tex",
+  "summary": "Soit n un entier naturel non nul et une famille de n+1 parties non vides de {1,...,n}. Montrer qu'il existe deux sous-ensembles disjoints de {1,...,n+1} dont les réunions sont égales.",
+  "concepts": [
+    "principe des tiroirs",
+    "parties d'un ensemble",
+    "réunion d'ensembles",
+    "disjointness",
+    "cardinal d'un ensemble",
+    "inclusion d'ensembles"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation du principe des tiroirs",
+    "analyse des cas"
+  ],
+  "objects": [
+    "parties d'un ensemble",
+    "sous-ensembles disjoints",
+    "réunions d'ensembles"
+  ],
+  "content_hash": "f93c6ff36b703d9e1508a7205e425a8e555797b2fad113810c4ce7136eece918",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:44:05.256Z"
+}

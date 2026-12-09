@@ -1,0 +1,26 @@
+{
+  "uuid": "ki6H",
+  "source_path": "llg/mpsi/08/ki6H.tex",
+  "summary": "Calculer deux sommes doubles sur des indices i et j allant de 1 à n : l'une des minima de i et j, l'autre des maxima de i et j.",
+  "concepts": [
+    "somme double",
+    "minimum de deux entiers",
+    "maximum de deux entiers",
+    "somme de termes symétriques",
+    "symétrie des indices"
+  ],
+  "methods": [
+    "décomposition de la somme double",
+    "symétrisation des indices",
+    "calcul de somme arithmétique"
+  ],
+  "objects": [
+    "somme double",
+    "indices i et j",
+    "minimum de deux entiers",
+    "maximum de deux entiers"
+  ],
+  "content_hash": "9de3c8e057b4e2b02c5d28960278f2537972729bec6e4f6f88cbe0bd4adb2bfb",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:07:11.514Z"
+}

@@ -1,0 +1,23 @@
+{
+  "uuid": "kEhn",
+  "source_path": "llg/mpsi/01/kEhn.tex",
+  "summary": "L'exercice demande d'exprimer la tangente de la somme de deux angles puis de trois angles en fonction des tangentes des angles individuels. Il s'agit ensuite de conjecturer et démontrer une formule générale pour la tangente de la somme de n angles.",
+  "concepts": [
+    "formule d'addition trigonométrique",
+    "tangente d'un angle",
+    "récurrence mathématique",
+    "généralisation de formule"
+  ],
+  "methods": [
+    "développement algébrique",
+    "récurrence",
+    "conjecture par cas particuliers"
+  ],
+  "objects": [
+    "tangente de somme d'angles",
+    "formule de tangente"
+  ],
+  "content_hash": "a677ac4bf422e64c9edcaf7e3072dfe1ebabe5255f1caf5da9d7f5ab3d8bb08b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:01:26.528Z"
+}

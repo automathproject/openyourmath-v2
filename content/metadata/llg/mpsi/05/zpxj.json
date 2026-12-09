@@ -1,0 +1,23 @@
+{
+  "uuid": "zpxj",
+  "source_path": "llg/mpsi/05/zpxj.tex",
+  "summary": "Calculer la somme itérée trois fois des chiffres du nombre N = 4444⁴⁴⁴⁴ en base 10.",
+  "concepts": [
+    "somme des chiffres",
+    "congruences modulo 9",
+    "divisibilité",
+    "numération en base 10",
+    "fonction itérée"
+  ],
+  "methods": [
+    "calcul de congruences",
+    "propriétés de la somme des chiffres"
+  ],
+  "objects": [
+    "nombre entier naturel",
+    "fonction somme des chiffres"
+  ],
+  "content_hash": "1e09b0a1aca0aad5a6db50e4a71b929bdacbbe2d70a20f7fdcb2e79dd6c90839",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:16:04.724Z"
+}

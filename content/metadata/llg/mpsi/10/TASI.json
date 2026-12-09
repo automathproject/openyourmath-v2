@@ -1,0 +1,25 @@
+{
+  "uuid": "TASI",
+  "source_path": "llg/mpsi/10/TASI.tex",
+  "summary": "Dans un groupe fini non commutatif, on tire deux éléments au hasard avec remise. On demande de montrer que la probabilité qu'ils commutent est inférieure à 5/8.",
+  "concepts": [
+    "groupe fini",
+    "commutation",
+    "centre d'un groupe",
+    "probabilité",
+    "loi uniforme discrète"
+  ],
+  "methods": [
+    "calcul de probabilité",
+    "comptage d'éléments",
+    "utilisation du centre"
+  ],
+  "objects": [
+    "éléments d'un groupe",
+    "paire d'éléments",
+    "centre d'un groupe"
+  ],
+  "content_hash": "7606925b03da3449487a78f1fe9e6380c12687dcec5134d7ba85d6f7118e78c2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:33:01.634Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "wjGj",
+  "source_path": "llg/mpsi/08/wjGj.tex",
+  "summary": "L'exercice demande de démontrer la non-dénombrabilité de deux ensembles : l'ensemble des suites binaires et l'ensemble des involutions sur ℕ. Le contexte est purement théorique, sans application concrète.",
+  "concepts": [
+    "ensemble dénombrable",
+    "ensemble non dénombrable",
+    "argument diagonal",
+    "involution",
+    "cardinalité",
+    "bijection"
+  ],
+  "methods": [
+    "argument diagonal de Cantor",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "suites binaires",
+    "involutions de ℕ",
+    "ensemble ℕ"
+  ],
+  "content_hash": "01a92b0a1f8478816831bb404465c672b1a60e259b5364dfca25e29d1b5c5af1",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:53:47.834Z"
+}

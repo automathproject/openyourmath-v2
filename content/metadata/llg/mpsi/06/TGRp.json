@@ -1,0 +1,23 @@
+{
+  "uuid": "TGRp",
+  "source_path": "llg/mpsi/06/TGRp.tex",
+  "summary": "Démontrer l'existence de deux nombres irrationnels a et b tels que leur puissance a^b soit un nombre rationnel.",
+  "concepts": [
+    "nombre irrationnel",
+    "nombre rationnel",
+    "puissance",
+    "existence",
+    "raisonnement par cas"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "construction explicite"
+  ],
+  "objects": [
+    "nombres irrationnels",
+    "puissance de nombres"
+  ],
+  "content_hash": "07dfcc24921444b72e6313a87d03859583e16574cee684dfa4809cb534769bcf",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:06:17.451Z"
+}

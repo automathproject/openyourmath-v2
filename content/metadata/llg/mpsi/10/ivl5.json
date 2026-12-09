@@ -1,0 +1,28 @@
+{
+  "uuid": "ivl5",
+  "source_path": "llg/mpsi/10/ivl5.tex",
+  "summary": "Soit G un groupe et H, K deux sous-groupes de G. On définit les produits HK et KH. L'exercice demande de montrer que si HK = KH alors HK est un sous-groupe de G, puis de démontrer la réciproque.",
+  "concepts": [
+    "sous-groupe",
+    "produit de parties",
+    "structure de groupe",
+    "commutation",
+    "propriété de stabilité",
+    "élément neutre",
+    "inverse"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "manipulation d'éléments",
+    "utilisation de la commutativité"
+  ],
+  "objects": [
+    "groupe",
+    "sous-groupes",
+    "produit HK",
+    "produit KH"
+  ],
+  "content_hash": "c280ad63649b9abfd1ff6642cc2b849d77657092db4c173f087bea3b3e5dc0f9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:35:38.328Z"
+}

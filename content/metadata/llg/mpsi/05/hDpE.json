@@ -1,0 +1,26 @@
+{
+  "uuid": "hDpE",
+  "source_path": "llg/mpsi/05/hDpE.tex",
+  "summary": "Trouver tous les nombres premiers p tels que 3p + 4 soit un carré parfait.",
+  "concepts": [
+    "nombres premiers",
+    "carré parfait",
+    "factorisation",
+    "équation diophantienne",
+    "divisibilité",
+    "congruences"
+  ],
+  "methods": [
+    "factorisation",
+    "analyse des congruences",
+    "résolution d'équation diophantienne"
+  ],
+  "objects": [
+    "nombre premier p",
+    "carré parfait",
+    "équation 3p + 4 = k²"
+  ],
+  "content_hash": "d870f7c4fda733ee2ea2683be4afdca70d898e83281f5155f122b8cd1978be42",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:14:46.362Z"
+}

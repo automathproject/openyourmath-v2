@@ -1,0 +1,27 @@
+{
+  "uuid": "SnmS",
+  "source_path": "llg/mpsi/02/SnmS.tex",
+  "summary": "On considère une fonction positive deux fois dérivable sur ℝ+ vérifiant une inégalité entre sa dérivée seconde et le carré de sa dérivée première. On demande de prouver une minoration exponentielle de cette fonction.",
+  "concepts": [
+    "fonction log-convexe",
+    "dérivée seconde",
+    "inégalité différentielle",
+    "fonction exponentielle",
+    "inégalité de convexité",
+    "dérivabilité"
+  ],
+  "methods": [
+    "utilisation d'une inégalité différentielle",
+    "comparaison de fonctions",
+    "majoration exponentielle"
+  ],
+  "objects": [
+    "fonction deux fois dérivable",
+    "dérivée première",
+    "dérivée seconde",
+    "fonction exponentielle"
+  ],
+  "content_hash": "55e9d2ed300b58c8fe8f16ed01d00232ccee97d5e47d042378b266ea0d4574de",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:27:15.322Z"
+}

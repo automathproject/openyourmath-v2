@@ -1,0 +1,27 @@
+{
+  "uuid": "p9Hr",
+  "source_path": "llg/mpsi/03/p9Hr.tex",
+  "summary": "L'exercice demande de prouver deux inclusions entre des opérations d'intersection et de réunion d'ensembles indexées par des parties de cardinal k, selon la valeur de k par rapport à (n+1)/2.",
+  "concepts": [
+    "lois de De Morgan",
+    "cardinal d'un ensemble",
+    "inclusion d'ensembles",
+    "complémentaire d'un ensemble",
+    "partie d'un ensemble"
+  ],
+  "methods": [
+    "raisonnement par double inclusion",
+    "utilisation de la caractérisation par les éléments",
+    "manipulation des complémentaires"
+  ],
+  "objects": [
+    "ensembles",
+    "parties d'un ensemble",
+    "cardinal d'un ensemble",
+    "intersection d'ensembles",
+    "réunion d'ensembles"
+  ],
+  "content_hash": "15cde9bd2da6afd29578180946c4c6760e39da93a5e2f7d128678f6ce2db6b72",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:51:38.176Z"
+}

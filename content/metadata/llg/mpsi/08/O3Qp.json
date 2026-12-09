@@ -1,0 +1,26 @@
+{
+  "uuid": "O3Qp",
+  "source_path": "llg/mpsi/08/O3Qp.tex",
+  "summary": "L'exercice demande de justifier une relation de récurrence pour le nombre de façons dont une grenouille peut grimper un escalier de n marches en sautant 1 ou 2 marches à chaque bond. Il s'agit ensuite d'exprimer ce nombre à l'aide d'une somme de coefficients binomiaux et de l'interpréter dans le triangle de Pascal.",
+  "concepts": [
+    "suite récurrente",
+    "relation de récurrence",
+    "coefficient binomial",
+    "triangle de Pascal",
+    "dénombrement",
+    "suite de Fibonacci"
+  ],
+  "methods": [
+    "récurrence",
+    "interprétation combinatoire",
+    "somme de coefficients binomiaux"
+  ],
+  "objects": [
+    "suite numérique",
+    "coefficient binomial",
+    "triangle de Pascal"
+  ],
+  "content_hash": "7a618caae243e7b36f45f09f2c6ae371882aa813d68f19ad9d64905a25c9822d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:09:20.559Z"
+}

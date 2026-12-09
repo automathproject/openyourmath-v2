@@ -1,0 +1,27 @@
+{
+  "uuid": "K1ph",
+  "source_path": "llg/mpsi/10/K1ph.tex",
+  "summary": "L'exercice demande de prouver que le cardinal de l'ensemble des sous-groupes du produit de deux groupes finis est égal au produit des cardinaux des ensembles de sous-groupes de chaque groupe, lorsque ces cardinaux sont premiers entre eux.",
+  "concepts": [
+    "sous-groupe",
+    "groupe produit",
+    "cardinal d'un ensemble",
+    "ordres premiers entre eux",
+    "théorème de Lagrange",
+    "structure de groupe"
+  ],
+  "methods": [
+    "utilisation du théorème de Lagrange",
+    "analyse de la structure du groupe produit",
+    "comparaison des cardinaux"
+  ],
+  "objects": [
+    "sous-groupes",
+    "groupes finis",
+    "produit de groupes",
+    "cardinaux"
+  ],
+  "content_hash": "f2d29cccfda04e52cebfc2f17bf664737d18173b49cacbdd43b46821418728ae",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:32:08.721Z"
+}

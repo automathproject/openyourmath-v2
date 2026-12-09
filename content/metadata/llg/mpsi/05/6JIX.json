@@ -1,0 +1,25 @@
+{
+  "uuid": "6JIX",
+  "source_path": "llg/mpsi/05/6JIX.tex",
+  "summary": "Montrer que l'expression n4^(n+1) - (n+1)4^n + 1 est divisible par 9 pour tout entier positif n.",
+  "concepts": [
+    "divisibilité dans Z",
+    "congruences",
+    "récurrence",
+    "arithmétique modulaire",
+    "propriétés des puissances"
+  ],
+  "methods": [
+    "récurrence forte",
+    "calcul de congruences",
+    "simplification d'expressions"
+  ],
+  "objects": [
+    "expression polynomiale en n",
+    "puissance de 4",
+    "entier naturel"
+  ],
+  "content_hash": "18fc8f8369887dd1d2e9501042c563356558cdfed00b33d663ca02fccb6835d2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:00:58.330Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "b4U3",
+  "source_path": "llg/mpsi/09/b4U3.tex",
+  "summary": "Résolution d'un système d'équations à deux inconnues complexes a et b, où la première équation donne le produit et la seconde la somme des inconnues.",
+  "concepts": [
+    "nombres complexes",
+    "équation du second degré",
+    "racines d'un polynôme",
+    "système d'équations linéaires",
+    "conjugaison complexe",
+    "discriminant"
+  ],
+  "methods": [
+    "résolution de système somme-produit",
+    "calcul de discriminant",
+    "factorisation de polynôme"
+  ],
+  "objects": [
+    "équation du second degré à coefficients complexes",
+    "système d'équations non linéaires",
+    "racines complexes"
+  ],
+  "content_hash": "9aedfd76a23326e898616eef63017731a88ea5d40559b6f1fd95cb7ec42e87ba",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:59:18.631Z"
+}

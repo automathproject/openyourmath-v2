@@ -1,0 +1,25 @@
+{
+  "uuid": "YMeT",
+  "source_path": "llg/mpsi/01/YMeT.tex",
+  "summary": "L'exercice demande d'évaluer la validité de trois assertions concernant les propriétés des fonctions croissantes définies sur ℝ. Chaque assertion relie l'ordre des images à l'ordre des antécédents.",
+  "concepts": [
+    "fonction croissante",
+    "fonction strictement croissante",
+    "implication logique",
+    "contre-exemple",
+    "ordre total sur ℝ"
+  ],
+  "methods": [
+    "analyse d'implications",
+    "recherche de contre-exemples",
+    "raisonnement par cas"
+  ],
+  "objects": [
+    "fonction de ℝ dans ℝ",
+    "inégalités",
+    "antécédents"
+  ],
+  "content_hash": "204f4b427272e599bd9fbd0a718183e99c95d097277bd5c0171d6e77d6e38cd5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:48:11.673Z"
+}

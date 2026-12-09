@@ -1,0 +1,29 @@
+{
+  "uuid": "L921",
+  "source_path": "llg/mpsi/04/L921.tex",
+  "summary": "L'exercice demande de prouver que tout entier naturel admet une unique écriture factorielle, c'est-à-dire une décomposition sous la forme d'une somme pondérée de factoriels avec des coefficients bornés.",
+  "concepts": [
+    "écriture factorielle",
+    "division euclidienne",
+    "récurrence forte",
+    "principe du maximum",
+    "unicité de la division euclidienne",
+    "inégalité télescopique"
+  ],
+  "methods": [
+    "récurrence forte",
+    "division euclidienne",
+    "argument combinatoire",
+    "injection",
+    "surjection"
+  ],
+  "objects": [
+    "entier naturel",
+    "factorielle",
+    "somme pondérée",
+    "coefficient borné"
+  ],
+  "content_hash": "38c619b9e366041d5e9f2220e2cb872bb0480ceaba77783ba997ea24f5d076c0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:58.624Z"
+}

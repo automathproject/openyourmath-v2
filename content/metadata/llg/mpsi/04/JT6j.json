@@ -1,0 +1,23 @@
+{
+  "uuid": "JT6j",
+  "source_path": "llg/mpsi/04/JT6j.tex",
+  "summary": "On étudie une suite de nombres réels positifs ou nuls avec une condition de domination entre termes. On demande de prouver que cette suite converge vers 0.",
+  "concepts": [
+    "suite numérique",
+    "convergence",
+    "limite nulle",
+    "suite positive",
+    "majoration"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la condition de domination"
+  ],
+  "objects": [
+    "suite (u_n)",
+    "termes de la suite"
+  ],
+  "content_hash": "430112df6c2947f853b107fa419dfd183a9438cb71fd311ecae8b0496f5348c2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:09:11.155Z"
+}

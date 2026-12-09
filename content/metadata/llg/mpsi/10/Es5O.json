@@ -1,0 +1,27 @@
+{
+  "uuid": "Es5O",
+  "source_path": "llg/mpsi/10/Es5O.tex",
+  "summary": "On considère un groupe fini non abélien G et son centre Z. L'exercice demande de démontrer que le cardinal de Z est inférieur ou égal à la moitié du cardinal de G.",
+  "concepts": [
+    "groupe fini",
+    "groupe abélien",
+    "centre d'un groupe",
+    "théorème de Lagrange",
+    "cardinal d'un ensemble",
+    "sous-groupe"
+  ],
+  "methods": [
+    "utilisation du théorème de Lagrange",
+    "analyse des propriétés du centre",
+    "comparaison des cardinaux"
+  ],
+  "objects": [
+    "groupe fini G",
+    "centre Z de G",
+    "cardinal |G|",
+    "cardinal |Z|"
+  ],
+  "content_hash": "a1156b7a21dbeddeb63b88177b081cf9fd90c53df7aff59cb80d07ba476ba3ea",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:31:51.623Z"
+}

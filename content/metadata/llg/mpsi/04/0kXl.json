@@ -1,0 +1,25 @@
+{
+  "uuid": "0kXl",
+  "source_path": "llg/mpsi/04/0kXl.tex",
+  "summary": "L'exercice demande de démontrer qu'une relation définie sur l'ensemble des parties d'un ensemble E est une relation d'équivalence, puis de déterminer la classe d'équivalence d'un élément donné.",
+  "concepts": [
+    "relation d'équivalence",
+    "ensemble des parties",
+    "intersection d'ensembles",
+    "classe d'équivalence",
+    "propriétés réflexive, symétrique et transitive"
+  ],
+  "methods": [
+    "vérification des propriétés d'une relation",
+    "détermination de la classe d'équivalence"
+  ],
+  "objects": [
+    "ensemble E",
+    "partie A de E",
+    "relation R sur ℘(E)",
+    "élément X de ℘(E)"
+  ],
+  "content_hash": "0601d7d507af77b994de64d57dd81fb6caa6cf2400a51e9fe372f57059f03fe4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:43:08.701Z"
+}

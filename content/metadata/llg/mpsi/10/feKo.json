@@ -1,0 +1,28 @@
+{
+  "uuid": "feKo",
+  "source_path": "llg/mpsi/10/feKo.tex",
+  "summary": "L'exercice demande de démontrer que deux paires de groupes ne sont pas isomorphes : d'une part les groupes multiplicatifs des réels et des complexes, et d'autre part le groupe additif des rationnels et le groupe multiplicatif des rationnels strictement positifs.",
+  "concepts": [
+    "isomorphisme de groupes",
+    "groupe multiplicatif",
+    "groupe additif",
+    "corps des nombres réels",
+    "corps des nombres complexes",
+    "corps des nombres rationnels",
+    "propriété algébrique"
+  ],
+  "methods": [
+    "comparaison des propriétés algébriques",
+    "utilisation de la structure de corps",
+    "analyse des éléments inversibles"
+  ],
+  "objects": [
+    "groupe (ℝ*, ×)",
+    "groupe (ℂ*, ×)",
+    "groupe (ℚ, +)",
+    "groupe (ℚ+*, ×)"
+  ],
+  "content_hash": "6a8b665087870fc9b6a88a61b1534d2a6612c420721801a6a432847e4aa8c2b0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:34:57.173Z"
+}

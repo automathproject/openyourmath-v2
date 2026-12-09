@@ -1,0 +1,24 @@
+{
+  "uuid": "s3If",
+  "source_path": "llg/mpsi/09/s3If.tex",
+  "summary": "L'exercice demande de démontrer que le reste de Taylor d'une fonction de classe C^{n+1} à l'ordre n peut s'exprimer sous forme d'intégrales itérées.",
+  "concepts": [
+    "développement limité",
+    "reste de Taylor",
+    "intégrales itérées",
+    "fonction de classe C^{n+1}",
+    "formule de Taylor"
+  ],
+  "methods": [
+    "intégration itérée",
+    "développement en série de Taylor"
+  ],
+  "objects": [
+    "reste de Taylor",
+    "fonction dérivable",
+    "intégrales multiples"
+  ],
+  "content_hash": "17845aa64e71b3d778c7886453c89c5eeaa6ff7173670870e7780efccd3d205c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:28:01.229Z"
+}

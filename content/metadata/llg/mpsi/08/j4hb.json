@@ -1,0 +1,26 @@
+{
+  "uuid": "j4hb",
+  "source_path": "llg/mpsi/08/j4hb.tex",
+  "summary": "Montrer une inégalité pour tout entier naturel non nul n, en utilisant le développement du binôme de Newton.",
+  "concepts": [
+    "binôme de Newton",
+    "développement binomial",
+    "inégalité",
+    "entier naturel",
+    "factorielle",
+    "majoration"
+  ],
+  "methods": [
+    "développement binomial",
+    "majoration terme à terme",
+    "comparaison de termes"
+  ],
+  "objects": [
+    "expression binomiale",
+    "puissance entière",
+    "factorielles"
+  ],
+  "content_hash": "48cd29cab6296d39d2d6bc851605964fa9f26f556792fc92fc4d547592e0f36a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:25:49.011Z"
+}

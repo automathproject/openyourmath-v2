@@ -1,0 +1,23 @@
+{
+  "uuid": "blvn",
+  "source_path": "llg/mpsi/01/blvn.tex",
+  "summary": "Trouver les nombres complexes u et v vérifiant l'égalité du carré de leur module avec la somme des carrés de leurs parties réelle et imaginaire.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "partie réelle",
+    "partie imaginaire",
+    "nombre complexe"
+  ],
+  "methods": [
+    "identification algébrique",
+    "calcul de module"
+  ],
+  "objects": [
+    "nombre complexe",
+    "partie réelle",
+    "partie imaginaire"
+  ],
+  "content_hash": "e25415ff48bfc40bc715df3ca7bb7c3024929f8b7a4aa345df1f5c97b19eda01",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:59:54.676Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "aMU9",
+  "source_path": "llg/mpsi/03/aMU9.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'une assertion vraie mais non démontrable dans une théorie mathématique non contradictoire contenant la théorie des entiers naturels, en utilisant un raisonnement par l'absurde et des concepts de numérotation des assertions.",
+  "concepts": [
+    "théorème d'incomplétude de Gödel",
+    "théorie mathématique non contradictoire",
+    "numérotation des assertions",
+    "raisonnement par l'absurde",
+    "parties répertoriées de ℕ",
+    "conjugué d'un entier",
+    "assertion vraie mais non démontrable"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "numérotation des assertions",
+    "construction de parties répertoriées"
+  ],
+  "objects": [
+    "théorie mathématique T",
+    "assertions énonçables",
+    "parties répertoriées de ℕ",
+    "entiers naturels"
+  ],
+  "content_hash": "1cc40c06f7f41c48305305cc43dfd5214eaf4730d5d3d88e43a336ea91206c86",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:49:09.662Z"
+}

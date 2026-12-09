@@ -1,0 +1,28 @@
+{
+  "uuid": "sNRS",
+  "source_path": "llg/mpsi/03/sNRS.tex",
+  "summary": "Montrer que deux formules propositionnelles données sont des tautologies en utilisant trois méthodes différentes : tables de vérité, raisonnement par cas, et succession d'équivalences logiques.",
+  "concepts": [
+    "tautologie",
+    "implication logique",
+    "équivalence logique",
+    "table de vérité",
+    "raisonnement par cas",
+    "équivalences logiques",
+    "contraposée"
+  ],
+  "methods": [
+    "construction de tables de vérité",
+    "raisonnement par cas",
+    "succession d'équivalences logiques",
+    "utilisation de la contraposée"
+  ],
+  "objects": [
+    "formules propositionnelles",
+    "implications logiques",
+    "équivalences logiques"
+  ],
+  "content_hash": "8d324de73bf89e0d0aaff30416632f4d4f08e4a90ac15cd6bc036faf68bd5426",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:52:45.250Z"
+}

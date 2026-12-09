@@ -1,0 +1,26 @@
+{
+  "uuid": "4tx1",
+  "source_path": "llg/mpsi/06/4tx1.tex",
+  "summary": "L'exercice demande de prouver qu'on peut retirer un intervalle d'une réunion finie d'intervalles qui forme un intervalle, tout en conservant la propriété d'intervalle. Il explore aussi la généralisation à une famille infinie d'intervalles.",
+  "concepts": [
+    "intervalle de la droite réelle",
+    "réunion d'intervalles",
+    "propriété d'intervalle",
+    "famille finie d'intervalles",
+    "famille infinie d'intervalles",
+    "récurrence"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "analyse des bornes d'intervalles",
+    "construction explicite"
+  ],
+  "objects": [
+    "famille finie d'intervalles",
+    "réunion d'intervalles",
+    "intervalle"
+  ],
+  "content_hash": "e23c18054e5c71627d099072dc8c40a68fe5cee5c679a6f91753b6d505e2dfc6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:03:39.980Z"
+}

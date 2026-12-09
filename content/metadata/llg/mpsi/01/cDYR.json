@@ -1,0 +1,25 @@
+{
+  "uuid": "cDYR",
+  "source_path": "llg/mpsi/01/cDYR.tex",
+  "summary": "On considère deux applications de l'ensemble des entiers naturels dans lui-même, l'une surjective et l'autre injective, avec une inégalité point par point. On demande de prouver la bijectivité de la seconde et d'analyser les propriétés des deux applications.",
+  "concepts": [
+    "application injective",
+    "application surjective",
+    "application bijective",
+    "ensemble des entiers naturels",
+    "inégalité entre fonctions"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "utilisation de la définition d'injectivité",
+    "utilisation de la définition de surjectivité"
+  ],
+  "objects": [
+    "application f",
+    "application g",
+    "ensemble N"
+  ],
+  "content_hash": "eb8d026d398579a00f2e889903446697a907ff4475c37e2d7bddc067d4b5e43f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:41:13.576Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "82yV",
+  "source_path": "llg/mpsi/08/82yV.tex",
+  "summary": "On choisit 19 nombres distincts dans une suite arithmétique de raison 3 allant de 1 à 100. Il faut prouver que deux de ces nombres ont une somme égale à 104.",
+  "concepts": [
+    "principe des tiroirs",
+    "suite arithmétique",
+    "cardinal d'un ensemble",
+    "pigeonhole principle",
+    "propriété des sommes"
+  ],
+  "methods": [
+    "application du principe des tiroirs",
+    "analyse des paires de nombres",
+    "calcul de la somme maximale"
+  ],
+  "objects": [
+    "suite arithmétique",
+    "ensemble de nombres",
+    "somme de deux nombres"
+  ],
+  "content_hash": "8241f6f641f918effa3a22a9bb0f8af681e61d0953e1eef251f76fee1f6050cc",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:22:52.397Z"
+}

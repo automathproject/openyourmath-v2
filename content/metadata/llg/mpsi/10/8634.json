@@ -1,0 +1,26 @@
+{
+  "uuid": "8634",
+  "source_path": "llg/mpsi/10/8634.tex",
+  "summary": "L'exercice demande de déterminer le centre du groupe symétrique pour n=1 et n=2, puis de prouver que pour n≥3, le centre se réduit à l'identité.",
+  "concepts": [
+    "groupe symétrique",
+    "centre d'un groupe",
+    "permutation",
+    "élément central",
+    "commutation",
+    "groupe de permutation"
+  ],
+  "methods": [
+    "analyse des cas particuliers",
+    "construction explicite de permutations",
+    "preuve par contradiction"
+  ],
+  "objects": [
+    "groupe symétrique Sn",
+    "permutation identité",
+    "permutation non triviale"
+  ],
+  "content_hash": "bd7a415a971116967332f4d2b9b267e395185a05b0598099c9e938a7a6e14c70",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:31:00.038Z"
+}

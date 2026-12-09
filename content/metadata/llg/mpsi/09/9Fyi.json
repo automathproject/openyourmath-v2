@@ -1,0 +1,25 @@
+{
+  "uuid": "9Fyi",
+  "source_path": "llg/mpsi/09/9Fyi.tex",
+  "summary": "Résoudre dans l'ensemble des nombres complexes l'équation zⁿ = conjugué de z pour un entier naturel n fixé.",
+  "concepts": [
+    "nombres complexes",
+    "conjugué d'un nombre complexe",
+    "racines n-ième de l'unité",
+    "module d'un nombre complexe",
+    "équation polynomiale"
+  ],
+  "methods": [
+    "factorisation",
+    "utilisation du module",
+    "résolution d'équation polynomiale"
+  ],
+  "objects": [
+    "nombre complexe",
+    "conjugué",
+    "racine n-ième"
+  ],
+  "content_hash": "cf13af5a970725e3802e7f02a1e20aac619e0f13c1100bad8ff3c541315de2a5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:55:12.816Z"
+}

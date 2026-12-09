@@ -1,0 +1,24 @@
+{
+  "uuid": "NJ5a",
+  "source_path": "llg/mpsi/02/NJ5a.tex",
+  "summary": "On considère une fonction continue sur [0,1] dont l'intégrale vaut 1/2. On demande de prouver qu'elle admet un point fixe, c'est-à-dire un point où la fonction prend sa propre abscisse.",
+  "concepts": [
+    "continuité",
+    "théorème des valeurs intermédiaires",
+    "point fixe",
+    "intégrale de fonction continue",
+    "fonction réelle"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonction continue",
+    "point fixe",
+    "intégrale"
+  ],
+  "content_hash": "7e8356a3558f2c38826b7c24d8f4f570f91dfd3f51ebb48a726f5b5aa2b41e52",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:21:16.264Z"
+}

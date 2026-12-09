@@ -1,0 +1,24 @@
+{
+  "uuid": "ZplU",
+  "source_path": "llg/mpsi/06/ZplU.tex",
+  "summary": "Démontrer l'unicité de l'écriture d'un nombre réel sous la forme a + b√2 où a et b sont des entiers relatifs.",
+  "concepts": [
+    "nombre réel",
+    "nombre rationnel",
+    "nombre irrationnel",
+    "racine carrée",
+    "unicité de l'écriture",
+    "entier relatif"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la propriété d'irrationnalité de √2"
+  ],
+  "objects": [
+    "nombre de la forme a + b√2",
+    "entiers relatifs a et b"
+  ],
+  "content_hash": "5304e35e13131daebea37b335bad69cc455abcbc3d8f33c492109f62e98d6053",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:06:39.179Z"
+}

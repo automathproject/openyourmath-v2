@@ -1,0 +1,26 @@
+{
+  "uuid": "y3yF",
+  "source_path": "llg/mpsi/05/y3yF.tex",
+  "summary": "L'exercice demande de calculer le nombre de diviseurs de la factorielle de 10, notée 10!, en utilisant sa décomposition en facteurs premiers.",
+  "concepts": [
+    "décomposition en facteurs premiers",
+    "nombre de diviseurs",
+    "factorielle",
+    "arithmétique dans Z",
+    "nombres premiers",
+    "diviseurs d'un entier"
+  ],
+  "methods": [
+    "décomposition en facteurs premiers",
+    "calcul du nombre de diviseurs à partir des exposants des facteurs premiers"
+  ],
+  "objects": [
+    "factorielle",
+    "nombre entier",
+    "diviseurs",
+    "facteurs premiers"
+  ],
+  "content_hash": "6584e14348272b7bf9aacbc9078c6d2fbdd40795c2d9186d63d9e86b6e5ca3f1",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:15:58.257Z"
+}

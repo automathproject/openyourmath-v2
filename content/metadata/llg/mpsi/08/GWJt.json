@@ -1,0 +1,28 @@
+{
+  "uuid": "GWJt",
+  "source_path": "llg/mpsi/08/GWJt.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'entiers naturels a_n et b_n pour exprimer les puissances de (1+√2) et (1-√2), puis d'étudier la relation entre a_n et b_n via une expression quadratique. Ensuite, il s'agit de montrer une autre forme factorisée de ces puissances.",
+  "concepts": [
+    "binôme de Newton",
+    "racine carrée",
+    "entiers naturels",
+    "développement binomial",
+    "identité remarquable",
+    "conjugué algébrique"
+  ],
+  "methods": [
+    "développement binomial",
+    "identification des coefficients",
+    "manipulation algébrique",
+    "factorisation"
+  ],
+  "objects": [
+    "puissance d'un nombre irrationnel",
+    "expression algébrique",
+    "conjugué",
+    "entiers naturels"
+  ],
+  "content_hash": "9d5ac692e8b407fbcc800911119ccf0ff27f115a1529530cd2a9a8c82ae70526",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:23:50.640Z"
+}

@@ -1,0 +1,23 @@
+{
+  "uuid": "nM0C",
+  "source_path": "llg/mpsi/07/nM0C.tex",
+  "summary": "Dans un monoïde, on considère deux éléments qui commutent dont l'un n'est pas inversible. On demande de montrer que leur produit n'est pas inversible.",
+  "concepts": [
+    "monoïde",
+    "élément inversible",
+    "commutativité",
+    "inversibilité",
+    "produit d'éléments"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la définition d'élément inversible"
+  ],
+  "objects": [
+    "élément non inversible",
+    "produit d'éléments"
+  ],
+  "content_hash": "175bb11c19ea19f3705a29f3858d882356d0c37be1aab0551c07b0a3851c9b1e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:36:13.463Z"
+}

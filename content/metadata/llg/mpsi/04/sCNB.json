@@ -1,0 +1,26 @@
+{
+  "uuid": "sCNB",
+  "source_path": "llg/mpsi/04/sCNB.tex",
+  "summary": "L'exercice demande d'analyser une relation binaire R définie sur l'ensemble des suites réelles pour déterminer si R est une relation d'ordre ou une relation d'équivalence. Il s'agit ensuite de caractériser les suites u qui sont en relation avec une suite constante c.",
+  "concepts": [
+    "relation binaire",
+    "relation d'ordre",
+    "relation d'équivalence",
+    "suite réelle",
+    "logique des prédicats",
+    "propriétés des relations"
+  ],
+  "methods": [
+    "analyse des propriétés relationnelles",
+    "vérification des axiomes de relation d'ordre",
+    "vérification des axiomes de relation d'équivalence"
+  ],
+  "objects": [
+    "suites réelles",
+    "relation binaire R",
+    "suite constante"
+  ],
+  "content_hash": "d5a181ca00803208116212f6ef6df50c54a36c10d0a37af38b1b26fdb3c152e1",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:52:27.088Z"
+}

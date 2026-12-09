@@ -1,0 +1,27 @@
+{
+  "uuid": "C7l7",
+  "source_path": "llg/mpsi/04/C7l7.tex",
+  "summary": "Trouver toutes les fonctions strictement croissantes de ℕ dans ℕ qui vérifient la condition multiplicative f(pq) = f(p)f(q) pour tout p, q ∈ ℕ, avec la contrainte f(2) = 2.",
+  "concepts": [
+    "équation fonctionnelle",
+    "fonction strictement croissante",
+    "fonction multiplicative",
+    "récurrence",
+    "induction mathématique",
+    "propriété multiplicative"
+  ],
+  "methods": [
+    "récurrence",
+    "induction",
+    "analyse des cas",
+    "vérification des propriétés"
+  ],
+  "objects": [
+    "fonction de ℕ dans ℕ",
+    "application multiplicative",
+    "condition initiale f(2) = 2"
+  ],
+  "content_hash": "15c19702eabe0adc11accd6cc89bd28f4918940ef999b19fa4ad0f3a4897a07e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:44:36.971Z"
+}

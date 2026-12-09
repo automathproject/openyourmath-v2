@@ -1,0 +1,28 @@
+{
+  "uuid": "YVKP",
+  "source_path": "llg/mpsi/03/YVKP.tex",
+  "summary": "L'exercice demande de démontrer que la barre de Sheffer peut être interprétée comme un connecteur logique d'incompatibilité entre deux propositions, puis d'exprimer les connecteurs logiques standards (négation, conjonction, disjonction, implication) uniquement à l'aide de la barre de Sheffer.",
+  "concepts": [
+    "connecteur logique",
+    "négation",
+    "conjonction",
+    "disjonction",
+    "implication",
+    "lois de Morgan",
+    "équivalence logique",
+    "incompatibilité logique"
+  ],
+  "methods": [
+    "définition par équivalence logique",
+    "application des lois de Morgan",
+    "expression de connecteurs à partir d'un connecteur primitif"
+  ],
+  "objects": [
+    "formule propositionnelle",
+    "barre de Sheffer",
+    "connecteurs logiques"
+  ],
+  "content_hash": "44ce91cb0252c6937fa7be5447398b760df5b15eb79d08f8d4d0386625803ca9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:48:30.226Z"
+}

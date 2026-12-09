@@ -1,0 +1,26 @@
+{
+  "uuid": "FjVA",
+  "source_path": "llg/mpsi/06/FjVA.tex",
+  "summary": "Démontrer que pour tout entier naturel n, il existe deux entiers naturels aₙ et bₙ tels que (1 + √5)ⁿ s'exprime sous la forme aₙ + bₙ√5.",
+  "concepts": [
+    "binôme de Newton",
+    "racine carrée",
+    "récurrence",
+    "expression algébrique",
+    "entiers naturels",
+    "développement binomial"
+  ],
+  "methods": [
+    "récurrence forte",
+    "développement binomial",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "puissance d'un nombre irrationnel",
+    "expression linéaire en √5",
+    "suite définie par récurrence"
+  ],
+  "content_hash": "c2d865d77e864efb0498a7681e0fcc53e2579c75aed816afe5f92d417b359a30",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:23:31.263Z"
+}

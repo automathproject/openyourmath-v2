@@ -1,0 +1,24 @@
+{
+  "uuid": "8qzy",
+  "source_path": "llg/mpsi/02/8qzy.tex",
+  "summary": "Trouver toutes les fonctions continues définies sur un intervalle [a, b] dont l'intégrale est égale à la longueur de l'intervalle multipliée par le maximum de la valeur absolue de la fonction.",
+  "concepts": [
+    "fonction continue",
+    "intégrale d'une fonction",
+    "maximum d'une fonction",
+    "valeur absolue",
+    "intervalle de définition"
+  ],
+  "methods": [
+    "analyse des propriétés des fonctions continues",
+    "comparaison des intégrales"
+  ],
+  "objects": [
+    "fonction continue",
+    "intervalle [a, b]",
+    "valeur absolue de la fonction"
+  ],
+  "content_hash": "6617dbdcabbb3d3d0b9adbecf4d98d4c418e4cc87383b81bd69e282054dcebfc",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:16:43.135Z"
+}

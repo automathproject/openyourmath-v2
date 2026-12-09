@@ -1,0 +1,25 @@
+{
+  "uuid": "HQg7",
+  "source_path": "llg/mpsi/08/HQg7.tex",
+  "summary": "L'exercice demande de majorer le cardinal d'une partie A de {1, ..., n} telle que pour tout triplet (x,y,z) de A^3, la somme x+y n'est pas égale à z. On cherche aussi à vérifier si cette majoration est optimale.",
+  "concepts": [
+    "majoration de cardinal",
+    "ensemble sans somme interne",
+    "optimalité d'une borne",
+    "principe des tiroirs",
+    "inégalité arithmétique"
+  ],
+  "methods": [
+    "construction explicite d'un ensemble",
+    "preuve par contradiction",
+    "utilisation de la borne supérieure"
+  ],
+  "objects": [
+    "partie d'un ensemble fini",
+    "cardinal d'un ensemble",
+    "ensemble des nombres impairs"
+  ],
+  "content_hash": "60c0940f3c4d7821c71c7a4e8cc47cd3aad0cd004a4cb5bd72c1563fd9ccbd55",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:23:59.683Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "0rYu",
+  "source_path": "llg/mpsi/10/0rYu.tex",
+  "summary": "L'exercice demande de démontrer une loi modulaire pour les sous-groupes dans un groupe abélien. Il s'agit de montrer que si un sous-groupe A est inclus dans un sous-groupe C, alors la somme de A avec l'intersection de B et C est égale à l'intersection de la somme de A et B avec C.",
+  "concepts": [
+    "groupe abélien",
+    "sous-groupe",
+    "inclusion de sous-groupes",
+    "somme de sous-groupes",
+    "intersection de sous-groupes",
+    "loi modulaire"
+  ],
+  "methods": [
+    "manipulation d'inclusions",
+    "utilisation des propriétés de la somme et de l'intersection",
+    "démonstration directe"
+  ],
+  "objects": [
+    "sous-groupes A, B, C",
+    "groupe abélien (G,+)"
+  ],
+  "content_hash": "3bd819d69e6dd2b446e423db53f530d6c1b078b5c441519909f6bd1458e390ac",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:30:13.958Z"
+}

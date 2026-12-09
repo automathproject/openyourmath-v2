@@ -1,0 +1,25 @@
+{
+  "uuid": "zGaD",
+  "source_path": "llg/mpsi/01/zGaD.tex",
+  "summary": "L'exercice demande de déterminer l'ensemble des nombres complexes z pour lesquels la quantité z²/(z + i) est imaginaire pur. Il s'agit ensuite de résoudre une équation du second degré en z et de montrer que ses solutions appartiennent à l'ensemble A.",
+  "concepts": [
+    "nombre complexe",
+    "partie imaginaire",
+    "imaginaire pur",
+    "équation du second degré",
+    "lieu géométrique"
+  ],
+  "methods": [
+    "résolution d'équation du second degré",
+    "analyse de la partie imaginaire",
+    "identification de conditions sur les coefficients"
+  ],
+  "objects": [
+    "nombre complexe z",
+    "expression rationnelle en z",
+    "équation quadratique"
+  ],
+  "content_hash": "cead84fa309092e189970e869e59a5f8c607799aebd29c2ae8b0c610420a864b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:03:02.509Z"
+}

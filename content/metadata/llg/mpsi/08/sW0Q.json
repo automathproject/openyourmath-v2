@@ -1,0 +1,27 @@
+{
+  "uuid": "sW0Q",
+  "source_path": "llg/mpsi/08/sW0Q.tex",
+  "summary": "L'exercice demande de dénombrer les dispositions de 2n personnes (n hommes et n femmes formant n couples) autour d'une table ronde, avec des contraintes spécifiques : alternance des sexes et non-séparation des couples.",
+  "concepts": [
+    "permutation circulaire",
+    "arrangement",
+    "combinaison",
+    "principe de dénombrement",
+    "alternance",
+    "restriction"
+  ],
+  "methods": [
+    "calcul de factorielle",
+    "formule de dénombrement",
+    "application de contraintes"
+  ],
+  "objects": [
+    "table ronde",
+    "couples",
+    "hommes",
+    "femmes"
+  ],
+  "content_hash": "2e2c8490ca310b1621c0d0cea0978a147d98d91a6ba8be398e767da784d92164",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:26:22.539Z"
+}

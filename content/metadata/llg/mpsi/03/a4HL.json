@@ -1,0 +1,25 @@
+{
+  "uuid": "a4HL",
+  "source_path": "llg/mpsi/03/a4HL.tex",
+  "summary": "L'exercice demande de démontrer que si un ensemble de parties d'un ensemble X est un anneau, alors il est stable par réunion et intersection finies. On utilise la définition d'un anneau d'ensembles.",
+  "concepts": [
+    "anneau d'ensembles",
+    "réunion d'ensembles",
+    "intersection d'ensembles",
+    "récurrence",
+    "inclusion d'ensembles",
+    "parties d'un ensemble"
+  ],
+  "methods": [
+    "récurrence",
+    "utilisation de la définition d'anneau"
+  ],
+  "objects": [
+    "ensemble X",
+    "famille d'ensembles (A_i)",
+    "anneau de parties"
+  ],
+  "content_hash": "b83f50022e60b90da31e8a309e85dbd185ed86d8c4073193a9d843124c07ec6d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:48:57.354Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "0vAW",
+  "source_path": "llg/mpsi/08/0vAW.tex",
+  "summary": "Montrer que pour des entiers a et b et un nombre premier p, le développement du binôme (a + b)ᵖ est congru à aᵖ + bᵖ modulo p.",
+  "concepts": [
+    "binôme de Newton",
+    "nombre premier",
+    "congruence",
+    "développement binomial",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "développement binomial",
+    "utilisation des propriétés des nombres premiers",
+    "simplification modulaire"
+  ],
+  "objects": [
+    "entiers",
+    "nombre premier",
+    "binôme",
+    "puissance"
+  ],
+  "content_hash": "c4ce6df6fc0db350eaf226f5143cee64f9a81a84239331ccf69002e9fd223db0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:22:16.467Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "7Aut",
+  "source_path": "llg/mpsi/01/7Aut.tex",
+  "summary": "L'exercice demande de démontrer que toute application strictement monotone de ℝ dans ℝ est injective, puis de fournir un contre-exemple d'application injective mais non strictement monotone.",
+  "concepts": [
+    "application strictement monotone",
+    "injectivité",
+    "fonction injective",
+    "contre-exemple",
+    "monotonie"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "définition d'injectivité",
+    "analyse de la monotonie"
+  ],
+  "objects": [
+    "application de ℝ dans ℝ",
+    "fonction injective",
+    "fonction non strictement monotone"
+  ],
+  "content_hash": "4def86a86b1d94655b7a8a34ed967735572a3cccd204f3ac74a2c69c18d79d83",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:39:13.020Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "sw82",
+  "source_path": "llg/mpsi/04/sw82.tex",
+  "summary": "L'exercice demande de prouver qu'une fonction continue définie sur un segment de ℝ atteint sa valeur λ en l'infimum des points de I où f(z) = λ.",
+  "concepts": [
+    "continuité",
+    "segment de ℝ",
+    "borne inférieure",
+    "antécédent",
+    "fonction continue"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation des propriétés de la continuité"
+  ],
+  "objects": [
+    "fonction continue",
+    "segment de ℝ",
+    "valeur λ"
+  ],
+  "content_hash": "fa4b13c34f38ab9ed8c090ae3ecd1a87d2bac4aa8ccf8e45e98ffc00298853ef",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:22:09.337Z"
+}

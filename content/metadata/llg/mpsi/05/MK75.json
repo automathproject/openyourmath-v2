@@ -1,0 +1,26 @@
+{
+  "uuid": "MK75",
+  "source_path": "llg/mpsi/05/MK75.tex",
+  "summary": "L'exercice demande de prouver qu'il existe une infinité de nombres premiers de la forme 4k-1, où k est un entier naturel non nul.",
+  "concepts": [
+    "nombres premiers",
+    "infinité des nombres premiers",
+    "congruences modulo 4",
+    "divisibilité",
+    "théorème d'Euclide",
+    "principe de contradiction"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "construction explicite",
+    "utilisation des congruences"
+  ],
+  "objects": [
+    "ensemble des nombres premiers de la forme 4k-1",
+    "entiers naturels",
+    "produit de nombres premiers"
+  ],
+  "content_hash": "f69d4c00ba4cdf3482f963da8985000cffa65af317f2778f66ec52071ae1b106",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:13:05.689Z"
+}

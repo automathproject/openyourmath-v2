@@ -1,0 +1,26 @@
+{
+  "uuid": "131s",
+  "source_path": "llg/mpsi/06/131s.tex",
+  "summary": "On considère un ensemble A défini comme les parties entières de nx pour x dans l'intervalle ]0,2[ et n entier naturel. L'exercice demande de prouver que A contient une infinité de puissances de 2.",
+  "concepts": [
+    "partie entière",
+    "densité des nombres",
+    "puissances de 2",
+    "ensemble infini",
+    "propriétés des nombres réels"
+  ],
+  "methods": [
+    "argument par l'absurde",
+    "utilisation de la densité des nombres rationnels",
+    "analyse de la croissance exponentielle"
+  ],
+  "objects": [
+    "ensemble A",
+    "nombre réel x",
+    "entier naturel n",
+    "puissances de 2"
+  ],
+  "content_hash": "f0f00a25750065b985a909b97a56e256a6db52dbe22930bcd21845480d0997cd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:03:30.271Z"
+}

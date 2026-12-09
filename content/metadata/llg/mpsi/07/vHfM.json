@@ -1,0 +1,27 @@
+{
+  "uuid": "vHfM",
+  "source_path": "llg/mpsi/07/vHfM.tex",
+  "summary": "L'exercice demande de démontrer deux propriétés sur les éléments idempotents d'un magma. D'abord, sous des hypothèses de régularité et de distributivité, que tout élément est idempotent. Ensuite, sous des hypothèses de régularité et d'associativité, que le magma possède au plus un élément idempotent.",
+  "concepts": [
+    "magma",
+    "élément idempotent",
+    "élément régulier",
+    "opération associative",
+    "opération distributive",
+    "structure algébrique"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation des propriétés de régularité",
+    "application de l'associativité",
+    "application de la distributivité"
+  ],
+  "objects": [
+    "magma",
+    "élément idempotent",
+    "opération binaire"
+  ],
+  "content_hash": "598f3a80b7ce2e986bc13fc63bc5806f7977b4ee941429f065a9643e4f2d0619",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:37:20.960Z"
+}

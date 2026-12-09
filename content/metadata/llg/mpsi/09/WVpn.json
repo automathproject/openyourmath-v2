@@ -1,0 +1,25 @@
+{
+  "uuid": "WVpn",
+  "source_path": "llg/mpsi/09/WVpn.tex",
+  "summary": "Calcul des sommes trigonométriques C_n et S_n de termes cos(ka)/cosᵏ a et sin(ka)/cosᵏ a pour k allant de 0 à n, avec a réel non nul modulo π.",
+  "concepts": [
+    "somme géométrique",
+    "exponentielle complexe",
+    "formules d'Euler",
+    "trigonométrie",
+    "somme de termes complexes"
+  ],
+  "methods": [
+    "factorisation",
+    "somme de séries finies",
+    "utilisation des exponentielles complexes"
+  ],
+  "objects": [
+    "somme trigonométrique",
+    "termes cos(ka)/cosᵏ a",
+    "termes sin(ka)/cosᵏ a"
+  ],
+  "content_hash": "bb3ad2244ec8cb55a7cca6631c8eb3062a5b85add7d3f96387dc534f8c8c3489",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:57:48.473Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "QiJL",
+  "source_path": "llg/mpsi/06/QiJL.tex",
+  "summary": "On considère une fonction périodique de période T>0 admettant une limite finie ℓ en +∞. On demande de prouver que cette fonction est constante.",
+  "concepts": [
+    "périodicité",
+    "limite de fonction",
+    "fonction constante",
+    "continuité",
+    "propriété de la limite"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la périodicité",
+    "passage à la limite"
+  ],
+  "objects": [
+    "fonction périodique",
+    "limite finie",
+    "période T"
+  ],
+  "content_hash": "c947aa788e50967de0afda5d1619864e9ccaaf246634c28e099d2ee2977221f9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:21:23.399Z"
+}

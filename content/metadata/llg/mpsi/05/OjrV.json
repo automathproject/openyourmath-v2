@@ -1,0 +1,25 @@
+{
+  "uuid": "OjrV",
+  "source_path": "llg/mpsi/05/OjrV.tex",
+  "summary": "Trouver un code secret à quatre chiffres distincts et non nuls, connaissant que la somme de tous les nombres formés par deux de ces chiffres (dans les deux ordres) multipliée par 7 donne le code.",
+  "concepts": [
+    "divisibilité",
+    "permutation",
+    "combinaison",
+    "arithmétique modulaire",
+    "somme de nombres"
+  ],
+  "methods": [
+    "énumération systématique",
+    "calcul de combinaisons",
+    "vérification de conditions"
+  ],
+  "objects": [
+    "nombre à quatre chiffres",
+    "somme de permutations",
+    "code secret"
+  ],
+  "content_hash": "21569371427a4065c2fb0d5c111384f759db267719121b688e98474b6f451fa8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:13:17.951Z"
+}

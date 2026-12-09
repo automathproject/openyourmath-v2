@@ -1,0 +1,25 @@
+{
+  "uuid": "kti5",
+  "source_path": "llg/mpsi/08/kti5.tex",
+  "summary": "L'exercice demande de déterminer le nombre de façons de paver un rectangle de dimensions n × 2 avec des dominos de dimensions 1 × 2, en utilisant une approche par suites récurrentes.",
+  "concepts": [
+    "suite récurrente linéaire",
+    "relation de récurrence",
+    "problème de pavage",
+    "nombre de configurations",
+    "théorème de Fibonacci"
+  ],
+  "methods": [
+    "résolution de relation de récurrence",
+    "initialisation des conditions",
+    "calcul explicite"
+  ],
+  "objects": [
+    "suite numérique",
+    "rectangle n × 2",
+    "dominos 1 × 2"
+  ],
+  "content_hash": "288260225f19ab9249e029334a7b08b3c9c5610c17d15fe31989b7c5aba1548c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:09:41.850Z"
+}

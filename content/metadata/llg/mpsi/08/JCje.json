@@ -1,0 +1,25 @@
+{
+  "uuid": "JCje",
+  "source_path": "llg/mpsi/08/JCje.tex",
+  "summary": "Calculer une somme alternée de termes de la forme (−1) à la puissance de la partie entière de la racine carrée de k, puis établir une majoration de cette somme.",
+  "concepts": [
+    "partie entière",
+    "somme alternée",
+    "majoration",
+    "inégalité triangulaire",
+    "propriété des entiers naturels"
+  ],
+  "methods": [
+    "découpage en intervalles",
+    "calcul de somme finie",
+    "estimation de reste"
+  ],
+  "objects": [
+    "somme de termes alternés",
+    "partie entière de racine carrée",
+    "entiers naturels"
+  ],
+  "content_hash": "fd21ee4be945d875968b7ef5e197a3abb8bbf8db74dac00c1ca7876d35fbad78",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:05:01.723Z"
+}

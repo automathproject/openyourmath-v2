@@ -1,0 +1,26 @@
+{
+  "uuid": "IMWu",
+  "source_path": "llg/mpsi/07/IMWu.tex",
+  "summary": "L'exercice demande de démontrer l'équivalence entre l'idempotence d'une application et l'inclusion de son image dans l'ensemble de ses points fixes.",
+  "concepts": [
+    "application",
+    "point fixe",
+    "idempotence",
+    "composition d'applications",
+    "inclusion d'ensembles",
+    "image d'une application"
+  ],
+  "methods": [
+    "raisonnement par double implication",
+    "utilisation de la définition de point fixe",
+    "analyse de la composition d'applications"
+  ],
+  "objects": [
+    "application",
+    "ensemble des points fixes",
+    "image d'une application"
+  ],
+  "content_hash": "e695d640935451eec0f226b8a9a1fd59bbe6348262f56c47da1e8bfdeee92e77",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:40:09.305Z"
+}

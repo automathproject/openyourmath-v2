@@ -1,0 +1,28 @@
+{
+  "uuid": "KRrC",
+  "source_path": "llg/mpsi/08/KRrC.tex",
+  "summary": "L'exercice demande de déterminer le cardinal de l'intersection de plusieurs ensembles de diviseurs de n, puis d'en déduire la formule de l'indicatrice d'Euler en utilisant le crible.",
+  "concepts": [
+    "indicatrice d'Euler",
+    "diviseurs",
+    "cardinal d'un ensemble",
+    "nombres premiers entre eux",
+    "crible d'Ératosthène",
+    "arithmétique dans Z",
+    "produit de nombres premiers"
+  ],
+  "methods": [
+    "décomposition en facteurs premiers",
+    "principe d'inclusion-exclusion",
+    "utilisation de la fonction indicatrice"
+  ],
+  "objects": [
+    "ensemble de diviseurs",
+    "nombres premiers",
+    "indicatrice d'Euler",
+    "intersection d'ensembles"
+  ],
+  "content_hash": "23ae907b75c199c06341b1b496509beb617969a5fab1f4dd56d7fb3f90351f65",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:49.917Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "Ztv8",
+  "source_path": "llg/mpsi/09/Ztv8.tex",
+  "summary": "L'exercice demande de prouver une relation entre la somme des valeurs d'un polynôme complexe sur les racines de l'unité et son degré, puis d'en déduire une inégalité sur la borne supérieure du module de ce polynôme sur le cercle unité.",
+  "concepts": [
+    "racines de l'unité",
+    "polynôme complexe",
+    "module d'un nombre complexe",
+    "borne supérieure",
+    "somme de valeurs d'un polynôme"
+  ],
+  "methods": [
+    "utilisation des propriétés des racines de l'unité",
+    "calcul de somme de valeurs de polynôme",
+    "estimation de borne supérieure"
+  ],
+  "objects": [
+    "polynôme complexe",
+    "racines de l'unité",
+    "nombre complexe z de module 1"
+  ],
+  "content_hash": "4a524589acffe0117f13b9bcb7082692b006917ad830638a51618043f8ae6d79",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:58:51.293Z"
+}

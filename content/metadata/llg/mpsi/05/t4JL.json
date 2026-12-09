@@ -1,0 +1,22 @@
+{
+  "uuid": "t4JL",
+  "source_path": "llg/mpsi/05/t4JL.tex",
+  "summary": "Trouver tous les entiers relatifs x pour lesquels x-1 est un diviseur de x+3.",
+  "concepts": [
+    "divisibilité dans Z",
+    "division euclidienne",
+    "entiers relatifs",
+    "diviseurs"
+  ],
+  "methods": [
+    "division euclidienne",
+    "résolution d'équation diophantienne"
+  ],
+  "objects": [
+    "entiers relatifs",
+    "diviseurs"
+  ],
+  "content_hash": "d83be3cbff884f30a78c36b5be17f13765a22e651e67e5e0da91006a8aa9cda4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:15:30.011Z"
+}

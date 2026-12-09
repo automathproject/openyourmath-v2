@@ -1,0 +1,25 @@
+{
+  "uuid": "cYVD",
+  "source_path": "llg/mpsi/10/cYVD.tex",
+  "summary": "Montrer que le groupe symétrique Sn est engendré par les transpositions de la forme (1 k) pour k allant de 2 à n.",
+  "concepts": [
+    "groupe symétrique",
+    "transposition",
+    "générateur de groupe",
+    "permutation",
+    "groupe engendré"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "utilisation des relations de Coxeter",
+    "décomposition en transpositions"
+  ],
+  "objects": [
+    "groupe de permutations",
+    "transpositions (1 k)",
+    "éléments du groupe symétrique"
+  ],
+  "content_hash": "b734a8eab3aa60d8db1236e3048cbbbea58c5778cf66b1a37c094a1704a8dd51",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:34:07.069Z"
+}

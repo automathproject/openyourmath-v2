@@ -1,0 +1,25 @@
+{
+  "uuid": "BURz",
+  "source_path": "llg/mpsi/05/BURz.tex",
+  "summary": "On considère deux entiers naturels non nuls a et b tels que pour tout entier naturel k, la puissance ak divise la puissance b^{k+1}. On demande de prouver que a divise b.",
+  "concepts": [
+    "divisibilité dans Z",
+    "valuation p-adique",
+    "factorisation en nombres premiers",
+    "puissances d'entiers",
+    "théorème fondamental de l'arithmétique"
+  ],
+  "methods": [
+    "factorisation",
+    "analyse des valuations p-adiques",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "entiers naturels",
+    "puissances d'entiers",
+    "diviseurs"
+  ],
+  "content_hash": "cd4d053b45ebfe9b1927cd25b0164cd4cb0546d88261115b40aff790603c4454",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:11:58.179Z"
+}

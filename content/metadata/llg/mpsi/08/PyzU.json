@@ -1,0 +1,27 @@
+{
+  "uuid": "PyzU",
+  "source_path": "llg/mpsi/08/PyzU.tex",
+  "summary": "L'exercice demande de calculer le nombre de mains de 13 cartes possibles dans un jeu de 52 cartes, sous différentes contraintes concernant la présence de rois et la répartition par couleur.",
+  "concepts": [
+    "combinaisons",
+    "cardinal d'un ensemble",
+    "principe de dénombrement",
+    "lois de composition",
+    "partitions d'un ensemble"
+  ],
+  "methods": [
+    "formule des combinaisons",
+    "calcul de coefficients binomiaux",
+    "décomposition en cas d'alternative",
+    "principe d'inclusion-exclusion"
+  ],
+  "objects": [
+    "ensemble de cartes",
+    "mains de cartes",
+    "rois",
+    "couleurs"
+  ],
+  "content_hash": "5117cd4eee198f350ad892d6e9864393bf2451a901d874ba7746fa6d3168aaff",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:24:38.399Z"
+}

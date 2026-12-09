@@ -1,0 +1,25 @@
+{
+  "uuid": "V7FQ",
+  "source_path": "llg/mpsi/07/V7FQ.tex",
+  "summary": "On considère une application définie sur l'ensemble des parties d'un ensemble E, qui associe à chaque partie X de E le couple (X ∪ A, X ∪ B). On demande de montrer que cette application n'est pas surjective et de déterminer une condition nécessaire et suffisante pour qu'elle soit injective.",
+  "concepts": [
+    "ensemble des parties",
+    "application",
+    "surjectivité",
+    "injectivité",
+    "condition nécessaire et suffisante",
+    "union d'ensembles"
+  ],
+  "methods": [
+    "analyse de la surjectivité",
+    "détermination de conditions nécessaires et suffisantes"
+  ],
+  "objects": [
+    "application f",
+    "ensemble E",
+    "parties A et B de E"
+  ],
+  "content_hash": "f01dcdabe9442ac9eee5ee2fab513d126d2f3c543e91d7bca2c52cd6d23dcc6e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:40:32.439Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "ExbY",
+  "source_path": "llg/mpsi/01/ExbY.tex",
+  "summary": "L'exercice demande de majorer une somme de réels strictement positifs sous une condition sur les produits de deux termes de la somme. La condition impose que le produit de deux termes dépende exponentiellement de leur distance en indice.",
+  "concepts": [
+    "inégalité",
+    "somme finie",
+    "condition de décroissance exponentielle",
+    "majoration",
+    "somme géométrique",
+    "récurrence"
+  ],
+  "methods": [
+    "majoration terme à terme",
+    "utilisation de la formule de la somme géométrique"
+  ],
+  "objects": [
+    "somme de réels strictement positifs",
+    "condition sur les produits de termes"
+  ],
+  "content_hash": "a485e80968e1ef5d7284a73e9c9f64286ef3722f45f48177616ed9f0e59851d7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:04:09.992Z"
+}

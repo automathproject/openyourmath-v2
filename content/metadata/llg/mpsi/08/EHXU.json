@@ -1,0 +1,28 @@
+{
+  "uuid": "EHXU",
+  "source_path": "llg/mpsi/08/EHXU.tex",
+  "summary": "Simplifier une expression impliquant la moyenne de cosinus de sommes signées de nombres réels et déterminer les entiers pour lesquels une intégrale de produit de cosinus s'annule.",
+  "concepts": [
+    "fonction cosinus",
+    "somme de cosinus",
+    "intégrale de fonction trigonométrique",
+    "produit de cosinus",
+    "somme sur un ensemble fini",
+    "symétrie des variables"
+  ],
+  "methods": [
+    "linéarisation du cosinus",
+    "intégration par parties",
+    "changement de variable",
+    "utilisation des propriétés de symétrie"
+  ],
+  "objects": [
+    "somme de cosinus",
+    "produit de cosinus",
+    "intégrale définie",
+    "variable booléenne"
+  ],
+  "content_hash": "875d1739f5ade61063eea59dc03e2b19e5486379d520d9d9d132ee59a3549628",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:56:01.287Z"
+}

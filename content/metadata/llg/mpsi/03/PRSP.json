@@ -1,0 +1,31 @@
+{
+  "uuid": "PRSP",
+  "source_path": "llg/mpsi/03/PRSP.tex",
+  "summary": "L'exercice demande de justifier la définition de la différence symétrique, puis de prouver ses propriétés d'associativité et de commutativité. Il explore ensuite la caractérisation de la différence symétrique de plusieurs ensembles via la parité du nombre d'appartenances d'un élément.",
+  "concepts": [
+    "différence symétrique",
+    "opération associative",
+    "opération commutative",
+    "fonction indicatrice",
+    "parité",
+    "cardinal d'un ensemble",
+    "table de vérité",
+    "algèbre booléenne"
+  ],
+  "methods": [
+    "table de vérité",
+    "calcul sur les ensembles",
+    "fonctions indicatrices",
+    "récurrence",
+    "raisonnement modulo 2"
+  ],
+  "objects": [
+    "parties d'un ensemble",
+    "fonction indicatrice",
+    "ensemble de cardinal impair",
+    "différence symétrique de plusieurs ensembles"
+  ],
+  "content_hash": "19bf7f6d49aaa6a71c49eeccd151b427de6ba7c6f63dea7ab0eeb6bd55d1cbac",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:47:27.629Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "UMHC",
+  "source_path": "llg/mpsi/02/UMHC.tex",
+  "summary": "Résolution de l'équation arccos(cos x) = x₀ pour x₀ réel, puis de l'équation arccos(cos x) = x. L'exercice porte sur les propriétés de la fonction arccos et de la fonction cosinus.",
+  "concepts": [
+    "fonction circulaire inverse",
+    "fonction arccos",
+    "périodicité",
+    "fonction cosinus",
+    "intervalle de définition",
+    "équation trigonométrique"
+  ],
+  "methods": [
+    "résolution d'équation",
+    "analyse de la périodicité",
+    "restriction de domaine"
+  ],
+  "objects": [
+    "fonction arccos(cos x)",
+    "équation arccos(cos x) = x₀",
+    "équation arccos(cos x) = x"
+  ],
+  "content_hash": "d9cdd74572049a6a24ff8f68b037281f22b17bf1a975fd02c497eac2db07f571",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:29:26.505Z"
+}

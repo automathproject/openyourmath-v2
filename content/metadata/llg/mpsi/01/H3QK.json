@@ -1,0 +1,28 @@
+{
+  "uuid": "H3QK",
+  "source_path": "llg/mpsi/01/H3QK.tex",
+  "summary": "L'exercice demande d'abord de prouver qu'il existe deux éléments proches dans un ensemble de n+1 réels dans [0,1] en utilisant le principe des tiroirs. Ensuite, il s'agit de montrer qu'un irrationnel x admet des approximations rationnelles p/q avec une erreur bornée par 1/q². Enfin, on doit prouver que √2 n'admet pas de telles approximations, ce qui implique son irrationalité.",
+  "concepts": [
+    "principe des tiroirs",
+    "approximation diophantienne",
+    "nombre irrationnel",
+    "densité des rationnels",
+    "inégalité de Diophante",
+    "propriété archimédienne de R"
+  ],
+  "methods": [
+    "partition de l'intervalle",
+    "approximation rationnelle",
+    "contradiction",
+    "majoration d'erreur"
+  ],
+  "objects": [
+    "réels dans [0,1]",
+    "nombre irrationnel x",
+    "fraction rationnelle p/q",
+    "nombre √2"
+  ],
+  "content_hash": "9623ccc7166ea7edce22d5cf63cad710a2bc71a4885a6e64374e0f3165d3be4e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:04:37.079Z"
+}

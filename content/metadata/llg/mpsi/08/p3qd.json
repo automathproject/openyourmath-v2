@@ -1,0 +1,26 @@
+{
+  "uuid": "p3qd",
+  "source_path": "llg/mpsi/08/p3qd.tex",
+  "summary": "L'exercice demande de déterminer le nombre total de triominos distincts, où chaque triomino est une pièce triangulaire avec un chiffre entre 0 et 5 à chacun de ses trois sommets.",
+  "concepts": [
+    "dénombrement",
+    "cardinal d'un ensemble",
+    "principe de multiplication",
+    "permutation",
+    "symétrie",
+    "rotation"
+  ],
+  "methods": [
+    "comptage exhaustif",
+    "utilisation du principe de multiplication",
+    "considération des symétries"
+  ],
+  "objects": [
+    "triomino",
+    "chiffres",
+    "sommets"
+  ],
+  "content_hash": "2b3ef70ceab7a1d3d278c4c249b96b425ee10d34ace03399d0f57b635efded56",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:26:05.710Z"
+}

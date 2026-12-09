@@ -1,0 +1,28 @@
+{
+  "uuid": "Imkp",
+  "source_path": "llg/mpsi/05/Imkp.tex",
+  "summary": "L'exercice demande de montrer que la combinaison linéaire de deux suites vérifiant la relation de récurrence de Fibonacci appartient aussi à cet ensemble, puis d'en déduire une formule d'addition pour la suite de Fibonacci et enfin de prouver une propriété de pgcd sur les termes de cette suite.",
+  "concepts": [
+    "suite de récurrence linéaire",
+    "pgcd",
+    "relation de récurrence",
+    "propriété arithmétique",
+    "structure d'espace vectoriel",
+    "algèbre linéaire"
+  ],
+  "methods": [
+    "combinaison linéaire",
+    "récurrence",
+    "formule d'addition",
+    "algorithme d'Euclide"
+  ],
+  "objects": [
+    "suite de Fibonacci",
+    "suite réelle",
+    "coefficient de récurrence",
+    "termes de suite"
+  ],
+  "content_hash": "5250836025bb431e10e078a2ccbd717c482b42bbda50e18b9ae86033c432d401",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:12:35.653Z"
+}

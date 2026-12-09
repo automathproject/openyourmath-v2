@@ -1,0 +1,26 @@
+{
+  "uuid": "u40N",
+  "source_path": "llg/mpsi/07/u40N.tex",
+  "summary": "Étude de l'injectivité et de la surjectivité d'une application définie sur ℤ × ℕ* à valeurs dans ℚ, donnée par f(p, q) = p + 1/q.",
+  "concepts": [
+    "application",
+    "injectivité",
+    "surjectivité",
+    "ensemble des rationnels",
+    "ensemble des entiers relatifs",
+    "ensemble des entiers naturels non nuls"
+  ],
+  "methods": [
+    "définition d'injectivité",
+    "définition de surjectivité",
+    "contre-exemple"
+  ],
+  "objects": [
+    "application f",
+    "couple (p, q)",
+    "nombre rationnel"
+  ],
+  "content_hash": "217c41e41801891021fc47025f45649232ff671f14e26f75d9fbdf07bc1e005b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:42:52.264Z"
+}

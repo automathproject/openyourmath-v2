@@ -1,0 +1,25 @@
+{
+  "uuid": "w3bv",
+  "source_path": "llg/mpsi/07/w3bv.tex",
+  "summary": "L'exercice demande de démontrer qu'un ensemble muni d'une loi associative et où chaque équation de la forme a*x=b et y*a=b admet une solution est un groupe.",
+  "concepts": [
+    "loi associative",
+    "élément neutre",
+    "symétrie",
+    "groupe",
+    "équation dans un monoïde",
+    "propriété de régularité"
+  ],
+  "methods": [
+    "existence de solutions pour les équations",
+    "construction de l'élément neutre",
+    "construction des symétries"
+  ],
+  "objects": [
+    "ensemble muni d'une loi interne",
+    "équations a*x=b et y*a=b"
+  ],
+  "content_hash": "d719ddd3d6cb0de70ddf380047d2e07834a0c319d6c876065cd4133486d661a0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:37:38.691Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "tl5u",
+  "source_path": "llg/mpsi/02/tl5u.tex",
+  "summary": "Trouver toutes les fonctions continues sur ℝ qui sont égales à leur moyenne sur tout intervalle centré de longueur 2a autour de x.",
+  "concepts": [
+    "valeur moyenne d'une fonction",
+    "intégrale sur un intervalle",
+    "équation fonctionnelle",
+    "fonction continue",
+    "linéarité de l'intégrale",
+    "fonction affine"
+  ],
+  "methods": [
+    "intégration",
+    "résolution d'équation fonctionnelle",
+    "hypothèse de linéarité"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale sur un intervalle",
+    "équation fonctionnelle"
+  ],
+  "content_hash": "21d08140e7354a98ef6437e65321d7d6c264f1e1a6a29434fee79043313a76cc",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:19:56.713Z"
+}

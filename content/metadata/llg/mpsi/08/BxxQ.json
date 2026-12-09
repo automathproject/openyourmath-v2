@@ -1,0 +1,25 @@
+{
+  "uuid": "BxxQ",
+  "source_path": "llg/mpsi/08/BxxQ.tex",
+  "summary": "Calculer le nombre total de dominos distincts possibles où chaque domino affiche deux nombres de points entre 0 et 6, avec l'ordre des nombres n'ayant pas d'importance.",
+  "concepts": [
+    "combinaisons avec répétition",
+    "cardinal d'un ensemble",
+    "principe de dénombrement",
+    "permutation d'ensembles ordonnés",
+    "relation d'équivalence"
+  ],
+  "methods": [
+    "formule des combinaisons avec répétition",
+    "symétrisation",
+    "énumération exhaustive"
+  ],
+  "objects": [
+    "domino",
+    "paire ordonnée",
+    "ensemble de points"
+  ],
+  "content_hash": "11cd34834e24f583df36d839611897559436ee79cae82d182b0dfb33db7f8f74",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:23:15.846Z"
+}

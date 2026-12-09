@@ -1,0 +1,30 @@
+{
+  "uuid": "uLac",
+  "source_path": "llg/mpsi/03/uLac.tex",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité de suites définies par récurrence dans des cadres de plus en plus généraux, en utilisant des concepts avancés comme l'axiome du choix et le bon ordre.",
+  "concepts": [
+    "principe de récurrence",
+    "axiome du choix",
+    "bon ordre",
+    "théorème de Zermelo",
+    "unicité de solution",
+    "construction par intersection",
+    "fonction récurrente"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "construction par intersection",
+    "utilisation de l'axiome du choix",
+    "argument de bon ordre"
+  ],
+  "objects": [
+    "suite récurrente",
+    "application récurrente",
+    "ensemble de parties",
+    "fonction de plusieurs variables",
+    "suite de fonctions"
+  ],
+  "content_hash": "807a1339f56f8b794041674b26171aad0dbb1756596d91e4be45f5ef7cd24887",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:53:12.714Z"
+}

@@ -1,0 +1,31 @@
+{
+  "uuid": "acRh",
+  "source_path": "llg/mpsi/04/acRh.tex",
+  "summary": "L'exercice demande de démontrer l'équivalence de trois propriétés caractérisant une relation bien fondée, puis de prouver que cette relation est antireflexive et antisymétrique. Ensuite, il s'agit d'étudier les relations de bon ordre, leur totalité, leur lien avec les relations bien fondées, et de fournir un exemple.",
+  "concepts": [
+    "relation binaire",
+    "relation bien fondée",
+    "relation d'ordre",
+    "bon ordre",
+    "antireflexivité",
+    "antisymétrie",
+    "relation totale",
+    "plus petit élément"
+  ],
+  "methods": [
+    "raisonnement par équivalence",
+    "preuve par contradiction",
+    "utilisation de la définition de relation bien fondée",
+    "analyse des propriétés des relations d'ordre"
+  ],
+  "objects": [
+    "relation binaire",
+    "ensemble",
+    "suite infinie",
+    "partie non vide",
+    "plus petit élément"
+  ],
+  "content_hash": "1f6cd66e6593fb27515b862be006acd435ff09dfb598ee27df62ee87a725e863",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:49:20.573Z"
+}

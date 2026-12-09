@@ -1,0 +1,24 @@
+{
+  "uuid": "euqS",
+  "source_path": "llg/mpsi/02/euqS.tex",
+  "summary": "L'exercice demande de calculer les dérivées de trois fonctions composées impliquant des logarithmes, des racines carrées et des fonctions trigonométriques.",
+  "concepts": [
+    "dérivée",
+    "fonction composée",
+    "fonction logarithme",
+    "fonction racine carrée",
+    "fonction trigonométrique"
+  ],
+  "methods": [
+    "dérivation de fonction composée",
+    "règles de dérivation des fonctions usuelles"
+  ],
+  "objects": [
+    "fonction de la forme ln(√|tan x|)",
+    "fonction de la forme √(sin(1/x))",
+    "fonction de la forme 1/(2(e^x + e^-x)^2)"
+  ],
+  "content_hash": "57ef0a1fcc9449c0b9ac08c6c7025a2aee0a17bd9f35e83877c7c90fd00030b4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:27:46.383Z"
+}

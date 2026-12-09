@@ -1,0 +1,29 @@
+{
+  "uuid": "V2FL",
+  "source_path": "llg/mpsi/01/V2FL.tex",
+  "summary": "L'exercice demande de démontrer une relation de récurrence pour les polynômes de Tchebychev, puis d'en déduire une propriété de racines rationnelles pour certains polynômes. Il s'applique enfin au théorème de Niven concernant les valeurs rationnelles de la fonction cosinus.",
+  "concepts": [
+    "polynômes de Tchebychev",
+    "racine rationnelle",
+    "théorème de Niven",
+    "relation de récurrence",
+    "polynôme unitaire",
+    "valeur rationnelle",
+    "fonction cosinus"
+  ],
+  "methods": [
+    "définition par récurrence",
+    "substitution trigonométrique",
+    "décomposition en facteurs irréductibles",
+    "analyse des racines rationnelles"
+  ],
+  "objects": [
+    "polynôme T_n",
+    "racine rationnelle",
+    "fonction cosinus",
+    "polynôme à coefficients entiers"
+  ],
+  "content_hash": "5e24279974abbe7db7ce4e52dc01c811ca947b37657db7e9943bd0e27487cf1a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:03:21.812Z"
+}

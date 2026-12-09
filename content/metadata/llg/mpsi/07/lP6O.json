@@ -1,0 +1,26 @@
+{
+  "uuid": "lP6O",
+  "source_path": "llg/mpsi/07/lP6O.tex",
+  "summary": "L'exercice demande d'étudier l'injectivité et la surjectivité de deux applications définies sur les entiers naturels, l'une doublant son argument et l'autre appliquant la partie entière de la division par 2.",
+  "concepts": [
+    "injectivité",
+    "surjectivité",
+    "partie entière",
+    "composition de fonctions",
+    "application linéaire",
+    "application entière"
+  ],
+  "methods": [
+    "résolution d'équation dans N",
+    "étude de l'image d'une fonction",
+    "analyse de la composition de fonctions"
+  ],
+  "objects": [
+    "application de N dans N",
+    "fonction linéaire",
+    "fonction utilisant la partie entière"
+  ],
+  "content_hash": "8d7995e24b3f5d9c36fcb5c4e774b1e156ce306490cdf88bf751792ec25aa269",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:42:09.169Z"
+}

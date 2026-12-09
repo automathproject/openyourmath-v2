@@ -1,0 +1,28 @@
+{
+  "uuid": "F76s",
+  "source_path": "llg/mpsi/02/F76s.tex",
+  "summary": "Calculer la limite d'une somme double alternée en 1/(i+j) lorsque n tend vers l'infini. L'énoncé suggère d'utiliser une intégrale pour évaluer cette limite.",
+  "concepts": [
+    "somme double",
+    "série alternée",
+    "intégrale impropre",
+    "limite de suite",
+    "changement de variable",
+    "convergence uniforme",
+    "théorème de Fubini"
+  ],
+  "methods": [
+    "intégration terme à terme",
+    "changement de variable",
+    "estimation d'intégrale",
+    "passage à la limite sous le signe intégrale"
+  ],
+  "objects": [
+    "somme double alternée",
+    "fonction intégrale",
+    "suite numérique"
+  ],
+  "content_hash": "d420a28b06ed038e4ad3fc9bd6d1e34ec5727320ca901dba4f6b5be7e4eed291",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:16:59.788Z"
+}

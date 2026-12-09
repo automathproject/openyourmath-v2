@@ -1,0 +1,28 @@
+{
+  "uuid": "Lw1o",
+  "source_path": "llg/mpsi/04/Lw1o.tex",
+  "summary": "L'exercice demande de démontrer que la relation d'ordre définie par une fonction est une relation d'ordre et de déterminer quand elle est totale. Il étudie également un cas particulier avec la fonction identité.",
+  "concepts": [
+    "relation d'ordre",
+    "relation d'ordre totale",
+    "valeur absolue",
+    "fonction",
+    "relation d'équivalence",
+    "relation de préordre"
+  ],
+  "methods": [
+    "définition par cas",
+    "utilisation de la valeur absolue",
+    "analyse de la transitivité",
+    "analyse de l'antisymétrie",
+    "analyse de la réflexivité"
+  ],
+  "objects": [
+    "relation binaire",
+    "fonction réelle",
+    "valeur absolue"
+  ],
+  "content_hash": "f7f4b0e63e905c550c08cded4920f2641bfab57920f6c1d8ee5a69e8b92be58a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:46:27.821Z"
+}

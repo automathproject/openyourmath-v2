@@ -1,0 +1,24 @@
+{
+  "uuid": "A9M1",
+  "source_path": "llg/mpsi/10/A9M1.tex",
+  "summary": "Soit un groupe G de cardinal 2n avec n ≥ 2. On suppose que G possède deux sous-groupes A et B d'ordre n dont l'intersection est triviale. Montrer que n = 2.",
+  "concepts": [
+    "sous-groupe",
+    "cardinal d'un groupe",
+    "intersection de sous-groupes",
+    "ordre d'un sous-groupe",
+    "théorème de Lagrange"
+  ],
+  "methods": [
+    "utilisation du théorème de Lagrange",
+    "analyse de l'intersection de sous-groupes"
+  ],
+  "objects": [
+    "groupe fini",
+    "sous-groupes d'indice 2",
+    "élément neutre"
+  ],
+  "content_hash": "352884243dea2f2e6ccc53fe537b8e79f0c056b719cd7c7a79a40759e56360c2",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:31:14.487Z"
+}

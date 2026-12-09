@@ -1,0 +1,27 @@
+{
+  "uuid": "4720",
+  "source_path": "llg/mpsi/08/4720.tex",
+  "summary": "L'exercice demande de dénombrer les parties d'un ensemble fini de cardinal n qui ont un cardinal k fixé et ne contiennent pas deux éléments consécutifs.",
+  "concepts": [
+    "cardinal d'un ensemble",
+    "partie d'un ensemble",
+    "éléments consécutifs",
+    "dénombrement",
+    "combinaisons",
+    "principe des tiroirs",
+    "relation de récurrence"
+  ],
+  "methods": [
+    "comptage direct",
+    "utilisation de la formule des combinaisons",
+    "résolution d'équation de récurrence"
+  ],
+  "objects": [
+    "ensemble fini",
+    "partie d'un ensemble",
+    "éléments consécutifs"
+  ],
+  "content_hash": "105964ee493e0e8667d473b7213bea63206403bf9c17f2eb6d1ad31a95841147",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:22:24.418Z"
+}

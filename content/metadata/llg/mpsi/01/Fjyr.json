@@ -1,0 +1,25 @@
+{
+  "uuid": "Fjyr",
+  "source_path": "llg/mpsi/01/Fjyr.tex",
+  "summary": "Trouver toutes les fonctions réelles f vérifiant l'équation fonctionnelle f(x) + x f(1 − x) = 1 + x pour tout réel x.",
+  "concepts": [
+    "équation fonctionnelle",
+    "application linéaire",
+    "injection",
+    "surjection",
+    "bijection",
+    "résolution d'équation"
+  ],
+  "methods": [
+    "analyse-synthèse",
+    "substitution",
+    "résolution par cas"
+  ],
+  "objects": [
+    "fonction réelle",
+    "équation fonctionnelle"
+  ],
+  "content_hash": "c849c2c5ff9116448589545496b3f5141707eea735aedd27d729225bbf8d3f49",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:39:52.401Z"
+}

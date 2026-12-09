@@ -1,0 +1,25 @@
+{
+  "uuid": "ZGpI",
+  "source_path": "llg/mpsi/07/ZGpI.tex",
+  "summary": "Dans un groupe G, on considère deux éléments a et b vérifiant les relations aba = b³ et b⁵ = 1_G. On demande de prouver que a et b commutent.",
+  "concepts": [
+    "groupe",
+    "élément neutre",
+    "relation de commutation",
+    "ordre d'un élément",
+    "sous-groupe engendré"
+  ],
+  "methods": [
+    "manipulation d'équations dans un groupe",
+    "utilisation de l'ordre d'un élément",
+    "simplification par l'élément neutre"
+  ],
+  "objects": [
+    "éléments d'un groupe",
+    "relation de commutation",
+    "ordre d'un élément"
+  ],
+  "content_hash": "b51c834446798ebedcdf40efe074ab2c19fd90e19611ce97459feeda62c76759",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:34:00.152Z"
+}

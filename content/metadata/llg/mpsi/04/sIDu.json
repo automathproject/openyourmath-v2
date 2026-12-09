@@ -1,0 +1,27 @@
+{
+  "uuid": "sIDu",
+  "source_path": "llg/mpsi/04/sIDu.tex",
+  "summary": "L'exercice demande de démontrer que la relation R définie sur l'ensemble des parties libres d'un ensemble ordonné est une relation d'ordre, puis d'étudier la croissance de l'identité sur cet ensemble.",
+  "concepts": [
+    "relation d'ordre",
+    "partie libre d'un ensemble ordonné",
+    "relation de préordre",
+    "antichaîne",
+    "application croissante",
+    "inclusion"
+  ],
+  "methods": [
+    "définition d'une relation d'ordre",
+    "vérification des propriétés réflexivité, antisymétrie, transitivité",
+    "étude de la croissance d'une application"
+  ],
+  "objects": [
+    "ensemble ordonné",
+    "partie libre",
+    "relation R",
+    "fonction identité"
+  ],
+  "content_hash": "8b2e1d1f334937562d300ac1cd79c237b85fbc77e498537dfef3b311d0203acf",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:52:35.676Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "pfY2",
+  "source_path": "llg/mpsi/04/pfY2.tex",
+  "summary": "L'exercice demande de prouver qu'une relation sur un ensemble non vide est une relation d'équivalence si et seulement si elle est à la fois réflexive et symétrico-transitive.",
+  "concepts": [
+    "relation d'équivalence",
+    "réflexivité",
+    "symétrie",
+    "transitivité",
+    "logique propositionnelle",
+    "implication",
+    "quantificateurs universels"
+  ],
+  "methods": [
+    "raisonnement par implication double",
+    "utilisation des propriétés des relations",
+    "manipulation de quantificateurs"
+  ],
+  "objects": [
+    "relation binaire",
+    "ensemble non vide"
+  ],
+  "content_hash": "8b76f08791a6b359974ab63e1c5e2ba737f13d43708db699bb4ba270c7c7a8eb",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:51:52.457Z"
+}

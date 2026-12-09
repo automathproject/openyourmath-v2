@@ -1,0 +1,26 @@
+{
+  "uuid": "YONM",
+  "source_path": "llg/mpsi/04/YONM.tex",
+  "summary": "L'exercice demande de démontrer qu'une partie non vide d'un produit cartésien muni de l'ordre lexicographique admet une borne supérieure, et d'étudier la persistance de ce résultat dans un cas modifié.",
+  "concepts": [
+    "ordre lexicographique",
+    "borne supérieure",
+    "produit cartésien",
+    "relation d'ordre",
+    "ensemble ordonné",
+    "propriété de borne supérieure"
+  ],
+  "methods": [
+    "raisonnement par cas",
+    "analyse de la structure de l'ordre lexicographique",
+    "comparaison des éléments"
+  ],
+  "objects": [
+    "ensemble E",
+    "partie non vide de E",
+    "borne supérieure"
+  ],
+  "content_hash": "99755ae83396cbe8343f3ed227ace14ec89712437962097f804055f35fc2cd65",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:48:19.548Z"
+}

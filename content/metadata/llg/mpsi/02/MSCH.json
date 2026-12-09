@@ -1,0 +1,24 @@
+{
+  "uuid": "MSCH",
+  "source_path": "llg/mpsi/02/MSCH.tex",
+  "summary": "On considère une fonction continue sur [0,1]. On demande de prouver l'existence et l'unicité d'une primitive de cette fonction vérifiant une condition d'intégrale nulle sur le même intervalle.",
+  "concepts": [
+    "primitive d'une fonction continue",
+    "unicité",
+    "intégrale d'une fonction continue",
+    "fonction continue"
+  ],
+  "methods": [
+    "utilisation du théorème fondamental de l'analyse",
+    "intégration par parties",
+    "résolution d'équation différentielle"
+  ],
+  "objects": [
+    "fonction continue",
+    "primitive",
+    "intégrale"
+  ],
+  "content_hash": "763caee59dbab56cd898f98cbf6c33dbd96ff416c5042ca0d890ca0e7092177c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:17:44.093Z"
+}

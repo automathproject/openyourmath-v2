@@ -1,0 +1,26 @@
+{
+  "uuid": "kIxh",
+  "source_path": "llg/mpsi/05/kIxh.tex",
+  "summary": "L'exercice demande de prouver que $3^{101}$ divise $2^{(3^{100})}+1$ en utilisant des propriétés de divisibilité et de récurrence.",
+  "concepts": [
+    "divisibilité dans Z",
+    "puissances",
+    "récurrence",
+    "arithmétique modulaire",
+    "théorème de Lifting the Exponent",
+    "ordre multiplicatif"
+  ],
+  "methods": [
+    "récurrence forte",
+    "analyse modulo 3",
+    "utilisation de l'ordre d'un élément"
+  ],
+  "objects": [
+    "puissance entière",
+    "nombre premier",
+    "ordre d'un élément"
+  ],
+  "content_hash": "30d908d49f4a6f5fee3b7c5ce3bc698942c77983c7164d93ed280ed0eac3d99b",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:15:01.762Z"
+}

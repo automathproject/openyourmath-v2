@@ -1,0 +1,22 @@
+{
+  "uuid": "KTDY",
+  "source_path": "llg/mpsi/02/KTDY.tex",
+  "summary": "Simplifier l'expression de la fonction x ↦ arcsin(2x/(1+x²)). L'exercice demande de transformer cette expression en une forme plus simple.",
+  "concepts": [
+    "fonction arcsinus",
+    "fonction arctangente",
+    "identités trigonométriques",
+    "simplification d'expression"
+  ],
+  "methods": [
+    "substitution trigonométrique",
+    "identités remarquables"
+  ],
+  "objects": [
+    "fonction composée",
+    "expression algébrique"
+  ],
+  "content_hash": "85810cce5e6c3d9ffbd9e6307b7e0a8d61966107531d21223e5ae37b4a5a7835",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:28:55.739Z"
+}

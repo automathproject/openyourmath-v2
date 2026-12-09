@@ -1,0 +1,30 @@
+{
+  "uuid": "TGlT",
+  "source_path": "llg/mpsi/07/TGlT.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des parties d'un ensemble E muni d'une loi binaire spécifique forme un groupe abélien.",
+  "concepts": [
+    "groupe abélien",
+    "loi de composition interne",
+    "élément neutre",
+    "élément symétrique",
+    "associativité",
+    "commutativité",
+    "ensemble des parties"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "identification de l'élément neutre",
+    "recherche de l'élément symétrique",
+    "vérification de l'associativité",
+    "vérification de la commutativité"
+  ],
+  "objects": [
+    "ensemble des parties",
+    "loi de composition interne",
+    "élément neutre",
+    "élément symétrique"
+  ],
+  "content_hash": "9d03936209b893de76f6992da3e75ba8be6fb8972fc1fc088645b1c909a6920e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:33:11.099Z"
+}

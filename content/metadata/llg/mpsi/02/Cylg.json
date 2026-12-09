@@ -1,0 +1,23 @@
+{
+  "uuid": "Cylg",
+  "source_path": "llg/mpsi/02/Cylg.tex",
+  "summary": "On considère 13 réels et on doit prouver qu'il existe deux indices distincts i et j tels que la tangente de la différence t_i - t_j soit bornée par 2 - √3.",
+  "concepts": [
+    "principe des tiroirs",
+    "fonction tangente",
+    "inégalité trigonométrique",
+    "bornes supérieures"
+  ],
+  "methods": [
+    "utilisation du principe des tiroirs",
+    "transformation d'une inégalité"
+  ],
+  "objects": [
+    "ensemble de 13 réels",
+    "différence de réels",
+    "tangente d'un angle"
+  ],
+  "content_hash": "4a21a2a9ea5cdad77b07d41bb6d6bb7307b22cf1a00e63869af540a1e65937b3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:55:36.406Z"
+}

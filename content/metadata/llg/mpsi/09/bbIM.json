@@ -1,0 +1,25 @@
+{
+  "uuid": "bbIM",
+  "source_path": "llg/mpsi/09/bbIM.tex",
+  "summary": "Calcul des racines carrées de nombres complexes sous forme exponentielle et cartésienne. Les nombres complexes sont donnés sous forme algébrique.",
+  "concepts": [
+    "nombre complexe",
+    "forme exponentielle",
+    "forme algébrique",
+    "racine carrée d'un nombre complexe",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe"
+  ],
+  "methods": [
+    "passage de la forme algébrique à la forme exponentielle",
+    "calcul de racines carrées dans le plan complexe",
+    "passage de la forme exponentielle à la forme algébrique"
+  ],
+  "objects": [
+    "racine carrée d'un nombre complexe",
+    "nombre complexe sous forme algébrique"
+  ],
+  "content_hash": "61f7cbb611c138b95d585da9912a6abdef865d38d0575320b70e232d13933c8c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:59:39.917Z"
+}

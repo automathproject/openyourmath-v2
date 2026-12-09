@@ -1,0 +1,26 @@
+{
+  "uuid": "1ztU",
+  "source_path": "llg/mpsi/04/1ztU.tex",
+  "summary": "On considère un ensemble E et une famille de fonctions A de E dans E. On définit F comme l'ensemble des parties stables de E par les fonctions de A. L'exercice demande de montrer que pour l'inclusion, toute partie non vide de F admet une borne supérieure et une borne inférieure dans F.",
+  "concepts": [
+    "relation d'ordre",
+    "inclusion",
+    "partie stable",
+    "borne supérieure",
+    "borne inférieure",
+    "ensemble ordonné"
+  ],
+  "methods": [
+    "raisonnement par stabilité",
+    "construction explicite",
+    "utilisation des propriétés de l'inclusion"
+  ],
+  "objects": [
+    "ensemble E",
+    "famille de fonctions A",
+    "ensemble F des parties stables"
+  ],
+  "content_hash": "ec12325c169cf2e0be5d3f40a084e414ac485c92f01f92f46fd8740194c4825f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:43:26.407Z"
+}

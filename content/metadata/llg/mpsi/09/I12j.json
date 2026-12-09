@@ -1,0 +1,26 @@
+{
+  "uuid": "I12j",
+  "source_path": "llg/mpsi/09/I12j.tex",
+  "summary": "L'exercice demande de démontrer qu'une expression complexe Z, définie à partir d'un nombre complexe z non réel négatif, est bien définie et que son carré est égal à z.",
+  "concepts": [
+    "nombre complexe",
+    "module d'un complexe",
+    "conjugué d'un complexe",
+    "racine carrée d'un complexe",
+    "expression rationnelle"
+  ],
+  "methods": [
+    "manipulation algébrique",
+    "calcul de module",
+    "utilisation du conjugué"
+  ],
+  "objects": [
+    "nombre complexe z",
+    "expression complexe Z",
+    "module |z|",
+    "conjugué z̅"
+  ],
+  "content_hash": "9b41fd5634c32ad22917aed2e5c6df99e131a402cd8bc2c2c7c12ac478d03bfc",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:56:15.520Z"
+}

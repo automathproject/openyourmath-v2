@@ -1,0 +1,25 @@
+{
+  "uuid": "RhrD",
+  "source_path": "llg/mpsi/05/RhrD.tex",
+  "summary": "L'exercice demande de prouver que si le carré d'un nombre rationnel est un entier, alors ce nombre est lui-même un entier. Il généralise ensuite ce résultat pour montrer que la racine carrée de 5 est irrationnelle.",
+  "concepts": [
+    "nombre rationnel",
+    "nombre entier",
+    "racine carrée",
+    "irrationnalité",
+    "divisibilité",
+    "réduction à l'absurde"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "manipulation d'équations diophantiennes",
+    "analyse de la forme irréductible"
+  ],
+  "objects": [
+    "nombre rationnel",
+    "racine carrée d'un entier naturel"
+  ],
+  "content_hash": "3ab413c1eb53c980de729ce630af755b6b15682fb086ccda3e709235878f02d9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:06:11.665Z"
+}

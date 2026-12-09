@@ -1,0 +1,27 @@
+{
+  "uuid": "NaDV",
+  "source_path": "llg/mpsi/06/NaDV.tex",
+  "summary": "L'exercice demande de démontrer trois propriétés sur les nombres irrationnels : la somme d'un rationnel et d'un irrationnel est irrationnelle, la racine carrée d'un irrationnel strictement positif est irrationnelle, et la somme de deux racines carrées irrationnelles de rationnels est irrationnelle.",
+  "concepts": [
+    "nombre rationnel",
+    "nombre irrationnel",
+    "racine carrée",
+    "propriété des nombres réels",
+    "démonstration par l'absurde",
+    "opposé d'un nombre",
+    "inverse d'un nombre"
+  ],
+  "methods": [
+    "raisonnement par contraposée",
+    "démonstration par l'absurde",
+    "manipulation algébrique"
+  ],
+  "objects": [
+    "somme de nombres",
+    "racine carrée de nombre",
+    "nombre strictement positif"
+  ],
+  "content_hash": "8773918fdb1d1f0c7e82e6e91f24122a49d9a9a3b8621309d58acbcd15f38564",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:05:43.158Z"
+}

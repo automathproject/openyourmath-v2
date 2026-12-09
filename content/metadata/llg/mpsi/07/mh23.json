@@ -1,0 +1,24 @@
+{
+  "uuid": "mh23",
+  "source_path": "llg/mpsi/07/mh23.tex",
+  "summary": "On étudie une fonction continue sur ℝ dont la restriction aux rationnels est injective. On cherche à déterminer si cette propriété implique l'injectivité de la fonction sur ℝ.",
+  "concepts": [
+    "continuité",
+    "injectivité",
+    "densité des rationnels",
+    "fonction réelle",
+    "propriété locale et globale"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la densité de ℚ dans ℝ"
+  ],
+  "objects": [
+    "fonction continue",
+    "ensemble des rationnels",
+    "ensemble des réels"
+  ],
+  "content_hash": "9dbc47f011847fb7d0f44763d375a3a63cbeca72ed0a444cf2b2a8834d506988",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:21:49.461Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "BLXB",
+  "source_path": "llg/mpsi/10/BLXB.tex",
+  "summary": "L'exercice demande de démontrer que le groupe dérivé D(G) est un sous-groupe distingué d'un groupe G. Il explore ensuite la condition nécessaire et suffisante pour que le groupe quotient G/H soit abélien.",
+  "concepts": [
+    "groupe dérivé",
+    "sous-groupe distingué",
+    "groupe quotient",
+    "groupe abélien",
+    "commutateurs",
+    "structure de groupe"
+  ],
+  "methods": [
+    "manipulation des commutateurs",
+    "démonstration d'inclusion",
+    "utilisation des propriétés des sous-groupes distingués"
+  ],
+  "objects": [
+    "groupe G",
+    "sous-groupe dérivé D(G)",
+    "sous-groupe distingué H",
+    "groupe quotient G/H"
+  ],
+  "content_hash": "e8dfc9b3e4119cad56f884345050f06d70b5e4e8d4909907032ee928a3164909",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:31:33.706Z"
+}

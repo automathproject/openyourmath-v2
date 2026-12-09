@@ -1,0 +1,31 @@
+{
+  "uuid": "k7NG",
+  "source_path": "llg/mpsi/03/k7NG.tex",
+  "summary": "L'exercice demande de caractériser les sous-monoïdes d'un monoïde donné, d'étudier l'intersection de sous-monoïdes et de définir le sous-monoïde engendré par une partie. Il explore les propriétés structurelles des monoïdes et la construction de sous-ensembles stables.",
+  "concepts": [
+    "monoïde",
+    "loi interne",
+    "élément neutre",
+    "sous-monoïde",
+    "intersection de sous-monoïdes",
+    "sous-monoïde engendré",
+    "stabilité par la loi",
+    "associativité"
+  ],
+  "methods": [
+    "vérification des propriétés de monoïde",
+    "preuve par récurrence",
+    "utilisation de l'intersection",
+    "construction par engendrement"
+  ],
+  "objects": [
+    "monoïde",
+    "sous-monoïde",
+    "partie d'un monoïde",
+    "famille de sous-monoïdes",
+    "sous-monoïde engendré"
+  ],
+  "content_hash": "d4b1e0742788f14f01969967d2892844bb6dab77118adf7d82b387746bfd463e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:35:51.492Z"
+}

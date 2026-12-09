@@ -1,0 +1,25 @@
+{
+  "uuid": "qF6G",
+  "source_path": "llg/mpsi/06/qF6G.tex",
+  "summary": "On considère une partie non majorée de ℝ₊ et on forme l'union de ses homothétiques par des inverses d'entiers naturels. On demande de prouver que cette réunion est dense dans ℝ₊.",
+  "concepts": [
+    "densité d'un ensemble",
+    "partie non majorée",
+    "homothétie",
+    "union d'ensembles",
+    "propriétés de ℝ₊"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la densité des rationnels",
+    "construction explicite de suites"
+  ],
+  "objects": [
+    "ensemble non majoré",
+    "homothétique d'un ensemble",
+    "réunion d'ensembles"
+  ],
+  "content_hash": "ba18f978ab87959f748e81f305a6bdd014c6cda85a20438f3465adcf95c9a471",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:07:53.129Z"
+}

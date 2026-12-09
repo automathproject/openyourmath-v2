@@ -1,0 +1,28 @@
+{
+  "uuid": "VG4L",
+  "source_path": "llg/mpsi/10/VG4L.tex",
+  "summary": "On considère un groupe commutatif G d'ordre pq où p et q sont premiers entre eux. On définit deux sous-ensembles M et N comme les éléments de G d'ordre divisant p et q respectivement. L'exercice demande de montrer que M et N sont des sous-groupes, qu'ils s'intersectent uniquement en l'élément neutre, et que leur produit cartésien est isomorphe à G.",
+  "concepts": [
+    "groupe commutatif",
+    "sous-groupe",
+    "ordre d'un élément",
+    "isomorphisme de groupes",
+    "propriété universelle des groupes",
+    "théorème chinois"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-groupe",
+    "démonstration par l'absurde",
+    "construction explicite d'un isomorphisme",
+    "utilisation de la divisibilité"
+  ],
+  "objects": [
+    "groupe commutatif",
+    "sous-groupes M et N",
+    "élément neutre",
+    "application f : M × N → G"
+  ],
+  "content_hash": "2c26173785d5ac21c2d1815e2391756edc9e712cc96418fd1b0a4e6104d9809c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:33:42.799Z"
+}

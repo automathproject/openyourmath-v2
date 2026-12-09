@@ -1,0 +1,25 @@
+{
+  "uuid": "LGVD",
+  "source_path": "llg/mpsi/01/LGVD.tex",
+  "summary": "L'exercice demande de prouver l'inégalité trigonométrique cos(sin x) > sin(cos x) pour tout réel x.",
+  "concepts": [
+    "fonctions trigonométriques",
+    "inégalité trigonométrique",
+    "composition de fonctions",
+    "propriétés des fonctions cosinus et sinus",
+    "analyse réelle"
+  ],
+  "methods": [
+    "comparaison de fonctions",
+    "utilisation des propriétés de parité",
+    "analyse des intervalles"
+  ],
+  "objects": [
+    "fonction cosinus",
+    "fonction sinus",
+    "fonction composée"
+  ],
+  "content_hash": "bb96a84b29b3d547bea0df2a8f9ced31c93b43d02d83e045b5239d6ee2345e68",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:56:57.237Z"
+}

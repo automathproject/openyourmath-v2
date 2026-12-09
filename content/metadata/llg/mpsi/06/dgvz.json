@@ -1,0 +1,27 @@
+{
+  "uuid": "dgvz",
+  "source_path": "llg/mpsi/06/dgvz.tex",
+  "summary": "Montrer que l'ensemble des valeurs de la fonction cosinus composée du logarithme des entiers naturels à partir de 2 est dense dans l'intervalle [-1, 1].",
+  "concepts": [
+    "densité d'un ensemble",
+    "fonction cosinus",
+    "fonction logarithme",
+    "propriété de densité dans un intervalle",
+    "suite réelle",
+    "limite d'une suite"
+  ],
+  "methods": [
+    "étude de la densité",
+    "approximation par des valeurs de la fonction cosinus",
+    "utilisation des propriétés du logarithme"
+  ],
+  "objects": [
+    "fonction cos(ln(n))",
+    "ensemble de valeurs",
+    "intervalle [-1, 1]",
+    "suite d'entiers naturels"
+  ],
+  "content_hash": "33b6ac7e0ae5b5eb92a3e6f036f660a4a737974d73547021e4b05ad7be5fbfc4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:06:53.951Z"
+}

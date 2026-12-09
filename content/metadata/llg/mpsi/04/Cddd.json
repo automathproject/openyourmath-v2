@@ -1,0 +1,27 @@
+{
+  "uuid": "Cddd",
+  "source_path": "llg/mpsi/04/Cddd.tex",
+  "summary": "L'exercice demande de prouver qu'une relation composée de deux relations d'équivalence est elle-même une relation d'équivalence si et seulement si cette composition commute.",
+  "concepts": [
+    "relation d'équivalence",
+    "composition de relations",
+    "relation binaire",
+    "relation réflexive",
+    "relation symétrique",
+    "relation transitive",
+    "commutation de relations"
+  ],
+  "methods": [
+    "preuve par double implication",
+    "vérification des propriétés d'équivalence",
+    "analyse de la commutation"
+  ],
+  "objects": [
+    "relation binaire",
+    "ensemble E",
+    "relations d'équivalence R1 et R2"
+  ],
+  "content_hash": "f613f219ee158a3d8b1c116768d4cbaef1540ec4f1b7c1655f3cf574f544e172",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:45:00.508Z"
+}

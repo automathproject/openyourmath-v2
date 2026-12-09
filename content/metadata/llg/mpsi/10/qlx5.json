@@ -1,0 +1,25 @@
+{
+  "uuid": "qlx5",
+  "source_path": "llg/mpsi/10/qlx5.tex",
+  "summary": "On considère un groupe fini où tout élément est d'ordre 2 (x² = 1). On demande de prouver que l'ordre du groupe est une puissance de 2.",
+  "concepts": [
+    "groupe fini",
+    "ordre d'un élément",
+    "sous-groupe engendré",
+    "théorème de Lagrange",
+    "puissance de 2"
+  ],
+  "methods": [
+    "analyse des sous-groupes",
+    "utilisation du théorème de Lagrange",
+    "décomposition en sous-groupes cycliques"
+  ],
+  "objects": [
+    "groupe fini",
+    "élément d'ordre 2",
+    "sous-groupe"
+  ],
+  "content_hash": "3dde77809111275ede2234a5738e85b70bca43566500a7e3436faf7e9843871a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:36:37.098Z"
+}

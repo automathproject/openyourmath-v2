@@ -1,0 +1,26 @@
+{
+  "uuid": "KNAG",
+  "source_path": "llg/mpsi/07/KNAG.tex",
+  "summary": "L'exercice demande de démontrer que dans un anneau A, si l'élément 1-ab est inversible, alors 1-ba l'est également. La démonstration s'appuie sur la formule de la série géométrique pour un nombre complexe r de module strictement inférieur à 1.",
+  "concepts": [
+    "série géométrique",
+    "inversibilité dans un anneau",
+    "élément inversible",
+    "anneau",
+    "algèbre linéaire"
+  ],
+  "methods": [
+    "développement en série",
+    "manipulation algébrique",
+    "utilisation de la formule de la série géométrique"
+  ],
+  "objects": [
+    "élément inversible",
+    "série infinie",
+    "anneau A",
+    "éléments a et b"
+  ],
+  "content_hash": "6686151199a579ba97f8968ea721fe8cce15a857405d063f576671e311585a63",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:32:17.934Z"
+}

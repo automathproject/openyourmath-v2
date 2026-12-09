@@ -1,0 +1,28 @@
+{
+  "uuid": "esxf",
+  "source_path": "llg/mpsi/10/esxf.tex",
+  "summary": "L'exercice demande de démontrer que le commutant d'une partie d'un groupe est un sous-groupe, puis d'étudier la relation entre les commutants de deux parties incluses l'une dans l'autre, et enfin de montrer une inclusion entre une partie et le commutant de son commutant.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "commutant",
+    "inclusion",
+    "relation d'ordre",
+    "structure algébrique"
+  ],
+  "methods": [
+    "définition du commutant",
+    "vérification des axiomes de sous-groupe",
+    "comparaison d'ensembles",
+    "inclusion d'ensembles"
+  ],
+  "objects": [
+    "groupe",
+    "partie d'un groupe",
+    "commutant",
+    "sous-groupe"
+  ],
+  "content_hash": "6de0ef175348c676b34035a68c9bd8374379fd5047e36beda31c96c8ce31ab5a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:34:25.084Z"
+}

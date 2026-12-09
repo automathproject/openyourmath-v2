@@ -1,0 +1,26 @@
+{
+  "uuid": "3Rdp",
+  "source_path": "llg/mpsi/02/3Rdp.tex",
+  "summary": "Calculer les limites de la suite d'intégrales In = ∫ xⁿ tan(x) dx et de n·In lorsque n tend vers l'infini. L'énoncé demande d'étudier le comportement asymptotique de ces suites d'intégrales.",
+  "concepts": [
+    "intégration par parties",
+    "principe des gendarmes",
+    "limite de suite",
+    "intégrale impropre",
+    "comparaison d'intégrales"
+  ],
+  "methods": [
+    "intégration par parties",
+    "encadrement d'intégrale",
+    "principe des gendarmes",
+    "comparaison d'intégrales"
+  ],
+  "objects": [
+    "suite d'intégrales",
+    "fonction polynomiale",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "978e5d554fb85a95d2a9d2b2383a58385936d55d266db3a8fa741d366e66c0ee",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:16:21.072Z"
+}

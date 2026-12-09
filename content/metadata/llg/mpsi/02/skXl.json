@@ -1,0 +1,25 @@
+{
+  "uuid": "skXl",
+  "source_path": "llg/mpsi/02/skXl.tex",
+  "summary": "Calculer une suite d'intégrales définies de la fonction tangente à la puissance n sur l'intervalle [0, π/4].",
+  "concepts": [
+    "intégrale définie",
+    "fonction trigonométrique",
+    "relation de récurrence",
+    "intégration par parties",
+    "changement de variable"
+  ],
+  "methods": [
+    "intégration par parties",
+    "changement de variable",
+    "résolution de relation de récurrence"
+  ],
+  "objects": [
+    "suite d'intégrales",
+    "fonction tanⁿ x",
+    "intervalle [0, π/4]"
+  ],
+  "content_hash": "508dc1c6c9ea58a789a7bab862ccb5782355b5e5787ee7214ba74cc1eb5061b4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:19:39.170Z"
+}

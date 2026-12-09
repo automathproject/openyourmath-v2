@@ -1,0 +1,28 @@
+{
+  "uuid": "uhNC",
+  "source_path": "llg/mpsi/01/uhNC.tex",
+  "summary": "L'exercice demande de déterminer la racine positive du nombre d'or en résolvant une équation quadratique, puis d'établir une relation de récurrence pour cette racine. Ensuite, il s'agit d'exprimer la suite de Fibonacci comme combinaison linéaire de deux suites géométriques associées au nombre d'or.",
+  "concepts": [
+    "équation quadratique",
+    "racine positive",
+    "relation de récurrence",
+    "suite géométrique",
+    "combinaison linéaire",
+    "suite de Fibonacci",
+    "nombre d'or"
+  ],
+  "methods": [
+    "résolution d'équation quadratique",
+    "détermination de coefficients par identification",
+    "utilisation de la relation de récurrence"
+  ],
+  "objects": [
+    "équation du second degré",
+    "suite de Fibonacci",
+    "nombre d'or",
+    "suite géométrique"
+  ],
+  "content_hash": "36c6fe0ef91b1cace368c4b62de7281e67bd8563a0e36c15c622e2d86f3de293",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:10:00.749Z"
+}

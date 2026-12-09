@@ -1,0 +1,24 @@
+{
+  "uuid": "7fFA",
+  "source_path": "llg/mpsi/05/7fFA.tex",
+  "summary": "L'exercice demande de déterminer une application f de N*×N* dans N* vérifiant trois propriétés : symétrie, identité et une propriété additive. Le contexte est purement algébrique.",
+  "concepts": [
+    "fonction symétrique",
+    "fonction additive",
+    "pgcd",
+    "arithmétique dans Z",
+    "équation fonctionnelle",
+    "propriétés du pgcd"
+  ],
+  "methods": [
+    "résolution d'équation fonctionnelle",
+    "utilisation des propriétés du pgcd"
+  ],
+  "objects": [
+    "application de N*×N* dans N*",
+    "fonction vérifiant des conditions algébriques"
+  ],
+  "content_hash": "b864e32a6b0f4af0292bb83940cd1bfbe757538c9bc2e1aef256d24607c74621",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:03:33.272Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "vpTv",
+  "source_path": "llg/mpsi/10/vpTv.tex",
+  "summary": "L'exercice demande de structurer G1×G2 comme un groupe en définissant une loi de composition interne et de montrer qu'une application Ψφ₁,φ₂ est un endomorphisme de ce groupe produit. Il étudie aussi la stabilité de sous-groupes particuliers par les endomorphismes.",
+  "concepts": [
+    "groupe produit",
+    "endomorphisme de groupe",
+    "stabilité par un morphisme",
+    "loi de groupe",
+    "sous-groupe"
+  ],
+  "methods": [
+    "vérification des propriétés de groupe",
+    "étude de la stabilité"
+  ],
+  "objects": [
+    "groupe produit G1×G2",
+    "endomorphisme Ψφ₁,φ₂",
+    "sous-groupes G'_1 et G'_2"
+  ],
+  "content_hash": "aa427f43169011ce5eeba4670895103bdf47a9b4171a2b119e3f0b0302ec1bf3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:37:30.834Z"
+}

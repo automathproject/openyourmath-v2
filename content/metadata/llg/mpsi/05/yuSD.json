@@ -1,0 +1,26 @@
+{
+  "uuid": "yuSD",
+  "source_path": "llg/mpsi/05/yuSD.tex",
+  "summary": "L'exercice demande de déterminer s'il existe des nombres rationnels x et y vérifiant l'équation x² + y² = 3. Le contexte est purement algébrique, sans application concrète mentionnée.",
+  "concepts": [
+    "nombres rationnels",
+    "équation diophantienne",
+    "congruences modulo 3",
+    "descente infinie",
+    "divisibilité",
+    "valuation 3-adique"
+  ],
+  "methods": [
+    "réduction modulo 3",
+    "descente infinie",
+    "argument par l'absurde"
+  ],
+  "objects": [
+    "équation x² + y² = 3",
+    "nombres entiers",
+    "fractions irréductibles"
+  ],
+  "content_hash": "be919e2e1683afd5d11b0358e6375e9ad67b6b2c71528a0916f3ae8f543af3fd",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T00:08:41.554Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "3DXr",
+  "source_path": "llg/mpsi/03/3DXr.tex",
+  "summary": "Résoudre des équations ensemblistes où l'inconnue est un ensemble, en utilisant les propriétés d'appartenance et d'inclusion. L'énoncé considère des cas avec singletons et paires.",
+  "concepts": [
+    "appartenance",
+    "inclusion",
+    "singleton",
+    "paire",
+    "ensemble vide",
+    "ensemble des parties",
+    "paradoxe de Russell"
+  ],
+  "methods": [
+    "résolution d'équations ensemblistes",
+    "analyse par cas",
+    "utilisation de la définition de l'ensemble des parties"
+  ],
+  "objects": [
+    "ensemble",
+    "singleton",
+    "paire",
+    "ensemble vide"
+  ],
+  "content_hash": "59c146b932bd66197e3c841c08954d8fd3c226a1e42c2e0eaec7d7132d88bfc7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-08T23:43:34.932Z"
+}
