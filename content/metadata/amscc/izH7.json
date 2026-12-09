@@ -1,30 +1,31 @@
 {
   "uuid": "izH7",
   "source_path": "amscc/izH7.tex",
-  "summary": "L'exercice demande de représenter graphiquement trois domaines du plan définis par des inéquations et de déterminer les points d'intersection de leurs frontières. Les domaines sont définis par des cercles, une parabole et une droite.",
+  "summary": "L'exercice demande de représenter graphiquement trois domaines du plan définis par des inéquations et de déterminer les points d'intersection de leurs frontières. Les domaines sont un segment de disque, une région entre une parabole et une droite, et une demi-couronne circulaire.",
   "concepts": [
-    "géométrie analytique",
-    "équation de cercle",
-    "équation de parabole",
     "inéquation",
+    "courbe frontière",
     "intersection de courbes",
+    "disque",
+    "parabole",
     "demi-plan",
-    "couronne circulaire"
+    "couronne circulaire",
+    "représentation graphique"
   ],
   "methods": [
+    "résolution d'inéquations",
     "représentation graphique",
-    "résolution d'équations",
-    "analyse d'inéquations",
-    "identification de points d'intersection"
+    "calcul de points d'intersection",
+    "analyse de conditions"
   ],
   "objects": [
-    "cercle",
-    "parabole",
-    "droite",
     "domaine du plan",
+    "cercle",
+    "droite verticale",
+    "parabole",
     "couronne circulaire"
   ],
-  "content_hash": "e5f99c54822fd822d6add018af2f023dc8873abdf7cf846c75590e31f51ae89d",
+  "content_hash": "e35d34686c396591b6f1d0f0dd671675a05d92500cf9361478dbddd76823e291",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T23:25:13.781Z"
+  "indexed_at": "2026-12-09T23:34:52.620Z"
 }

@@ -1,14 +1,15 @@
 {
   "uuid": "hacR",
   "source_path": "amscc/hacR.tex",
-  "summary": "L'exercice demande de représenter graphiquement des ensembles définis par des inéquations linéaires dans le plan, en distinguant les frontières incluses ou exclues. Il faut ensuite prouver qu'aucun point ne satisfait simultanément trois de ces inéquations.",
+  "summary": "L'exercice demande de représenter graphiquement quatre ensembles définis par des inéquations linéaires dans le plan, en distinguant les frontières incluses ou exclues. Il faut ensuite prouver qu'aucun point ne satisfait simultanément trois de ces inéquations.",
   "concepts": [
     "inéquation linéaire",
     "demi-plan",
     "frontière incluse ou exclue",
+    "système d'inéquations",
     "intersection de demi-plans",
-    "représentation graphique",
-    "système d'inéquations"
+    "géométrie analytique",
+    "représentation graphique"
   ],
   "methods": [
     "test de point",
@@ -17,12 +18,13 @@
     "raisonnement par l'absurde"
   ],
   "objects": [
-    "inéquation à deux variables",
+    "inéquation linéaire à deux variables",
     "demi-plan",
     "frontière",
-    "point test"
+    "point test",
+    "système d'inéquations"
   ],
-  "content_hash": "08ced0325fcb7b5c825b4779ce750cc204e67349ff00553130255cf3c7f1e136",
+  "content_hash": "9d2f856cde1640214978bdb41939c10e6299f555bcd05a3b6b013c66672e8858",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T23:25:03.064Z"
+  "indexed_at": "2026-12-09T23:33:39.540Z"
 }

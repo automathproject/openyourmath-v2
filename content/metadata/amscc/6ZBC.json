@@ -1,30 +1,30 @@
 {
   "uuid": "6ZBC",
   "source_path": "amscc/6ZBC.tex",
-  "summary": "L'exercice demande de démontrer des inégalités entre fonctions pour caractériser un domaine D défini par des inéquations, puis d'en déduire des propriétés géométriques comme la symétrie et un encadrement de son aire.",
+  "summary": "L'exercice demande de démontrer des inégalités entre fonctions et de caractériser un domaine D défini par des inéquations dans le plan, en étudiant ses propriétés géométriques et sa symétrie.",
   "concepts": [
     "inégalité",
     "domaine du plan",
     "symétrie",
-    "aire d'un domaine",
-    "inclusion d'ensemble",
-    "équivalence logique"
+    "parabole",
+    "racine carrée",
+    "inclusion d'ensembles",
+    "aire d'un domaine"
   ],
   "methods": [
-    "manipulation algébrique",
+    "manipulation algébrique d'inégalités",
     "description d'un domaine en x puis en y",
-    "symétrie par échange de coordonnées",
+    "analyse de symétrie",
     "encadrement d'aire"
   ],
   "objects": [
     "domaine défini par inéquations",
     "courbes",
     "parabole",
-    "racine carrée",
-    "carré unité",
-    "triangles"
+    "fonction racine carrée",
+    "carré unité"
   ],
-  "content_hash": "beab1b5c7b45d86b7434fb8b9f7d60d649c1386e082b2df9c117ff748651a8bc",
+  "content_hash": "6c80b16251acfc68fa9114774c5c1e2035728e3d34d6583c5921cde862214172",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T23:24:33.496Z"
+  "indexed_at": "2026-12-09T23:35:41.327Z"
 }

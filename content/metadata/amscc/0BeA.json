@@ -1,27 +1,28 @@
 {
   "uuid": "0BeA",
   "source_path": "amscc/0BeA.tex",
-  "summary": "L'exercice demande de modéliser les zones de détection de deux radars par des inéquations, de trouver leurs points d'intersection, et d'analyser la couverture d'une route par ces radars. Le contexte concret implique deux radars positionnés dans un repère orthonormé.",
+  "summary": "L'exercice modélise la couverture de deux radars par des disques dans le plan. Il demande de décrire ces zones par des inéquations, de trouver leurs points d'intersection, et d'analyser la couverture d'une route rectiligne.",
   "concepts": [
     "distance dans le plan",
-    "équation de cercle",
+    "disque",
     "intersection de disques",
     "réunion de disques",
-    "inéquation cartésienne"
+    "inéquation cartésienne de cercle",
+    "géométrie analytique"
   ],
   "methods": [
     "calcul de distance",
-    "résolution d'équations",
-    "soustraction d'équations",
+    "résolution d'équations cartésiennes",
+    "manipulation d'inéquations",
     "analyse d'intervalles"
   ],
   "objects": [
-    "cercles",
     "disques",
+    "cercles",
     "points d'intersection",
     "route rectiligne"
   ],
-  "content_hash": "08c8ddfa623c20760f32c4b96995fd831e9a9897e2d5fa60ac300104409c2d77",
+  "content_hash": "2e42b4563d9ad8c445a7f377d5161a2e96c0a5cb04b5fe169040923148ef35d3",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T23:24:12.614Z"
+  "indexed_at": "2026-12-09T23:35:24.759Z"
 }

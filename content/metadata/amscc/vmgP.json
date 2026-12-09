@@ -1,7 +1,7 @@
 {
   "uuid": "vmgP",
   "source_path": "amscc/vmgP.tex",
-  "summary": "L'exercice demande de traduire graphiquement trois domaines du plan délimités par des frontières (droites, parabole, cercle) en systèmes d'inéquations, en tenant compte de l'inclusion ou l'exclusion des frontières. Il faut aussi vérifier l'appartenance de deux points à l'un des domaines.",
+  "summary": "L'exercice demande de traduire graphiquement trois domaines du plan délimités par des frontières (droites, parabole, cercle) en systèmes d'inéquations. Il faut aussi vérifier l'appartenance de deux points à l'un des domaines.",
   "concepts": [
     "inéquation",
     "frontière incluse ou exclue",
@@ -14,17 +14,17 @@
   ],
   "methods": [
     "lecture graphique d'équation",
-    "détermination de l'inégalité par test de point",
-    "analyse de la nature des frontières"
+    "détermination de sens d'inégalité par point test",
+    "interprétation de traits pleins/pointillés"
   ],
   "objects": [
     "domaine du plan",
     "droite",
     "parabole",
     "cercle",
-    "point du plan"
+    "point"
   ],
-  "content_hash": "1b3515de0b464cf8cf6ab61fcb03666c3cf77b570108afbcbf60e279f23fbc7e",
+  "content_hash": "93ff450ea707b0400763fc74aa1399f75941df5cf28299b489efe993a65de89e",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T23:25:52.968Z"
+  "indexed_at": "2026-12-09T23:35:09.150Z"
 }
