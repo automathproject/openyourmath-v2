@@ -1,0 +1,25 @@
+{
+  "uuid": "lakf",
+  "source_path": "amscc/lakf.tex",
+  "summary": "L'exercice demande de déterminer l'équation d'une droite passant par deux points donnés dans le plan, puis de vérifier l'appartenance de points à une droite et de trouver une droite parallèle à une autre.",
+  "concepts": [
+    "équation de droite",
+    "coefficient directeur",
+    "droites parallèles",
+    "droites verticales",
+    "appartenance d'un point à une droite"
+  ],
+  "methods": [
+    "calcul du coefficient directeur",
+    "utilisation de la forme point-pente",
+    "vérification par substitution"
+  ],
+  "objects": [
+    "points du plan",
+    "équation cartésienne de droite",
+    "coefficient directeur"
+  ],
+  "content_hash": "8705ed9c7503d8243e926c97f757594d42e6f1ea59512a82ae93d435f0aeef2f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T23:25:32.807Z"
+}

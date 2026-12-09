@@ -1,0 +1,25 @@
+{
+  "uuid": "dzCn",
+  "source_path": "amscc/dzCn.tex",
+  "summary": "L'exercice demande de représenter graphiquement une bande définie par deux inéquations linéaires et un triangle défini par trois inéquations linéaires. Il faut ensuite vérifier si le triangle est contenu dans la bande et déterminer leur intersection.",
+  "concepts": [
+    "demi-plan",
+    "inéquation linéaire",
+    "intersection de domaines",
+    "représentation graphique"
+  ],
+  "methods": [
+    "représentation graphique de domaines",
+    "vérification d'appartenance à un domaine",
+    "analyse des sommets"
+  ],
+  "objects": [
+    "bande",
+    "triangle",
+    "inéquations linéaires",
+    "sommets"
+  ],
+  "content_hash": "39d6be3a090e4dd675cb7e5e62260b648c8de7c74aaef468b175300ad1566874",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T23:24:52.774Z"
+}

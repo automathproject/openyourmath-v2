@@ -1,0 +1,27 @@
+{
+  "uuid": "j9r8",
+  "source_path": "amscc/j9r8.tex",
+  "summary": "L'exercice demande de transformer deux équations de paraboles en forme canonique pour en déduire le sommet, l'axe de symétrie et le sens d'ouverture. Il faut ensuite déterminer les points d'intersection de chaque parabole avec les axes, puis tracer les deux paraboles dans un même repère, et enfin trouver leurs points d'intersection.",
+  "concepts": [
+    "forme canonique d'une parabole",
+    "sommet d'une parabole",
+    "axe de symétrie",
+    "sens d'ouverture d'une parabole",
+    "intersection de courbes",
+    "équation de parabole"
+  ],
+  "methods": [
+    "complétion du carré",
+    "résolution d'équation du second degré",
+    "tracé de courbes dans un repère orthonormé"
+  ],
+  "objects": [
+    "parabole",
+    "équation de parabole",
+    "points d'intersection",
+    "repère orthonormé"
+  ],
+  "content_hash": "0fd923fe2c6634cd5ba81844e96f5629cfb37f3d86564065b7b34d1d40e29b9e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-09T23:25:25.318Z"
+}
