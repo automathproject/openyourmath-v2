@@ -14,15 +14,15 @@
   "methods": [
     "intégration terme à terme",
     "changement de variable",
-    "estimation d'intégrale",
+    "évaluation d'intégrale",
     "passage à la limite sous le signe intégrale"
   ],
   "objects": [
     "somme double alternée",
-    "fonction intégrale",
-    "suite numérique"
+    "intégrale de fonction exponentielle",
+    "suite définie par intégrale"
   ],
-  "content_hash": "d420a28b06ed038e4ad3fc9bd6d1e34ec5727320ca901dba4f6b5be7e4eed291",
+  "content_hash": "8ae763494619842fdd6900a0decfaa940678d2da86f797e5c9336dca7ce2b9c5",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T23:16:59.788Z"
+  "indexed_at": "2026-12-09T07:55:34.117Z"
 }

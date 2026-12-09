@@ -8,22 +8,25 @@
     "récurrence forte",
     "principe du maximum",
     "unicité de la division euclidienne",
-    "inégalité télescopique"
+    "inégalité stricte",
+    "somme télescopique"
   ],
   "methods": [
     "récurrence forte",
     "division euclidienne",
+    "preuve par l'absurde",
+    "preuve directe",
     "argument combinatoire",
-    "injection",
-    "surjection"
+    "injection/surjection"
   ],
   "objects": [
     "entier naturel",
     "factorielle",
     "somme pondérée",
-    "coefficient borné"
+    "coefficient borné",
+    "division euclidienne"
   ],
-  "content_hash": "38c619b9e366041d5e9f2220e2cb872bb0480ceaba77783ba997ea24f5d076c0",
+  "content_hash": "800922435e111793847a821c99f7bbabb5f4e33d97f8f3d57bf1d2a659593fff",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T23:12:58.624Z"
+  "indexed_at": "2026-12-09T07:53:17.234Z"
 }

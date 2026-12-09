@@ -1,24 +1,28 @@
 {
   "uuid": "ne1U",
   "source_path": "llg/mpsi/01/ne1U.tex",
-  "summary": "L'exercice demande de construire explicitement des bijections entre différents ensembles : les entiers naturels et les entiers naturels strictement positifs, l'intervalle [0,1] avec lui-même, et l'intervalle [0,1] avec l'intervalle [0,1[.",
+  "summary": "L'exercice demande de construire explicitement des bijections entre différents ensembles d'entiers naturels et d'intervalles réels. Il s'agit de trouver des applications bijectives entre des ensembles de nombres.",
   "concepts": [
     "bijection",
     "ensemble dénombrable",
+    "ensemble des entiers naturels",
     "intervalle réel",
-    "fonction strictement décroissante"
+    "fonction injective",
+    "fonction surjective"
   ],
   "methods": [
     "construction explicite de bijection",
-    "utilisation de suites"
+    "utilisation de suites décroissantes"
   ],
   "objects": [
-    "ensemble des entiers naturels",
-    "ensemble des entiers naturels strictement positifs",
-    "intervalle [0,1]",
-    "intervalle [0,1["
+    "ensemble $\\N$",
+    "ensemble $\\N^*$",
+    "intervalle $]0,1]$",
+    "intervalle $[0,1]$",
+    "intervalle $[0,1[$",
+    "suite décroissante"
   ],
-  "content_hash": "1f4c868156914a1e795587c614b929dc3310c47529d89e6af1caaf4ec830f869",
+  "content_hash": "95c423866bd69f0de6a579469749eb28717b97f6840a5299b48032e364d96cba",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T23:42:17.911Z"
+  "indexed_at": "2026-12-09T08:16:40.415Z"
 }

@@ -1,28 +1,29 @@
 {
   "uuid": "M94h",
   "source_path": "llg/mpsi/02/M94h.tex",
-  "summary": "L'exercice demande de démontrer l'inégalité de Young pour des réels positifs et de déterminer les couples d'exposants pour lesquels un ensemble associé est borné.",
+  "summary": "L'exercice demande de démontrer l'inégalité de Young pour des réels positifs et de déterminer les couples d'exposants conjugués pour lesquels un ensemble associé est borné.",
   "concepts": [
     "inégalité de Young",
+    "exposants conjugués",
     "concavité du logarithme",
     "inégalité arithmético-géométrique",
-    "bornes supérieures et inférieures",
-    "exposants conjugués",
-    "fonctions convexes"
+    "bornitude d'un ensemble",
+    "fonctions convexes",
+    "majoration"
   ],
   "methods": [
     "utilisation de la concavité du logarithme",
-    "analyse de limites",
-    "comparaison de termes dominants",
-    "application de l'inégalité de Young"
+    "changement de variable",
+    "analyse de la limite",
+    "majoration par inégalité de Young"
   ],
   "objects": [
-    "exposants conjugués",
-    "ensemble de réels positifs",
-    "inégalité arithmético-géométrique",
-    "bornes d'un ensemble"
+    "exposants p et q",
+    "réels positifs a et b",
+    "ensemble de fractions rationnelles",
+    "inégalité arithmético-géométrique"
   ],
-  "content_hash": "7f16fd73e503e46963c9a5b04254ef1faa0391c8a71d1e7708b92ee109096cda",
+  "content_hash": "407bf79e09c6caaad2e2b6c90630a4129ecf76ebf1713ee2186fb6a1ee866494",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T23:26:59.518Z"
+  "indexed_at": "2026-12-09T07:56:47.691Z"
 }

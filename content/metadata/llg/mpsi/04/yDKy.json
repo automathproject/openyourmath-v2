@@ -5,12 +5,12 @@
   "concepts": [
     "relation binaire",
     "préordre",
-    "relation d'ordre",
+    "relation réflexive",
+    "relation transitive",
     "tournoi",
-    "réflexivité",
-    "transitivité",
-    "antisymétrie",
-    "élément minimal"
+    "ordre",
+    "élément minimal",
+    "relation antisymétrique"
   ],
   "methods": [
     "démonstration de réflexivité",
@@ -25,7 +25,7 @@
     "trace à gauche",
     "trace"
   ],
-  "content_hash": "fb13fd057354afd3a640c0733c058ab15ce2bf54ca20ad2117e85c5787d2fa85",
+  "content_hash": "4c5c017f3e1376c951801ff2d895067effb1c9d9c3451e7150ccd85d7f0148f7",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T23:54:04.380Z"
+  "indexed_at": "2026-12-09T08:03:29.957Z"
 }

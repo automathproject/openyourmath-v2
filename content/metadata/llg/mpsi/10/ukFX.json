@@ -1,25 +1,24 @@
 {
   "uuid": "ukFX",
   "source_path": "llg/mpsi/10/ukFX.tex",
-  "summary": "L'exercice demande de démontrer l'inégalité de réarrangement pour deux suites de réels ordonnées, en comparant les sommes pondérées par des permutations.",
+  "summary": "L'exercice demande de démontrer l'inégalité de réarrangement pour deux suites de réels ordonnées, en comparant la somme des produits des termes avec une permutation quelconque.",
   "concepts": [
     "inégalité de réarrangement",
     "permutation",
-    "suite croissante",
-    "somme finie",
-    "ordre total"
+    "somme de produits",
+    "ordre croissant",
+    "suite de réels"
   ],
   "methods": [
     "comparaison de sommes",
-    "utilisation de permutations",
-    "réarrangement de termes"
+    "utilisation de permutations"
   ],
   "objects": [
-    "suites de réels",
+    "suites ordonnées",
     "permutation",
     "somme de produits"
   ],
-  "content_hash": "01915adb4a0a6c2dd990c2059810ea55f9fbf457f45ff4bd9ef20535102b37ca",
+  "content_hash": "6fbee142298c3e70ec40c5d78ad009f8aefa86251c512fdc9759c60047b9ea40",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T00:08:13.731Z"
+  "indexed_at": "2026-12-09T08:05:41.422Z"
 }

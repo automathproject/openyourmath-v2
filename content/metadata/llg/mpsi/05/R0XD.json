@@ -1,7 +1,7 @@
 {
   "uuid": "R0XD",
   "source_path": "llg/mpsi/05/R0XD.tex",
-  "summary": "Montrer l'existence pour tout entier naturel n d'un multiple de 2^n dont l'écriture décimale a exactement n chiffres, tous égaux à 1 ou 2.",
+  "summary": "Montrer l'existence pour tout entier naturel n non nul d'un multiple de 2^n dont l'écriture décimale a exactement n chiffres, tous égaux à 1 ou 2.",
   "concepts": [
     "divisibilité",
     "division euclidienne",
@@ -12,14 +12,14 @@
   "methods": [
     "raisonnement par récurrence",
     "construction explicite",
-    "utilisation de congruences"
+    "analyse modulo"
   ],
   "objects": [
     "entier naturel",
     "multiple",
-    "chiffre décimal"
+    "écriture décimale"
   ],
-  "content_hash": "c352dcc6c0fdf1e5667d0ccb8af4a7f82a028784e70aac00d84b5218f6f3f782",
+  "content_hash": "af4fa85c447fc867f0d1d2574e10594d38fc8f238fe4d576f238b773385c9f39",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T23:13:44.262Z"
+  "indexed_at": "2026-12-09T07:53:43.769Z"
 }

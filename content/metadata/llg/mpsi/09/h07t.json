@@ -1,7 +1,7 @@
 {
   "uuid": "h07t",
   "source_path": "llg/mpsi/09/h07t.tex",
-  "summary": "L'exercice demande de démontrer une identité impliquant les modules de nombres complexes, puis d'en déduire une relation entre les modules de trois nombres complexes spécifiques.",
+  "summary": "L'exercice demande de démontrer l'identité du parallélogramme pour les nombres complexes et d'en déduire une relation impliquant la somme de modules.",
   "concepts": [
     "module d'un nombre complexe",
     "identité du parallélogramme",
@@ -10,15 +10,15 @@
   ],
   "methods": [
     "développement algébrique",
-    "identité du parallélogramme",
-    "substitution"
+    "identité remarquable",
+    "manipulation de modules"
   ],
   "objects": [
     "nombres complexes",
-    "modules de nombres complexes",
-    "racine carrée d'un nombre complexe"
+    "module de nombres complexes",
+    "racine carrée de nombres complexes"
   ],
-  "content_hash": "214f3c1597696e3d55a142696eb821083dd802d702d48d1d44c1113f8283de50",
+  "content_hash": "10bc7a9aadaec8414ff18260b9e5f503373594537e46ed30c4f383a4b36bd57f",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-09T00:00:51.686Z"
+  "indexed_at": "2026-12-09T08:05:28.429Z"
 }
