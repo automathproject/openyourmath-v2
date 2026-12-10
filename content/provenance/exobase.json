@@ -4,8 +4,8 @@
   "role": "exobase est l'usine : il possède les sources .tex, les images, les extraits de code, les figures interactives, les fiches, les référentiels (dont les programmes CPGE), les classifications relues et le référentiel auteurs. OpenYourMath ne possède que les données dérivées et les métadonnées sémantiques, dont les propositions de classification non relues.",
   "notes": "Le champ sync est écrit par scripts/sync-exobase.js et enregistre le commit exobase importé.",
   "sync": {
-    "commit": "f2f03ecdc3c76692f77cc9a3495ae33ae1696fae",
-    "date": "2026-12-09T23:32:44.246Z",
+    "commit": "e66c9756f9cb3fed4337e0f6e23bc3c4a66403f4",
+    "date": "2026-12-10T12:07:42.485Z",
     "sources": [
       "amscc",
       "apmep",
@@ -14,8 +14,8 @@
       "llg"
     ],
     "fichiers": {
-      "qcm": 1011,
-      "sources": 9466,
+      "qcm": 1012,
+      "sources": 9478,
       "images": 1390,
       "code": 15,
       "animations": 11,

@@ -1,0 +1,26 @@
+{
+  "uuid": "zi4p",
+  "source_path": "amscc/zi4p.tex",
+  "summary": "L'exercice demande de déterminer les primitives de quatre fonctions différentes en utilisant la méthode d'intégration par parties. Les fonctions à intégrer impliquent des produits de polynômes avec des fonctions logarithmiques ou trigonométriques.",
+  "concepts": [
+    "intégration par parties",
+    "primitive d'une fonction",
+    "fonction logarithme",
+    "fonction arc tangente",
+    "fonction exponentielle",
+    "fonction trigonométrique"
+  ],
+  "methods": [
+    "intégration par parties",
+    "choix de primitives pour simplifier le calcul",
+    "double intégration par parties"
+  ],
+  "objects": [
+    "fonction produit polynôme et logarithme",
+    "fonction produit polynôme et arc tangente",
+    "fonction produit exponentielle et trigonométrique"
+  ],
+  "content_hash": "908de7a412c83dc670a51ae06d7a1f40c29abd8daf20adde44186d404ae5322a",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T12:09:38.874Z"
+}

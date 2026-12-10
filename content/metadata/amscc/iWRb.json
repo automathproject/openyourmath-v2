@@ -1,0 +1,30 @@
+{
+  "uuid": "iWRb",
+  "source_path": "amscc/iWRb.tex",
+  "summary": "L'exercice étudie les propriétés d'une fonction F définie comme une intégrale de bornes 1 à x d'une fonction continue f. Il demande d'identifier les caractéristiques de F (primitive, parité, convexité, etc.) selon différentes hypothèses sur f.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "primitive d'une fonction",
+    "fonction continue",
+    "fonction croissante",
+    "fonction paire",
+    "fonction périodique",
+    "convexité"
+  ],
+  "methods": [
+    "dérivation d'une intégrale",
+    "analyse des propriétés de fonctions",
+    "calcul de primitive",
+    "étude de la convexité"
+  ],
+  "objects": [
+    "fonction définie par intégrale",
+    "fonction continue",
+    "fonction croissante",
+    "fonction paire",
+    "fonction périodique"
+  ],
+  "content_hash": "b7e6ac350d6f382dc94719bae8b790ff382e218f9bab856aa7ade6babae605ce",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T12:10:41.691Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "Xcwu",
+  "source_path": "amscc/Xcwu.tex",
+  "summary": "L'exercice demande d'estimer l'aire sous une parabole en utilisant les sommes de Darboux inférieure et supérieure, en découpant l'intervalle en n bandes verticales et en traçant des rectangles encadrant la courbe.",
+  "concepts": [
+    "somme de Darboux",
+    "intégrale de Riemann",
+    "fonction décroissante",
+    "encadrement d'une aire",
+    "approximation d'intégrale",
+    "convergence des sommes de Darboux"
+  ],
+  "methods": [
+    "méthode des rectangles",
+    "calcul de sommes de Darboux",
+    "estimation d'erreur",
+    "empilement des écarts"
+  ],
+  "objects": [
+    "parabole",
+    "somme de Darboux inférieure",
+    "somme de Darboux supérieure",
+    "rectangles d'encadrement",
+    "aire sous une courbe"
+  ],
+  "content_hash": "e3b7eb68556b7f586c8537e1cbaf6c347bd9ab630a8fad0fff190fb526f64bf9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T11:26:58.418Z"
+}

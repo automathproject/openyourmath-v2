@@ -1,0 +1,30 @@
+{
+  "uuid": "0b9G",
+  "source_path": "amscc/0b9G.tex",
+  "summary": "L'exercice demande d'estimer une intégrale impossible à calculer directement en utilisant des encadrements par des fonctions plus simples. On compare la fonction exponentielle e^{-x^2} à des polynômes pour obtenir une approximation de l'intégrale I entre 0 et 1.",
+  "concepts": [
+    "fonction exponentielle",
+    "intégrale impropre",
+    "encadrement de fonctions",
+    "approximation d'intégrale",
+    "inégalité exponentielle",
+    "linéarité de l'intégrale",
+    "comparaison d'aires"
+  ],
+  "methods": [
+    "comparaison de fonctions",
+    "intégration de polynômes",
+    "utilisation d'inégalités",
+    "approximation par encadrement",
+    "calcul de moyenne"
+  ],
+  "objects": [
+    "fonction e^{-x^2}",
+    "intégrale I",
+    "polynômes d'approximation",
+    "aires sous courbes"
+  ],
+  "content_hash": "6e9d9423e7a7d79697fa9314963536070b6e2628cc44a900070d7ec9fe97aedf",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T11:25:02.316Z"
+}

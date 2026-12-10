@@ -1,0 +1,28 @@
+{
+  "uuid": "bGWg",
+  "source_path": "amscc/bGWg.tex",
+  "summary": "L'exercice demande de calculer l'intégrale d'une fonction en escalier définie par morceaux sur l'intervalle [0,4], puis d'étudier les propriétés de continuité et de dérivabilité de sa primitive F. La fonction f est représentée graphiquement.",
+  "concepts": [
+    "fonction en escalier",
+    "intégrale d'une fonction en escalier",
+    "primitive d'une fonction",
+    "continuité",
+    "dérivabilité",
+    "théorème fondamental de l'analyse"
+  ],
+  "methods": [
+    "calcul de l'intégrale par sommation",
+    "étude de la continuité par limites",
+    "étude de la dérivabilité par pentes",
+    "relation de Chasles pour les intégrales"
+  ],
+  "objects": [
+    "fonction définie par morceaux",
+    "primitive F",
+    "intervalle [0,4]",
+    "points de discontinuité"
+  ],
+  "content_hash": "af629c11abe7432773a7bb1bba2a511a4dc381515da9eb7b170b2588fa212096",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T12:09:10.280Z"
+}

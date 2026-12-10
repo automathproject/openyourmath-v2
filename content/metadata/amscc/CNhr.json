@@ -1,0 +1,27 @@
+{
+  "uuid": "CNhr",
+  "source_path": "amscc/CNhr.tex",
+  "summary": "L'exercice demande de justifier la dérivabilité de deux fonctions définies par des intégrales à bornes variables et de calculer leurs dérivées. Il s'agit d'appliquer le théorème fondamental de l'analyse pour des intégrales à bornes dépendant d'un paramètre.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "intégrale à bornes variables",
+    "dérivée d'une fonction composée",
+    "continuité d'une fonction",
+    "dérivabilité d'une fonction"
+  ],
+  "methods": [
+    "calcul de la dérivée d'une intégrale à bornes variables",
+    "application du théorème fondamental de l'analyse",
+    "calcul de primitive",
+    "analyse du signe d'une dérivée"
+  ],
+  "objects": [
+    "fonction définie par une intégrale",
+    "fonction dérivable",
+    "fonction continue",
+    "tableau de variations"
+  ],
+  "content_hash": "078cc4b65824babfc1c3c27447e5ae7802a109d857866c4e890eafff9be2333c",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T11:26:19.260Z"
+}

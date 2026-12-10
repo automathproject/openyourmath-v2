@@ -1,0 +1,28 @@
+{
+  "uuid": "1Z1R",
+  "source_path": "amscc/1Z1R.tex",
+  "summary": "L'exercice demande de calculer une suite d'intégrales I_n définies sur [0,1] et d'étudier leur comportement à l'infini. Il explore aussi la relation entre ces intégrales et la série alternée S_n des inverses d'entiers.",
+  "concepts": [
+    "intégrale sur un intervalle borné",
+    "limite de suite",
+    "somme alternée",
+    "comparaison d'intégrales",
+    "linéarité de l'intégrale",
+    "téléscopage"
+  ],
+  "methods": [
+    "comparaison d'intégrales",
+    "linéarité de l'intégrale",
+    "téléscopage",
+    "encadrement de suite"
+  ],
+  "objects": [
+    "suite d'intégrales",
+    "somme alternée",
+    "fonction intégrée",
+    "limite de suite"
+  ],
+  "content_hash": "dfeeb08819f8760b33efe529d19755aa20c23d63d1a287b4ad04b26dea4846a9",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T11:25:35.200Z"
+}

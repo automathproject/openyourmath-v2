@@ -1,0 +1,27 @@
+{
+  "uuid": "YiRt",
+  "source_path": "amscc/YiRt.tex",
+  "summary": "Calculer des intégrales en reconnaissant la dérivée d'une fonction composée dans l'intégrande. Les fonctions intégrées sont continues sur leurs intervalles d'intégration.",
+  "concepts": [
+    "dérivée d'une fonction composée",
+    "théorème fondamental de l'analyse",
+    "primitive d'une fonction",
+    "intégrale définie",
+    "continuité d'une fonction"
+  ],
+  "methods": [
+    "reconnaissance de dérivées",
+    "calcul de primitives",
+    "intégration par reconnaissance de dérivées",
+    "application du théorème fondamental de l'analyse"
+  ],
+  "objects": [
+    "fonction composée",
+    "intégrale définie",
+    "primitive",
+    "dérivée"
+  ],
+  "content_hash": "db8edff115a833bd4850e7e2c97b8fd1411fe17408ac96476d4bdb51ae39eb37",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T12:08:38.189Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "flGE",
+  "source_path": "amscc/flGE.tex",
+  "summary": "L'exercice demande de démontrer des propriétés de fonctions continues à partir de leurs intégrales. Il utilise la positivité stricte de l'intégrale et le théorème des valeurs intermédiaires pour établir des résultats sur les zéros des fonctions et leurs intersections avec d'autres courbes.",
+  "concepts": [
+    "positivité stricte de l'intégrale",
+    "théorème des valeurs intermédiaires",
+    "fonction continue",
+    "intégrale d'une fonction",
+    "point fixe"
+  ],
+  "methods": [
+    "raisonnement par cas",
+    "construction de fonction auxiliaire",
+    "linéarité de l'intégrale"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale",
+    "point d'intersection",
+    "courbe"
+  ],
+  "content_hash": "558e675d4caae98b36fc964f13df880892c726503034db579052a376663d66a7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T12:09:56.829Z"
+}

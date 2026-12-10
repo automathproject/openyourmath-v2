@@ -1,0 +1,31 @@
+{
+  "uuid": "KWTB",
+  "source_path": "amscc/KWTB.tex",
+  "summary": "Calculer des intégrales en interprétant géométriquement les aires sous les courbes, sans chercher de primitive. Comparaison entre aire algébrique et aire géométrique. Utilisation des propriétés de l'intégrale comme la relation de Chasles et la linéarité.",
+  "concepts": [
+    "aire algébrique",
+    "aire géométrique",
+    "relation de Chasles",
+    "linéarité de l'intégrale",
+    "intégrale d'une constante",
+    "demi-disque",
+    "fonction valeur absolue"
+  ],
+  "methods": [
+    "interprétation géométrique de l'intégrale",
+    "découpage en parties",
+    "calcul d'aire de triangles",
+    "utilisation de la relation de Chasles",
+    "linéarité de l'intégrale"
+  ],
+  "objects": [
+    "fonction affine",
+    "fonction valeur absolue",
+    "fonction racine carrée",
+    "demi-cercle",
+    "triangles géométriques"
+  ],
+  "content_hash": "1c6d22a7ca2054db2d16ea4c9080af58542c92363d3a6d6410e20ab4230c2ee3",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2026-12-10T11:26:39.216Z"
+}
