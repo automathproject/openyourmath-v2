@@ -1,28 +1,32 @@
 {
   "uuid": "2yKp",
   "source_path": "apmep/terminale/2yKp.tex",
-  "summary": "L'exercice propose trois affirmations à évaluer en vrai ou faux. La première concerne les solutions d'une équation diophantienne linéaire, la deuxième porte sur le reste d'une division euclidienne, et la troisième examine l'existence de solutions entières pour une équation polynomiale.",
+  "summary": "L'exercice propose de déterminer la véracité de cinq affirmations portant sur l'arithmétique dans Z et le calcul matriciel. Les questions couvrent la résolution d'équations diophantiennes, les restes de divisions euclidiennes, la divisibilité et les puissances de matrices.",
   "concepts": [
+    "équation diophantienne",
     "théorème de Bézout",
     "théorème de Gauss",
-    "divisibilité dans Z",
+    "congruence",
     "division euclidienne",
-    "congruences",
-    "équation diophantienne"
+    "divisibilité",
+    "puissance de matrice",
+    "raisonnement par récurrence"
   ],
   "methods": [
-    "résolution d'équation diophantienne",
-    "utilisation des théorèmes de Bézout et Gauss",
-    "calcul de congruences",
-    "test de divisibilité"
+    "résolution d'équation linéaire à deux inconnues",
+    "calcul de congruence",
+    "test de diviseurs",
+    "calcul matriciel",
+    "résolution d'équation du second degré"
   ],
   "objects": [
-    "équation diophantienne linéaire",
-    "entiers relatifs",
-    "polynôme",
-    "reste de division euclidienne"
+    "couple d'entiers relatifs",
+    "entier naturel",
+    "matrice 2x2",
+    "matrice 3x3",
+    "matrice identité"
   ],
-  "content_hash": "e64033ab974dc56d8008f35f1f9c89cd09b3cb1e95c2b6cefe60688b47e1c166",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-30T08:30:49.774Z"
+  "content_hash": "dc7fd230984fc131b711de48147465841a46aef74041c86b080e9a5ca81cf944",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-11T14:50:48.284Z"
 }
