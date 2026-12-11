@@ -56,6 +56,38 @@ test('la page d’accueil annonce qu’aucun compte n’est nécessaire', async 
   await expect(page.locator('.landing-subtitle')).toContainText('libres et sans compte');
 });
 
+test('le nombre d’exercices de l’accueil est compté jusqu’au vrai total', async ({ page }) => {
+  await page.goto('/');
+  // Le total lu par les lecteurs d'écran est le nombre final, rendu par le serveur.
+  const total = (await page.locator('.landing-subtitle .sr-only').textContent()).trim();
+  expect(total).toMatch(/^\d[\d\s ]*$/);
+  await expect(page.locator('.landing-subtitle .count')).toHaveText(total);
+});
+
+test('sans animation demandée, le nombre est affiché d’emblée', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const total = (await page.locator('.landing-subtitle .sr-only').textContent()).trim();
+  await expect(page.locator('.landing-subtitle .count')).toBeVisible();
+  // Pas de comptage : le premier nombre visible est déjà le total.
+  expect((await page.locator('.landing-subtitle .count').textContent()).trim()).toBe(total);
+});
+
+test('le chemin de l’accueil mène à la partie de Parcourir qu’il annonce', async ({ page }) => {
+  await page.goto('/');
+  const etapes = page.locator('.browse-path .crumb');
+  await expect(etapes).toHaveCount(3);
+  for (const [index, cle] of ['level', 'module', 'chapter'].entries()) {
+    await expect(etapes.nth(index)).toHaveAttribute('href', new RegExp(`^/browse\\?.*${cle}=`));
+  }
+  const derniere = etapes.nth(2);
+  await expect(derniere).toBeVisible();
+  const annonce = (await derniere.locator('.crumb-count').textContent()).replace(/\D/g, '');
+  await derniere.click();
+  await expect(page).toHaveURL(/\/browse\?level=.+&module=.+&chapter=.+/);
+  await expect(page.locator('.result-count strong')).toHaveText(annonce);
+});
+
 for (const largeur of [768, 700, 660]) {
   test(`l’en-tête tient en largeur à ${largeur} px`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 900 });

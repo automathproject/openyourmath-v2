@@ -13,8 +13,13 @@
   import ResultsGrid from '$lib/components/search/ResultsGrid.svelte';
   import MobileExercisePreview from '$lib/components/search/MobileExercisePreview.svelte';
   import RandomExercisesCarousel from '$lib/components/search/RandomExercisesCarousel.svelte';
+  import LandingCount from '$lib/components/landing/LandingCount.svelte';
+  import BrowsePath from '$lib/components/landing/BrowsePath.svelte';
   import { listActions } from '$lib/stores/listStore.js';
   import { openExercise } from '$lib/utils/exerciseLink.js';
+
+  /** Chiffres de l'accueil (+page.server.js) : nombre d'exercices et chemin dans l'arborescence. */
+  export let data;
 
   import {
     searchQuery,
@@ -430,7 +435,13 @@
             aria-hidden="true"
           />
         </h1>
-        <p class="landing-subtitle">Plus de 8 000 exercices de mathématiques, libres et sans compte</p>
+        <p class="landing-subtitle">
+          {#if data?.intro?.total}
+            <LandingCount total={data.intro.total} /> exercices de mathématiques, libres et sans compte
+          {:else}
+            Des exercices de mathématiques, libres et sans compte
+          {/if}
+        </p>
 
         <div class="landing-search-box">
           <div class="landing-input-wrap">
@@ -462,6 +473,9 @@
           {/each}
         </div>
 
+        {#if data?.intro?.path?.length}
+          <BrowsePath path={data.intro.path} />
+        {/if}
         <a class="browse-all" href="/browse">Parcourir par classe ou par programme →</a>
       </div>
     </section>
