@@ -1,31 +1,32 @@
 {
   "uuid": "N21k",
   "source_path": "amscc/N21k.tex",
-  "summary": "L'exercice demande de réduire une matrice d'ordre 3 non diagonalisable par trigonalisation, puis de résoudre un système différentiel linéaire associé. On manipule des sous-espaces propres, des vecteurs propres et des matrices de passage.",
+  "summary": "L'exercice demande de réduire une matrice d'ordre 3 non diagonalisable par trigonalisation, puis de résoudre un système différentiel linéaire associé. On manipule des sous-espaces propres, des vecteurs propres et généralisés, et une matrice triangulaire supérieure.",
   "concepts": [
     "polynôme caractéristique",
     "valeur propre",
-    "sous-espace propre",
-    "matrice triangulaire supérieure",
+    "vecteur propre",
+    "vecteur généralisé",
     "trigonalisation",
-    "système différentiel linéaire",
-    "matrice de passage"
+    "matrice de passage",
+    "système différentiel linéaire"
   ],
   "methods": [
-    "calcul de déterminant",
-    "résolution de système linéaire",
+    "calcul de polynôme caractéristique",
+    "détermination de sous-espaces propres",
     "construction de base adaptée",
     "trigonalisation",
     "résolution de système différentiel"
   ],
   "objects": [
     "matrice 3x3",
-    "vecteurs propres",
     "sous-espaces propres",
-    "matrice triangulaire",
-    "système différentiel"
+    "vecteurs propres",
+    "vecteurs généralisés",
+    "matrice triangulaire supérieure",
+    "système différentiel linéaire"
   ],
-  "content_hash": "322cc7c76da1e57b2d09ceb7ecc745de4bcd21eec361aa8d1cd19580419c753f",
+  "content_hash": "31cf8c9fc3205ff97922e99377f4ebc7f654b6fc404f0188331d0b7ce8c3da85",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T09:28:25.619Z"
+  "indexed_at": "2026-12-11T17:06:01.572Z"
 }

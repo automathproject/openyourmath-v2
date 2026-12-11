@@ -1,30 +1,29 @@
 {
   "uuid": "eh2B",
   "source_path": "amscc/eh2B.tex",
-  "summary": "L'exercice demande d'étudier deux sous-espaces vectoriels de ℝ⁴, F et G, engendrés par des familles de vecteurs données. Il s'agit de déterminer des bases, les dimensions, leur intersection et vérifier si leur somme est directe.",
+  "summary": "L'exercice demande d'étudier deux sous-espaces vectoriels de ℝ⁴ engendrés par des familles de vecteurs données. Il s'agit de déterminer des bases, les dimensions, leur intersection et leur somme directe.",
   "concepts": [
     "sous-espace vectoriel",
     "famille libre",
     "famille liée",
     "base d'un espace vectoriel",
     "dimension d'un espace vectoriel",
-    "formule de Grassmann",
-    "somme directe"
+    "somme directe",
+    "formule de Grassmann"
   ],
   "methods": [
-    "combinaison linéaire",
     "résolution de système d'équations linéaires",
     "calcul de déterminant",
+    "combinaison linéaire",
     "utilisation de la formule de Grassmann"
   ],
   "objects": [
     "vecteurs de ℝ⁴",
-    "sous-espaces F et G",
-    "famille de vecteurs",
-    "somme de sous-espaces",
-    "intersection de sous-espaces"
+    "sous-espaces vectoriels",
+    "familles de vecteurs",
+    "matrice"
   ],
-  "content_hash": "95db318c15ac3cc7594c8f29c7ca1778064e1a9467067f35c83c8371e326a74a",
+  "content_hash": "8616cd03cce6d10436ae23740c851adc19859867748af2717b3d70ebbad3ba98",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-07T16:33:32.959Z"
+  "indexed_at": "2026-12-11T17:05:39.621Z"
 }

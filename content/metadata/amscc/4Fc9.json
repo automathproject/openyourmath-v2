@@ -1,7 +1,7 @@
 {
   "uuid": "4Fc9",
   "source_path": "amscc/4Fc9.tex",
-  "summary": "L'exercice demande de résoudre un système différentiel linéaire de deux équations à deux fonctions inconnues en utilisant la diagonalisation de la matrice associée. Le système est donné avec des conditions initiales spécifiques.",
+  "summary": "L'exercice demande de résoudre un système différentiel linéaire de deux équations à deux fonctions inconnues, avec une condition initiale. Il s'agit de diagonaliser la matrice associée pour trouver la solution générale, puis de déterminer la solution spécifique vérifiant la condition initiale.",
   "concepts": [
     "système différentiel linéaire",
     "diagonalisation",
@@ -12,18 +12,18 @@
   ],
   "methods": [
     "calcul du polynôme caractéristique",
-    "détermination des valeurs propres et vecteurs propres",
-    "changement de base",
-    "résolution d'équations différentielles scalaires"
+    "détermination des valeurs propres",
+    "détermination des vecteurs propres",
+    "résolution d'équations différentielles scalaires",
+    "application de la condition initiale"
   ],
   "objects": [
     "matrice carrée",
-    "système d'équations différentielles",
+    "vecteur colonne",
     "fonctions dérivables",
-    "vecteur propre",
-    "valeur propre"
+    "système différentiel"
   ],
-  "content_hash": "00c613266385eaf60351bbdb3e55022da563869b07c6a50b2210fc42479b0545",
+  "content_hash": "4a3584995047d37c7c331383f0a2f5ff1331a78b10fd6a3be535c16ab34005f1",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T09:27:19.704Z"
+  "indexed_at": "2026-12-11T17:05:49.921Z"
 }

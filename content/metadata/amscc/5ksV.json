@@ -16,16 +16,18 @@
     "calcul des images des vecteurs de la base",
     "détermination d'une base de l'image",
     "calcul du rang",
-    "résolution d'un système linéaire",
+    "résolution d'un système linéaire homogène",
     "construction de la matrice d'une application linéaire"
   ],
   "objects": [
     "application linéaire de ℝ³ dans ℝ³",
     "base canonique de ℝ³",
     "vecteurs de la base canonique",
-    "matrice d'une application linéaire"
+    "matrice d'une application linéaire",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire"
   ],
-  "content_hash": "0b2bf05d00e216115f099fa439128e3f3194eb5818ce74d3471448db7d19114c",
+  "content_hash": "8ec7ed8f5301f55b57112abf530904bf1630b4d1e6660238c97d6e5c26cb2e54",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-07T16:07:35.560Z"
+  "indexed_at": "2026-12-11T17:04:13.364Z"
 }

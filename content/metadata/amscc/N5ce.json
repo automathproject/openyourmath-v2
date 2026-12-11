@@ -9,26 +9,24 @@
     "somme directe d'espaces vectoriels",
     "projection vectorielle",
     "symétrie vectorielle",
-    "théorème du rang",
-    "base d'un espace vectoriel"
+    "base d'un espace vectoriel",
+    "théorème du rang"
   ],
   "methods": [
-    "calcul de noyau",
-    "calcul d'image",
-    "détermination de base",
-    "décomposition en somme directe",
-    "vérification de linéarité",
-    "calcul de matrice"
+    "calcul de noyau par résolution d'un système",
+    "détermination d'image par application de la base canonique",
+    "vérification de la somme directe",
+    "décomposition d'un vecteur en composantes",
+    "calcul de la composée d'applications linéaires"
   ],
   "objects": [
     "endomorphisme de ℝ³",
-    "noyau Ker p",
-    "image Im p",
+    "noyau d'un endomorphisme",
+    "image d'un endomorphisme",
     "vecteurs de ℝ³",
-    "somme directe Ker p ⊕ Im p",
-    "symétrie s"
+    "somme directe de sous-espaces"
   ],
-  "content_hash": "f3290af305764163074de626a537c78cc32bb5ead1d0a159bc19c6f346779566",
+  "content_hash": "853eaca29e375c569e9e6bfbc98c129bfc67632bbe175ea5109b1a549c337bcc",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-12-08T09:26:11.175Z"
+  "indexed_at": "2026-12-11T17:05:03.235Z"
 }
