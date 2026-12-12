@@ -21,6 +21,10 @@
   --oym-level: #8fcaca;
   --oym-red: #a3322f;
   --oym-red-soft: #fbeeec;
+  --oym-pane: #fcfaf5;             /* faces du fond d'un repère 3D */
+  --oym-surface-low: var(--oym-brand);   /* rampe de hauteur d'une surface : bas, */
+  --oym-surface-mid: #f6f1e7;            /* milieu */
+  --oym-surface-high: var(--oym-accent); /* et haut */
   --oym-font-size: 16px;
 
   container: oym-widget / inline-size;
@@ -84,6 +88,12 @@
 .oym-widget svg.plot text.t { fill: var(--oym-brand-text); font-weight: 650; }
 .oym-widget svg.plot text.o { fill: var(--oym-accent-text); font-weight: 650; }
 .oym-widget svg.plot text.m { fill: var(--oym-muted); }
+/* Repère 3D : on le fait tourner en le faisant glisser */
+.oym-widget svg.plot3 { cursor: grab; user-select: none; -webkit-user-select: none; }
+.oym-widget svg.plot3.on { cursor: grabbing; }
+.oym-widget svg.plot3 .pane { fill: var(--oym-pane); stroke: var(--oym-line); stroke-width: 1; }
+.oym-widget svg.plot3 .face { stroke: rgba(13, 60, 77, 0.22); stroke-width: 0.5; stroke-linejoin: round; }
+.oym-widget .oym-hint { margin: -2px 0 8px; text-align: center; }
 .oym-widget .fo-in { display: flex; align-items: center; height: 100%; font-size: 16px; line-height: 1.2; white-space: nowrap; }
 .oym-widget .fo-in.o { color: var(--oym-accent-text); }
 .oym-widget .fo-in.t { color: var(--oym-brand-text); }

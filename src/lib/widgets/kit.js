@@ -33,7 +33,8 @@
 (function (global) {
   'use strict';
 
-  const VERSION = 1;
+  // 1 : repère 2D, commandes, mise en page. 2 : repère 3D (kit.plot3d).
+  const VERSION = 2;
   const doc = global.document;
   const SVGNS = 'http://www.w3.org/2000/svg';
   let uid = 0;
@@ -87,6 +88,15 @@
 
   /** Nombre pour une formule TeX : virgule décimale « {,} ». */
   const tn = (x, d = 3) => fmt(x, d).replace(',', '{,}');
+
+  /** Graduations rondes de [a, b] : pas de 1, 2 ou 5 × 10^k, au plus 9 valeurs. */
+  function niceTicks(a, b) {
+    const out = [];
+    const s = Math.pow(10, Math.floor(Math.log10((b - a) / 6)));
+    const st = [1, 2, 5, 10].map((k) => k * s).find((k) => (b - a) / k <= 8);
+    for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(10));
+    return out;
+  }
 
   // Pointes de flèche : nom → couleur (variables de kit.css).
   const HEADS = { ah: '--oym-accent', ahk: '--oym-ink', aht: '--oym-brand' };
@@ -151,18 +161,11 @@
       g.replaceChildren();
       const [x0, x1] = this.xr;
       const [y0, y1] = this.yr;
-      const ticks = (a, b) => {
-        const out = [];
-        const s = Math.pow(10, Math.floor(Math.log10((b - a) / 6)));
-        const st = [1, 2, 5, 10].map((k) => k * s).find((k) => (b - a) / k <= 8);
-        for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(10));
-        return out;
-      };
-      for (const v of xt || ticks(x0, x1)) {
+      for (const v of xt || niceTicks(x0, x1)) {
         if (grid) svg('line', { x1: this.X(v), x2: this.X(v), y1: m.t, y2: this.h - m.b, class: 'grid' }, g);
         svg('text', { x: this.X(v), y: this.h - m.b + 17, 'text-anchor': 'middle', class: 'tick' }, g).textContent = fmt(v, 2);
       }
-      for (const v of yt || ticks(y0, y1)) {
+      for (const v of yt || niceTicks(y0, y1)) {
         if (grid) svg('line', { y1: this.Y(v), y2: this.Y(v), x1: m.l, x2: this.w - m.r, class: 'grid' }, g);
         svg('text', { x: m.l - 7, y: this.Y(v) + 4, 'text-anchor': 'end', class: 'tick' }, g).textContent = fmt(v, 2);
       }
@@ -330,6 +333,372 @@
     }
   }
 
+  // ---- Repère 3D (version 2) ----------------------------------------------
+
+  const DEG = Math.PI / 180;
+
+  /** Couleur CSS (#rrggbb ou rgb(…)) → [r, g, b] ; `fallback` sinon. */
+  function rgb(css, fallback) {
+    const s = (css || '').trim();
+    let m = s.match(/^#([0-9a-f]{6})$/i);
+    if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+    m = s.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+    return m ? [+m[1], +m[2], +m[3]] : fallback;
+  }
+
+  /** Garde la partie du polygone [[x, y, z], …] où k·(z − c) ≥ 0 (k = ±1). */
+  function clipZ(pts, c, k) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const q = pts[(i + 1) % pts.length];
+      const pin = k * (p[2] - c) >= 0;
+      const qin = k * (q[2] - c) >= 0;
+      if (pin) out.push(p);
+      if (pin !== qin) {
+        const t = (c - p[2]) / (q[2] - p[2]);
+        out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]), c]);
+      }
+    }
+    return out;
+  }
+
+  // Lumière (repère de l'œil : droite, haut, vers l'œil), venue d'en haut à gauche.
+  const LIGHT = (() => {
+    const l = [-0.35, 0.55, 0.76];
+    const n = Math.hypot(...l);
+    return l.map((c) => c / n);
+  })();
+
+  /**
+   * Repère 3D : la boîte [x] × [y] × [z] en projection orthogonale, que l'on
+   * fait tourner en la faisant glisser (souris, doigt) ou aux flèches du clavier.
+   * Les objets des calques (facettes de surface, segments de courbe, points) sont
+   * triés du plus loin au plus proche à chaque vue : ce qui passe derrière la
+   * surface est caché. Les étiquettes (KaTeX) restent devant.
+   *
+   * view : [azimut, élévation] en degrés, comme view={az}{el} de pgfplots ;
+   * box : demi-côtés de la boîte affichée, relatifs ; rotate: false fige la vue ;
+   * onView(az, el) est appelée à chaque changement de vue.
+   */
+  class Plot3 {
+    constructor(parent, { w = 440, h = 440, x, y, z, box = [1, 1, 0.8], view = [30, 25], labels = [], ticks = {}, zoom = 1, maxWidth, title, rotate = true, hint = true, onView } = {}) {
+      Object.assign(this, { w, h, xr: x, yr: y, zr: z, box, ticks, onView, layers: new Map(), pool: [], pending: false });
+      [this.az, this.el] = view;
+      // Échelle fixe : la boîte tient dans le cadre quelle que soit la vue.
+      const m = 46;
+      this.s = zoom * Math.min((w / 2 - m) / Math.hypot(box[0], box[1]), (h / 2 - m) / Math.hypot(...box));
+      this.svg = svg('svg', { viewBox: `0 0 ${w} ${h}`, class: 'plot plot3', role: 'img' }, parent);
+      if (title) this.svg.setAttribute('aria-label', title);
+      if (maxWidth) this.svg.style.maxWidth = `${maxWidth}px`;
+      this.back = svg('g', {}, this.svg); // faces du fond, quadrillage, graduations
+      this.scene = svg('g', {}, this.svg); // objets triés par profondeur
+      this.top = svg('g', {}, this.svg); // étiquettes
+      this.axisTags = [0, 1, 2].map((k) => labels[k] && this.tag(this.top, labels[k], 'm'));
+      const style = global.getComputedStyle(this.svg);
+      const read = (name, fallback) => rgb(style.getPropertyValue(name), fallback);
+      this.ramp = [read('--oym-surface-low', [58, 143, 143]), read('--oym-surface-mid', [246, 241, 231]), read('--oym-surface-high', [184, 93, 63])];
+      if (rotate) {
+        this.interact();
+        if (hint) html('div', { class: 'oym-legend oym-hint' }, parent, 'Faire glisser la figure, ou utiliser les flèches du clavier, pour la tourner.');
+      }
+      this.render();
+    }
+
+    /** Coordonnées données → boîte normalisée [−bx, bx] × [−by, by] × [−bz, bz]. */
+    norm(x, y, z) {
+      const r = [this.xr, this.yr, this.zr];
+      return [x, y, z].map((v, k) => this.box[k] * ((2 * (v - r[k][0])) / (r[k][1] - r[k][0]) - 1));
+    }
+
+    /** Rotation de la vue : [droite, haut, vers l'œil] d'un vecteur de la boîte normalisée. */
+    turn([u, v, w]) {
+      const [ca, sa, ce, se] = this.trig;
+      const v1 = -sa * u + ca * v;
+      return [ca * u + sa * v, ce * w + se * v1, se * w - ce * v1];
+    }
+
+    /** Point de la boîte normalisée → [px, py, profondeur] (la profondeur croît vers l'œil). */
+    eye(p) {
+      const [a, b, c] = this.turn(p);
+      return [this.w / 2 + this.s * a, this.h / 2 - this.s * b, c];
+    }
+
+    /** Point en coordonnées données → [px, py, profondeur]. */
+    project(x, y, z) {
+      return this.eye(this.norm(x, y, z));
+    }
+
+    /** Vue courante [azimut, élévation], en degrés. */
+    get angles() {
+      return [this.az, this.el];
+    }
+
+    /** Change la vue (azimut modulo 360, élévation entre −90 et 90). */
+    view(az, el = this.el) {
+      this.az = ((az % 360) + 360) % 360;
+      this.el = Math.max(-90, Math.min(90, el));
+      this.render();
+      if (this.onView) this.onView(this.az, this.el);
+    }
+
+    /** Calque nommé, vidé à chaque appel ; ses objets sont redessinés à chaque vue. */
+    layer(name) {
+      let g = this.layers.get(name);
+      if (!g) this.layers.set(name, (g = { items: [], tags: [] }));
+      g.items.length = 0;
+      for (const t of g.tags) t.fo.remove();
+      g.tags.length = 0;
+      this.update();
+      return g;
+    }
+
+    /** Surface z = f(x, y) sur [x] × [y] (le repère par défaut), n × n mailles, coupée aux bornes de z. */
+    surface(g, f, { n = 30, x = this.xr, y = this.yr } = {}) {
+      const [z0, z1] = this.zr;
+      const grid = [];
+      for (let j = 0; j <= n; j++) {
+        const row = [];
+        for (let i = 0; i <= n; i++) {
+          const px = x[0] + ((x[1] - x[0]) * i) / n;
+          const py = y[0] + ((y[1] - y[0]) * j) / n;
+          row.push([px, py, f(px, py)]);
+        }
+        grid.push(row);
+      }
+      for (let j = 0; j < n; j++) {
+        for (let i = 0; i < n; i++) {
+          const quad = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]];
+          if (!quad.every((p) => Number.isFinite(p[2]))) continue;
+          const pts = clipZ(clipZ(quad, z0, 1), z1, -1);
+          if (pts.length < 3) continue;
+          const [a, b, c, d] = quad.map((p) => this.norm(...p));
+          const e = [0, 1, 2].map((k) => c[k] - a[k]);
+          const r = [0, 1, 2].map((k) => d[k] - b[k]);
+          const nv = [e[1] * r[2] - e[2] * r[1], e[2] * r[0] - e[0] * r[2], e[0] * r[1] - e[1] * r[0]];
+          const len = Math.hypot(...nv) || 1;
+          const mean = quad.reduce((s, p) => s + p[2], 0) / 4;
+          g.items.push({
+            kind: 'face',
+            pts: pts.map((p) => this.norm(...p)),
+            normal: nv.map((v) => v / len),
+            t: Math.max(0, Math.min(1, (mean - z0) / (z1 - z0))),
+          });
+        }
+      }
+      this.update();
+    }
+
+    /** Ligne brisée par les points [[x, y, z], …] ; les morceaux qui sortent de la boîte sont omis. */
+    poly(g, pts, cls = 'curve', { over = false } = {}) {
+      const r = [this.xr, this.yr, this.zr];
+      const inside = (p) => p.every((v, k) => Number.isFinite(v) && v >= r[k][0] - 1e-9 && v <= r[k][1] + 1e-9);
+      for (let i = 1; i < pts.length; i++) {
+        if (!inside(pts[i - 1]) || !inside(pts[i])) continue;
+        g.items.push({ kind: 'seg', pts: [this.norm(...pts[i - 1]), this.norm(...pts[i])], cls, over });
+      }
+      this.update();
+    }
+
+    /** Courbe paramétrée t ↦ F(t) = [x, y, z] sur [a, b]. */
+    curve(g, F, a, b, { n = 160, cls = 'curve', over } = {}) {
+      const pts = [];
+      for (let i = 0; i <= n; i++) pts.push(F(a + ((b - a) * i) / n));
+      this.poly(g, pts, cls, { over });
+    }
+
+    /** Segment de p à q ([x, y, z]), découpé en n morceaux pour passer devant ou derrière la surface. */
+    line(g, p, q, cls = 'ref', { n = 24, over } = {}) {
+      this.curve(g, (t) => p.map((c, k) => c + t * (q[k] - c)), 0, 1, { n, cls, over });
+    }
+
+    dot(g, x, y, z, r = 6, cls = 'pt', { over = false } = {}) {
+      g.items.push({ kind: 'dot', pts: [this.norm(x, y, z)], r, cls, over });
+      this.update();
+    }
+
+    /** Étiquette (formules permises) au point (x, y, z), décalée de (dx, dy) pixels, toujours devant. */
+    math(g, x, y, z, s, cls = '', anchor = 'start', dx = 0, dy = 0) {
+      const tag = Object.assign(this.tag(this.top, s, cls), { p: this.norm(x, y, z), anchor, dx, dy });
+      g.tags.push(tag);
+      this.update();
+      return tag.fo;
+    }
+
+    tag(parent, s, cls) {
+      const fo = svg('foreignObject', { width: 300, height: 30 }, parent);
+      return { fo, inner: html('div', { class: `fo-in ${cls}` }, fo, `<span>${s}</span>`) };
+    }
+
+    place(tag, px, py, anchor) {
+      const x = anchor === 'end' ? px - 300 : anchor === 'middle' ? px - 150 : px;
+      tag.fo.setAttribute('x', x.toFixed(1));
+      tag.fo.setAttribute('y', (py - 15).toFixed(1));
+      tag.inner.style.justifyContent = anchor === 'end' ? 'flex-end' : anchor === 'middle' ? 'center' : 'flex-start';
+    }
+
+    /** Redessin groupé : un seul rendu après une suite de tracés. */
+    update() {
+      if (this.pending) return;
+      this.pending = true;
+      queueMicrotask(() => {
+        this.pending = false;
+        this.render();
+      });
+    }
+
+    /** Faire glisser (souris, doigt) ou flèches du clavier : la vue tourne. */
+    interact() {
+      const el = this.svg;
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-roledescription', 'figure orientable');
+      let last = null;
+      let next = null;
+      let frame = 0;
+      const go = () => {
+        frame = 0;
+        const [a, e] = next;
+        next = null;
+        this.view(a, e);
+      };
+      el.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault(); // pas de sélection du texte des graduations
+        el.focus({ preventScroll: true });
+        last = [ev.clientX, ev.clientY];
+        el.setPointerCapture(ev.pointerId);
+        el.classList.add('on');
+      });
+      el.addEventListener('pointermove', (ev) => {
+        if (!last) return;
+        const k = 300 / (el.getBoundingClientRect().width || 300); // degrés par pixel
+        const [a, e] = next || [this.az, this.el];
+        next = [a - (ev.clientX - last[0]) * k, Math.max(-90, Math.min(90, e + (ev.clientY - last[1]) * k))];
+        last = [ev.clientX, ev.clientY];
+        if (!frame) frame = global.requestAnimationFrame(go);
+      });
+      const end = () => {
+        last = null;
+        el.classList.remove('on');
+      };
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+      el.addEventListener('keydown', (ev) => {
+        const step = { ArrowLeft: [5, 0], ArrowRight: [-5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[ev.key];
+        if (!step) return;
+        ev.preventDefault();
+        this.view(this.az + step[0], this.el + step[1]);
+      });
+    }
+
+    /** Couleur d'une facette : sa hauteur sur la rampe de kit.css, éclairée selon son inclinaison. */
+    shade(face) {
+      const [lo, mid, hi] = this.ramp;
+      const t = face.t;
+      const [A, B, u] = t < 0.5 ? [lo, mid, t * 2] : [mid, hi, t * 2 - 1];
+      const n = this.turn(face.normal);
+      const light = 0.62 + 0.38 * Math.abs(n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      const c = A.map((v, k) => Math.round((v + u * (B[k] - v)) * light));
+      return `rgb(${c[0]},${c[1]},${c[2]})`;
+    }
+
+    /** Faces du fond (les plus éloignées de l'œil), quadrillage, graduations et noms des axes. */
+    frame() {
+      const g = this.back;
+      g.replaceChildren();
+      const B = this.box;
+      const r = [this.xr, this.yr, this.zr];
+      const tickSets = [this.ticks.x, this.ticks.y, this.ticks.z].map((t, k) => t || niceTicks(...r[k]));
+      const toN = (k, v) => B[k] * ((2 * (v - r[k][0])) / (r[k][1] - r[k][0]) - 1);
+      const point = (k, v, rest) => {
+        const p = [...rest];
+        p[k] = v;
+        return p;
+      };
+      const d = (pts) => 'M' + pts.map((p) => this.eye(p).slice(0, 2).map((c) => c.toFixed(1)).join(' ')).join('L');
+      // Côté du fond de chaque axe : la face ±B[k] la plus éloignée de l'œil.
+      const back = [0, 1, 2].map((k) => (this.eye(point(k, B[k], [0, 0, 0]))[2] > 0 ? -1 : 1));
+      for (let k = 0; k < 3; k++) {
+        const [i, j] = [0, 1, 2].filter((m) => m !== k);
+        const corner = (si, sj) => point(j, sj * B[j], point(i, si * B[i], point(k, back[k] * B[k], [0, 0, 0])));
+        svg('path', { d: d([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)]) + 'Z', class: 'pane' }, g);
+        for (const [m, o] of [[i, j], [j, i]]) {
+          for (const v of tickSets[m]) {
+            const p = point(m, toN(m, v), point(k, back[k] * B[k], [0, 0, 0]));
+            svg('path', { d: d([point(o, -B[o], p), point(o, B[o], p)]), class: 'grid' }, g);
+          }
+        }
+      }
+      // Arêtes graduées : x et y sur le bas de la face avant, z sur l'arête verticale la plus à gauche.
+      const verticals = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [a * B[0], b * B[1], 0]);
+      const left = verticals.reduce((p, q) => (this.eye(p)[0] <= this.eye(q)[0] ? p : q));
+      const edges = [
+        [0, [0, -back[1] * B[1], back[2] * B[2]]],
+        [1, [-back[0] * B[0], 0, back[2] * B[2]]],
+        [2, left],
+      ];
+      for (const [k, base] of edges) {
+        const mid = this.eye(point(k, 0, base));
+        let ux = mid[0] - this.w / 2;
+        let uy = mid[1] - this.h / 2;
+        const len = Math.hypot(ux, uy) || 1;
+        ux /= len;
+        uy /= len;
+        const anchor = ux > 0.35 ? 'start' : ux < -0.35 ? 'end' : 'middle';
+        for (const v of tickSets[k]) {
+          const q = this.eye(point(k, toN(k, v), base));
+          svg('text', { x: (q[0] + 13 * ux).toFixed(1), y: (q[1] + 13 * uy + 4).toFixed(1), 'text-anchor': anchor, class: 'tick' }, g).textContent = fmt(v, 2);
+        }
+        if (this.axisTags[k]) this.place(this.axisTags[k], mid[0] + 38 * ux, mid[1] + 38 * uy, anchor);
+      }
+    }
+
+    render() {
+      const a = this.az * DEG;
+      const e = this.el * DEG;
+      this.trig = [Math.cos(a), Math.sin(a), Math.cos(e), Math.sin(e)];
+      this.frame();
+      const drawn = [];
+      for (const g of this.layers.values()) {
+        for (const it of g.items) {
+          const q = it.pts.map((p) => this.eye(p));
+          let depth = q.reduce((s, p) => s + p[2], 0) / q.length;
+          // Une courbe ou un point posé sur la surface passe devant sa facette.
+          if (it.kind !== 'face') depth = it.over ? Infinity : depth + (it.kind === 'dot' ? 0.08 : 0.05);
+          drawn.push({ it, q, depth });
+        }
+      }
+      drawn.sort((p, q) => p.depth - q.depth);
+      while (this.pool.length < drawn.length) this.pool.push(svg('path', {}, this.scene));
+      drawn.forEach(({ it, q }, i) => {
+        const el = this.pool[i];
+        const xy = q.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`);
+        if (it.kind === 'face') {
+          el.setAttribute('d', `M${xy.join('L')}Z`);
+          el.setAttribute('class', 'face');
+          el.setAttribute('fill', this.shade(it));
+          return;
+        }
+        el.removeAttribute('fill');
+        el.setAttribute('class', it.cls);
+        if (it.kind === 'seg') el.setAttribute('d', `M${xy[0]}L${xy[1]}`);
+        else {
+          const [px, py] = q[0];
+          el.setAttribute('d', `M${(px - it.r).toFixed(1)} ${py.toFixed(1)}a${it.r} ${it.r} 0 1 0 ${2 * it.r} 0a${it.r} ${it.r} 0 1 0 ${-2 * it.r} 0`);
+        }
+      });
+      for (let i = drawn.length; i < this.pool.length; i++) {
+        this.pool[i].removeAttribute('d');
+        this.pool[i].removeAttribute('fill');
+      }
+      for (const g of this.layers.values()) {
+        for (const t of g.tags) {
+          const [px, py] = this.eye(t.p);
+          this.place(t, px + t.dx, py + t.dy, t.anchor);
+        }
+      }
+    }
+  }
+
   // ---- Mise en page et commandes ------------------------------------------
 
   /**
@@ -434,7 +803,8 @@
   const kit = {
     svg, html, put, math, fmt, tn,
     plot: (parent, options) => new Plot(parent, options),
-    Plot, columns, controls, output, slider, button, segmented, ticker, reducedMotion,
+    plot3d: (parent, options) => new Plot3(parent, options),
+    Plot, Plot3, columns, controls, output, slider, button, segmented, ticker, reducedMotion,
   };
 
   // ---- Enregistrement et affichage ----------------------------------------

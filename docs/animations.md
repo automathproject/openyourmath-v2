@@ -134,12 +134,22 @@ autre que KaTeX, qui définit `OYMWidgets` :
 | `P.layer(nom, clip)` | calque vidé à chaque appel, découpé au cadre ; on y redessine ce qui bouge |
 | `P.graph(g, f, a, b, { n, cls })` | graphe de f, coupé aux asymptotes et aux sauts |
 | `P.fn`, `P.poly`, `P.dot`, `P.line`, `P.arrow`, `P.math`, `P.text`, `P.contours`, `P.heat`, `P.at` | tracés, étiquettes KaTeX, lignes de niveau, carte de couleur, position du pointeur |
+| `kit.plot3d(parent, { w, h, x, y, z, box, view, labels, ticks, zoom, maxWidth, title, rotate, onView })` | repère 3D (version 2 du kit), en projection orthogonale, que l'on tourne en le faisant glisser ou aux flèches du clavier ; `view: [azimut, élévation]` comme `view={az}{el}` de pgfplots |
+| `S.layer(nom)`, `S.surface(g, f, { n })`, `S.curve`, `S.poly`, `S.line`, `S.dot`, `S.math` | calques 3D : surface z = f(x, y) coloriée selon la hauteur et éclairée, courbes, segments, points (coordonnées `[x, y, z]`), étiquettes KaTeX ; le tout est trié du plus loin au plus proche à chaque vue |
+| `S.view(az, el)`, `S.angles` | changer ou lire la vue (boutons « Vue de dessus »…) |
 | `kit.controls(parent, { column })` | rangée de commandes |
 | `kit.slider`, `kit.button`, `kit.segmented` | curseur avec sa valeur, bouton, boutons exclusifs |
 | `kit.ticker(ms)` | lecture pas à pas, lancée par un bouton (ralentie avec `prefers-reduced-motion`) |
 | `kit.output(parent)`, `kit.put(el, html)` | zone de lecture des valeurs, remplie en HTML avec formules |
 | `kit.fmt(x, d)`, `kit.tn(x, d)` | nombre à la française, pour le texte ou pour une formule |
 | `kit.html`, `kit.svg`, `kit.math` | créer un élément, rendre les formules d'un élément |
+
+Dans un repère 3D, une courbe ou un point posé sur la surface passe devant sa
+facette ; `{ over: true }` le dessine toujours devant. La surface est coupée aux
+bornes de `z`, une courbe privée de ses morceaux hors de la boîte. La rampe de
+hauteur vient de `--oym-surface-low`, `-mid` et `-high` (`kit.css`). L'échelle
+est fixe, choisie pour que la boîte tienne dans le cadre quelle que soit la vue :
+exemple : `qGRj-selle-singe` (900 facettes, moins de 10 ms par vue).
 
 Classes de tracé : `curve` et `gr` (vert d'eau), `path` (orange), `ref`
 (pointillés gris), `red`, `lvl` (lignes de niveau), `pt` (point orange ; `pt t`
@@ -364,3 +374,7 @@ Pour changer l'aspect de toutes les figures, on modifie `kit.css`.
 - Les étiquettes d'un repère suivent sa réduction : sur un téléphone, un repère
   large reste lisible mais petit. Le bouton « Plein écran » du lecteur aide.
 - Une iframe hors du site n'a pas de hauteur automatique (voir « En iframe »).
+- Le repère 3D trie des facettes (algorithme du peintre) : deux surfaces qui se
+  coupent, ou de très grandes facettes, peuvent se masquer mal. On garde une
+  surface par repère et quelques centaines à un millier de facettes. Sur un
+  téléphone, la boîte, dimensionnée pour toutes les vues, reste petite.

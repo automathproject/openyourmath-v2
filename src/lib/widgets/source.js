@@ -7,7 +7,7 @@
 import { parse } from 'acorn';
 
 /** Version du kit (src/lib/widgets/kit.js) ; une figure déclare celle qu'elle attend. */
-export const KIT_VERSION = 1;
+export const KIT_VERSION = 2;
 
 /** Champs de meta : obligatoires, puis facultatifs. */
 const REQUIRED = ['title', 'description', 'author', 'kit'];
