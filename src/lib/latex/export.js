@@ -7,6 +7,7 @@
 import { latexMacroDefinitions as MACRO_DEFS } from '$lib/macros.js';
 import { NOTEBOOK_BASE_URL, NOTEBOOK_LINK_LABEL } from '$lib/notebooks.js';
 import { ANIMATION_PUBLIC_BASE_URL } from '$lib/animations.js';
+import { formatIaContribution } from '$lib/iaContributions.js';
 
 /**
  * Extrait le contenu textuel/LaTeX brut d'un bloc de contenu.
@@ -853,6 +854,9 @@ export function buildLatexExport(exercises, title, options = {}) {
     const meta = [ex.chapter, ex.author, ex.level, ex.difficulty ? `difficulté ${ex.difficulty}/5` : '']
       .filter(Boolean).join(' — ');
     if (meta) body.push(commentLine(meta));
+    for (const contribution of Array.isArray(ex.ai_contributions) ? ex.ai_contributions : []) {
+      if (contribution?.model) body.push(commentLine(formatIaContribution(contribution)));
+    }
     body.push(SEPARATOR);
 
     // Réécriture des images + collecte des fichiers requis

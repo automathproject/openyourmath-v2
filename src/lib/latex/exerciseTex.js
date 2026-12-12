@@ -13,6 +13,9 @@ export const META_FIELDS = [
   { key: "subchapter", cmd: "sousChapitre", label: "Sous-chapitre" },
   { key: "theme", cmd: "theme", label: "Thèmes" },
   { key: "author", cmd: "auteur", label: "Auteur" },
+  // \ia{modèle ; rôle ; date}, répétable (exobase#4) : meta.ia est une liste
+  // de valeurs brutes, une ligne \ia{} par entrée.
+  { key: "ia", cmd: "ia", label: "Contributions d'IA", repeatable: true },
   { key: "created_at", cmd: "datecreate", label: "Date de création" },
   { key: "organization", cmd: "organisation", label: "Organisation" },
   { key: "difficulty", cmd: "difficulte", label: "Difficulté" },
@@ -28,6 +31,8 @@ export const BLOCK_TYPES = [
   { type: "indication", cmd: "indication", label: "Indication" },
   { type: "reponse", cmd: "reponse", label: "Solution" },
 ];
+
+const REPEATABLE_KEYS = new Set(META_FIELDS.filter((f) => f.repeatable).map((f) => f.key));
 
 const CMD_BY_TYPE = Object.fromEntries(BLOCK_TYPES.map((b) => [b.type, b.cmd]));
 const TYPE_BY_CMD = Object.fromEntries(BLOCK_TYPES.map((b) => [b.cmd, b.type]));
@@ -69,6 +74,13 @@ export function buildExerciseTex(meta, blocks) {
 
   for (const field of META_FIELDS) {
     const raw = meta?.[field.key];
+    if (field.repeatable) {
+      const values = (Array.isArray(raw) ? raw : raw ? [raw] : [])
+        .map((v) => String(v ?? "").trim())
+        .filter(Boolean);
+      for (const v of values) lines.push(`\\${field.cmd}{${v}}`);
+      continue;
+    }
     const value = raw === null || raw === undefined ? "" : String(raw).trim();
     if (!value) continue;
     lines.push(`\\${field.cmd}{${value}}`);
@@ -227,7 +239,10 @@ export function parseExerciseTex(source) {
         latex: stripTexComments(content.trim()),
       });
     } else if (metaByCmd[commandName]) {
-      meta[metaByCmd[commandName]] = stripTexComments(content.trim());
+      const key = metaByCmd[commandName];
+      const value = stripTexComments(content.trim());
+      if (REPEATABLE_KEYS.has(key)) (meta[key] ||= []).push(value);
+      else meta[key] = value;
     }
   }
 

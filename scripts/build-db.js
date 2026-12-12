@@ -201,6 +201,7 @@ function runMigrations(db) {
     ['methods',      'TEXT'],
     ['objects',      'TEXT'],
     ['indexed_at',   'TEXT'],
+    ['ai_contributions', 'TEXT'],
   ];
   for (const [col, type] of toAdd) {
     if (!existing.has(col)) {
@@ -586,8 +587,8 @@ function insertExercises(db, exercises, authorsIdx, albertStore = loadAllAlbertM
       author, organization, license_code, license_url, video_id, created_at, updated_at, preview,
       hasIndication, hasSolution,
       content_json, source_path, source_hash, content_hash,
-      summary, concepts, methods, objects, indexed_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      summary, concepts, methods, objects, indexed_at, ai_contributions
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(uuid) DO UPDATE SET
       content_type = excluded.content_type,
       title        = excluded.title,
@@ -598,6 +599,7 @@ function insertExercises(db, exercises, authorsIdx, albertStore = loadAllAlbertM
       difficulty   = excluded.difficulty,
       module       = excluded.module,
       author       = excluded.author,
+      ai_contributions = excluded.ai_contributions,
       organization = excluded.organization,
       license_code = excluded.license_code,
       license_url  = excluded.license_url,
@@ -716,7 +718,10 @@ function insertExercises(db, exercises, authorsIdx, albertStore = loadAllAlbertM
           albertConcepts,
           albertMethods,
           albertObjects,
-          albertIndexedAt
+          albertIndexedAt,
+          Array.isArray(exercise.ai_contributions) && exercise.ai_contributions.length
+            ? JSON.stringify(exercise.ai_contributions)
+            : null
         );
 
         // Classification sémantique

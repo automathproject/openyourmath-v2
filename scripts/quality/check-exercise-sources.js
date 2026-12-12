@@ -29,6 +29,8 @@ const TOP_LEVEL_COMMANDS = new Set([
   'sousChapitre',
   'theme',
   'auteur',
+  // Contribution d'une IA, répétable : \ia{modèle ; rôle ; date} (exobase#4).
+  'ia',
   'organisation',
   'video',
   'datecreate',

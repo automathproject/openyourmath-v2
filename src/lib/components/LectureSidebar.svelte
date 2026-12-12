@@ -1,6 +1,7 @@
 <!-- src/lib/components/LectureSidebar.svelte -->
 <script>
   import MathRenderer from './MathRenderer.svelte';
+  import { formatIaDetail } from '$lib/iaContributions.js';
 
   export let exercise = {};
   export let similar = [];
@@ -101,6 +102,11 @@
         <dt>Auteur</dt>
         <dd>{exercise.author}</dd>
       {/if}
+
+      {#each exercise?.ai_contributions ?? [] as contribution (contribution)}
+        <dt title="Contribution d'une IA (une IA n'est pas un auteur)">IA</dt>
+        <dd>{formatIaDetail(contribution)}</dd>
+      {/each}
 
       {#if licenseLabel}
         <dt>Licence</dt>

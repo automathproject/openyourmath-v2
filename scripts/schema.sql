@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS exercises (
   difficulty INTEGER, -- NOUVEAU : nouvelle difficulté numérique (1-5 ou NULL)
   module TEXT,
   author TEXT,
+  ai_contributions TEXT, -- JSON : [{ model, role, date }] lus dans \ia{} (une IA n'est pas un auteur)
   organization TEXT,
   license_code TEXT,
   license_url TEXT,

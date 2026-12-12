@@ -94,6 +94,17 @@ rédigé ou relu la correction : la source doit le dire, en nommant le modèle
 **Terminé quand** : un exercice humain corrigé par une IA affiche ses auteurs
 et le nom du modèle, de la source jusqu'à la page.
 
+**État (12 décembre 2026)** : `\ia{}` est accepté par les deux validateurs
+(exobase et `test:tex`), lu par `scripts/parse-latex.js` (liste
+`ai_contributions` : modèle, rôle, date), stocké en base (colonne JSON
+`exercises.ai_contributions`, ajoutée par migration dans `build-db.js`),
+affiché dans les métadonnées de la fiche (ligne « IA ») et l'en-tête, repris
+en commentaire dans l'export LaTeX et conservé à l'aller-retour de
+l'éditeur (`exerciseTex.js`). Module commun : `src/lib/iaContributions.js`.
+Restent : filtre par co-auteur, et `/create` qui ajoute lui-même `\ia{}` avec
+le modèle de son assistant. Premiers exercices concernés : 40 exercices de
+la source exobase `llgpc`.
+
 ## Idées en attente
 
 - #11 Autres filières CPGE (TSI, TPC, TB, ECG)

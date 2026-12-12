@@ -23,6 +23,7 @@ import {
 import { extractIncludegraphicsImages } from './utils/image-artifacts.js';
 import { expandInsertNotebook } from '../src/lib/notebooks.js';
 import { replaceAnimationsWithPlaceholders } from '../src/lib/animations.js';
+import { parseIaContribution } from '../src/lib/iaContributions.js';
 import { CacheManager } from './utils/cache-manager.js';
 import { generatePreview } from './utils/previewUtils.js';
 import {
@@ -88,6 +89,8 @@ const CONFIG = {
     { name: 'sousChapitre', jsonKey: 'subchapter', isContent: false },
     { name: 'theme', jsonKey: 'theme', isContent: false },
     { name: 'auteur', jsonKey: 'author', isContent: false },
+    // \ia{modèle ; rôle ; date}, répétable (exobase#4) : liste ai_contributions.
+    { name: 'ia', jsonKey: 'ai_contributions', isContent: false },
     { name: 'organisation', jsonKey: 'organization', isContent: false },
     { name: 'video', jsonKey: 'video_id', isContent: false },
     { name: 'datecreate', jsonKey: 'created_at', isContent: false },
@@ -147,6 +150,7 @@ async function parseLatexFile(filePath) {
     difficulty: null,
     module: "",
     author: "",
+    ai_contributions: [],
     organization: "",
     video_id: "",
     created_at: "",
@@ -435,6 +439,10 @@ async function parseLatexFile(filePath) {
         mainData.artifacts.video = processedContent;
       } else if (commandObj.jsonKey === 'module') {
         mainData[commandObj.jsonKey] = processedContent;
+      } else if (commandObj.jsonKey === 'ai_contributions') {
+        // Le texte brut, sans preprocessLatex : modèle, rôle et date ne sont pas du LaTeX.
+        const contribution = parseIaContribution(finalContent);
+        if (contribution) mainData.ai_contributions.push(contribution);
       } else {
         mainData[commandObj.jsonKey] = processedContent;
       }
@@ -473,6 +481,7 @@ async function parseLatexFile(filePath) {
     difficulty: mainData.difficulty,
     module: mainData.module,
     author: mainData.author,
+    ai_contributions: mainData.ai_contributions,
     organization: mainData.organization,
     video_id: mainData.video_id,
     created_at: mainData.created_at,

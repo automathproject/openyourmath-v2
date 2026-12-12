@@ -5,6 +5,7 @@ import path from 'path';
 import { cpgeFilterClauses } from './cpge.js';
 import { resolveFtsQuery } from './ftsQuery.js';
 import { getLevelOrder } from '../utils/levelOrder.js';
+import { parseIaContributionsJson } from '../iaContributions.js';
 
 const DB_PATH = path.resolve('data/exercises.sqlite');
 
@@ -487,7 +488,7 @@ export async function getExerciseByUuid(uuid) {
     const exercise = db.prepare(`
       SELECT 
         uuid, content_type, title, chapter, subchapter, theme, level, difficulty, module,
-        author, organization, license_code, license_url,
+        author, organization, license_code, license_url, ai_contributions,
         video_id, created_at, updated_at, preview, summary,
         hasIndication, hasSolution,
         content_json, source_path
@@ -499,6 +500,8 @@ export async function getExerciseByUuid(uuid) {
       return null;
     }
     
+    exercise.ai_contributions = parseIaContributionsJson(exercise.ai_contributions);
+
     if (exercise.content_json) {
       try {
         exercise.content = JSON.parse(exercise.content_json);

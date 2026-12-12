@@ -5,6 +5,7 @@
   import { cubicOut } from 'svelte/easing';
   import Breadcrumb from './Breadcrumb.svelte';
   import NameRenderer from './NameRenderer.svelte';
+  import { formatIaContribution } from '$lib/iaContributions.js';
   import MathRenderer from './MathRenderer.svelte';
   import StarsRating from './StarsRating.svelte';
   import Chip from './Chip.svelte';
@@ -229,6 +230,13 @@
               <span class="attribution-text">{exercise.organization}</span>
             </div>
           {/if}
+
+          {#each exercise?.ai_contributions ?? [] as contribution (contribution)}
+            <div class="attribution-item attribution-ia" title="Une IA n'est pas un auteur de l'exercice">
+              <span class="attribution-icon">🤖</span>
+              <span class="attribution-text">{formatIaContribution(contribution)}</span>
+            </div>
+          {/each}
         </div>
       {/if}
     </div>
