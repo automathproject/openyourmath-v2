@@ -33,6 +33,8 @@ const TOP_LEVEL_COMMANDS = new Set([
   'ia',
   'organisation',
   'video',
+  // Durée estimée en minutes (content/FORMAT.md d'exobase).
+  'duree',
   'datecreate',
   'niveau',
   'difficulte',

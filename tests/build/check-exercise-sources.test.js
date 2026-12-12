@@ -33,6 +33,18 @@ describe('check-exercise-sources', () => {
     expect(validateSource(source, 'valid.tex')).toEqual([]);
   });
 
+  it('accepts an estimated duration \\duree in the header', () => {
+    const source = String.raw`
+\uuid{du01}
+\titre{Exercice minuté}
+\duree{10}
+\contenu{
+\question{Calculer $1+1$.}
+}`;
+
+    expect(validateSource(source, 'duree.tex')).toEqual([]);
+  });
+
   it('reports an exercise without question', () => {
     const source = String.raw`
 \uuid{bad01}
