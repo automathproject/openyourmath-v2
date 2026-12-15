@@ -1,7 +1,7 @@
 {
   "uuid": "bNCl",
   "source_path": "amscc/bNCl.tex",
-  "summary": "L'exercice demande d'implémenter et d'expérimenter des réseaux de neurones en Python, en utilisant la rétropropagation et la descente de gradient pour optimiser les paramètres. Il compare différentes méthodes d'apprentissage, initialisations, tailles de mini-lots, et régularisation.",
+  "summary": "L'exercice consiste à implémenter et analyser des réseaux de neurones en Python, en mettant en œuvre la rétropropagation, la descente de gradient, et diverses méthodes d'apprentissage. Il aborde des notions comme les mini-lots, le sur-apprentissage, la régularisation, et l'initialisation des poids.",
   "concepts": [
     "réseau de neurones",
     "rétropropagation",
@@ -9,16 +9,16 @@
     "mini-lots",
     "sur-apprentissage",
     "régularisation",
-    "fonction d'activation sigmoïde",
-    "fonction d'activation ReLU"
+    "initialisation des poids",
+    "fonction d'activation"
   ],
   "methods": [
     "vérification des gradients",
-    "initialisation des poids",
     "entraînement par lots",
     "entraînement par mini-lots",
     "arrêt précoce",
-    "régularisation L2"
+    "régularisation L2",
+    "analyse de la sensibilité à l'initialisation"
   ],
   "objects": [
     "réseau de neurones à couches cachées",
@@ -27,7 +27,7 @@
     "précision de test",
     "perte de validation"
   ],
-  "content_hash": "349cadf0dff39530887a7eb5040d0a90c52a16202baa0207a8680927dbc9f631",
+  "content_hash": "1d36f2e8893222460e74f87132daf6b3fa64462ff22a0d12cb229e3b0ae9cd5d",
   "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-08T17:05:14.124Z"
+  "indexed_at": "2026-12-15T18:26:16.099Z"
 }
