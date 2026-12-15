@@ -21,6 +21,7 @@ import {
 } from './utils/code2html-utils.js';
 
 import { extractIncludegraphicsImages } from './utils/image-artifacts.js';
+import { surfaceFromTikz } from './utils/pgfplots-surface.js';
 import { expandInsertNotebook } from '../src/lib/notebooks.js';
 import { replaceAnimationsWithPlaceholders } from '../src/lib/animations.js';
 import { parseIaContribution } from '../src/lib/iaContributions.js';
@@ -40,7 +41,10 @@ const fsPromises = fs.promises;
 
 // Chemins de sortie
 const TIKZ_ASSETS_PUBLIC_PATH = '/artifacts/tikz';
+// Surfaces pgfplots décrites pour la figure 3D de la version web (voir utils/pgfplots-surface.js).
+const SURFACES_PUBLIC_PATH = '/artifacts/surfaces';
 const ARTIFACTS_OUTPUT_DIR = ARTIFACTS_ROOT;
+const STATIC_OUTPUT_DIR = path.dirname(ARTIFACTS_ROOT);
 const CONTENT_ROOT_DIR = CONTENT_ROOT;
 const IMAGES_PUBLIC_BASE_PATH = '/artifacts/images';
 
@@ -225,6 +229,8 @@ async function parseLatexFile(filePath) {
 
   // Extraction TikZ
   const tikzReplacements = new Map();
+  // Surfaces pgfplots reconnues : écrites à côté des artefacts par processFile.
+  const surfaces = [];
   const tikzRegex = /(\\begin{tikzpicture}[\s\S]*?\\end{tikzpicture})/g;
   let tikzMatch;
   let tikzBlockIndex = 1;
@@ -240,14 +246,22 @@ async function parseLatexFile(filePath) {
 
     mainData.artifacts.tikz.push(tikzId);
     
+    // Une surface pgfplots devient aussi une figure 3D orientable dans la page ;
+    // le SVG reste l'image de secours, et le PDF garde le TikZ.
+    const { spec: surface } = surfaceFromTikz(tikzBlockWithComments);
+    const surfaceUrl = surface ? `${SURFACES_PUBLIC_PATH}/${exerciseUuid}-${tikzId}.json` : null;
+    if (surface) surfaces.push({ url: surfaceUrl, spec: surface });
+
     artifactsData.tikz.push({
       id: tikzId,
       url: publicUrl,
       latex: tikzBlockWithComments,
-      svg: ""
+      svg: "",
+      ...(surfaceUrl && { surface: surfaceUrl })
     });
     
-    const imgTag = `<img src="${publicUrl}" alt="Diagramme TikZ ${tikzBlockIndex}" class="tikz-svg-image">`;
+    let imgTag = `<img src="${publicUrl}" alt="Diagramme TikZ ${tikzBlockIndex}" class="tikz-svg-image">`;
+    if (surfaceUrl) imgTag = `<span class="oym-surface3d" data-surface="${surfaceUrl}">${imgTag}</span>`;
     tikzReplacements.set(tikzKey, imgTag);
     tikzBlockIndex++;
   }
@@ -493,7 +507,7 @@ async function parseLatexFile(filePath) {
     source_hash: mainData.source_hash
   };
 
-  return { mainData: orderedMainData, artifactsData };
+  return { mainData: orderedMainData, artifactsData, surfaces };
 }
 
 /**
@@ -508,7 +522,7 @@ async function processFile(inputPath, outputPath, cacheManager, options = {}) {
     
     console.log(`📄 Parsing: ${path.relative(CONFIG.content.inputDir, inputPath)}`);
     
-    const { mainData, artifactsData } = await parseLatexFile(inputPath);
+    const { mainData, artifactsData, surfaces } = await parseLatexFile(inputPath);
     
     if (!mainData.title) {
       console.warn(`⚠️  Missing title in ${inputPath}`);
@@ -527,6 +541,12 @@ async function processFile(inputPath, outputPath, cacheManager, options = {}) {
         await fsPromises.mkdir(ARTIFACTS_OUTPUT_DIR, { recursive: true });
         await fsPromises.writeFile(artifactPath, JSON.stringify(artifactsData, null, 2), 'utf8');
         console.log(`✨ Artifacts saved: → ${path.relative(path.resolve(__dirname, '..'), artifactPath)}`);
+        for (const { url, spec } of surfaces) {
+          const surfacePath = path.join(STATIC_OUTPUT_DIR, url);
+          await fsPromises.mkdir(path.dirname(surfacePath), { recursive: true });
+          await fsPromises.writeFile(surfacePath, JSON.stringify(spec), 'utf8');
+          console.log(`🧊 Surface 3D: → ${path.relative(path.resolve(__dirname, '..'), surfacePath)}`);
+        }
       }
     }
     

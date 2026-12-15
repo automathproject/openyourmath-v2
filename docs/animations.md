@@ -163,6 +163,41 @@ Copier le fichier dans `content/animations/amscc/` puis ouvrir
 route relit le fichier à chaque requête, un rechargement suffit. La figure
 arrive ensuite par les synchronisations, qui la trouvent identique.
 
+## Surfaces pgfplots en 3D, sans rien écrire
+
+Une figure TikZ qui n'est qu'un axe pgfplots de surfaces devient d'elle-même un
+repère 3D orientable dans la page d'exercice ; le PDF et l'export LaTeX gardent
+le TikZ. Aucune commande à ajouter dans la source.
+
+- **Reconnu** : `\addplot3[surf]{expression}` (surface z = f(x, y)) et
+  `\addplot3 (e₁, e₂, e₃)` d'une seule variable (courbe), avec les options
+  `domain`, `y domain` (ou `domain y`), `samples`, `samples y`, `view`,
+  `xlabel`… `zlabel`, `xmin`… `zmax`, `trig format plots`. Les options d'aspect
+  (`colormap`, `colorbar`, `width`, `shader`, `thick`…) sont ignorées : la
+  figure prend les couleurs du site.
+- **Expressions** : nombres, `x`, `y`, `pi`, `e`, `+ - * / ^`, parenthèses et
+  les fonctions usuelles de pgfmath (`exp`, `ln`, `sqrt`, `abs`, `sin`…), la
+  trigonométrie en degrés comme pgfmath. Elles sont calculées au build, sur la
+  grille de pgfplots : la page ne reçoit que des valeurs.
+- **Tout le reste** (autre tracé, nœud ou dessin dans la figure, option
+  inconnue, expression non reconnue) laisse la figure en SVG, comme avant.
+
+| Étape | Fichier | Rôle |
+|---|---|---|
+| Analyse | `scripts/utils/pgfplots-surface.js` | lit l'axe, compile les expressions sans `eval`, calcule les grilles, compose les noms d'axes avec KaTeX |
+| Parseur | `scripts/parse-latex.js` | écrit `static/artifacts/surfaces/<uuid>-tikz_<n>.json` et enveloppe l'image : `<span class="oym-surface3d" data-surface="…">` |
+| Affichage | `src/lib/actions/surfaceFigures.js` (appelé par `MathRenderer`) | à l'approche de l'écran, charge la description et le kit, remplace l'image par le repère 3D ; boutons « Vue initiale », « Vue de dessus », « Image fixe » |
+| Indexation | `scripts/build-db.js` | l'enveloppe est retirée avant le calcul de `content_hash` : elle ne déclenche pas de réindexation |
+| Test | `tests/build/pgfplots-surface.test.js` | expressions, lecture de l'axe, refus, surfaces du corpus |
+
+Dans la page, un glissement horizontal fait tourner la figure et un glissement
+vertical fait défiler la page (`touch-action: pan-y`) ; les flèches du clavier
+font tout tourner. Une courbe tracée après la surface reste devant elle, comme
+dans pgfplots, qui ne trie pas ses tracés. Après une modification de l'analyse,
+reparser les exercices concernés (`node scripts/parse-latex.js
+content/exercises/<source>/<uuid>.tex cache/exercises/<source> --force`), puis
+`pnpm build:tikz --uuid <uuid>` et `pnpm build:db`.
+
 ## Charte de création
 
 ### Quand en faire une

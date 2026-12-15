@@ -173,11 +173,16 @@ function cleanPreviewForSearch(preview) {
  * Couvre uniquement les blocs énoncé/question/réponse/indication.
  * Permet au Pipeline B de détecter si une réindexation est nécessaire.
  */
+const SURFACE_WRAPPER = /<span class=\\"oym-surface3d\\" data-surface=\\"[^"\\]*\\">(<img [^>]*>)<\/span>/g;
+
 function computeContentHash(contentArray) {
   if (!Array.isArray(contentArray)) return null;
   const semanticTypes = new Set(['enonce', 'question', 'reponse', 'indication', 'hint', 'answer', 'solution', 'texte', 'text']);
   const blocks = contentArray.filter(b => semanticTypes.has((b?.type || '').toLowerCase()));
-  return crypto.createHash('sha256').update(JSON.stringify(blocks)).digest('hex');
+  // L'enveloppe 3D d'une surface pgfplots (voir utils/pgfplots-surface.js) ne
+  // change pas le sens du bloc : elle ne doit pas déclencher de réindexation.
+  const json = JSON.stringify(blocks).replace(SURFACE_WRAPPER, '$1');
+  return crypto.createHash('sha256').update(json).digest('hex');
 }
 
 /**

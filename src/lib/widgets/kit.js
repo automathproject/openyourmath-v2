@@ -453,20 +453,20 @@
       return g;
     }
 
-    /** Surface z = f(x, y) sur [x] × [y] (le repère par défaut), n × n mailles, coupée aux bornes de z. */
-    surface(g, f, { n = 30, x = this.xr, y = this.yr } = {}) {
+    /** Surface z = f(x, y) sur [x] × [y] (le repère par défaut), n × ny mailles, coupée aux bornes de z. */
+    surface(g, f, { n = 30, ny = n, x = this.xr, y = this.yr } = {}) {
       const [z0, z1] = this.zr;
       const grid = [];
-      for (let j = 0; j <= n; j++) {
+      for (let j = 0; j <= ny; j++) {
         const row = [];
         for (let i = 0; i <= n; i++) {
           const px = x[0] + ((x[1] - x[0]) * i) / n;
-          const py = y[0] + ((y[1] - y[0]) * j) / n;
+          const py = y[0] + ((y[1] - y[0]) * j) / ny;
           row.push([px, py, f(px, py)]);
         }
         grid.push(row);
       }
-      for (let j = 0; j < n; j++) {
+      for (let j = 0; j < ny; j++) {
         for (let i = 0; i < n; i++) {
           const quad = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]];
           if (!quad.every((p) => Number.isFinite(p[2]))) continue;
@@ -607,7 +607,12 @@
       g.replaceChildren();
       const B = this.box;
       const r = [this.xr, this.yr, this.zr];
-      const tickSets = [this.ticks.x, this.ticks.y, this.ticks.z].map((t, k) => t || niceTicks(...r[k]));
+      // Au plus 6 graduations par arête : la boîte est petite, et vue de biais.
+      const sparse = (a, b) => {
+        const ticks = niceTicks(a, b);
+        return ticks.length > 6 ? ticks.filter((_, i) => i % 2 === (ticks.length % 2 ? 0 : 1)) : ticks;
+      };
+      const tickSets = [this.ticks.x, this.ticks.y, this.ticks.z].map((t, k) => t || sparse(...r[k]));
       const toN = (k, v) => B[k] * ((2 * (v - r[k][0])) / (r[k][1] - r[k][0]) - 1);
       const point = (k, v, rest) => {
         const p = [...rest];
@@ -648,7 +653,13 @@
           const q = this.eye(point(k, toN(k, v), base));
           svg('text', { x: (q[0] + 13 * ux).toFixed(1), y: (q[1] + 13 * uy + 4).toFixed(1), 'text-anchor': anchor, class: 'tick' }, g).textContent = fmt(v, 2);
         }
-        if (this.axisTags[k]) this.place(this.axisTags[k], mid[0] + 38 * ux, mid[1] + 38 * uy, anchor);
+        if (!this.axisTags[k]) continue;
+        if (k === 2) {
+          // Nom de l'axe vertical au-dessus de son arête : un nom long comme
+          // f(x, y) ne déborde pas du cadre à gauche.
+          const top = this.eye(point(2, B[2], base));
+          this.place(this.axisTags[k], top[0], top[1] - 18, 'middle');
+        } else this.place(this.axisTags[k], mid[0] + 38 * ux, mid[1] + 38 * uy, anchor);
       }
     }
 

@@ -1066,6 +1066,30 @@
 /* Exercise header, badges and actions moved to components */
 
 /* ==============================================
+   SURFACES 3D - surfaces pgfplots orientables
+   (src/lib/actions/surfaceFigures.js)
+   ============================================== */
+
+.oym-surface3d {
+  display: block;
+}
+
+.oym-surface3d--live {
+  max-width: 540px;
+  margin: 1rem auto;
+  text-align: left;
+}
+
+.oym-surface3d--live .oym-controls {
+  justify-content: center;
+}
+
+.oym-surface3d--live > .oym-surface3d__view > img {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+/* ==============================================
    ANIMATIONS - lecteur d'une animation d'exercice
    (src/lib/actions/animationFrames.js)
    ============================================== */
