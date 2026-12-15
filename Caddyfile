@@ -1,6 +1,25 @@
 # ./Caddyfile
 
 openyourmath.org, www.openyourmath.org {
+    # Figures et images lisibles par les partenaires (MathALÉA). Ce sont des
+    # fichiers statiques, servis avant les hooks de SvelteKit : leur CORS se
+    # pose ici. Même liste d'origines que src/lib/server/cors.js.
+    @artifacts_partenaire {
+        path /artifacts/*
+        header_regexp origine Origin ^https://(coopmaths\.fr|mathalea\.fr)$
+    }
+    # defer : appliqués après la réponse de l'application, pour ne pas être
+    # écrasés par ses en-têtes ; +Vary s'ajoute au Vary qu'elle envoie.
+    header @artifacts_partenaire {
+        defer
+        Access-Control-Allow-Origin {re.origine.0}
+        Access-Control-Allow-Methods "GET, OPTIONS"
+    }
+    header /artifacts/* {
+        defer
+        +Vary Origin
+    }
+
     # Fait un reverse proxy vers le service Docker nommé "app" sur le port 3000
     reverse_proxy app:3000
 }

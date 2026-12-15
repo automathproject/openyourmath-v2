@@ -4,6 +4,7 @@ import { searchExercises, getExerciseCount, getContextualFilterCounts, detectAut
 import { hybridSearch } from '$lib/db/hybridSearch.js';
 import { interpretQuery, filterValueForServer } from '$lib/search/queryIntent.js';
 import { checkRateLimit } from '$lib/server/rateLimiter.js';
+import { getClientIp } from '$lib/server/clientIp.js';
 import { trackAlbertEmbed, trackAlbertRerank, isEmbedThrottled, isRerankThrottled } from '$lib/server/albertQuota.js';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -22,13 +23,6 @@ function parseBool(v, defaultVal = false) {
 /** Supprime les caractères de contrôle et tronque pour les logs. */
 function sanitizeLog(s) {
   return String(s ?? '').replace(/[\x00-\x1f\x7f]/g, '').slice(0, 200);
-}
-
-function getClientIp(event) {
-  // Caddy transmet l'IP réelle via X-Forwarded-For
-  const forwarded = event.request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  try { return event.getClientAddress(); } catch { return 'unknown'; }
 }
 
 /** Retire les champs de scores des résultats pour le payload public. */

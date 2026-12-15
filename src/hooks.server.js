@@ -6,6 +6,7 @@
 import { env } from '$env/dynamic/private';
 import { verifier } from '$lib/server/signalement/session.js';
 import { COOKIE_SESSION } from '$lib/server/signalement/cookies.js';
+import { gererCors } from '$lib/server/cors.js';
 
 const BRIDGE = {
   ALBERT_API_KEY: env.ALBERT_API_KEY,
@@ -22,5 +23,6 @@ for (const [key, value] of Object.entries(BRIDGE)) {
 export const handle = ({ event, resolve }) => {
   // Identité vérifiée (forge ou GitHub) de la personne qui signale des erreurs.
   event.locals.auteur = verifier(event.cookies.get(COOKIE_SESSION), env.SIGNALEMENT_SESSION_SECRET);
-  return resolve(event);
+  // Lecture ouverte à MathALÉA sur /api/exercise et /api/chapters.
+  return gererCors(event, resolve);
 };
