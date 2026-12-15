@@ -1,0 +1,31 @@
+{
+  "uuid": "qtOP",
+  "source_path": "llgpc/pc/td05/qtOP.tex",
+  "summary": "L'exercice porte sur la construction et l'étude d'une méthode de quadrature basée sur l'interpolation de Lagrange. Il demande de justifier l'existence et l'unicité des poids de la formule d'intégration et d'estimer l'erreur d'approximation pour une fonction de classe $C^{n+1}$.",
+  "concepts": [
+    "forme linéaire",
+    "base duale",
+    "interpolation polynomiale",
+    "polynômes de Lagrange",
+    "matrice de Vandermonde",
+    "formule de quadrature",
+    "inégalité de Taylor-Lagrange",
+    "espace vectoriel des polynômes"
+  ],
+  "methods": [
+    "décomposition d'une forme linéaire",
+    "calcul de reste de Taylor",
+    "majoration d'erreur",
+    "utilisation de la symétrie",
+    "preuve par l'absurde"
+  ],
+  "objects": [
+    "polynôme de degré n",
+    "intégrale définie",
+    "famille de formes linéaires",
+    "fonction de classe C^{n+1}"
+  ],
+  "content_hash": "beb19c3a612c0588914c1a340d6c59ac3f24d06fa2143704ad621620b9782052",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:40:43.408Z"
+}

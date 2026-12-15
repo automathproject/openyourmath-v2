@@ -1,0 +1,32 @@
+{
+  "uuid": "1vXh",
+  "source_path": "llgpc/pc/opus04bis/1vXh.tex",
+  "summary": "L'exercice étudie l'opérateur de différence discrète $\\delta$ sur l'espace des polynômes. Il s'agit d'analyser ses propriétés algébriques, de calculer des sommes de puissances d'entiers et d'établir une formule de Taylor discrète via les polynômes de Hilbert.",
+  "concepts": [
+    "endomorphisme",
+    "noyau",
+    "image",
+    "degrés échelonnés",
+    "base canonique",
+    "matrice d'un endomorphisme",
+    "formule du binôme",
+    "récurrence"
+  ],
+  "methods": [
+    "calcul de matrice",
+    "identification de coefficients",
+    "sommation télescopique",
+    "composition d'opérateurs",
+    "preuve par récurrence"
+  ],
+  "objects": [
+    "espace vectoriel des polynômes",
+    "opérateur de différence",
+    "opérateur de translation",
+    "polynômes de Hilbert",
+    "somme de puissances"
+  ],
+  "content_hash": "adde06b98aafdf068d4ced39a47cf419e49669a659bc57ead2257bec5aedf8c8",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:43:41.241Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "NkB1",
+  "source_path": "llgpc/pc/td10/NkB1.tex",
+  "summary": "L'exercice demande de démontrer que la valeur absolue de la somme de tous les coefficients d'une matrice orthogonale d'ordre n est inférieure ou égale à n.",
+  "concepts": [
+    "matrice orthogonale",
+    "inégalité de Cauchy-Schwarz",
+    "théorème de Pythagore",
+    "norme euclidienne",
+    "produit scalaire"
+  ],
+  "methods": [
+    "interprétation par produit scalaire",
+    "calcul de norme"
+  ],
+  "objects": [
+    "matrice orthogonale",
+    "vecteur colonne",
+    "somme double"
+  ],
+  "content_hash": "9317dd5a2a6a3cd9f1f863c0f1a0e711754788fd3a697da8dfb4a5be53932436",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:39:05.897Z"
+}

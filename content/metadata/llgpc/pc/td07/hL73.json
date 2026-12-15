@@ -1,0 +1,27 @@
+{
+  "uuid": "hL73",
+  "source_path": "llgpc/pc/td07/hL73.tex",
+  "summary": "L'exercice demande de démontrer que le déterminant d'une matrice spécifique, associée à une matrice compagnon, est égal à un polynôme donné. La démonstration doit être effectuée selon trois approches méthodologiques différentes.",
+  "concepts": [
+    "déterminant",
+    "polynôme caractéristique",
+    "matrice compagnon",
+    "propriétés des polynômes",
+    "développement de Laplace"
+  ],
+  "methods": [
+    "récurrence",
+    "développement selon une ligne",
+    "développement selon une colonne",
+    "pivot de Gauss",
+    "calcul de déterminant par blocs"
+  ],
+  "objects": [
+    "matrice carrée",
+    "polynôme",
+    "matrice compagnon"
+  ],
+  "content_hash": "a12d8f5ab159ded4ca66e5cfbb8ebd515c76db92a149e307c9504cf93bf563dc",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:37:30.881Z"
+}

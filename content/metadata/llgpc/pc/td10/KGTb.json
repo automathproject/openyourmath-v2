@@ -1,0 +1,30 @@
+{
+  "uuid": "KGTb",
+  "source_path": "llgpc/pc/td10/KGTb.tex",
+  "summary": "L'exercice porte sur l'étude du produit scalaire de Frobenius sur l'espace des matrices carrées réelles. Il demande de démontrer les propriétés de la norme associée, notamment son caractère sous-multiplicatif, et d'étudier l'orthogonalité entre matrices symétriques et antisymétriques.",
+  "concepts": [
+    "produit scalaire",
+    "norme de Frobenius",
+    "inégalité de Cauchy-Schwarz",
+    "norme sous-multiplicative",
+    "orthogonalité",
+    "projection orthogonale",
+    "matrice symétrique",
+    "matrice antisymétrique"
+  ],
+  "methods": [
+    "calcul de trace",
+    "décomposition en somme directe",
+    "application du théorème de Pythagore",
+    "majoration par Cauchy-Schwarz"
+  ],
+  "objects": [
+    "matrice carrée réelle",
+    "espace euclidien",
+    "norme associée",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "55c76be178a5d891d9d517b8be4986d2a7476b524887f46937246063a122adc4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:39:40.127Z"
+}

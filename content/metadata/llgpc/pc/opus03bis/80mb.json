@@ -1,0 +1,31 @@
+{
+  "uuid": "80mb",
+  "source_path": "llgpc/pc/opus03bis/80mb.tex",
+  "summary": "L'exercice traite de l'existence et de l'unicité de la représentation des entiers naturels et des nombres réels de l'intervalle [0, 1[ dans une base b donnée. Il explore également des généralisations vers les bases mixtes et le lien entre la rationalité d'un réel et la périodicité de son développement.",
+  "concepts": [
+    "système de numération",
+    "division euclidienne",
+    "raisonnement par récurrence",
+    "série géométrique",
+    "nombre rationnel",
+    "développement décimal",
+    "congruence"
+  ],
+  "methods": [
+    "récurrence forte",
+    "raisonnement par l'absurde",
+    "calcul de somme de série",
+    "argument de cardinalité",
+    "étude de la périodicité"
+  ],
+  "objects": [
+    "entier naturel",
+    "réel",
+    "base b",
+    "suite numérique",
+    "base mixte"
+  ],
+  "content_hash": "607ad5519dd3d6cf3ccdb9e991d6a130f97894abcc31e19a42d2e18b80628d0f",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:32:29.323Z"
+}

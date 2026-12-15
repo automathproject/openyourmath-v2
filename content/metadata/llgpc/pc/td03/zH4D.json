@@ -1,0 +1,23 @@
+{
+  "uuid": "zH4D",
+  "source_path": "llgpc/pc/td03/zH4D.tex",
+  "summary": "L'exercice demande de déterminer et de représenter graphiquement l'ensemble des couples $(x,y)$ pour lesquels l'intégrale impropre $\\int_1^{+\\infty}\\dfrac{1}{t^x(t-1)^y}dt$ converge.",
+  "concepts": [
+    "intégrale impropre",
+    "intégrale de Riemann",
+    "convergence d'intégrale",
+    "équivalent de fonctions"
+  ],
+  "methods": [
+    "étude du comportement asymptotique",
+    "comparaison avec une intégrale de Riemann"
+  ],
+  "objects": [
+    "intégrale généralisée",
+    "domaine du plan",
+    "fonction rationnelle"
+  ],
+  "content_hash": "05dec64266c0cdf0ea65917bf9aba5534fe3d1adba8f19ba937caa7ccd5497bf",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:35:13.969Z"
+}

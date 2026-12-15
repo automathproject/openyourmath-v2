@@ -1,0 +1,31 @@
+{
+  "uuid": "9bQF",
+  "source_path": "llgpc/pc/opus14bis/9bQF.tex",
+  "summary": "L'exercice porte sur l'étude de l'espérance conditionnelle et ses applications à travers plusieurs problèmes : le calcul de longueurs de séquences de tirages, l'étude d'une somme aléatoire via la formule de Wald, un processus de division cellulaire et le cardinal d'un ensemble issu d'ajouts aléatoires.",
+  "concepts": [
+    "espérance conditionnelle",
+    "système complet d'événements",
+    "loi géométrique",
+    "loi de Bernoulli",
+    "loi uniforme",
+    "série génératrice",
+    "formule de Wald",
+    "processus de branchement"
+  ],
+  "methods": [
+    "formule des probabilités totales",
+    "théorème de Fubini",
+    "composition de séries génératrices",
+    "calcul d'espérance par dérivation de la série génératrice",
+    "résolution de suite récurrente linéaire"
+  ],
+  "objects": [
+    "variable aléatoire discrète",
+    "somme aléatoire",
+    "suite de variables iid",
+    "indicateur d'événement"
+  ],
+  "content_hash": "668fb2c8247efbce554f06796d8100941db390d258afb86cd679bd9be044b538",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:44:27.974Z"
+}

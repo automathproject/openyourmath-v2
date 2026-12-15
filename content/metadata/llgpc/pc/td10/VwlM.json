@@ -1,0 +1,27 @@
+{
+  "uuid": "VwlM",
+  "source_path": "llgpc/pc/td10/VwlM.tex",
+  "summary": "L'exercice demande de démontrer l'existence de la décomposition QR d'une matrice inversible et d'établir l'inégalité d'Hadamard concernant le déterminant. Il s'agit de prouver que toute matrice peut être décomposée comme le produit d'une matrice orthogonale et d'une matrice triangulaire supérieure.",
+  "concepts": [
+    "base orthonormée",
+    "matrice orthogonale",
+    "matrice triangulaire supérieure",
+    "déterminant",
+    "norme euclidienne",
+    "espace euclidien"
+  ],
+  "methods": [
+    "procédé de Gram-Schmidt",
+    "décomposition QR",
+    "calcul de déterminant d'une matrice triangulaire",
+    "inversion de matrice"
+  ],
+  "objects": [
+    "matrice inversible",
+    "famille de vecteurs",
+    "matrice carrée"
+  ],
+  "content_hash": "fa1a48b447ab3841075eb9c010a431d48a3f22c4a58300932bb05badb20d00b0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:40:00.494Z"
+}

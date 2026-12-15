@@ -1,0 +1,25 @@
+{
+  "uuid": "JpaU",
+  "source_path": "llgpc/pc/td02/JpaU.tex",
+  "summary": "L'exercice demande de déterminer l'équivalent d'une suite numérique définie par une relation de récurrence $u_{n+1}=f(u_n)$ dont la convergence vers 0 est lente. Il s'agit de trouver un exposant $\\alpha$ permettant d'appliquer un résultat sur la moyenne des termes pour en déduire le comportement asymptotique.",
+  "concepts": [
+    "suite récurrente",
+    "équivalent de suite",
+    "lemme de Cesàro",
+    "développement limité",
+    "convergence de suite"
+  ],
+  "methods": [
+    "calcul de limite",
+    "linéarisation par changement de variable",
+    "étude asymptotique"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction dérivable",
+    "relation de récurrence"
+  ],
+  "content_hash": "9297b2f8e38b944242a5dba6d64336862d4e8476ac4dac8fe82c7d95b64cc9c4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:50:37.942Z"
+}

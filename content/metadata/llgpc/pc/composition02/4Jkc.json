@@ -1,0 +1,27 @@
+{
+  "uuid": "4Jkc",
+  "source_path": "llgpc/pc/composition02/4Jkc.tex",
+  "summary": "L'exercice porte sur l'étude et l'application d'un cas particulier de la formule sommatoire d'Euler-MacLaurin. Il demande d'abord de définir les polynômes de Bernoulli, puis d'établir une relation entre une somme et une intégrale pour une fonction de classe $C^2$, pour enfin en déduire un développement asymptotique de la somme des racines carrées des entiers.",
+  "concepts": [
+    "polynômes de Bernoulli",
+    "formule d'Euler-MacLaurin",
+    "développement asymptotique",
+    "comparaison série-intégrale",
+    "inégalité de la moyenne"
+  ],
+  "methods": [
+    "intégration par parties",
+    "récurrence",
+    "sommation télescopique",
+    "majoration d'intégrale"
+  ],
+  "objects": [
+    "suite de polynômes",
+    "fonction de classe C2",
+    "somme de racines carrées",
+    "reste d'approximation"
+  ],
+  "content_hash": "a01fa7e02dba563a91e0a2d1800a2a27fa96d6957cf8c2ec30d9bc39614d198d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:33:33.797Z"
+}

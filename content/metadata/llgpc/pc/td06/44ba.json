@@ -1,0 +1,31 @@
+{
+  "uuid": "44ba",
+  "source_path": "llgpc/pc/td06/44ba.tex",
+  "summary": "L'exercice demande de démontrer que toute matrice de trace nulle est semblable à une matrice dont la diagonale est nulle, et d'étendre ce résultat aux matrices dont les coefficients diagonaux sont égaux. Une application finale porte sur la structure d'une matrice dont le rang est égal à sa trace.",
+  "concepts": [
+    "trace",
+    "matrices semblables",
+    "endomorphisme",
+    "homothétie vectorielle",
+    "famille libre",
+    "rang",
+    "noyau",
+    "supplémentaire"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "récurrence",
+    "changement de base",
+    "complétion d'une famille libre",
+    "décomposition en blocs"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice de passage",
+    "vecteur propre",
+    "espace vectoriel"
+  ],
+  "content_hash": "cf6b23e83c2f5ed7c49de5848949c3aae2a47718795708a478a902f5ee3e9eeb",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:41:16.280Z"
+}

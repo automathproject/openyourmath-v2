@@ -1,0 +1,25 @@
+{
+  "uuid": "NQri",
+  "source_path": "llgpc/pc/td02/NQri.tex",
+  "summary": "L'exercice demande de démontrer que la fonction définie par la racine carrée d'une fonction $f$ de classe $C^2$ est de classe $C^1$ sur $[0, +\\infty[$. La fonction $f$ est supposée positive et nulle à l'ordre 2 en 0.",
+  "concepts": [
+    "classe de différentiabilité",
+    "dérivabilité",
+    "continuité de la dérivée",
+    "développement limité",
+    "prolongement par continuité"
+  ],
+  "methods": [
+    "calcul de limite",
+    "étude de la dérivée en un point",
+    "utilisation d'un développement limité"
+  ],
+  "objects": [
+    "fonction de classe C2",
+    "fonction racine carrée",
+    "intervalle fermé"
+  ],
+  "content_hash": "caa24a35078c1d5a4aea86ff7ee2d73cc6aebead94a13127ccd404baf07b06d5",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:35:57.195Z"
+}

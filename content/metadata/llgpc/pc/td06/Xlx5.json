@@ -1,0 +1,26 @@
+{
+  "uuid": "Xlx5",
+  "source_path": "llgpc/pc/td06/Xlx5.tex",
+  "summary": "L'exercice demande de démontrer une propriété sur les coefficients d'une matrice admettant un vecteur propre associé à la valeur propre zéro. Il s'agit ensuite de prouver que toute matrice à diagonale dominante est inversible.",
+  "concepts": [
+    "diagonale dominante",
+    "inversibilité",
+    "noyau",
+    "injectivité",
+    "dimension finie",
+    "inégalité triangulaire"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la norme infini",
+    "caractérisation de l'inversibilité par le noyau"
+  ],
+  "objects": [
+    "matrice carrée complexe",
+    "vecteur colonne",
+    "système linéaire homogène"
+  ],
+  "content_hash": "84a34347e9d3fd23c9f4029f99b8a2c1b93cd32d2c41271c15ec83361cf9c150",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:42:13.312Z"
+}

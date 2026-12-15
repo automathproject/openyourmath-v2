@@ -1,0 +1,27 @@
+{
+  "uuid": "Lwl6",
+  "source_path": "llgpc/pc/td09/Lwl6.tex",
+  "summary": "L'exercice demande de démontrer la diagonalisabilité d'une matrice $A$ sachant qu'elle vérifie l'équation matricielle $A^3 + A = B$ avec $B$ une matrice diagonalisable. Une question préliminaire porte sur l'existence et l'unicité d'une racine réelle pour l'équation scalaire associée.",
+  "concepts": [
+    "diagonalisabilité",
+    "polynôme annulateur",
+    "racines simples",
+    "valeur propre",
+    "sous-espace propre",
+    "stabilité d'un sous-espace",
+    "restriction d'un endomorphisme"
+  ],
+  "methods": [
+    "étude de fonction",
+    "calcul de polynôme annulateur",
+    "décomposition en sous-espaces stables"
+  ],
+  "objects": [
+    "matrice carrée",
+    "polynôme",
+    "endomorphisme"
+  ],
+  "content_hash": "c4f11cb893817ae5a64150e10fc7980121c3fbfcafd6ae5d8993cf0f152e2e00",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:47:30.729Z"
+}

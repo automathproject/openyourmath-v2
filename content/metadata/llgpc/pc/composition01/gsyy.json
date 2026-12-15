@@ -1,0 +1,29 @@
+{
+  "uuid": "gsyy",
+  "source_path": "llgpc/pc/composition01/gsyy.tex",
+  "summary": "L'exercice porte sur l'étude des polynômes unitaires minimisant la norme infinie sur un intervalle donné. Il s'agit notamment de démontrer que les polynômes de Tchebychev (adaptés à l'intervalle [-2, 2]) sont les uniques minimiseurs de cette norme parmi les polynômes unitaires de degré n.",
+  "concepts": [
+    "polynôme de Tchebychev",
+    "norme infinie",
+    "polynôme unitaire",
+    "interpolation de Lagrange",
+    "propriété d'alternance",
+    "surjectivité"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "changement de variable",
+    "utilisation de formules trigonométriques",
+    "étude de signe",
+    "calcul de norme sup"
+  ],
+  "objects": [
+    "polynôme réel",
+    "intervalle fermé",
+    "application complexe",
+    "polynôme d'interpolation"
+  ],
+  "content_hash": "f87bc428283c448817182afb1ecda34d506ced8f47d841e2b972429848b9d5ab",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:43:53.769Z"
+}

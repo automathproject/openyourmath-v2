@@ -1,0 +1,30 @@
+{
+  "uuid": "oY3q",
+  "source_path": "llgpc/pc/opus06bis/oY3q.tex",
+  "summary": "L'exercice demande de démontrer que l'intégrale de Dirichlet $\\int_0^{+\\infty} \\frac{\\sin t}{t} dt$ converge et vaut $\\frac{\\pi}{2}$ en utilisant trois approches différentes basées sur des intégrales à paramètre.",
+  "concepts": [
+    "intégrale impropre",
+    "semi-convergence",
+    "convergence absolue",
+    "théorème de convergence dominée",
+    "continuité sous l'intégrale",
+    "dérivation sous l'intégrale",
+    "équation différentielle linéaire du second ordre"
+  ],
+  "methods": [
+    "intégration par parties",
+    "changement de variable",
+    "développement de Taylor-Lagrange",
+    "intégration terme à terme",
+    "comparaison avec une intégrale"
+  ],
+  "objects": [
+    "intégrale à paramètre",
+    "fonction de classe C2",
+    "série numérique",
+    "fonction exponentielle complexe"
+  ],
+  "content_hash": "45331e7af2436845239b1c27ef9d4a1cbdf19d9d54b7d58a65364f9c0483e525",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:34:39.328Z"
+}

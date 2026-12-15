@@ -1,0 +1,25 @@
+{
+  "uuid": "XUyA",
+  "source_path": "llgpc/pc/td01/XUyA.tex",
+  "summary": "L'exercice demande de démontrer que si une fonction continue est orthogonale à toutes les fonctions de classe $C^1$ s'annulant aux bornes de l'intervalle $[0,1]$, alors elle est nulle. Une seconde question étend ce résultat à une forme linéaire impliquant la dérivée de la fonction test pour caractériser une fonction exponentielle.",
+  "concepts": [
+    "espace vectoriel",
+    "fonction de classe C1",
+    "orthogonalité",
+    "continuité",
+    "équation différentielle linéaire du premier ordre"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "intégration par parties",
+    "construction d'une fonction test"
+  ],
+  "objects": [
+    "intégrale définie",
+    "fonction continue",
+    "intervalle réel"
+  ],
+  "content_hash": "6ecf85096ba1d8a4f766b7f6f18aff16b16d0cd8f88a0efb9cf27b0ee7d72de2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:34:24.472Z"
+}

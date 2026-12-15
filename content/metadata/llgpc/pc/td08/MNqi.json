@@ -1,0 +1,29 @@
+{
+  "uuid": "MNqi",
+  "source_path": "llgpc/pc/td08/MNqi.tex",
+  "summary": "L'exercice demande de déterminer le déterminant d'une matrice circulante en utilisant les propriétés d'une matrice de permutation spécifique. Il s'agit d'exprimer la matrice circulante comme un polynôme de cette matrice de permutation pour en déduire ses valeurs propres et son déterminant.",
+  "concepts": [
+    "matrice circulante",
+    "diagonalisation",
+    "polynôme caractéristique",
+    "racines de l'unité",
+    "codiagonalisation",
+    "matrice de Vandermonde",
+    "valeur propre"
+  ],
+  "methods": [
+    "développement du déterminant",
+    "calcul de polynôme caractéristique",
+    "recherche de vecteurs propres",
+    "somme de matrices diagonalisables"
+  ],
+  "objects": [
+    "matrice de permutation",
+    "matrice carrée complexe",
+    "polynôme",
+    "base de vecteurs propres"
+  ],
+  "content_hash": "a0fb94a2cfb0545f5d1d2c024d8f6b5fddb8eb17c8e47d6c4a1486a91bd8a8c5",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:51:57.621Z"
+}

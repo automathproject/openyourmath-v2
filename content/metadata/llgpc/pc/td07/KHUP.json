@@ -1,0 +1,29 @@
+{
+  "uuid": "KHUP",
+  "source_path": "llgpc/pc/td07/KHUP.tex",
+  "summary": "L'exercice propose plusieurs problèmes de calcul de déterminants, incluant des matrices dont les coefficients dépendent d'un paramètre, des matrices de Vandermonde généralisées et le déterminant d'endomorphismes de l'espace des matrices.",
+  "concepts": [
+    "déterminant",
+    "multilinéarité",
+    "déterminant de Vandermonde",
+    "différences finies",
+    "déterminant d'un endomorphisme",
+    "polynôme d'interpolation",
+    "matrice bloc-diagonale"
+  ],
+  "methods": [
+    "opérations élémentaires sur les colonnes",
+    "développement suivant une colonne",
+    "composition d'endomorphismes",
+    "changement de base"
+  ],
+  "objects": [
+    "matrice carrée",
+    "polynôme",
+    "endomorphisme de l'espace des matrices",
+    "famille de réels"
+  ],
+  "content_hash": "09a98354b6e1f3a782e8ee8d72c72c6de71087feedda0069f915df552abd606d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:37:17.552Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "rxj9",
+  "source_path": "llgpc/pc/composition03/rxj9.tex",
+  "summary": "L'exercice demande de démontrer que l'intégrale impropre du produit d'une fonction de classe $C^1$ intégrable sur $[0, +\\infty[$ par une exponentielle complexe tend vers 0 lorsque le paramètre de fréquence tend vers l'infini.",
+  "concepts": [
+    "lemme de Riemann-Lebesgue",
+    "intégrale impropre",
+    "fonction intégrable",
+    "classe C1",
+    "convergence"
+  ],
+  "methods": [
+    "intégration par parties",
+    "inégalité triangulaire",
+    "décomposition de l'intégrale"
+  ],
+  "objects": [
+    "fonction à valeurs complexes",
+    "exponentielle complexe",
+    "intégrale sur un intervalle semi-borné"
+  ],
+  "content_hash": "8310520d920cba66fda0d918af48ec78d29cac8272bce8a3e9e39038741bb987",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:34:43.802Z"
+}

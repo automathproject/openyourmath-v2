@@ -1,0 +1,27 @@
+{
+  "uuid": "68Hh",
+  "source_path": "llgpc/pc/td03/68Hh.tex",
+  "summary": "L'exercice demande de démontrer que pour une fonction positive et intégrable sur [0, +∞[, il existe une suite tendant vers l'infini le long de laquelle la fonction tend vers zéro. Dans un second temps, il s'agit de prouver que si la fonction est additionally lipschitzienne, alors elle tend globalement vers zéro à l'infini.",
+  "concepts": [
+    "intégrale impropre",
+    "fonction intégrable",
+    "fonction lipschitzienne",
+    "valeur moyenne d'une fonction",
+    "limite d'une fonction",
+    "convergence d'une suite"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "majoration d'intégrale",
+    "théorème des valeurs intermédiaires",
+    "comparaison d'aires"
+  ],
+  "objects": [
+    "fonction réelle positive",
+    "suite réelle",
+    "intervalle non borné"
+  ],
+  "content_hash": "e807331923987c955ad6829d7dd66a1d15221c04abdb686cc7e87198c0046057",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:33:41.747Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "LtRq",
+  "source_path": "llgpc/pc/td01/LtRq.tex",
+  "summary": "L'exercice étudie les propriétés de la suite de nombres complexes $(e^{in\\theta})_{n\\in\\mathbb{N}}$ sur le cercle unité. Il s'agit de déterminer la condition de périodicité de la suite et de démontrer sa densité sur le cercle lorsque $\\theta$ n'est pas un multiple rationnel de $2\\pi$.",
+  "concepts": [
+    "nombres complexes",
+    "cercle unité",
+    "densité",
+    "périodicité",
+    "irrationnalité",
+    "principe des tiroirs"
+  ],
+  "methods": [
+    "caractérisation par condition nécessaire et suffisante",
+    "raisonnement par l'absurde",
+    "approximation"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "angle entre deux complexes",
+    "nombre réel"
+  ],
+  "content_hash": "985e2dadee42779a516a324b33de40dc3e18aefa90f635e54559229458603e11",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:42:40.247Z"
+}

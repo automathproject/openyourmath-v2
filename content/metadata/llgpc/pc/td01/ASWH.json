@@ -1,0 +1,25 @@
+{
+  "uuid": "ASWH",
+  "source_path": "llgpc/pc/td01/ASWH.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'une constante $M$ telle que la valeur absolue d'une fonction de classe $C^1$ s'annulant aux bornes de l'intervalle $[0,1]$ soit majorée par $Mx(1-x)$.",
+  "concepts": [
+    "fonction de classe C1",
+    "prolongement par continuité",
+    "théorème des bornes atteintes",
+    "inégalité des accroissements finis",
+    "borne supérieure"
+  ],
+  "methods": [
+    "étude d'un quotient",
+    "majoration",
+    "décomposition de l'intervalle"
+  ],
+  "objects": [
+    "fonction réelle",
+    "intervalle fermé borné",
+    "constante réelle"
+  ],
+  "content_hash": "ee70751a6d19ae5932ccca7450eafa36e50a9cafa23886fe54ea7368c5454ed7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:35:47.332Z"
+}

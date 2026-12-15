@@ -1,0 +1,26 @@
+{
+  "uuid": "BY9o",
+  "source_path": "llgpc/pc/td11/BY9o.tex",
+  "summary": "L'exercice demande de démontrer une minoration de la probabilité de l'intersection d'événements complémentaires et une inégalité produit associée pour des réels compris entre 0 et 1.",
+  "concepts": [
+    "inégalité de Boole",
+    "indépendance d'événements",
+    "loi produit",
+    "loi de Bernoulli",
+    "probabilité d'un événement contraire"
+  ],
+  "methods": [
+    "utilisation des lois de De Morgan",
+    "construction d'un espace probabilisé",
+    "récurrence"
+  ],
+  "objects": [
+    "intersection d'événements",
+    "union d'événements",
+    "produit de réels",
+    "somme de probabilités"
+  ],
+  "content_hash": "32d34ab4d4de86ff557c26f7ffaa4d9b315619130d887b05186999b38902331b",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:44:36.676Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "7sxk",
+  "source_path": "llgpc/pc/td04/7sxk.tex",
+  "summary": "L'exercice demande d'étudier la convergence de la série numérique dont le terme général est défini par $(-1)^{\\lfloor\\sqrt{n}\\rfloor}/n$. Il s'agit de démontrer la convergence en analysant des sommes partielles regroupées.",
+  "concepts": [
+    "convergence de série numérique",
+    "série alternée",
+    "critère de convergence",
+    "notation grand O",
+    "partie entière"
+  ],
+  "methods": [
+    "regroupement de termes",
+    "encadrement",
+    "comparaison de séries",
+    "étude des sommes partielles"
+  ],
+  "objects": [
+    "série numérique",
+    "suite numérique",
+    "somme finie"
+  ],
+  "content_hash": "820eccbddbbb7741aa72301e2d2f4316a2abdaec6c2f2561e2123832b97b40e9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:50:55.558Z"
+}

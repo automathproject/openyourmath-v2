@@ -1,0 +1,29 @@
+{
+  "uuid": "h7dY",
+  "source_path": "llgpc/pc/td12/h7dY.tex",
+  "summary": "L'exercice étudie l'évolution d'une population de cellules suivant un processus de branchement où chaque cellule se divise ou meurt. Il s'agit de déterminer la fonction génératrice du nombre de cellules, de calculer l'espérance de la population à l'étape n et de prouver la probabilité d'extinction certaine sous condition sur le paramètre de division.",
+  "concepts": [
+    "processus de branchement",
+    "fonction génératrice",
+    "espérance mathématique",
+    "loi binomiale",
+    "inégalité de Markov",
+    "continuité croissante des probabilités",
+    "indépendance"
+  ],
+  "methods": [
+    "calcul de fonction génératrice",
+    "formule de l'espérance conditionnelle",
+    "résolution de suite géométrique",
+    "majoration de probabilité"
+  ],
+  "objects": [
+    "variable aléatoire discrète",
+    "somme de variables aléatoires indépendantes",
+    "suite de variables aléatoires",
+    "variable de Bernoulli"
+  ],
+  "content_hash": "5f76246ec3a1f6edeb4304c5e57f7f3b78e9771a0796ff5655a827b24ac0de62",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:45:44.669Z"
+}

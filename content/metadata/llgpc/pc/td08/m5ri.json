@@ -1,0 +1,26 @@
+{
+  "uuid": "m5ri",
+  "source_path": "llgpc/pc/td08/m5ri.tex",
+  "summary": "L'exercice demande de déterminer le spectre d'une matrice carrée d'ordre 3 dépendant d'un paramètre $\\varepsilon$ et d'étudier sa diagonalisabilité selon la valeur de ce paramètre.",
+  "concepts": [
+    "spectre",
+    "valeur propre",
+    "diagonalisabilité",
+    "multiplicité algébrique",
+    "multiplicité géométrique",
+    "sous-espace propre"
+  ],
+  "methods": [
+    "calcul du polynôme caractéristique",
+    "développement d'un déterminant",
+    "calcul du rang d'une matrice"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "paramètre scalaire",
+    "polynôme caractéristique"
+  ],
+  "content_hash": "0c520e6d297ea18ff6aa194e9a400cd1903699082731a396bf5c5facc0643d19",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:50:05.486Z"
+}

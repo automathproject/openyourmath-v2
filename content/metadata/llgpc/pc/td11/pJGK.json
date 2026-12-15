@@ -1,0 +1,27 @@
+{
+  "uuid": "pJGK",
+  "source_path": "llgpc/pc/td11/pJGK.tex",
+  "summary": "L'exercice porte sur la définition d'une loi de probabilité sur l'ensemble des rationnels $\\mathbb{Q}$ via une bijection avec $\\mathbb{N}^*$. Il demande d'étudier les propriétés de la fonction de répartition associée, notamment sa croissance et ses limites.",
+  "concepts": [
+    "variable aléatoire discrète",
+    "fonction de répartition",
+    "famille sommable",
+    "continuité croissante de la probabilité",
+    "continuité décroissante de la probabilité",
+    "loi de probabilité"
+  ],
+  "methods": [
+    "calcul de somme de série géométrique",
+    "étude de limite de suite d'événements",
+    "utilisation d'une bijection"
+  ],
+  "objects": [
+    "variable aléatoire à valeurs dans $\\mathbb{Q}$",
+    "fonction de répartition",
+    "ensemble des rationnels",
+    "série numérique"
+  ],
+  "content_hash": "11e154859876a17dc4140a91443f04a4bf724f17e323e21e29b6f13dc022d3fe",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:46:01.921Z"
+}

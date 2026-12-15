@@ -1,29 +1,27 @@
 {
   "uuid": "fyMW",
   "source_path": "amscc/fyMW.tex",
-  "summary": "L'exercice demande de déterminer la constante de normalisation d'une densité conjointe sur le carré unité, puis d'en déduire les lois marginales, les espérances et variances des variables, et enfin de vérifier leur indépendance.",
+  "summary": "L'exercice porte sur l'étude d'un couple de variables aléatoires définies par une densité conjointe sur le carré unité. Il demande de déterminer la constante de normalisation, les lois marginales, les moments d'ordre 1 et 2, ainsi que de tester l'indépendance des variables.",
   "concepts": [
     "densité conjointe",
     "loi marginale",
     "indépendance de variables aléatoires",
-    "espérance",
+    "espérance mathématique",
     "variance",
-    "intégration sur un domaine borné",
-    "fonction indicatrice"
+    "théorème de Fubini"
   ],
   "methods": [
-    "normalisation de densité",
-    "calcul d'intégrale double",
-    "calcul d'espérance et variance à partir de la densité",
-    "test d'indépendance par produit des densités marginales"
+    "intégration double",
+    "calcul d'intégrale définie",
+    "formule de König-Huygens",
+    "vérification de la condition de normalisation"
   ],
   "objects": [
-    "densité conjointe de deux variables aléatoires",
-    "lois marginales",
-    "espérances et variances",
-    "fonction indicatrice"
+    "couple de variables aléatoires",
+    "densité de probabilité",
+    "carré unité"
   ],
-  "content_hash": "d3687896bf898bc53858b256175da8a44a73e449e3cae0816c43e645cf92a100",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-10-19T11:40:42.153Z"
+  "content_hash": "04e7ef3c222978ca68f86286bf65659cc6eb326897746443b8a9190fcbd84ef6",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:44:10.608Z"
 }

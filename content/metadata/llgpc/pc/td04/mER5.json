@@ -1,0 +1,27 @@
+{
+  "uuid": "mER5",
+  "source_path": "llgpc/pc/td04/mER5.tex",
+  "summary": "L'exercice demande d'étudier la nature des séries de termes généraux $u_n/S_n$ et $u_{n+1}/S_n$, où $S_n$ représente la somme partielle d'une série à termes strictement positifs. L'étude est menée selon que la série $\\sum u_n$ converge ou diverge.",
+  "concepts": [
+    "série à termes positifs",
+    "somme partielle",
+    "convergence de série",
+    "divergence grossière",
+    "équivalence de séries",
+    "comparaison série-intégrale"
+  ],
+  "methods": [
+    "critère de comparaison",
+    "minoration par une intégrale",
+    "étude du terme général",
+    "utilisation d'un grand O"
+  ],
+  "objects": [
+    "suite de réels strictement positifs",
+    "série numérique",
+    "somme partielle"
+  ],
+  "content_hash": "cd57071a7fab4c703f3c83b4d812b019c8aa4f90447bbe17f491c9474e6401d8",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:51:18.595Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "RAcD",
+  "source_path": "llgpc/pc/td08/RAcD.tex",
+  "summary": "L'exercice demande de démontrer le théorème de Cayley-Hamilton en utilisant la notion de sous-espaces cycliques. Il s'agit de prouver que le polynôme caractéristique d'un endomorphisme annule tout vecteur de l'espace.",
+  "concepts": [
+    "théorème de Cayley-Hamilton",
+    "polynôme caractéristique",
+    "sous-espace stable",
+    "sous-espace cyclique",
+    "endomorphisme restriction",
+    "famille libre",
+    "famille liée"
+  ],
+  "methods": [
+    "calcul de matrice compagnon",
+    "division polynomiale",
+    "raisonnement par dimension",
+    "composition d'endomorphismes"
+  ],
+  "objects": [
+    "endomorphisme",
+    "matrice compagnon",
+    "polynôme annulateur",
+    "base d'un sous-espace vectoriel"
+  ],
+  "content_hash": "0e735f4bc1b345068832643eb9c70a49a34211fb8471c3db9512198f952b4b94",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:49:04.963Z"
+}

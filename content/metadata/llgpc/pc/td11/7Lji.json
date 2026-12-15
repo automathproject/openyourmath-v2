@@ -1,0 +1,27 @@
+{
+  "uuid": "7Lji",
+  "source_path": "llgpc/pc/td11/7Lji.tex",
+  "summary": "L'exercice demande de calculer la probabilité qu'une ou plusieurs boules spécifiques soient tirées lors d'une série de tirages dans une urne. Les calculs sont effectués pour deux scénarios : avec remise et sans remise.",
+  "concepts": [
+    "probabilité discrète",
+    "indépendance",
+    "probabilité conditionnelle",
+    "loi uniforme",
+    "événement contraire",
+    "formule d'inclusion-exclusion"
+  ],
+  "methods": [
+    "dénombrement",
+    "calcul combinatoire",
+    "utilisation des coefficients binomiaux"
+  ],
+  "objects": [
+    "tirage avec remise",
+    "tirage sans remise",
+    "variable aléatoire discrète",
+    "événement"
+  ],
+  "content_hash": "7b39502dc9f9dba8afe52966d1dcf217dfad99f9e0dbe515f422715c9d3063e5",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:44:18.038Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "LeWs",
+  "source_path": "llgpc/pc/td12/LeWs.tex",
+  "summary": "L'exercice porte sur l'étude des espérances conditionnelles et des sommes aléatoires. Il demande de démontrer la formule des espérances totales, d'établir une relation entre les fonctions génératrices d'une somme aléatoire et de calculer l'espérance d'un temps d'attente dans un tirage de Bernoulli.",
+  "concepts": [
+    "espérance conditionnelle",
+    "système complet d'événements",
+    "formule des probabilités totales",
+    "fonction génératrice",
+    "somme aléatoire",
+    "loi de Bernoulli",
+    "loi géométrique",
+    "indépendance"
+  ],
+  "methods": [
+    "interversion de sommes",
+    "théorème de Fubini",
+    "composition de fonctions génératrices",
+    "calcul d'espérance par dérivation de la fonction génératrice"
+  ],
+  "objects": [
+    "variable aléatoire discrète",
+    "somme de variables aléatoires iid",
+    "séquence de Bernoulli"
+  ],
+  "content_hash": "a758e9321c2679bc57cff896cfbd0379fffaf53307d3e1fc2304f55109025fec",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:45:23.062Z"
+}

@@ -1,0 +1,30 @@
+{
+  "uuid": "b6or",
+  "source_path": "llgpc/pc/td09/b6or.tex",
+  "summary": "L'exercice demande de démontrer que si deux matrices $A$ et $B$ vérifient la relation $AB=(B+I_n)A$, alors la matrice $A$ est nilpotente. Il s'agit également de prouver que $A$ et $B$ sont cotrigonalisables.",
+  "concepts": [
+    "nilpotence",
+    "matrices semblables",
+    "sous-espace stable",
+    "cotrigonalisation",
+    "trace d'une matrice",
+    "spectre d'un endomorphisme",
+    "polynôme caractéristique"
+  ],
+  "methods": [
+    "récurrence forte",
+    "calcul de trace",
+    "étude du noyau",
+    "passage à une base adaptée",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "matrice carrée",
+    "endomorphisme",
+    "noyau d'une matrice",
+    "base de l'espace vectoriel"
+  ],
+  "content_hash": "5a7830ded84194a25ff8066fe9198d5946bbfcdd6db9c63dc89350bb98d3a539",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:49:24.712Z"
+}

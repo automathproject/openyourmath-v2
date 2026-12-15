@@ -1,0 +1,27 @@
+{
+  "uuid": "2YMM",
+  "source_path": "llgpc/pc/td02/2YMM.tex",
+  "summary": "L'exercice demande d'établir la vitesse de convergence d'une suite définie par une relation de récurrence vers un point fixe attractif. Il s'agit de démontrer l'existence d'un équivalent de la forme $\\alpha \\lambda^n$ pour le terme général de la suite.",
+  "concepts": [
+    "suite récurrente",
+    "point fixe attractif",
+    "équivalent",
+    "convergence de série",
+    "développement limité",
+    "notation grand O"
+  ],
+  "methods": [
+    "étude d'une suite auxiliaire",
+    "série télescopique",
+    "comparaison",
+    "linéarisation"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction de classe C2",
+    "série numérique"
+  ],
+  "content_hash": "feaf078e75afadf8fa60c8867409c5dcf0acb5e9d9703e7f19f9e93780809bee",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:50:19.250Z"
+}

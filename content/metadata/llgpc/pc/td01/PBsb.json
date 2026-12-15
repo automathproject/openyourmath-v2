@@ -1,0 +1,26 @@
+{
+  "uuid": "PBsb",
+  "source_path": "llgpc/pc/td01/PBsb.tex",
+  "summary": "L'exercice demande de démontrer l'irrationalité du nombre e. Pour ce faire, il faut d'abord établir une inégalité encadrant le produit de e par une factorielle à l'aide d'une somme partielle.",
+  "concepts": [
+    "nombre irrationnel",
+    "série numérique",
+    "reste de Taylor-Lagrange",
+    "raisonnement par l'absurde",
+    "partie entière"
+  ],
+  "methods": [
+    "majoration du reste",
+    "encadrement",
+    "preuve par contradiction"
+  ],
+  "objects": [
+    "nombre e",
+    "somme partielle",
+    "factorielle",
+    "fonction exponentielle"
+  ],
+  "content_hash": "cbe50518971b3df301154f9325c26b4a2ba0d7194d94f91aaf517bfc17ec24d9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:46:53.832Z"
+}

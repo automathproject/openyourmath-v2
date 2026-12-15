@@ -1,0 +1,27 @@
+{
+  "uuid": "17Wy",
+  "source_path": "llgpc/pc/td02/17Wy.tex",
+  "summary": "L'exercice demande d'estimer l'erreur commise lors de l'approximation d'une intégrale par une somme de Riemann pour une fonction de classe $C^2$ sur l'intervalle $[0,1]$. Il s'agit de borner la différence entre l'intégrale et la somme en fonction du pas de la subdivision et de la borne supérieure de la dérivée première.",
+  "concepts": [
+    "somme de Riemann",
+    "intégrale de Riemann",
+    "inégalité des accroissements finis",
+    "fonction de classe C2",
+    "subdivision d'un intervalle",
+    "borne supérieure"
+  ],
+  "methods": [
+    "majoration",
+    "sommation",
+    "estimation d'erreur"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "pas de subdivision",
+    "intégrale définie",
+    "somme de Riemann"
+  ],
+  "content_hash": "b7eef8a47fe0dd314774dcfe8642e53366f08a3d92d2bf98e174847553030010",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:33:21.663Z"
+}

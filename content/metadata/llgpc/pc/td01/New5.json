@@ -1,0 +1,23 @@
+{
+  "uuid": "New5",
+  "source_path": "llgpc/pc/td01/New5.tex",
+  "summary": "L'exercice demande de démontrer une inégalité portant sur le module d'un produit de facteurs de la forme (1 + z_k) moins 1. Il s'agit de comparer ce module à un produit de modules similaires moins 1.",
+  "concepts": [
+    "nombres complexes",
+    "module d'un nombre complexe",
+    "inégalité triangulaire",
+    "propriété du module d'un produit"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "développement de produit",
+    "majoration"
+  ],
+  "objects": [
+    "produit de nombres complexes",
+    "somme de produits"
+  ],
+  "content_hash": "22961fff2ca7ecf45e519ea21291ce82c449eae57ed62963e3916167daaa9303",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:42:55.862Z"
+}

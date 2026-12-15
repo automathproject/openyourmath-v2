@@ -1,0 +1,26 @@
+{
+  "uuid": "DFRr",
+  "source_path": "llgpc/pc/composition03/DFRr.tex",
+  "summary": "L'exercice demande de démontrer la convergence de l'intégrale impropre $\\int_0^{+\\infty}\\ln(t)\\exp(it^2)dt$. L'étude porte sur le comportement de la fonction aux bornes $0$ et $+\\infty$.",
+  "concepts": [
+    "intégrale impropre",
+    "convergence absolue",
+    "semi-convergence",
+    "critère de Riemann",
+    "notation grand O",
+    "exponentielle complexe"
+  ],
+  "methods": [
+    "changement de variable",
+    "intégration par parties",
+    "étude du comportement asymptotique"
+  ],
+  "objects": [
+    "intégrale généralisée",
+    "fonction complexe",
+    "fonction logarithme"
+  ],
+  "content_hash": "bcdcd01214548d3f59724f35fdb5998764d19ed888ee93d99bee86c75ef1ecb0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:34:16.849Z"
+}

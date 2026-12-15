@@ -1,0 +1,30 @@
+{
+  "uuid": "s0o0",
+  "source_path": "llgpc/pc/td02/s0o0.tex",
+  "summary": "L'exercice étudie la convergence d'une suite définie par une relation de récurrence $u_{n+1}=f(u_n)$ au voisinage d'un point fixe $a$. Il traite spécifiquement des notions de points fixes attractifs et répulsifs en fonction de la valeur de la dérivée de la fonction en ce point.",
+  "concepts": [
+    "point fixe",
+    "suite récurrente",
+    "stabilité d'un ensemble",
+    "convergence sous-exponentielle",
+    "application lipschitzienne",
+    "continuité",
+    "ouvert"
+  ],
+  "methods": [
+    "inégalité des accroissements finis",
+    "raisonnement par l'absurde",
+    "étude de la monotonie",
+    "composition de fonctions",
+    "étude des sous-suites"
+  ],
+  "objects": [
+    "fonction de classe C1",
+    "suite numérique",
+    "intervalle ouvert",
+    "voisinage"
+  ],
+  "content_hash": "5c30849a8392856ef1daa7f5334220fa9872a9bdf2c0d3212fcaf950547a013f",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:50:45.314Z"
+}

@@ -1,0 +1,23 @@
+{
+  "uuid": "AOVi",
+  "source_path": "llgpc/pc/td03/AOVi.tex",
+  "summary": "L'exercice demande de démontrer l'inégalité de Hardy pour une fonction de classe $C^1$ nulle en zéro. Il s'agit de prouver l'intégrabilité du carré du rapport $f(x)/x$ et d'établir une majoration de son intégrale sur $[0, +\\infty[$ par l'intégrale du carré de la dérivée.",
+  "concepts": [
+    "inégalité de Hardy",
+    "intégrale impropre",
+    "fonction de carré intégrable",
+    "inégalité de Cauchy-Schwarz",
+    "prolongement par continuité"
+  ],
+  "methods": [
+    "intégration par parties",
+    "majoration d'intégrale"
+  ],
+  "objects": [
+    "fonction de classe C1",
+    "intégrale sur un intervalle semi-borné"
+  ],
+  "content_hash": "3f72a147272eb2350d2a86338289a2eb365d0d4622c6dc5740522e50d207ff1a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-15T09:33:53.523Z"
+}
