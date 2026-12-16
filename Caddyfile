@@ -31,3 +31,8 @@ openyourmath.org, www.openyourmath.org {
 atelier.openyourmath.org {
     reverse_proxy mathalea-atelier:3100
 }
+
+jeu.openyourmath.org {
+    encode zstd gzip
+    reverse_proxy enquete-base:3200
+}

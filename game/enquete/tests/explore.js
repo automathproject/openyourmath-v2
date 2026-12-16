@@ -1,0 +1,145 @@
+// À exécuter depuis le dépôt OpenYourMath avec Chromium et Playwright.
+import { chromium } from "@playwright/test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { join } from "node:path";
+const server = spawn(
+  process.execPath,
+  [join(import.meta.dirname, "..", "server.js")],
+  {
+    env: { ...process.env, GAME_DB: ":memory:", HOST: "127.0.0.1", PORT: "0" },
+    stdio: ["ignore", "pipe", "inherit"],
+  },
+);
+let browser;
+try {
+  const url = String((await once(server.stdout, "data"))[0]).trim();
+  browser = await chromium.launch();
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 940 },
+  });
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  const click = (a) =>
+    page
+      .locator('[data-act="' + a + '"]')
+      .first()
+      .click();
+  const request = async (payload) => {
+    const res = await page.request.post(url + "/api/game", { data: payload });
+    assert(res.ok(), await res.text());
+    return res.json();
+  };
+  const { code, token } = await request({ action: "create" });
+  await request({ code, token, action: "start" });
+  for (const i of [2, 3]) await request({ code, token, action: "toggle", i });
+  await page.goto(url);
+  await click("join");
+  await page.fill("form[data-form=join] [name=code]", code);
+  await page.fill("form[data-form=join] [name=name]", "Élève");
+  await page.click("form[data-form=join] button[type=submit]");
+  // Les coordonnées en pixels sont relevées sur une vue de 978 × 489.
+  const spots = [
+    [
+      [490, 195, "La colonelle"],
+      [402, 106, "Plan de la base"],
+      [642, 301, "Chemises cartonnées"],
+      [688, 259, "Téléphone"],
+      [790, 205, "Archives"],
+      [293, 209, "Lampe verte"],
+      [370, 296, "Tampon"],
+    ],
+    [
+      [439, 308, "Le sergent"],
+      [561, 308, "Le caporal"],
+      [744, 312, "Le radio"],
+      [840, 269, "Poste de garde"],
+      [270, 398, "Caisse ouverte"],
+      [160, 265, "Camions"],
+      [445, 196, "Panneaux des compagnies"],
+      [543, 77, "Drapeau"],
+    ],
+    [
+      [277, 296, "Le sergent"],
+      [246, 384, "Caisse du fournisseur"],
+      [486, 224, "Graphique des écarts"],
+      [719, 360, "Compteur de mesures"],
+      [640, 167, "Jauge de puissance"],
+    ],
+    [
+      [163, 363, "Le sergent"],
+      [398, 359, "L’analyste"],
+      [268, 263, "Bâtiment de veille"],
+      [281, 346, "Console"],
+      [579, 198, "Parabole"],
+    ],
+  ];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  async function explore(i) {
+    await click("world:" + i);
+    const vista = page.locator(".vista canvas");
+    await vista.waitFor();
+    await page.waitForSelector(".vista[data-triangles]");
+    assert.equal(await page.locator(".witness b").count(), 0);
+    assert.equal(
+      await page.locator("dialog [data-count]").innerText(),
+      "0/" + spots[i].length,
+    );
+    let n = 0;
+    for (const [x, y, name] of spots[i]) {
+      await vista.click({ position: { x, y } });
+      const got = await page.locator(".witness").innerText();
+      assert(got.includes(name), name + " => " + got);
+      assert.equal(
+        await page.locator("dialog [data-count]").innerText(),
+        ++n + "/" + spots[i].length,
+      );
+    }
+    console.log(
+      "Scène",
+      i,
+      n,
+      "indices,",
+      await page.locator(".vista").getAttribute("data-triangles"),
+      "triangles",
+    );
+    const [x, y] = spots[i][0];
+    await vista.click({ position: { x, y } });
+    assert(
+      (await page.locator(".discovery").innerText())
+        .toLowerCase()
+        .includes("déjà"),
+    );
+    await page.locator('dialog [data-act="notes:' + i + '"]').click();
+    assert.equal(await page.locator("dialog .entry").count(), n);
+    await click("dismiss");
+  }
+  await explore(0);
+  for (const i of [1, 2, 3]) {
+    await click("case:" + i);
+    await explore(i);
+    await click("hub");
+  }
+  await page.reload();
+  await click("case:1");
+  await click("notes:1");
+  assert.equal(await page.locator(".entry").count(), 8);
+  await click("dismiss");
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "WebGL2RenderingContext", {
+      value: undefined,
+    });
+  });
+  await page.reload();
+  await click("world:1");
+  await page.waitForSelector(".vista.flat");
+  await page.keyboard.press("Enter");
+  assert((await page.locator(".witness").innerText()).includes("Le sergent"));
+  assert.equal(await page.locator("dialog [data-count]").innerText(), "8/8");
+  assert.deepEqual(errors, []);
+  console.log("Carnet, clavier et mode sans WebGL validés en classe.");
+} finally {
+  server.kill();
+  await browser?.close();
+}

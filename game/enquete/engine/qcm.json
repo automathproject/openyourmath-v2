@@ -1,0 +1,254 @@
+[
+  {
+    "id": "Q1",
+    "dossier": 1,
+    "groupe": 1,
+    "question": "Dans un autre registre, le test sur le tableau compagnie × pertes donne p = 0,03. Quelle phrase est correcte ?",
+    "choix": {
+      "A": "Il y a 3 % de chances que la deuxième compagnie soit innocente.",
+      "B": "Il y a 97 % de chances que la deuxième compagnie soit coupable.",
+      "C": "Si les pertes étaient indépendantes de la compagnie, on aurait environ 3 % de chances d'observer un écart au moins aussi grand que celui-ci.",
+      "D": "Le lien entre compagnie et pertes est faible, puisque p est petite."
+    },
+    "reponse": "C",
+    "explication": "La p-valeur se calcule en supposant l’hypothèse nulle vraie. Elle ne donne ni la probabilité qu’une hypothèse soit vraie ni la force du lien. Avec un grand effectif, un lien faible peut donner une p-valeur très petite."
+  },
+  {
+    "id": "Q2",
+    "dossier": 1,
+    "groupe": 2,
+    "question": "Le test du tableau compagnie × pertes rejette l'indépendance. Que pouvez-vous affirmer ?",
+    "choix": {
+      "A": "La deuxième compagnie est responsable des pertes.",
+      "B": "Il existe un lien statistique entre la compagnie et les pertes, mais le test ne dit pas d'où il vient.",
+      "C": "Les pertes et la compagnie sont indépendantes.",
+      "D": "Le test s'est trompé, puisque la vraie cause est l'horaire."
+    },
+    "reponse": "B",
+    "explication": "Le khi deux détecte une dépendance, sans en établir la cause. Dans cette simulation, la deuxième compagnie assure davantage de gardes aux heures où les pertes sont fréquentes. Le lien existe bien dans les données."
+  },
+  {
+    "id": "Q3",
+    "dossier": 1,
+    "groupe": 3,
+    "question": "Le tableau croise 4 créneaux horaires et 2 issues (perdu / non perdu). Combien de degrés de liberté a le test d'indépendance ?",
+    "choix": {
+      "A": "8",
+      "B": "7",
+      "C": "4",
+      "D": "3"
+    },
+    "reponse": "D",
+    "explication": "Pour un tableau à r lignes et c colonnes, on calcule (r − 1)(c − 1). On obtient ici (4 − 1)(2 − 1) = 3."
+  },
+  {
+    "id": "Q4",
+    "dossier": 1,
+    "groupe": 4,
+    "question": "Comment calcule-t-on l'effectif théorique d'une case du tableau de contingence ?",
+    "choix": {
+      "A": "Total de la ligne × total de la colonne ÷ effectif total.",
+      "B": "Effectif total ÷ nombre de cases.",
+      "C": "Effectif observé de la case × 2.",
+      "D": "Total de la ligne ÷ nombre de colonnes."
+    },
+    "reponse": "A",
+    "explication": "Sous l’hypothèse d’indépendance, on multiplie le total de la ligne par la proportion de la colonne. Dans ce jeu, on vérifie aussi que chaque effectif théorique atteint au moins 5."
+  },
+  {
+    "id": "Q5",
+    "dossier": 1,
+    "groupe": 5,
+    "question": "Comment étudier le lien entre compagnie et pertes en tenant compte des horaires ?",
+    "choix": {
+      "A": "Refaire le test compagnie × pertes avec un seuil de 1 %.",
+      "B": "Comparer les compagnies à créneau horaire égal, par exemple uniquement sur le créneau 2 h–4 h.",
+      "C": "Doubler le nombre d'exercices observés.",
+      "D": "Interroger le sergent."
+    },
+    "reponse": "B",
+    "explication": "À créneau égal, on compare les compagnies dans les mêmes conditions. Si les taux deviennent semblables dans chaque créneau, l’horaire est une explication plausible du lien initial."
+  },
+  {
+    "id": "Q6",
+    "dossier": 2,
+    "groupe": 1,
+    "question": "Sur un échantillon de 20 mesures, l’intervalle de confiance à 95 % est [11,2 cm ; 13,8 cm]. Quelle phrase est correcte ?",
+    "choix": {
+      "A": "95 % des mesures du lot sont comprises entre 11,2 et 13,8 cm.",
+      "B": "La méthode employée donne, dans 95 % des échantillons, un intervalle qui contient la vraie moyenne du lot.",
+      "C": "Le lot est conforme, puisque 12 cm est dans l'intervalle.",
+      "D": "L'écart moyen de l'échantillon a 95 % de chances d'être dans l'intervalle."
+    },
+    "reponse": "B",
+    "explication": "Sur de nombreux échantillons, environ 95 % des intervalles construits ainsi contiennent la vraie moyenne. L’intervalle porte sur la moyenne du lot. Il est centré sur la moyenne observée. La présence de 12 cm dans cet intervalle ne prouve pas la conformité du lot."
+  },
+  {
+    "id": "Q7",
+    "dossier": 2,
+    "groupe": 1,
+    "question": "Vous passez de 20 à 80 mesures. À dispersion et niveau de confiance identiques, comment évolue la largeur de l’intervalle de confiance ?",
+    "choix": {
+      "A": "Elle est divisée par 4.",
+      "B": "Elle est divisée par 2.",
+      "C": "Elle est inchangée.",
+      "D": "Elle est multipliée par 2."
+    },
+    "reponse": "B",
+    "explication": "La largeur varie approximativement comme 1/√n. Multiplier n par 4 divise la largeur par environ 2. Il faudrait près de 16 fois plus de mesures pour la diviser par 4."
+  },
+  {
+    "id": "Q8",
+    "dossier": 2,
+    "groupe": 2,
+    "question": "Le lot réel a un écart moyen de 13 cm, mais vous l'acceptez. Quelle erreur avez-vous commise ?",
+    "choix": {
+      "A": "Une erreur de première espèce (α).",
+      "B": "Une erreur de seconde espèce (β).",
+      "C": "Aucune, si le calcul était juste.",
+      "D": "Une erreur de mesure."
+    },
+    "reponse": "B",
+    "explication": "L’hypothèse H₀ de conformité était fausse et vous ne l’avez pas rejetée. C’est une erreur de seconde espèce, de risque β, possible même avec un calcul juste. Une erreur de première espèce consisterait à refuser un bon lot."
+  },
+  {
+    "id": "Q9",
+    "dossier": 2,
+    "groupe": 3,
+    "question": "Que désigne la puissance du test dans le dossier Dumont Armement ?",
+    "choix": {
+      "A": "la probabilité de refuser un lot conforme.",
+      "B": "la probabilité d'accepter un lot non conforme.",
+      "C": "la probabilité de refuser le lot quand il est réellement non conforme.",
+      "D": "la probabilité que la moyenne observée dépasse 12 cm."
+    },
+    "reponse": "C",
+    "explication": "La puissance vaut 1 − β. Pour une moyenne réelle donnée supérieure à 12 cm, elle mesure la probabilité de refuser le lot. Refuser à tort un lot conforme correspond au risque de première espèce."
+  },
+  {
+    "id": "Q10",
+    "dossier": 2,
+    "groupe": 4,
+    "question": "Lequel de ces changements augmente la puissance du test ?",
+    "choix": {
+      "A": "Passer le seuil de 5 % à 1 %.",
+      "B": "Augmenter la taille de l’échantillon.",
+      "C": "Augmenter la dispersion des mesures.",
+      "D": "Tester un lot dont l'écart réel est de 12,5 cm au lieu de 13 cm."
+    },
+    "reponse": "B",
+    "explication": "Avec plus de mesures, l’estimation est plus précise et un dépassement réel est plus facile à détecter. Un seuil plus exigeant, une dispersion plus grande ou un écart à détecter plus petit réduisent la puissance, toutes choses égales par ailleurs."
+  },
+  {
+    "id": "Q11",
+    "dossier": 2,
+    "groupe": 2,
+    "question": "La colonelle abaisse le seuil de 5 % à 1 % pour limiter les refus injustifiés. À taille d’échantillon, dispersion et moyenne réelle inchangées, quelle est la conséquence ?",
+    "choix": {
+      "A": "Le risque d'accepter un mauvais lot augmente.",
+      "B": "Le risque d'accepter un mauvais lot diminue.",
+      "C": "Les deux risques diminuent.",
+      "D": "Rien ne change pour le risque d'accepter un mauvais lot."
+    },
+    "reponse": "A",
+    "explication": "Quand α diminue, il faut des données plus convaincantes pour rejeter H₀. À taille et dispersion fixées, β augmente pour une même moyenne non conforme. Un échantillon plus grand peut permettre de réduire les deux risques."
+  },
+  {
+    "id": "Q12",
+    "dossier": 2,
+    "groupe": 3,
+    "question": "Supposons une puissance de 55 % pour une moyenne réelle de 13 cm avec 20 mesures. Sur 100 échantillons indépendants de cette taille, combien conduiraient à accepter le lot à tort, en moyenne ?",
+    "choix": {
+      "A": "5",
+      "B": "45",
+      "C": "55",
+      "D": "95"
+    },
+    "reponse": "B",
+    "explication": "Le risque β vaut 1 − 0,55 = 0,45. On attend donc environ 45 acceptations erronées sur 100 dans cet exemple."
+  },
+  {
+    "id": "Q13",
+    "dossier": 2,
+    "groupe": 5,
+    "question": "Pourquoi le test du dossier 2 est-il unilatéral (H₁ : moyenne > 12 cm) ?",
+    "choix": {
+      "A": "Parce que l'échantillon est petit.",
+      "B": "Parce que seul un écart moyen supérieur à la limite constitue un défaut.",
+      "C": "Parce que l'écart au centre ne peut pas être négatif.",
+      "D": "Parce que le test unilatéral est toujours plus fiable."
+    },
+    "reponse": "B",
+    "explication": "C’est la question posée qui fixe le sens du test avant d’observer les données. Le contrat impose une limite supérieure à la moyenne."
+  },
+  {
+    "id": "Q14",
+    "dossier": 3,
+    "groupe": 1,
+    "question": "Les alertes sont comptées sur 6 tranches de 4 heures, et l'on teste une loi uniforme entièrement fixée à l'avance. Combien de degrés de liberté ?",
+    "choix": {
+      "A": "6",
+      "B": "5",
+      "C": "4",
+      "D": "3"
+    },
+    "reponse": "B",
+    "explication": "Nombre de classes − 1 = 5. On retirerait un degré de plus par paramètre estimé à partir des données, mais ici la loi uniforme n'a aucun paramètre à estimer."
+  },
+  {
+    "id": "Q15",
+    "dossier": 3,
+    "groupe": 2,
+    "question": "Le test d'adéquation donne p = 0,45. Quelle conclusion est correcte ?",
+    "choix": {
+      "A": "Les alertes suivent une loi uniforme : c'est prouvé.",
+      "B": "Il y a 45 % de chances que la loi soit uniforme.",
+      "C": "Les données sont compatibles avec une loi uniforme. On ne la rejette pas, mais on ne l’a pas démontrée.",
+      "D": "Il y a forcément une interférence puisqu’une tranche dépasse les autres."
+    },
+    "reponse": "C",
+    "explication": "Ne pas rejeter H₀ signifie que les données ne fournissent pas de preuve suffisante contre elle. Un petit pic peut apparaître par hasard. Dans ce cas, on ne signale aucune tranche."
+  },
+  {
+    "id": "Q16",
+    "dossier": 3,
+    "groupe": 3,
+    "question": "La loi uniforme est rejetée. Comment repérer la tranche horaire la plus suspecte ?",
+    "choix": {
+      "A": "Celle qui a le plus petit effectif observé.",
+      "B": "Celle dont la contribution (O − E)² / E est la plus grande.",
+      "C": "Celle qui est au milieu de la nuit.",
+      "D": "Celle qui a l'effectif théorique le plus grand."
+    },
+    "reponse": "B",
+    "explication": "Le khi deux additionne les contributions de toutes les tranches. La plus grande contribution repère le plus fort écart à l’effectif attendu, par excès ou par défaut."
+  },
+  {
+    "id": "Q17",
+    "dossier": 3,
+    "groupe": 4,
+    "question": "Sous l’hypothèse uniforme, quel effectif attend-on dans chaque tranche si le journal compte 120 alertes réparties sur six tranches de même durée ?",
+    "choix": {
+      "A": "6",
+      "B": "20",
+      "C": "24",
+      "D": "30"
+    },
+    "reponse": "B",
+    "explication": "Chaque tranche représente un sixième de la journée. L’effectif théorique vaut donc 120 × 1/6 = 20, même si les effectifs observés sont différents."
+  },
+  {
+    "id": "Q18",
+    "dossier": 3,
+    "groupe": 5,
+    "question": "Une tranche compte 12 alertes pour 20 attendues. Quelle est sa contribution au khi deux ?",
+    "choix": {
+      "A": "−3,2",
+      "B": "8",
+      "C": "3,2",
+      "D": "64"
+    },
+    "reponse": "C",
+    "explication": "On calcule (12 − 20)² / 20 = 64 / 20 = 3,2. Le carré rend la contribution positive, même quand les alertes sont moins nombreuses que prévu."
+  }
+]

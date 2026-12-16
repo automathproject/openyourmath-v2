@@ -1,0 +1,22 @@
+name: enquete-base
+services:
+  jeu:
+    image: enquete-base:${VERSION:?Version testée requise}
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.50
+    pids_limit: 64
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    volumes:
+      - donnees:/data
+    networks:
+      proxy:
+        aliases: [enquete-base]
+volumes:
+  donnees:
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-openyourmath-v2_default}
