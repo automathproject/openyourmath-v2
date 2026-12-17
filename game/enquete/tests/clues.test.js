@@ -1,0 +1,78 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { clues, hintFor } from "../public/clues.js";
+import { identify } from "../engine/method.js";
+import { generate } from "../engine/statistics.js";
+
+test("Chaque découverte d’enquête ouvre une piste sans donner la méthode ni le verdict", () => {
+  assert.deepEqual(
+    clues.map((place) => Object.keys(place).length),
+    [7, 8, 5, 5],
+  );
+  for (const i of [1, 2, 3]) {
+    const data = generate("scenario/" + i);
+    const record =
+      i === 1
+        ? data
+        : i === 2
+          ? { values: data.values.slice(0, 20) }
+          : { counts: data.counts };
+    for (const clue of Object.values(clues[i])) {
+      const hint = hintFor(clue, record);
+      assert(clue.topic && hint);
+      assert.doesNotMatch(
+        [clue.text, clue.topic, hint].join(" "),
+        /undefined|NaN|Student|khi deux|χ²|ne pas retenir l’accusation|rien à signaler/i,
+      );
+    }
+  }
+});
+
+test("Les pistes utilisent les effectifs du joueur et la taille acquise", () => {
+  const d1 = generate("scenario/1");
+  const expected = hintFor(clues[1].crate, d1);
+  assert.match(expected, /33 pertes sur 400/);
+  assert.match(expected, /194 pièces/);
+  assert.match(expected, /25 pertes observées/);
+  for (const n of [20, 30, 40]) {
+    const record = { values: Array(n) };
+    const display = hintFor(clues[2].display, record);
+    assert(display.includes("sur 20 valeurs"));
+    assert(display.includes("vos " + n + " mesures"));
+    assert(display.includes(n - 1 + " degrés"));
+    assert(hintFor(clues[2].gauge, record).includes("avec " + n + " mesures"));
+  }
+  for (const counts of [
+    [25, 18, 16, 16, 28, 17],
+    [18, 19, 11, 15, 21, 36],
+  ]) {
+    assert(
+      hintFor(clues[3].cabin, { counts }).includes(
+        counts.slice(0, 5).join(" + "),
+      ),
+    );
+    assert(
+      hintFor(clues[3].screen, { counts }).includes("(" + counts[0] + " − E)"),
+    );
+    assert(
+      hintFor(clues[3].sergeant, { counts }).includes(
+        String(Math.max(...counts)),
+      ),
+    );
+  }
+});
+
+test("La colonelle précise sa piste et réagit aux confusions de méthode", () => {
+  for (const i of [1, 2, 3]) {
+    const c = { method: { attempts: 0, solved: false } };
+    identify(c, i, "autre");
+    const first = c.method.hint;
+    identify(c, i, "autre");
+    assert.notEqual(c.method.hint, first);
+    assert.match(c.method.hint, /lexique/);
+    identify(c, i, i === 2 ? "Student bilatéral" : "χ²");
+    assert.match(c.method.hint, i === 2 ? /10 cm/ : /famille/);
+    identify(c, i, ["", "χ² indépendance", "Student", "χ² adéquation"][i]);
+    assert(c.method.solved && !c.method.hint);
+  }
+});

@@ -1,3 +1,4 @@
+import { clues, hintFor, powers } from "./clues.js";
 import * as audio from "./ambience.js";
 import icons from "./icons.js";
 import { call, offline } from "./access.js";
@@ -122,7 +123,7 @@ let data = null,
   busy = false,
   tipTimer;
 root.innerHTML =
-  '<main></main><footer><div class="wrap"><a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
+  '<main></main><footer><div class="wrap"><a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-17">17 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
 const main = $("main"),
   dialog = $("dialog");
 let dispose,
@@ -140,118 +141,6 @@ const soundButton = () =>
     effects ? "Volume2" : "VolumeX",
     "small",
   );
-const witness = (name, text) => ({ name, text, person: true });
-const object = (name, text) => ({ name, text, person: false });
-const clues = [
-  {
-    colonel: witness(
-      "La colonelle",
-      "Les témoins ont leurs convictions. Pour chaque verdict, dites-moi ce que les chiffres permettent d’affirmer.",
-    ),
-    map: object(
-      "Plan de la base",
-      "Trois lieux sont entourés au crayon. La cour pour les pertes, le stand pour le lot et la station pour les alertes.",
-    ),
-    files: object(
-      "Chemises cartonnées",
-      "Une note en marge conseille de formuler l’hypothèse de départ avant de regarder les résultats.",
-    ),
-    phone: object(
-      "Téléphone",
-      "Un message attend sur le répondeur. « Le seuil de 5 % doit être fixé avant de consulter les données. »",
-    ),
-    archive: object(
-      "Archives",
-      "Un ancien rapport porte une annotation. « Ne pas rejeter une hypothèse ne suffit pas à la prouver. »",
-    ),
-    stamp: object(
-      "Tampon",
-      "L’encre du tampon est indélébile. Même en cas de reprise des calculs, les décisions de la première tentative restent enregistrées.",
-    ),
-    lamp: object(
-      "Lampe verte",
-      "Sous le pied de la lampe, un pense-bête rappelle de conserver les décimales jusqu’au résultat final.",
-    ),
-  },
-  {
-    sergeant: witness(
-      "Le sergent",
-      "Je parie sur la deuxième compagnie… mais qui assurait la relève cette nuit-là ?",
-    ),
-    corporal: witness(
-      "Le caporal",
-      "À deux heures du matin, on change de garde. Vérifiez le registre.",
-    ),
-    radio: witness(
-      "Le radio",
-      "Les compagnies ne font pas toutes les mêmes horaires. On affiche le planning derrière une vitre.",
-    ),
-    flag: object(
-      "Drapeau",
-      "Au pied du mât, le programme de la nuit énumère quatre tours de garde de deux heures. Le premier commence à 22 h.",
-    ),
-    guard: object(
-      "Poste de garde",
-      "La fiche de service indique que la deuxième compagnie assure la majorité des gardes entre minuit et 4 h.",
-    ),
-    crate: object(
-      "Caisse ouverte",
-      "Deux colonnes sur la fiche d’inventaire, « Perdu » et « Non perdu ». Pour calculer un taux de perte, il faut compter tout le matériel confié.",
-    ),
-    trucks: object(
-      "Camions",
-      "Les bordereaux des chauffeurs portent chacun deux mentions, la compagnie et l’heure. Les deux tableaux décrivent les mêmes opérations.",
-    ),
-    quarters: object(
-      "Panneaux des compagnies",
-      "Chaque compagnie tient son propre registre. Avant de comparer les pertes, vérifiez si les trois compagnies ont reçu autant de matériel.",
-    ),
-  },
-  {
-    sergeant: witness(
-      "Le sergent",
-      "J’ai remarqué quelques grands écarts. Est-ce suffisant pour dire que la moyenne dépasse la limite ?",
-    ),
-    lot: object(
-      "Caisse du fournisseur",
-      "Le contrat porte sur l’écart moyen. Aucune clause n’impose que chaque mesure soit inférieure à 12 cm.",
-    ),
-    chart: object(
-      "Graphique des écarts",
-      "Chaque point représente une mesure. Deux points à la même distance du centre ont la même valeur dans le tableau.",
-    ),
-    display: object(
-      "Compteur de mesures",
-      "Le registre indique de calculer l’intervalle sur les 20 premières mesures, puis d’inclure aussi ces mesures dans le test final.",
-    ),
-    gauge: object(
-      "Jauge de puissance",
-      "La jauge résume des milliers de lots simulés avec une moyenne de 13 cm. Elle ne donne pas la probabilité que ce lot soit conforme.",
-    ),
-  },
-  {
-    sergeant: witness(
-      "Le sergent",
-      "J’ai vu un pic. Une interférence, à coup sûr !",
-    ),
-    analyst: witness(
-      "L’analyste",
-      "Un pic peut apparaître par hasard. Comparez les six tranches avant de vous prononcer.",
-    ),
-    cabin: object(
-      "Bâtiment de veille",
-      "Le journal couvre toute la journée. Chacune des six tranches dure exactement quatre heures.",
-    ),
-    screen: object(
-      "Console",
-      "Une note accompagne les relevés. « Sous l’hypothèse uniforme, répartir les 120 alertes à parts égales entre les six tranches. »",
-    ),
-    dish: object(
-      "Parabole",
-      "Une note sur le socle rappelle qu’une tranche avec moins d’alertes que prévu mérite autant d’attention qu’une tranche en excès.",
-    ),
-  },
-];
 const notebookKey = (i) => auth.token + ".clues." + i;
 const found = (i) =>
   (read(notebookKey(i)) || []).filter((id) => Object.hasOwn(clues[i], id));
@@ -266,9 +155,22 @@ const notebookButton = (i) =>
 const visitView = (i) =>
   b("world:" + i, "Explorer en 3D", "Eye", "small") + notebookButton(i);
 function line(i, id) {
-  const { name, text, person } = clues[i][id];
+  const clue = clues[i][id];
+  const { name, text, person, topic } = clue;
+  const record = data.cases[i - 1];
+  const hint = topic && record ? hintFor(clue, record) : "";
   return (
-    '<b class="gold">' + name + "</b> · " + (person ? "« " + text + " »" : text)
+    '<b class="gold">' +
+    esc(name) +
+    "</b> · " +
+    (person ? "« " + esc(text) + " »" : esc(text)) +
+    (hint
+      ? '<details class="lead"><summary>Piste · ' +
+        esc(topic) +
+        "</summary><p>" +
+        esc(hint) +
+        "</p></details>"
+      : "")
   );
 }
 function notes(i) {
@@ -279,7 +181,9 @@ function notes(i) {
       progress(i) +
       "</div>" +
       (ids.length
-        ? ids.map((id) => '<p class="entry">' + line(i, id) + "</p>").join("")
+        ? ids
+            .map((id) => '<div class="entry">' + line(i, id) + "</div>")
+            .join("")
         : "<p>Aucun indice pour le moment. Explorez les lieux pour interroger les témoins et examiner les objets.</p>") +
       '<div class="actions compact">' +
       b("world:" + i, "Explorer en 3D", "Eye", "primary") +
@@ -318,7 +222,7 @@ async function world(i, flat = false) {
   show(
     places[i],
     `<div class="vista" style="--still:url(/${i ? "d" + i : "base"}.webp)"><span>Chargement du décor…</span></div>
-    <div class="discovery" role="status"><div class="kicker">Recherche d’indices</div><p class="witness">${prompt}</p></div>
+    <div class="discovery" role="status"><div class="kicker">Recherche d’indices</div><div class="witness">${prompt}</div></div>
     <div class="actions compact">${notebookButton(i)}<span id="mode">${b("flat:" + i, "Explorer en 2D", "ListChecks")}</span><span id="audio">${audioButton()}</span>${b("dismiss", "Retour", "FolderOpen", "primary")}</div>`,
     true,
   );
@@ -463,7 +367,7 @@ function home() {
 function help() {
   show(
     "Règles du jeu",
-    `<ol><li><b>Ouvrez un dossier.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Dans chaque lieu, cliquez sur les personnages et les objets. Ouvrez le carnet pour relire vos découvertes ou choisir l’exploration en 2D au clavier. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de 5 %.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision puis le meilleur temps l’emportent.</li></ol><p>En classe, pour récupérer votre place depuis un autre navigateur, fermez d’abord l’ancien et attendez 45 secondes avant de ressaisir le même nom.</p><p>Votre progression est enregistrée automatiquement. Utilisez le même navigateur pour reprendre.</p>`,
+    `<ol><li><b>Ouvrez un dossier.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Dans chaque lieu, cliquez sur les personnages et les objets. Ouvrez le carnet pour relire vos découvertes ou choisir l’exploration en 2D au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de 5 %.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision puis le meilleur temps l’emportent.</li></ol><p>En classe, pour récupérer votre place depuis un autre navigateur, fermez d’abord l’ancien et attendez 45 secondes avant de ressaisir le même nom.</p><p>Votre progression est enregistrée automatiquement. Utilisez le même navigateur pour reprendre.</p>`,
   );
 }
 function lex() {
@@ -668,7 +572,6 @@ function tableMarkup(i, c, tools = true) {
     )
     .join("");
 }
-const powers = { 20: 53, 30: 69, 40: 80 };
 function sample(c) {
   const n = c.values.length,
     power = powers[n],

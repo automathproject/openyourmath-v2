@@ -1,6 +1,6 @@
 # L’Enquête de la base — Scénario, pédagogie et barème
 
-**Document de travail enseignant · 16 décembre 2026 · Contient les solutions**
+**Document de travail enseignant · 17 décembre 2026 · Contient les solutions**
 
 Ce document rassemble les trois enquêtes jouables, les répliques, les règles de calcul et les examens. Pour retravailler une mission, lire d’abord le texte reçu par l’élève et ses indices, puis confronter le verdict que l’on souhaite provoquer à celui que le barème récompense. Les exemples proviennent du générateur du jeu. Les pistes de réécriture sont des propositions. Modifier ce fichier ne change aucune partie.
 
@@ -24,8 +24,8 @@ Le maximum de 333 points suppose que l’élève conserve toute sa réserve au d
 ### Déroulement commun
 
 1. **Recevoir la mission.** En solo, chaque verdict ouvre le dossier suivant. En classe, l’enseignant pilote l’ouverture des dossiers pour un à huit élèves. Chacun reçoit ses propres données, qui restent stables pendant la partie.
-2. **Recueillir des indices.** Les témoignages et les documents découverts rejoignent le carnet. L’élève peut rendre son verdict sans avoir tout trouvé. Les découvertes ne rapportent aucun point directement.
-3. **Identifier la méthode.** L’élève saisit le nom du test. La colonelle donne un indice en cas d’erreur. Les essais sont gratuits. La bonne méthode débloque la fiche de verdict.
+2. **Recueillir des indices.** Les témoignages et les documents découverts rejoignent le carnet. L’élève peut rendre son verdict sans avoir tout trouvé. Les découvertes ne rapportent aucun point directement. Dans chaque dossier, l’élève peut déplier « Piste » sous une découverte, dans la scène ou le carnet. L’aide est gratuite et reprend les données visibles de la partie. Le bureau propose sept rappels communs.
+3. **Identifier la méthode.** L’élève saisit le nom du test. La colonelle adapte son indice à l’erreur et précise sa piste après une nouvelle tentative. Les essais sont gratuits. La bonne méthode débloque la fiche de verdict.
 4. **Calculer et décider.** Le seuil est de 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
 5. **Rendre le verdict.** Une erreur numérique ouvre une seule reprise à **−5 points**. Les décisions et les réponses d’interprétation du premier envoi restent figées. La colonelle explique la conclusion et détaille les points.
 6. **Passer l’examen de grade.** Cinq questions par dossier, une tentative par question, **+5** si la réponse est juste et **0** sinon. Chaque réponse donne accès à son explication. On peut reprendre l’examen plus tard tant que le dossier reste ouvert. La classe reçoit les mêmes questions, avec les choix mélangés pour chaque élève.
@@ -48,13 +48,13 @@ Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage l
 
 | Source | Texte découvert |
 |---|---|
-| **La colonelle** | Les témoins ont leurs convictions. Pour chaque verdict, dites-moi ce que les chiffres permettent d’affirmer. |
-| **Plan de la base** | Trois lieux sont entourés au crayon. La cour pour les pertes, le stand pour le lot et la station pour les alertes. |
-| **Chemises cartonnées** | Une note en marge conseille de formuler l’hypothèse de départ avant de regarder les résultats. |
-| **Téléphone** | Un message attend sur le répondeur. « Le seuil de 5 % doit être fixé avant de consulter les données. » |
-| **Archives** | Un ancien rapport porte une annotation. « Ne pas rejeter une hypothèse ne suffit pas à la prouver. » |
-| **Tampon** | L’encre du tampon est indélébile. Même en cas de reprise des calculs, les décisions de la première tentative restent enregistrées. |
-| **Lampe verte** | Sous le pied de la lampe, un pense-bête rappelle de conserver les décimales jusqu’au résultat final. |
+| **La colonelle** | Avant d’écouter le sergent, dites-moi ce qui pourrait vous faire changer d’avis. Quel résultat vous surprendrait si tout était normal ? |
+| **Plan de la base** | Trois annotations au crayon. Dans la cour, deux registres à recouper. Chez Dumont, une moyenne à comparer au contrat. À la station, une répartition à vérifier. |
+| **Chemises cartonnées** | Sur chaque fiche, deux phrases à compléter avant de calculer. « Pour l’instant, je suppose que… » puis « Pour me faire changer d’avis, il faudrait montrer que… » |
+| **Téléphone** | Message de la colonelle. « Le seuil est fixé à 5 %. Si vous utilisez une p-valeur, comparez-la à 0,05 avant de l’arrondir. » |
+| **Archives** | Un rapport affirme que tout est normal. Dans la marge, la colonelle a écrit « Avez-vous prouvé cela ou simplement manqué de preuves du contraire ? » |
+| **Tampon** | Avant de signer, relisez vos choix. La reprise permet de corriger les nombres, mais les décisions restent enregistrées. |
+| **Lampe verte** | Pense-bête du bureau. « Au tableur, changez l’affichage à trois décimales. Gardez les valeurs complètes dans les formules. » |
 
 <a id="dossier-1"></a>
 
@@ -78,14 +78,27 @@ Le registre d’inventaire regroupe 400 observations par compagnie. Le registre 
 
 | Source | Texte découvert |
 |---|---|
-| **Le sergent** | Je parie sur la deuxième compagnie… mais qui assurait la relève cette nuit-là ? |
-| **Le caporal** | À deux heures du matin, on change de garde. Vérifiez le registre. |
-| **Le radio** | Les compagnies ne font pas toutes les mêmes horaires. On affiche le planning derrière une vitre. |
-| **Drapeau** | Au pied du mât, le programme de la nuit énumère quatre tours de garde de deux heures. Le premier commence à 22 h. |
-| **Poste de garde** | La fiche de service indique que la deuxième compagnie assure la majorité des gardes entre minuit et 4 h. |
-| **Caisse ouverte** | Deux colonnes sur la fiche d’inventaire, « Perdu » et « Non perdu ». Pour calculer un taux de perte, il faut compter tout le matériel confié. |
-| **Camions** | Les bordereaux des chauffeurs portent chacun deux mentions, la compagnie et l’heure. Les deux tableaux décrivent les mêmes opérations. |
-| **Panneaux des compagnies** | Chaque compagnie tient son propre registre. Avant de comparer les pertes, vérifiez si les trois compagnies ont reçu autant de matériel. |
+| **Le sergent** | J’ai compté les pertes de la deuxième compagnie. Le caporal me demande combien de pièces on lui avait confiées. Pourquoi ça changerait mon rapport ? |
+| **Le caporal** | À 2 h, on change de garde. J’ai séparé les fiches des deux heures qui précèdent la relève de celles des deux heures qui suivent. |
+| **Le radio** | Les équipes se relaient en décalé. Si vous voulez savoir qui travaillait quand, la fiche de service est au poste de garde. |
+| **Drapeau** | Sur le planning, la dernière ligne est déchirée. Le caporal dit pouvoir la reconstituer grâce aux totaux des colonnes. |
+| **Poste de garde** | Entre minuit et 4 h, plus de la moitié des gardes sont attribuées à la deuxième compagnie. |
+| **Caisse ouverte** | Une fiche vierge demande combien de pertes on aurait prévues pour la compagnie 2 si toutes les compagnies avaient le même taux de perte. |
+| **Camions** | Le même numéro de bordereau figure dans les deux registres. Le chauffeur inscrit à la fois la compagnie et l’heure sur chaque fiche. |
+| **Panneaux des compagnies** | À côté de chaque effectif observé, le comptable a laissé une place pour une prévision et une autre pour l’écart à cette prévision. |
+
+#### Pistes facultatives du dossier 1
+
+Les chiffres de ces pistes reprennent les deux registres de l’exemple ci-dessous.
+
+- **Le sergent · Comparer les taux.** Pour la deuxième compagnie, calculez 25 ÷ (25 + 169). Recommencez pour les deux autres. Le classement des taux est-il le même que celui des nombres de pertes ?
+- **Le caporal · Comparer les deux tours de garde.** Avant la relève, je lis 0 sur 100. Après, 31 sur 100. Comparez aussi les deux autres créneaux. Que faudrait-il savoir sur les équipes de garde ?
+- **Le radio · Comparer à conditions égales.** Imaginez que vous ne gardiez que les fiches de 2 h à 4 h. Pouvez-vous retrouver dans vos deux tableaux le taux de perte de chaque compagnie sur ces seules fiches ?
+- **Drapeau · Compter les cases libres.** Fixez les totaux de lignes et de colonnes. Dès qu’une case « Perdu » est remplie, sa voisine est imposée. La dernière ligne est aussi imposée. Combien de cases reste-t-il à choisir dans chaque tableau ?
+- **Poste de garde · Recouper les registres.** Repérez le créneau au taux de perte le plus élevé. Qui y est souvent de garde ? Une équipe aussi soigneuse que les autres pourrait-elle perdre davantage de matériel sur l’ensemble de la nuit ?
+- **Caisse ouverte · Calculer un effectif théorique.** Il y a 33 pertes sur 400 pièces. Appliquez ce taux aux 194 pièces de la compagnie 2. Gardez le résultat exact, même s’il n’est pas entier. Comparez-le aux 25 pertes observées.
+- **Camions · Vérifier les totaux.** Additionnez la colonne « Perdu » dans chaque tableau. Les deux sommes doivent coïncider. Faites deux analyses distinctes en conservant le même effectif total pour chacune.
+- **Panneaux des compagnies · Assembler la statistique.** Pour chaque case, calculez (observé − attendu)² / attendu. Additionnez ces contributions, y compris celles de la colonne « Non perdu ». Comparez chaque somme à la valeur critique à 5 % pour les degrés de liberté du tableau.
 
 **Bascule du scénario.** Le caporal donne une heure, le radio indique où vérifier l’affectation et la fiche de service relie ces deux informations. Le soupçon initial reste plausible, même après avoir correctement analysé le premier tableau. Le second oblige à chercher une autre explication.
 
@@ -93,7 +106,11 @@ Le registre d’inventaire regroupe 400 observations par compagnie. Le registre 
 
 **Méthode attendue.** Khi deux d’indépendance. Si l’élève écrit seulement « khi deux », la colonelle lui demande de préciser l’objectif du test.
 
-**Indice en cas d’erreur.** « Chaque tableau croise deux variables qualitatives. Cherchez si connaître l’une apporte de l’information sur l’autre. »
+**Aides de la colonelle en cas d’erreur**
+
+- **Premier essai.** « Pour classer une pièce dans le premier tableau, il faut connaître sa compagnie. Quelle autre information détermine sa colonne ? Que remplace-t-on dans le second tableau ? »
+- **Nouvel essai.** « Les deux informations sont des catégories. Si elles étaient sans lien, chaque ligne aurait le même taux de perte théorique. Quelle méthode du lexique vérifie cette absence de lien ? »
+- **Si la famille est identifiée mais l’objectif manque ou est erroné.** « Vous avez la famille. Précisez l’objectif du test. Cherchez-vous un lien entre deux variables qualitatives ou un écart à des proportions fixées à l’avance ? »
 
 1. Pour chacun des tableaux, poser H₀ « l’issue de l’inventaire est indépendante du groupe » contre H₁ « il existe une association ». Le groupe désigne successivement la compagnie et le créneau.
 2. Calculer chaque effectif attendu E = total de ligne × total de colonne / 400. Additionner les contributions (O − E)² / E de **toutes** les cases pour obtenir χ². Les degrés de liberté valent (nombre de lignes − 1) × (nombre de colonnes − 1).
@@ -170,19 +187,33 @@ L’élève reçoit 20 mesures en centimètres et une réserve de 8 points. Il p
 
 | Source | Texte découvert |
 |---|---|
-| **Le sergent** | J’ai remarqué quelques grands écarts. Est-ce suffisant pour dire que la moyenne dépasse la limite ? |
-| **Caisse du fournisseur** | Le contrat porte sur l’écart moyen. Aucune clause n’impose que chaque mesure soit inférieure à 12 cm. |
-| **Graphique des écarts** | Chaque point représente une mesure. Deux points à la même distance du centre ont la même valeur dans le tableau. |
-| **Compteur de mesures** | Le registre indique de calculer l’intervalle sur les 20 premières mesures, puis d’inclure aussi ces mesures dans le test final. |
-| **Jauge de puissance** | La jauge résume des milliers de lots simulés avec une moyenne de 13 cm. Elle ne donne pas la probabilité que ce lot soit conforme. |
+| **Le sergent** | J’avais entouré toutes les mesures au-dessus de 12 cm. Le fournisseur m’a demandé si je pouvais refuser un lot pour un seul dépassement. |
+| **Caisse du fournisseur** | Extrait du contrat. « Une moyenne de 12 cm est encore conforme. Le refus doit être justifié par des preuves de dépassement. » |
+| **Graphique des écarts** | Note en marge du graphique. « Pour l’intervalle à 95 %, partagez les 5 % restants entre les deux extrémités. Pour le refus du lot, quel côté compte ? » |
+| **Compteur de mesures** | Le registre a deux feuillets. Le premier s’arrête à la mesure 20 pour l’estimation. Le second repart de la mesure 1 et va jusqu’à la dernière pour la décision. |
+| **Jauge de puissance** | Pour étalonner cette jauge, on a simulé des lots de moyenne 13 cm. La jauge indique quelle proportion de ces lots a été refusée. |
 
-**Bascule du scénario.** Le sergent s’appuie sur quelques valeurs extrêmes. Le contrat porte sur une moyenne. Après avoir corrigé cette première confusion, il reste à décider combien d’information acheter. La jauge renseigne l’élève sur ce qui arriverait en répétant l’expérience sur de nombreux lots.
+#### Pistes facultatives du dossier 2
+
+Exemple après un achat de dix mesures. Le compteur et la jauge s’adaptent aussi aux parcours à 20 et 40 mesures.
+
+- **Le sergent · Identifier la grandeur à tester.** Supposez que deux mesures valent 10 et 14 cm. Quelle est leur moyenne ? Relisez la clause sur la caisse et demandez-vous quelle grandeur le fournisseur garantit.
+- **Caisse du fournisseur · Poser les hypothèses.** Écrivez H₀ avec toutes les moyennes conformes, égalité comprise. Pour H₁, de quel côté de 12 cm se trouvent les moyennes qui justifieraient un refus ? Pour le calcul, placez-vous à la limite de 12 cm.
+- **Graphique des écarts · Construire l’intervalle à 95 %.** Sur les 20 premières valeurs, estimez l’écart-type corrigé s. La marge vaut le quantile à 97,5 % pour 19 degrés de liberté multiplié par s / √20. Retranchez puis ajoutez cette marge à la moyenne.
+- **Compteur de mesures · Choisir les bonnes mesures.** Gardez les bornes calculées sur 20 valeurs. Une fois la taille fixée, utilisez vos 30 mesures pour calculer (moyenne − 12) / (s / √30), avec s corrigé sur ces mêmes mesures. Cherchez la probabilité à droite avec 29 degrés de liberté.
+- **Jauge de puissance · Évaluer l’intérêt d’un achat.** Sur 100 lots de moyenne 13 cm, on en refuserait à juste titre environ 69 avec 30 mesures, contre 80 avec 40. Cela garantit-il que dix mesures de plus feront baisser la p-valeur de votre lot ?
+
+**Bascule du scénario.** Le sergent a isolé les mesures qui dépassent la limite. Le contrat porte sur une moyenne. Après avoir corrigé cette première confusion, il reste à décider combien d’information acheter. La jauge renseigne l’élève sur ce qui arriverait en répétant l’expérience sur de nombreux lots.
 
 ### Énigme et corrigé enseignant
 
 **Méthode attendue.** Test de Student à un échantillon, unilatéral à droite. Le jeu accepte « Student » et laisse à l’élève le choix du sens du test.
 
-**Indice en cas d’erreur.** « Vous comparez une moyenne à une limite. Vous n’avez qu’un échantillon et vous devez estimer la dispersion à partir des mesures. »
+**Aides de la colonelle en cas d’erreur**
+
+- **Premier essai.** « Le contrat fournit le nombre 12. Est-ce une deuxième série de mesures ou une limite à laquelle comparer la moyenne de votre unique échantillon ? »
+- **Nouvel essai.** « L’écart-type de la population est inconnu. Vous l’estimez sur les mesures du lot. Quelle méthode du lexique compare alors une moyenne à une valeur de référence ? »
+- **Si l’élève propose un test bilatéral ou à gauche.** « Un écart moyen de 10 cm justifierait-il un refus ? Et de 14 cm ? Choisissez le sens du test en fonction de la clause du contrat. »
 
 1. Sur les **20 premières mesures uniquement**, calculer la moyenne et l’écart-type corrigé s. L’intervalle bilatéral à 95 % est donné par la moyenne ± le quantile de Student d’ordre 0,975 à 19 degrés de liberté × s / √20. Saisir les deux bornes. Le quantile vaut environ 2,093, à conserver en pleine précision dans le calcul.
 2. Fixer la taille finale n. Tester H₀ « μ ≤ 12 cm » contre H₁ « μ > 12 cm ». Recalculer la moyenne et l’écart-type corrigé sur **les n mesures**. Saisir t = (moyenne − 12) / (s / √n) et la probabilité d’obtenir une valeur de Student au moins aussi grande en supposant μ = 12, avec n − 1 degrés de liberté.
@@ -275,19 +306,33 @@ Le journal donne les effectifs de 120 alertes sur une journée. Les six tranches
 
 | Source | Texte découvert |
 |---|---|
-| **Le sergent** | J’ai vu un pic. Une interférence, à coup sûr ! |
-| **L’analyste** | Un pic peut apparaître par hasard. Comparez les six tranches avant de vous prononcer. |
-| **Bâtiment de veille** | Le journal couvre toute la journée. Chacune des six tranches dure exactement quatre heures. |
-| **Console** | Une note accompagne les relevés. « Sous l’hypothèse uniforme, répartir les 120 alertes à parts égales entre les six tranches. » |
-| **Parabole** | Une note sur le socle rappelle qu’une tranche avec moins d’alertes que prévu mérite autant d’attention qu’une tranche en excès. |
+| **Le sergent** | J’ai entouré le plus grand nombre du journal. L’analyste me demande si je pourrais aussi trouver un maximum lors d’une journée ordinaire. |
+| **L’analyste** | J’ai laissé deux lignes dans mon rapport. Je dois d’abord dire si la journée entière paraît inhabituelle. C’est seulement dans ce cas qu’on me demande à quelle heure chercher. |
+| **Bâtiment de veille** | Une tache masque la dernière ligne d’une copie du journal. Le total de 120 est encore lisible. Peut-on retrouver le nombre manquant ? |
+| **Console** | Le manuel donne la même probabilité à chacune des six tranches. La colonne « Prévision » du journal est encore vide. |
+| **Parabole** | Une ancienne fiche indique 12 alertes le matin et 28 le soir, pour 20 attendues dans chaque tranche. L’analyste a souligné les deux lignes. |
 
-**Bascule du scénario.** L’analyste demande une vérification et le sergent se dit certain de sa conclusion. Les deux peuvent avoir vu le même pic. Il faut relier leur désaccord à ce que l’on attendrait de fluctuations aléatoires sur l’ensemble de la journée.
+#### Pistes facultatives du dossier 3
+
+Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les valeurs de chaque élève. La fiche de la parabole est un exemple indépendant.
+
+- **Le sergent · Éprouver le soupçon.** Votre maximum vaut 28. Si on répartissait les 120 alertes au hasard, obtiendrait-on forcément six nombres identiques ? Avant de désigner une tranche, examinez les six écarts au modèle.
+- **L’analyste · Décider avant de localiser.** Comparez la p-valeur globale à 0,05. Si elle est inférieure au seuil, cherchez la plus grande contribution. Sinon, que pouvez-vous légitimement signaler sur la seule foi d’un pic ?
+- **Bâtiment de veille · Compter les valeurs libres.** Masquez la dernière ligne et calculez 120 − (25 + 18 + 16 + 16 + 28). Si cette ligne est imposée par les autres, combien d’effectifs peuvent varier librement ?
+- **Console · Remplir la première ligne.** L’effectif attendu E vaut 120 ÷ 6. Pour la première tranche, écrivez (25 − E)² / E. Recommencez pour les cinq autres et additionnez les six contributions. Cherchez ensuite la probabilité à droite de cette somme.
+- **Parabole · Comparer un déficit et un excès.** Comparez (12 − 20)² / 20 et (28 − 20)² / 20. Que devient le signe de l’écart ? Dans votre propre journal, classez les contributions avant de proposer une tranche.
+
+**Bascule du scénario.** Le sergent entoure le maximum. L’analyste veut d’abord examiner la répartition sur toute la journée. Les deux peuvent avoir vu le même pic. Il faut relier leur désaccord à ce que l’on attendrait de fluctuations aléatoires sur l’ensemble de la journée.
 
 ### Énigme et corrigé enseignant
 
 **Méthode attendue.** Khi deux d’adéquation. Si l’élève écrit seulement « khi deux », la colonelle lui demande de préciser l’objectif du test.
 
-**Indice en cas d’erreur.** « Vous avez une seule variable en six classes. Comparez les effectifs observés à ceux que prévoit le manuel. »
+**Aides de la colonelle en cas d’erreur**
+
+- **Premier essai.** « Une alerte occupe une tranche horaire. Avez-vous une deuxième caractéristique pour la classer, ou seulement une répartition prévue par le manuel ? »
+- **Nouvel essai.** « Le manuel fixe les six probabilités avant le relevé. Quelle méthode du lexique compare les effectifs d’une seule variable aux prévisions d’un modèle ? »
+- **Si la famille est identifiée mais l’objectif manque ou est erroné.** « Vous avez la famille. Précisez l’objectif du test. Les proportions attendues viennent-elles d’un deuxième classement des alertes ou du manuel ? »
 
 1. Poser H₀ « chacune des six probabilités vaut 1/6 » contre H₁ « au moins une probabilité diffère de 1/6 ». Une seule variable catégorielle intervient ici. Dans le dossier 1, on croisait deux variables.
 2. Calculer E = 120 / 6 = 20 pour chaque tranche. Additionner les six contributions (O − 20)² / 20. Le total est imposé et aucun paramètre n’est estimé, d’où 6 − 1 = **5 degrés de liberté**. Saisir χ², les degrés de liberté et la p-valeur de queue droite.
@@ -341,7 +386,7 @@ Le journal donne les effectifs de 120 alertes sur une journée. Les six tranches
 
 ## Pour préparer la prochaine version
 
-**Fil conducteur possible.** Faire évoluer le sergent au fil des trois missions. Dans la première, il désigne un coupable. Dans la deuxième, il demande si les observations suffisent. Dans la troisième, il pourrait défendre lui-même la prudence face à un témoin trop sûr de lui. Cette évolution reste une proposition.
+**Fil conducteur possible.** Faire évoluer le sergent au fil des trois missions. Dans la première, il s’interroge sur le nombre de pièces confiées. Dans la deuxième, il demande si les observations suffisent. Dans la troisième, il pourrait défendre lui-même la prudence face à un témoin trop sûr de lui. Cette évolution reste une proposition.
 
 **Tribunal de fin de séance.** Après clôture, un élève défend son verdict et un autre peut soutenir la thèse opposée. Le tribunal ne rapporte pas de points automatiques. Trois questions peuvent guider la discussion.
 
@@ -377,7 +422,7 @@ Le journal donne les effectifs de 120 alertes sur une journée. Les six tranches
 
 ### Où retrouver les textes et les règles
 
-Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](enquete/engine/game.js), les [tirages et corrigés](enquete/engine/statistics.js), les [missions et témoignages](enquete/public/ui.js), la [banque des 18 questions](enquete/engine/qcm.json) et les [simulations d’équilibrage](enquete/README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](enquete/engine/method.js), les [règles d’examen](enquete/engine/exam.js) et le [calcul des scores moyens](enquete/tests/bareme.js) précisent ces mécanismes.
+Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](enquete/engine/game.js), les [tirages et corrigés](enquete/engine/statistics.js), les [missions](enquete/public/ui.js), les [témoignages et pistes](enquete/public/clues.js), la [banque des 18 questions](enquete/engine/qcm.json) et les [simulations d’équilibrage](enquete/README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](enquete/engine/method.js), les [règles d’examen](enquete/engine/exam.js) et le [calcul des scores moyens](enquete/tests/bareme.js) précisent ces mécanismes.
 
 Les exemples se reproduisent avec les identifiants de tirage suivants dans le générateur. Ils servent de repères pour vérifier une prochaine version.
 

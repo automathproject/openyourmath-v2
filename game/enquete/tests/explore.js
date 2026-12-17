@@ -91,6 +91,14 @@ try {
       await vista.click({ position: { x, y } });
       const got = await page.locator(".witness").innerText();
       assert(got.includes(name), name + " => " + got);
+      const lead = page.locator(".witness .lead");
+      assert.equal(await lead.count(), i ? 1 : 0);
+      if (i) {
+        assert(!(await lead.locator("p").isVisible()));
+        await lead.locator("summary").click();
+        assert(await lead.locator("p").isVisible());
+        await lead.locator("summary").click();
+      }
       assert.equal(
         await page.locator("dialog [data-count]").innerText(),
         ++n + "/" + spots[i].length,
@@ -113,12 +121,33 @@ try {
     );
     await page.locator('dialog [data-act="notes:' + i + '"]').click();
     assert.equal(await page.locator("dialog .entry").count(), n);
+    assert.equal(await page.locator("dialog .entry .lead").count(), i ? n : 0);
     await click("dismiss");
   }
   await explore(0);
   for (const i of [1, 2, 3]) {
     await click("case:" + i);
     await explore(i);
+    if (i === 2) {
+      for (const n of [20, 30, 40]) {
+        if (n > 20) await click("buy");
+        await page
+          .locator(".sample")
+          .getByText(n + " mesures sur 40")
+          .waitFor();
+        await click("notes:2");
+        const counter = page
+          .locator(".entry")
+          .filter({ hasText: "Compteur de mesures" });
+        await counter.locator("summary").click();
+        assert.match(
+          await counter.innerText(),
+          new RegExp("vos " + n + " mesures"),
+        );
+        assert.equal(await page.locator("dialog .entry").count(), 5);
+        await click("dismiss");
+      }
+    }
     await click("hub");
   }
   await page.reload();
@@ -137,6 +166,14 @@ try {
   await page.keyboard.press("Enter");
   assert((await page.locator(".witness").innerText()).includes("Le sergent"));
   assert.equal(await page.locator("dialog [data-count]").innerText(), "8/8");
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.locator(".witness summary").press("Enter");
+  assert(await page.locator(".witness .lead p").isVisible());
+  assert(
+    await page
+      .locator("dialog")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  );
   assert.deepEqual(errors, []);
   console.log("Carnet, clavier et mode sans WebGL validés en classe.");
 } finally {

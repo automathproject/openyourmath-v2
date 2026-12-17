@@ -986,6 +986,26 @@ dialog.theater {
   margin: 4px 0 0;
   max-width: none;
 }
+.lead {
+  margin-top: 6px;
+}
+.lead summary {
+  width: fit-content;
+  padding: 6px 0;
+  color: #8cebc0;
+  font-weight: bold;
+  cursor: pointer;
+}
+.lead summary:hover,
+.lead summary:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lead p {
+  margin: 2px 0 8px;
+  max-width: 70ch;
+  line-height: 1.5;
+}
 .stamp {
   display: inline-block;
   border: 3px double #8cebc0;

@@ -3,15 +3,24 @@ const methods = [
   null,
   {
     name: "Khi deux d’indépendance",
-    hint: "Chaque tableau croise deux variables qualitatives. Cherchez si connaître l’une apporte de l’information sur l’autre.",
+    hint: "Pour classer une pièce dans le premier tableau, il faut connaître sa compagnie. Quelle autre information détermine sa colonne ? Que remplace-t-on dans le second tableau ?",
+    next: "Les deux informations sont des catégories. Si elles étaient sans lien, chaque ligne aurait le même taux de perte théorique. Quelle méthode du lexique vérifie cette absence de lien ?",
+    family:
+      "Vous avez la famille. Précisez l’objectif du test. Cherchez-vous un lien entre deux variables qualitatives ou un écart à des proportions fixées à l’avance ?",
   },
   {
     name: "Test de Student à un échantillon, unilatéral à droite",
-    hint: "Vous comparez une moyenne à une limite. Vous n’avez qu’un échantillon et vous devez estimer la dispersion à partir des mesures.",
+    direction:
+      "Un écart moyen de 10 cm justifierait-il un refus ? Et de 14 cm ? Choisissez le sens du test en fonction de la clause du contrat.",
+    hint: "Le contrat fournit le nombre 12. Est-ce une deuxième série de mesures ou une limite à laquelle comparer la moyenne de votre unique échantillon ?",
+    next: "L’écart-type de la population est inconnu. Vous l’estimez sur les mesures du lot. Quelle méthode du lexique compare alors une moyenne à une valeur de référence ?",
   },
   {
     name: "Khi deux d’adéquation",
-    hint: "Vous avez une seule variable en six classes. Comparez les effectifs observés à ceux que prévoit le manuel.",
+    hint: "Une alerte occupe une tranche horaire. Avez-vous une deuxième caractéristique pour la classer, ou seulement une répartition prévue par le manuel ?",
+    next: "Le manuel fixe les six probabilités avant le relevé. Quelle méthode du lexique compare les effectifs d’une seule variable aux prévisions d’un modèle ?",
+    family:
+      "Vous avez la famille. Précisez l’objectif du test. Les proportions attendues viennent-elles d’un deuxième classement des alertes ou du manuel ?",
   },
 ];
 function normalize(value) {
@@ -68,11 +77,21 @@ export function identify(c, i, value) {
   const answer = normalize(value);
   c.method.attempts++;
   c.method.solved = matches(i, answer);
-  c.method.hint = c.method.solved
-    ? ""
-    : i !== 2 && /^(?:test )?chi2$/.test(answer)
-      ? "Vous avez la famille. Précisez le type de test en indiquant son objectif."
-      : methods[i].hint;
+  const method = methods[i];
+  if (c.method.solved) c.method.hint = "";
+  else if (
+    method.family &&
+    /\bchi2\b/.test(answer) &&
+    c.method.hint !== method.family
+  )
+    c.method.hint = method.family;
+  else if (
+    i === 2 &&
+    c.method.hint !== method.direction &&
+    /\b(?:bilateral|bilaterale|gauche|inferieur)\b/.test(answer)
+  )
+    c.method.hint = method.direction;
+  else c.method.hint = c.method.attempts === 1 ? method.hint : method.next;
 }
 export function methodView(c, i, teacher) {
   const info = { ...c.method };
