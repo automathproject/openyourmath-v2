@@ -50,6 +50,12 @@ export async function execute(store, q) {
       }
       return response;
     }
+    // Après un conflit de révision, décaler les nouvelles tentatives pour
+    // éviter que toute la classe ne réessaie en même temps sur le même état.
+    if (!fresh && n < 15) {
+      const delay = Math.random() * Math.min(800, 25 * 2 ** n);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
   }
   throw Error("Séance occupée, réessayez.");
 }

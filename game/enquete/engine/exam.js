@@ -44,24 +44,15 @@ function shuffle() {
 export function makeExam(questions, i) {
   return questions.slice((i - 1) * 5, i * 5).map((q) => {
     const order = shuffle();
-    return {
-      id: q.id,
-      question: q.question,
-      options: order.map((k) => q.choix[k]),
-      correct: order.indexOf(q.reponse),
-      explanation: q.explication,
-    };
+    // Les textes sont déjà figés dans la séance. Seul l’ordre est individuel.
+    return { id: q.id, order, correct: order.indexOf(q.reponse) };
   });
 }
 export function submitExam(c, q, at) {
   const item = c.exam?.find((x) => !x.result);
   if (!c.result || !item || item.id !== q.id)
     throw Error("Question déjà traitée ou indisponible.");
-  if (
-    !Number.isInteger(q.choice) ||
-    q.choice < 0 ||
-    q.choice >= item.options.length
-  )
+  if (!Number.isInteger(q.choice) || q.choice < 0 || q.choice >= keys.length)
     throw Error("Sélectionnez une réponse.");
   item.result = {
     choice: q.choice,
@@ -69,9 +60,21 @@ export function submitExam(c, q, at) {
     delta: q.choice === item.correct ? 5 : 0,
   };
 }
-export function examView(items, active) {
+// Les séances antérieures contiennent encore les textes dans chaque copie.
+function questionFor(item, questions) {
+  if (item.options) return item;
+  const q = questions.find((question) => question.id === item.id);
+  return {
+    ...item,
+    question: q.question,
+    options: item.order.map((key) => q.choix[key]),
+    explanation: q.explication,
+  };
+}
+export function examView(items, active, questions) {
   const history = items
     .filter((x) => x.result)
+    .map((item) => questionFor(item, questions))
     .map((x) => ({
       id: x.id,
       question: x.question,
@@ -80,14 +83,14 @@ export function examView(items, active) {
       explanation: x.explanation,
       delta: x.result.delta,
     }));
-  const next = items[history.length];
+  const pending = active && items[history.length];
+  const next = pending && questionFor(pending, questions);
   return {
     history,
     total: items.length,
     points: history.reduce((s, x) => s + x.delta, 0),
-    next:
-      next && active
-        ? { id: next.id, question: next.question, options: next.options }
-        : null,
+    next: next
+      ? { id: next.id, question: next.question, options: next.options }
+      : null,
   };
 }

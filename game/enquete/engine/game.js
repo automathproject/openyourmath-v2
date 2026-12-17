@@ -48,7 +48,6 @@ export const newCode = () =>
     (n) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n % 32],
   ).join("");
 function player(s, name, now) {
-  must(s.players.length < 8, "Cette séance compte déjà huit élèves.");
   must(unique(s, name), "Nom invalide ou déjà utilisé.");
   const p = {
     name: name.trim(),
@@ -155,6 +154,7 @@ function visible(s, p, i, teacher) {
     info.exam = examView(
       c.exam,
       !teacher && !!c.result && s.status === "live" && s.open.includes(i),
+      s.questions,
     );
   if (c.method) info.method = methodView(c, i, teacher);
   if (teacher) info.seed = c.seed;
@@ -162,7 +162,8 @@ function visible(s, p, i, teacher) {
 }
 function view(s, who, now) {
   const teacher = who === s,
-    board = rank(s.players.map((p) => summary(s, p, now)));
+    summaries = s.players.map((p) => summary(s, p, now)),
+    board = rank([...summaries]);
   const out = {
     code: s.code,
     status: s.status,
@@ -175,13 +176,13 @@ function view(s, who, now) {
     teacher,
   };
   if (teacher) {
-    out.players = s.players.map((p) => ({
-      ...summary(s, p, now),
+    out.players = s.players.map((p, index) => ({
+      ...summaries[index],
       cases: ids.map((i) => visible(s, p, i, true)),
     }));
     out.log = s.log;
   } else {
-    out.me = summary(s, who, now);
+    out.me = summaries[s.players.indexOf(who)];
     out.remaining = s.rules.budget - who.spent;
     out.cases = ids.map((i) =>
       s.open.includes(i) || who.cases[i].result || s.status === "closed"

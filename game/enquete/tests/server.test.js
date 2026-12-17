@@ -6,7 +6,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-test("Huit connexions, correction, arrêt et reprise sur disque", async () => {
+test("Classe de 40, verdicts simultanés, arrivée tardive et reprise sur disque", async () => {
   const dir = mkdtempSync(join(tmpdir(), "enquete-"));
   let child, url;
   async function start() {
@@ -44,25 +44,45 @@ test("Huit connexions, correction, arrêt et reprise sur disque", async () => {
     await start();
     const { code, token } = await send({ action: "create" });
     const pupils = await Promise.all(
-      Array.from({ length: 8 }, (_, i) =>
+      Array.from({ length: 40 }, (_, i) =>
         send({ action: "join", code, name: "Élève " + i }),
       ),
     );
     const user = { code, token: pupils[0].token };
     const board = await send({ code, token, action: "start" });
-    const sol = board.players.find((p) => p.name === "Élève 0").cases[0].answer;
-    await send({
-      ...user,
-      action: "method",
-      i: 1,
-      method: "khi deux d’indépendance",
-    });
-    const report = await send({
-      ...user,
-      action: "verdict",
-      i: 1,
-      answers: { ...sol.numbers, ...sol.choices },
-    });
+    assert.equal(board.players.length, pupils.length);
+    const late = await send({ action: "join", code, name: "Retardataire" });
+    assert.equal(late.board.length, pupils.length + 1);
+    assert.equal(late.status, "live");
+    assert(late.cases[0] && !late.cases[1]);
+    const answers = new Map(
+      board.players.map((p) => [p.id, p.cases[0].answer]),
+    );
+    await Promise.all(
+      pupils.map(({ token }) =>
+        send({
+          code,
+          token,
+          action: "method",
+          i: 1,
+          method: "khi deux d’indépendance",
+        }),
+      ),
+    );
+    const reports = await Promise.all(
+      pupils.map(({ token, me }) => {
+        const sol = answers.get(me.id);
+        return send({
+          code,
+          token,
+          action: "verdict",
+          i: 1,
+          answers: { ...sol.numbers, ...sol.choices },
+        });
+      }),
+    );
+    assert(reports.every((r) => r.me.score === 80 && r.cases[0].exam.next));
+    const [report] = reports;
     const next = report.cases[0].exam.next;
     const q = { ...user, action: "exam", i: 1, id: next.id, choice: 0 };
     const results = await Promise.all(
@@ -85,7 +105,15 @@ test("Huit connexions, correction, arrêt et reprise sur disque", async () => {
     assert.equal(after.me.score, 80 + points);
     assert.equal(after.me.examDone, 1);
     assert.equal(after.remaining, 4);
-    assert.equal(after.board.length, 8);
+    assert.equal(after.board.length, pupils.length + 1);
+    assert.equal(after.board.filter((p) => p.done === 1).length, pupils.length);
+    assert.equal(after.board.find((p) => p.id === late.me.id).score, 0);
+    const recovered = await send({ code, token, action: "state" });
+    assert.equal(recovered.players.length, pupils.length + 1);
+    assert.equal(
+      recovered.players.filter((p) => p.score >= 80).length,
+      pupils.length,
+    );
     assert.deepEqual(after.cases, bought.cases);
     assert.equal(after.cases[1].values.length, 30);
   } finally {

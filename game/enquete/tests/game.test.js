@@ -73,10 +73,10 @@ test("Classe, confidentialité, reprise, intervention, clôture", () => {
   let t = 100000;
   const send = (a, q = {}, token = admin.token) =>
     play(s, { action: a, token, ...q }, (t += 3100)).response;
-  const students = Array.from({ length: 8 }, (_, j) =>
+  const students = Array.from({ length: 9 }, (_, j) =>
     send("join", { name: "Test" + j }),
   );
-  assert.throws(() => send("join", { name: "Test8" }));
+  assert.equal(students[8].board.length, 9);
   assert.throws(() => send("join", { name: "Test7" }));
   const token = students[0].token,
     id = students[0].me.id;
@@ -90,7 +90,7 @@ test("Classe, confidentialité, reprise, intervention, clôture", () => {
           JSON.stringify(send("state", {}, z.token).cases[i]),
         ),
       ).size,
-      8,
+      students.length,
     );
   assert(
     !/seed|answer|truth":(?:11|13)|"real"|admin|token/.test(

@@ -23,7 +23,7 @@ Le maximum de 333 points suppose que l’élève conserve toute sa réserve au d
 
 ### Déroulement commun
 
-1. **Recevoir la mission.** En solo, chaque verdict ouvre le dossier suivant. En classe, l’enseignant pilote l’ouverture des dossiers pour un à huit élèves. Chacun reçoit ses propres données, qui restent stables pendant la partie.
+1. **Recevoir la mission.** En solo, chaque verdict ouvre le dossier suivant. En classe, l’enseignant pilote l’ouverture des dossiers pour toute la classe. Chacun reçoit ses propres données, qui restent stables pendant la partie.
 2. **Recueillir des indices.** Les témoignages et les documents découverts rejoignent le carnet. L’élève peut rendre son verdict sans avoir tout trouvé. Les découvertes ne rapportent aucun point directement. Dans chaque dossier, l’élève peut déplier « Piste » sous une découverte, dans la scène ou le carnet. L’aide est gratuite et reprend les données visibles de la partie. Le bureau propose sept rappels communs.
 3. **Identifier la méthode.** L’élève saisit le nom du test. La colonelle adapte son indice à l’erreur et précise sa piste après une nouvelle tentative. Les essais sont gratuits. La bonne méthode débloque la fiche de verdict.
 4. **Calculer et décider.** Le seuil est de 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
@@ -40,7 +40,7 @@ Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage l
 
 **Ce qui départage les élèves.** Au premier dossier, une erreur de décision correspond à une accusation ou à une mauvaise conclusion sur au moins un tableau. Aux deux autres, seul le verdict au regard du test compte pour ce critère. Un élève peut donc se tromper sur la qualité réelle du lot sans commettre d’erreur au classement. Le temps s’arrête au dernier des trois verdicts et des quinze QCM, ou à la clôture si le parcours est incomplet.
 
-**Rôle de l’enseignant.** Le dossier 1 s’ouvre au lancement. L’enseignant peut ensuite ouvrir ou fermer chaque dossier, accepter des arrivées en cours de séance dans la limite de huit élèves, annuler un verdict ou corriger un score en motivant son intervention. Le cumul suit l’ordre chronologique des verdicts, des QCM et des ajustements. Un verdict de −30 sur un cumul de 10 ramène le score à 0. Une bonne réponse ensuite le porte à 5.
+**Rôle de l’enseignant.** Le dossier 1 s’ouvre au lancement. L’enseignant peut ensuite ouvrir ou fermer chaque dossier, accepter des arrivées en cours de séance sans plafond d’effectif fixé par le jeu, annuler un verdict ou corriger un score en motivant son intervention. Le cumul suit l’ordre chronologique des verdicts, des QCM et des ajustements. Un verdict de −30 sur un cumul de 10 ramène le score à 0. Une bonne réponse ensuite le porte à 5.
 
 **Règles de correction.** Les tolérances portent sur l’écart absolu avec la valeur du corrigé. Une p-valeur doit appartenir à [0, 1]. La décision repose sur la valeur non arrondie. Un résultat affiché à 0,050 peut donc masquer un rejet. Une mauvaise décision seule ne donne pas droit à une reprise. La pénalité de reprise est déduite lors de la validation définitive, même quand tous les calculs ont été corrigés.
 

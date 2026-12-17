@@ -429,7 +429,7 @@ function login(teacher) {
     "Espace enseignant",
     saved +
       `
- <p>Accueillez jusqu’à huit élèves et ouvrez les dossiers à votre rythme.</p>
+ <p>Partagez le code avec votre classe et ouvrez les dossiers à votre rythme. Chaque élève mène sa propre enquête.</p>
  ${b("create", "Créer une séance", "Plus", "primary")}
  <hr>
  <h3>Reprendre avec mes codes</h3>
@@ -860,7 +860,7 @@ function teacher() {
  <div class="actions compact">${b("teacherAccess", "Accès enseignant", "LockKeyhole")}${b("quitTeacher", "Déconnecter ce poste", "LogOut", "plain")}${waiting ? b("rules", "Barème", "Settings2") + b("start", "Démarrer la séance", "Play", "primary") : closed ? b("court", "Ouvrir le tribunal", "Gavel", "primary") : b("close", "Clore la séance", "LockKeyhole")}</div></div>
  <section class="panel"><h2>Dossiers</h2>${waiting ? "<p>Le premier dossier s’ouvrira au démarrage. Vous pourrez ensuite ouvrir ou refermer chaque dossier.</p>" : ""}<div class="actions toggle compact">${ids.map((i) => b("toggle:" + i, i + " · " + title[i], data.open.includes(i) ? "FolderOpen" : "LockKeyhole", data.open.includes(i) ? "on" : "", closed || waiting ? "disabled" : "")).join("")}</div>
  ${!closed && !waiting ? "<small>Cliquez sur un dossier pour modifier son accès. Les verdicts rendus restent consultables.</small>" : ""}</section>
- <div class="row"><h2 id="count">Élèves · ${data.board.length}/8</h2><div class="actions compact">${b("ranking", "Projeter le classement", "Monitor")}${b("export", "Exporter en CSV", "Download")}${b("log", "Journal", "ClipboardList")}</div></div>
+ <div class="row"><h2 id="count">Élèves · ${data.board.length}</h2><div class="actions compact">${b("ranking", "Projeter le classement", "Monitor")}${b("export", "Exporter en CSV", "Download")}${b("log", "Journal", "ClipboardList")}</div></div>
  <div class="panel" id="board">${board(true)}</div>${closed ? "<p>Résultats accessibles en lecture seule pendant 30 jours.</p>" : ""}</div>`;
 }
 const ruleNames = {
@@ -1580,10 +1580,10 @@ async function refresh() {
       )
         dialog.close();
       render(false);
-    } else if ($("#board") && !$("#board").contains(document.activeElement)) {
-      $("#board").innerHTML = board(page === "teacher");
-      if ($("#count"))
-        $("#count").textContent = "Élèves · " + data.board.length + "/8";
+    } else if ($("#board")) {
+      if ($("#count")) $("#count").textContent = "Élèves · " + data.board.length;
+      if (!$("#board").contains(document.activeElement))
+        $("#board").innerHTML = board(page === "teacher");
     }
   } catch (e) {
     if (key !== auth) return;

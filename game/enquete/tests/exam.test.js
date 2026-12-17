@@ -222,3 +222,51 @@ test("Énigmes, écritures équivalentes, indices et accès au verdict", () => {
       assert(submit().cases[i - 1].method.name);
     }
 });
+
+test("Les copies anciennes et compactes cohabitent sans modifier les choix ni les points", () => {
+  const { s, send, verdict } = setup(false);
+  const old = send("join", { name: "Ancien" });
+  const c = s.players[0].cases[1];
+  // Reconstituer la forme enregistrée avant la mutualisation des textes.
+  c.exam = c.exam.map(({ id, order, correct }) => {
+    const q = s.questions.find((x) => x.id === id);
+    return {
+      id,
+      question: q.question,
+      options: order.map((k) => q.choix[k]),
+      correct,
+      explanation: q.explication,
+    };
+  });
+  const newcomer = send("join", { name: "Nouveau" });
+  const compact = s.players[1].cases[1].exam[0];
+  assert(!("options" in compact || "explanation" in compact));
+  send("start");
+  const oldNext = verdict(1).cases[0].exam.next;
+  assert.deepEqual(oldNext.options, c.exam[0].options);
+  const newNext = verdict(1, s.players[1]).cases[0].exam.next;
+  assert.equal(newNext.id, oldNext.id);
+  assert.deepEqual(newNext.options.toSorted(), oldNext.options.toSorted());
+  for (const [pupil, i] of [
+    [old, 0],
+    [newcomer, 1],
+  ]) {
+    const item = s.players[i].cases[1].exam[0];
+    const result = send(
+      "exam",
+      { i: 1, id: item.id, choice: item.correct },
+      pupil.token,
+    );
+    assert.equal(result.me.examPoints, 5);
+    assert.equal(
+      result.cases[0].exam.history[0].explanation,
+      c.exam[0].explanation,
+    );
+  }
+  const reloaded = JSON.parse(JSON.stringify(s));
+  assert.deepEqual(
+    play(reloaded, { action: "state", token: newcomer.token }).response.cases[0]
+      .exam,
+    send("state", {}, newcomer.token).cases[0].exam,
+  );
+});
