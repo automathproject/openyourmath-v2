@@ -4,6 +4,12 @@
 
 Le jeu est indépendant de l’application SvelteKit. Le bloc dédié à jeu.openyourmath.org dans le Caddyfile racine relie le proxy au conteneur du jeu. Les séances ChatGPT et VPS sont indépendantes. Le site d’essai utilise un Worker avec D1 pour stocker les séances. Ici, le même moteur et la même interface fonctionnent avec Node et SQLite. La vérification des réponses se fait côté serveur dans les deux cas.
 
+## Catalogue et accès direct · 2026.12.17-2
+
+La racine de [jeu.openyourmath.org](https://jeu.openyourmath.org/) affiche le catalogue. Le lien [L’Enquête de la base](https://jeu.openyourmath.org/enquete/) ouvre le jeu directement. Pour revenir au catalogue, utiliser le lien du pied de page ou la marque sur l’accueil du jeu. Rouvrir la fiche dans le même onglet reprend la partie active.
+
+Le catalogue est une page HTML indépendante du moteur. Pour référencer un jeu, ajouter une fiche dans la section « Jeux disponibles » de [l’accueil](public/index.html) avec son lien, son illustration et des identifiants de titre, description et action distincts. La [feuille de style](public/catalogue.css) et la [version web du logo V2](public/game-openyourmath.webp) sont communes aux fiches. Le jeu actuel garde ses ressources et son API sur le même domaine. Sur le site ChatGPT, la page d’accueil et la route du jeu ont chacune leur propre page Vinext.
+
 ## Version 2026.12.17-1
 
 Les 18 découvertes des dossiers proposent chacune une piste facultative. Les sept indices du bureau et les aides de la colonelle ont été réécrits. Cette livraison active aussi la reprise enseignant sur le VPS. Les sessions, les scores et les identifiants du carnet restent compatibles. Après une mise à jour, actualiser la page pour voir les nouvelles pistes.
@@ -19,7 +25,7 @@ npm test
 npm start
 ```
 
-Ouvrir http://127.0.0.1:3200/ dans un navigateur. Pour un réseau de classe de confiance, lancer `HOST=0.0.0.0 PORT=3200 npm start`. Préférer HTTPS pour l’accès au presse-papiers et la confidentialité des jetons. Par défaut, les données restent dans `var/sessions.sqlite`. Le chemin est configurable avec `GAME_DB`.
+Ouvrir http://127.0.0.1:3200/ pour le catalogue ou http://127.0.0.1:3200/enquete/ pour le jeu. Pour un réseau de classe de confiance, lancer `HOST=0.0.0.0 PORT=3200 npm start`. Préférer HTTPS pour l’accès au presse-papiers et la confidentialité des jetons. Par défaut, les données restent dans `var/sessions.sqlite`. Le chemin est configurable avec `GAME_DB`.
 
 - **Solo**. Ouvrir le premier dossier, copier les relevés dans un tableur, calculer et rendre un verdict. Les dossiers suivants s’ouvrent après la correction. Les décisions sont figées au premier envoi, même en cas de reprise des calculs.
 - **Classe**. Dans « Espace enseignant », créer une séance, régler le barème puis communiquer le code de six caractères. Huit élèves au maximum rejoignent la séance depuis leur propre navigateur. Démarrer, ouvrir les dossiers à tour de rôle et utiliser « Détails » pour les corrections et les solutions. Le classement s’actualise toutes les trois secondes. Clore avant le tribunal. Pour un duel, choisir un contradicteur qui plaide le verdict opposé sur les mêmes données.

@@ -45,6 +45,12 @@ for (const name of readdirSync(dir)) {
     assets.set("/" + name, { type, file: readFileSync(join(dir, name)) });
 }
 assets.set("/", assets.get("/index.html"));
+const enquiry = {
+  type: types[".html"],
+  file: readFileSync(join(dir, "enquete", "index.html")),
+};
+for (const path of ["/enquete", "/enquete/", "/enquete/index.html"])
+  assets.set(path, enquiry);
 const server = createServer({ requestTimeout: 12000 }, async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");

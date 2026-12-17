@@ -1,0 +1,370 @@
+@font-face {
+  font-family: Barlow;
+  src: url(/body.ttf);
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(/bold.ttf);
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.catalogue {
+  background:
+    radial-gradient(circle, #c6dedf88 0.85px, transparent 1px) center top / 21px
+      21px,
+    #f5fafb;
+  color: #042f49;
+  font:
+    500 1rem/1.5 Barlow,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.cadre {
+  width: min(86%, 1120px);
+  margin-inline: auto;
+}
+.catalogue header {
+  background: white;
+  border-bottom: 1px solid #dbe8eb;
+}
+.catalogue header .cadre,
+.entete,
+.site,
+.theme,
+.jouer,
+.fiche ul,
+.fiche li,
+.suite,
+.catalogue footer .cadre {
+  display: flex;
+  align-items: center;
+}
+.catalogue header .cadre,
+.entete {
+  justify-content: space-between;
+}
+.catalogue header .cadre {
+  padding-block: 16px;
+}
+.logo {
+  width: 201px;
+  height: auto;
+}
+.catalogue a {
+  text-decoration: none;
+  color: inherit;
+}
+.catalogue a:focus-visible {
+  outline: 3px solid #00858d;
+  outline-offset: 6px;
+}
+.catalogue svg:not(.avion) {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site {
+  font-weight: 700;
+  gap: 5px;
+  padding-block: 10px;
+}
+.site svg {
+  color: #00858d;
+}
+.catalogue .site:hover,
+.catalogue footer a:hover {
+  color: #00757c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.catalogue main {
+  flex: 1;
+  padding-block: clamp(32px, 5.4vh, 68px) 36px;
+}
+.entete {
+  position: relative;
+  margin-bottom: 32px;
+}
+.catalogue h1,
+.catalogue h2,
+.catalogue p,
+.catalogue ul {
+  margin: 0;
+}
+.catalogue h1 {
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+}
+.catalogue h1 span {
+  color: #007f85;
+}
+.avion {
+  position: absolute;
+  right: 6px;
+  width: min(32%, 315px);
+  pointer-events: none;
+}
+.jeux {
+  display: grid;
+  gap: 30px;
+}
+.catalogue .fiche {
+  position: relative;
+  display: block;
+  background: #04152b;
+  color: white;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px -14px #072f4a66;
+}
+.decor,
+.fiche::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.decor {
+  object-fit: cover;
+  object-position: 76% center;
+  transition: transform 0.45s;
+}
+.fiche::after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    #031127f5,
+    #03132ada 28%,
+    #03132a91 44%,
+    transparent 69%
+  );
+}
+.contenu {
+  padding: clamp(40px, 4.3vw, 62px) 5.3%;
+}
+.theme {
+  color: #73eee2;
+  gap: 9px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.catalogue h2 {
+  font-size: clamp(2.3rem, 4.1vw, 3.62rem);
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+  margin: 14px 0 16px;
+}
+.fiche p {
+  color: #eff5ff;
+  max-width: 425px;
+  font-size: 1.19rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.fiche ul {
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 10px 24px;
+  padding: 0;
+  margin-top: 21px;
+}
+.fiche li {
+  gap: 9px;
+  color: #f0f7ff;
+  font-size: 1rem;
+}
+.fiche li svg {
+  color: #b6d6f2;
+}
+.jouer {
+  display: inline-flex;
+  gap: 10px;
+  font-size: 1.13rem;
+  color: #042e41;
+  font-weight: 700;
+  background: #57e4d7;
+  padding: 14px 25px;
+  border-radius: 10px;
+  margin-top: 31px;
+  transition: background 0.2s;
+}
+.fiche:is(:hover, :focus-visible) .jouer {
+  background: #92f6e8;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fiche:hover .decor {
+    transform: scale(1.025);
+  }
+}
+.catalogue .suite {
+  justify-content: center;
+  gap: 15px;
+  margin-top: clamp(34px, 6vh, 65px);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #315466;
+}
+.suite::before,
+.suite::after {
+  content: "";
+  max-width: 115px;
+  flex: 1;
+  border-top: 2px dashed #b5cfd4;
+  margin-inline: 8px;
+}
+.suite img {
+  transform: rotate(-9deg);
+}
+.catalogue footer {
+  border-top: 1px solid #deeaec;
+  color: #4a6374;
+  background: white;
+  font-size: 0.95rem;
+}
+.catalogue footer .cadre {
+  padding-block: 21px;
+  gap: 11px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.catalogue footer a {
+  font-weight: 700;
+  color: #006f78;
+}
+@media (max-width: 950px) {
+  .cadre {
+    width: 91%;
+  }
+  .fiche::after {
+    background: linear-gradient(
+      90deg,
+      #031127f5,
+      #041733c9 46%,
+      transparent 84%
+    );
+  }
+  .fiche p {
+    max-width: 54%;
+  }
+  .decor {
+    object-position: 81% center;
+  }
+}
+@media (max-width: 700px) {
+  .catalogue header .cadre {
+    padding-block: 13px;
+  }
+  .logo {
+    width: clamp(132px, 40vw, 174px);
+  }
+  .site {
+    gap: 2px;
+    font-size: 0.9rem;
+  }
+  .site svg {
+    width: 17px;
+  }
+  .catalogue main {
+    padding-block: 30px;
+  }
+  .entete {
+    margin-bottom: 20px;
+  }
+  .catalogue h1 {
+    font-size: clamp(1.75rem, 7.5vw, 2.45rem);
+  }
+  .avion {
+    right: 0;
+    width: 22%;
+    height: 42px;
+    object-fit: cover;
+  }
+  .catalogue .fiche {
+    border-radius: 17px;
+  }
+  .contenu {
+    padding: clamp(150px, 42vw, 242px) 6.4% 27px;
+  }
+  .decor {
+    height: clamp(235px, 60vw, 330px);
+    object-position: 89% center;
+  }
+  .fiche::after {
+    background: linear-gradient(transparent 25%, #04152b 92%) top/100%
+      clamp(235px, 60vw, 330px) no-repeat;
+  }
+  .catalogue h2 {
+    font-size: clamp(2rem, 8.3vw, 2.55rem);
+    margin: 9px 0 13px;
+  }
+  .theme {
+    font-size: 0.8rem;
+  }
+  .fiche p {
+    max-width: none;
+    font-size: 1.05rem;
+  }
+  .fiche ul {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    gap: 10px 18px;
+  }
+  .fiche li {
+    font-size: 0.94rem;
+    gap: 6px;
+  }
+  .jouer {
+    margin-top: 23px;
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+  }
+  .catalogue .suite {
+    font-size: 1.05rem;
+    gap: 9px;
+    margin-top: 28px;
+  }
+  .suite::after,
+  .suite::before {
+    display: none;
+  }
+  .suite img {
+    width: 32px;
+  }
+  .catalogue footer .cadre {
+    font-size: 0.875rem;
+    gap: 4px 8px;
+    padding-block: 16px;
+  }
+}
+@media (max-width: 385px) {
+  .avion {
+    display: none;
+  }
+  .catalogue footer .cadre {
+    flex-direction: column;
+  }
+  .catalogue footer [aria-hidden] {
+    display: none;
+  }
+}

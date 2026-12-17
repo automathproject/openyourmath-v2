@@ -144,6 +144,15 @@ svg {
   padding: 11px 17px;
   border-color: #ffffff4a;
 }
+a.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+a.brand:hover {
+  color: var(--gold);
+}
 .brand {
   white-space: nowrap;
   font: 1.48rem Cond;

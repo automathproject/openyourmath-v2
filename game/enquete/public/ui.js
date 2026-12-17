@@ -123,7 +123,7 @@ let data = null,
   busy = false,
   tipTimer;
 root.innerHTML =
-  '<main></main><footer><div class="wrap"><a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-17">17 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
+  '<main></main><footer><div class="wrap"><a href="/">Catalogue des jeux</a> <span aria-hidden="true">·</span> <a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-17">17 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
 const main = $("main"),
   dialog = $("dialog");
 let dispose,
@@ -338,7 +338,7 @@ function error(msg) {
   else toast(msg);
 }
 const nav =
-  () => `<header><div class="wrap row"><button class="brand plain" data-act="home" aria-label="GAME·OPENYOURMATH, accueil"><img src="/favicon.svg" alt=""><span><span class="gold">GAME·</span>OPENYOURMATH</span></button><nav>
+  () => `<header><div class="wrap row">${page === "home" ? '<a class="brand plain" href="/" aria-label="Retour au catalogue des jeux">' : '<button class="brand plain" data-act="home" aria-label="Accueil de L’Enquête de la base">'}<img src="/favicon.svg" alt=""><span><span class="gold">GAME·</span>OPENYOURMATH</span>${page === "home" ? "</a>" : "</button>"}<nav>
 ${page === "home" ? b("help", "<span>Règles du jeu</span>", "CircleHelp", "plain", 'aria-label="Règles du jeu"') : b("hub", "<span>" + (data.teacher ? "Séance" : "Bureau") + "</span>", "House", "plain", 'aria-label="Bureau"')}
 ${b("lex", "<span>Lexique</span>", "BookOpen", "plain", 'aria-label="Lexique"')}
 ${page === "home" ? (offline ? "" : b("teacher", "<span>Espace enseignant</span>", "GraduationCap", "ghost", 'aria-label="Espace enseignant"')) : b("ranking", "<span>Classement</span>", "Trophy", "ghost", 'aria-label="Classement"')}

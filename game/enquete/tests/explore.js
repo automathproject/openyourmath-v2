@@ -35,6 +35,10 @@ try {
   await request({ code, token, action: "start" });
   for (const i of [2, 3]) await request({ code, token, action: "toggle", i });
   await page.goto(url);
+  await page.locator(".fiche").click();
+  await page.locator("a.brand").click();
+  assert.equal(new URL(page.url()).pathname, "/");
+  await page.locator(".jouer").click();
   await click("join");
   await page.fill("form[data-form=join] [name=code]", code);
   await page.fill("form[data-form=join] [name=name]", "Élève");
@@ -150,7 +154,8 @@ try {
     }
     await click("hub");
   }
-  await page.reload();
+  await page.locator('footer a[href="/"]').click();
+  await page.locator(".fiche").click();
   await click("case:1");
   await click("notes:1");
   assert.equal(await page.locator(".entry").count(), 8);
