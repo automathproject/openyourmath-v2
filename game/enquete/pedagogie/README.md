@@ -36,5 +36,5 @@ Avec le barème par défaut, le maximum est de **333 points** dont 75 pour les e
 ## Références de conception
 
 - [Scénario, indices, barèmes et grades](../conception/scenario-et-bareme.md#vue-ensemble) et [banque des 18 QCM corrigés](../conception/scenario-et-bareme.md#examens). Chaque partie en retient cinq par dossier.
-- [Génération et calculs](../engine/statistics.js), [attribution des points](../engine/game.js) et [règles de l’examen](../engine/exam.js).
+- [Génération et calculs](../engine/cases/), un module par dossier,, [attribution des points](../engine/game.js) et [règles de l’examen](../engine/exam.js).
 - [Installation et exploitation](../README.md). Les documents pédagogiques décrivent la version du 18 décembre 2026. Leur modification ne change pas le jeu en ligne.

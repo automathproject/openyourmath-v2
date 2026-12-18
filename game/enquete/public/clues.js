@@ -1,6 +1,7 @@
 // L’identifiant de chaque découverte est conservé dans le carnet.
-// Les pistes ne s’appuient que sur les relevés déjà visibles par l’élève.
-export const powers = { 20: 53, 30: 69, 40: 80 };
+// Les pistes ne s’appuient que sur les relevés déjà visibles par l’élève et
+// sur les paramètres publics du dossier (record.params, fournis par le serveur
+// depuis engine/cases/*.js).
 const witness = (name, text, topic, hint) => ({
   name,
   text,
@@ -129,19 +130,20 @@ export const clues = [
       "Compteur de mesures",
       "Le registre a deux feuillets. Le premier s’arrête à la mesure 20 pour l’estimation. Le second repart de la mesure 1 et va jusqu’à la dernière pour la décision.",
       "Choisir les bonnes mesures",
-      ({ values }) => {
+      ({ values, params }) => {
         const n = values.length;
-        return `Gardez les bornes calculées sur 20 valeurs. Une fois la taille fixée, utilisez vos ${n} mesures pour calculer (moyenne − 12) / (s / √${n}), avec s corrigé sur ces mêmes mesures. Cherchez la probabilité à droite avec ${n - 1} degrés de liberté.`;
+        return `Gardez les bornes calculées sur ${params.sizes.first} valeurs. Une fois la taille fixée, utilisez vos ${n} mesures pour calculer (moyenne − ${params.limit}) / (s / √${n}), avec s corrigé sur ces mêmes mesures. Cherchez la probabilité à droite avec ${n - 1} degrés de liberté.`;
       },
     ),
     gauge: object(
       "Jauge de puissance",
       "Pour étalonner cette jauge, on a simulé des lots de moyenne 13 cm. La jauge indique quelle proportion de ces lots a été refusée.",
       "Évaluer l’intérêt d’un achat",
-      ({ values }) => {
-        const n = values.length,
-          other = n === 40 ? 30 : n + 10;
-        return `Sur 100 lots de moyenne 13 cm, on en refuserait à juste titre environ ${powers[n]} avec ${n} mesures, contre ${powers[other]} avec ${other}. Cela garantit-il que dix mesures de plus feront baisser la p-valeur de votre lot ?`;
+      ({ values, params }) => {
+        const { power, sizes, defective } = params,
+          n = values.length,
+          other = n === sizes.max ? n - sizes.step : n + sizes.step;
+        return `Sur 100 lots de moyenne ${defective} cm, on en refuserait à juste titre environ ${power[n]} avec ${n} mesures, contre ${power[other]} avec ${other}. Cela garantit-il que dix mesures de plus feront baisser la p-valeur de votre lot ?`;
       },
     ),
   },
@@ -150,8 +152,8 @@ export const clues = [
       "Le sergent",
       "J’ai entouré le plus grand nombre du journal. L’analyste me demande si je pourrais aussi trouver un maximum lors d’une journée ordinaire.",
       "Éprouver le soupçon",
-      ({ counts }) =>
-        `Votre maximum vaut ${Math.max(...counts)}. Si on répartissait les 120 alertes au hasard, obtiendrait-on forcément six nombres identiques ? Avant de désigner une tranche, examinez les six écarts au modèle.`,
+      ({ counts, params }) =>
+        `Votre maximum vaut ${Math.max(...counts)}. Si on répartissait les ${params.alerts} alertes au hasard, obtiendrait-on forcément six nombres identiques ? Avant de désigner une tranche, examinez les six écarts au modèle.`,
     ),
     analyst: witness(
       "L’analyste",
@@ -163,15 +165,15 @@ export const clues = [
       "Bâtiment de veille",
       "Une tache masque la dernière ligne d’une copie du journal. Le total de 120 est encore lisible. Peut-on retrouver le nombre manquant ?",
       "Compter les valeurs libres",
-      ({ counts }) =>
-        `Masquez la dernière ligne et calculez 120 − (${counts.slice(0, 5).join(" + ")}). Si cette ligne est imposée par les autres, combien d’effectifs peuvent varier librement ?`,
+      ({ counts, params }) =>
+        `Masquez la dernière ligne et calculez ${params.alerts} − (${counts.slice(0, -1).join(" + ")}). Si cette ligne est imposée par les autres, combien d’effectifs peuvent varier librement ?`,
     ),
     screen: object(
       "Console",
       "Le manuel donne la même probabilité à chacune des six tranches. La colonne « Prévision » du journal est encore vide.",
       "Remplir la première ligne",
-      ({ counts }) =>
-        `L’effectif attendu E vaut 120 ÷ 6. Pour la première tranche, écrivez (${counts[0]} − E)² / E. Recommencez pour les cinq autres et additionnez les six contributions. Cherchez ensuite la probabilité à droite de cette somme.`,
+      ({ counts, params }) =>
+        `L’effectif attendu E vaut ${params.alerts} ÷ ${params.slots}. Pour la première tranche, écrivez (${counts[0]} − E)² / E. Recommencez pour les cinq autres et additionnez les six contributions. Cherchez ensuite la probabilité à droite de cette somme.`,
     ),
     dish: object(
       "Parabole",

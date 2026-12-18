@@ -1,6 +1,6 @@
 // Exécuter avec node tests/bareme.js. Une taille est fixée avant de voir la série.
 // Pour chaque lot, on compare les trois préfixes des mêmes 40 observations.
-import { generate, solve } from "../engine/statistics.js";
+import { generate, solve } from "../engine/cases/index.js";
 import { play } from "../engine/game.js";
 import assert from "node:assert/strict";
 const { rules } = play(null, { action: "solo" }).response;

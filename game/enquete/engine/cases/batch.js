@@ -1,0 +1,105 @@
+// Dossier 2 · Dumont Armement : intervalle de Student sur les premières
+// mesures, puis test unilatéral à droite sur toutes les mesures acquises.
+import { normal, student } from "../stats/distributions.js";
+import { oneSampleT } from "../stats/tests.js";
+import { alpha } from "./common.js";
+
+export const params = {
+  // Clause du contrat : une moyenne de 12 cm est encore conforme (H₀ : μ ≤ 12).
+  limit: 12,
+  // Écart-type des mesures, inconnu de l'élève.
+  sigma: 2.5,
+  // Moyenne d'un lot défectueux, et part des lots défectueux (secrète).
+  defective: 13,
+  compliant: 11,
+  defectiveShare: 0.75,
+  // Tailles d'échantillon : 20 mesures fournies, achats par tranches de 10.
+  sizes: { first: 20, step: 10, max: 40 },
+  // Quantile à 97,5 % de la loi de Student à first − 1 = 19 degrés de liberté.
+  t975: 2.09302405,
+  // Puissance du test à 5 % pour des lots de moyenne 13 cm, en % (simulation
+  // de 50 000 lots par taille, vérifiée dans tests/game.test.js).
+  power: { 20: 53, 30: 69, 40: 80 },
+};
+// Ce que l'interface peut afficher : ni la part des lots défectueux, ni la
+// moyenne des lots conformes.
+const { limit, sigma, defective, sizes, power } = params;
+export const publicParams = { limit, sigma, defective, sizes, power };
+
+// Mesure positive arrondie au centième.
+export function measure(r, mu) {
+  let v;
+  do {
+    v = normal(r, mu, params.sigma);
+  } while (v < 0);
+  return Math.round(v * 100) / 100;
+}
+
+export function generate(r) {
+  const mu = r() < params.defectiveShare ? params.defective : params.compliant;
+  return {
+    mu,
+    values: Array.from({ length: sizes.max }, () => measure(r, mu)),
+  };
+}
+
+export function solve(data, n) {
+  const { m, se } = oneSampleT(data.values.slice(0, sizes.first), limit);
+  const { t } = oneSampleT(data.values.slice(0, n), limit),
+    p = student(t, n - 1);
+  return {
+    numbers: { lo: m - params.t975 * se, hi: m + params.t975 * se, t, p },
+    choices: { final: p < alpha ? "reject" : "accept", why: "power" },
+    truth: data.mu,
+  };
+}
+
+// Taille de l'échantillon après un nombre d'achats donné.
+export const sampleSize = (bought) => sizes.first + sizes.step * bought;
+export const maxPurchases = (sizes.max - sizes.first) / sizes.step;
+
+export const visible = (data, n) => ({ values: data.values.slice(0, n) });
+
+// Débriefing : décision qu'aurait donnée chaque taille réellement acquise.
+export function steps(data, n) {
+  const out = [];
+  for (let k = sizes.first; k <= Math.min(n, sizes.max); k += sizes.step) {
+    const { numbers, choices } = solve(data, k);
+    out.push({ n: k, p: numbers.p, decision: choices.final });
+  }
+  return out;
+}
+
+export const choices = {
+  why: ["power", "alpha", "truth"],
+  final: ["reject", "accept"],
+};
+
+export function assess(choices, sol) {
+  const correct = choices.final === sol.choices.final;
+  return {
+    correct,
+    goodTest: correct,
+    bonus: choices.why === sol.choices.why,
+    // Refuser est juste quand la moyenne réelle dépasse la limite du contrat.
+    truth: (choices.final === "reject") === (sol.truth > limit),
+    falseAccusation: false,
+  };
+}
+export const bonusLabel = "Taille de l’échantillon";
+
+export const method = {
+  name: "Test de Student à un échantillon, unilatéral à droite",
+  direction:
+    "Un écart moyen de 10 cm justifierait-il un refus ? Et de 14 cm ? Choisissez le sens du test en fonction de la clause du contrat.",
+  // Mots qui trahissent un mauvais sens de test.
+  wrongSide: /\b(?:bilateral|bilaterale|gauche|inferieur)\b/,
+  hint: `Le contrat fournit le nombre ${limit}. Est-ce une deuxième série de mesures ou une limite à laquelle comparer la moyenne de votre unique échantillon ?`,
+  next: "L’écart-type de la population est inconnu. Vous l’estimez sur les mesures du lot. Quelle méthode du lexique compare alors une moyenne à une valeur de référence ?",
+  // La décision sur le sens du test reste à la charge de l’élève.
+  matches: (name) =>
+    name !== "t" &&
+    /^(?:(?:test )?(?:t(?: test)?(?: student)?|student))(?: (?:1 |seul )?echantillon| moyenne| unilaterale?| droite| superieur)*$/.test(
+      name,
+    ),
+};

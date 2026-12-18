@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { play } from "../engine/game.js";
-import { solve } from "../engine/statistics.js";
+import { solve } from "../engine/cases/index.js";
 import { pools } from "../engine/exam.js";
 import bank from "../engine/qcm.json" with { type: "json" };
 

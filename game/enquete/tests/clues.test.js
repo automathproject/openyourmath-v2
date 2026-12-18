@@ -2,7 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { clues, hintFor } from "../public/clues.js";
 import { identify } from "../engine/method.js";
-import { generate } from "../engine/statistics.js";
+import { cases, generate } from "../engine/cases/index.js";
+
+// Ce que le serveur envoie à l’interface pour un dossier ouvert.
+const view = (i, data, n) => ({
+  ...cases[i].visible(data, n),
+  params: cases[i].publicParams,
+});
 
 test("Chaque découverte d’enquête ouvre une piste sans donner la méthode ni le verdict", () => {
   assert.deepEqual(
@@ -11,12 +17,7 @@ test("Chaque découverte d’enquête ouvre une piste sans donner la méthode ni
   );
   for (const i of [1, 2, 3]) {
     const data = generate("scenario/" + i);
-    const record =
-      i === 1
-        ? data
-        : i === 2
-          ? { values: data.values.slice(0, 20) }
-          : { counts: data.counts };
+    const record = view(i, data, 20);
     for (const clue of Object.values(clues[i])) {
       const hint = hintFor(clue, record);
       assert(clue.topic && hint);
@@ -35,7 +36,7 @@ test("Les pistes utilisent les effectifs du joueur et la taille acquise", () => 
   assert.match(expected, /194 pièces/);
   assert.match(expected, /25 pertes observées/);
   for (const n of [20, 30, 40]) {
-    const record = { values: Array(n) };
+    const record = { values: Array(n), params: cases[2].publicParams };
     const display = hintFor(clues[2].display, record);
     assert(display.includes("sur 20 valeurs"));
     assert(display.includes("vos " + n + " mesures"));
@@ -46,16 +47,17 @@ test("Les pistes utilisent les effectifs du joueur et la taille acquise", () => 
     [25, 18, 16, 16, 28, 17],
     [18, 19, 11, 15, 21, 36],
   ]) {
+    const record = { counts, params: cases[3].publicParams };
     assert(
-      hintFor(clues[3].cabin, { counts }).includes(
+      hintFor(clues[3].cabin, record).includes(
         counts.slice(0, 5).join(" + "),
       ),
     );
     assert(
-      hintFor(clues[3].screen, { counts }).includes("(" + counts[0] + " − E)"),
+      hintFor(clues[3].screen, record).includes("(" + counts[0] + " − E)"),
     );
     assert(
-      hintFor(clues[3].sergeant, { counts }).includes(
+      hintFor(clues[3].sergeant, record).includes(
         String(Math.max(...counts)),
       ),
     );

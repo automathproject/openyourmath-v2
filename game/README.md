@@ -34,7 +34,7 @@ Node 24 ou plus suffit, sans installation de paquets. Les tests de ce dossier ne
 4. Déclarer le préfixe dans `games` de [dev.js](dev.js), puis ajouter une fiche dans [catalogue/site/index.html](catalogue/site/index.html), avec son illustration copiée dans `catalogue/site/`. Placer son volet `<details class="prerequis">` après le lien du jeu, dans le même article, pour qu’il se déplie sans lancer la partie. Y décrire les prérequis sans révéler les méthodes que le jeu fait découvrir. Mettre à jour la liste attendue dans [le test du catalogue](catalogue/tests/catalogue.test.js), qui vérifie que chaque fiche mène à un jeu doté d’un serveur et d’une fiche pédagogique.
 5. Ajouter au bloc jeu.openyourmath.org du Caddyfile racine un `handle` pour le préfixe, avant le `handle` final du catalogue.
 
-Ne rien mettre en commun entre les jeux avant d’en avoir besoin à deux. Le générateur statistique, l’accès enseignant et le stockage de l’enquête sont les premiers candidats.
+Ne rien mettre en commun entre les jeux avant d’en avoir besoin à deux. La bibliothèque statistique de l’enquête, `enquete/engine/stats/`, ne dépend déjà plus du jeu : c’est la première candidate. L’accès enseignant et le stockage viendront ensuite.
 
 ### Déployer le catalogue
 

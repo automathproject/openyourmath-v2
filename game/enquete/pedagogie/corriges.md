@@ -198,6 +198,6 @@ Le test porte sur l’ensemble de la répartition. Repérer ensuite la contribut
 
 ## Reproduire les exemples
 
-Dans le [moteur statistique](../engine/statistics.js), `generate(id)` reconstitue les données et `solve(dossier, données, n)` produit les réponses validées par le jeu. Les identifiants sont `scenario/1`, `bareme/740678/2`, `scenario/0/3` (A) et `scenario/10/3` (B). Pour le dossier 2, passer successivement 20, 30 et 40 comme valeur de `n`.
+Dans le [moteur des dossiers](../engine/cases/index.js), `generate(id)` reconstitue les données et `solve(dossier, données, n)` produit les réponses validées par le jeu. Les identifiants sont `scenario/1`, `bareme/740678/2`, `scenario/0/3` (A) et `scenario/10/3` (B). Pour le dossier 2, passer successivement 20, 30 et 40 comme valeur de `n`.
 
 Les dossiers 1 et 3 sélectionnent certains tirages pour rendre le raisonnement lisible. Leurs exemples permettent de travailler la décision sur un cas particulier. On ne peut pas en déduire la fréquence des rejets en population. Le dossier 2 utilise un modèle normal de travail. Le simulateur arrondit les observations au centième et remplace chaque valeur négative par un nouveau tirage avant arrondi.

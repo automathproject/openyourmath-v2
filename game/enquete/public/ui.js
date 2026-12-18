@@ -1,4 +1,4 @@
-import { clues, hintFor, powers } from "./clues.js";
+import { clues, hintFor } from "./clues.js";
 import * as audio from "./ambience.js";
 import icons from "./icons.js";
 import { call, offline } from "./access.js";
@@ -573,24 +573,26 @@ function tableMarkup(i, c, tools = true) {
     .join("");
 }
 function sample(c) {
-  const n = c.values.length,
+  // Paramètres publics du dossier, fournis par le serveur (engine/cases/batch.js).
+  const { power: powers, sizes, defective, sigma } = c.params,
+    n = c.values.length,
     power = powers[n],
     { cost, truth, fine2 } = data.rules;
   const canBuy =
-    n < 40 &&
+    n < sizes.max &&
     !c.result &&
     !c.retry &&
     data.remaining >= cost &&
     data.status === "live";
-  return `<aside class="sample"><div class="row"><strong>${n} mesures sur 40</strong><span>Réserve · ${data.remaining} pts</span></div><div class="meter"><div style="width:${power}%"></div></div>
-  <b>Puissance estimée à ${power} %</b> pour μ = 13 cm et σ = 2,5 cm.
+  return `<aside class="sample"><div class="row"><strong>${n} mesures sur ${sizes.max}</strong><span>Réserve · ${data.remaining} pts</span></div><div class="meter"><div style="width:${power}%"></div></div>
+  <b>Puissance estimée à ${power} %</b> pour μ = ${defective} cm et σ = ${fr(sigma)} cm.
   ${
     c.result
       ? ""
       : `<p>La réserve restante s’ajoute à votre score. Une décision conforme à la qualité réelle du lot rapporte ${truth} pts. Une erreur coûte ${fine2} pts.</p>
   ${
     canBuy
-      ? `<p>À ${n + 10} mesures, la puissance passe à ${powers[n + 10]} %. Sur votre série, la p-valeur peut aussi bien monter que baisser.</p>
+      ? `<p>À ${n + sizes.step} mesures, la puissance passe à ${powers[n + sizes.step]} %. Sur votre série, la p-valeur peut aussi bien monter que baisser.</p>
   ${b("buy", "10 mesures de plus · −" + cost + " pts", "Plus")}`
       : ""
   }`
@@ -599,6 +601,7 @@ function sample(c) {
 }
 function compareSteps(c) {
   if (!c.steps || c.steps.length < 2) return "";
+  const { power: powers, defective, sigma } = c.params;
   const rise = c.steps.findIndex(
     (step, j) => j > 0 && step.p > c.steps[j - 1].p,
   );
@@ -607,8 +610,8 @@ function compareSteps(c) {
       ? `Entre ${c.steps[rise - 1].n} et ${c.steps[rise].n} mesures, votre p-valeur a augmenté. Cela peut arriver même quand la puissance augmente.`
       : "Sur cette série, la p-valeur n’a pas augmenté. Une autre série aurait pu donner une hausse.";
   return `<h3>Évolution de votre échantillon</h3><div class="scroll"><table><thead><tr><th>Mesures</th><th>Puissance¹</th><th>p-valeur</th><th>Test à 5 %</th></tr></thead><tbody>${c.steps.map(({ n, p, decision }) => `<tr><td>${n}</td><td>${powers[n]} %</td><td>${val(p)}</td><td>${final[2][decision]}</td></tr>`).join("")}</tbody></table></div>
-  <small>¹ Puissance estimée pour μ = 13 cm et σ = 2,5 cm.</small>
-  <p>${example} La puissance estime la fréquence de détection d’un dépassement réel pour des lots de moyenne 13 cm. La p-valeur dépend des mesures observées. Seule la dernière ligne compte pour votre test.</p>`;
+  <small>¹ Puissance estimée pour μ = ${defective} cm et σ = ${fr(sigma)} cm.</small>
+  <p>${example} La puissance estime la fréquence de détection d’un dépassement réel pour des lots de moyenne ${defective} cm. La p-valeur dépend des mesures observées. Seule la dernière ligne compte pour votre test.</p>`;
 }
 function field(key, caption = labels[key]) {
   return `<label>${caption}<input name="${key}" required placeholder="Votre valeur" inputmode="decimal" autocomplete="off"></label>`;
@@ -792,7 +795,7 @@ function correction(i, c) {
       : i === 2
         ? (r.truth
             ? "Votre décision correspond à la qualité réelle du lot."
-            : c.answer.truth === 13
+            : c.answer.truth > c.params.limit
               ? "Erreur de seconde espèce : vous avez accepté un lot non conforme."
               : "Erreur de première espèce : vous avez refusé un lot conforme.") +
           " Un test correctement mené peut se tromper. À seuil fixé, un échantillon plus grand augmente ici la puissance sans garantir une p-valeur plus faible. La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %, et non à 5 %."

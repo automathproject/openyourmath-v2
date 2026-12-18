@@ -424,7 +424,7 @@ Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les vale
 
 ### Où retrouver les textes et les règles
 
-Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](../engine/game.js), les [tirages et corrigés](../engine/statistics.js), les [missions](../public/ui.js), les [témoignages et pistes](../public/clues.js), la [banque des 18 questions](../engine/qcm.json) et les [simulations d’équilibrage](../README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](../engine/method.js), les [règles d’examen](../engine/exam.js) et le [calcul des scores moyens](../tests/bareme.js) précisent ces mécanismes.
+Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](../engine/game.js), les [tirages et corrigés](../engine/cases/), les [missions](../public/ui.js), les [témoignages et pistes](../public/clues.js), la [banque des 18 questions](../engine/qcm.json) et les [simulations d’équilibrage](../README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](../engine/cases/), les [règles d’examen](../engine/exam.js) et le [calcul des scores moyens](../tests/bareme.js) précisent ces mécanismes.
 
 Les exemples se reproduisent avec les identifiants de tirage suivants dans le générateur. Ils servent de repères pour vérifier une prochaine version.
 

@@ -1,7 +1,8 @@
 import { isTeacher } from "./teacher.js";
 import { identify, methodView } from "./method.js";
 import { drawExam, makeExam, submitExam, examView } from "./exam.js";
-import { generate, solve } from "./statistics.js";
+import { cases, ids, generate } from "./cases/index.js";
+import { tolerance, plausible } from "./cases/common.js";
 export const grades = [
   "Sous-lieutenant",
   "Lieutenant",
@@ -41,7 +42,6 @@ const unique = (s, name, omit) =>
   name.length <= 32 &&
   !/[\x00-\x1f]/.test(name) &&
   !s.players.some((p) => p !== omit && norm(p.name) === norm(name));
-const ids = [1, 2, 3];
 export const newCode = () =>
   Array.from(
     crypto.getRandomValues(new Uint8Array(6)),
@@ -80,7 +80,10 @@ function player(s, name, now) {
   s.players.push(p);
   return p;
 }
-const solution = (i, c, p) => solve(i, c.data, 20 + p.bought * 10);
+// Ce module applique les règles du jeu (séances, points, grades). Le contenu
+// mathématique de chaque dossier est dans cases/*.js.
+const size = (i, p) => cases[i].sampleSize?.(p.bought);
+const solution = (i, c, p) => cases[i].solve(c.data, size(i, p));
 const examResults = (p) =>
   ids.flatMap(
     (i) => p.cases[i].exam?.map((x) => x.result).filter(Boolean) || [],
@@ -133,23 +136,12 @@ function activeRetry(c, i) {
 function visible(s, p, i, teacher) {
   const c = p.cases[i],
     d = c.data;
-  const info =
-    i === 1
-      ? { company: d.company, time: d.time }
-      : i === 2
-        ? { values: d.values.slice(0, 20 + p.bought * 10) }
-        : { counts: d.counts };
+  const info = cases[i].visible(d, size(i, p));
+  if (cases[i].publicParams) info.params = cases[i].publicParams;
   if (c.result || teacher)
     Object.assign(info, { answer: solution(i, c, p), result: c.result });
   // Le débriefing ne montre que les tailles réellement acquises, après validation.
-  if (i === 2 && c.result) {
-    info.steps = [20, 30, 40]
-      .filter((n) => n <= info.values.length)
-      .map((n) => {
-        const { numbers, choices } = solve(2, d, n);
-        return { n, p: numbers.p, decision: choices.final };
-      });
-  }
+  if (cases[i].steps && c.result) info.steps = cases[i].steps(d, size(i, p));
   if (c.exam && (c.result || teacher || c.exam.some((x) => x.result)))
     info.exam = examView(
       c.exam,
@@ -194,6 +186,7 @@ function view(s, who, now) {
 }
 function grade(s, p, i, a, now) {
   const c = p.cases[i],
+    dossier = cases[i],
     sol = solution(i, c, p),
     r = s.rules;
   must(!c.result, "Ce verdict est définitif.");
@@ -206,65 +199,37 @@ function grade(s, p, i, a, now) {
   for (const [k, v] of Object.entries(sol.numbers)) {
     const x = a[k];
     must(
-      typeof x === "number" &&
-        Number.isFinite(x) &&
-        (!k.startsWith("p") || (x >= 0 && x <= 1)),
+      typeof x === "number" && Number.isFinite(x) && plausible(k, x),
       "Valeur numérique incorrecte.",
     );
     numbers[k] = x;
   }
-  const options = {
-    test: ["depend", "keep"],
-    test2: ["depend", "keep"],
-    cause: ["time", "random", "company"],
-    why: ["power", "alpha", "truth"],
-    peak: ["none", "0", "1", "2", "3", "4", "5"],
-    final: [[], ["clear", "accuse"], ["reject", "accept"], ["keep", "reject"]][
-      i
-    ],
-  };
   for (const k in sol.choices) {
     const value = c.retry ? c.retry.choices[k] : a[k];
-    must(options[k].includes(value), "Complétez la fiche de verdict.");
+    must(dossier.choices[k].includes(value), "Complétez la fiche de verdict.");
     choices[k] = value;
   }
   const failed = Object.keys(numbers).filter(
-    (k) =>
-      Math.abs(sol.numbers[k] - numbers[k]) >
-      (k.startsWith("df") ? 0 : (k.startsWith("p") ? 0.01 : 0.05) + 1e-12),
+    (k) => Math.abs(sol.numbers[k] - numbers[k]) > tolerance(k),
   );
   p.last = now;
   if (failed.length && !c.retry) {
     c.retry = { failed, numbers, choices };
     return;
   }
-  const correct =
-    choices.final === sol.choices.final &&
-    (i !== 1 || (choices.test === "depend" && choices.test2 === "depend"));
-  const goodTest =
-    i === 1 ? choices.test === "depend" && choices.test2 === "depend" : correct;
-  const bonus =
-    i === 1
-      ? choices.cause === "time"
-      : i === 2
-        ? choices.why === "power"
-        : correct && choices.peak === sol.choices.peak;
-  const truth =
-    i === 2 ? (choices.final === "reject") === (sol.truth === 13) : null;
+  // Le dossier dit ce que la fiche prouve ; le barème de la séance le convertit
+  // en points.
+  const { correct, goodTest, bonus, truth, falseAccusation } = dossier.assess(
+    choices,
+    sol,
+  );
   const breakdown = {
     "Calculs et tests": !failed.length && goodTest ? r["base" + i] : 0,
-    [i === 2 ? "Taille de l’échantillon" : "Enquête"]: bonus
-      ? r["bonus" + i]
-      : 0,
+    [dossier.bonusLabel]: bonus ? r["bonus" + i] : 0,
   };
-  if (i === 2) {
-    breakdown["Qualité réelle du lot"] = truth ? r.truth : -r.fine2;
-    breakdown["Réserve restante"] = r.budget - p.spent;
-  } else if (
-    (i === 1 && choices.final === "accuse") ||
-    (i === 3 && choices.final === "reject" && sol.choices.final === "keep")
-  )
-    breakdown["Fausse accusation"] = -r["fine" + i];
+  if (truth !== null) breakdown["Qualité réelle du lot"] = truth ? r.truth : -r["fine" + i];
+  if (dossier.sampleSize) breakdown["Réserve restante"] = r.budget - p.spent;
+  if (falseAccusation) breakdown["Fausse accusation"] = -r["fine" + i];
   if (activeRetry(c, i)?.failed.length) breakdown["Reprise"] = -r.retry;
   const delta = Object.values(breakdown).reduce((a, b) => a + b, 0);
   c.result = {
@@ -414,13 +379,14 @@ export function play(s, q, now = Date.now()) {
         } else if (action === "exam") {
           submitExam(c, q, now);
         } else if (action === "buy") {
+          const dossier = cases[i];
           must(
-            i === 2 &&
+            !!dossier.sampleSize &&
               !c.result &&
               !c.retry &&
-              who.bought < 2 &&
+              who.bought < dossier.maxPurchases &&
               s.rules.budget - who.spent >= s.rules.cost &&
-              q.n === 20 + 10 * who.bought,
+              q.n === dossier.sampleSize(who.bought),
             "Achat impossible.",
           );
           who.bought++;

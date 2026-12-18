@@ -1,16 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { random, student, chiP } from "../engine/stats/distributions.js";
 import {
-  generate,
-  random,
-  student,
-  estimate,
-  measure,
   independent,
-  uniform,
-  solve,
-  chiP,
-} from "../engine/statistics.js";
+  goodnessOfFit,
+  oneSampleT,
+} from "../engine/stats/tests.js";
+import { generate, solve } from "../engine/cases/index.js";
+import { measure, params as batch } from "../engine/cases/batch.js";
 import { play, rank } from "../engine/game.js";
 test("Lois de référence, 2 000 tirages de chaque enquête", () => {
   assert(Math.abs(student(1.729132812, 19) - 0.05) < 1e-8);
@@ -36,7 +33,7 @@ test("Lois de référence, 2 000 tirages de chaque enquête", () => {
     assert.equal(b.values.length, 40);
     bad += b.mu === 13;
     real += c.real;
-    const z = uniform(c.counts);
+    const z = goodnessOfFit(c.counts, Array(6).fill(20));
     assert.equal(
       c.counts.reduce((x, y) => x + y),
       120,
@@ -49,17 +46,17 @@ test("Lois de référence, 2 000 tirages de chaque enquête", () => {
 });
 test("Monte-Carlo unilatéral, 50 000 lots par taille", () => {
   const r = random("puissance");
+  // Les puissances affichées aux élèves sont celles du dossier ; 60 mesures
+  // ne servent qu’au contrôle.
   for (const [n, target] of [
-    [20, 0.53],
-    [30, 0.69],
-    [40, 0.8],
+    ...Object.entries(batch.power).map(([n, pc]) => [Number(n), pc / 100]),
     [60, 0.92],
   ]) {
     let hits = 0;
     for (let i = 0; i < 50000; i++)
       if (
         student(
-          estimate(Array.from({ length: n }, () => measure(r, 13))).t,
+          oneSampleT(Array.from({ length: n }, () => measure(r, 13)), 12).t,
           n - 1,
         ) < 0.05
       )

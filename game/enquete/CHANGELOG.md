@@ -4,6 +4,18 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
+## Prochaine version, non déployée
+
+**Contenu mathématique regroupé par dossier.** Aucune règle, aucun tirage ni aucun texte affiché ne change.
+
+- `engine/stats/` réunit les lois et les tests statistiques, sans rien qui concerne le jeu.
+- `engine/cases/` contient un module par dossier : paramètres, tirage, corrigé, choix possibles et méthode attendue. Le seuil de 5 % et les tolérances de correction sont dans `cases/common.js`. `engine/statistics.js` disparaît.
+- `grade()` ne fait plus que convertir en points ce que le dossier dit d’une fiche.
+- Les valeurs du dossier 2 (limite de 12 cm, lots de 13 cm, σ = 2,5 cm, tailles, puissances) et du dossier 3 (120 alertes, six tranches) ne sont plus recopiées dans l’interface. Le serveur les transmet avec les données du dossier (`params`). Le test Monte-Carlo vérifie maintenant les puissances affichées.
+- Vérification : sur 900 tirages et 40 parties de classe jouées de façon déterministe (5 967 requêtes), les réponses du moteur sont identiques à celles de la version 2026.12.18-3. L’équilibrage du dossier 2 et les textes du dossier 2 dans le navigateur le sont aussi.
+
+**Retour arrière.** Sans précaution : les séances enregistrées ne changent pas de format.
+
 ## 2026.12.18-3, 18 décembre 2026
 
 **Retrait de l’ancienne adresse de l’API.**
