@@ -35,6 +35,23 @@ try {
   await request({ code, token, action: "start" });
   for (const i of [2, 3]) await request({ code, token, action: "toggle", i });
   await page.goto(url);
+  const summary = page.locator(".prerequis summary");
+  const skills = page.locator(".competences");
+  assert(await summary.isVisible());
+  assert(await skills.isHidden());
+  await summary.press("Enter");
+  assert(await skills.isVisible());
+  const domains = [
+    "Tests statistiques",
+    "Théorie des estimateurs",
+    "Intervalles de confiance",
+  ];
+  assert.deepEqual(await skills.locator("h3").allTextContents(), domains);
+  const overview = (await summary.innerText()).toLowerCase();
+  for (const domain of domains) assert(overview.includes(domain.toLowerCase()));
+  assert.equal(new URL(page.url()).pathname, "/");
+  await summary.press("Space");
+  assert(await skills.isHidden());
   await page.locator(".fiche").click();
   await page.locator("a.brand").click();
   assert.equal(new URL(page.url()).pathname, "/");

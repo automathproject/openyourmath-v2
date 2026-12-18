@@ -33,26 +33,51 @@
         </svg>
       </div>
       <section class="jeux" aria-label="Jeux disponibles">
-        <a class="fiche" href="/enquete/" aria-labelledby="titre-enquete action-enquete" aria-describedby="resume-enquete">
-          <img class="decor" src="/base.webp" width="1983" height="793" alt="" fetchpriority="high">
-          <div class="contenu">
-            <div class="theme">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19v-7m7 7V4m7 15V8" stroke-width="3.5"/></svg>
-              Statistiques
+        <article class="jeu" aria-labelledby="titre-enquete">
+          <a class="fiche" href="/enquete/" aria-labelledby="titre-enquete action-enquete" aria-describedby="resume-enquete">
+            <img class="decor" src="/base.webp" width="1983" height="793" alt="" fetchpriority="high">
+            <div class="contenu">
+              <div class="theme">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19v-7m7 7V4m7 15V8" stroke-width="3.5"/></svg>
+                Statistiques
+              </div>
+              <h2 id="titre-enquete">L’Enquête de la base</h2>
+              <p id="resume-enquete">Du matériel disparaît, un fournisseur est mis en cause, le radar s’affole. Analysez les indices et rendez votre verdict.</p>
+              <ul>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg>Solo ou en classe</li>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>3 dossiers</li>
+              </ul>
+              <span class="jouer" id="action-enquete"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.7a1 1 0 0 1 1.5-.9l12 7.3a1 1 0 0 1 0 1.8l-12 7.3a1 1 0 0 1-1.5-.9Z" fill="currentColor"/></svg>Ouvrir le jeu</span>
             </div>
-            <h2 id="titre-enquete">L’Enquête de la base</h2>
-            <p id="resume-enquete">Du matériel disparaît, un fournisseur est mis en cause, le radar s’affole. Analysez les indices et rendez votre verdict.</p>
-            <ul>
-              <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg>Solo ou en classe</li>
-              <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>3 dossiers</li>
-            </ul>
-            <span class="jouer" id="action-enquete"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.7a1 1 0 0 1 1.5-.9l12 7.3a1 1 0 0 1 0 1.8l-12 7.3a1 1 0 0 1-1.5-.9Z" fill="currentColor"/></svg>Ouvrir le jeu</span>
-          </div>
-        </a>
+          </a>
+          <details class="prerequis">
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>
+              <strong>Prérequis mathématiques</strong>
+              <span>Tests statistiques, théorie des estimateurs et intervalles de confiance</span>
+              <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="competences">
+              <div>
+                <h3>Tests statistiques</h3>
+                <p>Formuler les hypothèses, choisir un test adapté aux données et interpréter son résultat au seuil fixé.</p>
+              </div>
+              <div>
+                <h3>Théorie des estimateurs</h3>
+                <p>Distinguer un paramètre, son estimateur et l’estimation obtenue. Comprendre le biais et la variance d’un estimateur.</p>
+              </div>
+              <div>
+                <h3>Intervalles de confiance</h3>
+                <p>Construire un intervalle de confiance, interpréter le niveau de confiance et expliquer l’effet de la taille de l’échantillon sur sa largeur.</p>
+              </div>
+            </div>
+            <p class="outils"><strong>Pour les calculs</strong> Prévoyez un tableur ou une calculatrice statistique. Le jeu propose un lexique et des indices.</p>
+          </details>
+        </article>
       </section>
       <p class="suite"><img src="/manette.svg" width="38" height="32" alt="">D’autres jeux arrivent bientôt</p>
     </main>
-    <footer><div class="cadre"><a href="https://openyourmath.org/">openyourmath.org</a><span aria-hidden="true">·</span><span>Mis à jour le <time datetime="2026-12-17">17 décembre 2026</time></span></div></footer>
+    <footer><div class="cadre"><a href="https://openyourmath.org/">openyourmath.org</a><span aria-hidden="true">·</span><span>Mis à jour le <time datetime="2026-12-18">18 décembre 2026</time></span></div></footer>
   </div>
 </body>
 </html>

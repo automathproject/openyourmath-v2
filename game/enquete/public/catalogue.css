@@ -124,6 +124,12 @@ body {
   display: grid;
   gap: 30px;
 }
+.jeu {
+  overflow: hidden;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px -14px #072f4a66;
+}
 .catalogue .fiche {
   position: relative;
   display: block;
@@ -131,8 +137,65 @@ body {
   color: white;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 22px;
-  box-shadow: 0 12px 30px -14px #072f4a66;
+}
+.catalogue .fiche:focus-visible,
+.prerequis summary:focus-visible {
+  outline: 3px solid #00858d;
+  outline-offset: -5px;
+}
+.prerequis {
+  color: #35556a;
+  font-size: 1.05rem;
+}
+.prerequis summary {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 21px 5.3%;
+  cursor: pointer;
+  list-style: none;
+}
+.prerequis summary::-webkit-details-marker {
+  display: none;
+}
+.prerequis summary:hover {
+  background: #effaf9;
+}
+.prerequis summary span {
+  border-left: 1px solid #c5dadd;
+  padding-left: 20px;
+  margin-left: 8px;
+}
+.prerequis strong {
+  color: #042f49;
+}
+.prerequis svg,
+.competences h3 {
+  color: #00757c;
+}
+.prerequis[open] .chevron {
+  transform: rotate(180deg);
+}
+.competences {
+  margin: 0 5.3%;
+  border-top: 1px solid #dbe8eb;
+  padding-block: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+.competences h3 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+.outils strong {
+  margin-right: 6px;
+}
+.outils {
+  padding: 15px 5.3%;
+  background: #edf8f8;
+  font-size: 1rem;
 }
 .decor,
 .fiche::after {
@@ -252,6 +315,19 @@ body {
   color: #006f78;
 }
 @media (max-width: 950px) {
+  .prerequis summary {
+    grid-template-columns: auto 1fr auto;
+    gap: 3px 10px;
+  }
+  .prerequis summary span {
+    grid-area: 2 / 2;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .prerequis .chevron {
+    grid-area: 1 / 3 / 3;
+  }
   .cadre {
     width: 91%;
   }
@@ -299,8 +375,24 @@ body {
     height: 42px;
     object-fit: cover;
   }
-  .catalogue .fiche {
+  .jeu {
     border-radius: 17px;
+  }
+  .prerequis {
+    font-size: 1rem;
+  }
+  .prerequis summary,
+  .outils {
+    padding: 16px 6.4%;
+  }
+  .competences {
+    margin: 0 6.4%;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-block: 18px;
+  }
+  .competences h3 {
+    margin-bottom: 2px;
   }
   .contenu {
     padding: clamp(150px, 42vw, 242px) 6.4% 27px;

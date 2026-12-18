@@ -31,6 +31,8 @@ test("Le catalogue et le jeu sont accessibles séparément sur le même domaine"
     assert.match(catalogue, /src="\/game-openyourmath.webp"/);
     assert.doesNotMatch(catalogue, /src="\/ui.js"/);
     assert.match(catalogue, /Solo ou en classe/);
+    assert.match(catalogue, /Prérequis mathématiques/);
+    assert.doesNotMatch(catalogue, /student|(?:khi|chi)[ -]?(?:deux|carré|2|²)|χ²/i);
     await read("/game-openyourmath.webp", "image/webp");
     await read("/catalogue.css", "text/css");
     await read("/manette.svg", "image/svg+xml");

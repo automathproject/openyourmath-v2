@@ -4,6 +4,12 @@
 
 Le jeu est indépendant de l’application SvelteKit. Le bloc dédié à jeu.openyourmath.org dans le Caddyfile racine relie le proxy au conteneur du jeu. Les séances ChatGPT et VPS sont indépendantes. Le site d’essai utilise un Worker avec D1 pour stocker les séances. Ici, le même moteur et la même interface fonctionnent avec Node et SQLite. La vérification des réponses se fait côté serveur dans les deux cas.
 
+## Prérequis mathématiques du catalogue · 2026.12.18-1
+
+La fiche de L’Enquête de la base présente les trois domaines à maîtriser avant de jouer (tests statistiques, théorie des estimateurs et intervalles de confiance). Le volet « Prérequis mathématiques » précise les connaissances attendues et les outils à prévoir, sans révéler les tests à identifier.
+
+Pour un futur jeu, adapter le résumé et les descriptions du bloc `<details class="prerequis">` dans [l’accueil](public/index.html). Ce bloc se place après le lien du jeu dans le même article afin de pouvoir le déplier sans lancer la partie.
+
 ## Effectif des séances · 2026.12.17-3
 
 Le jeu ne fixe plus de plafond au nombre d’élèves par séance. Le compteur enseignant indique le nombre d’inscrits. Chacun a ses données, ses choix, ses points et son ordre de réponses aux QCM. Le classement reste commun. Les séances existantes acceptent aussi les arrivées au-delà de huit élèves.
