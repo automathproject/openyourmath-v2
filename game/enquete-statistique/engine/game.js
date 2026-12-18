@@ -142,7 +142,7 @@ function visible(s, p, i, teacher) {
   const c = p.cases[i],
     d = c.data;
   const info = cases[i].visible(d, size(i, p));
-  if (cases[i].publicParams) info.params = cases[i].publicParams;
+  if (cases[i].publicParams) info.params = cases[i].publicParams(d);
   if (c.result || teacher)
     Object.assign(info, { answer: solution(i, c, p), result: c.result });
   // Le débriefing ne montre que les tailles réellement acquises, après validation.

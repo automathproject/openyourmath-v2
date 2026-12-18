@@ -6,8 +6,10 @@ import { number, probability } from "../answers.js";
 import { vocabulary } from "../maths/statistique/vocabulaire.js";
 
 export const params = {
-  // Seuil de risque des tests, fixé par la colonelle et connu de l'élève.
-  alpha: 0.05,
+  // Seuils de risque possibles : chaque dossier d'un élève en reçoit un, tiré
+  // avec sa graine et connu de l'élève. Le premier est celui des dossiers
+  // enregistrés avant que le seuil varie.
+  alphas: [0.05, 0.01],
   // Clause du contrat : une moyenne de 12 cm est encore conforme (H₀ : μ ≤ 12).
   limit: 12,
   // Écart-type des mesures, inconnu de l'élève.
@@ -20,14 +22,23 @@ export const params = {
   sizes: { first: 20, step: 10, max: 40 },
   // Quantile à 97,5 % de la loi de Student à first − 1 = 19 degrés de liberté.
   t975: 2.09302405,
-  // Puissance du test à 5 % pour des lots de moyenne 13 cm, en % (simulation
-  // de 50 000 lots par taille, vérifiée dans tests/game.test.js).
-  power: { 20: 53, 30: 69, 40: 80 },
+  // Puissance du test unilatéral pour des lots de moyenne 13 cm, en %, selon
+  // le seuil (simulation de 200 000 lots par taille, vérifiée dans
+  // tests/game.test.js).
+  power: {
+    0.05: { 20: 53, 30: 69, 40: 80 },
+    0.01: { 20: 25, 30: 41, 40: 55 },
+  },
 };
 // Ce que l'interface peut afficher : ni la part des lots défectueux, ni la
 // moyenne des lots conformes.
-const { alpha, limit, sigma, defective, sizes, power } = params;
-export const publicParams = { alpha, limit, sigma, defective, sizes, power };
+const { limit, sigma, defective, sizes, power } = params;
+// Seuil de risque d'un dossier tiré.
+const alphaOf = (data) => data.alpha ?? params.alphas[0];
+export const publicParams = (data) => {
+  const alpha = alphaOf(data);
+  return { alpha, limit, sigma, defective, sizes, power: power[alpha] };
+};
 
 // Mesure positive arrondie au centième.
 export function measure(r, mu) {
@@ -52,7 +63,7 @@ export function solve(data, n) {
     p = student(t, n - 1);
   return {
     numbers: { lo: m - params.t975 * se, hi: m + params.t975 * se, t, p },
-    choices: { final: p < alpha ? "reject" : "accept", why: "power" },
+    choices: { final: p < alphaOf(data) ? "reject" : "accept", why: "power" },
     truth: data.mu,
   };
 }

@@ -21,6 +21,8 @@ const fr = (x, n = 4) =>
     : String(x);
 const val = (x) =>
   x > 0 && x < 0.0001 ? x.toExponential(3).replace(".", ",") : fr(x);
+// Seuil de risque du dossier, tiré pour chaque élève et fourni par le serveur.
+const threshold = (c) => fr(c.params.alpha * 100) + " %";
 const parse = (x) => Number(String(x).trim().replace(",", "."));
 const fmtTime = (t) =>
   Math.floor(t / 60000) +
@@ -52,9 +54,9 @@ const stories = [
 ];
 const instructions = [
   "",
-  "Comparez les deux tableaux au seuil de 5 %. Explorez la cour pour retrouver la fiche de service et vérifier les témoignages.",
-  "Calculez l’intervalle bilatéral à 95 % sur les 20 premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Au seuil de 5 %, les mesures permettent-elles de conclure que la moyenne dépasse 12 cm ? L’écart-type de la population est inconnu.",
-  "Les 120 alertes sont-elles réparties comme le prévoit le manuel ? Examinez les six tranches au seuil de 5 % avant de conclure.",
+  "Comparez les deux tableaux au seuil de {seuil}. Explorez la cour pour retrouver la fiche de service et vérifier les témoignages.",
+  "Calculez l’intervalle bilatéral à 95 % sur les 20 premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Au seuil de {seuil}, les mesures permettent-elles de conclure que la moyenne dépasse 12 cm ? L’écart-type de la population est inconnu.",
+  "Les 120 alertes sont-elles réparties comme le prévoit le manuel ? Examinez les six tranches au seuil de {seuil} avant de conclure.",
 ];
 const slots = [
   "0 h – 4 h",
@@ -367,7 +369,7 @@ function home() {
 function help() {
   show(
     "Règles du jeu",
-    `<ol><li><b>Ouvrez un dossier.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Dans chaque lieu, cliquez sur les personnages et les objets. Ouvrez le carnet pour relire vos découvertes ou choisir l’exploration en 2D au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de 5 %.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision puis le meilleur temps l’emportent.</li></ol><p>En classe, pour récupérer votre place depuis un autre navigateur, fermez d’abord l’ancien et attendez 45 secondes avant de ressaisir le même nom.</p><p>Votre progression est enregistrée automatiquement. Utilisez le même navigateur pour reprendre.</p>`,
+    `<ol><li><b>Ouvrez un dossier.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Dans chaque lieu, cliquez sur les personnages et les objets. Ouvrez le carnet pour relire vos découvertes ou choisir l’exploration en 2D au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de risque indiqué dans le dossier : il varie d’un dossier et d’un élève à l’autre.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision puis le meilleur temps l’emportent.</li></ol><p>En classe, pour récupérer votre place depuis un autre navigateur, fermez d’abord l’ancien et attendez 45 secondes avant de ressaisir le même nom.</p><p>Votre progression est enregistrée automatiquement. Utilisez le même navigateur pour reprendre.</p>`,
   );
 }
 const definitions = (entries) =>
@@ -382,7 +384,7 @@ function lex() {
     `<h3>Notions</h3>${definitions({
       "Hypothèse nulle (H₀)":
         "Modèle de référence soumis au test. Ne pas le rejeter ne prouve pas qu’il est vrai.",
-      "Seuil α": "Risque maximal admis de rejeter à tort H₀, fixé ici à 5 %.",
+      "Seuil α": "Risque maximal admis de rejeter à tort H₀. Il est indiqué dans la consigne de chaque dossier.",
       "p-valeur":
         "Sous H₀, probabilité d’obtenir une statistique au moins aussi extrême dans le sens du test.",
       "Khi deux d’adéquation":
@@ -419,7 +421,7 @@ function lex() {
       "Moyenne et écart-type corrigé":
         "<code>MOYENNE(plage)</code> et <code>ECARTYPE.STANDARD(plage)</code> (STDEV.S).",
       "Valeur critique d’un khi deux":
-        "<code>LOI.KHIDEUX.INVERSE.DROITE(0,05; ddl)</code> (CHISQ.INV.RT) laisse 5 % à droite.",
+        "<code>LOI.KHIDEUX.INVERSE.DROITE(α; ddl)</code> (CHISQ.INV.RT) laisse α à droite : 0,05 pour un seuil de 5 %, 0,01 pour 1 %.",
       "p-valeur d’un khi deux":
         "<code>LOI.KHIDEUX.DROITE(statistique; ddl)</code> (CHISQ.DIST.RT) donne la probabilité à droite.",
       "Quantile de Student pour un intervalle à 95 %":
@@ -613,7 +615,7 @@ function sample(c) {
     data.remaining >= cost &&
     data.status === "live";
   return `<aside class="sample"><div class="row"><strong>${n} mesures sur ${sizes.max}</strong><span>Réserve · ${data.remaining} pts</span></div><div class="meter"><div style="width:${power}%"></div></div>
-  <b>Puissance estimée à ${power} %</b> pour μ = ${defective} cm et σ = ${fr(sigma)} cm.
+  <b>Puissance estimée à ${power} %</b> au seuil de ${threshold(c)}, pour μ = ${defective} cm et σ = ${fr(sigma)} cm.
   ${
     c.result
       ? ""
@@ -637,8 +639,8 @@ function compareSteps(c) {
     rise > 0
       ? `Entre ${c.steps[rise - 1].n} et ${c.steps[rise].n} mesures, votre p-valeur a augmenté. Cela peut arriver même quand la puissance augmente.`
       : "Sur cette série, la p-valeur n’a pas augmenté. Une autre série aurait pu donner une hausse.";
-  return `<h3>Évolution de votre échantillon</h3><div class="scroll"><table><thead><tr><th>Mesures</th><th>Puissance¹</th><th>p-valeur</th><th>Test à 5 %</th></tr></thead><tbody>${c.steps.map(({ n, p, decision }) => `<tr><td>${n}</td><td>${powers[n]} %</td><td>${val(p)}</td><td>${final[2][decision]}</td></tr>`).join("")}</tbody></table></div>
-  <small>¹ Puissance estimée pour μ = ${defective} cm et σ = ${fr(sigma)} cm.</small>
+  return `<h3>Évolution de votre échantillon</h3><div class="scroll"><table><thead><tr><th>Mesures</th><th>Puissance¹</th><th>p-valeur</th><th>Test à ${threshold(c)}</th></tr></thead><tbody>${c.steps.map(({ n, p, decision }) => `<tr><td>${n}</td><td>${powers[n]} %</td><td>${val(p)}</td><td>${final[2][decision]}</td></tr>`).join("")}</tbody></table></div>
+  <small>¹ Puissance estimée au seuil de ${threshold(c)} pour μ = ${defective} cm et σ = ${fr(sigma)} cm.</small>
   <p>${example} La puissance estime la fréquence de détection d’un dépassement réel pour des lots de moyenne ${defective} cm. La p-valeur dépend des mesures observées. Seule la dernière ligne compte pour votre test.</p>`;
 }
 function field(key, caption = labels[key]) {
@@ -667,12 +669,12 @@ function verdict(i, c) {
   if (c.method && !c.method.solved) return mystery(i, c.method);
   const guidance =
     i === 1
-      ? "Pour chaque tableau, comparez la statistique calculée à la valeur critique au seuil de 5 %."
+      ? "Pour chaque tableau, comparez la statistique calculée à la valeur critique au seuil de " + threshold(c) + "."
       : "Utilisez des p-valeurs entre 0 et 1. Les virgules et les points sont acceptés.";
   const part = (k) =>
-    `<h3>Tableau ${k || 1} · ${k ? "Créneau" : "Compagnie"}</h3><div class="fields two">${field("x" + k, "Statistique du test")}${field("df" + k, "Degrés de liberté")}</div>${select("test" + k, "Décision au seuil de 5 %", i)}`;
+    `<h3>Tableau ${k || 1} · ${k ? "Créneau" : "Compagnie"}</h3><div class="fields two">${field("x" + k, "Statistique du test")}${field("df" + k, "Degrés de liberté")}</div>${select("test" + k, "Décision au seuil de " + threshold(c), i)}`;
   return `<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${c.retry && !c.retry.failed.length ? '<p class="notice">Vos quatre calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => labels[k]).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
- ${i === 1 ? part("") + part("2") + select("cause", "Quel facteur explique le mieux les pertes ?", i) + select("final", "Votre verdict", i) : i === 2 ? `<h3>Intervalle à 95 % · 20 premières mesures</h3><div class="fields two">${field("lo")}${field("hi")}</div><h3>Décision · ${c.values.length} mesures</h3><div class="fields two">${field("t")}${field("p")}</div>${select("final", "Votre verdict", i)}${select("why", labels.why, i)}` : `<div class="fields">${field("x")}${field("df")}${field("p")}</div>${select("final", "Décision au seuil de 5 %", i)}${select("peak", "Quelle tranche signaler selon sa contribution à la statistique ?", i)}`}
+ ${i === 1 ? part("") + part("2") + select("cause", "Quel facteur explique le mieux les pertes ?", i) + select("final", "Votre verdict", i) : i === 2 ? `<h3>Intervalle à 95 % · 20 premières mesures</h3><div class="fields two">${field("lo")}${field("hi")}</div><h3>Décision · ${c.values.length} mesures</h3><div class="fields two">${field("t")}${field("p")}</div>${select("final", "Votre verdict", i)}${select("why", labels.why, i)}` : `<div class="fields">${field("x")}${field("df")}${field("p")}</div>${select("final", "Décision au seuil de " + threshold(c), i)}${select("peak", "Quelle tranche signaler selon sa contribution à la statistique ?", i)}`}
  <p>Votre décision sera définitive.${c.retry ? "" : " Une seule reprise des calculs est possible (−" + data.rules.retry + " pts)."}</p>${submit(c.retry ? "Valider la reprise" : "Rendre mon verdict", "ShieldCheck")}</form>`;
 }
 function answers(c, i) {
@@ -826,7 +828,7 @@ function correction(i, c) {
             : c.answer.truth > c.params.limit
               ? "Erreur de seconde espèce : vous avez accepté un lot non conforme."
               : "Erreur de première espèce : vous avez refusé un lot conforme.") +
-          " Un test correctement mené peut se tromper. À seuil fixé, un échantillon plus grand augmente ici la puissance sans garantir une p-valeur plus faible. La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %, et non à 5 %."
+          " Un test correctement mené peut se tromper. À seuil fixé, un échantillon plus grand augmente ici la puissance sans garantir une p-valeur plus faible. La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %, et non au test unilatéral à " + threshold(c) + " de votre dossier."
         : c.answer.choices.final === "keep"
           ? "Le pic visible est compatible avec les fluctuations d’un tirage uniforme. Le test ne justifie pas de signalement. Il ne prouve pas l’uniformité."
           : "Le test rejette l’uniformité. La tranche " +
@@ -852,7 +854,7 @@ function dossier() {
   if (!c || (!data.open.includes(i) && !c.result && data.status !== "closed"))
     return hub();
   return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(d${i}.webp)"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${stories[i]} »</p><div class="actions compact scene-actions">${visitView(i)}${b("world:0", "Bureau en 3D", "House", "small")}${soundButton()}</div></div>
- <div class="work"><section class="panel"><h2>Données de l’enquête</h2><p>${instructions[i]}</p>
+ <div class="work"><section class="panel"><h2>Données de l’enquête</h2><p>${instructions[i].replaceAll("{seuil}", threshold(c))}</p>
  <p>Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à <strong>3 décimales</strong>.${i === 2 ? "" : " Indiquez les degrés de liberté en nombres entiers."}</p>
  ${i === 2 ? sample(c) : ""}
  ${tableMarkup(i, c)}
@@ -971,7 +973,7 @@ function solution(i) {
     c = p.cases[i - 1];
   show(
     esc(p.name) + " · Dossier " + i,
-    `<p class="break smallprint">Graine · ${esc(c.seed)}</p>${c.method ? `<p>Méthode · ${esc(c.method.name)} · ${c.method.revealed ? "révélée" : c.method.solved ? "validée" : "à trouver"} · ${c.method.attempts} essai(s)</p>` : ""}${examHistory(c.exam)}${answers(c, i)}${tableMarkup(i, c, false)}
+    `<p class="break smallprint">Graine · ${esc(c.seed)} · Seuil · ${threshold(c)}</p>${c.method ? `<p>Méthode · ${esc(c.method.name)} · ${c.method.revealed ? "révélée" : c.method.solved ? "validée" : "à trouver"} · ${c.method.attempts} essai(s)</p>` : ""}${examHistory(c.exam)}${answers(c, i)}${tableMarkup(i, c, false)}
  <div class="actions">${b("manage:" + p.id, "Retour", "UserRound")}${c.result && data.status !== "closed" ? b("undo:" + i, "Annuler le verdict", "RotateCcw") : ""}</div>`,
     true,
   );
@@ -1022,7 +1024,7 @@ function hearing(v) {
     )
       .map(([k, x]) => labels[k] + " = " + val(x))
       .join(" · ")}</p>
- ${tableMarkup(i, c, false)}<details><summary>Confronter les décisions au seuil de 5 %</summary>${answers(c, i)}<p>${i === 1 ? "Les deux tests permettent-ils d’accuser une compagnie ? Quel rôle joue le créneau horaire ?" : "Que permet d’affirmer la p-valeur ? Que changerait un autre effectif ?"}</p></details><hr>${b("court", "Autre débat", "Gavel")}`,
+ ${tableMarkup(i, c, false)}<details><summary>Confronter les décisions au seuil de ${threshold(c)}</summary>${answers(c, i)}<p>${i === 1 ? "Les deux tests permettent-ils d’accuser une compagnie ? Quel rôle joue le créneau horaire ?" : "Que permet d’affirmer la p-valeur ? Que changerait un autre effectif ?"}</p></details><hr>${b("court", "Autre débat", "Gavel")}`,
     true,
   );
 }
@@ -1097,6 +1099,7 @@ function exportAll() {
       "Nom",
       "Dossier",
       "Graine",
+      "Seuil",
       "Mesures",
       "Points",
       "Réponses",
@@ -1124,6 +1127,7 @@ function exportAll() {
         p.name,
         i,
         c.seed,
+        threshold(c),
         c.values?.length || "",
         r?.delta ?? "",
         describe(r),

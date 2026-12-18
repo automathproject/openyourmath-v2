@@ -17,6 +17,9 @@ const object = (name, text, topic, hint) => ({
   hint,
 });
 const total = ([lost, kept]) => lost + kept;
+// Seuil de risque du dossier de l’élève, en pourcentage et en décimal.
+const percent = (alpha) => String(alpha * 100).replace(".", ",") + " %";
+const decimal = (alpha) => String(alpha).replace(".", ",");
 
 export const clues = [
   {
@@ -34,7 +37,7 @@ export const clues = [
     ),
     phone: object(
       "Téléphone",
-      "Message de la colonelle. « Le seuil est fixé à 5 %. Si vous utilisez une p-valeur, comparez-la à 0,05 avant de l’arrondir. »",
+      "Message de la colonelle. « Chaque dossier fixe son seuil : lisez-le dans la consigne, il n’est pas toujours de 5 %. Si vous utilisez une p-valeur, comparez-la au seuil avant de l’arrondir. »",
     ),
     archive: object(
       "Archives",
@@ -104,7 +107,8 @@ export const clues = [
       "Panneaux des compagnies",
       "À côté de chaque effectif observé, le comptable a laissé une place pour une prévision et une autre pour l’écart à cette prévision.",
       "Assembler la statistique",
-      "Pour chaque case, calculez (observé − attendu)² / attendu. Additionnez ces contributions, y compris celles de la colonne « Non perdu ». Comparez chaque somme à la valeur critique à 5 % pour les degrés de liberté du tableau.",
+      ({ params }) =>
+        `Pour chaque case, calculez (observé − attendu)² / attendu. Additionnez ces contributions, y compris celles de la colonne « Non perdu ». Comparez chaque somme à la valeur critique à ${percent(params.alpha)} pour les degrés de liberté du tableau.`,
     ),
   },
   {
@@ -159,7 +163,8 @@ export const clues = [
       "L’analyste",
       "J’ai laissé deux lignes dans mon rapport. Je dois d’abord dire si la journée entière paraît inhabituelle. C’est seulement dans ce cas qu’on me demande à quelle heure chercher.",
       "Décider avant de localiser",
-      "Comparez la p-valeur globale à 0,05. Si elle est inférieure au seuil, cherchez la plus grande contribution. Sinon, que pouvez-vous légitimement signaler sur la seule foi d’un pic ?",
+      ({ params }) =>
+        `Comparez la p-valeur globale à ${decimal(params.alpha)}. Si elle est inférieure au seuil, cherchez la plus grande contribution. Sinon, que pouvez-vous légitimement signaler sur la seule foi d’un pic ?`,
     ),
     cabin: object(
       "Bâtiment de veille",

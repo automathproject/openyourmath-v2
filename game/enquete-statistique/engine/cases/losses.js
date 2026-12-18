@@ -10,8 +10,10 @@ import {
 } from "../maths/statistique/vocabulaire.js";
 
 export const params = {
-  // Seuil de risque des tests, fixé par la colonelle et connu de l'élève.
-  alpha: 0.05,
+  // Seuils de risque possibles : chaque dossier d'un élève en reçoit un, tiré
+  // avec sa graine et connu de l'élève. Le premier est celui des dossiers
+  // enregistrés avant que le seuil varie.
+  alphas: [0.05, 0.01],
   observations: 400,
   // Quatre créneaux de nuit, parcourus à tour de rôle.
   slots: 4,
@@ -26,10 +28,13 @@ export const params = {
   minExpected: 5,
   strongP: 0.001,
 };
+// Seuil de risque d'un dossier tiré.
+const alphaOf = (data) => data.alpha ?? params.alphas[0];
 // Ce que l'interface peut afficher.
-export const publicParams = { alpha: params.alpha };
+export const publicParams = (data) => ({ alpha: alphaOf(data) });
 
-export function generate(r) {
+// Le premier tableau doit rejeter l’indépendance au seuil de l’élève.
+export function generate(r, alpha = params.alphas[0]) {
   const P = params;
   for (let trial = 0; trial < 10000; trial++) {
     const company = Array.from({ length: 3 }, () => [0, 0]),
@@ -47,7 +52,7 @@ export function generate(r) {
     if (
       a.min >= P.minExpected &&
       b.min >= P.minExpected &&
-      a.p < P.alpha &&
+      a.p < alpha &&
       b.x > 2 * a.x &&
       b.p < P.strongP &&
       rate(company[1]) > Math.max(rate(company[0]), rate(company[2])) &&

@@ -28,7 +28,7 @@ Le maximum de 333 points suppose que l’élève conserve toute sa réserve au d
 1. **Recevoir la mission.** En solo, chaque verdict ouvre le dossier suivant. En classe, l’enseignant pilote l’ouverture des dossiers pour toute la classe. Chacun reçoit ses propres données, qui restent stables pendant la partie.
 2. **Recueillir des indices.** Les témoignages et les documents découverts rejoignent le carnet. L’élève peut rendre son verdict sans avoir tout trouvé. Les découvertes ne rapportent aucun point directement. Dans chaque dossier, l’élève peut déplier « Piste » sous une découverte, dans la scène ou le carnet. L’aide est gratuite et reprend les données visibles de la partie. Le bureau propose sept rappels communs.
 3. **Identifier la méthode.** L’élève saisit le nom du test. La colonelle adapte son indice à l’erreur et précise sa piste après une nouvelle tentative. Les essais sont gratuits. Après trois essais infructueux, l’élève peut demander la réponse : la méthode est révélée et le verdict perd **10 points**. La bonne méthode, trouvée ou révélée, débloque la fiche de verdict.
-4. **Calculer et décider.** Le seuil est de 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
+4. **Calculer et décider.** Le seuil de risque α est tiré pour chaque dossier de chaque élève : **5 % ou 1 %**, avec la même probabilité. La consigne du dossier l’indique, ainsi que les libellés de la fiche et les pistes qui en dépendent. Les dossiers ouverts avant cette règle restent à 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
 5. **Rendre le verdict.** Une erreur numérique ouvre une seule reprise à **−5 points**. Les décisions et les réponses d’interprétation du premier envoi restent figées. La colonelle explique la conclusion et détaille les points.
 6. **Passer l’examen de grade.** Cinq questions par dossier, une tentative par question, **+5** si la réponse est juste et **0** sinon. Chaque réponse donne accès à son explication. On peut reprendre l’examen plus tard tant que le dossier reste ouvert. La classe reçoit les mêmes questions, avec les choix mélangés pour chaque élève.
 
@@ -53,7 +53,7 @@ Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage l
 | **La colonelle** | Avant d’écouter le sergent, dites-moi ce qui pourrait vous faire changer d’avis. Quel résultat vous surprendrait si tout était normal ? |
 | **Plan de la base** | Trois annotations au crayon. Dans la cour, deux registres à recouper. Chez Dumont, une moyenne à comparer au contrat. À la station, une répartition à vérifier. |
 | **Chemises cartonnées** | Sur chaque fiche, deux phrases à compléter avant de calculer. « Pour l’instant, je suppose que… » puis « Pour me faire changer d’avis, il faudrait montrer que… » |
-| **Téléphone** | Message de la colonelle. « Le seuil est fixé à 5 %. Si vous utilisez une p-valeur, comparez-la à 0,05 avant de l’arrondir. » |
+| **Téléphone** | Message de la colonelle. « Chaque dossier fixe son seuil : lisez-le dans la consigne, il n’est pas toujours de 5 %. Si vous utilisez une p-valeur, comparez-la au seuil avant de l’arrondir. » |
 | **Archives** | Un rapport affirme que tout est normal. Dans la marge, la colonelle a écrit « Avez-vous prouvé cela ou simplement manqué de preuves du contraire ? » |
 | **Tampon** | Avant de signer, relisez vos choix. La reprise permet de corriger les nombres, mais les décisions restent enregistrées. |
 | **Lampe verte** | Pense-bête du bureau. « Au tableur, changez l’affichage à trois décimales. Gardez les valeurs complètes dans les formules. » |
@@ -70,7 +70,7 @@ Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage l
 
 > Des radios, des jumelles et des batteries disparaissent lors des exercices de nuit. Je soupçonne la deuxième compagnie. Les registres justifient-ils cette accusation ?
 >
-> Comparez les deux tableaux au seuil de 5 %. Explorez la cour pour retrouver la fiche de service et vérifier les témoignages.
+> Comparez les deux tableaux au seuil de α (5 % ou 1 %). Explorez la cour pour retrouver la fiche de service et vérifier les témoignages.
 >
 > Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à **3 décimales**. Indiquez les degrés de liberté en nombres entiers.
 
@@ -100,7 +100,7 @@ Les chiffres de ces pistes reprennent les deux registres de l’exemple ci-desso
 - **Poste de garde · Recouper les registres.** Repérez le créneau au taux de perte le plus élevé. Qui y est souvent de garde ? Une équipe aussi soigneuse que les autres pourrait-elle perdre davantage de matériel sur l’ensemble de la nuit ?
 - **Caisse ouverte · Calculer un effectif théorique.** Il y a 33 pertes sur 400 pièces. Appliquez ce taux aux 194 pièces de la compagnie 2. Gardez le résultat exact, même s’il n’est pas entier. Comparez-le aux 25 pertes observées.
 - **Camions · Vérifier les totaux.** Additionnez la colonne « Perdu » dans chaque tableau. Les deux sommes doivent coïncider. Faites deux analyses distinctes en conservant le même effectif total pour chacune.
-- **Panneaux des compagnies · Assembler la statistique.** Pour chaque case, calculez (observé − attendu)² / attendu. Additionnez ces contributions, y compris celles de la colonne « Non perdu ». Comparez chaque somme à la valeur critique à 5 % pour les degrés de liberté du tableau.
+- **Panneaux des compagnies · Assembler la statistique.** Pour chaque case, calculez (observé − attendu)² / attendu. Additionnez ces contributions, y compris celles de la colonne « Non perdu ». Comparez chaque somme à la valeur critique au seuil du dossier (5 % ou 1 %) pour les degrés de liberté du tableau.
 
 **Bascule du scénario.** Le caporal donne une heure, le radio indique où vérifier l’affectation et la fiche de service relie ces deux informations. Le soupçon initial reste plausible, même après avoir correctement analysé le premier tableau. Le second oblige à chercher une autre explication.
 
@@ -219,7 +219,7 @@ Exemple après un achat de dix mesures. Le compteur et la jauge s’adaptent aus
 
 1. Sur les **20 premières mesures uniquement**, calculer la moyenne et l’écart-type corrigé s. L’intervalle bilatéral à 95 % est donné par la moyenne ± le quantile de Student d’ordre 0,975 à 19 degrés de liberté × s / √20. Saisir les deux bornes. Le quantile vaut environ 2,093, à conserver en pleine précision dans le calcul.
 2. Fixer la taille finale n. Tester H₀ « μ ≤ 12 cm » contre H₁ « μ > 12 cm ». Recalculer la moyenne et l’écart-type corrigé sur **les n mesures**. Saisir t = (moyenne − 12) / (s / √n) et la probabilité d’obtenir une valeur de Student au moins aussi grande en supposant μ = 12, avec n − 1 degrés de liberté.
-3. Choisir **« Refuser le lot »** si p < 0,05 et **« Accepter le lot »** sinon. Dans ce dernier cas, on manque de preuves d’un dépassement. La conformité reste incertaine.
+3. Choisir **« Refuser le lot »** si p < α et **« Accepter le lot »** sinon. Dans ce dernier cas, on manque de preuves d’un dépassement. La conformité reste incertaine.
 4. Répondre, même sans achat, à « Que permet un échantillon plus grand à seuil fixé ? ». La réponse attendue est **« Mieux détecter un dépassement réel »**. Les deux distracteurs sont « Augmenter le seuil de risque » et « Garantir une décision sans erreur ».
 
 **Deux précautions pour le corrigé.** La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %. Le test demandé est à 5 %. Par ailleurs, essayer plusieurs tailles jusqu’à obtenir un rejet change le risque d’erreur. Le rapport permet de revenir sur les tailles acquises après le verdict.
@@ -282,7 +282,15 @@ Les puissances affichées concernent uniquement les lots de moyenne 13 cm. Les d
 | 30 | 69 % | 76,8 % | 80,1 |
 | 40 | 80 % | 85,1 % | 81,1 |
 
-Entre 20 et 30 mesures, la p-valeur augmente dans environ **36,7 %** des séries. Le meilleur score possible reste à 20 mesures, tandis que le meilleur score moyen de ces trois stratégies revient à 40 mesures.
+Ce tableau vaut au seuil de 5 %. Au seuil de 1 %, sur les mêmes lots :
+
+| Mesures | Puissance affichée à 13 cm | Décisions en accord avec le lot | Score moyen de l’enquête |
+|---:|---:|---:|---:|
+| 20 | 25 % | 44,0 % | 64,4 |
+| 30 | 41 % | 55,5 % | 67,3 |
+| 40 | 55 % | 66,1 % | 69,6 |
+
+Entre 20 et 30 mesures, la p-valeur augmente dans environ **36,7 %** des séries, quel que soit le seuil. Le meilleur score possible reste à 20 mesures, tandis que le meilleur score moyen de ces trois stratégies revient à 40 mesures, aux deux seuils. Un achat rapporte davantage à 1 % (environ +2,9 puis +2,3 points) qu’à 5 % (+3,2 puis +1,0). En revanche, le dossier 2 rapporte en moyenne une douzaine de points de moins à 1 %, car un lot défectueux est moins souvent refusé : le classement d’une classe mêle donc des élèves qui n’ont pas tous eu le même seuil.
 
 **Piste de réécriture.** Donner au fournisseur une réplique après le verdict et demander à l’élève de défendre sa décision avant de révéler la moyenne réelle. Veut-on montrer les scores moyens avant l’achat ou garder la comparaison pour ce débat ?
 
@@ -298,7 +306,7 @@ Entre 20 et 30 mesures, la p-valeur augmente dans environ **36,7 %** des séries
 
 > Le manuel prévoit autant d’alertes à toute heure. Un analyste soupçonne une interférence à heure fixe. Avez-vous assez de preuves pour la signaler ?
 >
-> Les 120 alertes sont-elles réparties comme le prévoit le manuel ? Examinez les six tranches au seuil de 5 % avant de conclure.
+> Les 120 alertes sont-elles réparties comme le prévoit le manuel ? Examinez les six tranches au seuil de α (5 % ou 1 %) avant de conclure.
 >
 > Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à **3 décimales**. Indiquez les degrés de liberté en nombres entiers.
 
@@ -319,7 +327,7 @@ Le journal donne les effectifs de 120 alertes sur une journée. Les six tranches
 Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les valeurs de chaque élève. La fiche de la parabole est un exemple indépendant.
 
 - **Le sergent · Éprouver le soupçon.** Votre maximum vaut 28. Si on répartissait les 120 alertes au hasard, obtiendrait-on forcément six nombres identiques ? Avant de désigner une tranche, examinez les six écarts au modèle.
-- **L’analyste · Décider avant de localiser.** Comparez la p-valeur globale à 0,05. Si elle est inférieure au seuil, cherchez la plus grande contribution. Sinon, que pouvez-vous légitimement signaler sur la seule foi d’un pic ?
+- **L’analyste · Décider avant de localiser.** Comparez la p-valeur globale à α (0,05 ou 0,01). Si elle est inférieure au seuil, cherchez la plus grande contribution. Sinon, que pouvez-vous légitimement signaler sur la seule foi d’un pic ?
 - **Bâtiment de veille · Compter les valeurs libres.** Masquez la dernière ligne et calculez 120 − (25 + 18 + 16 + 16 + 28). Si cette ligne est imposée par les autres, combien d’effectifs peuvent varier librement ?
 - **Console · Remplir la première ligne.** L’effectif attendu E vaut 120 ÷ 6. Pour la première tranche, écrivez (25 − E)² / E. Recommencez pour les cinq autres et additionnez les six contributions. Cherchez ensuite la probabilité à droite de cette somme.
 - **Parabole · Comparer un déficit et un excès.** Comparez (12 − 20)² / 20 et (28 − 20)² / 20. Que devient le signe de l’écart ? Dans votre propre journal, classez les contributions avant de proposer une tranche.
@@ -338,7 +346,7 @@ Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les vale
 
 1. Poser H₀ « chacune des six probabilités vaut 1/6 » contre H₁ « au moins une probabilité diffère de 1/6 ». Une seule variable catégorielle intervient ici. Dans le dossier 1, on croisait deux variables.
 2. Calculer E = 120 / 6 = 20 pour chaque tranche. Additionner les six contributions (O − 20)² / 20. Le total est imposé et aucun paramètre n’est estimé, d’où 6 − 1 = **5 degrés de liberté**. Saisir χ², les degrés de liberté et la p-valeur de queue droite.
-3. Si p < 0,05, choisir **« Rejeter la loi uniforme »** et signaler la tranche dont la contribution est maximale. Sinon, choisir **« Ne pas rejeter la loi uniforme »** et **« Rien à signaler »**.
+3. Si p < α, choisir **« Rejeter la loi uniforme »** et signaler la tranche dont la contribution est maximale. Sinon, choisir **« Ne pas rejeter la loi uniforme »** et **« Rien à signaler »**.
 4. Distinguer la conclusion globale de la localisation descriptive. Le test porte sur les six tranches ensemble. Le jeu invite ensuite à repérer la contribution dominante, sans effectuer de second test sur cette tranche.
 
 ### Deux journaux corrigés pour comparer les issues

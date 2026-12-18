@@ -7,7 +7,7 @@ import { cases, generate } from "../engine/cases/index.js";
 // Ce que le serveur envoie à l’interface pour un dossier ouvert.
 const view = (i, data, n) => ({
   ...cases[i].visible(data, n),
-  params: cases[i].publicParams,
+  params: cases[i].publicParams(data),
 });
 
 test("Chaque découverte d’enquête ouvre une piste sans donner la méthode ni le verdict", () => {
@@ -36,7 +36,7 @@ test("Les pistes utilisent les effectifs du joueur et la taille acquise", () => 
   assert.match(expected, /194 pièces/);
   assert.match(expected, /25 pertes observées/);
   for (const n of [20, 30, 40]) {
-    const record = { values: Array(n), params: cases[2].publicParams };
+    const record = { values: Array(n), params: cases[2].publicParams({ alpha: 0.05 }) };
     const display = hintFor(clues[2].display, record);
     assert(display.includes("sur 20 valeurs"));
     assert(display.includes("vos " + n + " mesures"));
@@ -47,7 +47,7 @@ test("Les pistes utilisent les effectifs du joueur et la taille acquise", () => 
     [25, 18, 16, 16, 28, 17],
     [18, 19, 11, 15, 21, 36],
   ]) {
-    const record = { counts, params: cases[3].publicParams };
+    const record = { counts, params: cases[3].publicParams({ alpha: 0.05 }) };
     assert(
       hintFor(clues[3].cabin, record).includes(
         counts.slice(0, 5).join(" + "),
@@ -76,5 +76,19 @@ test("La colonelle précise sa piste et réagit aux confusions de méthode", () 
     assert.match(c.method.hint, i === 2 ? /10 cm/ : /famille/);
     identify(c, i, ["", "χ² indépendance", "Student", "χ² adéquation"][i]);
     assert(c.method.solved && !c.method.hint);
+  }
+});
+
+test("Les pistes reprennent le seuil tiré pour le dossier", () => {
+  for (const [alpha, percent, decimal] of [
+    [0.05, "5 %", "0,05"],
+    [0.01, "1 %", "0,01"],
+  ]) {
+    const d1 = generate("seuil/1", alpha);
+    assert(
+      hintFor(clues[1].quarters, view(1, d1)).includes("critique à " + percent),
+    );
+    const d3 = generate("seuil/3", alpha);
+    assert(hintFor(clues[3].analyst, view(3, d3)).includes("à " + decimal + "."));
   }
 });

@@ -9,8 +9,10 @@ import {
 } from "../maths/statistique/vocabulaire.js";
 
 export const params = {
-  // Seuil de risque des tests, fixé par la colonelle et connu de l'élève.
-  alpha: 0.05,
+  // Seuils de risque possibles : chaque dossier d'un élève en reçoit un, tiré
+  // avec sa graine et connu de l'élève. Le premier est celui des dossiers
+  // enregistrés avant que le seuil varie.
+  alphas: [0.05, 0.01],
   alerts: 120,
   // Six tranches de quatre heures, équiprobables d'après le manuel.
   slots: 6,
@@ -26,8 +28,10 @@ export const params = {
   ordinaryP: 0.2,
   ordinaryPeak: 28,
 };
-const { alpha, alerts, slots } = params;
-export const publicParams = { alpha, alerts, slots };
+const { alerts, slots } = params;
+// Seuil de risque d'un dossier tiré.
+const alphaOf = (data) => data.alpha ?? params.alphas[0];
+export const publicParams = (data) => ({ alpha: alphaOf(data), alerts, slots });
 
 const expected = Array(slots).fill(alerts / slots);
 const fit = (counts) => goodnessOfFit(counts, expected);
@@ -52,7 +56,8 @@ export function generate(r) {
 }
 
 export function solve(data) {
-  const { p, x, df, peak } = fit(data.counts);
+  const { p, x, df, peak } = fit(data.counts),
+    alpha = alphaOf(data);
   return {
     numbers: { x, df, p },
     choices: {

@@ -14,9 +14,13 @@ test("Chaque dossier décrit son contenu mathématique avec la même interface",
     assert(d.bonusLabel && d.params, i + " · paramètres");
     assert(d.method.name && d.method.hint && d.method.next, i + " · méthode");
     assert.equal(typeof d.method.matches, "function", i + " · reconnaissance");
-    assert.equal(typeof d.params.alpha, "number", i + " · seuil");
-    assert.equal(d.publicParams.alpha, d.params.alpha, i + " · seuil public");
+    assert(d.params.alphas.length && d.params.alphas.every((a) => a > 0 && a < 1), i + " · seuils");
     const data = generate("contrat/" + i);
+    assert(d.params.alphas.includes(data.alpha), i + " · seuil tiré");
+    assert.equal(d.publicParams(data).alpha, data.alpha, i + " · seuil public");
+    // Un dossier enregistré avant que le seuil varie garde 5 %.
+    const { alpha, ...legacy } = data;
+    assert.equal(d.publicParams(legacy).alpha, 0.05, i + " · ancien dossier");
     const sol = d.solve(data, d.sampleSize?.(0));
     assert.deepEqual(
       Object.keys(d.fields).sort(),
@@ -39,7 +43,7 @@ test("L’interface ne reçoit aucun paramètre secret", () => {
   // journées anormales révéleraient la vérité cachée.
   const secrets = ["defectiveShare", "compliant", "anomalyChance"];
   for (const i of ids) {
-    const shown = cases[i].publicParams || {};
+    const shown = cases[i].publicParams(generate("secret/" + i));
     for (const key of secrets) assert(!(key in shown), i + " · " + key);
   }
 });

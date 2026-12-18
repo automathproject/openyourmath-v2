@@ -45,13 +45,19 @@ test("Lois de référence, 2 000 tirages de chaque enquête", () => {
     Math.abs(real / 2000 - 0.5) < 0.05 && Math.abs(bad / 2000 - 0.75) < 0.05,
   );
 });
-test("Monte-Carlo unilatéral, 50 000 lots par taille", () => {
+test("Monte-Carlo unilatéral, 50 000 lots par taille et par seuil", () => {
   const r = random("puissance");
-  // Les puissances affichées aux élèves sont celles du dossier ; 60 mesures
-  // ne servent qu’au contrôle.
-  for (const [n, target] of [
-    ...Object.entries(batch.power).map(([n, pc]) => [Number(n), pc / 100]),
-    [60, 0.92],
+  // Les puissances affichées aux élèves sont celles du dossier, pour chacun de
+  // ses seuils ; 60 mesures à 5 % ne servent qu’au contrôle.
+  for (const [alpha, n, target] of [
+    ...batch.alphas.flatMap((alpha) =>
+      Object.entries(batch.power[alpha]).map(([n, pc]) => [
+        alpha,
+        Number(n),
+        pc / 100,
+      ]),
+    ),
+    [0.05, 60, 0.92],
   ]) {
     let hits = 0;
     for (let i = 0; i < 50000; i++)
@@ -59,10 +65,10 @@ test("Monte-Carlo unilatéral, 50 000 lots par taille", () => {
         student(
           oneSampleT(Array.from({ length: n }, () => measure(r, 13)), 12).t,
           n - 1,
-        ) < 0.05
+        ) < alpha
       )
         hits++;
-    console.log(n, hits / 50000);
+    console.log(alpha, n, hits / 50000);
     assert(Math.abs(hits / 50000 - target) < 0.015);
   }
 });
@@ -200,7 +206,8 @@ test("Dossier 2 · série non monotone, confidentialité et réserve après chaq
     } = play(null, { action: "solo" });
     assert.deepEqual([rules.budget, rules.cost], [8, 4]);
     s.open.push(2);
-    const lot = generate("bareme/316/2");
+    // Série étudiée au seuil de 5 %.
+    const lot = generate("bareme/316/2", 0.05);
     s.players[0].cases[2].data = lot;
     const send = (action, args = {}) =>
       play(s, { action, i: 2, token, ...args }).response;

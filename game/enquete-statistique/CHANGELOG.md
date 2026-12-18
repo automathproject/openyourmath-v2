@@ -6,6 +6,17 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 ## Prochaine version, non déployée
 
+**Seuil de risque variable : 5 % ou 1 %.**
+
+- Chaque dossier de chaque élève reçoit son seuil α, tiré avec la même probabilité parmi 5 % et 1 % (`params.alphas` de chaque dossier). Le tirage utilise une graine dérivée : les données ne changent pas, sauf au dossier 1, dont le tirage exige que le premier tableau rejette l’indépendance au seuil choisi.
+- La consigne, les libellés « Décision au seuil de… », la jauge et le tableau de puissance du dossier 2, la correction et les pistes qui citaient 5 % ou 0,05 indiquent le seuil du dossier. Le message du téléphone de la colonelle invite à lire le seuil dans chaque consigne. Le lexique donne les fonctions du tableur avec α.
+- Dossier 2 : puissances à 1 % de 25, 41 et 55 % pour 20, 30 et 40 mesures (simulation de 200 000 lots), vérifiées par le test Monte-Carlo comme celles à 5 %. Acheter des mesures reste rentable aux deux seuils, mais le dossier rapporte en moyenne une douzaine de points de moins à 1 % (`node tests/bareme.js`).
+- Le dossier 3 garantissait déjà une p-valeur inférieure à 1 % ou supérieure à 20 % : sa décision ne dépend pas du seuil.
+- Le tableau de bord et l’export CSV indiquent le seuil de chaque dossier. Les dossiers déjà ouverts, sans seuil enregistré, restent à 5 %.
+- Les énoncés sur papier restent au seuil de 5 % ; `generate(graine, 0.05)` impose ce seuil pour reproduire leurs corrigés.
+
+**Retour arrière.** Une version antérieure corrigerait à 5 % un dossier tiré à 1 %, alors que l’élève a travaillé à 1 %. Avant un retour arrière, terminer ou clore les séances ouvertes avec cette version.
+
 **Nouveau nom : enquete-statistique.**
 
 - Le jeu passe de `/enquete/` à `/enquete-statistique/`, API comprise (`/enquete-statistique/api`). Le jeu redirige l’ancien préfixe avec un code 308, qui conserve la méthode : les liens déjà diffusés fonctionnent, et un onglet resté ouvert continue de poster sur `/enquete/api` sans erreur.
