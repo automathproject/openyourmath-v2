@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 3, question Q15 (groupe 2).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{8wD0}
+\titre{Enquête de la base : Interpréter un non-rejet}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{test du khi deux d'adéquation, loi uniforme}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Les alertes radar » de l'Enquête de la base. Les alertes d'une journée sont comptées dans six tranches de quatre heures, et l'on teste si elles suivent la loi uniforme prévue par le manuel.}
+
+\begin{question}
+\qtype{onlyone}
+Le test d'adéquation donne p = 0,45. Quelle conclusion est correcte ?
+\begin{answers}
+  \bad{Les alertes suivent une loi uniforme : c'est prouvé.}
+  \bad{Il y a 45 \% de chances que la loi soit uniforme.}
+  \good{Les données sont compatibles avec une loi uniforme. On ne la rejette pas, mais on ne l’a pas démontrée.}
+  \bad{Il y a forcément une interférence puisqu’une tranche dépasse les autres.}
+\end{answers}
+\begin{explanations}
+Ne pas rejeter $H_0$ signifie que les données ne fournissent pas de preuve suffisante contre elle. Un petit pic peut apparaître par hasard. Dans ce cas, on ne signale aucune tranche.
+\end{explanations}
+\end{question}
+}

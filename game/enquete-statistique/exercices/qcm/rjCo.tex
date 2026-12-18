@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 2, question Q9 (groupe 3).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{rjCo}
+\titre{Enquête de la base : Puissance d'un test}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{intervalle de confiance, test de Student, risques d'erreur, puissance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Dumont Armement » de l'Enquête de la base. Le contrat impose un écart moyen au centre de la cible inférieur ou égal à 12 cm ; on teste la moyenne d'un échantillon de mesures, d'écart-type inconnu, pour décider de refuser ou non le lot.}
+
+\begin{question}
+\qtype{onlyone}
+Que désigne la puissance du test dans le dossier Dumont Armement ?
+\begin{answers}
+  \bad{la probabilité de refuser un lot conforme.}
+  \bad{la probabilité d'accepter un lot non conforme.}
+  \good{la probabilité de refuser le lot quand il est réellement non conforme.}
+  \bad{la probabilité que la moyenne observée dépasse 12 cm.}
+\end{answers}
+\begin{explanations}
+La puissance vaut $1-\beta$. Pour une moyenne réelle donnée supérieure à 12 cm, elle mesure la probabilité de refuser le lot. Refuser à tort un lot conforme correspond au risque de première espèce.
+\end{explanations}
+\end{question}
+}

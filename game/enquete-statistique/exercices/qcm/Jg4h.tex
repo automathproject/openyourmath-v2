@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 2, question Q6 (groupe 1).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{Jg4h}
+\titre{Enquête de la base : Interpréter un intervalle de confiance}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{intervalle de confiance, test de Student, risques d'erreur, puissance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Dumont Armement » de l'Enquête de la base. Le contrat impose un écart moyen au centre de la cible inférieur ou égal à 12 cm ; on teste la moyenne d'un échantillon de mesures, d'écart-type inconnu, pour décider de refuser ou non le lot.}
+
+\begin{question}
+\qtype{onlyone}
+Sur un échantillon de 20 mesures, l’intervalle de confiance à 95 \% est [11,2 cm ; 13,8 cm]. Quelle phrase est correcte ?
+\begin{answers}
+  \bad{95 \% des mesures du lot sont comprises entre 11,2 et 13,8 cm.}
+  \good{La méthode employée donne, dans 95 \% des échantillons, un intervalle qui contient la vraie moyenne du lot.}
+  \bad{Le lot est conforme, puisque 12 cm est dans l'intervalle.}
+  \bad{L'écart moyen de l'échantillon a 95 \% de chances d'être dans l'intervalle.}
+\end{answers}
+\begin{explanations}
+Sur de nombreux échantillons, environ 95 \% des intervalles construits ainsi contiennent la vraie moyenne. L’intervalle porte sur la moyenne du lot. Il est centré sur la moyenne observée. La présence de 12 cm dans cet intervalle ne prouve pas la conformité du lot.
+\end{explanations}
+\end{question}
+}

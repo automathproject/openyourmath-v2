@@ -6,7 +6,7 @@
 
 | Jeu | Pour les élèves | Pour préparer le cours | Pour faire évoluer le jeu |
 |---|---|---|---|
-| L’Enquête de la base | [Trois exercices sans solutions](enquete-statistique/pedagogie/enonces.md) | [Corrigés mathématiques](enquete-statistique/pedagogie/corriges.md) | [Scénario, points et QCM](enquete-statistique/conception/scenario-et-bareme.md) · [Exploitation technique](enquete-statistique/README.md) · [Historique des versions](enquete-statistique/CHANGELOG.md) |
+| L’Enquête de la base | [Trois exercices au format openyourmath](enquete-statistique/exercices/README.md#imprimer-une-feuille), à imprimer sans solutions | [Corrigés raisonnés et vérifiés](enquete-statistique/exercices/README.md) | [Scénario, points et QCM](enquete-statistique/conception/scenario-et-bareme.md) · [Exploitation technique](enquete-statistique/README.md) · [Historique des versions](enquete-statistique/CHANGELOG.md) |
 
 ## Organisation du domaine
 
@@ -56,15 +56,16 @@ Sur le VPS, dans `~/jeu-catalogue` contenant `deploy/compose.yaml` et `deploy/re
 
 ## Documents pédagogiques d’un jeu
 
-Créer un répertoire `pedagogie/` dans le dossier du jeu. Les trois documents suivants se lisent indépendamment de l’interface. Pour une classe, distribuer uniquement le fichier des énoncés. Un dépôt consultable par les élèves ne garantit pas la confidentialité du corrigé.
+Créer dans le dossier du jeu un répertoire `pedagogie/` pour la fiche et un répertoire `exercices/` pour les énigmes. Ces documents se lisent indépendamment de l’interface. Pour une classe, imprimer les exercices sans solutions. Un dépôt consultable par les élèves ne garantit pas la confidentialité du corrigé.
 
 | Fichier | Question à laquelle il répond | Contenu à maintenir |
 |---|---|---|
 | `pedagogie/README.md` | Le jeu convient-il à ma classe ? | Situation, prérequis, objectifs distincts des prérequis, matériel, modalités, déroulement, barème synthétique et liens. |
-| `pedagogie/enonces.md` | Que demande-t-on à l’élève ? | Consigne autonome, données avec unités, hypothèses de modélisation, questions numérotées et rendu attendu. Préserver les choix de méthode qui font partie du jeu. |
-| `pedagogie/corriges.md` | Qu’est-ce qui justifie la réponse ? | Même numérotation, raisonnement, formules, conditions de validité, application numérique, décision en contexte, limites et erreurs fréquentes. |
+| `exercices/dossiers/<uuid>.tex` | Que demande-t-on à l’élève, et qu’est-ce qui justifie la réponse ? | Une énigme par fichier, au format des exercices d’openyourmath. `\texte` porte la consigne autonome, les données avec unités et les hypothèses de modélisation. Chaque question a son `\indication` et son `\reponse`. La réponse donne tout le raisonnement : reconnaissance de la méthode, conditions de validité, calculs intermédiaires, application numérique, décision en contexte, limites, erreurs fréquentes et ce que vérifie le jeu. Préserver les choix de méthode qui font partie du jeu. |
+| `exercices/qcm/<uuid>.tex` | Quelles questions de révision ? | Les QCM au format `content/qcm` d’openyourmath, exportés depuis la banque du jeu. |
+| `tests/exercices.test.js` | Le corrigé est-il juste ? | Un test qui relit les données des `.tex`, recalcule chaque résultat sans le moteur du jeu, et exige l’accord entre ce recalcul, le moteur et les nombres écrits dans les corrigés. |
 
-Pour un jeu long, on peut scinder les deux recueils en fichiers par mission et conserver leur sommaire dans la fiche pédagogique. Garder les dialogues, variantes, QCM et règles de points détaillées dans le répertoire `conception/` du jeu, relié à cette fiche. Pour l’enquête, il contient le cahier des charges, le scénario et barème, et la banque de QCM d’origine. Réserver le `README.md` à la racine du jeu à l’installation, aux tests et au déploiement.
+Le format openyourmath permet de publier les énigmes sur le site, de les ajouter à une liste et de les imprimer avec ou sans solutions. Tirer les identifiants dans l’espace commun aux exercices et aux qcm d’openyourmath et d’exobase. Garder les dialogues, variantes, QCM et règles de points détaillées dans le répertoire `conception/` du jeu, relié à cette fiche. Pour l’enquête, il contient le cahier des charges, le scénario et barème, et la banque de QCM d’origine. Réserver le `README.md` à la racine du jeu à l’installation, aux tests et au déploiement.
 
 ## Trame d’un exercice
 
@@ -74,4 +75,4 @@ Pour un jeu long, on peut scinder les deux recueils en fichiers par mission et c
 | **Données.** Quelles informations sont disponibles à cette étape ? | **Calcul.** Quelle méthode convient, comment l’appliquer et quels résultats obtient-on ? |
 | **Justification.** Que doit contenir la réponse finale ? | **Interprétation.** Que peut-on affirmer, que reste-t-il à vérifier et quelle confusion faut-il éviter ? |
 
-Lorsque les données sont générées, retenir un exemple reproductible pour chaque issue intéressante. Conserver les identifiants de tirage dans la documentation enseignante. Après une évolution, rejouer ces exemples, recalculer les résultats et vérifier les liens entre fiche, énoncés, corrigés et barème.
+Lorsque les données sont générées, retenir un exemple reproductible pour chaque issue intéressante. Conserver les identifiants de tirage dans la documentation enseignante. Après une évolution, le test des exercices rejoue ces exemples et recalcule les résultats ; vérifier aussi les liens entre fiche, exercices et barème.

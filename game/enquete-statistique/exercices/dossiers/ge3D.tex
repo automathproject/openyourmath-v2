@@ -1,0 +1,94 @@
+% L'Enquête de la base (jeu.openyourmath.org), dossier 3, version à données fixes.
+% Données : tirages scenario/0/3 (journal A) et scenario/10/3 (journal B) du jeu, au
+% seuil de 5 %. Chaque valeur de ce corrigé est recalculée sans le moteur du jeu par
+% tests/corriges.test.js.
+\uuid{ge3D}
+\titre{Enquête de la base 3 : les alertes radar}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{test du khi deux d'adéquation, loi uniforme, contributions, tableur}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format et compléments du corrigé ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{Le manuel prévoit qu'une alerte a la même probabilité de survenir dans chacune des six tranches de quatre heures. L'analyste signale un pic et souhaite lancer une inspection. Le radar a fonctionné sans interruption.
+
+Vous disposez de deux journaux de journées différentes, à \textbf{traiter séparément}. Chacun contient 120 alertes. On suppose que les horaires des alertes d'une même journée sont indépendants et suivent la même loi.
+
+\begin{center}
+\begin{tabular}{|l|r|r|}
+\hline
+Tranche & Journal A & Journal B \\
+\hline
+0 h -- 4 h & 25 & 18 \\
+4 h -- 8 h & 18 & 19 \\
+8 h -- 12 h & 16 & 11 \\
+12 h -- 16 h & 16 & 15 \\
+16 h -- 20 h & 28 & 21 \\
+20 h -- 24 h & 17 & 36 \\
+\hline
+\end{tabular}
+\end{center}
+
+On travaille au seuil de $5\%$. Conserver toute la précision des calculs intermédiaires et donner les résultats finaux à trois décimales ; les degrés de liberté sont entiers.}
+\begin{enumerate}
+\item \question{Quelle est la variable observée pour chaque alerte ? Traduire le modèle du manuel en probabilités et formuler les deux hypothèses à examiner.}
+\indication{Une alerte occupe une tranche horaire. Avez-vous une deuxième caractéristique pour la classer, ou seulement une répartition prévue par le manuel ?}
+\reponse{La variable observée est la tranche horaire de l'alerte, qualitative à six modalités. Le manuel fixe sa loi : $p_1=\dots=p_6=\frac16$. On teste $H_0$ « chacune des six probabilités vaut $1/6$ » contre $H_1$ « au moins une probabilité diffère de $1/6$ », séparément pour chaque journal.}
+\item \question{Choisir une méthode et la justifier. Déterminer les effectifs attendus, vérifier les conditions d'application et expliquer le nombre de degrés de liberté.}
+\indication{Masquez la dernière ligne d'un journal et calculez $120-(25+18+16+16+28)$. Si cette ligne est imposée par les autres, combien d'effectifs peuvent varier librement ?}
+\reponse{\textbf{Reconnaître la méthode.} Une seule variable qualitative est observée et ses probabilités sont fixées avant le relevé par un modèle extérieur, le manuel : on compare une distribution observée à une loi donnée, ce qui relève du \textbf{test du khi deux d'adéquation} (ou d'ajustement) à la loi uniforme. Le test d'indépendance du dossier 1 croisait deux variables ; ici, il n'y en a qu'une.
+
+Chaque effectif attendu vaut $120/6=20\geq5$, ce qui permet l'approximation par la loi du khi deux. Le total de 120 impose une contrainte : connaissant cinq effectifs, on en déduit le sixième. Aucun paramètre n'est estimé sur les données. Il reste donc $6-1=5$ degrés de liberté.}
+\item \question{Pour chaque journal, calculer la contribution de chaque tranche, la statistique globale et la $p$-valeur. Donner la décision au seuil de $5\%$.}
+\indication{Pour la première tranche, écrivez $(25-20)^2/20$. Recommencez pour les cinq autres, additionnez les six contributions, puis cherchez la probabilité à droite de cette somme.}
+\reponse{\[
+C_i=\frac{\left(O_i-20\right)^2}{20},\qquad X^2=\sum_{i=1}^6C_i,\qquad p=\mathbb P\left(\chi^2_5\geq X^2_{\mathrm{obs}}\right).
+\]
+
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+Tranche & Journal A & contribution & Journal B & contribution \\
+\hline
+0 h -- 4 h & 25 & $1{,}250$ & 18 & $0{,}200$ \\
+4 h -- 8 h & 18 & $0{,}200$ & 19 & $0{,}050$ \\
+8 h -- 12 h & 16 & $0{,}800$ & 11 & $4{,}050$ \\
+12 h -- 16 h & 16 & $0{,}800$ & 15 & $1{,}250$ \\
+16 h -- 20 h & 28 & $3{,}200$ & 21 & $0{,}050$ \\
+20 h -- 24 h & 17 & $0{,}450$ & 36 & $12{,}800$ \\
+\hline
+Total & 120 & $6{,}700$ & 120 & $18{,}400$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|r|l|}
+\hline
+Journal & $X^2$ & ddl & $p$-valeur & critique à $5\%$ & critique à $1\%$ & Décision \\
+\hline
+A & $6{,}700$ & 5 & $0{,}244$ & $11{,}070$ & $15{,}086$ & ne pas rejeter \\
+B & $18{,}400$ & 5 & $0{,}002$ & $11{,}070$ & $15{,}086$ & rejeter \\
+\hline
+\end{tabular}
+\end{center}
+
+Pour le journal A, on ne rejette pas le modèle uniforme ; pour le journal B, on le rejette. Les deux décisions sont les mêmes au seuil de $1\%$. Le carré rend toute contribution positive : le déficit du journal B entre 8 h et 12 h contribue pour $(11-20)^2/20=4{,}050$.
+
+\textbf{Au tableur.} Contribution : \texttt{=(O-20)\^{}2/20} ; $p$-valeur : \texttt{=LOI.KHIDEUX.DROITE(X2;5)} (CHISQ.DIST.RT) ; valeur critique : \texttt{=LOI.KHIDEUX.INVERSE.DROITE(0,05;5)} (CHISQ.INV.RT).}
+\item \question{Si les données justifient un signalement, indiquer la tranche à examiner en priorité et expliquer ce choix. Sinon, dire ce que l'on peut conclure sur le modèle du manuel. Que prouvent les données au sujet d'une éventuelle interférence ?}
+\indication{Comparez la $p$-valeur globale au seuil. Si elle est inférieure, cherchez la plus grande contribution. Sinon, que pouvez-vous légitimement signaler sur la seule foi d'un pic ?}
+\reponse{\textbf{Journal A : rien à signaler.} Les 28 alertes de 16 h à 20 h attirent l'attention, mais la répartition reste compatible avec le manuel. Ne pas rejeter $H_0$ ne prouve pas que les six probabilités sont exactement égales : un maximum de cette taille apparaît souvent par hasard.
+
+\textbf{Journal B : examiner en priorité la tranche de 20 h à 24 h.} On y observe 36 alertes pour 20 attendues ; sa contribution de $12{,}800$ sur $18{,}400$ est de loin la plus élevée. L'origine de cet écart reste à établir.
+
+Le test porte sur l'ensemble de la répartition. Repérer ensuite la plus forte contribution est une étape descriptive : ce n'est ni un second test au seuil de $5\%$ sur une tranche choisie après observation, ni une preuve d'interférence.
+
+\textbf{Dans le jeu.} Les données varient selon l'élève et le seuil de ce dossier est tiré entre $5\%$ et $1\%$. Le jeu choisit à parts égales une journée ordinaire (tranches équiprobables, journal conservé seulement si $p>0{,}20$ avec un maximum d'au moins 28 alertes) ou une interférence (chaque alerte tombe dans une tranche désignée avec probabilité $0{,}2$, sinon au hasard ; journal conservé si $p<0{,}01$, si la tranche désignée compte au moins 36 alertes et porte la plus forte contribution). La décision attendue ne dépend donc pas du seuil. La statistique est acceptée à $0{,}05$ près, la $p$-valeur à $0{,}01$ près et les degrés de liberté doivent être exacts. En cas de rejet, le signalement attendu est la tranche de plus forte contribution ; sinon, « Rien à signaler ».}
+\end{enumerate}
+}

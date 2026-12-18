@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 1, question Q2 (groupe 2).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{3AzR}
+\titre{Enquête de la base : Ce que prouve un rejet d'indépendance}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{test du khi deux d'indépendance, tableau de contingence}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Les pertes de matériel » de l'Enquête de la base. Deux registres classent les mêmes 400 pièces selon leur compagnie, puis selon leur créneau de garde, et selon qu'elles ont été perdues ou retrouvées ; un test du khi deux d'indépendance est mené sur chaque registre.}
+
+\begin{question}
+\qtype{onlyone}
+Le test du tableau compagnie $\times$ pertes rejette l'indépendance. Que pouvez-vous affirmer ?
+\begin{answers}
+  \bad{La deuxième compagnie est responsable des pertes.}
+  \good{Il existe un lien statistique entre la compagnie et les pertes, mais le test ne dit pas d'où il vient.}
+  \bad{Les pertes et la compagnie sont indépendantes.}
+  \bad{Le test s'est trompé, puisque la vraie cause est l'horaire.}
+\end{answers}
+\begin{explanations}
+Le khi deux détecte une dépendance, sans en établir la cause. Dans cette simulation, la deuxième compagnie assure davantage de gardes aux heures où les pertes sont fréquentes. Le lien existe bien dans les données.
+\end{explanations}
+\end{question}
+}

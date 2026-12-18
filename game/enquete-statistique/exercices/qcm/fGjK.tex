@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 1, question Q5 (groupe 5).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{fGjK}
+\titre{Enquête de la base : Tenir compte d'un facteur de confusion}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{test du khi deux d'indépendance, tableau de contingence}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Les pertes de matériel » de l'Enquête de la base. Deux registres classent les mêmes 400 pièces selon leur compagnie, puis selon leur créneau de garde, et selon qu'elles ont été perdues ou retrouvées ; un test du khi deux d'indépendance est mené sur chaque registre.}
+
+\begin{question}
+\qtype{onlyone}
+Comment étudier le lien entre compagnie et pertes en tenant compte des horaires ?
+\begin{answers}
+  \bad{Refaire le test compagnie $\times$ pertes avec un seuil de 1 \%.}
+  \good{Comparer les compagnies à créneau horaire égal, par exemple uniquement sur le créneau 2 h -- 4 h.}
+  \bad{Doubler le nombre d'exercices observés.}
+  \bad{Interroger le sergent.}
+\end{answers}
+\begin{explanations}
+À créneau égal, on compare les compagnies dans les mêmes conditions. Si les taux deviennent semblables dans chaque créneau, l’horaire est une explication plausible du lien initial.
+\end{explanations}
+\end{question}
+}

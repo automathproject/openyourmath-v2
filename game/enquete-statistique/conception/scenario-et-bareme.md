@@ -2,7 +2,7 @@
 
 **Document de travail enseignant · 18 décembre 2026 · Contient les solutions**
 
-Pour une séance sans interface, utiliser les [énoncés à distribuer](../pedagogie/enonces.md) et les [corrigés mathématiques](../pedagogie/corriges.md). La [fiche pédagogique](../pedagogie/README.md) regroupe les prérequis, les objectifs et les modalités de classe.
+Pour une séance sans interface, utiliser les [exercices au format openyourmath](../exercices/README.md), qui portent aussi les corrigés raisonnés. La [fiche pédagogique](../pedagogie/README.md) regroupe les prérequis, les objectifs et les modalités de classe.
 
 Ce document rassemble les trois enquêtes jouables, les répliques, les règles de calcul et les examens. Pour retravailler une mission, lire d’abord le texte reçu par l’élève et ses indices, puis confronter le verdict que l’on souhaite provoquer à celui que le barème récompense. Les exemples proviennent du générateur du jeu. Les pistes de réécriture sont des propositions. Modifier ce fichier ne change aucune partie.
 
@@ -425,10 +425,10 @@ Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les vale
 
 - [ ] La mission laisse-t-elle la méthode à identifier ? L’indice aide-t-il à raisonner sans livrer la réponse ?
 - [ ] Peut-on retrouver le raisonnement attendu à partir des seules informations accessibles à l’élève ?
-- [ ] Les exemples corrigés, les décisions et les points sont-ils encore cohérents pour chaque branche ?
+- [ ] Les exemples corrigés, les décisions et les points sont-ils encore cohérents pour chaque branche ? `npm test` recalcule les corrigés des [exercices](../exercices/README.md) et les compare au moteur.
 - [ ] Pour le dossier 2, a-t-on comparé les trois tailles, les deux qualités réelles et le coût d’une reprise ?
 - [ ] Le nouveau maximum permet-il d’atteindre les grades prévus ? Avec le barème actuel, 258 points d’enquête et quatre bonnes réponses suffisent pour atteindre le grade de colonel.
-- [ ] Les cinq groupes de chaque examen contiennent-ils chacun au moins une question ? Chaque explication reste-t-elle juste après mélange des réponses ?
+- [ ] Les cinq groupes de chaque examen contiennent-ils chacun au moins une question ? Chaque explication reste-t-elle juste après mélange des réponses ? Après une modification de la banque, relancer `node tools/exporter-qcm.js`.
 
 ### Où retrouver les textes et les règles
 

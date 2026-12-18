@@ -1,0 +1,143 @@
+% L'Enquête de la base (jeu.openyourmath.org), dossier 2, version à données fixes.
+% Données : tirage bareme/740678/2 du jeu, au seuil de 5 %. Chaque valeur de ce
+% corrigé est recalculée sans le moteur du jeu par tests/corriges.test.js.
+\uuid{jmUz}
+\titre{Enquête de la base 2 : le lot de Dumont Armement}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{intervalle de confiance de Student, test de Student unilatéral, risques d'erreur, puissance, tableur}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format et compléments du corrigé ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{À 100 m, le contrat impose un écart moyen au centre de la cible \textbf{inférieur ou égal à 12 cm}. La colonelle peut refuser le lot si les mesures apportent suffisamment de preuves d'un dépassement. On modélise les écarts par des observations indépendantes de même loi normale, d'espérance $\mu$ et d'écart-type $\sigma$ inconnus.
+
+Les vingt premières mesures, en centimètres, sont disponibles gratuitement :
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Tirs 1 à 10 & 13,27 ; 11,40 ; 14,09 ; 13,43 ; 11,11 ; 13,14 ; 9,17 ; 15,29 ; 10,75 ; 11,86 \\
+Tirs 11 à 20 & 16,23 ; 8,06 ; 11,31 ; 10,74 ; 11,74 ; 15,13 ; 14,80 ; 12,46 ; 15,14 ; 14,51 \\
+\hline
+\end{tabular}
+\end{center}
+
+On travaille au seuil de $5\%$. Conserver toute la précision des calculs intermédiaires et donner les résultats finaux à trois décimales.}
+\begin{enumerate}
+\item \question{Quel paramètre le contrat vise-t-il ? Proposer un estimateur de ce paramètre, calculer son estimation et l'écart-type corrigé des vingt mesures. Pourquoi utilise-t-on le diviseur $n-1$ pour estimer la variance ?}
+\indication{Supposez que deux mesures valent 10 et 14 cm : quelle est leur moyenne ? Relisez la clause du contrat et demandez-vous quelle grandeur le fournisseur garantit.}
+\reponse{Le contrat porte sur la \textbf{moyenne} $\mu$ des écarts de l'ensemble des tirs du lot, pas sur chaque tir : une mesure isolée au-dessus de 12 cm ne prouve rien. On estime $\mu$ par la moyenne empirique $\overline X_n=\frac1n\sum_{i=1}^nX_i$. Pour des observations indépendantes de même loi,
+\[
+\mathbb E\left(\overline X_n\right)=\mu,\qquad \operatorname{Var}\left(\overline X_n\right)=\frac{\sigma^2}{n}.
+\]
+L'estimateur est sans biais et sa variance décroît avec $n$.
+
+Pour estimer $\sigma^2$, on remplace $\mu$ par la moyenne observée. Comme
+\[
+\sum_{i=1}^n\left(X_i-\overline X_n\right)^2=\sum_{i=1}^n\left(X_i-\mu\right)^2-n\left(\overline X_n-\mu\right)^2,
+\]
+l'espérance du membre de gauche vaut $n\sigma^2-\sigma^2=(n-1)\sigma^2$. Le diviseur $n-1$ rend donc l'estimateur de la variance sans biais ; cette propriété ne passe pas à sa racine carrée.
+
+Sur les 20 premiers tirs, la somme vaut $253{,}63$ et la somme des carrés des écarts à la moyenne vaut $91{,}159855$. D'où
+\[
+\bar x_{20}=\frac{253{,}63}{20}=12{,}6815,\qquad s_{20}=\sqrt{\frac{91{,}159855}{19}}\simeq2{,}190\ \mathrm{cm}.
+\]
+La moyenne à trois décimales vaut $12{,}682$ cm. L'erreur-type estimée $s_{20}/\sqrt{20}$ vaut environ $0{,}490$ cm : l'écart-type décrit la dispersion des tirs, l'erreur-type la précision de la moyenne.
+
+\textbf{Au tableur.} \texttt{=MOYENNE(plage)} et \texttt{=ECARTYPE.STANDARD(plage)} (STDEV.S), qui divise par $n-1$.}
+\item \question{À partir de ces vingt premières mesures uniquement, construire un intervalle de confiance bilatéral à $95\%$ pour la moyenne. Que signifie le niveau de confiance de $95\%$ ?}
+\indication{La marge vaut le quantile d'ordre $0{,}975$ de la loi de Student à $19$ degrés de liberté multiplié par $s/\sqrt{20}$. Partagez les $5\%$ restants entre les deux extrémités.}
+\reponse{Dans le modèle normal à variance inconnue, $\dfrac{\overline X_n-\mu}{S_n/\sqrt n}$ suit la loi de Student à $n-1$ degrés de liberté. En laissant $2{,}5\%$ dans chaque queue,
+\[
+I_{20}=\left[\bar x_{20}-t_{0{,}975\,;\,19}\frac{s_{20}}{\sqrt{20}}\ ;\ \bar x_{20}+t_{0{,}975\,;\,19}\frac{s_{20}}{\sqrt{20}}\right].
+\]
+Avec $t_{0{,}975\,;\,19}\simeq2{,}093024$, la marge vaut environ $1{,}025$ cm et l'intervalle va \textbf{de $11{,}656$ cm à $13{,}707$ cm}.
+
+Sur des échantillons répétés de même taille, environ $95\%$ des intervalles construits ainsi contiendraient la vraie moyenne. Une fois les données observées, les bornes et $\mu$ sont fixes : le niveau de $95\%$ qualifie la méthode, pas cet intervalle particulier.
+
+\textbf{Au tableur.} \texttt{=LOI.STUDENT.INVERSE.BILATERALE(0,05;19)} (T.INV.2T) donne $t_{0{,}975\,;\,19}$.}
+\item \question{Formuler les hypothèses qui traduisent la clause de refus et indiquer de quel côté une valeur extrême de la statistique conduirait à refuser le lot. Vous disposez de 8 points de réserve et chaque bloc de dix mesures supplémentaires coûte 4 points : choisir la taille finale $n$ (20, 30 ou 40) \emph{avant} de calculer la $p$-valeur.}
+\indication{Écrivez $H_0$ avec toutes les moyennes conformes, égalité comprise. Un écart moyen de 10 cm justifierait-il un refus ? Et de 14 cm ? Pour le calcul, placez-vous à la limite de 12 cm.}
+\reponse{\textbf{Reconnaître la méthode.} On dispose d'un seul échantillon d'une variable quantitative, comparé à une valeur fixée par le contrat, avec un écart-type inconnu estimé sur les mesures : c'est le \textbf{test de Student à un échantillon}. Seul un dépassement justifie un refus : le test est \textbf{unilatéral à droite}. Un test bilatéral ou à gauche répondrait à une autre question.
+
+\textbf{Hypothèses.} $H_0:\mu\leq12$ contre $H_1:\mu>12$. Seules les grandes valeurs de
+\[
+T=\frac{\overline X_n-12}{S_n/\sqrt n}
+\]
+conduisent au refus. Pour une taille fixée, la probabilité de refuser à tort sous $H_0$ est maximale à la frontière $\mu=12$ : c'est là que l'on calcule la $p$-valeur, et sous $\mu=12$, $T$ suit la loi de Student à $n-1$ degrés de liberté.
+
+\textbf{Choisir la taille.} La réserve restante vaut 8, 4 ou 0 point pour 20, 30 ou 40 mesures. Plus de mesures augmentent la puissance, c'est-à-dire la probabilité de refuser un lot dont la moyenne vaut 13 cm : environ $53\%$, $69\%$ et $80\%$ (question 5). Le choix doit précéder le calcul de la $p$-valeur : poursuivre seulement quand le résultat déplaît modifie le risque global du test. Pour illustrer un plan à taille fixe en classe, on peut attribuer 20, 30 ou 40 mesures aux groupes avant de distribuer les données, puis discuter le choix adaptatif que permet le jeu.}
+\item \question{Mesures complémentaires : tirs 21 à 30 (pour $n=30$ ou $40$) : 11,04 ; 11,20 ; 14,06 ; 12,11 ; 13,91 ; 7,47 ; 11,34 ; 14,54 ; 14,08 ; 10,04 ; tirs 31 à 40 (pour $n=40$) : 13,67 ; 11,36 ; 14,64 ; 13,52 ; 14,93 ; 17,22 ; 16,88 ; 13,30 ; 11,29 ; 15,52. Sur l'ensemble des $n$ mesures retenues, calculer la statistique, ses degrés de liberté et la $p$-valeur. Recommandez-vous d'accepter ou de refuser le lot ? Expliquer pourquoi l'intervalle de la question 2 ne règle pas à lui seul cette question.}
+\indication{Gardez les bornes calculées sur 20 valeurs. Une fois la taille fixée, recalculez la moyenne et l'écart-type corrigé sur vos $n$ mesures, puis $(\bar x_n-12)/(s_n/\sqrt n)$. Cherchez la probabilité à droite avec $n-1$ degrés de liberté.}
+\reponse{Pour les $n$ premières mesures,
+\[
+t_{\mathrm{obs}}=\frac{\bar x_n-12}{s_n/\sqrt n},\qquad p=\mathbb P\left(T_{n-1}\geq t_{\mathrm{obs}}\right),
+\]
+et l'on refuse le lot si $p<0{,}05$, ce qui revient à $t_{\mathrm{obs}}>t_{0{,}95\,;\,n-1}$. Les trois lignes sont trois parcours possibles : une partie n'en valide qu'un.
+
+\begin{center}
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|r|l|}
+\hline
+$n$ & $\sum x_i$ & $\sum(x_i-\bar x)^2$ & $\bar x_n$ & $s_n$ & erreur-type & ddl & $t_{\mathrm{obs}}$ & $p$ & $t_{0{,}95\,;\,n-1}$ & Verdict \\
+\hline
+20 & $253{,}63$ & $91{,}160$ & $12{,}682$ & $2{,}190$ & $0{,}490$ & 19 & $1{,}391$ & $0{,}090$ & $1{,}729$ & accepter \\
+30 & $373{,}42$ & $139{,}487$ & $12{,}447$ & $2{,}193$ & $0{,}400$ & 29 & $1{,}117$ & $0{,}137$ & $1{,}699$ & accepter \\
+40 & $515{,}75$ & $200{,}249$ & $12{,}894$ & $2{,}266$ & $0{,}358$ & 39 & $2{,}495$ & $0{,}008$ & $1{,}685$ & refuser \\
+\hline
+\end{tabular}
+\end{center}
+
+Avec 20 ou 30 mesures, on manque de preuves d'un dépassement : on accepte le lot selon la règle du contrat, sans pouvoir certifier sa conformité. Avec 40 mesures, le dépassement est significatif et l'on recommande le refus.
+
+L'intervalle bilatéral à $95\%$ utilise le quantile d'ordre $0{,}975$ : sa borne inférieure correspond à un test unilatéral à $2{,}5\%$, alors que le test demandé est à $5\%$ et utilise le quantile d'ordre $0{,}95$. De plus, l'intervalle porte sur les 20 premières mesures et le test sur les $n$ retenues.
+
+\textbf{Au tableur.} $p$-valeur : \texttt{=LOI.STUDENT.DROITE(t;n-1)} (T.DIST.RT) ; valeur critique unilatérale : \texttt{=LOI.STUDENT.INVERSE.BILATERALE(0,10;n-1)} (T.INV.2T), car le quantile bilatéral à $10\%$ est le quantile unilatéral d'ordre $0{,}95$.}
+\item \question{Quel risque prend-on en refusant un lot conforme ? Et en acceptant un lot dont la moyenne dépasse 12 cm ? À seuil fixé, que gagne-t-on en augmentant la taille de l'échantillon ?}
+\indication{Sur 100 lots de moyenne 13 cm, on en refuserait à juste titre environ 69 avec 30 mesures, contre 80 avec 40. Cela garantit-il que dix mesures de plus feront baisser la $p$-valeur de votre lot ?}
+\reponse{\begin{itemize}
+\item \textbf{Première espèce} : refuser un lot conforme. À la frontière $\mu=12$, ce risque vaut $5\%$ pour le test à taille fixée.
+\item \textbf{Seconde espèce} : accepter un lot dont la moyenne dépasse 12 cm. Sa probabilité $\beta(\mu)$ dépend du dépassement réel.
+\item \textbf{Puissance} : $1-\beta(\mu)$, la probabilité de détecter le dépassement. À seuil et dispersion fixés, elle augmente avec $n$ : c'est ce qu'apporte un échantillon plus grand, sans jamais garantir une décision sans erreur.
+\end{itemize}
+
+\textbf{Calcul de la puissance.} Si $\mu=13$ et $\sigma=2{,}5$, écrivons $T=\dfrac{Z+\delta}{\sqrt{V/(n-1)}}$ avec $Z=\dfrac{\overline X_n-13}{\sigma/\sqrt n}$ de loi normale centrée réduite, $V=(n-1)S_n^2/\sigma^2$ de loi du khi deux à $n-1$ degrés de liberté, indépendante de $Z$, et $\delta=\dfrac{13-12}{2{,}5/\sqrt n}=\dfrac{\sqrt n}{2{,}5}$. Ainsi $T$ suit une loi de Student non centrale et, en conditionnant par $V$,
+\[
+\pi(n)=\mathbb P\left(T>t_{0{,}95\,;\,n-1}\right)=\int_0^{+\infty}\left(1-\Phi\left(t_{0{,}95\,;\,n-1}\sqrt{\frac{v}{n-1}}-\delta\right)\right)f_{n-1}(v)\,\mathrm dv,
+\]
+où $f_{n-1}$ est la densité de la loi du khi deux à $n-1$ degrés de liberté.
+
+\begin{center}
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+$n$ & $\delta$ & puissance à $5\%$ & approximation normale & puissance à $1\%$ \\
+\hline
+20 & $1{,}789$ & $53{,}2\%$ & $55{,}7\%$ & $25{,}4\%$ \\
+30 & $2{,}191$ & $69{,}0\%$ & $70{,}7\%$ & $40{,}6\%$ \\
+40 & $2{,}530$ & $80{,}0\%$ & $81{,}2\%$ & $54{,}6\%$ \\
+\hline
+\end{tabular}
+\end{center}
+
+L'approximation normale $1-\Phi(1{,}645-\delta)$ traite $\sigma$ comme connu et surestime un peu la puissance. Au seuil de $1\%$, la puissance chute fortement : c'est la contrepartie d'un risque de première espèce plus faible.}
+\item \question{Après le verdict, en classe : comparer les résultats obtenus pour les trois tailles. Une $p$-valeur peut-elle augmenter alors que l'on dispose de plus de mesures ? Proposer une explication à partir des moyennes observées.}
+\indication{Calculez la moyenne des tirs 21 à 30, puis celle des tirs 31 à 40, et comparez-les à 12 cm.}
+\reponse{Oui. Les tirs 21 à 30 ont une moyenne de $11{,}979$ cm : ils rapprochent la moyenne cumulée de 12 cm. Malgré la baisse de l'erreur-type, la statistique passe de $1{,}391$ à $1{,}117$ et la $p$-valeur augmente de $0{,}090$ à $0{,}137$. Les tirs 31 à 40 ont une moyenne de $14{,}233$ cm et l'indice d'un dépassement se renforce : $t_{\mathrm{obs}}=2{,}495$ et $p=0{,}008$.
+
+La puissance décrit la fréquence de détection sur des séries répétées ; elle ne prédit pas le sens dans lequel la $p$-valeur d'un lot donné va évoluer. Sur de nombreux lots, la $p$-valeur augmente entre 20 et 30 mesures dans environ $37\%$ des séries.
+
+Dans ce tirage, le lot a une moyenne réelle de 13 cm : les deux acceptations sont des erreurs de seconde espèce, même si elles respectent la règle du test.
+
+\textbf{Dans le jeu.} Les données varient selon l'élève et le seuil de ce dossier est toujours $5\%$. Le jeu tire une moyenne réelle de 11 cm (probabilité $0{,}25$) ou de 13 cm (probabilité $0{,}75$), génère d'emblée 40 valeurs selon la loi normale d'écart-type $2{,}5$, arrondies au centième (une valeur négative, de probabilité $10^{-7}$, serait retirée), et révèle la même série au fil des achats. Les deux bornes et la statistique sont acceptées à $0{,}05$ près et la $p$-valeur à $0{,}01$ près ; la décision attendue est « refuser » si la $p$-valeur non arrondie est inférieure à $0{,}05$. Pour la question « Que permet un échantillon plus grand à seuil fixé ? », la réponse attendue est « Mieux détecter un dépassement réel ».
+
+\textbf{Ce que rapporte un achat, en moyenne.} Une décision en accord avec la moyenne réelle rapporte 30 points et une décision contraire en coûte 30. Pour un élève qui applique correctement le test avec $n$ mesures fixé d'avance, la probabilité d'accord vaut
+\[
+a(n)=0{,}75\,\pi_{13}(n)+0{,}25\left(1-\pi_{11}(n)\right),
+\]
+où $\pi_{11}(n)$, probabilité de refuser un lot à 11 cm, est inférieure à $0{,}0004$. On obtient $a\simeq0{,}649$, $0{,}767$ et $0{,}850$, d'où un score moyen $40+20+r+60a-30$ (avec la réserve $r=8$, $4$ ou $0$) d'environ $76{,}9$, $80{,}0$ et $81{,}0$ points ; la simulation de 100\,000 lots de \texttt{tests/bareme.js} donne $76{,}9$, $80{,}1$ et $81{,}1$. La première tranche de mesures est rentable en moyenne, la seconde à peine.}
+\end{enumerate}
+}

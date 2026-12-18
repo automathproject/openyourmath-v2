@@ -6,6 +6,13 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 ## Prochaine version, non déployée
 
+**Énigmes au format des exercices d’openyourmath, corrigés vérifiables.** Ces changements ne concernent que la documentation : l’image du jeu ne change pas.
+
+- `exercices/dossiers/` contient les trois dossiers à données fixes, au format des exercices d’openyourmath : `\texte`, puis `\question`, `\indication` (les pistes du jeu) et `\reponse`. Ils remplacent `pedagogie/enonces.md` et `pedagogie/corriges.md`.
+- Les corrigés détaillent tout le raisonnement : reconnaissance de la méthode, chaque contribution et somme intermédiaire, valeurs critiques à 5 % et à 1 %, p-valeurs, formules de tableur et ce que vérifie le jeu. Au dossier 1, une explication chiffrée montre que les horaires suffisent à expliquer le registre des compagnies (25,2 pertes attendues, 25 observées). Au dossier 2 s’ajoutent le calcul exact de la puissance (loi de Student non centrale : 53,2, 69,0 et 80,0 %) et le score moyen d’un achat.
+- `exercices/qcm/` contient les 18 QCM au format `content/qcm`. Ils sont exportés depuis `engine/qcm.json` par `tools/exporter-qcm.js`.
+- `tests/exercices.test.js` relit les données des `.tex` et recalcule chaque résultat sans le moteur, par intégration numérique. Il exige l’accord entre ce recalcul, le moteur et les nombres des corrigés. Il vérifie aussi que les puissances affichées par le jeu sont les puissances exactes arrondies, et que l’export des QCM est à jour.
+
 **Seuil de risque variable aux dossiers 1 et 3 : 5 % ou 1 %.**
 
 - Aux dossiers 1 et 3, chaque élève reçoit son seuil α, tiré avec la même probabilité parmi 5 % et 1 % (`params.alphas`). Le tirage utilise une graine dérivée : les données ne changent pas, sauf au dossier 1, dont le tirage exige que le premier tableau rejette l’indépendance au seuil choisi. Le dossier 3 garantissait déjà une p-valeur inférieure à 1 % ou supérieure à 20 %. Dans les deux dossiers, le seuil ne change donc pas l’espérance de points.
@@ -81,7 +88,7 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 - La fiche du catalogue présente les trois domaines à maîtriser avant de jouer : tests statistiques, théorie des estimateurs et intervalles de confiance.
 - Le volet dépliant « Prérequis mathématiques » précise les connaissances attendues et les outils à prévoir, sans révéler les tests à identifier.
-- Le même jour, les fiches pédagogiques ont été ajoutées : [fiche](pedagogie/README.md), [énoncés](pedagogie/enonces.md) et [corrigés](pedagogie/corriges.md). Ce sont des documents, ils ne changent pas l’image.
+- Le même jour, les fiches pédagogiques ont été ajoutées : [fiche](pedagogie/README.md), énoncés et corrigés (remplacés depuis par les [exercices au format openyourmath](exercices/README.md)). Ce sont des documents, ils ne changent pas l’image.
 
 ## 2026.12.17-3, 17 décembre 2026
 

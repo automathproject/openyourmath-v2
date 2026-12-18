@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 2, question Q11 (groupe 2).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{bh9S}
+\titre{Enquête de la base : Abaisser le seuil de risque}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{intervalle de confiance, test de Student, risques d'erreur, puissance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Dumont Armement » de l'Enquête de la base. Le contrat impose un écart moyen au centre de la cible inférieur ou égal à 12 cm ; on teste la moyenne d'un échantillon de mesures, d'écart-type inconnu, pour décider de refuser ou non le lot.}
+
+\begin{question}
+\qtype{onlyone}
+La colonelle abaisse le seuil de 5 \% à 1 \% pour limiter les refus injustifiés. À taille d’échantillon, dispersion et moyenne réelle inchangées, quelle est la conséquence ?
+\begin{answers}
+  \good{Le risque d'accepter un mauvais lot augmente.}
+  \bad{Le risque d'accepter un mauvais lot diminue.}
+  \bad{Les deux risques diminuent.}
+  \bad{Rien ne change pour le risque d'accepter un mauvais lot.}
+\end{answers}
+\begin{explanations}
+Quand $\alpha$ diminue, il faut des données plus convaincantes pour rejeter $H_0$. À taille et dispersion fixées, $\beta$ augmente pour une même moyenne non conforme. Un échantillon plus grand peut permettre de réduire les deux risques.
+\end{explanations}
+\end{question}
+}

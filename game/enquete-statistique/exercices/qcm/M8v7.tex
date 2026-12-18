@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 1, question Q1 (groupe 1).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{M8v7}
+\titre{Enquête de la base : Interpréter une p-valeur}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{test du khi deux d'indépendance, tableau de contingence}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Les pertes de matériel » de l'Enquête de la base. Deux registres classent les mêmes 400 pièces selon leur compagnie, puis selon leur créneau de garde, et selon qu'elles ont été perdues ou retrouvées ; un test du khi deux d'indépendance est mené sur chaque registre.}
+
+\begin{question}
+\qtype{onlyone}
+Dans un autre registre, le test sur le tableau compagnie $\times$ pertes donne p = 0,03. Quelle phrase est correcte ?
+\begin{answers}
+  \bad{Il y a 3 \% de chances que la deuxième compagnie soit innocente.}
+  \bad{Il y a 97 \% de chances que la deuxième compagnie soit coupable.}
+  \good{Si les pertes étaient indépendantes de la compagnie, on aurait environ 3 \% de chances d'observer un écart au moins aussi grand que celui-ci.}
+  \bad{Le lien entre compagnie et pertes est faible, puisque p est petite.}
+\end{answers}
+\begin{explanations}
+La p-valeur se calcule en supposant l’hypothèse nulle vraie. Elle ne donne ni la probabilité qu’une hypothèse soit vraie ni la force du lien. Avec un grand effectif, un lien faible peut donner une p-valeur très petite.
+\end{explanations}
+\end{question}
+}

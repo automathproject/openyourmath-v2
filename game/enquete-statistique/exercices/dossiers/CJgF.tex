@@ -1,0 +1,158 @@
+% L'Enquête de la base (jeu.openyourmath.org), dossier 1, version à données fixes.
+% Données : tirage scenario/1 du jeu, au seuil de 5 %. Chaque valeur de ce corrigé
+% est recalculée sans le moteur du jeu par tests/corriges.test.js.
+\uuid{CJgF}
+\titre{Enquête de la base 1 : les pertes de matériel}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{test du khi deux d'indépendance, tableau de contingence, facteur de confusion, tableur}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format et compléments du corrigé ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{La colonelle demande un avis motivé : « On me signale 25 pertes dans la deuxième compagnie, contre seulement 3 et 5 dans les deux autres. Puis-je mettre la deuxième compagnie en cause ? »
+
+Les deux registres ci-dessous décrivent les \textbf{mêmes 400 pièces} confiées pendant des exercices de nuit. Chaque pièce apparaît une fois dans chacun des registres. On modélise les observations individuelles comme indépendantes.
+
+\begin{center}
+\begin{tabular}{|l|r|r|}
+\hline
+Compagnie & Pièces perdues & Pièces retrouvées \\
+\hline
+1 & 3 & 96 \\
+2 & 25 & 169 \\
+3 & 5 & 102 \\
+\hline
+\end{tabular}
+\qquad
+\begin{tabular}{|l|r|r|}
+\hline
+Créneau de garde & Pièces perdues & Pièces retrouvées \\
+\hline
+22 h -- 0 h & 1 & 99 \\
+0 h -- 2 h & 0 & 100 \\
+2 h -- 4 h & 31 & 69 \\
+4 h -- 6 h & 1 & 99 \\
+\hline
+\end{tabular}
+\end{center}
+
+Une note du poste de garde précise qu'entre minuit et 4 h, plus de la moitié des gardes sont attribuées à la deuxième compagnie.
+
+On travaille au seuil de $5\%$. Conserver toute la précision des calculs intermédiaires et donner les résultats finaux à trois décimales, sauf les effectifs observés et les degrés de liberté, qui sont entiers.}
+\begin{enumerate}
+\item \question{Calculer le taux de perte global, puis les taux par compagnie et par créneau. Pourquoi les trois nombres cités par la colonelle suffisent-ils mal à comparer les compagnies ?}
+\indication{La deuxième compagnie a-t-elle reçu autant de pièces que les autres ? Rapporter chaque nombre de pertes au nombre de pièces confiées.}
+\reponse{Les deux tableaux comptent les mêmes $33$ pertes sur $400$ pièces, soit un taux global de $33/400=8{,}250\%$. La deuxième compagnie a reçu $194$ pièces, presque deux fois plus que chacune des deux autres : comparer des nombres de pertes revient à comparer des groupes de tailles différentes. On rapporte donc les pertes au nombre de pièces confiées.
+
+\begin{center}
+\begin{tabular}{|l|r|r|}
+\hline
+Groupe & Pertes / pièces confiées & Taux de perte \\
+\hline
+Compagnie 1 & $3/99$ & $3{,}030\%$ \\
+Compagnie 2 & $25/194$ & $12{,}887\%$ \\
+Compagnie 3 & $5/107$ & $4{,}673\%$ \\
+\hline
+22 h -- 0 h & $1/100$ & $1{,}000\%$ \\
+0 h -- 2 h & $0/100$ & $0{,}000\%$ \\
+2 h -- 4 h & $31/100$ & $31{,}000\%$ \\
+4 h -- 6 h & $1/100$ & $1{,}000\%$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Même rapportée aux pièces confiées, la deuxième compagnie perd davantage. Mais l'écart entre créneaux est bien plus marqué : de $0\%$ à $31\%$.}
+\item \question{Pour chaque registre, formuler une hypothèse nulle et une hypothèse alternative. Quelle méthode permet d'étudier le lien entre le classement des pièces et leur disparition ?}
+\indication{Pour classer une pièce dans le premier tableau, il faut connaître sa compagnie. Quelle autre information détermine sa colonne ? Les deux informations sont des catégories : si elles étaient sans lien, chaque ligne aurait le même taux de perte théorique.}
+\reponse{\textbf{Reconnaître la méthode.} Chaque pièce porte deux variables qualitatives : son groupe (compagnie, ou créneau) et son issue (perdue ou retrouvée). Aucune loi de référence n'est fixée à l'avance : on compare les lignes du tableau entre elles. On cherche donc un lien entre deux variables qualitatives, ce qui relève du \textbf{test du khi deux d'indépendance}. Le test du khi deux d'adéquation ne convient pas, car aucune proportion n'est imposée par un modèle extérieur ; un test de Student ne convient pas non plus, car aucune variable n'est quantitative. Comparer les taux de perte de plusieurs groupes revient au même calcul, sous le nom de test d'homogénéité.
+
+\textbf{Hypothèses.} On applique séparément deux tests.
+\begin{itemize}
+\item Registre des compagnies : $H_0$ « l'issue de l'inventaire est indépendante de la compagnie » contre $H_1$ « le taux de perte diffère entre au moins deux compagnies ».
+\item Registre de nuit : $H_0$ « l'issue est indépendante du créneau » contre $H_1$ « le taux de perte diffère entre au moins deux créneaux ».
+\end{itemize}
+
+L'indépendance des observations individuelles est une condition du modèle, admise dans l'énoncé. L'indépendance entre les deux variables mesurées sur une même pièce est l'hypothèse testée. Les deux analyses portent sur les mêmes pièces : ce ne sont pas deux réplications indépendantes.}
+\item \question{Construire les deux tableaux d'effectifs attendus sous les hypothèses nulles et vérifier les conditions d'application. Pour chaque registre, donner la statistique, les degrés de liberté, la valeur critique et la décision. Aucune $p$-valeur n'est demandée.}
+\indication{Il y a $33$ pertes sur $400$ pièces. Appliquer ce taux aux $194$ pièces de la compagnie 2 et garder le résultat exact, même s'il n'est pas entier. Pour chaque case, calculer $(O-E)^2/E$ et additionner toutes les contributions, y compris celles de la colonne des pièces retrouvées.}
+\reponse{\textbf{Effectifs attendus.} Notons $O_{ij}$ l'effectif observé, $n_{i\cdot}$ le total de la ligne et $n_{\cdot j}$ le total de la colonne. Sous l'hypothèse d'indépendance, la proportion de pertes est la même dans chaque ligne ; on l'estime par la proportion globale $n_{\cdot1}/400=33/400$. D'où
+\[
+E_{ij}=\frac{n_{i\cdot}\,n_{\cdot j}}{400},\qquad X^2=\sum_{i,j}\frac{\left(O_{ij}-E_{ij}\right)^2}{E_{ij}}.
+\]
+Par exemple, pour les pertes de la deuxième compagnie, $E=194\times33/400=16{,}005$ et la contribution vaut $(25-16{,}005)^2/16{,}005\simeq5{,}055$.
+
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|r|r|r|}
+\hline
+ & \multicolumn{3}{c|}{Perdues} & \multicolumn{3}{c|}{Retrouvées} & \\
+Compagnie & $O$ & $E$ & contribution & $O$ & $E$ & contribution & ligne \\
+\hline
+1 & 3 & $8{,}1675$ & $3{,}269$ & 96 & $90{,}8325$ & $0{,}294$ & $3{,}563$ \\
+2 & 25 & $16{,}005$ & $5{,}055$ & 169 & $177{,}995$ & $0{,}455$ & $5{,}510$ \\
+3 & 5 & $8{,}8275$ & $1{,}660$ & 102 & $98{,}1725$ & $0{,}149$ & $1{,}809$ \\
+\hline
+\multicolumn{7}{|r|}{$X^2$} & $10{,}882$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|r|r|r|}
+\hline
+ & \multicolumn{3}{c|}{Perdues} & \multicolumn{3}{c|}{Retrouvées} & \\
+Créneau & $O$ & $E$ & contribution & $O$ & $E$ & contribution & ligne \\
+\hline
+22 h -- 0 h & 1 & $8{,}25$ & $6{,}371$ & 99 & $91{,}75$ & $0{,}573$ & $6{,}944$ \\
+0 h -- 2 h & 0 & $8{,}25$ & $8{,}250$ & 100 & $91{,}75$ & $0{,}742$ & $8{,}992$ \\
+2 h -- 4 h & 31 & $8{,}25$ & $62{,}735$ & 69 & $91{,}75$ & $5{,}641$ & $68{,}376$ \\
+4 h -- 6 h & 1 & $8{,}25$ & $6{,}371$ & 99 & $91{,}75$ & $0{,}573$ & $6{,}944$ \\
+\hline
+\multicolumn{7}{|r|}{$X^2$} & $91{,}256$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Conditions.} Tous les effectifs \emph{attendus} dépassent $5$ (le plus petit vaut $8{,}1675$). Le zéro \emph{observé} entre minuit et 2 h ne gêne donc pas l'approximation : sa contribution vaut $(0-8{,}25)^2/8{,}25=8{,}25$. Aucune correction de continuité n'est appliquée.
+
+\textbf{Degrés de liberté.} Avec $r$ lignes et $c$ colonnes, une fois les marges fixées, $(r-1)(c-1)$ cases restent libres : $(3-1)(2-1)=2$ pour les compagnies et $(4-1)(2-1)=3$ pour les créneaux.
+
+\textbf{Décision.} On rejette $H_0$ quand $X^2$ dépasse le quantile d'ordre $1-\alpha$ de la loi du khi deux correspondante.
+
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|r|l|}
+\hline
+Registre & $X^2$ & ddl & $p$-valeur & critique à $5\%$ & critique à $1\%$ & Décision \\
+\hline
+Compagnies & $10{,}882$ & 2 & $0{,}0043$ & $5{,}991$ & $9{,}210$ & rejeter l'indépendance \\
+Créneaux & $91{,}256$ & 3 & $1{,}2\times10^{-19}$ & $7{,}815$ & $11{,}345$ & rejeter l'indépendance \\
+\hline
+\end{tabular}
+\end{center}
+
+Les deux tests rejettent l'indépendance au seuil de $5\%$, et aussi au seuil de $1\%$. Les $p$-valeurs, non demandées, servent à la vérification.
+
+\textbf{Vérification à la main.} Pour $2$ degrés de liberté, la loi du khi deux est la loi exponentielle de paramètre $1/2$. La $p$-valeur vaut donc $\mathrm{e}^{-X^2/2}=\mathrm{e}^{-5{,}441}\simeq0{,}0043$ et la valeur critique au seuil $\alpha$ vaut $-2\ln\alpha$, soit $5{,}991$ à $5\%$ et $9{,}210$ à $1\%$.
+
+\textbf{Au tableur.} Effectif attendu : \texttt{=total\_ligne*total\_colonne/400} ; contribution : \texttt{=(O-E)\^{}2/E} ; statistique : \texttt{=SOMME(...)} des contributions ; valeur critique : \texttt{=LOI.KHIDEUX.INVERSE.DROITE(0,05;ddl)} (CHISQ.INV.RT) ; $p$-valeur : \texttt{=LOI.KHIDEUX.DROITE(X2;ddl)} (CHISQ.DIST.RT).}
+\item \question{Quel renseignement du poste de garde change la lecture du premier tableau ? Quelle comparaison supplémentaire demanderiez-vous ? Dites à la colonelle si vous retenez l'accusation et justifiez la réponse.}
+\indication{Repérer le créneau au taux de perte le plus élevé. Qui y est souvent de garde ? Une équipe aussi soigneuse que les autres pourrait-elle perdre davantage de matériel sur l'ensemble de la nuit ?}
+\reponse{La deuxième compagnie enregistre le taux de perte le plus élevé. Mais elle assure plus de la moitié des gardes entre minuit et 4 h, période qui contient le créneau de 2 h à 4 h, où l'on perd $31\%$ des pièces contre au plus $1\%$ ailleurs. Une compagnie aussi soigneuse que les autres accumulerait donc plus de pertes du seul fait de ses horaires : l'horaire est un \textbf{facteur de confusion plausible}.
+
+Le premier test établit une association entre compagnie et pertes, pas sa cause. Les deux tableaux marginaux ne permettent pas de reconstituer les taux par compagnie à horaire fixé. Il faut demander le tableau croisé des pertes et des pièces confiées par compagnie \emph{à l'intérieur de chaque créneau}, puis comparer les compagnies à créneau égal (et, si besoin, pondérer les taux par une répartition horaire commune). Que la seconde statistique soit plus grande que la première ne désigne pas une cause.
+
+\textbf{Message à la colonelle.} « La deuxième compagnie perd plus souvent du matériel, mais elle assure aussi davantage de gardes aux heures à risque. Pour savoir si l'écart persiste à heure égale, il me faut le détail par compagnie dans chaque créneau. Je ne retiens pas l'accusation. »
+
+\textbf{Pour l'enseignant : ce que contient la simulation.} Le simulateur ne fait dépendre la perte que du créneau ($30\%$ de 2 h à 4 h, $3\%$ ailleurs) et confie chaque garde à la deuxième compagnie avec les probabilités $20\%$, $80\%$, $80\%$ et $20\%$ selon le créneau, les deux autres compagnies se partageant le reste à parts égales. Avec cette répartition, la deuxième compagnie garde en moyenne $20$, $80$, $80$ et $20$ pièces par créneau. Si le risque ne dépendait que de l'heure, en appliquant les taux observés de chaque créneau, on attendrait pour elle
+\[
+20\times0{,}01+80\times0+80\times0{,}31+20\times0{,}01=25{,}2\ \text{pertes},
+\]
+pour $25$ observées. Chacune des deux autres compagnies garde en moyenne $40$, $10$, $10$ et $40$ pièces, d'où $0{,}4+0+3{,}1+0{,}4=3{,}9$ pertes attendues, pour $3$ et $5$ observées. Le registre des compagnies s'explique donc entièrement par les horaires, aux fluctuations près.
+
+\textbf{Dans le jeu.} Les données varient selon l'élève, et le seuil de ce dossier est tiré entre $5\%$ et $1\%$ (il est écrit dans la consigne). Le tirage n'est conservé que si les effectifs attendus atteignent $5$, si le premier tableau rejette l'indépendance au seuil de l'élève, si le second rejette avec $p<0{,}001$ et une statistique plus de deux fois plus grande, et si la deuxième compagnie et le créneau de 2 h à 4 h ont les taux de perte les plus élevés. Les réponses attendues sont donc toujours : deux rejets, le créneau horaire comme facteur explicatif et l'accusation non retenue. Les deux statistiques sont acceptées à $0{,}05$ près et les degrés de liberté doivent être exacts.}
+\end{enumerate}
+}

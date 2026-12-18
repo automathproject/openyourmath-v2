@@ -1,0 +1,32 @@
+% L'Enquête de la base (jeu.openyourmath.org), examen du dossier 2, question Q8 (groupe 2).
+% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% puis relancer l'export.
+\uuid{h0sD}
+\titre{Enquête de la base : Accepter un lot non conforme}
+\niveau{L2}
+\module{Analyse de données}
+\chapitre{Statistique}
+\sousChapitre{Tests d'hypothèses, intervalle de confiance}
+\theme{intervalle de confiance, test de Student, risques d'erreur, puissance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.5 (Anthropic) ; mise au format ; 2026-12-18}
+\datecreate{2026-12-18}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{Question de l'examen du dossier « Dumont Armement » de l'Enquête de la base. Le contrat impose un écart moyen au centre de la cible inférieur ou égal à 12 cm ; on teste la moyenne d'un échantillon de mesures, d'écart-type inconnu, pour décider de refuser ou non le lot.}
+
+\begin{question}
+\qtype{onlyone}
+Le lot réel a un écart moyen de 13 cm, mais vous l'acceptez. Quelle erreur avez-vous commise ?
+\begin{answers}
+  \bad{Une erreur de première espèce ($\alpha$).}
+  \good{Une erreur de seconde espèce ($\beta$).}
+  \bad{Aucune, si le calcul était juste.}
+  \bad{Une erreur de mesure.}
+\end{answers}
+\begin{explanations}
+L’hypothèse $H_0$ de conformité était fausse et vous ne l’avez pas rejetée. C’est une erreur de seconde espèce, de risque $\beta$, possible même avec un calcul juste. Une erreur de première espèce consisterait à refuser un bon lot.
+\end{explanations}
+\end{question}
+}
