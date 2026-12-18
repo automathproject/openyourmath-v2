@@ -2,41 +2,11 @@
 
 [Jouer sur le VPS](https://jeu.openyourmath.org/) · [Essai sur ChatGPT](https://enquete-de-la-base.smaxx73.chatgpt.site/)
 
-[Fiche pédagogique](pedagogie/README.md) · [Énoncés à distribuer](pedagogie/enonces.md) · [Corrigés mathématiques](pedagogie/corriges.md) · [Scénario et barème](conception/scenario-et-bareme.md)
+[Fiche pédagogique](pedagogie/README.md) · [Énoncés à distribuer](pedagogie/enonces.md) · [Corrigés mathématiques](pedagogie/corriges.md) · [Scénario et barème](conception/scenario-et-bareme.md) · [Historique des versions](CHANGELOG.md)
 
 Le jeu est indépendant de l’application SvelteKit. Le bloc dédié à jeu.openyourmath.org dans le Caddyfile racine relie le proxy au conteneur du jeu. Les séances ChatGPT et VPS sont indépendantes. Le site d’essai utilise un Worker avec D1 pour stocker les séances. Ici, le même moteur et la même interface fonctionnent avec Node et SQLite. La vérification des réponses se fait côté serveur dans les deux cas.
 
-## Catalogue séparé et préfixe /enquete/ · 2026.12.18-2
-
-Le catalogue ne fait plus partie de ce serveur. Il vit dans [game/catalogue](../catalogue/) et tourne dans son propre conteneur, `jeu-catalogue`. Le jeu sert désormais toutes ses ressources sous `/enquete/` et son API à `/enquete/api`. Les pages utilisent des adresses relatives. `/enquete` et `/` redirigent vers `/enquete/`. L’ancienne adresse `/api/game` reste acceptée pour les pages ouvertes avant cette version. Le [Caddyfile racine](../../Caddyfile) envoie `/enquete`, `/enquete/*` et `/api/game` au jeu, et le reste du domaine au catalogue.
-
-Les séances, les jetons et le stockage du navigateur restent compatibles. Le préfixe `enquete.v1.` des clés ne change pas.
-
-Pour livrer cette version, respecter l’ordre suivant. Mettre d’abord en service le catalogue (voir [son déploiement](../README.md#déployer-le-catalogue)). Il n’est pas encore routé, donc ce n’est pas visible. Mettre ensuite en service cette version du jeu : tant que Caddy n’a pas changé, la racine du domaine redirige vers le jeu. Enfin, recopier le bloc jeu.openyourmath.org du Caddyfile racine sur le VPS, valider la configuration et recharger Caddy. Pour revenir en arrière, rétablir l’ancien bloc avant de remettre l’ancienne image du jeu.
-
-## Prérequis mathématiques du catalogue · 2026.12.18-1
-
-La fiche de L’Enquête de la base présente les trois domaines à maîtriser avant de jouer (tests statistiques, théorie des estimateurs et intervalles de confiance). Le volet « Prérequis mathématiques » précise les connaissances attendues et les outils à prévoir, sans révéler les tests à identifier.
-
-Pour un futur jeu, adapter le résumé et les descriptions du bloc `<details class="prerequis">` dans [l’accueil du catalogue](../catalogue/site/index.html). Ce bloc se place après le lien du jeu dans le même article afin de pouvoir le déplier sans lancer la partie.
-
-## Effectif des séances · 2026.12.17-3
-
-Le jeu ne fixe plus de plafond au nombre d’élèves par séance. Le compteur enseignant indique le nombre d’inscrits. Chacun a ses données, ses choix, ses points et son ordre de réponses aux QCM. Le classement reste commun. Les séances existantes acceptent aussi les arrivées au-delà de huit élèves.
-
-Les nouveaux participants partagent les textes des questions figés dans la séance. Le serveur lit encore les copies individuelles des anciennes parties. La capacité effective dépend de la taille des séances et des ressources du serveur. Le stockage utilise toujours une ligne par séance. Avant un retour à une version antérieure à cette évolution, tenir compte du nouveau format des copies de QCM. Les anciens moteurs ne savent pas les relire.
-
-## Catalogue et accès direct · 2026.12.17-2
-
-La racine de [jeu.openyourmath.org](https://jeu.openyourmath.org/) affiche le catalogue. Le lien [L’Enquête de la base](https://jeu.openyourmath.org/enquete/) ouvre le jeu directement. Pour revenir au catalogue, utiliser le lien du pied de page ou la marque sur l’accueil du jeu. Rouvrir la fiche dans le même onglet reprend la partie active.
-
-Le catalogue est une page HTML indépendante du moteur. Pour référencer un jeu, ajouter une fiche dans la section « Jeux disponibles » de [l’accueil](../catalogue/site/index.html) avec son lien, son illustration et des identifiants de titre, description et action distincts. La [feuille de style](../catalogue/site/catalogue.css) et la [version web du logo V2](../catalogue/site/game-openyourmath.webp) sont communes aux fiches. Le jeu actuel garde ses ressources et son API sur le même domaine. Sur le site ChatGPT, la page d’accueil et la route du jeu ont chacune leur propre page Vinext.
-
-## Version 2026.12.17-1
-
-Les 18 découvertes des dossiers proposent chacune une piste facultative. Les sept indices du bureau et les aides de la colonelle ont été réécrits. Cette livraison active aussi la reprise enseignant sur le VPS. Les sessions, les scores et les identifiants du carnet restent compatibles. Après une mise à jour, actualiser la page pour voir les nouvelles pistes.
-
-Le [logo GAME OpenYourMath V2](../logo-game-openyourmath-v2.png) est la variante retenue pour la marque. Le jeu conserve son écusson.
+Sur le VPS, le jeu occupe le préfixe `/enquete/` de jeu.openyourmath.org : pages, ressources et API (`/enquete/api`). Les pages utilisent des adresses relatives. La racine du domaine appartient au [catalogue](../catalogue/), servi par un autre conteneur. Le pied de page et la marque de l’accueil du jeu y ramènent, et rouvrir la fiche dans le même onglet reprend la partie active. L’ancienne adresse `/api/game` reste acceptée pour les pages ouvertes avant la version 2026.12.18-2.
 
 ## Essayer
 
@@ -50,7 +20,7 @@ npm start
 Ouvrir http://127.0.0.1:3200/enquete/ pour le jeu. Pour voir le catalogue et le jeu ensemble, comme sur le domaine, lancer plutôt `npm start` depuis le [dossier des jeux](../README.md). Pour un réseau de classe de confiance, lancer `HOST=0.0.0.0 PORT=3200 npm start`. Préférer HTTPS pour l’accès au presse-papiers et la confidentialité des jetons. Par défaut, les données restent dans `var/sessions.sqlite`. Le chemin est configurable avec `GAME_DB`.
 
 - **Solo**. Ouvrir le premier dossier, copier les relevés dans un tableur, calculer et rendre un verdict. Les dossiers suivants s’ouvrent après la correction. Les décisions sont figées au premier envoi, même en cas de reprise des calculs.
-- **Classe**. Dans « Espace enseignant », créer une séance, régler le barème puis communiquer le code de six caractères. Chaque élève rejoint la séance depuis son propre navigateur, y compris après le démarrage. Démarrer, ouvrir les dossiers à tour de rôle et utiliser « Détails » pour les corrections et les solutions. Le classement s’actualise toutes les trois secondes. Clore avant le tribunal. Pour un duel, choisir un contradicteur qui plaide le verdict opposé sur les mêmes données.
+- **Classe**. Dans « Espace enseignant », créer une séance, régler le barème puis communiquer le code de six caractères. Chaque élève rejoint la séance depuis son propre navigateur, y compris après le démarrage. Le nombre d’élèves n’est pas plafonné. Démarrer, ouvrir les dossiers à tour de rôle et utiliser « Détails » pour les corrections et les solutions. Le classement s’actualise toutes les trois secondes. Clore avant le tribunal. Pour un duel, choisir un contradicteur qui plaide le verdict opposé sur les mêmes données.
 - **Test avec un seul compte**. Sur le site ChatGPT, ouvrir le lien dans deux onglets indépendants, puis utiliser le premier pour la séance et le second pour l’élève. Si l’onglet dupliqué reprend le rôle enseignant, cliquer sur GAME·OPENYOURMATH pour revenir à l’accueil.
 - **Mode 3D**. Dans chaque dossier, « Explorer en 3D » ouvre la cour, le stand ou la station radar selon le dossier. « Bureau en 3D » montre la colonelle et les archives. Cliquer ou toucher un personnage ou un objet pour découvrir son indice. Le carnet de chaque lieu ne contient que les indices déjà découverts. Dans les trois dossiers, déplier « Piste » sous un témoignage ou un objet donne un coup de pouce facultatif, également accessible depuis le carnet. Les aides chiffrées reprennent les données visibles du joueur. Le compteur et la jauge suivent les achats de mesures. Les textes se trouvent dans [le fichier des indices](public/clues.js) et sont repris dans [le scénario enseignant](conception/scenario-et-bareme.md). Il est conservé dans ce navigateur pour cette partie et ce joueur, sans effet sur le score ni sur la possibilité de rendre un verdict. Le bouton « Explorer en 2D » propose les mêmes interactions au clavier, y compris sans WebGL. Le son est facultatif. Les dialogues sont toujours lisibles et peuvent être prononcés si une voix française locale est disponible. Les mesures proviennent d’une simulation statistique. La direction graphique des points est illustrative, seule leur distance est une donnée. En l’absence de WebGL 2, tout le parcours reste jouable en 2D.
 - **Export**. Le CSV est en UTF-8 avec marqueur d’ordre des octets, séparateur point-virgule et virgule décimale. Les cellules copiées sont séparées par des tabulations. Le fichier de l’enseignant contient les solutions, les graines et le journal. Ne pas le donner aux élèves pendant la séance.
@@ -79,7 +49,7 @@ Les examens ajoutent au maximum 75 points aux 258 points des dossiers avec le ba
 
 Le fichier de référence utilisé par le jeu est [engine/qcm.json](engine/qcm.json). Les 16 questions du document initial ont été adaptées pour éviter les renvois aux lettres après mélange. Les questions Q17 et Q18 complètent le dossier 3. Pour ajouter une variante, dupliquer un objet avec un identifiant unique, conserver le numéro de dossier (1 à 3) et le groupe visé (1 à 5), modifier les quatre choix distincts, la lettre de la bonne réponse et l’explication. Garder au moins une question par groupe. Dans le dossier 2, les variantes sont Q6/Q7, Q8/Q11 et Q9/Q12, suivies de Q10 et Q13.
 
-Exécuter `npm test` puis reconstruire et redéployer le jeu. Le serveur choisit une variante de chacun des cinq groupes par dossier à la création de la séance et mélange les choix pour chaque élève. Les parties existantes gardent leur tirage, même si la banque change. Les corrigés restent côté serveur jusqu’à la validation, sauf dans la démo autonome. Lors d’une mise à jour, actualiser la date de version dans le pied de page de `public/ui.js`.
+Exécuter `npm test` puis reconstruire et redéployer le jeu. Le serveur choisit une variante de chacun des cinq groupes par dossier à la création de la séance et mélange les choix pour chaque élève. Les parties existantes gardent leur tirage, même si la banque change. Les corrigés restent côté serveur jusqu’à la validation, sauf dans la démo autonome. Lors d’une mise à jour, actualiser la date de version dans le pied de page de `public/ui.js` et ajouter une entrée au [CHANGELOG](CHANGELOG.md).
 
 ## Modèle et vérifications
 

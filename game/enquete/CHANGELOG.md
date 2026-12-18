@@ -1,0 +1,109 @@
+# Historique des versions de L’Enquête de la base
+
+Chaque version correspond à une image `enquete-base:<version>` installée sur le VPS, de la plus récente à la plus ancienne. Le numéro est la date de livraison suivie d’un rang dans la journée. Les images antérieures restent sur le serveur pour un retour arrière (voir [Sauvegarde et retour arrière](README.md#sauvegarde-et-retour-arrière)). Avant de revenir à une version, lire la rubrique **Retour arrière** des versions plus récentes.
+
+Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
+
+## Documentation, 18 décembre 2026, sans nouvelle image
+
+- Les documents de conception (cahier des charges, scénario et barème, banque de QCM d’origine) sont rangés dans [conception/](conception/).
+- Ce fichier reprend les notes de version qui figuraient en tête du README.
+
+## 2026.12.18-2, 18 décembre 2026
+
+**Catalogue séparé et préfixe /enquete/.**
+
+- Le catalogue ne fait plus partie de ce serveur. Il vit dans [game/catalogue](../catalogue/) et tourne dans son propre conteneur, `jeu-catalogue`.
+- Le jeu sert toutes ses ressources sous `/enquete/` et son API à `/enquete/api`, avec des adresses relatives. `/enquete` et `/` redirigent vers `/enquete/`.
+- L’ancienne adresse `/api/game` reste acceptée pour les pages ouvertes avant cette version. Elle pourra être retirée du serveur et du Caddyfile dans une version ultérieure.
+- Le [Caddyfile racine](../../Caddyfile) envoie `/enquete`, `/enquete/*` et `/api/game` au jeu, et le reste du domaine au catalogue.
+- Les séances, les jetons et le stockage du navigateur restent compatibles. Le préfixe `enquete.v1.` des clés ne change pas.
+
+**Livraison.** Respecter l’ordre suivant :
+
+1. Mettre en service le catalogue (voir [son déploiement](../README.md#déployer-le-catalogue)). Il n’est pas encore routé, donc ce n’est pas visible.
+2. Mettre en service cette version du jeu. Tant que Caddy n’a pas changé, la racine du domaine redirige vers le jeu.
+3. Recopier le bloc jeu.openyourmath.org du Caddyfile racine sur le VPS, valider la configuration et recharger Caddy.
+
+**Retour arrière.** Rétablir l’ancien bloc Caddy avant de remettre une image antérieure. Les anciennes images servent leurs ressources à la racine du domaine.
+
+## 2026.12.18-1, 18 décembre 2026
+
+**Prérequis mathématiques dans le catalogue.**
+
+- La fiche du catalogue présente les trois domaines à maîtriser avant de jouer : tests statistiques, théorie des estimateurs et intervalles de confiance.
+- Le volet dépliant « Prérequis mathématiques » précise les connaissances attendues et les outils à prévoir, sans révéler les tests à identifier.
+- Le même jour, les fiches pédagogiques ont été ajoutées : [fiche](pedagogie/README.md), [énoncés](pedagogie/enonces.md) et [corrigés](pedagogie/corriges.md). Ce sont des documents, ils ne changent pas l’image.
+
+## 2026.12.17-3, 17 décembre 2026
+
+**Séances ouvertes à toute la classe.**
+
+- Le jeu ne fixe plus de plafond au nombre d’élèves par séance (huit auparavant). Les séances existantes acceptent aussi les arrivées au-delà de huit élèves.
+- Le compteur enseignant indique le nombre d’inscrits. Chacun garde ses données, ses choix, ses points et son ordre de réponses aux QCM. Le classement reste commun.
+- Les nouveaux participants partagent les textes des questions figés dans la séance. Le serveur lit encore les copies individuelles des anciennes parties.
+- La capacité effective dépend de la taille des séances et des ressources du serveur. Le stockage utilise toujours une ligne par séance.
+
+**Retour arrière.** Les moteurs antérieurs ne savent pas relire le nouveau format des copies de QCM. Ne pas revenir à une version plus ancienne pour des séances créées ou rejointes à partir de cette version.
+
+## 2026.12.17-2, 17 décembre 2026
+
+**Catalogue GAME·OPENYOURMATH et accès direct.**
+
+- La racine de jeu.openyourmath.org affiche le catalogue des jeux. Le jeu s’ouvre directement à `/enquete/`.
+- Le pied de page et la marque de l’accueil du jeu ramènent au catalogue. Rouvrir la fiche dans le même onglet reprend la partie active.
+- Le catalogue est alors servi par le serveur du jeu. Le jeu garde ses ressources et son API à la racine du domaine. La version 2026.12.18-2 sépare les deux.
+- Sur le site ChatGPT, la page d’accueil et la route du jeu ont chacune leur propre page Vinext.
+
+## 2026.12.17-1, 17 décembre 2026
+
+**Pistes de résolution et reprise enseignant.**
+
+- Les 18 découvertes des dossiers proposent chacune une piste facultative. Les textes sont dans [public/clues.js](public/clues.js).
+- Les sept indices du bureau et les aides de la colonelle ont été réécrits.
+- La reprise d’une séance sur un autre poste, avec le code de séance et le code confidentiel, est active sur le VPS.
+- Les sessions, les scores et les identifiants du carnet restent compatibles. Après la mise à jour, actualiser la page pour voir les nouvelles pistes.
+- Le [logo GAME OpenYourMath V2](../logo-game-openyourmath-v2.png) est retenu pour la marque. Le jeu conserve son écusson.
+
+## 2026.12.16-5, 16 décembre 2026
+
+**Consigne d’arrondi.**
+
+- La fiche de chaque dossier demande de ne faire aucun arrondi dans les calculs intermédiaires et de donner les résultats finaux à trois décimales.
+- Pour les dossiers 1 et 3, elle précise que les degrés de liberté sont des nombres entiers.
+
+## 2026.12.16-4, 16 décembre 2026
+
+**Énigme de méthode et examens de grade.**
+
+- Chaque dossier commence par une énigme : l’élève saisit le nom du test. Les essais sont gratuits et la fiche de verdict se débloque après identification.
+- Après le verdict, l’examen de la colonelle pose cinq QCM par dossier, à 5 points chacun, soit 75 points au plus.
+- Les seuils de grade par défaut passent de 0, 40, 80, 120, 160 et 200 points à 0, 55, 110, 165, 220 et 275 points, pour tenir compte des examens.
+- Les parties créées avant cette version conservent leurs règles. Le fonctionnement est décrit dans [Énigme de méthode et examens de grade](README.md#énigme-de-méthode-et-examens-de-grade).
+
+## 2026.12.16-3, 16 décembre 2026
+
+**Indices à découvrir dans les lieux.**
+
+- Les consignes ne livrent plus les indices. Il faut explorer la cour, le stand ou la station radar, et interroger les personnages, pour les retrouver.
+- Les objets du bureau (plan, chemises, téléphone, archives, tampon, lampe) donnent des rappels de méthode.
+- Le carnet de chaque lieu conserve les indices découverts. Un élément composé de plusieurs pièces compte pour une seule découverte.
+- Le bouton « Explorer en 2D » propose les mêmes découvertes avec des boutons accessibles au clavier, y compris sans WebGL.
+
+## 2026.12.16-2, 16 décembre 2026
+
+**Équilibrage du dossier 2.**
+
+- Les nouvelles parties disposent de 8 points de réserve et chaque tranche de 10 mesures coûte 4 points.
+- Le barème des parties existantes reste enregistré avec la séance. L’enseignant peut régler ces valeurs avant le démarrage.
+- Les simulations sont présentées dans [Équilibrage du dossier 2](README.md#équilibrage-du-dossier-2).
+
+## 2026.12.16-1, 16 décembre 2026
+
+**Première installation sur le VPS.**
+
+- Trois dossiers d’enquête : test d’indépendance du khi deux, intervalle de confiance et test sur la moyenne avec choix de la taille d’échantillon, test d’adéquation à la loi uniforme.
+- Données propres à chaque élève, générées à partir d’une graine, et vérification des réponses côté serveur.
+- Modes solo et classe, avec un tableau de bord enseignant, un classement actualisé toutes les trois secondes, un duel avec contradicteur et un export CSV.
+- Lieux en 3D avec Three.js, chargés à la demande.
+- Conteneur `enquete-base` séparé d’openyourmath.org, avec son volume SQLite, dans `~/enquete-base` sur le VPS. La configuration initiale du proxy est conservée dans `~/enquete-base/deploy/backups/Caddyfile.before-2026.12.16-1`.
