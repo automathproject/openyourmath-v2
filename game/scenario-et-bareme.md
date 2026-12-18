@@ -1,6 +1,8 @@
 # L’Enquête de la base — Scénario, pédagogie et barème
 
-**Document de travail enseignant · 17 décembre 2026 · Contient les solutions**
+**Document de travail enseignant · 18 décembre 2026 · Contient les solutions**
+
+Pour une séance sans interface, utiliser les [énoncés à distribuer](enquete/pedagogie/enonces.md) et les [corrigés mathématiques](enquete/pedagogie/corriges.md). La [fiche pédagogique](enquete/pedagogie/README.md) regroupe les prérequis, les objectifs et les modalités de classe.
 
 Ce document rassemble les trois enquêtes jouables, les répliques, les règles de calcul et les examens. Pour retravailler une mission, lire d’abord le texte reçu par l’élève et ses indices, puis confronter le verdict que l’on souhaite provoquer à celui que le barème récompense. Les exemples proviennent du générateur du jeu. Les pistes de réécriture sont des propositions. Modifier ce fichier ne change aucune partie.
 

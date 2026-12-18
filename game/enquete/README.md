@@ -2,6 +2,8 @@
 
 [Jouer sur le VPS](https://jeu.openyourmath.org/) · [Essai sur ChatGPT](https://enquete-de-la-base.smaxx73.chatgpt.site/)
 
+[Fiche pédagogique](pedagogie/README.md) · [Énoncés à distribuer](pedagogie/enonces.md) · [Corrigés mathématiques](pedagogie/corriges.md) · [Scénario et barème](../scenario-et-bareme.md)
+
 Le jeu est indépendant de l’application SvelteKit. Le bloc dédié à jeu.openyourmath.org dans le Caddyfile racine relie le proxy au conteneur du jeu. Les séances ChatGPT et VPS sont indépendantes. Le site d’essai utilise un Worker avec D1 pour stocker les séances. Ici, le même moteur et la même interface fonctionnent avec Node et SQLite. La vérification des réponses se fait côté serveur dans les deux cas.
 
 ## Prérequis mathématiques du catalogue · 2026.12.18-1
