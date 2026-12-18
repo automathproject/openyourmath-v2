@@ -4,6 +4,18 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
+## 2026.12.18-3, 18 décembre 2026
+
+**Retrait de l’ancienne adresse de l’API.**
+
+- Le serveur n’accepte plus `/api/game`. L’API se trouve uniquement à `/enquete/api`.
+- Le bloc jeu.openyourmath.org du [Caddyfile racine](../../Caddyfile) n’envoie plus `/api/game` au jeu. Cette adresse revient au catalogue, qui la refuse.
+- Une page ouverte avant la version 2026.12.18-2 et jamais rechargée ne peut plus joindre le serveur. L’actualiser suffit, car les séances et le stockage du navigateur restent compatibles.
+
+**Livraison.** Mettre en service cette image, puis recharger Caddy avec le nouveau bloc. L’ordre est indifférent.
+
+**Retour arrière.** Remettre l’image 2026.12.18-2 sans toucher au Caddyfile. Les pages servies sous `/enquete/` utilisent `/enquete/api`.
+
 ## Documentation, 18 décembre 2026, sans nouvelle image
 
 - Les documents de conception (cahier des charges, scénario et barème, banque de QCM d’origine) sont rangés dans [conception/](conception/).
@@ -15,7 +27,7 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 - Le catalogue ne fait plus partie de ce serveur. Il vit dans [game/catalogue](../catalogue/) et tourne dans son propre conteneur, `jeu-catalogue`.
 - Le jeu sert toutes ses ressources sous `/enquete/` et son API à `/enquete/api`, avec des adresses relatives. `/enquete` et `/` redirigent vers `/enquete/`.
-- L’ancienne adresse `/api/game` reste acceptée pour les pages ouvertes avant cette version. Elle pourra être retirée du serveur et du Caddyfile dans une version ultérieure.
+- L’ancienne adresse `/api/game` reste acceptée pour les pages ouvertes avant cette version. Elle est retirée en 2026.12.18-3.
 - Le [Caddyfile racine](../../Caddyfile) envoie `/enquete`, `/enquete/*` et `/api/game` au jeu, et le reste du domaine au catalogue.
 - Les séances, les jetons et le stockage du navigateur restent compatibles. Le préfixe `enquete.v1.` des clés ne change pas.
 

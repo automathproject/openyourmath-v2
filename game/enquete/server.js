@@ -41,8 +41,6 @@ const types = {
 // les autres jeux du domaine sont servis par leurs propres conteneurs.
 const prefix = "/enquete/";
 const api = prefix + "api";
-// Ancienne adresse de l'API, gardée pour les pages ouvertes avant 2026.12.18-2.
-const legacyApi = "/api/game";
 const assets = new Map();
 const dir = join(import.meta.dirname, "public");
 for (const name of readdirSync(dir)) {
@@ -85,7 +83,7 @@ const server = createServer({ requestTimeout: 12000 }, async (req, res) => {
   }
   if (
     req.method !== "POST" ||
-    (path !== api && path !== legacyApi) ||
+    path !== api ||
     !req.headers["content-type"]?.startsWith("application/json")
   ) {
     res.writeHead(400);

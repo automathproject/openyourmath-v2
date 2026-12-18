@@ -49,15 +49,17 @@ test("Le jeu est servi sous /enquete/, le catalogue n’est plus dans ce serveur
       "/enquete/engine/game.js",
     ])
       assert.equal((await fetch(url + path)).status, 404, path);
-    for (const path of ["/enquete/api", "/api/game"]) {
-      const response = await fetch(url + path, {
+    const post = (path) =>
+      fetch(url + path, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "solo" }),
       });
-      assert.equal(response.status, 200, path);
-      assert.match((await response.json()).code, /^[A-Z2-9]{6}$/, path);
-    }
+    const response = await post("/enquete/api");
+    assert.equal(response.status, 200);
+    assert.match((await response.json()).code, /^[A-Z2-9]{6}$/);
+    // L’ancienne adresse, retirée en 2026.12.18-3, ne crée plus de partie.
+    assert.equal((await post("/api/game")).status, 400);
   } finally {
     child.kill();
   }

@@ -6,7 +6,7 @@
 
 Le jeu est indépendant de l’application SvelteKit. Le bloc dédié à jeu.openyourmath.org dans le Caddyfile racine relie le proxy au conteneur du jeu. Les séances ChatGPT et VPS sont indépendantes. Le site d’essai utilise un Worker avec D1 pour stocker les séances. Ici, le même moteur et la même interface fonctionnent avec Node et SQLite. La vérification des réponses se fait côté serveur dans les deux cas.
 
-Sur le VPS, le jeu occupe le préfixe `/enquete/` de jeu.openyourmath.org : pages, ressources et API (`/enquete/api`). Les pages utilisent des adresses relatives. La racine du domaine appartient au [catalogue](../catalogue/), servi par un autre conteneur. Le pied de page et la marque de l’accueil du jeu y ramènent, et rouvrir la fiche dans le même onglet reprend la partie active. L’ancienne adresse `/api/game` reste acceptée pour les pages ouvertes avant la version 2026.12.18-2.
+Sur le VPS, le jeu occupe le préfixe `/enquete/` de jeu.openyourmath.org : pages, ressources et API (`/enquete/api`). Les pages utilisent des adresses relatives. La racine du domaine appartient au [catalogue](../catalogue/), servi par un autre conteneur. Le pied de page et la marque de l’accueil du jeu y ramènent, et rouvrir la fiche dans le même onglet reprend la partie active.
 
 ## Essayer
 

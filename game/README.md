@@ -15,7 +15,7 @@
 | Adresse | Service | Source |
 |---|---|---|
 | `/` et tout chemin non attribué | `jeu-catalogue:3300`, pages statiques | [catalogue/](catalogue/) |
-| `/enquete/`, et l’ancienne API `/api/game` | `enquete-base:3200`, Node et SQLite | [enquete/](enquete/) |
+| `/enquete/` | `enquete-base:3200`, Node et SQLite | [enquete/](enquete/) |
 
 Le routage est décrit dans le bloc jeu.openyourmath.org du [Caddyfile racine](../Caddyfile). Le fichier [dev.js](dev.js) le reproduit en local.
 

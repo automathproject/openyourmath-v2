@@ -9,8 +9,6 @@ import { extname, join, normalize, sep } from "node:path";
 
 // Préfixe → serveur du jeu. Ajouter ici chaque nouveau jeu du catalogue.
 const games = { enquete: "enquete/server.js" };
-// Ancienne adresse de l'API de l'enquête, routée comme en production.
-const legacy = { "/api/game": "enquete" };
 
 const site = join(import.meta.dirname, "catalogue", "site");
 const types = {
@@ -82,7 +80,7 @@ async function serve(res, path) {
 
 const server = createServer((req, res) => {
   const path = req.url.split("?")[0];
-  const name = legacy[path] ?? path.match(/^\/([a-z0-9-]+)(?:\/|$)/)?.[1];
+  const name = path.match(/^\/([a-z0-9-]+)(?:\/|$)/)?.[1];
   if (backends.has(name)) return proxy(req, res, backends.get(name));
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405);
