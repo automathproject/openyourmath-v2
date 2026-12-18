@@ -47,10 +47,10 @@ test("Lois de référence, 2 000 tirages de chaque enquête", () => {
 });
 test("Monte-Carlo unilatéral, 50 000 lots par taille et par seuil", () => {
   const r = random("puissance");
-  // Les puissances affichées aux élèves sont celles du dossier, pour chacun de
-  // ses seuils ; 60 mesures à 5 % ne servent qu’au contrôle.
+  // Les puissances du dossier, pour chaque seuil documenté ; 60 mesures à 5 %
+  // ne servent qu’au contrôle.
   for (const [alpha, n, target] of [
-    ...batch.alphas.flatMap((alpha) =>
+    ...Object.keys(batch.power).map(Number).flatMap((alpha) =>
       Object.entries(batch.power[alpha]).map(([n, pc]) => [
         alpha,
         Number(n),

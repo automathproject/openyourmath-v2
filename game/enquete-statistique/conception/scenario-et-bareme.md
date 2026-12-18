@@ -28,7 +28,7 @@ Le maximum de 333 points suppose que l’élève conserve toute sa réserve au d
 1. **Recevoir la mission.** En solo, chaque verdict ouvre le dossier suivant. En classe, l’enseignant pilote l’ouverture des dossiers pour toute la classe. Chacun reçoit ses propres données, qui restent stables pendant la partie.
 2. **Recueillir des indices.** Les témoignages et les documents découverts rejoignent le carnet. L’élève peut rendre son verdict sans avoir tout trouvé. Les découvertes ne rapportent aucun point directement. Dans chaque dossier, l’élève peut déplier « Piste » sous une découverte, dans la scène ou le carnet. L’aide est gratuite et reprend les données visibles de la partie. Le bureau propose sept rappels communs.
 3. **Identifier la méthode.** L’élève saisit le nom du test. La colonelle adapte son indice à l’erreur et précise sa piste après une nouvelle tentative. Les essais sont gratuits. Après trois essais infructueux, l’élève peut demander la réponse : la méthode est révélée et le verdict perd **10 points**. La bonne méthode, trouvée ou révélée, débloque la fiche de verdict.
-4. **Calculer et décider.** Le seuil de risque α est tiré pour chaque dossier de chaque élève : **5 % ou 1 %**, avec la même probabilité. La consigne du dossier l’indique, ainsi que les libellés de la fiche et les pistes qui en dépendent. Les dossiers ouverts avant cette règle restent à 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
+4. **Calculer et décider.** Aux dossiers 1 et 3, le seuil de risque α est tiré pour chaque élève : **5 % ou 1 %**, avec la même probabilité. Le dossier 2 reste à **5 %**, parce que sa note dépend de la puissance du test (voir [Ce que rapporte un achat](#ce-que-rapporte-un-achat-sur-de-nombreuses-parties)). La consigne de chaque dossier indique son seuil, comme les libellés de la fiche et les pistes qui en dépendent. Les dossiers ouverts avant cette règle restent à 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
 5. **Rendre le verdict.** Une erreur numérique ouvre une seule reprise à **−5 points**. Les décisions et les réponses d’interprétation du premier envoi restent figées. La colonelle explique la conclusion et détaille les points.
 6. **Passer l’examen de grade.** Cinq questions par dossier, une tentative par question, **+5** si la réponse est juste et **0** sinon. Chaque réponse donne accès à son explication. On peut reprendre l’examen plus tard tant que le dossier reste ouvert. La classe reçoit les mêmes questions, avec les choix mélangés pour chaque élève.
 
@@ -219,7 +219,7 @@ Exemple après un achat de dix mesures. Le compteur et la jauge s’adaptent aus
 
 1. Sur les **20 premières mesures uniquement**, calculer la moyenne et l’écart-type corrigé s. L’intervalle bilatéral à 95 % est donné par la moyenne ± le quantile de Student d’ordre 0,975 à 19 degrés de liberté × s / √20. Saisir les deux bornes. Le quantile vaut environ 2,093, à conserver en pleine précision dans le calcul.
 2. Fixer la taille finale n. Tester H₀ « μ ≤ 12 cm » contre H₁ « μ > 12 cm ». Recalculer la moyenne et l’écart-type corrigé sur **les n mesures**. Saisir t = (moyenne − 12) / (s / √n) et la probabilité d’obtenir une valeur de Student au moins aussi grande en supposant μ = 12, avec n − 1 degrés de liberté.
-3. Choisir **« Refuser le lot »** si p < α et **« Accepter le lot »** sinon. Dans ce dernier cas, on manque de preuves d’un dépassement. La conformité reste incertaine.
+3. Choisir **« Refuser le lot »** si p < 0,05 et **« Accepter le lot »** sinon. Dans ce dernier cas, on manque de preuves d’un dépassement. La conformité reste incertaine.
 4. Répondre, même sans achat, à « Que permet un échantillon plus grand à seuil fixé ? ». La réponse attendue est **« Mieux détecter un dépassement réel »**. Les deux distracteurs sont « Augmenter le seuil de risque » et « Garantir une décision sans erreur ».
 
 **Deux précautions pour le corrigé.** La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %. Le test demandé est à 5 %. Par ailleurs, essayer plusieurs tailles jusqu’à obtenir un rejet change le risque d’erreur. Le rapport permet de revenir sur les tailles acquises après le verdict.
@@ -282,7 +282,7 @@ Les puissances affichées concernent uniquement les lots de moyenne 13 cm. Les d
 | 30 | 69 % | 76,8 % | 80,1 |
 | 40 | 80 % | 85,1 % | 81,1 |
 
-Ce tableau vaut au seuil de 5 %. Au seuil de 1 %, sur les mêmes lots :
+Ce tableau vaut au seuil de 5 %, celui du dossier. Pour mémoire, au seuil de 1 %, sur les mêmes lots :
 
 | Mesures | Puissance affichée à 13 cm | Décisions en accord avec le lot | Score moyen de l’enquête |
 |---:|---:|---:|---:|
@@ -290,7 +290,7 @@ Ce tableau vaut au seuil de 5 %. Au seuil de 1 %, sur les mêmes lots :
 | 30 | 41 % | 55,5 % | 67,3 |
 | 40 | 55 % | 66,1 % | 69,6 |
 
-Entre 20 et 30 mesures, la p-valeur augmente dans environ **36,7 %** des séries, quel que soit le seuil. Le meilleur score possible reste à 20 mesures, tandis que le meilleur score moyen de ces trois stratégies revient à 40 mesures, aux deux seuils. Un achat rapporte davantage à 1 % (environ +2,9 puis +2,3 points) qu’à 5 % (+3,2 puis +1,0). En revanche, le dossier 2 rapporte en moyenne une douzaine de points de moins à 1 %, car un lot défectueux est moins souvent refusé : le classement d’une classe mêle donc des élèves qui n’ont pas tous eu le même seuil.
+Entre 20 et 30 mesures, la p-valeur augmente dans environ **36,7 %** des séries, quel que soit le seuil. Le meilleur score possible reste à 20 mesures, tandis que le meilleur score moyen de ces trois stratégies revient à 40 mesures. À 1 %, le dossier rapporterait en moyenne une douzaine de points de moins : la ligne « Qualité réelle du lot » vaut 60 × (0,75 × puissance + 0,25) − 30 points en moyenne, et la puissance tombe de 53 à 25 % avec 20 mesures. Comme le seuil serait imposé par le tirage et non choisi par l’élève, le dossier 2 reste à 5 % pour que deux élèves qui travaillent aussi bien aient la même espérance de points.
 
 **Piste de réécriture.** Donner au fournisseur une réplique après le verdict et demander à l’élève de défendre sa décision avant de révéler la moyenne réelle. Veut-on montrer les scores moyens avant l’achat ou garder la comparaison pour ce débat ?
 

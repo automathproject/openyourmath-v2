@@ -6,10 +6,11 @@ import { number, probability } from "../answers.js";
 import { vocabulary } from "../maths/statistique/vocabulaire.js";
 
 export const params = {
-  // Seuils de risque possibles : chaque dossier d'un élève en reçoit un, tiré
-  // avec sa graine et connu de l'élève. Le premier est celui des dossiers
-  // enregistrés avant que le seuil varie.
-  alphas: [0.05, 0.01],
+  // Seuil de risque, connu de l'élève. Il ne varie pas dans ce dossier : la
+  // ligne « Qualité réelle du lot » dépend de la puissance, qui tombe de 53 à
+  // 25 % à 1 % (20 mesures). Un élève tiré à 1 % perdrait en moyenne une
+  // douzaine de points à travail égal (voir tests/bareme.js).
+  alphas: [0.05],
   // Clause du contrat : une moyenne de 12 cm est encore conforme (H₀ : μ ≤ 12).
   limit: 12,
   // Écart-type des mesures, inconnu de l'élève.
@@ -24,7 +25,7 @@ export const params = {
   t975: 2.09302405,
   // Puissance du test unilatéral pour des lots de moyenne 13 cm, en %, selon
   // le seuil (simulation de 200 000 lots par taille, vérifiée dans
-  // tests/game.test.js).
+  // tests/game.test.js). La ligne 1 % documente le choix de rester à 5 %.
   power: {
     0.05: { 20: 53, 30: 69, 40: 80 },
     0.01: { 20: 25, 30: 41, 40: 55 },

@@ -6,16 +6,15 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 ## Prochaine version, non déployée
 
-**Seuil de risque variable : 5 % ou 1 %.**
+**Seuil de risque variable aux dossiers 1 et 3 : 5 % ou 1 %.**
 
-- Chaque dossier de chaque élève reçoit son seuil α, tiré avec la même probabilité parmi 5 % et 1 % (`params.alphas` de chaque dossier). Le tirage utilise une graine dérivée : les données ne changent pas, sauf au dossier 1, dont le tirage exige que le premier tableau rejette l’indépendance au seuil choisi.
+- Aux dossiers 1 et 3, chaque élève reçoit son seuil α, tiré avec la même probabilité parmi 5 % et 1 % (`params.alphas`). Le tirage utilise une graine dérivée : les données ne changent pas, sauf au dossier 1, dont le tirage exige que le premier tableau rejette l’indépendance au seuil choisi. Le dossier 3 garantissait déjà une p-valeur inférieure à 1 % ou supérieure à 20 %. Dans les deux dossiers, le seuil ne change donc pas l’espérance de points.
+- Le dossier 2 reste à 5 %. Sa ligne « Qualité réelle du lot » dépend de la puissance, qui tomberait de 53, 69 et 80 % à 25, 41 et 55 % à 1 % : un élève tiré à 1 % perdrait en moyenne une douzaine de points à travail égal. Ces puissances à 1 % restent calculées et testées, et `tests/bareme.js` affiche les deux seuils pour justifier ce choix.
 - La consigne, les libellés « Décision au seuil de… », la jauge et le tableau de puissance du dossier 2, la correction et les pistes qui citaient 5 % ou 0,05 indiquent le seuil du dossier. Le message du téléphone de la colonelle invite à lire le seuil dans chaque consigne. Le lexique donne les fonctions du tableur avec α.
-- Dossier 2 : puissances à 1 % de 25, 41 et 55 % pour 20, 30 et 40 mesures (simulation de 200 000 lots), vérifiées par le test Monte-Carlo comme celles à 5 %. Acheter des mesures reste rentable aux deux seuils, mais le dossier rapporte en moyenne une douzaine de points de moins à 1 % (`node tests/bareme.js`).
-- Le dossier 3 garantissait déjà une p-valeur inférieure à 1 % ou supérieure à 20 % : sa décision ne dépend pas du seuil.
 - Le tableau de bord et l’export CSV indiquent le seuil de chaque dossier. Les dossiers déjà ouverts, sans seuil enregistré, restent à 5 %.
 - Les énoncés sur papier restent au seuil de 5 % ; `generate(graine, 0.05)` impose ce seuil pour reproduire leurs corrigés.
 
-**Retour arrière.** Une version antérieure corrigerait à 5 % un dossier tiré à 1 %, alors que l’élève a travaillé à 1 %. Avant un retour arrière, terminer ou clore les séances ouvertes avec cette version.
+**Retour arrière.** Une version antérieure corrigerait à 5 % un dossier 1 ou 3 tiré à 1 %. Les décisions attendues n’en changeraient pas, mais la consigne aurait annoncé un autre seuil. Avant un retour arrière, terminer ou clore de préférence les séances ouvertes avec cette version.
 
 **Nouveau nom : enquete-statistique.**
 

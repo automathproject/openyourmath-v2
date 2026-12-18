@@ -1,6 +1,7 @@
 // Exécuter avec node tests/bareme.js. Une taille est fixée avant de voir la série.
-// Pour chaque lot, on compare les trois préfixes des mêmes 40 observations, à
-// chacun des seuils de risque du dossier.
+// Pour chaque lot, on compare les trois préfixes des mêmes 40 observations, au
+// seuil du dossier (5 %) et, pour mémoire, à 1 % : ce second tableau justifie
+// que le dossier 2 ne fasse pas varier son seuil.
 import { generate, solve } from "../engine/cases/index.js";
 import { params } from "../engine/cases/batch.js";
 import { play } from "../engine/game.js";
@@ -8,7 +9,7 @@ import assert from "node:assert/strict";
 const { rules } = play(null, { action: "solo" }).response;
 const N = 100000;
 const sizes = [20, 30, 40];
-for (const alpha of params.alphas) {
+for (const alpha of Object.keys(params.power).map(Number)) {
   const hits = [0, 0, 0];
   let rises = 0;
   for (let j = 0; j < N; j++) {

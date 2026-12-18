@@ -67,3 +67,11 @@ test("Les mathématiques ne connaissent pas le jeu", () => {
       file,
     );
 });
+
+test("Seul le dossier 2 garde un seuil fixe, car sa note dépend de la puissance", () => {
+  assert.deepEqual(cases[1].params.alphas, [0.05, 0.01]);
+  assert.deepEqual(cases[2].params.alphas, [0.05]);
+  assert.deepEqual(cases[3].params.alphas, [0.05, 0.01]);
+  for (let j = 0; j < 200; j++)
+    assert.equal(generate("fixe/" + j + "/2").alpha, 0.05);
+});
