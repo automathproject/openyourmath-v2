@@ -6,7 +6,7 @@
 
 Le jeu est indépendant de l’application SvelteKit. Le bloc dédié à jeu.openyourmath.org dans le Caddyfile racine relie le proxy au conteneur du jeu. Les séances ChatGPT et VPS sont indépendantes. Le site d’essai utilise un Worker avec D1 pour stocker les séances. Ici, le même moteur et la même interface fonctionnent avec Node et SQLite. La vérification des réponses se fait côté serveur dans les deux cas.
 
-Sur le VPS, le jeu occupe le préfixe `/enquete/` de jeu.openyourmath.org : pages, ressources et API (`/enquete/api`). Les pages utilisent des adresses relatives. La racine du domaine appartient au [catalogue](../catalogue/), servi par un autre conteneur. Le pied de page et la marque de l’accueil du jeu y ramènent, et rouvrir la fiche dans le même onglet reprend la partie active.
+Sur le VPS, le jeu occupe le préfixe `/enquete-statistique/` de jeu.openyourmath.org : pages, ressources et API (`/enquete-statistique/api`). L’ancien préfixe `/enquete/`, utilisé jusqu’à la version 2026.12.18-3, redirige de façon permanente (308) vers le nouveau, API comprise, pour les liens déjà diffusés et les onglets restés ouverts. Dans le dépôt, le jeu se trouve dans `game/enquete-statistique/`. Sur le VPS, l’image, le conteneur, le volume et le répertoire gardent le nom `enquete-base`. Les pages utilisent des adresses relatives. La racine du domaine appartient au [catalogue](../catalogue/), servi par un autre conteneur. Le pied de page et la marque de l’accueil du jeu y ramènent, et rouvrir la fiche dans le même onglet reprend la partie active.
 
 ## Essayer
 
@@ -17,7 +17,7 @@ npm test
 npm start
 ```
 
-Ouvrir http://127.0.0.1:3200/enquete/ pour le jeu. Pour voir le catalogue et le jeu ensemble, comme sur le domaine, lancer plutôt `npm start` depuis le [dossier des jeux](../README.md). Pour un réseau de classe de confiance, lancer `HOST=0.0.0.0 PORT=3200 npm start`. Préférer HTTPS pour l’accès au presse-papiers et la confidentialité des jetons. Par défaut, les données restent dans `var/sessions.sqlite`. Le chemin est configurable avec `GAME_DB`.
+Ouvrir http://127.0.0.1:3200/enquete-statistique/ pour le jeu. Pour voir le catalogue et le jeu ensemble, comme sur le domaine, lancer plutôt `npm start` depuis le [dossier des jeux](../README.md). Pour un réseau de classe de confiance, lancer `HOST=0.0.0.0 PORT=3200 npm start`. Préférer HTTPS pour l’accès au presse-papiers et la confidentialité des jetons. Par défaut, les données restent dans `var/sessions.sqlite`. Le chemin est configurable avec `GAME_DB`.
 
 - **Solo**. Ouvrir le premier dossier, copier les relevés dans un tableur, calculer et rendre un verdict. Les dossiers suivants s’ouvrent après la correction. Les décisions sont figées au premier envoi, même en cas de reprise des calculs.
 - **Classe**. Dans « Espace enseignant », créer une séance, régler le barème puis communiquer le code de six caractères. Chaque élève rejoint la séance depuis son propre navigateur, y compris après le démarrage. Le nombre d’élèves n’est pas plafonné. Démarrer, ouvrir les dossiers à tour de rôle et utiliser « Détails » pour les corrections et les solutions. Le classement s’actualise toutes les trois secondes. Clore avant le tribunal. Pour un duel, choisir un contradicteur qui plaide le verdict opposé sur les mêmes données.

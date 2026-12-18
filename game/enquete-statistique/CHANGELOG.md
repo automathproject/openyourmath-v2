@@ -6,6 +6,14 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 ## Prochaine version, non déployée
 
+**Nouveau nom : enquete-statistique.**
+
+- Le jeu passe de `/enquete/` à `/enquete-statistique/`, API comprise (`/enquete-statistique/api`). Le jeu redirige l’ancien préfixe avec un code 308, qui conserve la méthode : les liens déjà diffusés fonctionnent, et un onglet resté ouvert continue de poster sur `/enquete/api` sans erreur.
+- Dans le dépôt, `game/enquete/` devient `game/enquete-statistique/`. L’image du catalogue `enquete.webp` devient `enquete-statistique.webp`.
+- Sur le VPS, rien ne change de nom : l’image `enquete-base`, le conteneur, le volume `enquete-base_donnees` et le répertoire `~/enquete-base`. Les clés du navigateur gardent le préfixe `enquete.v1.` : les élèves et les enseignants restent connectés.
+
+**Livraison.** Livrer d’abord la nouvelle image du jeu, puis le Caddyfile, qui envoie `/enquete-statistique` et `/enquete` au jeu. Enfin, livrer le catalogue, dont la fiche pointe vers la nouvelle adresse. Si le Caddyfile passe avant l’image, l’ancien jeu répond 404 sur `/enquete-statistique/` le temps de la livraison.
+
 **Contenu mathématique regroupé par dossier.** Cette partie ne change ni les règles, ni les tirages, ni les textes affichés.
 
 - `engine/stats/` réunit les lois et les tests statistiques, sans rien qui concerne le jeu.

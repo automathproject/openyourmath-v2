@@ -8,7 +8,9 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 
 // Préfixe → serveur du jeu. Ajouter ici chaque nouveau jeu du catalogue.
-const games = { enquete: "enquete/server.js" };
+const games = { "enquete-statistique": "enquete-statistique/server.js" };
+// Anciens préfixes, transmis au jeu qui les redirige vers le nouveau.
+const aliases = { enquete: "enquete-statistique" };
 
 const site = join(import.meta.dirname, "catalogue", "site");
 const types = {
@@ -80,7 +82,8 @@ async function serve(res, path) {
 
 const server = createServer((req, res) => {
   const path = req.url.split("?")[0];
-  const name = path.match(/^\/([a-z0-9-]+)(?:\/|$)/)?.[1];
+  const first = path.match(/^\/([a-z0-9-]+)(?:\/|$)/)?.[1],
+    name = aliases[first] ?? first;
   if (backends.has(name)) return proxy(req, res, backends.get(name));
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405);

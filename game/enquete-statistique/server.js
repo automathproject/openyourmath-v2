@@ -37,9 +37,12 @@ const types = {
   ".webp": "image/webp",
   ".txt": "text/plain; charset=utf-8",
 };
-// Le jeu occupe le préfixe /enquete/ de jeu.openyourmath.org. Le catalogue et
-// les autres jeux du domaine sont servis par leurs propres conteneurs.
-const prefix = "/enquete/";
+// Le jeu occupe le préfixe /enquete-statistique/ de jeu.openyourmath.org. Le
+// catalogue et les autres jeux du domaine sont servis par leurs propres conteneurs.
+const prefix = "/enquete-statistique/";
+// Ancien préfixe, jusqu'à la version 2026.12.18-3 : redirection permanente qui
+// conserve la méthode, pour les liens connus et les onglets restés ouverts.
+const legacy = "/enquete";
 const api = prefix + "api";
 const assets = new Map();
 const dir = join(import.meta.dirname, "public");
@@ -50,9 +53,10 @@ for (const name of readdirSync(dir)) {
 }
 assets.set(prefix, assets.get(prefix + "index.html"));
 // Les ressources sont désignées par des adresses relatives : la page doit être
-// ouverte sous /enquete/, avec la barre finale. La racine ne sert qu'en local.
+// ouverte sous /enquete-statistique/, avec la barre finale. La racine ne sert
+// qu'en local.
 const redirects = new Map([
-  ["/enquete", prefix],
+  [prefix.slice(0, -1), prefix],
   ["/", prefix],
 ]);
 const server = createServer({ requestTimeout: 12000 }, async (req, res) => {
@@ -63,6 +67,11 @@ const server = createServer({ requestTimeout: 12000 }, async (req, res) => {
     "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   );
   const [path, query] = req.url.split("?");
+  if (path === legacy || path.startsWith(legacy + "/")) {
+    const rest = path.slice(legacy.length + 1);
+    res.writeHead(308, { Location: prefix + rest + (query ? "?" + query : "") });
+    return res.end();
+  }
   if (req.method === "GET" || req.method === "HEAD") {
     const target = redirects.get(path);
     if (target) {

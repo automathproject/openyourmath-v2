@@ -1,12 +1,12 @@
 # Jeux OpenYourMath
 
-[Catalogue des jeux](https://jeu.openyourmath.org/) · [Fiche pédagogique de L’Enquête de la base](enquete/pedagogie/README.md)
+[Catalogue des jeux](https://jeu.openyourmath.org/) · [Fiche pédagogique de L’Enquête de la base](enquete-statistique/pedagogie/README.md)
 
 ## Trouver une ressource
 
 | Jeu | Pour les élèves | Pour préparer le cours | Pour faire évoluer le jeu |
 |---|---|---|---|
-| L’Enquête de la base | [Trois exercices sans solutions](enquete/pedagogie/enonces.md) | [Corrigés mathématiques](enquete/pedagogie/corriges.md) | [Scénario, points et QCM](enquete/conception/scenario-et-bareme.md) · [Exploitation technique](enquete/README.md) · [Historique des versions](enquete/CHANGELOG.md) |
+| L’Enquête de la base | [Trois exercices sans solutions](enquete-statistique/pedagogie/enonces.md) | [Corrigés mathématiques](enquete-statistique/pedagogie/corriges.md) | [Scénario, points et QCM](enquete-statistique/conception/scenario-et-bareme.md) · [Exploitation technique](enquete-statistique/README.md) · [Historique des versions](enquete-statistique/CHANGELOG.md) |
 
 ## Organisation du domaine
 
@@ -15,7 +15,7 @@
 | Adresse | Service | Source |
 |---|---|---|
 | `/` et tout chemin non attribué | `jeu-catalogue:3300`, pages statiques | [catalogue/](catalogue/) |
-| `/enquete/` | `enquete-base:3200`, Node et SQLite | [enquete/](enquete/) |
+| `/enquete-statistique/` (et l’ancien `/enquete/`, redirigé) | `enquete-base:3200`, Node et SQLite | [enquete-statistique/](enquete-statistique/) |
 
 Le routage est décrit dans le bloc jeu.openyourmath.org du [Caddyfile racine](../Caddyfile). Le fichier [dev.js](dev.js) le reproduit en local.
 
@@ -29,12 +29,12 @@ Node 24 ou plus suffit, sans installation de paquets. Les tests de ce dossier ne
 ### Ajouter un jeu
 
 1. Créer `game/<prefixe>/` avec un `server.js` qui sert ses pages sous `/<prefixe>/` avec des adresses relatives, et son API sous ce même préfixe. Le préfixe est en minuscules, sans accent. Le jeu ne doit pas utiliser la racine du domaine, réservée au catalogue. Préfixer aussi ses clés de stockage du navigateur.
-2. Lui donner son conteneur, son utilisateur système, son volume éventuel et ses limites de ressources, sur le modèle de [enquete/deploy](enquete/deploy/).
+2. Lui donner son conteneur, son utilisateur système, son volume éventuel et ses limites de ressources, sur le modèle de [enquete/deploy](enquete-statistique/deploy/).
 3. Ajouter ses documents `pedagogie/` (voir [Documents pédagogiques d’un jeu](#documents-pédagogiques-dun-jeu)).
 4. Déclarer le préfixe dans `games` de [dev.js](dev.js), puis ajouter une fiche dans [catalogue/site/index.html](catalogue/site/index.html), avec son illustration copiée dans `catalogue/site/`. Placer son volet `<details class="prerequis">` après le lien du jeu, dans le même article, pour qu’il se déplie sans lancer la partie. Y décrire les prérequis sans révéler les méthodes que le jeu fait découvrir. Mettre à jour la liste attendue dans [le test du catalogue](catalogue/tests/catalogue.test.js), qui vérifie que chaque fiche mène à un jeu doté d’un serveur et d’une fiche pédagogique.
 5. Ajouter au bloc jeu.openyourmath.org du Caddyfile racine un `handle` pour le préfixe, avant le `handle` final du catalogue.
 
-Ne rien mettre en commun entre les jeux avant d’en avoir besoin à deux. La bibliothèque statistique de l’enquête, `enquete/engine/stats/`, ne dépend déjà plus du jeu : c’est la première candidate. L’accès enseignant et le stockage viendront ensuite.
+Ne rien mettre en commun entre les jeux avant d’en avoir besoin à deux. La bibliothèque statistique de l’enquête, `enquete-statistique/engine/stats/`, ne dépend déjà plus du jeu : c’est la première candidate. L’accès enseignant et le stockage viendront ensuite.
 
 ### Déployer le catalogue
 

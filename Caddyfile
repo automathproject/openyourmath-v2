@@ -37,8 +37,9 @@ atelier.openyourmath.org {
 # tout le reste du domaine revient au catalogue. game/dev.js reproduit ce routage.
 jeu.openyourmath.org {
     encode zstd gzip
-    @enquete path /enquete /enquete/*
-    handle @enquete {
+    # /enquete et /enquete/* : ancienne adresse, redirigée par le jeu (308).
+    @enquete_statistique path /enquete-statistique /enquete-statistique/* /enquete /enquete/*
+    handle @enquete_statistique {
         reverse_proxy enquete-base:3200
     }
     handle {

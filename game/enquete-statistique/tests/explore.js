@@ -1,6 +1,6 @@
 // À exécuter depuis le dépôt OpenYourMath avec Chromium et Playwright. Le
 // serveur de développement de game/ reproduit le routage du domaine : catalogue
-// à la racine, enquête sous /enquete/.
+// à la racine, enquête sous /enquete-statistique/.
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -29,7 +29,7 @@ try {
       .first()
       .click();
   const request = async (payload) => {
-    const res = await page.request.post(url + "/enquete/api", { data: payload });
+    const res = await page.request.post(url + "/enquete-statistique/api", { data: payload });
     assert(res.ok(), await res.text());
     return res.json();
   };

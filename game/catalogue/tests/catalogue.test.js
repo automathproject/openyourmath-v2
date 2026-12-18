@@ -23,7 +23,7 @@ test("Chaque ressource du catalogue est servie par le catalogue lui-même", () =
 
 test("Chaque fiche ouvre un jeu du dépôt sous son propre préfixe", () => {
   const prefixes = links.filter((l) => /^\/[a-z0-9-]+\/$/.test(l));
-  assert.deepEqual(prefixes, ["/enquete/"]);
+  assert.deepEqual(prefixes, ["/enquete-statistique/"]);
   for (const prefix of prefixes) {
     const dir = join(games, prefix.slice(1, -1));
     assert(existsSync(join(dir, "server.js")), prefix + " : serveur absent");

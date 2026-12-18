@@ -1,6 +1,6 @@
 # L’Enquête de la base · Fiche pédagogique
 
-[Catalogue pédagogique](../../README.md) · [Énoncés à distribuer](enonces.md) · [Corrigés enseignants](corriges.md) · [Ouvrir le jeu](https://jeu.openyourmath.org/enquete/)
+[Catalogue pédagogique](../../README.md) · [Énoncés à distribuer](enonces.md) · [Corrigés enseignants](corriges.md) · [Ouvrir le jeu](https://jeu.openyourmath.org/enquete-statistique/)
 
 **Statistique inférentielle · Solo ou classe · 3 dossiers · 15 questions de révision**
 

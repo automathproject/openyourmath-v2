@@ -46,7 +46,7 @@ tests/
 /tmp-avatar/
 
 # Jeu « L'Enquête de la base » : application indépendante, construite à part
-# avec game/enquete/deploy/Dockerfile et son propre .dockerignore.
+# avec game/enquete-statistique/deploy/Dockerfile et son propre .dockerignore.
 /game/
 
 # Secrets et configuration locale : l'application lit son environnement à
