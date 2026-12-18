@@ -1,9 +1,16 @@
 // Dossier 3 · Les alertes radar : khi deux d'adéquation à la loi uniforme.
 // Les deux scénarios (journée ordinaire ou anomalie) sont équiprobables.
-import { goodnessOfFit } from "../stats/tests.js";
-import { alpha, chiSquareName } from "./common.js";
+import { goodnessOfFit } from "../maths/statistique/tests.js";
+import { number, integer, probability } from "../answers.js";
+import {
+  vocabulary,
+  chiSquareFamily,
+  chiSquareName,
+} from "../maths/statistique/vocabulaire.js";
 
 export const params = {
+  // Seuil de risque des tests, fixé par la colonelle et connu de l'élève.
+  alpha: 0.05,
   alerts: 120,
   // Six tranches de quatre heures, équiprobables d'après le manuel.
   slots: 6,
@@ -19,8 +26,8 @@ export const params = {
   ordinaryP: 0.2,
   ordinaryPeak: 28,
 };
-const { alerts, slots } = params;
-export const publicParams = { alerts, slots };
+const { alpha, alerts, slots } = params;
+export const publicParams = { alpha, alerts, slots };
 
 const expected = Array(slots).fill(alerts / slots);
 const fit = (counts) => goodnessOfFit(counts, expected);
@@ -57,6 +64,9 @@ export function solve(data) {
 
 export const visible = (data) => ({ counts: data.counts });
 
+// Champs numériques de la fiche et leur type de réponse.
+export const fields = { x: number(0.05), df: integer(), p: probability(0.01) };
+
 export const choices = {
   peak: ["none", ...Array.from({ length: slots }, (_, k) => String(k))],
   final: ["keep", "reject"],
@@ -79,8 +89,14 @@ export const method = {
   name: "Khi deux d’adéquation",
   hint: "Une alerte occupe une tranche horaire. Avez-vous une deuxième caractéristique pour la classer, ou seulement une répartition prévue par le manuel ?",
   next: "Le manuel fixe les six probabilités avant le relevé. Quelle méthode du lexique compare les effectifs d’une seule variable aux prévisions d’un modèle ?",
-  family:
-    "Vous avez la famille. Précisez l’objectif du test. Les proportions attendues viennent-elles d’un deuxième classement des alertes ou du manuel ?",
+  vocabulary,
+  // Réponses incomplètes qui appellent une aide ciblée.
+  partial: [
+    {
+      pattern: chiSquareFamily,
+      hint: "Vous avez la famille. Précisez l’objectif du test. Les proportions attendues viennent-elles d’un deuxième classement des alertes ou du manuel ?",
+    },
+  ],
   matches: (name) =>
     chiSquareName(
       "(?:adequation|ajustement|conformite|uniformite)",

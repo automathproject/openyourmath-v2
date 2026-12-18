@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { random, student, chiP } from "../engine/stats/distributions.js";
+import { random } from "../engine/random.js";
+import { student, chiP } from "../engine/maths/statistique/distributions.js";
 import {
   independent,
   goodnessOfFit,
   oneSampleT,
-} from "../engine/stats/tests.js";
+} from "../engine/maths/statistique/tests.js";
 import { generate, solve } from "../engine/cases/index.js";
 import { measure, params as batch } from "../engine/cases/batch.js";
 import { play, rank } from "../engine/game.js";
@@ -273,4 +274,13 @@ test("Méthode révélée après trois essais, avec pénalité au verdict", () =
     assert.equal(result.cases[0].result.breakdown["Méthode révélée"], -10);
     assert.equal(result.me.score, 70);
   }
+});
+test("Types de réponses : tolérance, entier exact, probabilité", async () => {
+  const { number, integer, probability } = await import("../engine/answers.js");
+  const x = number(0.05), df = integer(), p = probability(0.01);
+  assert(x.correct(1, 1.05) && !x.correct(1, 1.0501));
+  assert(df.valid(2.5) && !df.correct(2, 2.5) && df.correct(3, 3));
+  assert(p.valid(0) && p.valid(1) && !p.valid(1.01) && !p.valid(-0.001));
+  assert(p.correct(0.04, 0.05) && !p.correct(0.04, 0.0501));
+  for (const t of [x, df, p]) assert(!t.valid("0,5") && !t.valid(NaN));
 });

@@ -29,12 +29,18 @@ Node 24 ou plus suffit, sans installation de paquets. Les tests de ce dossier ne
 ### Ajouter un jeu
 
 1. Créer `game/<prefixe>/` avec un `server.js` qui sert ses pages sous `/<prefixe>/` avec des adresses relatives, et son API sous ce même préfixe. Le préfixe est en minuscules, sans accent. Le jeu ne doit pas utiliser la racine du domaine, réservée au catalogue. Préfixer aussi ses clés de stockage du navigateur.
-2. Lui donner son conteneur, son utilisateur système, son volume éventuel et ses limites de ressources, sur le modèle de [enquete/deploy](enquete-statistique/deploy/).
+2. Lui donner son conteneur, son utilisateur système, son volume éventuel et ses limites de ressources, sur le modèle de [enquete-statistique/deploy](enquete-statistique/deploy/).
 3. Ajouter ses documents `pedagogie/` (voir [Documents pédagogiques d’un jeu](#documents-pédagogiques-dun-jeu)).
 4. Déclarer le préfixe dans `games` de [dev.js](dev.js), puis ajouter une fiche dans [catalogue/site/index.html](catalogue/site/index.html), avec son illustration copiée dans `catalogue/site/`. Placer son volet `<details class="prerequis">` après le lien du jeu, dans le même article, pour qu’il se déplie sans lancer la partie. Y décrire les prérequis sans révéler les méthodes que le jeu fait découvrir. Mettre à jour la liste attendue dans [le test du catalogue](catalogue/tests/catalogue.test.js), qui vérifie que chaque fiche mène à un jeu doté d’un serveur et d’une fiche pédagogique.
 5. Ajouter au bloc jeu.openyourmath.org du Caddyfile racine un `handle` pour le préfixe, avant le `handle` final du catalogue.
 
-Ne rien mettre en commun entre les jeux avant d’en avoir besoin à deux. La bibliothèque statistique de l’enquête, `enquete-statistique/engine/stats/`, ne dépend déjà plus du jeu : c’est la première candidate. L’accès enseignant et le stockage viendront ensuite.
+Ne rien mettre en commun entre les jeux avant d’en avoir besoin à deux. Les jeux couvriront d’autres domaines que la statistique. Chaque jeu sépare donc trois couches, sur le modèle de l’enquête :
+
+- **les mathématiques**, rangées par domaine dans `engine/maths/<domaine>/` (`statistique`, puis par exemple `probabilites`, `algebre`, `analyse`, `geometrie`, `arithmetique`). On y met les lois, les calculs et le vocabulaire du domaine utile pour reconnaître une réponse rédigée. Ce code ne connaît pas le jeu ;
+- **le contenu de chaque situation** (`engine/cases/`) : paramètres, dont les seuils et tolérances propres à l’exercice, tirage, corrigé, champs de la fiche avec leur type de réponse, méthode attendue et aides. C’est là que se rencontrent les mathématiques et l’habillage ;
+- **la mécanique de jeu**, qui ne suppose aucun domaine : séances, barème, grades, examens, reconnaissance d’une méthode (`method.js`), types de réponses (`answers.js`) et tirage à graine (`random.js`). Un nouveau domaine ajoute ses types de réponses dans `answers.js` (fraction exacte, expression, intervalle…) au lieu de modifier le barème.
+
+Le premier candidat au partage est `enquete-statistique/engine/maths/statistique/`, qui deviendra `game/maths/statistique/` dès qu’un deuxième jeu en aura besoin. Les images Docker seront alors construites depuis `game/`. La mécanique de jeu, l’accès enseignant et le stockage viendront ensuite.
 
 ### Déployer le catalogue
 

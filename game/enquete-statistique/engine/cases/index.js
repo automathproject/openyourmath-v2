@@ -2,7 +2,7 @@
 // mathématique d'un dossier : paramètres, tirage, corrigé, règles de
 // correction et méthode attendue. Ils restent sur le serveur, sauf
 // publicParams, transmis à l'interface avec le dossier.
-import { random } from "../stats/distributions.js";
+import { random } from "../random.js";
 import * as losses from "./losses.js";
 import * as batch from "./batch.js";
 import * as radar from "./radar.js";

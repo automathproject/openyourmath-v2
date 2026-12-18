@@ -16,8 +16,9 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 **Contenu mathématique regroupé par dossier.** Cette partie ne change ni les règles, ni les tirages, ni les textes affichés.
 
-- `engine/stats/` réunit les lois et les tests statistiques, sans rien qui concerne le jeu.
-- `engine/cases/` contient un module par dossier : paramètres, tirage, corrigé, choix possibles et méthode attendue. Le seuil de 5 % et les tolérances de correction sont dans `cases/common.js`. `engine/statistics.js` disparaît.
+- `engine/maths/statistique/` réunit les lois, les tests et le vocabulaire statistiques, sans rien qui concerne le jeu. Le dossier `maths/` est rangé par domaine pour accueillir d’autres jeux.
+- `engine/cases/` contient un module par dossier : paramètres (dont le seuil α), tirage, corrigé, champs avec leur type de réponse, choix possibles et méthode attendue. `engine/statistics.js` disparaît.
+- La mécanique ne suppose plus de domaine : `engine/answers.js` définit les types de réponses (nombre à une tolérance près, entier exact, probabilité) au lieu de déduire la tolérance du nom du champ ; `engine/random.js` produit le tirage à graine ; `method.js` reçoit de chaque dossier le vocabulaire de son domaine (graphies du khi deux) et ses aides ciblées. α devient un paramètre public de chaque dossier.
 - `grade()` ne fait plus que convertir en points ce que le dossier dit d’une fiche.
 - Les valeurs du dossier 2 (limite de 12 cm, lots de 13 cm, σ = 2,5 cm, tailles, puissances) et du dossier 3 (120 alertes, six tranches) ne sont plus recopiées dans l’interface. Le serveur les transmet avec les données du dossier (`params`). Le test Monte-Carlo vérifie maintenant les puissances affichées.
 - Vérification : sur 900 tirages et 40 parties de classe jouées de façon déterministe (5 967 requêtes), les réponses du moteur sont identiques à celles de la version 2026.12.18-3. L’équilibrage du dossier 2 et les textes du dossier 2 dans le navigateur le sont aussi.

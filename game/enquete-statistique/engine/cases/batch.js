@@ -1,10 +1,13 @@
 // Dossier 2 · Dumont Armement : intervalle de Student sur les premières
 // mesures, puis test unilatéral à droite sur toutes les mesures acquises.
-import { normal, student } from "../stats/distributions.js";
-import { oneSampleT } from "../stats/tests.js";
-import { alpha } from "./common.js";
+import { normal, student } from "../maths/statistique/distributions.js";
+import { oneSampleT } from "../maths/statistique/tests.js";
+import { number, probability } from "../answers.js";
+import { vocabulary } from "../maths/statistique/vocabulaire.js";
 
 export const params = {
+  // Seuil de risque des tests, fixé par la colonelle et connu de l'élève.
+  alpha: 0.05,
   // Clause du contrat : une moyenne de 12 cm est encore conforme (H₀ : μ ≤ 12).
   limit: 12,
   // Écart-type des mesures, inconnu de l'élève.
@@ -23,8 +26,8 @@ export const params = {
 };
 // Ce que l'interface peut afficher : ni la part des lots défectueux, ni la
 // moyenne des lots conformes.
-const { limit, sigma, defective, sizes, power } = params;
-export const publicParams = { limit, sigma, defective, sizes, power };
+const { alpha, limit, sigma, defective, sizes, power } = params;
+export const publicParams = { alpha, limit, sigma, defective, sizes, power };
 
 // Mesure positive arrondie au centième.
 export function measure(r, mu) {
@@ -70,6 +73,14 @@ export function steps(data, n) {
   return out;
 }
 
+// Champs numériques de la fiche et leur type de réponse.
+export const fields = {
+  lo: number(0.05),
+  hi: number(0.05),
+  t: number(0.05),
+  p: probability(0.01),
+};
+
 export const choices = {
   why: ["power", "alpha", "truth"],
   final: ["reject", "accept"],
@@ -90,10 +101,15 @@ export const bonusLabel = "Taille de l’échantillon";
 
 export const method = {
   name: "Test de Student à un échantillon, unilatéral à droite",
-  direction:
-    "Un écart moyen de 10 cm justifierait-il un refus ? Et de 14 cm ? Choisissez le sens du test en fonction de la clause du contrat.",
-  // Mots qui trahissent un mauvais sens de test.
-  wrongSide: /\b(?:bilateral|bilaterale|gauche|inferieur)\b/,
+  vocabulary,
+  // Réponses incomplètes qui appellent une aide ciblée : ces mots trahissent un
+  // mauvais sens de test.
+  partial: [
+    {
+      pattern: /\b(?:bilateral|bilaterale|gauche|inferieur)\b/,
+      hint: "Un écart moyen de 10 cm justifierait-il un refus ? Et de 14 cm ? Choisissez le sens du test en fonction de la clause du contrat.",
+    },
+  ],
   hint: `Le contrat fournit le nombre ${limit}. Est-ce une deuxième série de mesures ou une limite à laquelle comparer la moyenne de votre unique échantillon ?`,
   next: "L’écart-type de la population est inconnu. Vous l’estimez sur les mesures du lot. Quelle méthode du lexique compare alors une moyenne à une valeur de référence ?",
   // La décision sur le sens du test reste à la charge de l’élève.

@@ -2,7 +2,6 @@ import { isTeacher } from "./teacher.js";
 import { identify, reveal, methodView } from "./method.js";
 import { drawExam, makeExam, submitExam, examView } from "./exam.js";
 import { cases, ids, generate } from "./cases/index.js";
-import { tolerance, plausible } from "./cases/common.js";
 export const grades = [
   "Sous-lieutenant",
   "Lieutenant",
@@ -128,13 +127,16 @@ export function rank(players) {
     (a, b) => b.score - a.score || a.errors - b.errors || a.time - b.time,
   );
 }
-// Retirer les anciennes p-valeurs des tentatives encore en cours, sans
-// débloquer les décisions ni modifier les verdicts déjà enregistrés.
+// Une reprise en cours ne garde que les champs que le dossier déclare encore
+// (un champ peut avoir été retiré depuis son ouverture), sans débloquer les
+// décisions ni modifier les verdicts déjà enregistrés.
 function activeRetry(c, i) {
-  if (!c.retry || i !== 1) return c.retry;
-  const { p, p2, ...numbers } = c.retry.numbers;
-  const failed = c.retry.failed.filter((k) => Object.hasOwn(numbers, k));
-  return { ...c.retry, numbers, failed };
+  if (!c.retry) return c.retry;
+  const kept = (k) => Object.hasOwn(cases[i].fields, k);
+  const numbers = Object.fromEntries(
+    Object.entries(c.retry.numbers).filter(([k]) => kept(k)),
+  );
+  return { ...c.retry, numbers, failed: c.retry.failed.filter(kept) };
 }
 function visible(s, p, i, teacher) {
   const c = p.cases[i],
@@ -201,10 +203,7 @@ function grade(s, p, i, a, now) {
     choices = {};
   for (const [k, v] of Object.entries(sol.numbers)) {
     const x = a[k];
-    must(
-      typeof x === "number" && Number.isFinite(x) && plausible(k, x),
-      "Valeur numérique incorrecte.",
-    );
+    must(dossier.fields[k].valid(x), "Valeur numérique incorrecte.");
     numbers[k] = x;
   }
   for (const k in sol.choices) {
@@ -213,7 +212,7 @@ function grade(s, p, i, a, now) {
     choices[k] = value;
   }
   const failed = Object.keys(numbers).filter(
-    (k) => Math.abs(sol.numbers[k] - numbers[k]) > tolerance(k),
+    (k) => !dossier.fields[k].correct(sol.numbers[k], numbers[k]),
   );
   p.last = now;
   if (failed.length && !c.retry) {

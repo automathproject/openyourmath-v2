@@ -1,10 +1,17 @@
 // Dossier 1 · Les pertes de matériel : deux khi deux d'indépendance.
 // Les tests établissent des associations ; l'explication causale (le créneau,
 // pas la compagnie) vient de la simulation.
-import { independent } from "../stats/tests.js";
-import { alpha, chiSquareName } from "./common.js";
+import { independent } from "../maths/statistique/tests.js";
+import { number, integer } from "../answers.js";
+import {
+  vocabulary,
+  chiSquareFamily,
+  chiSquareName,
+} from "../maths/statistique/vocabulaire.js";
 
 export const params = {
+  // Seuil de risque des tests, fixé par la colonelle et connu de l'élève.
+  alpha: 0.05,
   observations: 400,
   // Quatre créneaux de nuit, parcourus à tour de rôle.
   slots: 4,
@@ -19,6 +26,8 @@ export const params = {
   minExpected: 5,
   strongP: 0.001,
 };
+// Ce que l'interface peut afficher.
+export const publicParams = { alpha: params.alpha };
 
 export function generate(r) {
   const P = params;
@@ -38,7 +47,7 @@ export function generate(r) {
     if (
       a.min >= P.minExpected &&
       b.min >= P.minExpected &&
-      a.p < alpha &&
+      a.p < P.alpha &&
       b.x > 2 * a.x &&
       b.p < P.strongP &&
       rate(company[1]) > Math.max(rate(company[0]), rate(company[2])) &&
@@ -65,6 +74,14 @@ export function solve(data) {
 
 export const visible = (data) => ({ company: data.company, time: data.time });
 
+// Champs numériques de la fiche et leur type de réponse.
+export const fields = {
+  x: number(0.05),
+  df: integer(),
+  x2: number(0.05),
+  df2: integer(),
+};
+
 export const choices = {
   test: ["depend", "keep"],
   test2: ["depend", "keep"],
@@ -90,8 +107,14 @@ export const method = {
   name: "Khi deux d’indépendance",
   hint: "Pour classer une pièce dans le premier tableau, il faut connaître sa compagnie. Quelle autre information détermine sa colonne ? Que remplace-t-on dans le second tableau ?",
   next: "Les deux informations sont des catégories. Si elles étaient sans lien, chaque ligne aurait le même taux de perte théorique. Quelle méthode du lexique vérifie cette absence de lien ?",
-  family:
-    "Vous avez la famille. Précisez l’objectif du test. Cherchez-vous un lien entre deux variables qualitatives ou un écart à des proportions fixées à l’avance ?",
+  vocabulary,
+  // Réponses incomplètes qui appellent une aide ciblée.
+  partial: [
+    {
+      pattern: chiSquareFamily,
+      hint: "Vous avez la famille. Précisez l’objectif du test. Cherchez-vous un lien entre deux variables qualitatives ou un écart à des proportions fixées à l’avance ?",
+    },
+  ],
   matches: (name) =>
     chiSquareName(
       "(?:independance|association|liaison|contingence|homogeneite)",
