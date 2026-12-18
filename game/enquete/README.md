@@ -6,11 +6,19 @@
 
 Le jeu est indépendant de l’application SvelteKit. Le bloc dédié à jeu.openyourmath.org dans le Caddyfile racine relie le proxy au conteneur du jeu. Les séances ChatGPT et VPS sont indépendantes. Le site d’essai utilise un Worker avec D1 pour stocker les séances. Ici, le même moteur et la même interface fonctionnent avec Node et SQLite. La vérification des réponses se fait côté serveur dans les deux cas.
 
+## Catalogue séparé et préfixe /enquete/ · 2026.12.18-2
+
+Le catalogue ne fait plus partie de ce serveur. Il vit dans [game/catalogue](../catalogue/) et tourne dans son propre conteneur, `jeu-catalogue`. Le jeu sert désormais toutes ses ressources sous `/enquete/` et son API à `/enquete/api`. Les pages utilisent des adresses relatives. `/enquete` et `/` redirigent vers `/enquete/`. L’ancienne adresse `/api/game` reste acceptée pour les pages ouvertes avant cette version. Le [Caddyfile racine](../../Caddyfile) envoie `/enquete`, `/enquete/*` et `/api/game` au jeu, et le reste du domaine au catalogue.
+
+Les séances, les jetons et le stockage du navigateur restent compatibles. Le préfixe `enquete.v1.` des clés ne change pas.
+
+Pour livrer cette version, respecter l’ordre suivant. Mettre d’abord en service le catalogue (voir [son déploiement](../README.md#déployer-le-catalogue)). Il n’est pas encore routé, donc ce n’est pas visible. Mettre ensuite en service cette version du jeu : tant que Caddy n’a pas changé, la racine du domaine redirige vers le jeu. Enfin, recopier le bloc jeu.openyourmath.org du Caddyfile racine sur le VPS, valider la configuration et recharger Caddy. Pour revenir en arrière, rétablir l’ancien bloc avant de remettre l’ancienne image du jeu.
+
 ## Prérequis mathématiques du catalogue · 2026.12.18-1
 
 La fiche de L’Enquête de la base présente les trois domaines à maîtriser avant de jouer (tests statistiques, théorie des estimateurs et intervalles de confiance). Le volet « Prérequis mathématiques » précise les connaissances attendues et les outils à prévoir, sans révéler les tests à identifier.
 
-Pour un futur jeu, adapter le résumé et les descriptions du bloc `<details class="prerequis">` dans [l’accueil](public/index.html). Ce bloc se place après le lien du jeu dans le même article afin de pouvoir le déplier sans lancer la partie.
+Pour un futur jeu, adapter le résumé et les descriptions du bloc `<details class="prerequis">` dans [l’accueil du catalogue](../catalogue/site/index.html). Ce bloc se place après le lien du jeu dans le même article afin de pouvoir le déplier sans lancer la partie.
 
 ## Effectif des séances · 2026.12.17-3
 
@@ -22,7 +30,7 @@ Les nouveaux participants partagent les textes des questions figés dans la séa
 
 La racine de [jeu.openyourmath.org](https://jeu.openyourmath.org/) affiche le catalogue. Le lien [L’Enquête de la base](https://jeu.openyourmath.org/enquete/) ouvre le jeu directement. Pour revenir au catalogue, utiliser le lien du pied de page ou la marque sur l’accueil du jeu. Rouvrir la fiche dans le même onglet reprend la partie active.
 
-Le catalogue est une page HTML indépendante du moteur. Pour référencer un jeu, ajouter une fiche dans la section « Jeux disponibles » de [l’accueil](public/index.html) avec son lien, son illustration et des identifiants de titre, description et action distincts. La [feuille de style](public/catalogue.css) et la [version web du logo V2](public/game-openyourmath.webp) sont communes aux fiches. Le jeu actuel garde ses ressources et son API sur le même domaine. Sur le site ChatGPT, la page d’accueil et la route du jeu ont chacune leur propre page Vinext.
+Le catalogue est une page HTML indépendante du moteur. Pour référencer un jeu, ajouter une fiche dans la section « Jeux disponibles » de [l’accueil](../catalogue/site/index.html) avec son lien, son illustration et des identifiants de titre, description et action distincts. La [feuille de style](../catalogue/site/catalogue.css) et la [version web du logo V2](../catalogue/site/game-openyourmath.webp) sont communes aux fiches. Le jeu actuel garde ses ressources et son API sur le même domaine. Sur le site ChatGPT, la page d’accueil et la route du jeu ont chacune leur propre page Vinext.
 
 ## Version 2026.12.17-1
 
@@ -39,7 +47,7 @@ npm test
 npm start
 ```
 
-Ouvrir http://127.0.0.1:3200/ pour le catalogue ou http://127.0.0.1:3200/enquete/ pour le jeu. Pour un réseau de classe de confiance, lancer `HOST=0.0.0.0 PORT=3200 npm start`. Préférer HTTPS pour l’accès au presse-papiers et la confidentialité des jetons. Par défaut, les données restent dans `var/sessions.sqlite`. Le chemin est configurable avec `GAME_DB`.
+Ouvrir http://127.0.0.1:3200/enquete/ pour le jeu. Pour voir le catalogue et le jeu ensemble, comme sur le domaine, lancer plutôt `npm start` depuis le [dossier des jeux](../README.md). Pour un réseau de classe de confiance, lancer `HOST=0.0.0.0 PORT=3200 npm start`. Préférer HTTPS pour l’accès au presse-papiers et la confidentialité des jetons. Par défaut, les données restent dans `var/sessions.sqlite`. Le chemin est configurable avec `GAME_DB`.
 
 - **Solo**. Ouvrir le premier dossier, copier les relevés dans un tableur, calculer et rendre un verdict. Les dossiers suivants s’ouvrent après la correction. Les décisions sont figées au premier envoi, même en cas de reprise des calculs.
 - **Classe**. Dans « Espace enseignant », créer une séance, régler le barème puis communiquer le code de six caractères. Chaque élève rejoint la séance depuis son propre navigateur, y compris après le démarrage. Démarrer, ouvrir les dossiers à tour de rôle et utiliser « Détails » pour les corrections et les solutions. Le classement s’actualise toutes les trois secondes. Clore avant le tribunal. Pour un duel, choisir un contradicteur qui plaide le verdict opposé sur les mêmes données.
@@ -117,7 +125,7 @@ docker build -f deploy/Dockerfile -t enquete-base:v1 .
 docker run --rm -p 127.0.0.1:3200:3200 --memory=256m --cpus=0.50 enquete-base:v1
 ```
 
-Valider le parcours dans le navigateur, puis arrêter le conteneur de test. Transporter uniquement l’image testée, les scripts et le fichier Compose, par le canal d’administration habituel. Conserver un répertoire indépendant sur le VPS, ici `~/enquete-base`, et préserver ses fichiers cachés entre versions.
+Ouvrir http://127.0.0.1:3200/enquete/ et valider le parcours dans le navigateur, puis arrêter le conteneur de test. Transporter uniquement l’image testée, les scripts et le fichier Compose, par le canal d’administration habituel. Conserver un répertoire indépendant sur le VPS, ici `~/enquete-base`, et préserver ses fichiers cachés entre versions.
 
 ```sh
 docker save enquete-base:v1 -o enquete-v1.tar
@@ -127,7 +135,7 @@ export PROXY_NETWORK=openyourmath-v2_default
 ./deploy/release.sh v1
 ```
 
-Le nom du réseau est à contrôler sur la cible. Le conteneur utilise un utilisateur dédié (UID 11220), une racine en lecture seule et un volume SQLite distinct. Les limites sont de 256 Mio, un demi-processeur et 64 processus. Le port 3200 est interne au réseau Docker. Le fichier `deploy/Caddyfile.example` propose le seul bloc à ajouter au proxy après validation du DNS. Vérifier la configuration Caddy complète avant son rechargement à chaud. Contrôler ensuite le HTTPS, le domaine principal, le jeu et la consommation des ressources en charge. Ces vérifications sur le VPS ne sont pas couvertes par les essais locaux.
+Le nom du réseau est à contrôler sur la cible. Le conteneur utilise un utilisateur dédié (UID 11220), une racine en lecture seule et un volume SQLite distinct. Les limites sont de 256 Mio, un demi-processeur et 64 processus. Le port 3200 est interne au réseau Docker. Le bloc jeu.openyourmath.org du [Caddyfile racine](../../Caddyfile) est le seul à ajouter au proxy après validation du DNS. Il suppose que le catalogue est aussi en service. Vérifier la configuration Caddy complète avant son rechargement à chaud. Contrôler ensuite le HTTPS, le domaine principal, le jeu et la consommation des ressources en charge. Ces vérifications sur le VPS ne sont pas couvertes par les essais locaux.
 
 ### Sauvegarde et retour arrière
 

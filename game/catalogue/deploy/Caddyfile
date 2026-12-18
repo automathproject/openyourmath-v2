@@ -1,0 +1,19 @@
+# Catalogue de jeu.openyourmath.org : pages statiques, sans état ni API.
+# Le Caddy principal termine le HTTPS et compresse ; celui-ci ne fait que servir.
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+:3300 {
+	root * /srv/catalogue
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Cache-Control no-cache
+		Content-Security-Policy "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+		-Server
+	}
+	file_server
+}

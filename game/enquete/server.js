@@ -37,20 +37,26 @@ const types = {
   ".webp": "image/webp",
   ".txt": "text/plain; charset=utf-8",
 };
+// Le jeu occupe le préfixe /enquete/ de jeu.openyourmath.org. Le catalogue et
+// les autres jeux du domaine sont servis par leurs propres conteneurs.
+const prefix = "/enquete/";
+const api = prefix + "api";
+// Ancienne adresse de l'API, gardée pour les pages ouvertes avant 2026.12.18-2.
+const legacyApi = "/api/game";
 const assets = new Map();
 const dir = join(import.meta.dirname, "public");
 for (const name of readdirSync(dir)) {
   const type = types[extname(name)];
   if (type)
-    assets.set("/" + name, { type, file: readFileSync(join(dir, name)) });
+    assets.set(prefix + name, { type, file: readFileSync(join(dir, name)) });
 }
-assets.set("/", assets.get("/index.html"));
-const enquiry = {
-  type: types[".html"],
-  file: readFileSync(join(dir, "enquete", "index.html")),
-};
-for (const path of ["/enquete", "/enquete/", "/enquete/index.html"])
-  assets.set(path, enquiry);
+assets.set(prefix, assets.get(prefix + "index.html"));
+// Les ressources sont désignées par des adresses relatives : la page doit être
+// ouverte sous /enquete/, avec la barre finale. La racine ne sert qu'en local.
+const redirects = new Map([
+  ["/enquete", prefix],
+  ["/", prefix],
+]);
 const server = createServer({ requestTimeout: 12000 }, async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");
@@ -58,8 +64,13 @@ const server = createServer({ requestTimeout: 12000 }, async (req, res) => {
     "Content-Security-Policy",
     "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   );
-  const path = req.url.split("?")[0];
+  const [path, query] = req.url.split("?");
   if (req.method === "GET" || req.method === "HEAD") {
+    const target = redirects.get(path);
+    if (target) {
+      res.writeHead(308, { Location: target + (query ? "?" + query : "") });
+      return res.end();
+    }
     const asset = assets.get(path);
     if (!asset) {
       res.writeHead(404);
@@ -74,7 +85,7 @@ const server = createServer({ requestTimeout: 12000 }, async (req, res) => {
   }
   if (
     req.method !== "POST" ||
-    path !== "/api/game" ||
+    (path !== api && path !== legacyApi) ||
     !req.headers["content-type"]?.startsWith("application/json")
   ) {
     res.writeHead(400);

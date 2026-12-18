@@ -31,7 +31,7 @@ test("Classe de 40, verdicts simultanés, arrivée tardive et reprise sur disque
     await exited;
   }
   async function send(payload) {
-    const res = await fetch(url + "/api/game", {
+    const res = await fetch(url + "/enquete/api", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -95,10 +95,10 @@ test("Classe de 40, verdicts simultanés, arrivée tardive et reprise sur disque
     );
     assert.equal(results.filter(Boolean).length, 1);
     const points = results.find(Boolean).me.examPoints;
-    assert.equal((await fetch(url + "/engine/qcm.json")).status, 404);
+    assert.equal((await fetch(url + "/enquete/engine/qcm.json")).status, 404);
     await send({ code, token, action: "toggle", i: 2 });
     const bought = await send({ ...user, action: "buy", i: 2, n: 20 });
-    assert.equal((await fetch(url + "/engine/game.js")).status, 404);
+    assert.equal((await fetch(url + "/enquete/engine/game.js")).status, 404);
     await stop();
     await start();
     const after = await send({ ...user, action: "state" });

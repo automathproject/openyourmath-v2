@@ -1,6 +1,7 @@
-// Adaptateur HTTP, interchangeable avec le mode démo local.
+// Adaptateur HTTP, interchangeable avec le mode démo local. L’adresse relative
+// vise /enquete/api : chaque jeu du catalogue garde son API sous son préfixe.
 export async function call(q) {
-  const res = await fetch("/api/game", {
+  const res = await fetch("api", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(q),

@@ -1,18 +1,18 @@
 @font-face {
   font-family: Barlow;
-  src: url(/body.ttf);
+  src: url(body.ttf);
   font-display: swap;
   font-weight: 400 500;
 }
 @font-face {
   font-family: Barlow;
-  src: url(/bold.ttf);
+  src: url(bold.ttf);
   font-display: swap;
   font-weight: 600 900;
 }
 @font-face {
   font-family: Cond;
-  src: url(/title.ttf);
+  src: url(title.ttf);
   font-display: swap;
   font-weight: 400 900;
 }
@@ -54,7 +54,7 @@ main:not(.home):before {
   inset: 0 0 auto;
   background:
     linear-gradient(180deg, #07152ad9 0%, var(--bg) 100%),
-    url(/base.webp) center/cover;
+    url(base.webp) center/cover;
   height: 440px;
   z-index: -1;
 }
@@ -195,7 +195,7 @@ nav .plain svg {
   background:
     linear-gradient(0deg, var(--bg) 0%, transparent 19%),
     linear-gradient(90deg, #030c1dd9 0%, #030e21af 24%, transparent 58%),
-    url(/base.webp) 74% center/cover no-repeat;
+    url(base.webp) 74% center/cover no-repeat;
 }
 .hero {
   padding-top: clamp(52px, 4.5vw, 82px);
@@ -786,7 +786,7 @@ small {
     background:
       linear-gradient(0deg, var(--bg) 5%, #061024ac 38%, transparent 76%),
       linear-gradient(90deg, #030c1db8 0%, transparent 80%),
-      url(/base.webp) 88% top/auto 370px no-repeat;
+      url(base.webp) 88% top/auto 370px no-repeat;
   }
   .hero {
     padding: 120px 0 36px;

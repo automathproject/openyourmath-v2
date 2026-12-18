@@ -1,0 +1,10 @@
+{
+  "name": "jeux-openyourmath",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node dev.js",
+    "test": "node --test catalogue/tests/*.test.js enquete/tests/*.test.js"
+  }
+}

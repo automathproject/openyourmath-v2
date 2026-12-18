@@ -1,4 +1,6 @@
-// À exécuter depuis le dépôt OpenYourMath avec Chromium et Playwright.
+// À exécuter depuis le dépôt OpenYourMath avec Chromium et Playwright. Le
+// serveur de développement de game/ reproduit le routage du domaine : catalogue
+// à la racine, enquête sous /enquete/.
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -6,7 +8,7 @@ import { once } from "node:events";
 import { join } from "node:path";
 const server = spawn(
   process.execPath,
-  [join(import.meta.dirname, "..", "server.js")],
+  [join(import.meta.dirname, "..", "..", "dev.js")],
   {
     env: { ...process.env, GAME_DB: ":memory:", HOST: "127.0.0.1", PORT: "0" },
     stdio: ["ignore", "pipe", "inherit"],
@@ -27,7 +29,7 @@ try {
       .first()
       .click();
   const request = async (payload) => {
-    const res = await page.request.post(url + "/api/game", { data: payload });
+    const res = await page.request.post(url + "/enquete/api", { data: payload });
     assert(res.ok(), await res.text());
     return res.json();
   };

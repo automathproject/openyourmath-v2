@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catalogue des jeux · GAME·OPENYOURMATH</title>
+  <meta name="description" content="Les jeux de mathématiques d’OpenYourMath. Jouez en solo ou en classe et découvrez L’Enquête de la base, une enquête statistique en trois dossiers.">
+  <link rel="icon" href="/manette.svg">
+  <link rel="stylesheet" href="/catalogue.css">
+</head>
+<body>
+  <div class="catalogue">
+    <header>
+      <div class="cadre">
+        <img class="logo" src="/game-openyourmath.webp" alt="GAME·OPENYOURMATH" width="720" height="240">
+        <a class="site" href="https://openyourmath.org/">
+          OpenYourMath.org
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 18 6M7 6h11v11"/></svg>
+        </a>
+      </div>
+    </header>
+    <main class="cadre">
+      <div class="entete">
+        <h1>Catalogue des <span>jeux</span></h1>
+        <svg class="avion" viewBox="0 0 355 86" fill="none" aria-hidden="true">
+          <path d="M3 63c38-3 72-37 89-24 13 10-19 27-9 5 15-32 84 54 178-9" stroke="#55aeb9" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
+          <g transform="translate(259 2) rotate(5 42 36)" stroke="#06677c" stroke-width="2.2" stroke-linejoin="round">
+            <path d="m3 32 84-26-33 64-16-23-15 9 2-17Z" fill="#fff"/>
+            <path d="m25 39 62-33-49 41-15 9Z" fill="#93e1dc"/>
+            <path d="m87 6-33 64-16-23Z" fill="#32c4c2"/>
+          </g>
+          <path d="M154 17h12m-6-6v12m58 40 7 7m0-7-7 7M41 25l9 1" stroke="#42b6bb" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <section class="jeux" aria-label="Jeux disponibles">
+        <article class="jeu" aria-labelledby="titre-enquete">
+          <a class="fiche" href="/enquete/" aria-labelledby="titre-enquete action-enquete" aria-describedby="resume-enquete">
+            <img class="decor" src="/enquete.webp" width="1983" height="793" alt="" fetchpriority="high">
+            <div class="contenu">
+              <div class="theme">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19v-7m7 7V4m7 15V8" stroke-width="3.5"/></svg>
+                Statistiques
+              </div>
+              <h2 id="titre-enquete">L’Enquête de la base</h2>
+              <p id="resume-enquete">Du matériel disparaît, un fournisseur est mis en cause, le radar s’affole. Analysez les indices et rendez votre verdict.</p>
+              <ul>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg>Solo ou en classe</li>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>3 dossiers</li>
+              </ul>
+              <span class="jouer" id="action-enquete"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.7a1 1 0 0 1 1.5-.9l12 7.3a1 1 0 0 1 0 1.8l-12 7.3a1 1 0 0 1-1.5-.9Z" fill="currentColor"/></svg>Ouvrir le jeu</span>
+            </div>
+          </a>
+          <details class="prerequis">
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>
+              <strong>Prérequis mathématiques</strong>
+              <span>Tests statistiques, théorie des estimateurs et intervalles de confiance</span>
+              <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="competences">
+              <div>
+                <h3>Tests statistiques</h3>
+                <p>Formuler les hypothèses, choisir un test adapté aux données et interpréter son résultat au seuil fixé.</p>
+              </div>
+              <div>
+                <h3>Théorie des estimateurs</h3>
+                <p>Distinguer un paramètre, son estimateur et l’estimation obtenue. Comprendre le biais et la variance d’un estimateur.</p>
+              </div>
+              <div>
+                <h3>Intervalles de confiance</h3>
+                <p>Construire un intervalle de confiance, interpréter le niveau de confiance et expliquer l’effet de la taille de l’échantillon sur sa largeur.</p>
+              </div>
+            </div>
+            <p class="outils"><strong>Pour les calculs</strong> Prévoyez un tableur ou une calculatrice statistique. Le jeu propose un lexique et des indices.</p>
+          </details>
+        </article>
+      </section>
+      <p class="suite"><img src="/manette.svg" width="38" height="32" alt="">D’autres jeux arrivent bientôt</p>
+    </main>
+    <footer><div class="cadre"><a href="https://openyourmath.org/">openyourmath.org</a><span aria-hidden="true">·</span><span>Mis à jour le <time datetime="2026-12-18">18 décembre 2026</time></span></div></footer>
+  </div>
+</body>
+</html>

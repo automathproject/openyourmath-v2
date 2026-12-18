@@ -8,7 +8,47 @@
 |---|---|---|---|
 | L’Enquête de la base | [Trois exercices sans solutions](enquete/pedagogie/enonces.md) | [Corrigés mathématiques](enquete/pedagogie/corriges.md) | [Scénario, points et QCM](scenario-et-bareme.md) · [Exploitation technique](enquete/README.md) |
 
-## Organiser un nouveau jeu
+## Organisation du domaine
+
+[jeu.openyourmath.org](https://jeu.openyourmath.org/) réunit plusieurs services indépendants derrière le Caddy d’openyourmath.org. Chaque jeu tourne dans son propre conteneur et occupe un préfixe. Tout le reste du domaine revient au catalogue.
+
+| Adresse | Service | Source |
+|---|---|---|
+| `/` et tout chemin non attribué | `jeu-catalogue:3300`, pages statiques | [catalogue/](catalogue/) |
+| `/enquete/`, et l’ancienne API `/api/game` | `enquete-base:3200`, Node et SQLite | [enquete/](enquete/) |
+
+Le routage est décrit dans le bloc jeu.openyourmath.org du [Caddyfile racine](../Caddyfile). Le fichier [dev.js](dev.js) le reproduit en local.
+
+```sh
+npm test    # catalogue et jeux
+npm start   # catalogue et jeux sur http://127.0.0.1:3000/
+```
+
+Node 24 ou plus suffit, sans installation de paquets. Les tests de ce dossier ne font pas partie de `pnpm test` à la racine du dépôt. Les lancer avant chaque livraison d’un jeu ou du catalogue.
+
+### Ajouter un jeu
+
+1. Créer `game/<prefixe>/` avec un `server.js` qui sert ses pages sous `/<prefixe>/` avec des adresses relatives, et son API sous ce même préfixe. Le préfixe est en minuscules, sans accent. Le jeu ne doit pas utiliser la racine du domaine, réservée au catalogue. Préfixer aussi ses clés de stockage du navigateur.
+2. Lui donner son conteneur, son utilisateur système, son volume éventuel et ses limites de ressources, sur le modèle de [enquete/deploy](enquete/deploy/).
+3. Ajouter ses documents `pedagogie/` (voir [Documents pédagogiques d’un jeu](#documents-pédagogiques-dun-jeu)).
+4. Déclarer le préfixe dans `games` de [dev.js](dev.js), puis ajouter une fiche dans [catalogue/site/index.html](catalogue/site/index.html), avec son illustration copiée dans `catalogue/site/`. Mettre à jour la liste attendue dans [le test du catalogue](catalogue/tests/catalogue.test.js), qui vérifie que chaque fiche mène à un jeu doté d’un serveur et d’une fiche pédagogique.
+5. Ajouter au bloc jeu.openyourmath.org du Caddyfile racine un `handle` pour le préfixe, avant le `handle` final du catalogue.
+
+Ne rien mettre en commun entre les jeux avant d’en avoir besoin à deux. Le générateur statistique, l’accès enseignant et le stockage de l’enquête sont les premiers candidats.
+
+### Déployer le catalogue
+
+Le catalogue est servi par une image Caddy en lecture seule (UID 11221, 64 Mio, un quart de processeur), sans volume. Les commandes partent de `catalogue/`.
+
+```sh
+docker build -f deploy/Dockerfile -t jeu-catalogue:2026.12.18-1 .
+docker run --rm -p 127.0.0.1:3300:3300 --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges jeu-catalogue:2026.12.18-1
+docker save jeu-catalogue:2026.12.18-1 -o catalogue.tar
+```
+
+Sur le VPS, dans `~/jeu-catalogue` contenant `deploy/compose.yaml` et `deploy/release.sh`, charger l’image puis lancer `./deploy/release.sh 2026.12.18-1`. `./deploy/release.sh rollback` remet l’image précédente. Une modification du catalogue n’exige ni redémarrage des jeux ni rechargement de Caddy.
+
+## Documents pédagogiques d’un jeu
 
 Créer un répertoire `pedagogie/` dans le dossier du jeu. Les trois documents suivants se lisent indépendamment de l’interface. Pour une classe, distribuer uniquement le fichier des énoncés. Un dépôt consultable par les élèves ne garantit pas la confidentialité du corrigé.
 

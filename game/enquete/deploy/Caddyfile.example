@@ -1,4 +1,0 @@
-jeu.openyourmath.org {
-    encode zstd gzip
-    reverse_proxy enquete-base:3200
-}

@@ -123,7 +123,7 @@ let data = null,
   busy = false,
   tipTimer;
 root.innerHTML =
-  '<main></main><footer><div class="wrap"><a href="/">Catalogue des jeux</a> <span aria-hidden="true">·</span> <a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-17">17 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
+  '<main></main><footer><div class="wrap"><a href="/">Catalogue des jeux</a> <span aria-hidden="true">·</span> <a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-18">18 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
 const main = $("main"),
   dialog = $("dialog");
 let dispose,
@@ -221,7 +221,7 @@ async function world(i, flat = false) {
     "Interrogez les personnages et examinez les objets en cliquant dessus.";
   show(
     places[i],
-    `<div class="vista" style="--still:url(/${i ? "d" + i : "base"}.webp)"><span>Chargement du décor…</span></div>
+    `<div class="vista" style="--still:url(${i ? "d" + i : "base"}.webp)"><span>Chargement du décor…</span></div>
     <div class="discovery" role="status"><div class="kicker">Recherche d’indices</div><div class="witness">${prompt}</div></div>
     <div class="actions compact">${notebookButton(i)}<span id="mode">${b("flat:" + i, "Explorer en 2D", "ListChecks")}</span><span id="audio">${audioButton()}</span>${b("dismiss", "Retour", "FolderOpen", "primary")}</div>`,
     true,
@@ -338,7 +338,7 @@ function error(msg) {
   else toast(msg);
 }
 const nav =
-  () => `<header><div class="wrap row">${page === "home" ? '<a class="brand plain" href="/" aria-label="Retour au catalogue des jeux">' : '<button class="brand plain" data-act="home" aria-label="Accueil de L’Enquête de la base">'}<img src="/favicon.svg" alt=""><span><span class="gold">GAME·</span>OPENYOURMATH</span>${page === "home" ? "</a>" : "</button>"}<nav>
+  () => `<header><div class="wrap row">${page === "home" ? '<a class="brand plain" href="/" aria-label="Retour au catalogue des jeux">' : '<button class="brand plain" data-act="home" aria-label="Accueil de L’Enquête de la base">'}<img src="favicon.svg" alt=""><span><span class="gold">GAME·</span>OPENYOURMATH</span>${page === "home" ? "</a>" : "</button>"}<nav>
 ${page === "home" ? b("help", "<span>Règles du jeu</span>", "CircleHelp", "plain", 'aria-label="Règles du jeu"') : b("hub", "<span>" + (data.teacher ? "Séance" : "Bureau") + "</span>", "House", "plain", 'aria-label="Bureau"')}
 ${b("lex", "<span>Lexique</span>", "BookOpen", "plain", 'aria-label="Lexique"')}
 ${page === "home" ? (offline ? "" : b("teacher", "<span>Espace enseignant</span>", "GraduationCap", "ghost", 'aria-label="Espace enseignant"')) : b("ranking", "<span>Classement</span>", "Trophy", "ghost", 'aria-label="Classement"')}
@@ -349,7 +349,7 @@ function cards(lobby = false) {
       const done = !lobby && data.cases[i - 1]?.result,
         locked =
           !lobby && !data.open.includes(i) && !done && data.status !== "closed";
-      return `<button class="card ${locked ? "locked" : ""}" data-act="${lobby ? "about" : "case"}:${i}" style="--art:url('/d${i}.webp')">
+      return `<button class="card ${locked ? "locked" : ""}" data-act="${lobby ? "about" : "case"}:${i}" style="--art:url('d${i}.webp')">
  <span class="tag">Dossier 0${i}</span>${locked ? '<span class="state">' + icons.LockKeyhole + " Fermé</span>" : done ? '<span class="state">' + icons.CircleCheck + " Traité</span>" : ""}
  <span class="cardtext"><strong>${title[i]}</strong><small>${topic[i]}</small></span></button>`;
     })
@@ -489,7 +489,7 @@ function forgetAccess(key) {
 function about(i) {
   show(
     "Dossier 0" + i,
-    `<img class="scene" src="/d${i}.webp" alt=""><h2>${title[i]}</h2><p class="gold">${topic[i]}</p><p>${stories[i]}</p><p>En solo, les dossiers s’ouvrent dans l’ordre. En classe, suivez les consignes de votre enseignant.</p><div class="actions">${b(read("solo") ? "resumeSolo" : "solo", read("solo") ? "Reprendre en solo" : "Jouer en solo", "Play", "primary")}${offline ? "" : b("join", "Rejoindre", "Users")}</div>`,
+    `<img class="scene" src="d${i}.webp" alt=""><h2>${title[i]}</h2><p class="gold">${topic[i]}</p><p>${stories[i]}</p><p>En solo, les dossiers s’ouvrent dans l’ordre. En classe, suivez les consignes de votre enseignant.</p><div class="actions">${b(read("solo") ? "resumeSolo" : "solo", read("solo") ? "Reprendre en solo" : "Jouer en solo", "Play", "primary")}${offline ? "" : b("join", "Rejoindre", "Users")}</div>`,
   );
 }
 function identity() {
@@ -712,7 +712,7 @@ async function openExam(i) {
   show(
     "Examen de grade · Dossier 0" + i,
     `<div class="exam-layout"><aside>
- <div class="vista exam-office" style="--still:url(/base.webp)" aria-hidden="true"></div>
+ <div class="vista exam-office" style="--still:url(base.webp)" aria-hidden="true"></div>
  <div class="exam-caption"><div class="kicker">Bureau de la colonelle</div><p id="reaction"></p><strong id="exam-score"></strong></div>
  </aside><section id="exam-body" tabindex="-1"></section></div>`,
     true,
@@ -820,7 +820,7 @@ function dossier() {
     c = data.cases[i - 1];
   if (!c || (!data.open.includes(i) && !c.result && data.status !== "closed"))
     return hub();
-  return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(/d${i}.webp)"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${stories[i]} »</p><div class="actions compact scene-actions">${visitView(i)}${b("world:0", "Bureau en 3D", "House", "small")}${soundButton()}</div></div>
+  return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(d${i}.webp)"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${stories[i]} »</p><div class="actions compact scene-actions">${visitView(i)}${b("world:0", "Bureau en 3D", "House", "small")}${soundButton()}</div></div>
  <div class="work"><section class="panel"><h2>Données de l’enquête</h2><p>${instructions[i]}</p>
  <p>Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à <strong>3 décimales</strong>.${i === 2 ? "" : " Indiquez les degrés de liberté en nombres entiers."}</p>
  ${i === 2 ? sample(c) : ""}
