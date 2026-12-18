@@ -6,7 +6,7 @@
 
 | Jeu | Pour les élèves | Pour préparer le cours | Pour faire évoluer le jeu |
 |---|---|---|---|
-| L’Enquête de la base | [Trois exercices sans solutions](enquete/pedagogie/enonces.md) | [Corrigés mathématiques](enquete/pedagogie/corriges.md) | [Scénario, points et QCM](scenario-et-bareme.md) · [Exploitation technique](enquete/README.md) |
+| L’Enquête de la base | [Trois exercices sans solutions](enquete/pedagogie/enonces.md) | [Corrigés mathématiques](enquete/pedagogie/corriges.md) | [Scénario, points et QCM](enquete/conception/scenario-et-bareme.md) · [Exploitation technique](enquete/README.md) |
 
 ## Organisation du domaine
 
@@ -58,7 +58,7 @@ Créer un répertoire `pedagogie/` dans le dossier du jeu. Les trois documents s
 | `pedagogie/enonces.md` | Que demande-t-on à l’élève ? | Consigne autonome, données avec unités, hypothèses de modélisation, questions numérotées et rendu attendu. Préserver les choix de méthode qui font partie du jeu. |
 | `pedagogie/corriges.md` | Qu’est-ce qui justifie la réponse ? | Même numérotation, raisonnement, formules, conditions de validité, application numérique, décision en contexte, limites et erreurs fréquentes. |
 
-Pour un jeu long, on peut scinder les deux recueils en fichiers par mission et conserver leur sommaire dans la fiche pédagogique. Garder les dialogues, variantes, QCM et règles de points détaillées dans un document de conception relié à cette fiche. Réserver le `README.md` à la racine du jeu à l’installation, aux tests et au déploiement.
+Pour un jeu long, on peut scinder les deux recueils en fichiers par mission et conserver leur sommaire dans la fiche pédagogique. Garder les dialogues, variantes, QCM et règles de points détaillées dans le répertoire `conception/` du jeu, relié à cette fiche. Pour l’enquête, il contient le cahier des charges, le scénario et barème, et la banque de QCM d’origine. Réserver le `README.md` à la racine du jeu à l’installation, aux tests et au déploiement.
 
 ## Trame d’un exercice
 

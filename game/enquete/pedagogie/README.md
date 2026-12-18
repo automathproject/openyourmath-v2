@@ -20,21 +20,21 @@ Prévoir un tableur ou une calculatrice disposant des quantiles et probabilités
 
 | Dossier | Objectif de la mise en situation | Documents | Enquête + examen |
 |---|---|---|---:|
-| 1 · Pertes de matériel | Distinguer une association d’une cause et proposer une comparaison à conditions égales. | [Énoncé](enonces.md#dossier-1) · [Corrigé](corriges.md#dossier-1) · [Scénario](../../scenario-et-bareme.md#dossier-1) | 80 + 25 |
-| 2 · Dumont Armement | Distinguer estimation et décision, puis discuter le coût de l’information et les risques d’erreur. | [Énoncé](enonces.md#dossier-2) · [Corrigé](corriges.md#dossier-2) · [Scénario](../../scenario-et-bareme.md#dossier-2) | 98 + 25 |
-| 3 · Alertes radar | Évaluer une répartition dans son ensemble avant d’interpréter un pic local. | [Énoncé](enonces.md#dossier-3) · [Corrigé](corriges.md#dossier-3) · [Scénario](../../scenario-et-bareme.md#dossier-3) | 80 + 25 |
+| 1 · Pertes de matériel | Distinguer une association d’une cause et proposer une comparaison à conditions égales. | [Énoncé](enonces.md#dossier-1) · [Corrigé](corriges.md#dossier-1) · [Scénario](../conception/scenario-et-bareme.md#dossier-1) | 80 + 25 |
+| 2 · Dumont Armement | Distinguer estimation et décision, puis discuter le coût de l’information et les risques d’erreur. | [Énoncé](enonces.md#dossier-2) · [Corrigé](corriges.md#dossier-2) · [Scénario](../conception/scenario-et-bareme.md#dossier-2) | 98 + 25 |
+| 3 · Alertes radar | Évaluer une répartition dans son ensemble avant d’interpréter un pic local. | [Énoncé](enonces.md#dossier-3) · [Corrigé](corriges.md#dossier-3) · [Scénario](../conception/scenario-et-bareme.md#dossier-3) | 80 + 25 |
 
 Avec le barème par défaut, le maximum est de **333 points** dont 75 pour les examens. Il suppose de conserver les 8 points de réserve du dossier 2 et de prendre la bonne décision sur le lot. Avec 30 ou 40 mesures, le plafond passe à 329 ou 325. Une seule reprise numérique est possible par dossier, pour 5 points. Les décisions initiales restent figées.
 
 ## Deux façons de conduire la séance
 
 - **Dans le jeu.** En solo, les dossiers s’ouvrent successivement. En classe, l’enseignant pilote leur ouverture. Chaque élève reçoit ses propres données. En correction collective, demander d’abord les hypothèses, la méthode et la règle de décision avant de comparer les valeurs obtenues.
-- **Sur papier ou au tableur.** Les trois exercices utilisent les tirages fixes du [document de conception](../../scenario-et-bareme.md). Distribuer les [énoncés](enonces.md) seuls. Pour le dossier 2, garder les deux lots de mesures complémentaires jusqu’au choix de la taille finale. Le dossier 3 juxtapose deux parties possibles afin de comparer les verdicts.
+- **Sur papier ou au tableur.** Les trois exercices utilisent les tirages fixes du [document de conception](../conception/scenario-et-bareme.md). Distribuer les [énoncés](enonces.md) seuls. Pour le dossier 2, garder les deux lots de mesures complémentaires jusqu’au choix de la taille finale. Le dossier 3 juxtapose deux parties possibles afin de comparer les verdicts.
 
 **Pour le bilan**, demander à chacun d’écrire une phrase sur ce que les données autorisent à conclure et une autre sur ce qu’elles laissent indéterminé. Distinguer la validité du raisonnement de la réussite du pari sur la qualité du lot.
 
 ## Références de conception
 
-- [Scénario, indices, barèmes et grades](../../scenario-et-bareme.md#vue-ensemble) et [banque des 18 QCM corrigés](../../scenario-et-bareme.md#examens). Chaque partie en retient cinq par dossier.
+- [Scénario, indices, barèmes et grades](../conception/scenario-et-bareme.md#vue-ensemble) et [banque des 18 QCM corrigés](../conception/scenario-et-bareme.md#examens). Chaque partie en retient cinq par dossier.
 - [Génération et calculs](../engine/statistics.js), [attribution des points](../engine/game.js) et [règles de l’examen](../engine/exam.js).
 - [Installation et exploitation](../README.md). Les documents pédagogiques décrivent la version du 18 décembre 2026. Leur modification ne change pas le jeu en ligne.

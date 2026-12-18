@@ -1,6 +1,6 @@
 # L’Enquête de la base · Corrigés mathématiques
 
-**Document enseignant** · [Énoncés correspondants](enonces.md) · [Fiche pédagogique](README.md) · [Barème et QCM](../../scenario-et-bareme.md)
+**Document enseignant** · [Énoncés correspondants](enonces.md) · [Fiche pédagogique](README.md) · [Barème et QCM](../conception/scenario-et-bareme.md)
 
 Les résultats ci-dessous valent pour les données fixes de la feuille. En ligne, les tirages varient selon les élèves. On décide à partir des valeurs non arrondies, au seuil $\alpha=0{,}05$. Les valeurs intermédiaires affichées servent à vérifier les calculs.
 
@@ -8,7 +8,7 @@ Les résultats ci-dessous valent pour les données fixes de la feuille. En ligne
 
 ## Dossier 1 · Les pertes de matériel
 
-[Énoncé 1](enonces.md#dossier-1) · [Barème et variantes](../../scenario-et-bareme.md#dossier-1)
+[Énoncé 1](enonces.md#dossier-1) · [Barème et variantes](../conception/scenario-et-bareme.md#dossier-1)
 
 ### 1. Comparer les taux
 
@@ -74,7 +74,7 @@ L’horaire est un **facteur de confusion plausible**. Les deux tableaux margina
 
 ## Dossier 2 · Dumont Armement
 
-[Énoncé 2](enonces.md#dossier-2) · [Barème et variantes](../../scenario-et-bareme.md#dossier-2)
+[Énoncé 2](enonces.md#dossier-2) · [Barème et variantes](../conception/scenario-et-bareme.md#dossier-2)
 
 ### 1. Estimer la moyenne et la dispersion
 
@@ -157,7 +157,7 @@ L’intervalle bilatéral à 95 % utilise un quantile d’ordre 0,975. À taille
 
 ## Dossier 3 · Les alertes radar
 
-[Énoncé 3](enonces.md#dossier-3) · [Barème et variantes](../../scenario-et-bareme.md#dossier-3)
+[Énoncé 3](enonces.md#dossier-3) · [Barème et variantes](../conception/scenario-et-bareme.md#dossier-3)
 
 ### 1. Traduire le manuel en hypothèses
 

@@ -2,7 +2,7 @@
 
 **Document de travail enseignant · 18 décembre 2026 · Contient les solutions**
 
-Pour une séance sans interface, utiliser les [énoncés à distribuer](enquete/pedagogie/enonces.md) et les [corrigés mathématiques](enquete/pedagogie/corriges.md). La [fiche pédagogique](enquete/pedagogie/README.md) regroupe les prérequis, les objectifs et les modalités de classe.
+Pour une séance sans interface, utiliser les [énoncés à distribuer](../pedagogie/enonces.md) et les [corrigés mathématiques](../pedagogie/corriges.md). La [fiche pédagogique](../pedagogie/README.md) regroupe les prérequis, les objectifs et les modalités de classe.
 
 Ce document rassemble les trois enquêtes jouables, les répliques, les règles de calcul et les examens. Pour retravailler une mission, lire d’abord le texte reçu par l’élève et ses indices, puis confronter le verdict que l’on souhaite provoquer à celui que le barème récompense. Les exemples proviennent du générateur du jeu. Les pistes de réécriture sont des propositions. Modifier ce fichier ne change aucune partie.
 
@@ -424,7 +424,7 @@ Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les vale
 
 ### Où retrouver les textes et les règles
 
-Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](enquete/engine/game.js), les [tirages et corrigés](enquete/engine/statistics.js), les [missions](enquete/public/ui.js), les [témoignages et pistes](enquete/public/clues.js), la [banque des 18 questions](enquete/engine/qcm.json) et les [simulations d’équilibrage](enquete/README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](enquete/engine/method.js), les [règles d’examen](enquete/engine/exam.js) et le [calcul des scores moyens](enquete/tests/bareme.js) précisent ces mécanismes.
+Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](../engine/game.js), les [tirages et corrigés](../engine/statistics.js), les [missions](../public/ui.js), les [témoignages et pistes](../public/clues.js), la [banque des 18 questions](../engine/qcm.json) et les [simulations d’équilibrage](../README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](../engine/method.js), les [règles d’examen](../engine/exam.js) et le [calcul des scores moyens](../tests/bareme.js) précisent ces mécanismes.
 
 Les exemples se reproduisent avec les identifiants de tirage suivants dans le générateur. Ils servent de repères pour vérifier une prochaine version.
 
