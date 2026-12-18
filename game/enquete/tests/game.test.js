@@ -242,3 +242,35 @@ test("Les parties sauvegardées et les réglages de classe conservent leurs coû
   assert.equal(res.remaining, 15);
   assert.equal(res.rules.cost, 15);
 });
+test("Méthode révélée après trois essais, avec pénalité au verdict", () => {
+  for (const legacy of [false, true]) {
+    const {
+      state,
+      response: { token },
+    } = play(null, { action: "solo" });
+    // Une séance créée avant la règle « reveal » prend la valeur par défaut.
+    if (legacy) delete state.rules.reveal;
+    let t = 0;
+    const send = (action, q = {}) =>
+      play(state, { action, token, i: 1, ...q }, (t += 3100)).response;
+    const name = "Khi deux d’indépendance";
+    assert.throws(() => send("reveal"), /3 méthodes/);
+    for (const k of [1, 2, 3]) {
+      const method = send("method", { method: "moyenne " + k }).cases[0].method;
+      assert.equal(!!method.revealable, k === 3);
+    }
+    assert(!JSON.stringify(send("state")).includes(name));
+    const { rules, cases } = send("reveal");
+    assert.equal(rules.reveal, 10);
+    assert.deepEqual(
+      [cases[0].method.solved, cases[0].method.revealed, cases[0].method.name],
+      [true, true, name],
+    );
+    assert.throws(() => send("reveal"));
+    assert.throws(() => send("method", { method: "khi deux indépendance" }));
+    const { numbers, choices } = solve(1, state.players[0].cases[1].data, 20);
+    const result = send("verdict", { answers: { ...numbers, ...choices } });
+    assert.equal(result.cases[0].result.breakdown["Méthode révélée"], -10);
+    assert.equal(result.me.score, 70);
+  }
+});

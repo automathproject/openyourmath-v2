@@ -370,10 +370,16 @@ function help() {
     `<ol><li><b>Ouvrez un dossier.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Dans chaque lieu, cliquez sur les personnages et les objets. Ouvrez le carnet pour relire vos découvertes ou choisir l’exploration en 2D au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de 5 %.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision puis le meilleur temps l’emportent.</li></ol><p>En classe, pour récupérer votre place depuis un autre navigateur, fermez d’abord l’ancien et attendez 45 secondes avant de ressaisir le même nom.</p><p>Votre progression est enregistrée automatiquement. Utilisez le même navigateur pour reprendre.</p>`,
   );
 }
+const definitions = (entries) =>
+  "<dl>" +
+  Object.entries(entries)
+    .map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>")
+    .join("") +
+  "</dl>";
 function lex() {
   show(
     "Lexique",
-    `<dl>${Object.entries({
+    `<h3>Notions</h3>${definitions({
       "Hypothèse nulle (H₀)":
         "Modèle de référence soumis au test. Ne pas le rejeter ne prouve pas qu’il est vrai.",
       "Seuil α": "Risque maximal admis de rejeter à tort H₀, fixé ici à 5 %.",
@@ -387,6 +393,18 @@ function lex() {
         "Compare les moyennes de deux populations à partir de deux échantillons.",
       "Degrés de liberté":
         "Nombre de valeurs pouvant varier indépendamment des contraintes du modèle.",
+      "Effectif attendu (ou théorique)":
+        "Effectif qu’on prévoirait dans une case si le modèle de H₀ était exact. Il n’est pas forcément entier : on le garde exact.",
+      "Statistique de test":
+        "Nombre calculé sur les données qui mesure l’écart au modèle de H₀, par exemple une somme de contributions (observé − attendu)² / attendu.",
+      "Valeur critique":
+        "Seuil que la statistique de test ne dépasse qu’avec une probabilité α sous H₀. Au-delà, on rejette H₀.",
+      "Quantile d’ordre q":
+        "Valeur que la variable ne dépasse qu’avec une probabilité q. Le quantile d’ordre 0,975 laisse 2,5 % à sa droite.",
+      "Test unilatéral ou bilatéral":
+        "Un test unilatéral ne cherche un écart que d’un côté (moyenne trop grande, par exemple). Un test bilatéral rejette des deux côtés et partage α entre les deux extrémités.",
+      "Écart-type corrigé s":
+        "Écart-type estimé sur un échantillon en divisant la somme des carrés des écarts par n − 1 au lieu de n.",
       "Intervalle de confiance à 95 %":
         "Sur de nombreux échantillons, environ 95 % des intervalles construits ainsi contiendraient le vrai paramètre.",
       "Test de Student":
@@ -397,9 +415,19 @@ function lex() {
         "Probabilité de rejeter H₀ pour une alternative donnée. Elle vaut 1 − β, où β est le risque de seconde espèce.",
       "Facteur de confusion":
         "Variable liée aux deux phénomènes comparés, susceptible d’expliquer une association.",
-    })
-      .map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>")
-      .join("")}</dl>`,
+    })}<h3>Au tableur</h3><p>Fonctions de LibreOffice Calc et d’Excel en français. Le nom anglais est entre parenthèses. Séparez les arguments par un point-virgule.</p>${definitions({
+      "Moyenne et écart-type corrigé":
+        "<code>MOYENNE(plage)</code> et <code>ECARTYPE.STANDARD(plage)</code> (STDEV.S).",
+      "Valeur critique d’un khi deux":
+        "<code>LOI.KHIDEUX.INVERSE.DROITE(0,05; ddl)</code> (CHISQ.INV.RT) laisse 5 % à droite.",
+      "p-valeur d’un khi deux":
+        "<code>LOI.KHIDEUX.DROITE(statistique; ddl)</code> (CHISQ.DIST.RT) donne la probabilité à droite.",
+      "Quantile de Student pour un intervalle à 95 %":
+        "<code>LOI.STUDENT.INVERSE.BILATERALE(0,05; ddl)</code> (T.INV.2T) donne le quantile d’ordre 0,975.",
+      "p-valeur d’un test de Student":
+        "À droite : <code>LOI.STUDENT.DROITE(t; ddl)</code> (T.DIST.RT). À gauche : <code>LOI.STUDENT.N(t; ddl; VRAI)</code> (T.DIST). Bilatéral : <code>LOI.STUDENT.BILATERALE(ABS(t); ddl)</code> (T.DIST.2T). Choisissez selon H₁.",
+      "Racine carrée": "<code>RACINE(x)</code> (SQRT).",
+    })}`,
   );
 }
 function login(teacher) {
@@ -632,8 +660,8 @@ function mystery(i, method) {
  <p>« Observez les données et la question posée. Quel test statistique utiliseriez-vous${i === 1 ? " pour les deux tableaux" : ""} ? »</p>
  ${method.hint ? `<p class="method-hint" role="status"><b>Indice de la colonelle</b><br>${esc(method.hint)}</p>` : ""}
  <label>Nom du test<input required maxlength="120" type="text" name="method" autocomplete="off" placeholder="Votre proposition" aria-describedby="method-help"></label>
- <p id="method-help">Indiquez seulement le nom et le type du test. Vous pouvez réessayer sans perdre de points.</p>
- <div class="actions compact">${submit("Vérifier la méthode")}${b("lex", "Lexique", "BookOpen", "plain")}</div></form>`;
+ <p id="method-help">Indiquez seulement le nom et le type du test. Vous pouvez réessayer sans perdre de points.${method.revealable ? "" : " Après trois essais, vous pourrez demander la réponse à la colonelle (−" + data.rules.reveal + " pts au verdict)."}</p>
+ <div class="actions compact">${submit("Vérifier la méthode")}${b("lex", "Lexique", "BookOpen", "plain")}${method.revealable ? b("reveal", "Demander la réponse · −" + data.rules.reveal + " pts", "Eye", "plain") : ""}</div></form>`;
 }
 function verdict(i, c) {
   if (c.method && !c.method.solved) return mystery(i, c.method);
@@ -643,7 +671,7 @@ function verdict(i, c) {
       : "Utilisez des p-valeurs entre 0 et 1. Les virgules et les points sont acceptés.";
   const part = (k) =>
     `<h3>Tableau ${k || 1} · ${k ? "Créneau" : "Compagnie"}</h3><div class="fields two">${field("x" + k, "Statistique du test")}${field("df" + k, "Degrés de liberté")}</div>${select("test" + k, "Décision au seuil de 5 %", i)}`;
-  return `<form data-form="verdict">${c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${c.retry && !c.retry.failed.length ? '<p class="notice">Vos quatre calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => labels[k]).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
+  return `<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${c.retry && !c.retry.failed.length ? '<p class="notice">Vos quatre calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => labels[k]).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
  ${i === 1 ? part("") + part("2") + select("cause", "Quel facteur explique le mieux les pertes ?", i) + select("final", "Votre verdict", i) : i === 2 ? `<h3>Intervalle à 95 % · 20 premières mesures</h3><div class="fields two">${field("lo")}${field("hi")}</div><h3>Décision · ${c.values.length} mesures</h3><div class="fields two">${field("t")}${field("p")}</div>${select("final", "Votre verdict", i)}${select("why", labels.why, i)}` : `<div class="fields">${field("x")}${field("df")}${field("p")}</div>${select("final", "Décision au seuil de 5 %", i)}${select("peak", "Quelle tranche signaler selon sa contribution à la statistique ?", i)}`}
  <p>Votre décision sera définitive.${c.retry ? "" : " Une seule reprise des calculs est possible (−" + data.rules.retry + " pts)."}</p>${submit(c.retry ? "Valider la reprise" : "Rendre mon verdict", "ShieldCheck")}</form>`;
 }
@@ -880,6 +908,7 @@ const ruleNames = {
   budget: "Réserve initiale",
   cost: "Coût de 10 mesures",
   retry: "Coût de la reprise",
+  reveal: "Méthode révélée",
   g1: "Lieutenant",
   g2: "Capitaine",
   g3: "Commandant",
@@ -896,7 +925,7 @@ function rules() {
       ],
       [
         "Pénalités et réserve",
-        ["fine1", "fine2", "fine3", "retry", "budget", "cost"],
+        ["fine1", "fine2", "fine3", "retry", "reveal", "budget", "cost"],
       ],
       ["Seuils de grade", ["g1", "g2", "g3", "g4", "g5"]],
     ]
@@ -942,7 +971,7 @@ function solution(i) {
     c = p.cases[i - 1];
   show(
     esc(p.name) + " · Dossier " + i,
-    `<p class="break smallprint">Graine · ${esc(c.seed)}</p>${c.method ? `<p>Méthode · ${esc(c.method.name)} · ${c.method.solved ? "validée" : "à trouver"} · ${c.method.attempts} essai(s)</p>` : ""}${examHistory(c.exam)}${answers(c, i)}${tableMarkup(i, c, false)}
+    `<p class="break smallprint">Graine · ${esc(c.seed)}</p>${c.method ? `<p>Méthode · ${esc(c.method.name)} · ${c.method.revealed ? "révélée" : c.method.solved ? "validée" : "à trouver"} · ${c.method.attempts} essai(s)</p>` : ""}${examHistory(c.exam)}${answers(c, i)}${tableMarkup(i, c, false)}
  <div class="actions">${b("manage:" + p.id, "Retour", "UserRound")}${c.result && data.status !== "closed" ? b("undo:" + i, "Annuler le verdict", "RotateCcw") : ""}</div>`,
     true,
   );
@@ -1102,7 +1131,7 @@ function exportAll() {
           (i === 2 ? " | Moyenne réelle = " + c.answer.truth : ""),
         r ? JSON.stringify(r.breakdown) : "",
         ...(data.examTotal
-          ? [c.method?.solved ? "Oui" : "Non", c.method?.attempts ?? 0]
+          ? [c.method?.revealed ? "Révélée" : c.method?.solved ? "Oui" : "Non", c.method?.attempts ?? 0]
           : []),
       ]);
     }
@@ -1301,6 +1330,18 @@ async function handle(act) {
         )
         .join("\r\n"),
     );
+  }
+  if (a === "reveal") {
+    if (
+      !confirm(
+        "La colonelle vous donne le nom du test. Votre verdict perdra " +
+          data.rules.reveal +
+          " points. Continuer ?",
+      )
+    )
+      return;
+    await send("reveal", { i: current });
+    return;
   }
   if (a === "buy") {
     if (effects) await audio.unlock();

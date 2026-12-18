@@ -19,6 +19,9 @@ function normalize(value) {
     .replace(/\s+/g, " ")
     .trim();
 }
+// Après ce nombre d’essais infructueux, l’élève peut faire révéler la méthode
+// contre la pénalité « reveal » du barème.
+export const revealAfter = 3;
 export function identify(c, i, value) {
   if (!c.method || c.result || c.method.solved)
     throw Error("La méthode est déjà validée.");
@@ -43,8 +46,16 @@ export function identify(c, i, value) {
     c.method.hint = method.direction;
   else c.method.hint = c.method.attempts === 1 ? method.hint : method.next;
 }
+export function reveal(c) {
+  if (!c.method || c.result || c.method.solved)
+    throw Error("La méthode est déjà validée.");
+  if (c.method.attempts < revealAfter)
+    throw Error(`Proposez au moins ${revealAfter} méthodes avant de demander la réponse.`);
+  Object.assign(c.method, { solved: true, revealed: true, hint: "" });
+}
 export function methodView(c, i, teacher) {
   const info = { ...c.method };
-  if (c.result || teacher) info.name = cases[i].method.name;
+  if (c.result || teacher || c.method.revealed) info.name = cases[i].method.name;
+  if (!c.method.solved && c.method.attempts >= revealAfter) info.revealable = true;
   return info;
 }

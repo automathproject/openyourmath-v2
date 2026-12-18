@@ -1,5 +1,5 @@
 import { isTeacher } from "./teacher.js";
-import { identify, methodView } from "./method.js";
+import { identify, reveal, methodView } from "./method.js";
 import { drawExam, makeExam, submitExam, examView } from "./exam.js";
 import { cases, ids, generate } from "./cases/index.js";
 import { tolerance, plausible } from "./cases/common.js";
@@ -25,12 +25,15 @@ const defaults = {
   budget: 8,
   cost: 4,
   retry: 5,
+  reveal: 10,
   g1: 55,
   g2: 110,
   g3: 165,
   g4: 220,
   g5: 275,
 };
+// Les séances créées avant l’ajout d’une règle prennent sa valeur par défaut.
+const rulesOf = (s) => ({ ...defaults, ...s.rules });
 const must = (b, msg = "Action non autorisée.") => {
   if (!b) throw Error(msg);
 };
@@ -162,7 +165,7 @@ function view(s, who, now) {
     open: s.open,
     current: s.current,
     solo: s.solo,
-    rules: s.rules,
+    rules: rulesOf(s),
     examTotal: s.questions?.length || 0,
     board,
     teacher,
@@ -188,7 +191,7 @@ function grade(s, p, i, a, now) {
   const c = p.cases[i],
     dossier = cases[i],
     sol = solution(i, c, p),
-    r = s.rules;
+    r = rulesOf(s);
   must(!c.result, "Ce verdict est définitif.");
   must(
     !p.last || now - p.last >= 3000,
@@ -231,6 +234,7 @@ function grade(s, p, i, a, now) {
   if (dossier.sampleSize) breakdown["Réserve restante"] = r.budget - p.spent;
   if (falseAccusation) breakdown["Fausse accusation"] = -r["fine" + i];
   if (activeRetry(c, i)?.failed.length) breakdown["Reprise"] = -r.retry;
+  if (c.method?.revealed) breakdown["Méthode révélée"] = -r.reveal;
   const delta = Object.values(breakdown).reduce((a, b) => a + b, 0);
   c.result = {
     at: now,
@@ -376,6 +380,8 @@ export function play(s, q, now = Date.now()) {
         who.current = i;
         if (action === "method") {
           identify(c, i, q.method);
+        } else if (action === "reveal") {
+          reveal(c);
         } else if (action === "exam") {
           submitExam(c, q, now);
         } else if (action === "buy") {

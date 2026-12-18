@@ -14,7 +14,7 @@ La colonelle attend trois décisions. Une compagnie peut-elle être mise en caus
 | Théorie des estimateurs | L’élève distingue paramètre, estimateur et estimation. Il sait expliquer le rôle du biais et de la variance. |
 | Intervalles de confiance | L’élève sait construire un intervalle, interpréter sa couverture et discuter l’effet de la taille de l’échantillon sur sa précision. |
 
-Prévoir un tableur ou une calculatrice disposant des quantiles et probabilités de lois usuelles. En ligne, les données se copient dans un tableur. Le lexique et les pistes restent consultables pendant l’enquête.
+Prévoir un tableur ou une calculatrice disposant des quantiles et probabilités de lois usuelles. En ligne, les données se copient dans un tableur. Le lexique et les pistes restent consultables pendant l’enquête. Le lexique donne aussi les fonctions de LibreOffice Calc et d’Excel en français (moyenne, écart-type corrigé, valeur critique et p-valeur du khi deux, quantile et p-valeur de Student). Un élève bloqué sur le choix du test peut, après trois essais, demander la réponse contre 10 points ; le tableau de bord indique « révélée ».
 
 ## Choisir une activité
 

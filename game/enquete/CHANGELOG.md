@@ -6,7 +6,7 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 ## Prochaine version, non déployée
 
-**Contenu mathématique regroupé par dossier.** Aucune règle, aucun tirage ni aucun texte affiché ne change.
+**Contenu mathématique regroupé par dossier.** Cette partie ne change ni les règles, ni les tirages, ni les textes affichés.
 
 - `engine/stats/` réunit les lois et les tests statistiques, sans rien qui concerne le jeu.
 - `engine/cases/` contient un module par dossier : paramètres, tirage, corrigé, choix possibles et méthode attendue. Le seuil de 5 % et les tolérances de correction sont dans `cases/common.js`. `engine/statistics.js` disparaît.
@@ -14,7 +14,12 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 - Les valeurs du dossier 2 (limite de 12 cm, lots de 13 cm, σ = 2,5 cm, tailles, puissances) et du dossier 3 (120 alertes, six tranches) ne sont plus recopiées dans l’interface. Le serveur les transmet avec les données du dossier (`params`). Le test Monte-Carlo vérifie maintenant les puissances affichées.
 - Vérification : sur 900 tirages et 40 parties de classe jouées de façon déterministe (5 967 requêtes), les réponses du moteur sont identiques à celles de la version 2026.12.18-3. L’équilibrage du dossier 2 et les textes du dossier 2 dans le navigateur le sont aussi.
 
-**Retour arrière.** Sans précaution : les séances enregistrées ne changent pas de format.
+**Aides complétées.**
+
+- Le lexique distingue « Notions » et « Au tableur ». Il définit en plus l’effectif attendu, la statistique de test, la valeur critique, le quantile, le test unilatéral ou bilatéral et l’écart-type corrigé. La rubrique « Au tableur » donne les fonctions de LibreOffice Calc et d’Excel en français, avec leur nom anglais : moyenne, écart-type corrigé, valeur critique et p-valeur du khi deux, quantile et p-valeurs de Student dans les trois sens, sans indiquer celui du dossier 2.
+- Énigme de méthode : après trois essais infructueux, le bouton « Demander la réponse » révèle le test attendu. Le verdict perd alors 10 points, ligne « Méthode révélée » du détail. Cette nouvelle règle `reveal` est réglable dans le barème. Les séances déjà créées prennent la valeur par défaut. Le tableau de bord et l’export CSV indiquent « révélée ».
+
+**Retour arrière.** Sans précaution de format. Une version antérieure laisserait passer au verdict un élève dont la méthode a été révélée, mais sans lui retirer les 10 points.
 
 ## 2026.12.18-3, 18 décembre 2026
 
