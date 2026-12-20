@@ -101,7 +101,17 @@ try {
     // Les positions sont relevées sur une vue de 978 pixels de large.
     const scale = (await vista.boundingBox()).width / 978;
     let n = 0;
+    // Le bandeau de dialogue couvre le bas du décor : on ferme la réplique
+    // avant de cliquer ailleurs, tour à tour avec Échap et avec le bouton.
+    async function hush() {
+      if (!(await stage.locator(".discovery.talking").count())) return;
+      if (n % 2) await page.keyboard.press("Escape");
+      else await stage.locator('[data-act="hush"]').click();
+      await stage.locator(".discovery.talking").waitFor({ state: "detached" });
+      assert.equal(await stage.locator(".witness b").count(), 0);
+    }
     for (const [x, y, name] of spots[i]) {
+      await hush();
       await vista.click({ position: { x: x * scale, y: y * scale } });
       const got = await stage.locator(".witness").innerText();
       assert(got.includes(name), name + " => " + got);
@@ -147,6 +157,7 @@ try {
       "triangles",
     );
     const [x, y, name] = spots[i][0];
+    await hush();
     await vista.tap({ position: { x: x * scale, y: y * scale } });
     assert.equal(await stage.locator(".witness b").innerText(), name);
     assert(
@@ -186,7 +197,11 @@ try {
     // P.C. n'est qu'à 3 m du départ, atteint aussitôt sans animation.
     const collect = page.locator('[data-act="' + act + '"]');
     assert.equal(await collect.count(), 0);
+    // En 3D, les lieux sont dans le menu de la scène.
+    if (!(await page.locator(".places-menu[open]").count()))
+      await page.click(".places-menu summary");
     await page.click('[data-post="' + post + '"]');
+    assert.equal(await page.locator(".places-menu[open]").count(), 0);
     await page.keyboard.down("z");
     try {
       await collect.waitFor({ timeout: 20000 });

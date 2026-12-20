@@ -2,20 +2,30 @@ import { movement, pad } from "./movement.js";
 import { posts, byNumber, walk, approach, accessible, start, guide, itinerary } from "../game/patrol.js";
 import { createSceneManager } from "../engine/scenes/manager.js";
 import { screenButton } from "../components/immersive.js";
+import icons from "../icons.js";
 
-export function patrolView(data) {
+// La patrouille est l'écran de jeu : objectif en haut à gauche, menu des
+// lieux, son, 2D/3D et plein écran en haut à droite, état et invite
+// d'interaction en bas. sound est le bouton de son commun (ui.js).
+export function patrolView(data, sound = "") {
   return `<section class="patrol" aria-label="Patrouille dans la base">
     <div class="field" tabindex="0" aria-label="Déplacement à la première personne">
       <div class="terrain">Chargement de la base…</div>
       <div class="objective"><strong></strong><em class="name"></em><span></span></div>
       <div class="reticle" aria-hidden="true"></div>
-      ${screenButton()}
+      <div class="hud">
+        <details class="places-menu"><summary>${icons.Crosshair}<span>Lieux</span></summary>
+          <div class="directions" role="group" aria-label="Lieux de la base">${byNumber.map(({ id, name }) => `<button data-post="${id}" ${accessible(data, id) ? "" : "disabled"}><b>0${id}</b><span>${name}</span><em>${data.cases[id - 1]?.result ? "✓" : accessible(data, id) ? "" : "Fermé"}</em></button>`).join("")}</div>
+        </details>
+        <span class="audio">${sound}</span>
+        <button type="button" class="switchView small" aria-label="Explorer en 2D" title="Explorer en 2D">2D</button>
+        ${screenButton()}
+      </div>
       ${pad}
+      <p class="status" role="status"></p>
+      <small class="keys">ZQSD ou flèches pour marcher et tourner · Glisser pour regarder · E pour interagir</small>
       <button class="primary collect" hidden><kbd aria-hidden="true">E</kbd><span class="label"><span class="act"></span><span class="item"></span></span></button>
     </div>
-    <div class="patrolBar"><span role="status"></span><button class="switchView small">Mode 2D</button></div>
-    <small class="keys">ZQSD ou flèches pour marcher et tourner · Glisser pour regarder · E pour interagir</small>
-    <div class="directions">${byNumber.map(({ id, name }) => `<button data-post="${id}" ${accessible(data, id) ? "" : "disabled"}>0${id} · ${name} ${data.cases[id - 1]?.result ? "✓" : accessible(data, id) ? "" : "· Fermé"}</button>`).join("")}</div>
   </section>`;
 }
 export function patrol() {
@@ -42,8 +52,9 @@ export function patrol() {
       action = find(".collect"),
       act = find(".collect .act"),
       item = find(".collect .item"),
-      status = find("[role=status]"),
+      status = find(".status"),
       toggle = find(".switchView"),
+      menu = find(".places-menu"),
       heading = find(".objective strong"),
       name = find(".objective .name"),
       hint = find(".objective span");
@@ -78,7 +89,11 @@ export function patrol() {
       enabled: () => !flat,
       interact: () => { if (!action.hidden) action.click(); },
       onTurn: () => { destination = null; },
-      onPress: () => { if (!revealed) { revealed = true; reveal(); } },
+      onPress: () => {
+        // L'aide clavier s'efface après les premiers pas.
+        field.classList.add("moved");
+        if (!revealed) { revealed = true; reveal(); }
+      },
     });
     const text = (node, value) => {
       if (node.textContent !== value) node.textContent = value;
@@ -121,7 +136,7 @@ export function patrol() {
               ? "Choisissez un lieu à rejoindre."
               : destination
                 ? "En route. Tournez ou reculez pour reprendre la main."
-                : "Approchez-vous du détenteur du dossier.",
+                : "",
       );
       // Un badge numéroté suffit : l'enseigne du bâtiment et les boutons de
       // lieu portent déjà le nom du poste, et le bandeau ne doit pas la masquer.
@@ -171,7 +186,11 @@ export function patrol() {
       clear();
       guided = null;
       root.classList.toggle("guided", flat);
-      text(toggle, flat ? "Mode 3D" : "Mode 2D");
+      text(toggle, flat ? "3D" : "2D");
+      toggle.setAttribute("aria-label", flat ? "Explorer en 3D" : "Explorer en 2D");
+      toggle.title = toggle.getAttribute("aria-label");
+      // En 2D, choisir un lieu est l'interaction principale : la liste reste ouverte.
+      menu.open = flat;
       if (flat) {
         host.replaceChildren();
         host.style.backgroundImage = "url(base.webp)";
@@ -202,12 +221,23 @@ export function patrol() {
             "url(" + (target.id ? "d" + target.id : "base") + ".webp)";
         } else {
           destination = guide(target);
+          menu.open = false;
           field.focus({ preventScroll: true });
           reveal();
         }
         update();
       });
     }
+    // Le menu des lieux se referme d'un geste dans la scène ou avec Échap.
+    on(host, "pointerdown", () => {
+      if (!flat) menu.open = false;
+    });
+    on(menu, "keydown", (e) => {
+      if (e.key !== "Escape" || !menu.open || flat) return;
+      menu.open = false;
+      menu.querySelector("summary").focus();
+      e.stopPropagation();
+    });
     on(toggle, "click", () => {
       flat = !flat;
       show();

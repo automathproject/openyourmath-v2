@@ -83,12 +83,14 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       "BookOpen",
       "small",
     );
+  // Un seul bouton de son : ambiance, voix et effets (ui.js).
   const audioButton = () =>
     b(
       "audio",
-      audio.enabled() ? "Couper le son" : "Activer le son",
+      '<span class="label">' + (audio.enabled() ? "Couper le son" : "Activer le son") + "</span>",
       audio.enabled() ? "Volume2" : "VolumeX",
-      "small",
+      "small sound",
+      'aria-pressed="' + audio.enabled() + '"',
     );
   function line(p, id) {
     const clue = places[p].entries[id];
@@ -132,7 +134,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
         "</div>"
       );
     const tab = (act, label, icon, on) =>
-      b(act, label, icon, "small" + (on ? " on" : ""), 'aria-pressed="' + on + '"');
+      b(act, '<span class="label">' + esc(label) + "</span>", icon, "small" + (on ? " on" : ""), 'aria-pressed="' + on + '" title="' + esc(label) + '"');
     const current = placeOf(owner);
     return (
       '<div class="actions compact places" aria-label="Lieux">' +
@@ -141,18 +143,29 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       "</div>"
     );
   }
+  // Le décor est l’écran de jeu : lieux en haut à gauche, porte-documents et
+  // plein écran en haut à droite, outils (carnet, 2D/3D, son) dessous, bandeau
+  // de dialogue et accès à la base et à la fiche de verdict en bas. Sur un
+  // écran étroit, le bandeau et les outils repassent sous le décor (game.css).
   function stageView(owner) {
     const p = placeOf(owner);
     const holder = owner ? holders[owner] : {};
+    const mode = flat
+      ? b("world:" + p, "3D", "Eye", "small", 'aria-label="Explorer en 3D" title="Explorer en 3D"')
+      : b("flat:" + p, "2D", "ListChecks", "small", 'aria-label="Explorer en 2D" title="Explorer en 2D"');
     return `<section class="stage" data-stage="${keyOf(owner)}" aria-label="${esc(places[p].title)}">
-    ${tabs(owner)}
     <div class="scene">
     <div class="vista" style="--still:url(${places[p].still})"><span>Chargement du décor…</span></div>
+    ${tabs(owner)}
     <div class="hud">${owner ? `<button type="button" class="case-button" data-act="briefcase:${owner}" aria-expanded="false">${icons.Briefcase}<span>Porte-documents</span><b data-docs></b></button>` : ""}${screenButton()}</div>
     ${owner ? '<aside class="briefcase" aria-label="Porte-documents" hidden></aside>' : ""}
+    <div class="scene-foot">
+    <div class="discovery" role="status"><div class="kicker">Recherche d’indices · ${esc(places[p].title)}</div><div class="witness">${prompt}</div><button type="button" class="hush" data-act="hush" aria-label="Fermer la réplique" title="Fermer (Échap)" hidden>${icons.X}</button></div>
+    ${owner ? `<div class="foot-actions">${b("hub", "Base", "House", "small")}${b("verdict:" + owner, "Fiche de verdict", "Gavel", "small")}</div>` : ""}
     </div>
-    <div class="discovery" role="status"><div class="kicker">Recherche d’indices · ${esc(places[p].title)}</div><div class="witness">${prompt}</div></div>
-    <div class="actions compact stage-actions">${notebookButton(p)}<span class="mode">${flat ? b("world:" + p, "Explorer en 3D", "Eye", "small") : b("flat:" + p, "Explorer en 2D", "ListChecks", "small")}</span><span id="audio">${audioButton()}</span>${owner && Object.keys(holder).length ? b("docs:" + owner, "Tous les documents", "FolderOpen", "small") : ""}${owner ? b("hub", "Base", "House", "small only-immersive") + b("verdict:" + owner, "Fiche de verdict", "Gavel", "small only-immersive") : ""}</div>
+    <div class="hud-tools">${notebookButton(p)}<span class="mode">${mode}</span><span class="audio">${audioButton()}</span></div>
+    </div>
+    ${owner && Object.keys(holder).length ? `<div class="actions compact stage-actions">${b("docs:" + owner, "Tous les documents", "FolderOpen", "small")}</div>` : ""}
   </section>`;
   }
   function hubView(waiting, patrolHtml) {
@@ -209,15 +222,30 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       briefcase(owner, shown);
     if (html !== papers || !panel.firstChild) panel.innerHTML = papers = html;
   }
+  // Échap ferme d’abord la réplique affichée, puis le porte-documents, avant
+  // de quitter le plein écran (immersive.js écoute ensuite).
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (caseOwner === null && stage?.talking?.()) {
+        stage.hush();
+        e.stopImmediatePropagation();
+      }
+    },
+    { capture: true },
+  );
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || caseOwner === null || document.querySelector("dialog[open]")) return;
     caseOwner = null;
     fill();
   });
+  // Le son n'est pas coupé en quittant le décor : ui.js règle l'ambiance du
+  // lieu suivant. Seule la voix du témoin s'interrompt.
   function close() {
     kept = null;
     stage = null;
-    if (scenes.close()) audio.stop();
+    if (scenes.close()) audio.speak();
   }
   // Remplace le décor courant (changement de lieu ou de mode) sans rendre la page.
   function replace(owner) {
@@ -233,9 +261,32 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     const p = placeOf(owner);
     const $ = (s) => section.querySelector(s);
     const host = $(".vista"),
+      band = $(".discovery"),
       status = $(".discovery .kicker"),
-      message = $(".witness");
-    const current = { key: section.dataset.stage, element: section, ready: false, sound: places[p].sound };
+      message = $(".witness"),
+      closer = $(".hush");
+    const idle = "Recherche d’indices · " + places[p].title;
+    // Bandeau de dialogue : ouvert sur une réplique ou une découverte, replié
+    // sur la consigne sinon.
+    function talk(on) {
+      band.classList.toggle("talking", on);
+      closer.hidden = !on;
+    }
+    const current = {
+      key: section.dataset.stage,
+      element: section,
+      ready: false,
+      sound: places[p].sound,
+      talking: () => band.classList.contains("talking"),
+      hush() {
+        talk(false);
+        status.textContent = idle;
+        message.textContent = flat
+          ? "Choisissez une personne à interroger ou un objet à examiner."
+          : prompt;
+        audio.speak();
+      },
+    };
     stage = current;
     if (caseOwner !== owner) caseOwner = null;
     papers = "";
@@ -256,6 +307,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
             ? "Dernier indice · Lieu exploré"
             : "Indice ajouté au carnet";
         message.innerHTML = line(p, id);
+        talk(true);
         const held = owner && p === owner ? holders[p][id] : null;
         if (held) {
           const added = openTables(owner, held.tables);
@@ -271,6 +323,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
         audio.speak(clue.person ? clueText(clue, record(p)) : null);
       },
       () => {
+        talk(false);
         status.textContent = "Rien à signaler ici";
         message.textContent = prompt;
         audio.speak();
@@ -284,6 +337,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
         (clue) => icons[clue.person ? "UserRound" : "Eye"],
       );
       current.ready = true;
+      talk(false);
       message.textContent =
         (fallback ? "3D indisponible. " : "") +
         "Choisissez une personne à interroger ou un objet à examiner.";
@@ -313,6 +367,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
   // Actions du décor. Retourne true si l’action a été traitée.
   function act(a, i, owner) {
     if (a === "notes") return notes(i), true;
+    if (a === "hush") return stage?.hush?.(), true;
     if (a === "place" || a === "world" || a === "flat") {
       if (a !== "place") flat = a === "flat";
       if (owner === 0 && i === 0 && hubPlace !== "office") {

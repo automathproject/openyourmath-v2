@@ -61,5 +61,9 @@ export function createPlayer() {
     clearInterval(ambient);
     if (audio && enabled()) audio.suspend();
   }
-  return { enabled, unlock, toggle, stop, note };
+  // Changer de thème sans couper le son, quand le joueur change de lieu.
+  function retheme(playTick) {
+    if (enabled()) background(playTick);
+  }
+  return { enabled, unlock, toggle, stop, note, retheme };
 }

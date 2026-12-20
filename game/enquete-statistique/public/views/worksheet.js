@@ -136,12 +136,12 @@ export function briefcaseView(data, i, shown) {
 export function dossierView(
   data,
   i,
-  { hub, identity, stageView, documents, soundButton },
+  { hub, identity, stageView, documents },
 ) {
   const c = data.cases[i - 1];
   if (!c || (!data.open.includes(i) && !c.result && data.status !== "closed"))
     return hub();
-  return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(${places[i].still})"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${esc(mission(i, c))} »</p><div class="actions compact scene-actions">${b("hub", "Retour à la base", "House", "small")}${soundButton()}</div></div>
+  return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(${places[i].still})"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${esc(mission(i, c))} »</p><div class="actions compact scene-actions">${b("hub", "Retour à la base", "House", "small")}</div></div>
  ${stageView(i)}
  <div class="work"><section class="panel" id="documents">${documentsPanel(data, i, c, documents(i))}</section>
  <section class="panel" id="verdict">${c.result ? correction(data, i, c) : data.status === "closed" ? "<h2>Séance terminée</h2><p>Vous n’avez pas rendu de verdict.</p>" : verdict(data, i, c)}</section></div></div>`;

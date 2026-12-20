@@ -82,7 +82,7 @@ ${page === "home" ? (offline ? "" : b("teacher", "<span>Espace enseignant</span>
          .join("")}</div>`
      : ""
  }
- ${hubView(waiting, patrolView(data))}<div class="actions">${soundButton()}${b("help", "Règles du jeu", "CircleHelp", "plain")}</div></section></div>`;
+ ${hubView(waiting, patrolView(data, soundButton()))}<div class="actions">${waiting ? soundButton() : ""}${b("help", "Règles du jeu", "CircleHelp", "plain")}</div></section></div>`;
   }
   return { nav, home, hub, about, identity };
 }

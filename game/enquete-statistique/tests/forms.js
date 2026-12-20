@@ -52,7 +52,8 @@ try {
   await student.fill("[data-form=join] [name=code]", code);
   await student.fill("[data-form=join] [name=name]", "Élève témoin");
   await student.click("[data-form=join] button[type=submit]");
-  await student.waitForSelector('[data-post="3"]:enabled');
+  // En 3D, les lieux sont rangés dans le menu fermé de la scène.
+  await student.waitForSelector('[data-post="3"]:enabled', { state: "attached" });
   const state = async () =>
     (
       await teacher.request.post(url + "api", {

@@ -42,20 +42,16 @@ const main = $("main"),
   dialog = $("dialog");
 let effects = false;
 const scenes = createSceneManager(() => dialog.open);
-const soundButton = () =>
-  b(
-    "sound",
-    effects ? "Couper les effets" : "Effets sonores",
-    effects ? "Volume2" : "VolumeX",
-    "small",
-  );
+// Un seul bouton de son dans tout le jeu : il règle l’ambiance, les voix et
+// les effets (sonnerie d’un nouveau dossier, tampon).
+const soundButton = () => stage.audioButton();
 const { toast, error } = notifications($(".toast"), dialog);
 const show = modal(dialog, {
   beforeShow() {
     myGames.hide();
     admin.stopTimer();
     if (dialog.open) audio.speak();
-    if (scenes.close()) audio.stop();
+    scenes.close();
     delete dialog.dataset.exam;
     delete dialog.dataset.ambience;
   },
@@ -65,7 +61,8 @@ const show = modal(dialog, {
     const secret = dialog.querySelector('input[name="secret"]');
     if (secret) secret.value = "";
     scenes.close();
-    audio.stop();
+    // Le son reste réglé : seule la voix s'interrompt à la fermeture.
+    audio.retheme(stage.sound() ?? "outside");
     audio.speak();
   },
 });
@@ -150,7 +147,6 @@ const dossier = () =>
     identity,
     stageView: stage.stageView,
     documents: stage.documents,
-    soundButton,
   });
 const state = () => ({ auth, data, current, effects });
 function navigate(next, index = current) {
@@ -231,6 +227,8 @@ function render(top = true) {
   // Le mode immersif ne vaut que pour une scène : le quitter ailleurs.
   if (immersion.active() && !main.querySelector(".stage, .patrol")) immersion.exit();
   immersion.sync();
+  // Le son reste réglé d'un écran à l'autre ; l'ambiance suit le lieu affiché.
+  if (!dialog.open) audio.retheme(stage.sound() ?? "outside");
   if (page === "dossier") player.hydrate();
   if (auth && !offline && !auth.teacher) games.remember(auth, data);
   if (auth)
@@ -300,15 +298,6 @@ async function send(action, params = {}) {
 async function handle(act) {
   const [a, k] = act.split(":"),
     i = Number(k);
-  if (a === "sound") {
-    effects = !effects;
-    if (effects) {
-      await audio.unlock();
-      audio.cue("ring");
-    } else audio.stop();
-    render(false);
-    return;
-  }
   if (a === "exam") {
     void openExam(i);
     return;
@@ -322,16 +311,21 @@ async function handle(act) {
     main.querySelector("#verdict")?.scrollIntoView({ block: "start" });
     return;
   }
-  if (["notes", "place", "world", "flat", "patrol", "docs", "showDocs", "briefcase", "caseAll"].includes(a)) {
-    if (!["notes", "showDocs", "docs", "briefcase", "caseAll"].includes(a) && effects) audio.stop();
+  if (["notes", "place", "world", "flat", "patrol", "docs", "showDocs", "briefcase", "caseAll", "hush"].includes(a)) {
     stage.act(a, i, page === "dossier" ? current : 0);
+    // Changement de lieu : l'ambiance prend le thème du nouveau lieu.
+    if (["place", "world", "flat", "patrol"].includes(a))
+      audio.retheme(stage.sound() ?? "outside");
     return;
   }
-  if (a === "audio") {
-    await audio.toggle(dialog.dataset.ambience ?? stage.sound());
-    if (!audio.enabled()) audio.speak();
-    for (const el of root.querySelectorAll("#audio"))
-      el.innerHTML = stage.audioButton();
+  if (a === "audio" || a === "sound") {
+    // L'ambiance suit le lieu affiché ; dehors par défaut dans la patrouille.
+    await audio.toggle(dialog.dataset.ambience ?? stage.sound() ?? "outside");
+    effects = audio.enabled();
+    if (!effects) audio.speak();
+    // Mettre à jour les boutons sur place, sans remonter la scène.
+    for (const el of document.querySelectorAll('[data-act="audio"]'))
+      el.outerHTML = stage.audioButton();
     audio.cue("ring");
     return;
   }
