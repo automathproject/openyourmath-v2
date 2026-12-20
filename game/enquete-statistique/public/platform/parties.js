@@ -60,6 +60,28 @@ export function parties({
     <div class="actions compact">${b("savedCode:0", "Afficher mon code", "LockKeyhole", "primary")}${b("rotatePlayer", "Renouveler", "RotateCcw")}${b("forgetGame:0", "Déconnecter ce poste", "LogOut")}</div>`,
     );
   }
+  // Quitter la partie pour le catalogue. La progression est déjà sur le
+  // serveur ; le joueur doit surtout savoir comment revenir, et, sur un poste
+  // partagé où rien n'est mémorisé, noter son code avant de partir.
+  function leave(key = getAuth()) {
+    items = [key];
+    const code = b("savedCode:0", "Afficher mon code", "LockKeyhole", key.temporary ? "primary" : "");
+    const go = b("leaveNow", key.temporary ? "Quitter quand même" : "Quitter vers le catalogue", "LogOut", key.temporary ? "" : "primary");
+    show(
+      key.teacher ? "Quitter la séance" : "Quitter la partie",
+      key.teacher
+        ? `<p>La séance continue sans vous : les élèves peuvent toujours jouer. Pour retrouver le tableau de bord, rouvrez le jeu sur cet appareil${key.temporary ? "" : ", où la séance est mémorisée,"} ou utilisez le code confidentiel de séance.</p>
+    ${key.temporary ? "<p class='gold'>Poste partagé. Notez le code confidentiel de séance avant de quitter : rien n’est mémorisé sur cet ordinateur.</p>" : ""}
+    <div class="actions compact">${b("dismiss", "Rester")}${b("leaveNow", "Quitter vers le catalogue", "LogOut", "primary")}</div>`
+        : `<p>Votre progression est enregistrée sur le serveur.</p>
+    ${
+      key.temporary
+        ? "<p class='gold'>Poste partagé : cette partie n’est pas mémorisée sur cet ordinateur. Notez votre code personnel de reprise avant de quitter, sinon vous ne pourrez plus la reprendre une fois l’onglet fermé.</p>"
+        : "<p>Pour la reprendre, rouvrez L’Enquête de la base depuis le catalogue : elle est mémorisée sur cet appareil. Sur un autre appareil, il vous faudra votre code personnel de reprise.</p>"
+    }
+    <div class="actions compact">${b("dismiss", "Rester")}${key.temporary ? code + go : go + code}</div>`,
+    );
+  }
   function reveal(secret) {
     show(
       "Code personnel de reprise",
@@ -76,6 +98,8 @@ export function parties({
   async function act(a, i) {
     if (a === "parties") return open();
     if (a === "playerAccess") return panel();
+    if (a === "leave") return leave();
+    if (a === "leaveNow") return location.assign("/");
     const key = items[i];
     if (a === "loadGame")
       return enter({ action: "state", code: key.code, token: key.token });

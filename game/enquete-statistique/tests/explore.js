@@ -57,7 +57,8 @@ try {
   await summary.press("Space");
   assert(await skills.isHidden());
   await page.locator(".fiche").click();
-  await page.locator("a.brand").click();
+  // La sortie de l'en-tête ramène au catalogue de la plateforme.
+  await page.locator("header a.exit").click();
   assert.equal(new URL(page.url()).pathname, "/");
   await page.locator(".jouer").click();
   await click("join");
@@ -65,6 +66,15 @@ try {
   await page.fill("form[data-form=join] [name=name]", "Élève");
   await page.click("form[data-form=join] button[type=submit]");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // Pendant une partie, la sortie vers le catalogue passe par une fenêtre qui
+  // rappelle comment reprendre et donne accès au code ; « Rester » l'annule.
+  await page.locator(".patrol").waitFor();
+  await page.locator("header a.exit").click();
+  await page.locator("#modal-title", { hasText: "Quitter la partie" }).waitFor();
+  assert(await page.locator('dialog [data-act="savedCode:0"]').isVisible());
+  assert.equal(new URL(page.url()).pathname, "/enquete-statistique/");
+  await page.getByRole("button", { name: "Rester" }).click();
+  assert.equal(await page.locator("dialog[open]").count(), 0);
   // Les relevés attendus dans le panneau des documents après exploration.
   const tablesOf = [0, 2, 1, 1];
   async function explore(i) {

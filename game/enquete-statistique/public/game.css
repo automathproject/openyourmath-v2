@@ -144,16 +144,51 @@ svg {
   padding: 11px 17px;
   border-color: #ffffff4a;
 }
-a.brand {
+/* En-tête : sortie vers le catalogue de la plateforme, puis nom du jeu. */
+.identity-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.identity-bar > i {
+  width: 1px;
+  height: 30px;
+  background: #ffffff2e;
+}
+.exit {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 4px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #cfd8e6;
+  font-size: 0.9rem;
+  font-weight: 700;
   text-decoration: none;
-  color: inherit;
+  white-space: nowrap;
 }
-a.brand:hover {
+.exit:hover,
+.exit:focus-visible {
   color: var(--gold);
+  border-color: #ffffff3a;
+  background: #ffffff0d;
+}
+.exit svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.exit img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex: none;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
   white-space: nowrap;
   font: 1.48rem Cond;
   letter-spacing: 0.045em;
@@ -1320,10 +1355,43 @@ footer a:hover {
     gap: 7px;
   }
 }
+@media (max-width: 720px) {
+  .exit span {
+    display: none;
+  }
+  .exit {
+    padding-right: 4px;
+  }
+  .identity-bar {
+    gap: 8px;
+  }
+}
 @media (max-width: 460px) {
   header .wrap {
     width: 94%;
     gap: 6px;
+  }
+  .exit {
+    gap: 2px;
+    padding: 2px;
+  }
+  .exit svg {
+    width: 15px;
+    height: 15px;
+  }
+  .exit img {
+    width: 28px;
+    height: 28px;
+  }
+  .identity-bar > i {
+    height: 24px;
+  }
+  /* Le nom du jeu passe sur deux lignes pour laisser place à la navigation. */
+  header .brand > span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    font-size: 0.92rem;
   }
   header nav {
     gap: 10px;

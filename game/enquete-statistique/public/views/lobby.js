@@ -18,7 +18,11 @@ export function lobby({
   const nav = () => {
     const page = getPage(),
       data = getData();
-    return `<header><div class="wrap row">${page === "home" ? '<a class="brand plain" href="/" aria-label="Retour au catalogue des jeux">' : '<button class="brand plain" data-act="home" aria-label="Accueil de L’Enquête de la base">'}<img src="favicon.svg" alt=""><span><span class="gold">GAME·</span>OPENYOURMATH</span>${page === "home" ? "</a>" : "</button>"}<nav>
+    // À gauche, la sortie vers le catalogue de la plateforme, avec sa mascotte ;
+    // puis le nom du jeu, qui ramène à son accueil. La progression part au
+    // serveur à la fermeture de la page (pagehide) : quitter ne perd rien.
+    const name = '<img src="favicon.svg" alt=""><span>L’Enquête <span class="gold">de la base</span></span>';
+    return `<header><div class="wrap row"><div class="identity-bar"><a class="exit" href="/" aria-label="Quitter le jeu : catalogue des jeux" title="Quitter le jeu : catalogue des jeux">${icons.ChevronLeft}<img src="catalogue.webp" alt=""><span>Jeux</span></a><i aria-hidden="true"></i>${page === "home" ? '<span class="brand">' + name + "</span>" : '<button class="brand plain" data-act="home" aria-label="Accueil de L’Enquête de la base">' + name + "</button>"}</div><nav>
 ${page === "home" ? b("help", "<span>Règles du jeu</span>", "CircleHelp", "plain", 'aria-label="Règles du jeu"') : b("hub", "<span>" + (data.teacher ? "Séance" : "Base") + "</span>", "House", "plain", 'aria-label="Retour à la base"')}
 ${b("lex", "<span>Lexique</span>", "BookOpen", "plain", 'aria-label="Lexique"')}
 ${page === "home" ? (offline ? "" : b("teacher", "<span>Espace enseignant</span>", "GraduationCap", "ghost", 'aria-label="Espace enseignant"')) : b("ranking", "<span>Classement</span>", "Trophy", "ghost", 'aria-label="Classement"')}

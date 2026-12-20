@@ -361,6 +361,8 @@ async function handle(act) {
     [
       "parties",
       "playerAccess",
+      "leave",
+      "leaveNow",
       "loadGame",
       "savedCode",
       "forgetGame",
@@ -416,6 +418,14 @@ bindNavigation(root, {
       }
       if (
         ok === false &&
+        act === "leaveNow" &&
+        !confirm(
+          "Les dernières modifications ne sont pas synchronisées. Quitter quand même ?",
+        )
+      )
+        return;
+      if (
+        ok === false &&
         act === "home" &&
         auth?.temporary &&
         !confirm(
@@ -430,6 +440,17 @@ bindNavigation(root, {
       await sync?.flush();
       return form(f);
     }),
+});
+// La sortie vers le catalogue est un vrai lien. Pendant une partie, elle passe
+// d'abord par la fenêtre « Quitter la partie » (code de reprise, poste partagé).
+root.addEventListener("click", (e) => {
+  if (!e.target.closest("header a.exit") || !auth || offline) return;
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  void run(async () => {
+    await sync?.flush();
+    return myGames.act("leave");
+  });
 });
 root.addEventListener("change", (e) => {
   if (e.target.id !== "shared") return;
