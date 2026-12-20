@@ -92,10 +92,9 @@ try {
   await capture("base", ".field");
   await page.locator(".switchView").evaluate((el) => el.click());
   for (const [i, targets] of spots.entries()) {
-    if (i) {
-      await page.locator('[data-post="' + i + '"]').evaluate((el) => el.click());
-      await click("case:" + i);
-    } else await click("place:0");
+    // Le bureau (i = 0) est le P.C. de la cour, un lieu comme les autres.
+    await page.locator('[data-post="' + i + '"]').evaluate((el) => el.click());
+    await click(i ? "case:" + i : "place:0");
     await wait(".stage .vista[data-triangles] canvas");
     await capture("scene-" + i, ".stage .vista");
     const names = await page.evaluate((points) => {

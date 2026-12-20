@@ -1,5 +1,5 @@
 import { movement, pad } from "./movement.js";
-import { posts, walk, approach, accessible, start } from "../game/patrol.js";
+import { posts, byNumber, walk, approach, accessible, start } from "../game/patrol.js";
 import { createSceneManager } from "../engine/scenes/manager.js";
 import { screenButton } from "../components/immersive.js";
 
@@ -15,7 +15,7 @@ export function patrolView(data) {
     </div>
     <div class="patrolBar"><span role="status"></span><button class="switchView small">Mode 2D</button></div>
     <small class="keys">ZQSD ou flèches pour marcher et tourner · Glisser pour regarder · E pour interagir</small>
-    <div class="directions">${posts.map(({ id, name }) => `<button data-post="${id}" ${accessible(data, id) ? "" : "disabled"}>0${id} · ${name} ${data.cases[id - 1]?.result ? "✓" : accessible(data, id) ? "" : "· Fermé"}</button>`).join("")}</div>
+    <div class="directions">${byNumber.map(({ id, name }) => `<button data-post="${id}" ${accessible(data, id) ? "" : "disabled"}>0${id} · ${name} ${data.cases[id - 1]?.result ? "✓" : accessible(data, id) ? "" : "· Fermé"}</button>`).join("")}</div>
   </section>`;
 }
 export function patrol() {
@@ -52,11 +52,19 @@ export function patrol() {
       el.addEventListener(event, fn, { signal: controller.signal });
     stop = () => controller.abort();
     const open = (post) => accessible(data, post.id);
-    const available = posts.filter(open);
+    // L'objectif par défaut est le prochain dossier ; une fois les dossiers
+    // rendus, c'est le P.C., où la colonelle fait passer les examens.
+    const office = posts.find((s) => s.id === 0);
+    const solved = (s) => !!s.id && !!data.cases[s.id - 1].result;
     const first =
-      available.find((s) => !data.cases[s.id - 1].result) || available[0];
-    if (!target || !open(target) || data.cases[target.id - 1].result)
+      posts.find((s) => s.id && open(s) && !solved(s)) || office;
+    if (!target || target === office || !open(target) || solved(target))
       target = first;
+    // De retour du P.C., le joueur sort sur le perron, dos à la porte.
+    if (!flat && approach(p, office).ready) {
+      p.yaw = 0;
+      p.pitch = 0;
+    }
     let destination, prev = performance.now(), guided = null, near, revealed = false;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Garder toute la scène à l'écran dès que le joueur s'y engage, pour que
@@ -83,9 +91,10 @@ export function patrol() {
       action.hidden = !allowed;
       field.classList.toggle("ready", !!allowed);
       if (allowed) {
-        action.dataset.act = "case:" + near.id;
+        // Le P.C. ouvre le bureau de la colonelle, les autres postes leur dossier.
+        action.dataset.act = near.id ? "case:" + near.id : "place:0";
         // L'action et l'objet remis : une ligne au bureau, deux sur mobile.
-        text(act, data.cases[near.id - 1].result ? "Relire" : near.action);
+        text(act, solved(near) ? "Relire" : near.action);
         text(item, near.item);
       } else delete action.dataset.act;
       text(
@@ -174,7 +183,7 @@ export function patrol() {
           async () => {
             const { mountBase } = await import("../game/scenes/base.js");
             return (el) =>
-              mountBase(el, p, tick, () => (near && open(near) ? near.id : 0));
+              mountBase(el, p, tick, () => (near && open(near) ? near.id : null));
           },
           () => {
             flat = true;
@@ -190,7 +199,8 @@ export function patrol() {
         target = posts.find((s) => s.id === Number(button.dataset.post));
         if (flat) {
           guided = target;
-          host.style.backgroundImage = "url(d" + target.id + ".webp)";
+          host.style.backgroundImage =
+            "url(" + (target.id ? "d" + target.id : "base") + ".webp)";
         } else {
           destination = target;
           field.focus({ preventScroll: true });

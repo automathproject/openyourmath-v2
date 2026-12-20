@@ -12,6 +12,8 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 **Plein écran et porte-documents.** Sur ordinateur, un bouton passe la patrouille ou le décor du dossier en plein écran ; la page entière passe en plein écran, si bien que les rendus et les fenêtres n’en font pas sortir. Les relevés remis par les témoins se rangent dans un porte-documents posé sur le décor, avec leur copie et leur CSV, la jauge et l’achat de mesures du dossier 2 ; les relevés manquants indiquent leur détenteur. Le panneau des documents sous le décor est conservé.
 
+**Bureau de la colonelle dans la base.** Le bureau devient un bâtiment de la cour, le P.C., derrière le point de départ. La colonelle attend devant sa porte, avec son modèle animé. On y entre à pied ou par le bouton de lieu « 00 · Bureau de la colonelle », comme aux postes des dossiers, et « Retour à la cour » remplace les onglets Patrouille et Bureau : le joueur ressort sur le perron, tourné vers la cour. Le P.C. reste toujours ouvert et devient l’objectif proposé une fois les dossiers rendus. Dans un dossier, l’onglet du bureau est conservé.
+
 **Cour du dossier 1.** Le mât du drapeau passe dans l’intervalle de gauche et les poteaux d’éclairage du fond au-delà des bâtiments extérieurs : ils ne coupent plus les panneaux des compagnies, même quand la caméra se décale.
 
 **Compatibilité.** Le serveur, les sauvegardes, les carnets et le barème sont inchangés. La position dans la cour reste locale à la visite. Les tests navigateur suivent le nouveau libellé de remise et vérifient le compteur du porte-documents ; la règle de portée et l’angle de vue ont leurs tests unitaires. Livrer `public/components/immersive.js` avec les autres modules clients.

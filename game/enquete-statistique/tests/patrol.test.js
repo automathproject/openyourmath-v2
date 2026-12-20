@@ -11,7 +11,7 @@ import {
 import { patrolView } from "../public/views/patrol.js";
 import { play } from "../engine/game.js";
 
-test("Le départ ne donne aucun dossier et les trois détenteurs sont accessibles à pied", () => {
+test("Le départ ne donne aucun dossier ; les détenteurs et le P.C. sont accessibles à pied", () => {
   const p = start();
   for (const post of posts) {
     assert(!approach(p, post).ready);
@@ -43,6 +43,13 @@ test("Arrêt à portée du détenteur et glissement le long de la façade", () =
     for (const s of posts) assert(Math.hypot(q.x - s.x, q.z) >= reach - 1e-9);
   }
   assert(q.x > 13);
+  // Le P.C. est derrière le départ : on s'arrête aussi à portée de la colonelle.
+  const office = posts.find((s) => s.id === 0);
+  const o = start();
+  for (let n = 0; n < 200; n++) walk(o, -1, 0, 0.04);
+  assert(Math.abs(office.z - o.z - reach) < 1e-9);
+  o.yaw = Math.PI;
+  assert(approach(o, office).ready);
   // Trop près (ancienne position) : reculer reste possible, avancer non.
   const r = { x: 0, z: 1.5, yaw: 0, pitch: 0 };
   walk(r, 1, 0, 0.04);
@@ -57,6 +64,8 @@ test("Accès solo, fermeture, correction et absence de raccourci direct", () => 
   assert(!patrolView(data).includes('data-act="case:'));
   data.open = [];
   assert(!accessible(data, 1));
+  // Le bureau de la colonelle reste ouvert, dossiers fermés ou non.
+  assert(accessible(data, 0));
   data.cases[0].result = {};
   assert(accessible(data, 1));
   assert(!accessible(data, 3));

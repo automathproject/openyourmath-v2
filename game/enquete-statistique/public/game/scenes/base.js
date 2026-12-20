@@ -15,8 +15,8 @@ export function mountBase(host, p, tick, ready) {
     buildBase(context, p, tick, position, lookAt, ready),
   );
 }
-// ready() donne l'identifiant du poste à portée d'interaction, 0 sinon.
-export function buildBase(context, p, tick, position, lookAt, ready = () => 0) {
+// ready() donne le numéro du poste à portée d'interaction (0 pour le P.C.), null sinon.
+export function buildBase(context, p, tick, position, lookAt, ready = () => null) {
   const g = primitives(context);
   const kit = { ...g, ...props(g), assets: context.assets };
   const {
@@ -66,10 +66,27 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => 0) {
       box(side * 14.75, 2.25, z, 0.42, 0.18, 0.45, light);
     }
   }
-  box(0, 1, 14.4, 30, 2, 0.4, 0x63707b);
-  sign("P.C.   /   BASE  07", 0, 1.45, 14.17, 5, 0.85).rotation.y = Math.PI;
+  // Mur du fond de part et d'autre du P.C., le bâtiment de la colonelle.
+  for (const side of [-1, 1]) box(side * 9.75, 1, 14.4, 10.5, 2, 0.4, 0x63707b);
+  const pc = posts.find((s) => s.id === 0);
+  box(pc.x, 1.95, 16.6, 9, 3.9, 4.4, 0x4f5f55);
+  box(pc.x, 4, 16.6, 9.5, 0.24, 5, ink);
+  box(pc.x, 1.31, 14.35, 2.2, 2.62, 0.16, ink);
+  for (const dx of [-3, -2, 2, 3]) {
+    box(pc.x + dx, 1.77, 14.29, 0.95, 1.15, 0.22, ink);
+    box(pc.x + dx, 1.77, 14.15, 0.8, 0.94, 0.06, light);
+    box(pc.x + dx, 1.77, 14.1, 0.04, 0.94, 0.05, steel);
+  }
+  // Enseigne juste au-dessus de la porte : à portée de la colonelle, le joueur
+  // est à 2,8 m de la façade et ne voit pas plus haut que 3 m environ.
+  sign("BUREAU DE LA COLONELLE", pc.x, 2.84, 14.24, 4.4, 0.42).rotation.y = Math.PI;
+  sign("P.C.   /   BASE  07", pc.x, 4.55, 14.3, 3.4, 0.6).rotation.y = Math.PI;
+  for (const side of [-1, 1])
+    box(pc.x + side * 1.7, 0.015, 12, 0.07, 0.015, 4, gold);
+  // La colonelle attend devant sa porte, tournée vers la cour.
+  person(pc.x, pc.z - 0.1, 0x253444, 0xd39872, true).rotation.y = Math.PI;
   for (let x = -13; x <= 13; x += 2) box(x, 0.012, 4, 1, 0.012, 0.09, white);
-  for (const { x, id, name } of posts) {
+  for (const { x, id, name } of posts.filter((s) => s.id)) {
     const wall = [0, 0x657785, 0x816348, 0x385d69][id];
     box(x, 1.95, -3.6, 8.5, 3.9, 4, wall);
     box(x, 4, -3.6, 9, 0.24, 4.7, ink);
@@ -87,8 +104,8 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => 0) {
   }
   // Halo au sol sous le détenteur à portée : le repère d'interaction dans la scène.
   const halo = glow(0xffc65a, 0.5);
-  const halos = posts.map(({ x, id }) => {
-    const ring = mesh(geo(T.RingGeometry, 0.78, 1, 40), halo, x, 0.03, 0.1);
+  const halos = posts.map(({ x, z, id }) => {
+    const ring = mesh(geo(T.RingGeometry, 0.78, 1, 40), halo, x, 0.03, z + (z ? -0.1 : 0.1));
     ring.rotation.x = -Math.PI / 2;
     ring.visible = false;
     return { id, ring };

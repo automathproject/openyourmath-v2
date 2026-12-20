@@ -118,17 +118,25 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     );
   }
 
-  // Onglets du lieu : le dossier et le bureau, ou la patrouille et le bureau dans la base.
-  // L'onglet de la base ne reprend pas « Cour de la base », nom du poste 01.
+  // Onglets du lieu dans un dossier : son décor et le bureau de la colonelle.
+  // Dans la base, le bureau est un bâtiment de la cour, le P.C., où l'on entre
+  // à pied : on en ressort par « Retour à la cour ». Avant le départ d'une
+  // séance, sans patrouille, un bouton y mène directement.
   function tabs(owner) {
+    if (!owner)
+      return (
+        '<div class="actions compact places" aria-label="Lieux">' +
+        (hubPlace === "office"
+          ? b("patrol", "Retour à la cour", "Crosshair", "small")
+          : b("place:0", places[0].title, "House", "small")) +
+        "</div>"
+      );
     const tab = (act, label, icon, on) =>
       b(act, label, icon, "small" + (on ? " on" : ""), 'aria-pressed="' + on + '"');
-    const current = owner ? placeOf(owner) : hubPlace === "office" ? 0 : null;
+    const current = placeOf(owner);
     return (
       '<div class="actions compact places" aria-label="Lieux">' +
-      (owner
-        ? tab("place:" + owner, places[owner].title, "Eye", current === owner)
-        : tab("patrol", "Patrouille", "Crosshair", current === null)) +
+      tab("place:" + owner, places[owner].title, "Eye", current === owner) +
       tab("place:0", places[0].title, "House", current === 0) +
       "</div>"
     );
@@ -148,9 +156,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
   </section>`;
   }
   function hubView(waiting, patrolHtml) {
-    return hubPlace === "office"
-      ? stageView(0)
-      : tabs(0) + (waiting ? "" : patrolHtml);
+    return hubPlace === "office" ? stageView(0) : waiting ? tabs(0) : patrolHtml;
   }
 
   // Avant le rendu : garder le décor actif pour le replacer s’il n’a pas changé.

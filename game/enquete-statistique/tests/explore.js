@@ -168,15 +168,15 @@ try {
       assert.equal(await page.locator(".stage [data-count]").innerText(), "8/8");
     }
   }
-  // Dans la base, le bureau remplace la cour dans le même décor.
-  await click("place:0");
-  await explore(0);
-  await click("patrol");
-  for (const i of [1, 2, 3]) {
+  // Le bureau est un bâtiment de la cour, le P.C. : on y entre à pied, comme
+  // aux postes des dossiers, et on en ressort par « Retour à la cour ».
+  async function reach(post, act) {
     await page.waitForSelector(".terrain[data-triangles] canvas");
-    await page.click('[data-post="' + i + '"]');
-    const collect = page.locator('[data-act="case:' + i + '"]');
+    // Pas d'interaction avant d'avoir marché. Le constat précède le clic : le
+    // P.C. n'est qu'à 3 m du départ, atteint aussitôt sans animation.
+    const collect = page.locator('[data-act="' + act + '"]');
     assert.equal(await collect.count(), 0);
+    await page.click('[data-post="' + post + '"]');
     await page.keyboard.down("z");
     try {
       await collect.waitFor({ timeout: 20000 });
@@ -184,6 +184,12 @@ try {
       await page.keyboard.up("z");
     }
     await page.keyboard.press("e");
+  }
+  await reach(0, "place:0");
+  await explore(0);
+  await click("patrol");
+  for (const i of [1, 2, 3]) {
+    await reach(i, "case:" + i);
     await explore(i);
     if (i === 2) {
       for (const n of [20, 30, 40]) {
