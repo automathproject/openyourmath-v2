@@ -4,7 +4,9 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
-## Prochaine version, non livrée
+## 2026.12.20-4, 20 décembre 2026
+
+**Première livraison depuis 2026.12.20-1.** Les versions 2026.12.20-2 et 2026.12.20-3, décrites plus bas, n’ont jamais été installées seules : cette version les inclut.
 
 **La base devient un quartier militaire.** La patrouille ne se limite plus à une cour rectangulaire. Le joueur parcourt une base clôturée d’environ 95 × 75 m, de nuit : place d’armes avec son mât et le P.C. flanqué de l’état-major, trois casernements en brique, parc auto avec hangar et camions, magasin et sa caisse ouverte, stand de tir de 100 m entre deux merlons, colline de la station radar, poste de garde et barrière à l’entrée est, ordinaire, infirmerie, terrain de sport, château d’eau, miradors, forêt, étoiles et lumières d’un village au loin. Une patrouille fait des allers-retours dans l’allée nord. Les détenteurs des dossiers sont à leur lieu : le sergent près du mât, la caisse Dumont devant l’abri de tir, l’analyste au portail de la station, en haut de la colline. Voir la décision D01 du [journal de conception](conception/decisions.md).
 
@@ -18,9 +20,9 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 **Textes revus.** Les constats prioritaires de la [revue des textes](conception/revue-des-textes.md) sont appliqués (décisions D11 à D14). Dossier 1 : la fiche de service donne la part des gardes de la deuxième compagnie par créneau, et la piste du radio fait comparer deux créneaux de même équipe ; le créneau devient un facteur explicatif démontrable. Dossier 2 : σ = 2,5 cm est présenté comme une hypothèse d’étalonnage de la jauge, et le débriefing explique pourquoi la taille se fixe avant le relevé. Dossier 3 : la mission attribue le soupçon au sergent et la prudence à l’analyste, et le signalement porte sur la tranche en excès. Le rapport de la colonelle ne dit plus « Reprenez le dossier » quand le verdict est juste. Les constats secondaires suivent (décision D15) : répliques du caporal et du radio précisées et revoisées, planning des couleurs au pied du mât, facteur explicatif rattaché aux tableaux et à la fiche de service, lot de cartouches d’entraînement au dossier 2, « Accepter le lot » distingué d’une preuve de conformité, QCM Q12 alignée sur la jauge (53 %), parabole sans matin ni soir, réplique de la colonelle qui nomme les trois affaires et leurs données, message de la colonelle plus explicite sur le seuil, la comparaison et les arrondis, sans donner la règle de décision, lexique complété (valeur critique, contribution au khi deux, facteurs de la puissance). Le scénario enseignant, la banque de QCM et les exercices CJgF, ge3D et jmUz suivent.
 
-**Compatibilité.** Le serveur, les sauvegardes, les carnets, les tirages et le barème sont inchangés. La position dans la base reste locale à la visite. Les captures de référence de la base et des décors sont à réenregistrer. Livrer les nouveaux modules `public/game/layout.js`, `public/engine/graphics/merge.js` et `public/engine/audio/voices.js`, et le répertoire `public/voices/`.
+**Compatibilité.** Le serveur, les sauvegardes, les carnets, les tirages et le barème sont inchangés. Le serveur sert en plus les types `.json` et `.mp3`. Les clés d’indices ne changent pas : les carnets en cours gardent leurs indices, avec les nouveaux textes. La position dans la base reste locale à la visite. Les captures de référence de la base et des décors sont à réenregistrer. Livrer les nouveaux modules `public/game/layout.js`, `public/engine/graphics/merge.js` et `public/engine/audio/voices.js`, et le répertoire `public/voices/`.
 
-**Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image précédente et recharger les onglets suffit.
+**Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image 2026.12.20-1 et recharger les onglets suffit.
 
 ## 2026.12.20-3, 20 décembre 2026
 
