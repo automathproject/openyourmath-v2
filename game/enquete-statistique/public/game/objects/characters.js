@@ -1,5 +1,13 @@
+import * as T from "../../three.module.min.js";
+import { GLTFLoader } from "../../engine/vendor/GLTFLoader.js";
+
+// Modèle 3D de la colonelle (squelette et animations « repos », « geste », « salut »),
+// produit hors du jeu : voir conception/prototypes/personnages/README.md.
+const COLONELLE = new URL("../../models/colonelle.gltf", import.meta.url).href;
+const HAUTEUR = 2.06; // hauteur des personnages en blocs, du sol au sommet du couvre-chef
+
 export function characters(
-  { clock, group, box, cyl, ink, white, gold, shade },
+  { clock, group, box, cyl, ink, white, gold, shade, assets },
   { portrait, approved },
   reduce,
 ) {
@@ -7,10 +15,17 @@ export function characters(
   const nod = () => {
     nodAt = performance.now();
   };
-  function person(x, z, hat, skin, leader = false) {
-    const p = group(x, 0, z),
-      uniform = leader ? 0x283c4c : 0x54644a;
-    shade(x, z, 0.58, 0.34);
+  let gesture = () => {};
+  // Inclinaison de tête : hochement d'approbation (portrait) ou une fois à l'arrivée (validé).
+  const tilt = (t) => {
+    if (approved) return 0.14 * (1 - Math.cos(4 * Math.min(t, 1.57)));
+    if (!portrait || nodAt === null || reduce) return 0;
+    const k = Math.min(1, (performance.now() - nodAt) / 950);
+    return 0.16 * (1 - Math.cos(2 * Math.PI * k));
+  };
+
+  function blocks(p, hat, skin, leader) {
+    const uniform = leader ? 0x283c4c : 0x54644a;
     for (const a of [-1, 1]) {
       box(a * 0.145, 0.44, 0, 0.24, 0.82, 0.29, uniform, p);
       box(a * 0.145, 0.12, 0.05, 0.255, 0.24, 0.39, ink, p);
@@ -56,17 +71,106 @@ export function characters(
     cyl(0, 0.49, 0, 0.36, 0.29, 0.16, hat, head).rotation.z = leader ? 0 : 0.19;
     if (leader) box(0, 0.41, 0.235, 0.51, 0.04, 0.28, ink, head);
     box(0, 0.48, 0.31, 0.07, 0.07, 0.025, gold, head);
-    if (leader && portrait)
-      clock.push(() => {
-        if (nodAt === null || reduce) return;
-        const t = Math.min(1, (performance.now() - nodAt) / 950);
-        head.rotation.x = 0.16 * (1 - Math.cos(2 * Math.PI * t));
+    return head;
+  }
+
+  // La colonelle : figure en blocs tant que le modèle n'est pas chargé (ou s'il manque),
+  // puis modèle animé. Un volume invisible, posé dès la construction, reste la cible du clic :
+  // le relevé des surfaces cliquables est fait une seule fois, avant la fin du chargement.
+  function colonel(p, hat, skin) {
+    const fallback = group(0, 0, 0, p);
+    const head = blocks(fallback, hat, skin, true);
+    let bone = null,
+      mixer = null,
+      actions = {},
+      current = null,
+      last = 0;
+    const hit = new T.Mesh(
+      new T.CylinderGeometry(0.42, 0.42, HAUTEUR, 10),
+      new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }),
+    );
+    hit.position.y = HAUTEUR / 2;
+    p.add(hit);
+    assets.geos.set("colonel:hit", hit.geometry);
+    assets.mats.set("colonel:hit", hit.material);
+    let gone = false,
+      loaded = null;
+    // Libéré avec les autres ressources de la scène, même si le chargement finit après.
+    assets.textures.push({
+      dispose() {
+        gone = true;
+        mixer?.stopAllAction();
+        if (loaded) dispose(loaded);
+      },
+    });
+    new GLTFLoader().load(
+      COLONELLE,
+      (gltf) => {
+        if (gone) return dispose(gltf.scene);
+        const model = (loaded = gltf.scene);
+        const size = new T.Box3().setFromObject(model).getSize(new T.Vector3());
+        model.scale.setScalar(HAUTEUR / size.y);
+        model.traverse((o) => {
+          if (o.isMesh) o.frustumCulled = false; // boîte englobante figée au repos
+          if (o.isBone && o.name === "tete") bone = o;
+        });
+        // Masquée et non retirée : le relevé du clic garde ses blocs, qu'il ignore une fois cachés.
+        fallback.traverse((o) => (o.visible = false));
+        p.add(model);
+        mixer = new T.AnimationMixer(model);
+        for (const clip of gltf.animations)
+          actions[clip.name] = mixer.clipAction(clip);
+        for (const name of ["geste", "salut"])
+          if (actions[name]) {
+            actions[name].setLoop(T.LoopOnce, 1);
+            actions[name].clampWhenFinished = true;
+          }
+        mixer.addEventListener("finished", (e) => {
+          if (e.action !== actions.repos) play("repos", 0.4);
+        });
+        play(approved && !reduce ? "salut" : "repos", 0);
+        if (reduce) mixer.update(0);
+        gesture = () => {
+          if (!reduce) play("geste", 0.3);
+        };
+      },
+      undefined,
+      () => {}, // modèle absent ou illisible : la figure en blocs reste
+    );
+    function play(name, fade) {
+      const next = actions[name];
+      if (!next) return;
+      next.reset().setEffectiveWeight(1).play();
+      if (current && current !== next) current.crossFadeTo(next, fade, false);
+      current = next;
+    }
+    function dispose(root) {
+      root.traverse((o) => {
+        if (!o.isMesh) return;
+        o.geometry.dispose();
+        for (const m of [o.material].flat()) {
+          m.map?.dispose();
+          m.dispose();
+        }
       });
-    if (leader && approved)
-      clock.push(
-        (t) => (head.rotation.x = 0.14 * (1 - Math.cos(4 * Math.min(t, 1.57)))),
-      );
+    }
+    clock.push((t) => {
+      if (!mixer) return void (head.rotation.x = tilt(t));
+      if (!reduce) mixer.update(Math.min(Math.max(t - last, 0), 0.1));
+      last = t;
+      // Le salut tient lieu d'approbation ; le hochement ne sert qu'au portrait.
+      const a = approved ? 0 : tilt(t);
+      if (bone && a) bone.rotateX(a);
+    });
     return p;
   }
-  return { person, nod };
+
+  function person(x, z, hat, skin, leader = false) {
+    const p = group(x, 0, z);
+    shade(x, z, 0.58, 0.34);
+    if (leader) return colonel(p, hat, skin);
+    blocks(p, hat, skin, false);
+    return p;
+  }
+  return { person, nod, gesture: (id) => id === "colonel" && gesture() };
 }

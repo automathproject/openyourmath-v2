@@ -24,6 +24,8 @@ export function startGameServer({
     ".svg": "image/svg+xml",
     ".ttf": "font/ttf",
     ".webp": "image/webp",
+    ".gltf": "model/gltf+json",
+    ".bin": "application/octet-stream",
     ".txt": "text/plain; charset=utf-8",
   };
   const api = prefix + "api";

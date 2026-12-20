@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype · styles des personnages</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e9e4d8; font-family: system-ui, sans-serif; color: #1f2a33; overflow: hidden; }
+  canvas { display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .bar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,.82); padding: 6px; border-radius: 10px; }
+  .bar button { border: 1px solid #c8c0ad; background: #fff; border-radius: 7px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #1f2a33; color: #fff; border-color: #1f2a33; }
+  .bar .sep { width: 1px; background: #c8c0ad; margin: 2px 4px; }
+  .label { position: absolute; white-space: nowrap; transform: translate(-50%, 0); text-align: center; pointer-events: none; }
+  .label b { display: block; font-size: 15px; }
+  .label span { font-size: 12px; color: #5b6470; }
+  .hint { position: absolute; bottom: 10px; width: 100%; text-align: center; font-size: 12px; color: #6b6458; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button data-role="sergent" aria-pressed="true">Sergent</button>
+  <button data-role="colonelle" aria-pressed="false">Colonelle</button>
+  <button data-role="analyste" aria-pressed="false">Analyste</button>
+  <span class="sep"></span>
+  <button id="spin" aria-pressed="false">Rotation</button>
+  <button id="close" aria-pressed="false">Gros plan</button>
+  <button id="salute">Geste</button>
+</div>
+<div id="labels"></div>
+<div class="hint">Glisser pour faire tourner les personnages · cliquer sur l'un d'eux pour son geste (salut, ou dossier tendu pour la colonelle)</div>
+<script type="module" src="./personnages.js"></script>
+</body>
+</html>

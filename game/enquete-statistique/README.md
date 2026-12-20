@@ -105,6 +105,7 @@ Avant de changer le rendu, [enregistrer les captures de référence](../README.m
 - Dossier 3. Les deux scénarios sont équiprobables avant conditionnement. Le tirage garantit une p-valeur inférieure à 1 % ou supérieure à 20 % avec un pic d’au moins 28.
 - `npm test` vérifie les lois, 2 000 tirages de chaque enquête, le barème, les accès, les égalités, la reprise et la clôture. Un test connecte 40 élèves en parallèle, accueille un élève supplémentaire en cours de jeu, valide les 40 verdicts simultanément, puis vérifie la classe, les points et les achats après redémarrage. Les tests utilisent une base temporaire.
 - Les scènes chargent Three.js r180 uniquement à la demande. Les ressources embarquées incluent les licences de Three.js, Lucide et Barlow. Aucun CDN n’est nécessaire.
+- La colonelle du bureau est un [modèle glTF](public/models/colonelle.gltf) animé (repos, dossier tendu au clic, salut), chargé par le `GLTFLoader` de Three.js r180 copié dans [engine/vendor](public/engine/vendor). La figure en blocs reste affichée tant que le modèle charge, ou s’il manque. Un cylindre invisible sert de cible au clic, car les surfaces cliquables sont relevées avant la fin du chargement. Le modèle pèse 4,3 Mo (texture WebP de 2048 px) et ajoute environ 74 000 triangles au bureau. Sa fabrication est décrite dans [le dossier du prototype](conception/prototypes/personnages/README.md).
 
 ## Équilibrage du dossier 2
 

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype · colonelle générée</title>
+<script type="importmap">{ "imports": { "three": "../../../public/three.module.min.js" } }</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #e9e4d8; font-family: system-ui, sans-serif; color: #1f2a33; overflow: hidden; }
+  main { display: flex; height: 100%; }
+  main.portrait { flex-direction: column; }
+  #ref { flex: 1 1 50%; display: flex; align-items: center; justify-content: center; background: #dcd8d2; min-height: 0; min-width: 0; }
+  #ref img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #vue { flex: 1 1 50%; position: relative; min-height: 0; min-width: 0; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .bar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,.85); padding: 6px; border-radius: 10px; max-width: 96%; }
+  .bar button { border: 1px solid #c8c0ad; background: #fff; border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #1f2a33; color: #fff; border-color: #1f2a33; }
+  .bar .sep { width: 1px; background: #c8c0ad; margin: 2px 3px; }
+  #info { position: absolute; bottom: 8px; width: 100%; text-align: center; font-size: 12px; color: #6b6458; }
+</style>
+</head>
+<body>
+<main>
+  <div id="ref"><img id="planche" src="Planche modèle de la colonelle Martin-1.png" alt="Planche de référence de la colonelle Martin"></div>
+  <div id="vue">
+    <div class="bar" id="essais"></div>
+    <div class="bar" style="top:auto; bottom:30px" id="vues">
+      <button data-yaw="0">Face</button><button data-yaw="35">3/4</button><button data-yaw="90">Profil</button><button data-yaw="180">Dos</button>
+      <span class="sep"></span><span id="anims" style="display:contents"></span><button id="tete" aria-pressed="false">Tête</button><button id="spin" aria-pressed="false">Rotation</button><button id="lum" aria-pressed="true">Éclairage</button>
+    </div>
+    <div id="info">Chargement…</div>
+  </div>
+</main>
+<script type="module">
+import * as T from "three";
+import { GLTFLoader } from "./vendor/GLTFLoader.js";
+import { OrbitControls } from "./vendor/OrbitControls.js";
+
+const ESSAIS = (await fetch("modeles/essais.json").then(r => r.json()));
+const vue = document.getElementById("vue"), info = document.getElementById("info");
+const renderer = new T.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = T.SRGBColorSpace;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+vue.prepend(renderer.domElement);
+
+const scene = new T.Scene();
+scene.background = new T.Color(0xe9e4d8);
+scene.add(new T.HemisphereLight(0xfffaf0, 0x8a8070, 1.6));
+const sun = new T.DirectionalLight(0xffffff, 1.4); sun.position.set(1.5, 3, 2.5); scene.add(sun);
+const fill = new T.DirectionalLight(0xffffff, 0.5); fill.position.set(-2, 1.5, -1); scene.add(fill);
+
+const camera = new T.PerspectiveCamera(30, 1, 0.01, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+let model = null, mixer = null, clips = {}, courante = null, box = null, spin = false, eclaire = true, tete = false, yaw0 = 0;
+const pivot = new T.Group(); scene.add(pivot);
+
+function cadre(yaw = 0, tete = false) {
+  if (!box) return;
+  const c = box.getCenter(new T.Vector3()), s = box.getSize(new T.Vector3());
+  const cible = tete ? new T.Vector3(c.x, box.max.y - s.y * 0.07, c.z) : c;
+  const h = tete ? s.y * 0.17 : s.y * 1.08;
+  const d = (h / 2) / Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / Math.min(1, camera.aspect * 1.2);
+  const a = T.MathUtils.degToRad(yaw);
+  controls.target.copy(cible);
+  camera.position.set(cible.x + Math.sin(a) * d, cible.y + (tete ? 0 : s.y * 0.03), cible.z + Math.cos(a) * d);
+  controls.update();
+}
+
+const loader = new GLTFLoader();
+function charge(e) {
+  info.textContent = "Chargement de " + e.nom + "…";
+  for (const b of document.querySelectorAll("#essais button")) b.setAttribute("aria-pressed", b.dataset.f === e.fichier);
+  loader.load("modeles/" + e.fichier, g => {
+    if (model) pivot.remove(model);
+    pivot.rotation.y = 0;
+    model = g.scene;
+    // TRELLIS sort en Z vers le haut : redresser si le modèle est plus profond que haut.
+    let b = new T.Box3().setFromObject(model), s = b.getSize(new T.Vector3());
+    if (s.z > s.y * 1.3) { model.rotation.x = -Math.PI / 2; model.updateMatrixWorld(true); }
+    b = new T.Box3().setFromObject(model); s = b.getSize(new T.Vector3());
+    const k = 1.7 / s.y; model.scale.multiplyScalar(k); model.updateMatrixWorld(true);
+    b = new T.Box3().setFromObject(model);
+    const c = b.getCenter(new T.Vector3());
+    model.position.x -= c.x; model.position.z -= c.z; model.position.y -= b.min.y;
+    model.updateMatrixWorld(true);
+    box = new T.Box3().setFromObject(model);
+    // TRELLIS n'écrit pas metallicFactor : glTF le met alors à 1 (métal), d'où un rendu noir.
+    model.traverse(o => { if (o.isMesh) { o.material.metalness = 0; o.material.roughness = 0.85; o.userData.lit = o.material;
+      o.userData.flat = new T.MeshBasicMaterial({ map: o.material.map, color: o.material.color }); o.material = eclaire ? o.userData.lit : o.userData.flat; } });
+    pivot.add(model);
+    anime(g.animations);
+    let tri = 0; model.traverse(o => { if (o.isMesh) tri += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3; });
+    info.textContent = e.nom + " · " + Math.round(tri).toLocaleString("fr") + " triangles · glisser pour tourner, molette pour zoomer";
+    cadre(yaw0, tete);
+  }, undefined, err => { info.textContent = "Erreur : " + err.message; });
+}
+
+// Animations : « repos » tourne en boucle, les autres se jouent une fois puis reviennent au repos.
+const NOMS = { geste: "Geste", salut: "Salut" };
+const barAnims = document.getElementById("anims");
+function anime(liste) {
+  mixer?.stopAllAction(); mixer = null; clips = {}; courante = null; barAnims.innerHTML = "";
+  if (!liste.length) return;
+  mixer = new T.AnimationMixer(model);
+  for (const c of liste) clips[c.name] = mixer.clipAction(c);
+  if (clips.repos) { courante = clips.repos.play(); }
+  for (const nom of Object.keys(clips).filter(n => n !== "repos")) {
+    const a = clips[nom]; a.setLoop(T.LoopOnce, 1); a.clampWhenFinished = true;
+    const b = document.createElement("button"); b.textContent = NOMS[nom] || nom; b.onclick = () => joue(nom); barAnims.append(b);
+  }
+  barAnims.append(Object.assign(document.createElement("span"), { className: "sep" }));
+  mixer.addEventListener("finished", e => { if (clips.repos && e.action !== clips.repos) bascule(clips.repos, 0.4); });
+}
+function bascule(action, duree) {
+  action.reset().setEffectiveWeight(1).play();
+  if (courante && courante !== action) courante.crossFadeTo(action, duree, false);
+  courante = action;
+}
+function joue(nom) { if (clips[nom]) bascule(clips[nom], 0.3); }
+// Un clic (sans glisser) sur le personnage déclenche le geste.
+let appui = null;
+renderer.domElement.addEventListener("pointerdown", e => appui = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!appui || Math.hypot(e.clientX - appui[0], e.clientY - appui[1]) > 4 || !model || !clips.geste) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  const ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+  if (ray.intersectObject(model, true).length) joue("geste");
+});
+
+const bar = document.getElementById("essais");
+for (const e of ESSAIS) {
+  const b = document.createElement("button"); b.textContent = e.nom; b.dataset.f = e.fichier;
+  b.onclick = () => charge(e); bar.append(b);
+}
+document.querySelectorAll("[data-yaw]").forEach(b => b.onclick = () => { yaw0 = +b.dataset.yaw; cadre(yaw0, tete); });
+document.getElementById("tete").onclick = ev => { tete = !tete; ev.target.setAttribute("aria-pressed", tete); cadre(yaw0, tete); };
+document.getElementById("lum").onclick = ev => { eclaire = !eclaire; ev.target.setAttribute("aria-pressed", eclaire);
+  model?.traverse(o => { if (o.isMesh) o.material = eclaire ? o.userData.lit : o.userData.flat; }); };
+document.getElementById("spin").onclick = ev => { spin = !spin; ev.target.setAttribute("aria-pressed", spin); };
+
+function resize() {
+  const portrait = innerHeight > innerWidth * 1.1;
+  document.querySelector("main").classList.toggle("portrait", portrait);
+  const w = vue.clientWidth, h = vue.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+charge(ESSAIS[0]);
+const horloge = new T.Clock();
+renderer.setAnimationLoop(() => {
+  mixer?.update(Math.min(horloge.getDelta(), 0.1));
+  if (spin && model) pivot.rotation.y += 0.008;
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
