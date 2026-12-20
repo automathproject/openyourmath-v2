@@ -17,7 +17,7 @@ export const spots = [
     [270, 398, "Caisse ouverte"],
     [160, 265, "Camions"],
     [445, 196, "Panneaux des compagnies"],
-    [543, 77, "Drapeau"],
+    [408, 82, "Drapeau"],
   ],
   [
     [277, 296, "Le sergent"],

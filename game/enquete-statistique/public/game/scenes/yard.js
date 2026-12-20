@@ -30,10 +30,14 @@ export function build(graphics) {
     bulb,
   } = graphics;
   quarters(graphics);
-  assemble("flag", () => flag(0, -4, 5.6));
+  // Vus de la caméra, les panneaux des compagnies occupent la façade de -9,4 à
+  // -5,4, de -2 à 2 et de 5,4 à 9,4 (en x). Le mât et les poteaux du fond se
+  // placent hors de ces bandes, panoramique compris : le mât dans l'intervalle de
+  // gauche, les poteaux du fond au-delà des panneaux extérieurs.
+  assemble("flag", () => flag(-2.6, -4, 5.6));
   for (let j = 0; j < 4; j++) {
-    const x = j % 2 ? 6.2 : -6.2,
-      z = j < 2 ? -6 : 1;
+    const z = j < 2 ? -6 : 1,
+      x = (j % 2 ? 1 : -1) * (z < 0 ? 8.8 : 6.2);
     cyl(x, 2.92, z, 0.048, 0.095, 5.84, steel);
     box(x, 5.84, z, 0.58, 0.36, 0.3, light);
     const lamp = put(

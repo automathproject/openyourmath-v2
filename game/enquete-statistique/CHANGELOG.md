@@ -12,6 +12,8 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 **Plein écran et porte-documents.** Sur ordinateur, un bouton passe la patrouille ou le décor du dossier en plein écran ; la page entière passe en plein écran, si bien que les rendus et les fenêtres n’en font pas sortir. Les relevés remis par les témoins se rangent dans un porte-documents posé sur le décor, avec leur copie et leur CSV, la jauge et l’achat de mesures du dossier 2 ; les relevés manquants indiquent leur détenteur. Le panneau des documents sous le décor est conservé.
 
+**Cour du dossier 1.** Le mât du drapeau passe dans l’intervalle de gauche et les poteaux d’éclairage du fond au-delà des bâtiments extérieurs : ils ne coupent plus les panneaux des compagnies, même quand la caméra se décale.
+
 **Compatibilité.** Le serveur, les sauvegardes, les carnets et le barème sont inchangés. La position dans la cour reste locale à la visite. Les tests navigateur suivent le nouveau libellé de remise et vérifient le compteur du porte-documents ; la règle de portée et l’angle de vue ont leurs tests unitaires. Livrer `public/components/immersive.js` avec les autres modules clients.
 
 **Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image précédente et recharger les onglets suffit.
