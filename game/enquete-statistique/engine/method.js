@@ -2,7 +2,7 @@
 import { cases } from "./cases/index.js";
 
 // Les méthodes attendues, leurs indices et le vocabulaire de leur domaine
-// sont décrits dans cases/*.js. Ce module n'applique que des règles communes à
+// sont décrits dans activities/*.js. Ce module n'applique que des règles communes à
 // tous les domaines : casse, accents, ponctuation et mots grammaticaux.
 const grammar =
   /\b(?:d|du|de|des|la|l|le|a|un|une|pour|sur|au|en|par|entre|les|et)\b/g;

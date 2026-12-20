@@ -7,8 +7,8 @@ import {
   goodnessOfFit,
   oneSampleT,
 } from "../engine/maths/statistique/tests.js";
-import { generate, solve } from "../engine/cases/index.js";
-import { measure, params as batch } from "../engine/cases/batch.js";
+import { cases, solve } from "../engine/cases/index.js";
+import { measure, params as batch } from "../engine/activities/batch.js";
 import { play, rank } from "../engine/game.js";
 test("Lois de référence, 2 000 tirages de chaque enquête", () => {
   assert(Math.abs(student(1.729132812, 19) - 0.05) < 1e-8);
@@ -18,10 +18,10 @@ test("Lois de référence, 2 000 tirages de chaque enquête", () => {
   let real = 0,
     bad = 0;
   for (let i = 0; i < 2000; i++) {
-    const a = generate(i + "/1"),
-      b = generate(i + "/2"),
-      c = generate(i + "/3");
-    assert.deepEqual(a, generate(i + "/1"));
+    const a = cases[1].generate({ seed: i + "/1" }),
+      b = cases[2].generate({ seed: i + "/2" }),
+      c = cases[3].generate({ seed: i + "/3" });
+    assert.deepEqual(a, cases[1].generate({ seed: i + "/1" }));
     const x = independent(a.company),
       y = independent(a.time);
     assert(
@@ -192,7 +192,7 @@ test("Dossier 1 sans p-valeurs, y compris pour les reprises en cours", () => {
     assert.equal(result.me.done, 1);
   }
   for (const i of [2, 3])
-    assert.ok("p" in solve(i, generate("test/" + i), 20).numbers);
+    assert.ok("p" in solve(i, cases[i].generate({ seed: "test" }), 20).numbers);
 });
 test("Dossier 2 · série non monotone, confidentialité et réserve après chaque achat", () => {
   for (const [n, score] of [
@@ -207,7 +207,7 @@ test("Dossier 2 · série non monotone, confidentialité et réserve après chaq
     assert.deepEqual([rules.budget, rules.cost], [8, 4]);
     s.open.push(2);
     // Série étudiée au seuil de 5 %.
-    const lot = generate("bareme/316/2", 0.05);
+    const lot = cases[2].generate({ seed: "bareme/316/2", alpha: 0.05 });
     s.players[0].cases[2].data = lot;
     const send = (action, args = {}) =>
       play(s, { action, i: 2, token, ...args }).response;
@@ -290,4 +290,17 @@ test("Types de réponses : tolérance, entier exact, probabilité", async () => 
   assert(p.valid(0) && p.valid(1) && !p.valid(1.01) && !p.valid(-0.001));
   assert(p.correct(0.04, 0.05) && !p.correct(0.04, 0.0501));
   for (const t of [x, df, p]) assert(!t.valid("0,5") && !t.valid(NaN));
+});
+
+test("Chaque dossier se rejoue avec sa graine opaque, même après sauvegarde", () => {
+  const { state } = play(null, { action: "solo" });
+  const saved = JSON.parse(JSON.stringify(state.players[0].cases));
+  for (const [i, { seed, data }] of Object.entries(saved)) {
+    assert(!seed.endsWith("/" + i));
+    assert.deepEqual(cases[i].generate({ seed }), data);
+  }
+  // Une ancienne graine reste intacte, même si sa fin évoque un autre dossier.
+  const seed = "scenario/1";
+  assert.equal(cases[2].generate({ seed }).values.length, 40);
+  assert.equal(cases[3].generate({ seed }).counts.length, 6);
 });

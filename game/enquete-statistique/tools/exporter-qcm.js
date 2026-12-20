@@ -1,4 +1,4 @@
-// Exporte la banque de QCM du jeu (engine/qcm.json) au format des qcm
+// Exporte la banque de QCM du jeu (engine/activities/qcm.json) au format des qcm
 // d'openyourmath (content/qcm, syntaxe exo7qcm) : un fichier .tex par question
 // dans exercices/qcm/. La banque du jeu reste la source : modifier qcm.json,
 // puis relancer `node tools/exporter-qcm.js`. tests/exercices.test.js vérifie
@@ -95,7 +95,7 @@ export function qcmTex(q) {
     .map(([k, v]) => `  \\${k === q.reponse ? "good" : "bad"}{${latex(v)}}`)
     .join("\n");
   return `% L'Enquête de la base (jeu.openyourmath.org), examen du dossier ${q.dossier}, question ${q.id} (groupe ${q.groupe}).
-% Fichier produit par tools/exporter-qcm.js à partir de engine/qcm.json : modifier la banque du jeu,
+% Fichier produit par tools/exporter-qcm.js à partir de engine/activities/qcm.json : modifier la banque du jeu,
 % puis relancer l'export.
 \\uuid{${uuid}}
 \\titre{Enquête de la base : ${titre}}
@@ -127,7 +127,7 @@ ${latex(q.explication)}
 }
 
 export const bank = () =>
-  JSON.parse(readFileSync(join(root, "engine", "qcm.json"), "utf8"));
+  JSON.parse(readFileSync(join(root, "engine", "activities", "qcm.json"), "utf8"));
 
 if (import.meta.main) {
   mkdirSync(outDir, { recursive: true });

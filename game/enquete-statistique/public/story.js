@@ -1,0 +1,30 @@
+// Personnages et lieux du jeu. La fiche scolaire reste autonome.
+export const title = [
+  "",
+  "Les pertes de matériel",
+  "Dumont Armement",
+  "Les alertes radar",
+];
+export const topic = [
+  "",
+  "Cour de la base · Registres de nuit",
+  "Stand de mesure · Contrôle du lot",
+  "Station radar · Journal de veille",
+];
+export const stories = [
+  "",
+  "Des radios, des jumelles et des batteries disparaissent lors des exercices de nuit. Je soupçonne la deuxième compagnie. Les registres justifient-ils cette accusation ?",
+  "Le contrat fixe une limite à l’écart moyen au centre à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?",
+  "Le manuel prévoit autant d’alertes à toute heure. Un analyste soupçonne une interférence à heure fixe. Avez-vous assez de preuves pour la signaler ?",
+];
+
+export function mission(i, record) {
+  if (i !== 2) return stories[i];
+  return `Le contrat fixe à ${record.params.limit} cm l’écart moyen maximal au centre à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?`;
+}
+
+export const cluesToFind = {
+  1: " Explorez la cour pour retrouver la fiche de service et vérifier les témoignages.",
+};
+
+export const ids = title.slice(1).map((_, index) => index + 1);

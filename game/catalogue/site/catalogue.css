@@ -460,3 +460,12 @@ body {
     display: none;
   }
 }
+
+.reprise {
+  display: block;
+  padding: 14px 6%;
+  font-weight: 700;
+  color: #075d70;
+  background: #e3f7f6;
+  text-underline-offset: 3px;
+}

@@ -4,13 +4,27 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
-## Prochaine version, non déployée
+## 2026.12.20-1, 20 décembre 2026
 
-**Énigmes au format des exercices d’openyourmath, corrigés vérifiables.** Ces changements ne concernent que la documentation : l’image du jeu ne change pas.
+**Consolidation.** La plateforme appelle le scénario de l’enquête et les écrans délèguent les commandes à des contrôleurs distincts. Les sauvegardes identifient le jeu, le schéma et le scénario. Les lignes historiques reconnues reçoivent ces champs lors de la prochaine écriture réussie. Le schéma SQLite et les clés locales sont inchangés. Aucun changement de format incompatible ne doit être livré sans conversion testée. L’exemple d’algèbre utilise une base séparée et reste hors de l’image.
+
+**Séances et reprise sans compte.** « Mes parties » conserve plusieurs solos et les accès de classe. Un code personnel, disponible aussi en QR, donne accès aux brouillons, carnets et résultats sur un autre poste. Le pseudonyme seul ne permet plus une reprise après 45 secondes. L’enseignant peut renouveler l’accès d’un élève. Le tableau de bord, les scores et les chronomètres utilisent les modules de plateforme.
+
+**Compatibilité.** La table SQLite et les anciens jetons restent lisibles. Les nouveaux champs sont ajoutés au fil des actions. Les anciennes durées restent inchangées. Livrer le jeu avant le lien du catalogue. Une version antérieure ignore les nouveaux jetons de poste et rétablit la reprise par pseudonyme. Préserver une sauvegarde cohérente et tenir compte des parties créées depuis celle-ci avant tout retour arrière.
+
+**Scènes et interactions.** Les décors sont chargés à la demande depuis le registre des lieux. Le rendu 3D et la liste accessible partagent le carnet et les interactions. Le stand lit la puissance publique de l’activité. Les modules clients sont désormais répartis en sous-dossiers, à livrer avec le serveur qui les indexe. Les clés des carnets et les séances enregistrées restent inchangées.
+
+**Tirages reproductibles.** Les trois activités partagent les fonctions de tirage et de sélection sous contraintes. Pour rejouer une ancienne graine, passer sa valeur complète à `cases[i].generate({ seed })`. Le numéro de dossier est désormais fourni séparément. Les données enregistrées et les tirages de référence restent identiques.
+
+**Activités autonomes et atelier de vérification.** Les trois fiches sont maintenant produites par `engine/activities/` et partagées avec `npm run preview`. Le scénario gère les achats, les récompenses et la configuration des examens. Le registre relie chaque question TeX à ses champs ou à son rôle. Les QCM exportés conservent leurs identifiants.
+
+**Retour arrière.** Le schéma SQLite reste inchangé. Déployer ensemble le serveur et ses ressources publiques. Après un retour à l’ancienne image, recharger les onglets pour retrouver l’interface correspondante.
+
+**Énigmes au format des exercices d’openyourmath, corrigés vérifiables.**
 
 - `exercices/dossiers/` contient les trois dossiers à données fixes, au format des exercices d’openyourmath : `\texte`, puis `\question`, `\indication` (les pistes du jeu) et `\reponse`. Ils remplacent `pedagogie/enonces.md` et `pedagogie/corriges.md`.
 - Les corrigés détaillent tout le raisonnement : reconnaissance de la méthode, chaque contribution et somme intermédiaire, valeurs critiques à 5 % et à 1 %, p-valeurs, formules de tableur et ce que vérifie le jeu. Au dossier 1, une explication chiffrée montre que les horaires suffisent à expliquer le registre des compagnies (25,2 pertes attendues, 25 observées). Au dossier 2 s’ajoutent le calcul exact de la puissance (loi de Student non centrale : 53,2, 69,0 et 80,0 %) et le score moyen d’un achat.
-- `exercices/qcm/` contient les 18 QCM au format `content/qcm`. Ils sont exportés depuis `engine/qcm.json` par `tools/exporter-qcm.js`.
+- `exercices/qcm/` contient les 18 QCM au format `content/qcm`. Ils sont exportés depuis `engine/activities/qcm.json` par `tools/exporter-qcm.js`.
 - `tests/exercices.test.js` relit les données des `.tex` et recalcule chaque résultat sans le moteur, par intégration numérique. Il exige l’accord entre ce recalcul, le moteur et les nombres des corrigés. Il vérifie aussi que les puissances affichées par le jeu sont les puissances exactes arrondies, et que l’export des QCM est à jour.
 
 **Seuil de risque variable aux dossiers 1 et 3 : 5 % ou 1 %.**
@@ -19,7 +33,7 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 - Le dossier 2 reste à 5 %. Sa ligne « Qualité réelle du lot » dépend de la puissance, qui tomberait de 53, 69 et 80 % à 25, 41 et 55 % à 1 % : un élève tiré à 1 % perdrait en moyenne une douzaine de points à travail égal. Ces puissances à 1 % restent calculées et testées, et `tests/bareme.js` affiche les deux seuils pour justifier ce choix.
 - La consigne, les libellés « Décision au seuil de… », la jauge et le tableau de puissance du dossier 2, la correction et les pistes qui citaient 5 % ou 0,05 indiquent le seuil du dossier. Le message du téléphone de la colonelle invite à lire le seuil dans chaque consigne. Le lexique donne les fonctions du tableur avec α.
 - Le tableau de bord et l’export CSV indiquent le seuil de chaque dossier. Les dossiers déjà ouverts, sans seuil enregistré, restent à 5 %.
-- Les énoncés sur papier restent au seuil de 5 % ; `generate(graine, 0.05)` impose ce seuil pour reproduire leurs corrigés.
+- Les énoncés sur papier restent au seuil de 5 % ; `cases[i].generate({ seed, alpha: 0.05 })` impose ce seuil pour reproduire leurs corrigés.
 
 **Retour arrière.** Une version antérieure corrigerait à 5 % un dossier 1 ou 3 tiré à 1 %. Les décisions attendues n’en changeraient pas, mais la consigne aurait annoncé un autre seuil. Avant un retour arrière, terminer ou clore de préférence les séances ouvertes avec cette version.
 

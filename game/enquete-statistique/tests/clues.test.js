@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { clues, hintFor } from "../public/clues.js";
 import { identify } from "../engine/method.js";
-import { cases, generate } from "../engine/cases/index.js";
+import { cases } from "../engine/cases/index.js";
 
 // Ce que le serveur envoie à l’interface pour un dossier ouvert.
 const view = (i, data, n) => ({
@@ -16,7 +16,7 @@ test("Chaque découverte d’enquête ouvre une piste sans donner la méthode ni
     [7, 8, 5, 5],
   );
   for (const i of [1, 2, 3]) {
-    const data = generate("scenario/" + i);
+    const data = cases[i].generate({ seed: "scenario/" + i });
     const record = view(i, data, 20);
     for (const clue of Object.values(clues[i])) {
       const hint = hintFor(clue, record);
@@ -30,7 +30,7 @@ test("Chaque découverte d’enquête ouvre une piste sans donner la méthode ni
 });
 
 test("Les pistes utilisent les effectifs du joueur et la taille acquise", () => {
-  const d1 = generate("scenario/1");
+  const d1 = cases[1].generate({ seed: "scenario/1" });
   const expected = hintFor(clues[1].crate, d1);
   assert.match(expected, /33 pertes sur 400/);
   assert.match(expected, /194 pièces/);
@@ -84,11 +84,11 @@ test("Les pistes reprennent le seuil tiré pour le dossier", () => {
     [0.05, "5 %", "0,05"],
     [0.01, "1 %", "0,01"],
   ]) {
-    const d1 = generate("seuil/1", alpha);
+    const d1 = cases[1].generate({ seed: "seuil/1", alpha });
     assert(
       hintFor(clues[1].quarters, view(1, d1)).includes("critique à " + percent),
     );
-    const d3 = generate("seuil/3", alpha);
+    const d3 = cases[3].generate({ seed: "seuil/3", alpha });
     assert(hintFor(clues[3].analyst, view(3, d3)).includes("à " + decimal + "."));
   }
 });

@@ -1,18 +1,22 @@
-import bank from "./qcm.json" with { type: "json" };
+import { pick, shuffled } from "./random.js";
 
 // Une variante par groupe. Le tirage est figé dans la séance, même si la
 // banque change entre deux déploiements.
 const keys = ["A", "B", "C", "D"];
-export function pools(questions) {
-  const groups = Array.from({ length: 15 }, () => []);
+export function pools(questions, plan) {
+  const groups = new Map();
+  for (const [dossier, numbers] of plan)
+    for (const n of numbers) groups.set(dossier + "/" + n, []);
   const ids = new Set();
   const text = (s) => typeof s === "string" && s.trim().length;
   for (const q of questions) {
+    const group = groups.get(q.dossier + "/" + q.groupe);
     if (
       !text(q.id) ||
       ids.has(q.id) ||
-      ![1, 2, 3].includes(q.dossier) ||
-      ![1, 2, 3, 4, 5].includes(q.groupe) ||
+      !Number.isInteger(q.dossier) ||
+      !Number.isInteger(q.groupe) ||
+      !group ||
       !text(q.question) ||
       !text(q.explication) ||
       !keys.includes(q.reponse) ||
@@ -21,34 +25,27 @@ export function pools(questions) {
     )
       throw Error("QCM invalide ou dupliqué · " + q.id);
     ids.add(q.id);
-    groups[(q.dossier - 1) * 5 + q.groupe - 1].push(q);
+    group.push(q);
   }
-  if (groups.some((g) => !g.length))
-    throw Error("Chaque dossier doit avoir cinq groupes de QCM.");
-  return groups;
+  const result = [...groups.values()];
+  if (result.some((g) => !g.length)) throw Error("Groupe de QCM manquant.");
+  return result;
 }
-const groups = pools(bank);
-const index = (n) =>
-  Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) * n);
-export function drawExam() {
-  return groups.map((g) => g[index(g.length)]);
-}
-function shuffle() {
-  const order = [...keys];
-  for (let j = order.length - 1; j > 0; j--) {
-    const k = index(j + 1);
-    [order[j], order[k]] = [order[k], order[j]];
-  }
-  return order;
+// Les variantes et l’ordre des choix restent indépendants des graines des exercices.
+const examRandom = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+export function drawExam(groups) {
+  return groups.map((group) => pick(examRandom, group));
 }
 export function makeExam(questions, i) {
-  return questions.slice((i - 1) * 5, i * 5).map((q) => {
-    const order = shuffle();
-    // Les textes sont déjà figés dans la séance. Seul l’ordre est individuel.
-    return { id: q.id, order, correct: order.indexOf(q.reponse) };
-  });
+  return questions
+    .filter((q) => q.dossier === i)
+    .map((q) => {
+      const order = shuffled(examRandom, keys);
+      // Les textes sont déjà figés dans la séance. Seul l’ordre est individuel.
+      return { id: q.id, order, correct: order.indexOf(q.reponse) };
+    });
 }
-export function submitExam(c, q, at) {
+export function submitExam(c, q, at, points) {
   const item = c.exam?.find((x) => !x.result);
   if (!c.result || !item || item.id !== q.id)
     throw Error("Question déjà traitée ou indisponible.");
@@ -57,7 +54,7 @@ export function submitExam(c, q, at) {
   item.result = {
     choice: q.choice,
     at,
-    delta: q.choice === item.correct ? 5 : 0,
+    delta: q.choice === item.correct ? points : 0,
   };
 }
 // Les séances antérieures contiennent encore les textes dans chaque copie.

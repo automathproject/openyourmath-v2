@@ -95,7 +95,7 @@ test("Classe de 40, verdicts simultanés, arrivée tardive et reprise sur disque
     );
     assert.equal(results.filter(Boolean).length, 1);
     const points = results.find(Boolean).me.examPoints;
-    assert.equal((await fetch(url + "/enquete-statistique/engine/qcm.json")).status, 404);
+    assert.equal((await fetch(url + "/enquete-statistique/engine/activities/qcm.json")).status, 404);
     await send({ code, token, action: "toggle", i: 2 });
     const bought = await send({ ...user, action: "buy", i: 2, n: 20 });
     assert.equal((await fetch(url + "/enquete-statistique/engine/game.js")).status, 404);

@@ -11,7 +11,7 @@ const links = [...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]);
 
 test("Chaque ressource du catalogue est servie par le catalogue lui-même", () => {
   const files = [
-    ...links.filter((l) => !/^\/[a-z0-9-]+\/$/.test(l)),
+    ...links.filter((l) => !/^\/[a-z0-9-]+\/(?:#parties)?$/.test(l)),
     ...[...css.matchAll(/url\(([^)]+)\)/g)]
       .map((m) => m[1].replace(/["']/g, ""))
       .filter((u) => !u.startsWith("data:")),
@@ -25,6 +25,7 @@ test("Chaque fiche ouvre un jeu du dépôt sous son propre préfixe", () => {
   const prefixes = links.filter((l) => /^\/[a-z0-9-]+\/$/.test(l));
   assert.deepEqual(prefixes, ["/enquete-statistique/"]);
   for (const prefix of prefixes) {
+    assert(links.includes(prefix + "#parties"), "Accès à Mes parties");
     const dir = join(games, prefix.slice(1, -1));
     assert(existsSync(join(dir, "server.js")), prefix + " : serveur absent");
     assert(

@@ -32,6 +32,8 @@ test("Le jeu est servi sous /enquete-statistique/, l’ancien préfixe redirige,
     assert.doesNotMatch(page, /(?:src|href)="\//);
     await read(prefix + "index.html", "text/html");
     await read(prefix + "ui.js", "text/javascript");
+    await read(prefix + "engine/rendering/renderer3d.js", "text/javascript");
+    await read(prefix + "game/scenes/office.js", "text/javascript");
     await read(prefix + "game.css", "text/css");
     await read(prefix + "d1.webp", "image/webp");
     for (const [path, location] of [
@@ -54,6 +56,10 @@ test("Le jeu est servi sous /enquete-statistique/, l’ancien préfixe redirige,
       "/enquetes/",
       prefix + "absent",
       prefix + "engine/game.js",
+      prefix + "engine/activities/batch.js",
+      prefix + "exercices/references.json",
+      prefix + "exercices/dossiers/jmUz.tex",
+      prefix + "tools/preview.html",
     ])
       assert.equal((await fetch(url + path)).status, 404, path);
     const post = (path, redirect = "follow") =>

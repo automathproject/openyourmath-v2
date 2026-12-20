@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier pédagogique · OpenYourMath</title>
+<style>
+  body{max-width:48rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#162f43}
+  label{display:block;margin:1rem 0} input,select,button{display:block;max-width:100%;padding:.55rem;font:inherit}
+  table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid #ccd8e0;padding:.3rem;text-align:left}
+  button{background:#075e61;color:white;border:0;border-radius:.35rem;cursor:pointer}
+  .fields{display:flex;flex-wrap:wrap;gap:0 1rem} input{width:10rem} summary{cursor:pointer}
+  details,output{display:block;margin-top:1rem;padding:1rem;background:#edf6f6} output:empty{display:none}
+</style>
+<h1>Atelier pédagogique</h1>
+<p>Exemples des fiches OpenYourMath · usage local avec corrigés</p>
+<label>Tirage de référence<select id="example"></select></label>
+<section></section>
+<details><summary>Consulter les pistes</summary><ul id="hints"></ul></details>
+<form><div id="inputs"></div><button>Vérifier mes réponses</button></form>
+<output aria-live="polite"></output>
+<details><summary>Afficher les réponses attendues</summary><div id="solution"></div></details>
+<script type="module" src="/tools/preview-client.js"></script>
+</html>

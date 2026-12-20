@@ -1,0 +1,25 @@
+import { pick, random } from "../random.js";
+
+export const percent = (alpha) => String(alpha * 100).replace(".", ",") + " %";
+// Le tirage du seuil ne consomme aucun nombre du flux des observations.
+export function statisticalDraw(params, draw) {
+  return ({ seed, alpha }) => {
+    const { alphas } = params;
+    alpha ??= pick(random(seed + "/seuil"), alphas);
+    return { ...draw(random(seed), alpha), alpha };
+  };
+}
+
+export function statisticalSheet(params, { degrees = true } = {}) {
+  return {
+    threshold: percent(params.alpha),
+    discussion:
+      "Que permet d’affirmer la p-valeur ? Que changerait un autre effectif ?",
+    methodPrompt: "Quel test statistique utiliseriez-vous ?",
+    guidance:
+      "Utilisez des p-valeurs entre 0 et 1. Les virgules et les points sont acceptés.",
+    precision: degrees
+      ? " Indiquez les degrés de liberté en nombres entiers."
+      : "",
+  };
+}

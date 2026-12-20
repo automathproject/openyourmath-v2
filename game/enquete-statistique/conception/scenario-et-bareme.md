@@ -38,7 +38,7 @@ Le maximum de 333 points suppose que l’élève conserve toute sa réserve au d
 |---:|---:|---:|---:|---:|---:|
 | 0 pt | 55 pts | 110 pts | 165 pts | 220 pts | 275 pts |
 
-Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage les élèves par le nombre d’erreurs de décision, puis par le temps. Les erreurs aux QCM ne comptent pas comme des erreurs de décision. En classe, l’enseignant peut régler le barème des dossiers et les seuils de grade avant le départ.
+Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage les élèves par le nombre d’erreurs de décision, puis par le temps si le chronomètre est activé. Les erreurs aux QCM ne comptent pas comme des erreurs de décision. En classe, l’enseignant peut régler le barème des dossiers et les seuils de grade avant le départ.
 
 **Ce qui départage les élèves.** Au premier dossier, une erreur de décision correspond à une accusation ou à une mauvaise conclusion sur au moins un tableau. Aux deux autres, seul le verdict au regard du test compte pour ce critère. Un élève peut donc se tromper sur la qualité réelle du lot sans commettre d’erreur au classement. Le temps s’arrête au dernier des trois verdicts et des quinze QCM, ou à la clôture si le parcours est incomplet.
 
@@ -432,7 +432,7 @@ Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les vale
 
 ### Où retrouver les textes et les règles
 
-Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](../engine/game.js), les [tirages et corrigés](../engine/cases/), les [missions](../public/ui.js), les [témoignages et pistes](../public/clues.js), la [banque des 18 questions](../engine/qcm.json) et les [simulations d’équilibrage](../README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](../engine/cases/), les [règles d’examen](../engine/exam.js) et le [calcul des scores moyens](../tests/bareme.js) précisent ces mécanismes.
+Le [cahier des charges](cahier-des-charges-jeu-statistique.md) et les [16 QCM initiaux](qcm-jeu-statistique.md) conservent les intentions de départ. Le [barème appliqué](../engine/scenario/rules.js), les [tirages et corrigés](../engine/activities/), les [missions](../public/story.js), les [témoignages et pistes](../public/clues.js), la [banque des 18 questions](../engine/activities/qcm.json) et les [simulations d’équilibrage](../README.md#équilibrage-du-dossier-2) décrivent la version actuelle. Les [réponses acceptées pour l’énigme](../engine/activities/), les [règles d’examen](../engine/exam.js) et le [calcul des scores moyens](../tests/bareme.js) précisent ces mécanismes.
 
 Les exemples se reproduisent avec les identifiants de tirage suivants dans le générateur. Ils servent de repères pour vérifier une prochaine version.
 

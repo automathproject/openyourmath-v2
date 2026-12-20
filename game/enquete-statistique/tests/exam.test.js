@@ -2,8 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { play } from "../engine/game.js";
 import { solve } from "../engine/cases/index.js";
-import { pools } from "../engine/exam.js";
-import bank from "../engine/qcm.json" with { type: "json" };
+import { pools as groupQuestions } from "../engine/exam.js";
+import { examPlan } from "../engine/scenario/exams.js";
+const pools = (questions) => groupQuestions(questions, examPlan);
+import bank from "../engine/activities/qcm.json" with { type: "json" };
 
 function setup(solo = true) {
   const { state: s, response } = play(

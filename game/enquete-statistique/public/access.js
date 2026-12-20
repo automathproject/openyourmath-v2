@@ -6,6 +6,7 @@ export async function call(q) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(q),
     cache: "no-store",
+    keepalive: ["collect", "saveDraft", "pause"].includes(q.action),
   });
   if (!res.headers.get("content-type")?.includes("json"))
     throw Error("Connexion au serveur interrompue.");

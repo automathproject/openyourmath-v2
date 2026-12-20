@@ -1,0 +1,41 @@
+{
+  "losses": {
+    "uuid": "CJgF",
+    "dossier": 1,
+    "alpha": 0.05,
+    "seeds": ["scenario/1"],
+    "questions": [
+      { "anchor": "taux de perte global", "role": "aide" },
+      { "anchor": "hypothèse nulle", "role": "méthode" },
+      { "anchor": "deux tableaux d'effectifs", "fields": ["x", "df", "test", "x2", "df2", "test2"] },
+      { "anchor": "poste de garde", "fields": ["cause", "final"] }
+    ]
+  },
+  "batch": {
+    "uuid": "jmUz",
+    "dossier": 2,
+    "alpha": 0.05,
+    "seeds": ["bareme/740678/2"],
+    "sizes": [20, 30, 40],
+    "questions": [
+      { "anchor": "estimateur", "role": "aide" },
+      { "anchor": "intervalle de confiance", "fields": ["lo", "hi"] },
+      { "anchor": "clause de refus", "role": "méthode" },
+      { "anchor": "Mesures complémentaires", "fields": ["t", "p", "final"] },
+      { "anchor": "Quel risque", "fields": ["why"] },
+      { "anchor": "Après le verdict", "role": "bilan" }
+    ]
+  },
+  "radar": {
+    "uuid": "ge3D",
+    "dossier": 3,
+    "alpha": 0.05,
+    "seeds": ["scenario/0/3", "scenario/10/3"],
+    "questions": [
+      { "anchor": "variable observée", "role": "aide" },
+      { "anchor": "Choisir une méthode", "role": "méthode", "fields": ["df"] },
+      { "anchor": "Pour chaque journal", "fields": ["x", "p", "final"] },
+      { "anchor": "justifient un signalement", "fields": ["peak"] }
+    ]
+  }
+}

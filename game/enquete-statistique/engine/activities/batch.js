@@ -1,3 +1,6 @@
+import { drawUntil } from "../random.js";
+import { activity } from "./activity.js";
+import { statisticalDraw, percent, statisticalSheet } from "./statistics.js";
 // Dossier 2 · Dumont Armement : intervalle de Student sur les premières
 // mesures, puis test unilatéral à droite sur toutes les mesures acquises.
 import { normal, student } from "../maths/statistique/distributions.js";
@@ -43,14 +46,15 @@ export const publicParams = (data) => {
 
 // Mesure positive arrondie au centième.
 export function measure(r, mu) {
-  let v;
-  do {
-    v = normal(r, mu, params.sigma);
-  } while (v < 0);
+  const v = drawUntil(
+    () => normal(r, mu, params.sigma),
+    (value) => value >= 0,
+    { message: "Tirage de mesure impossible" },
+  );
   return Math.round(v * 100) / 100;
 }
 
-export function generate(r) {
+function draw(r) {
   const mu = r() < params.defectiveShare ? params.defective : params.compliant;
   return {
     mu,
@@ -58,7 +62,7 @@ export function generate(r) {
   };
 }
 
-export function solve(data, n) {
+export function solve(data, n = sizes.first) {
   const { m, se } = oneSampleT(data.values.slice(0, sizes.first), limit);
   const { t } = oneSampleT(data.values.slice(0, n), limit),
     p = student(t, n - 1);
@@ -69,11 +73,9 @@ export function solve(data, n) {
   };
 }
 
-// Taille de l'échantillon après un nombre d'achats donné.
-export const sampleSize = (bought) => sizes.first + sizes.step * bought;
-export const maxPurchases = (sizes.max - sizes.first) / sizes.step;
-
-export const visible = (data, n) => ({ values: data.values.slice(0, n) });
+export const visible = (data, n = sizes.first) => ({
+  values: data.values.slice(0, n),
+});
 
 // Débriefing : décision qu'aurait donnée chaque taille réellement acquise.
 export function steps(data, n) {
@@ -93,23 +95,13 @@ export const fields = {
   p: probability(0.01),
 };
 
-export const choices = {
-  why: ["power", "alpha", "truth"],
-  final: ["reject", "accept"],
-};
-
 export function assess(choices, sol) {
-  const correct = choices.final === sol.choices.final;
   return {
-    correct,
-    goodTest: correct,
-    bonus: choices.why === sol.choices.why,
-    // Refuser est juste quand la moyenne réelle dépasse la limite du contrat.
-    truth: (choices.final === "reject") === (sol.truth > limit),
-    falseAccusation: false,
+    decision: choices.final === sol.choices.final,
+    power: choices.why === sol.choices.why,
+    matchesQuality: (choices.final === "reject") === sol.truth > limit,
   };
 }
-export const bonusLabel = "Taille de l’échantillon";
 
 export const method = {
   name: "Test de Student à un échantillon, unilatéral à droite",
@@ -131,3 +123,72 @@ export const method = {
       name,
     ),
 };
+
+const options = {
+  final: { accept: "Accepter le lot", reject: "Refuser le lot" },
+  why: {
+    alpha: "Augmenter le seuil de risque",
+    power: "Mieux détecter un dépassement réel",
+    truth: "Garantir une décision sans erreur",
+  },
+};
+function layout({ values, params }) {
+  const { limit, sizes, alpha } = params;
+  return {
+    ...statisticalSheet(params, { degrees: false }),
+    context: `À 100 m, le contrat impose un écart moyen au centre inférieur ou égal à ${limit} cm. Les mesures sont supposées indépendantes et de même loi normale. Faut-il refuser le lot ?`,
+    instruction: `Calculez l’intervalle bilatéral à 95 % sur les ${sizes.first} premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Au seuil de ${percent(alpha)}, les mesures permettent-elles de conclure que la moyenne dépasse ${limit} cm ? L’écart-type de la population est inconnu.`,
+    tables: [
+      [
+        "Écarts au centre",
+        ["N°", "Écart (cm)"],
+        ...values.map((v, j) => [j + 1, v]),
+      ],
+    ],
+    labels: {
+      lo: "Borne basse (cm)",
+      hi: "Borne haute (cm)",
+      t: "Statistique du test",
+      p: "p-valeur",
+      final: "Verdict",
+      why: "Que permet un échantillon plus grand à seuil fixé ?",
+    },
+    groups: [
+      {
+        title: `Intervalle à 95 % · ${sizes.first} premières mesures`,
+        fields: ["lo", "hi"],
+      },
+      { title: `Décision · ${values.length} mesures`, fields: ["t", "p"] },
+      { key: "final", prompt: "Votre verdict" },
+      { key: "why" },
+    ],
+    retained: ["lo", "hi", "why"],
+  };
+}
+function explain(solution, result, params) {
+  return (
+    (assess(result.choices, solution).matchesQuality
+      ? "Votre décision correspond à la qualité réelle du lot."
+      : solution.truth > params.limit
+        ? "Erreur de seconde espèce : vous avez accepté un lot non conforme."
+        : "Erreur de première espèce : vous avez refusé un lot conforme.") +
+    " Un test correctement mené peut se tromper. À seuil fixé, un échantillon plus grand augmente ici la puissance sans garantir une p-valeur plus faible. La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %, et non au test unilatéral à " +
+    percent(params.alpha) +
+    " de votre dossier."
+  );
+}
+export default activity({
+  id: "batch",
+  generate: statisticalDraw(params, draw),
+  params,
+  publicParams,
+  visible,
+  fields,
+  options,
+  layout,
+  solve,
+  assess,
+  method,
+  explain,
+  steps,
+});

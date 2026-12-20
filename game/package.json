@@ -5,6 +5,8 @@
   "engines": {"node": ">=24"},
   "scripts": {
     "start": "node dev.js",
-    "test": "node --test catalogue/tests/*.test.js enquete-statistique/tests/*.test.js"
+    "test": "node --test catalogue/tests/*.test.js enquete-statistique/tests/*.test.js exemples/algebre/tests/*.test.js",
+    "exemple": "node exemples/algebre/server.js",
+    "test:exemple": "node exemples/algebre/tests/browser.js"
   }
 }

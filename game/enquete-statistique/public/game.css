@@ -1356,3 +1356,11 @@ footer a:hover {
     min-height: 40px;
   }
 }
+
+/* Accès aux parties et transfert entre appareils. */
+.saved-game { margin: 12px 0; overflow-wrap: anywhere; }
+#personal output { font: 1.45rem Cond; letter-spacing: .04em; color: var(--gold); overflow-wrap: anywhere; }
+#personal canvas { display: block; margin: 16px auto 0; max-width: 100%; }
+.hero .check { width: fit-content; margin: 8px 0 0; }
+.hero .new { margin-right: 16px; }
+.identity .player-access { margin-top: 6px; font-size: .9rem; color: var(--gold); }

@@ -31,10 +31,12 @@ Avec le barème par défaut, le maximum est de **333 points** dont 75 pour les e
 - **Dans le jeu.** En solo, les dossiers s’ouvrent successivement. En classe, l’enseignant pilote leur ouverture. Chaque élève reçoit ses propres données. En correction collective, demander d’abord les hypothèses, la méthode et la règle de décision avant de comparer les valeurs obtenues.
 - **Sur papier ou au tableur.** Les trois exercices utilisent les tirages fixes du [document de conception](../conception/scenario-et-bareme.md). Les [exercices](../exercices/README.md) sont au format d’openyourmath : les [imprimer sans solutions](../exercices/README.md#imprimer-une-feuille). Pour le dossier 2, garder les deux lots de mesures complémentaires, donnés à la question 4, jusqu’au choix de la taille finale. Le dossier 3 juxtapose deux parties possibles afin de comparer les verdicts.
 
+**Pour poursuivre à la maison**, laisser la séance ouverte et les dossiers concernés accessibles. Avant de commencer, choisir « Sans chronomètre » pour que la durée de l’interruption ne départage pas les élèves. Avant de quitter la salle, chacun conserve son [code personnel de reprise](../README.md#reprendre-une-partie-sans-compte) puis déconnecte le poste. Le code de classe seul ne permet pas de retrouver sa partie.
+
 **Pour le bilan**, demander à chacun d’écrire une phrase sur ce que les données autorisent à conclure et une autre sur ce qu’elles laissent indéterminé. Distinguer la validité du raisonnement de la réussite du pari sur la qualité du lot.
 
 ## Références de conception
 
 - [Scénario, indices, barèmes et grades](../conception/scenario-et-bareme.md#vue-ensemble) et [banque des 18 QCM corrigés](../conception/scenario-et-bareme.md#examens), aussi [exportée au format openyourmath](../exercices/qcm/). Chaque partie en retient cinq par dossier.
-- [Génération et calculs](../engine/cases/), un module par dossier, [attribution des points](../engine/game.js) et [règles de l’examen](../engine/exam.js).
+- [Génération et calculs](../engine/activities/), un module par dossier, [attribution des points](../engine/scenario/rules.js) et [règles de l’examen](../engine/exam.js).
 - [Installation et exploitation](../README.md). Les documents pédagogiques décrivent la version du 18 décembre 2026. Leur modification ne change pas le jeu en ligne.

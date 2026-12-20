@@ -1,73 +1,29 @@
-import { isTeacher } from "./teacher.js";
-import { identify, reveal, methodView } from "./method.js";
-import { drawExam, makeExam, submitExam, examView } from "./exam.js";
-import { cases, ids, generate } from "./cases/index.js";
-export const grades = [
-  "Sous-lieutenant",
-  "Lieutenant",
-  "Capitaine",
-  "Commandant",
-  "Lieutenant-colonel",
-  "Colonel",
-];
-const defaults = {
-  base1: 40,
-  base2: 40,
-  base3: 40,
-  bonus1: 40,
-  bonus2: 20,
-  bonus3: 40,
-  fine1: 30,
-  fine2: 30,
-  fine3: 30,
-  truth: 30,
-  budget: 8,
-  cost: 4,
-  retry: 5,
-  reveal: 10,
-  g1: 55,
-  g2: 110,
-  g3: 165,
-  g4: 220,
-  g5: 275,
-};
-// Les séances créées avant l’ajout d’une règle prennent sa valeur par défaut.
-const rulesOf = (s) => ({ ...defaults, ...s.rules });
-const must = (b, msg = "Action non autorisée.") => {
-  if (!b) throw Error(msg);
-};
-const rand = () => crypto.randomUUID();
-const norm = (s) => s.normalize("NFC").trim().toLowerCase();
-const unique = (s, name, omit) =>
-  typeof name === "string" &&
-  name.trim().length > 0 &&
-  name.length <= 32 &&
-  !/[\x00-\x1f]/.test(name) &&
-  !s.players.some((p) => p !== omit && norm(p.name) === norm(name));
-export const newCode = () =>
-  Array.from(
-    crypto.getRandomValues(new Uint8Array(6)),
-    (n) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n % 32],
-  ).join("");
-function player(s, name, now) {
-  must(unique(s, name), "Nom invalide ou déjà utilisé.");
-  const p = {
-    name: name.trim(),
-    id: rand(),
-    token: rand(),
-    seen: now,
-    started: s.status === "live" ? now : null,
+import { createGame } from "./platform/game.js";
+import { randomCode } from "./platform/sessions.js";
+import { drawExam, makeExam } from "./exam.js";
+import { cases, ids } from "./cases/index.js";
+import { defaults } from "./scenario/rules.js";
+import { examGroups } from "./scenario/exams.js";
+import { complete, points } from "./scenario/results.js";
+import { view } from "./scenario/view.js";
+import { act } from "./scenario/player.js";
+import { teacherAction } from "./scenario/teacher.js";
+export { grades } from "./scenario/rules.js";
+export { rank } from "./platform/scores.js";
+export const newCode = () => randomCode();
+function initialize(s, p) {
+  Object.assign(p, {
     current: s.current,
     adjust: 0,
     bought: 0,
     spent: 0,
     cases: {},
-  };
+  });
   for (const i of ids) {
     let seed, data;
     do {
-      seed = [s.code, p.id, rand(), i].join("/");
-      data = generate(seed);
+      seed = [s.code, p.id, crypto.randomUUID()].join("/");
+      data = cases[i].generate({ seed });
     } while (
       s.players.some(
         (q) => JSON.stringify(q.cases[i].data) === JSON.stringify(data),
@@ -79,335 +35,49 @@ function player(s, name, now) {
       p.cases[i].method = { solved: false, attempts: 0 };
     }
   }
-  s.players.push(p);
-  return p;
 }
-// Ce module applique les règles du jeu (séances, points, grades). Le contenu
-// mathématique de chaque dossier est dans cases/*.js.
-const size = (i, p) => cases[i].sampleSize?.(p.bought);
-const solution = (i, c, p) => cases[i].solve(c.data, size(i, p));
-const examResults = (p) =>
-  ids.flatMap(
-    (i) => p.cases[i].exam?.map((x) => x.result).filter(Boolean) || [],
-  );
-function points(s, p) {
-  const events = ids
-    .map((i) => p.cases[i].result)
-    .filter(Boolean)
-    .concat(examResults(p), p.adjustments || [])
-    .sort((a, b) => a.at - b.at);
-  return events.reduce((a, e) => Math.max(0, a + e.delta), p.adjust || 0);
-}
-function summary(s, p, now) {
-  const score = points(s, p),
-    results = ids.map((i) => p.cases[i].result).filter(Boolean);
-  const attempts = examResults(p);
-  const time =
-    (results.length === 3 && attempts.length === (s.questions?.length || 0)
-      ? Math.max(...results.concat(attempts).map((r) => r.at))
-      : s.closed || now) - (p.started || now);
-  return {
-    id: p.id,
-    name: p.name,
-    score,
-    grade:
-      grades[
-        ids.concat([4, 5]).filter((i) => score >= s.rules["g" + i]).length
-      ],
-    errors: results.filter((e) => !e.correct).length,
-    done: results.length,
-    examDone: attempts.length,
-    examPoints: attempts.reduce((sum, r) => sum + r.delta, 0),
-    current: p.current,
-    time: Math.max(0, time),
-  };
-}
-export function rank(players) {
-  return players.sort(
-    (a, b) => b.score - a.score || a.errors - b.errors || a.time - b.time,
-  );
-}
-// Une reprise en cours ne garde que les champs que le dossier déclare encore
-// (un champ peut avoir été retiré depuis son ouverture), sans débloquer les
-// décisions ni modifier les verdicts déjà enregistrés.
-function activeRetry(c, i) {
-  if (!c.retry) return c.retry;
-  const kept = (k) => Object.hasOwn(cases[i].fields, k);
-  const numbers = Object.fromEntries(
-    Object.entries(c.retry.numbers).filter(([k]) => kept(k)),
-  );
-  return { ...c.retry, numbers, failed: c.retry.failed.filter(kept) };
-}
-function visible(s, p, i, teacher) {
-  const c = p.cases[i],
-    d = c.data;
-  const info = cases[i].visible(d, size(i, p));
-  if (cases[i].publicParams) info.params = cases[i].publicParams(d);
-  if (c.result || teacher)
-    Object.assign(info, { answer: solution(i, c, p), result: c.result });
-  // Le débriefing ne montre que les tailles réellement acquises, après validation.
-  if (cases[i].steps && c.result) info.steps = cases[i].steps(d, size(i, p));
-  if (c.exam && (c.result || teacher || c.exam.some((x) => x.result)))
-    info.exam = examView(
-      c.exam,
-      !teacher && !!c.result && s.status === "live" && s.open.includes(i),
-      s.questions,
+
+export const scenario = {
+  format: {
+    gameId: "enquete-statistique",
+    schemaVersion: 1,
+    scenarioVersion: 1,
+    legacy: (s) =>
+      typeof s.solo === "boolean" &&
+      Array.isArray(s.open) &&
+      s.rules != null &&
+      Array.isArray(s.players) &&
+      s.players.every((p) => ids.every((id) => p.cases?.[id]?.data)),
+  },
+  soloName: "Enquêteur",
+  setup(s) {
+    s.timing = s.solo ? "active" : "session";
+    s.rules = { ...defaults };
+    s.questions = drawExam(examGroups);
+    s.open = s.solo ? [ids[0]] : [];
+    s.current = ids[0];
+  },
+  initialize,
+  complete,
+  points,
+  act,
+  view,
+  onStart(s) {
+    s.open = [ids[0]];
+  },
+  onAction: teacherAction,
+  canCollect(s, p, i) {
+    return (
+      i === 0 ||
+      (ids.includes(i) && (s.open.includes(i) || !!p.cases[i].result))
     );
-  if (c.method) info.method = methodView(c, i, teacher);
-  if (teacher) info.seed = c.seed;
-  return { ...info, retry: activeRetry(c, i) };
-}
-function view(s, who, now) {
-  const teacher = who === s,
-    summaries = s.players.map((p) => summary(s, p, now)),
-    board = rank([...summaries]);
-  const out = {
-    code: s.code,
-    status: s.status,
-    open: s.open,
-    current: s.current,
-    solo: s.solo,
-    rules: rulesOf(s),
-    examTotal: s.questions?.length || 0,
-    board,
-    teacher,
-  };
-  if (teacher) {
-    out.players = s.players.map((p, index) => ({
-      ...summaries[index],
-      cases: ids.map((i) => visible(s, p, i, true)),
-    }));
-    out.log = s.log;
-  } else {
-    out.me = summaries[s.players.indexOf(who)];
-    out.remaining = s.rules.budget - who.spent;
-    out.cases = ids.map((i) =>
-      s.open.includes(i) || who.cases[i].result || s.status === "closed"
-        ? visible(s, who, i, false)
-        : null,
-    );
-  }
-  return out;
-}
-function grade(s, p, i, a, now) {
-  const c = p.cases[i],
-    dossier = cases[i],
-    sol = solution(i, c, p),
-    r = rulesOf(s);
-  must(!c.result, "Ce verdict est définitif.");
-  must(
-    !p.last || now - p.last >= 3000,
-    "Attendez trois secondes avant un nouvel envoi.",
-  );
-  const numbers = {},
-    choices = {};
-  for (const [k, v] of Object.entries(sol.numbers)) {
-    const x = a[k];
-    must(dossier.fields[k].valid(x), "Valeur numérique incorrecte.");
-    numbers[k] = x;
-  }
-  for (const k in sol.choices) {
-    const value = c.retry ? c.retry.choices[k] : a[k];
-    must(dossier.choices[k].includes(value), "Complétez la fiche de verdict.");
-    choices[k] = value;
-  }
-  const failed = Object.keys(numbers).filter(
-    (k) => !dossier.fields[k].correct(sol.numbers[k], numbers[k]),
-  );
-  p.last = now;
-  if (failed.length && !c.retry) {
-    c.retry = { failed, numbers, choices };
-    return;
-  }
-  // Le dossier dit ce que la fiche prouve ; le barème de la séance le convertit
-  // en points.
-  const { correct, goodTest, bonus, truth, falseAccusation } = dossier.assess(
-    choices,
-    sol,
-  );
-  const breakdown = {
-    "Calculs et tests": !failed.length && goodTest ? r["base" + i] : 0,
-    [dossier.bonusLabel]: bonus ? r["bonus" + i] : 0,
-  };
-  if (truth !== null) breakdown["Qualité réelle du lot"] = truth ? r.truth : -r["fine" + i];
-  if (dossier.sampleSize) breakdown["Réserve restante"] = r.budget - p.spent;
-  if (falseAccusation) breakdown["Fausse accusation"] = -r["fine" + i];
-  if (activeRetry(c, i)?.failed.length) breakdown["Reprise"] = -r.retry;
-  if (c.method?.revealed) breakdown["Méthode révélée"] = -r.reveal;
-  const delta = Object.values(breakdown).reduce((a, b) => a + b, 0);
-  c.result = {
-    at: now,
-    delta,
-    breakdown,
-    correct,
-    truth,
-    failed,
-    numbers,
-    choices,
-    bonus,
-  };
-  delete c.retry;
-}
-export function play(s, q, now = Date.now()) {
-  const { action, token, i } = q;
-  let who,
-    issue = false,
-    write = true;
-  if (!s) {
-    must(["create", "solo"].includes(action), "Séance introuvable ou expirée.");
-    const solo = action === "solo";
-    s = {
-      code: newCode(),
-      ...(!solo ? { teachers: [rand()], accessKey: rand() } : {}),
-      solo,
-      status: solo ? "live" : "waiting",
-      rules: { ...defaults },
-      questions: drawExam(),
-      players: [],
-      open: solo ? [1] : [],
-      current: 1,
-      log: [],
-    };
-    who = solo ? player(s, "Enquêteur", now) : s;
-    issue = true;
-  } else if (action === "join") {
-    must(!s.solo && s.status !== "closed", "Séance inaccessible.");
-    must(typeof q.name === "string", "Nom requis.");
-    who = s.players.find((p) => norm(p.name) === norm(q.name));
-    if (who) {
-      must(
-        who.token === token || now - who.seen > 45000,
-        "Ce nom est connecté. Réessayez après 45 s d’absence.",
-      );
-      who.seen = now;
-      if (who.token !== token) who.token = rand();
-    } else who = player(s, q.name, now);
-    issue = true;
-  } else {
-    who = isTeacher(s, token) ? s : s.players.find((p) => p.token === token);
-    must(who, "Accès expiré. Rejoignez à nouveau la séance.");
-    const teacher = who === s;
-    if (action === "state") {
-      write = !teacher && s.status !== "closed" && now - who.seen > 12000;
-      if (write) who.seen = now;
-    } else {
-      must(s.status !== "closed", "La séance est terminée.");
-      if (teacher) {
-        const p = s.players.find((p) => p.id === q.id);
-        const audit = (what, before, after, note = "") =>
-          s.log.push({
-            at: now,
-            name: p?.name || "Séance",
-            what,
-            before,
-            after,
-            note,
-          });
-        if (action === "start") {
-          must(s.status === "waiting");
-          s.status = "live";
-          s.open = [1];
-          s.players.forEach((p) => (p.started = now));
-          audit("Début", "En attente", "En cours");
-        } else if (action === "close") {
-          must(s.status === "live");
-          s.closed = now;
-          s.status = "closed";
-          audit("Clôture", "En cours", "Terminée");
-        } else if (action === "toggle") {
-          must(ids.includes(i) && s.status === "live");
-          const was = s.open.includes(i);
-          s.open = was ? s.open.filter((k) => k !== i) : [...s.open, i];
-          s.current = s.open.at(-1) || 1;
-          audit(
-            "Dossier " + i,
-            was ? "Ouvert" : "Fermé",
-            was ? "Fermé" : "Ouvert",
-          );
-        } else if (action === "rules") {
-          must(s.status === "waiting", "Le barème est figé au démarrage.");
-          let threshold = 0;
-          for (const k in defaults) {
-            const v = q.rules[k];
-            must(
-              Number.isInteger(v) && v >= 0 && v <= 9999,
-              "Entrez des points entiers entre 0 et 9 999.",
-            );
-            if (k.startsWith("g")) {
-              must(v > threshold, "Les seuils doivent être croissants.");
-              threshold = v;
-            }
-            if (s.rules[k] !== v) audit("Réglage " + k, s.rules[k], v);
-            s.rules[k] = v;
-          }
-        } else {
-          must(p);
-          if (action === "remove") {
-            audit("Exclusion", p.name, "—");
-            s.players = s.players.filter((u) => u !== p);
-          } else if (action === "rename") {
-            must(unique(s, q.name, p), "Nom non disponible.");
-            audit("Nom", p.name, q.name);
-            p.name = q.name.trim();
-          } else if (action === "score") {
-            must(
-              Number.isInteger(q.score) &&
-                q.score >= 0 &&
-                q.score <= 99999 &&
-                typeof q.note === "string" &&
-                q.note.trim() &&
-                q.note.length <= 200,
-              "Score ou justification invalide.",
-            );
-            const old = points(s, p);
-            audit("Score", old, q.score, q.note);
-            (p.adjustments ??= []).push({ at: now, delta: q.score - old });
-          } else if (action === "undo") {
-            must(ids.includes(i) && p.cases[i].result);
-            const before = points(s, p);
-            delete p.cases[i].result;
-            audit("Verdict annulé · dossier " + i, before, points(s, p));
-          } else must(false);
-        }
-      } else {
-        must(
-          s.status === "live" && ids.includes(i) && s.open.includes(i),
-          "Ce dossier est fermé.",
-        );
-        const c = who.cases[i];
-        who.seen = now;
-        who.current = i;
-        if (action === "method") {
-          identify(c, i, q.method);
-        } else if (action === "reveal") {
-          reveal(c);
-        } else if (action === "exam") {
-          submitExam(c, q, now);
-        } else if (action === "buy") {
-          const dossier = cases[i];
-          must(
-            !!dossier.sampleSize &&
-              !c.result &&
-              !c.retry &&
-              who.bought < dossier.maxPurchases &&
-              s.rules.budget - who.spent >= s.rules.cost &&
-              q.n === dossier.sampleSize(who.bought),
-            "Achat impossible.",
-          );
-          who.bought++;
-          who.spent += s.rules.cost;
-        } else if (action === "verdict") {
-          must(!c.method || c.method.solved, "Identifiez d’abord la méthode.");
-          grade(s, who, i, q.answers, now);
-          if (s.solo && c.result && i < 3 && !s.open.includes(i + 1)) {
-            s.open.push(i + 1);
-            s.current = i + 1;
-          }
-        } else must(action === "visit");
-      }
-    }
-  }
-  const response = view(s, who, now);
-  if (issue) response.token = who === s ? s.teachers[0] : who.token;
-  return { state: s, response, write };
-}
+  },
+  draftFields(s, p, i) {
+    if (ids.includes(i) && s.open.includes(i) && !p.cases[i].result)
+      return [
+        ...Object.keys(cases[i].fields),
+        ...Object.keys(cases[i].choices),
+      ];
+  },
+};
+export const play = createGame(scenario);
