@@ -7,42 +7,84 @@ import {
   accessible,
   approach,
   reach,
+  guide,
+  itinerary,
+  height,
+  eye,
 } from "../public/game/patrol.js";
+import { free, clear, route, buildings, hill } from "../public/game/layout.js";
 import { patrolView } from "../public/views/patrol.js";
 import { play } from "../engine/game.js";
 
-test("Le départ ne donne aucun dossier ; les détenteurs et le P.C. sont accessibles à pied", () => {
-  const p = start();
-  for (const post of posts) {
-    assert(!approach(p, post).ready);
-    p.yaw += approach(p, post).bearing;
-    for (let n = 0; n < 100 && !approach(p, post).ready; n++)
-      walk(p, 1, 0, 0.04);
-    assert(approach(p, post).ready);
-    p.yaw += Math.PI;
-    assert(!approach(p, post).ready);
+// Suit un bouton de lieu jusqu'au poste et rend la durée simulée en secondes.
+function drive(p, post, still = false) {
+  const step = guide(post);
+  for (let n = 0; n < 4000; n++) {
+    const status = step(p, 0.04, still);
+    assert.notEqual(status, "blocked", "bloqué vers " + post.name);
+    if (status === "arrived") return n * 0.04;
+    assert(free(p.x, p.z));
+  }
+  assert.fail("poste non atteint : " + post.name);
+}
+
+test("Le départ ne donne aucun dossier ; chaque poste est atteint par les allées", () => {
+  for (const post of posts) assert(!approach(start(), post).ready);
+  // Depuis le départ, puis d'un poste à l'autre dans l'ordre d'une partie.
+  for (const still of [false, true]) {
+    const p = start();
+    for (const id of [0, 1, 2, 3, 0, 3, 1, 2, 0]) {
+      const post = posts.find((s) => s.id === id);
+      const seconds = drive(p, post, still);
+      assert(approach(p, post).ready);
+      // La classe ne doit pas attendre : moins de 20 s de trajet.
+      assert(seconds < 20, post.name + " : " + seconds.toFixed(1) + " s");
+    }
   }
 });
-test("Limites de la cour et vitesse diagonale", () => {
+test("Les trajets suivent des allées dégagées et le bandeau donne la distance du trajet", () => {
+  const p = start();
+  for (const post of posts) {
+    const path = route(p, post);
+    let from = p;
+    for (const q of path) {
+      assert(clear(from, q), post.name);
+      from = q;
+    }
+    const { distance } = itinerary(p, post);
+    assert(distance >= Math.hypot(post.x - p.x, post.z - p.z) - 1e-9);
+  }
+  // Le stand est derrière les casernements : le trajet n'est pas direct.
+  const stand = posts.find((s) => s.id === 2);
+  assert(route(p, stand).length > 2);
+});
+test("Murs, clôture, relief et vitesse diagonale", () => {
   const p = start();
   walk(p, 1, 1, 0.04);
   assert(Math.abs(Math.hypot(p.x, p.z - 11) - 0.18) < 1e-8);
-  for (let n = 0; n < 200; n++) walk(p, 1, 0, 0.04);
-  assert(p.z >= 0.95 && Math.hypot(p.x, p.z) >= 1.24);
-  for (let n = 0; n < 200; n++) walk(p, -1, 1, 0.04);
-  assert(p.x <= 14 && p.z <= 13);
+  // Marche au hasard : jamais dans un mur ni hors de la clôture.
+  let seed = 7;
+  const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const q = start();
+  for (let n = 0; n < 20000; n++) {
+    if (n % 40 === 0) q.yaw = random() * 2 * Math.PI;
+    walk(q, 1, random() - 0.5, 0.08);
+    assert(free(q.x, q.z));
+  }
+  // Face au casernement de la compagnie 1, on s'arrête devant sa façade.
+  const c1 = buildings.find((b) => b.id === "compagnie-1");
+  const r = { x: c1.x, z: -5, yaw: 0, pitch: 0 };
+  for (let n = 0; n < 100; n++) walk(r, 1, 0, 0.04);
+  assert(Math.abs(r.z - (c1.z + c1.d / 2 + 0.35)) < 0.2);
+  // La station radar est en haut de la colline.
+  const radar = posts.find((s) => s.id === 3);
+  assert.equal(height(radar), eye + hill.height);
+  assert.equal(height(start()), eye);
 });
-test("Arrêt à portée du détenteur et glissement le long de la façade", () => {
+test("Arrêt à portée du détenteur et du P.C.", () => {
   const p = start();
   for (let n = 0; n < 200; n++) walk(p, 1, 0, 0.04);
   assert(Math.abs(p.z - reach) < 1e-9 && approach(p, posts[0]).ready);
-  // Longer la façade d'un bout à l'autre sans rester bloqué derrière un poste.
-  const q = { x: -13, z: 1.4, yaw: Math.PI / 2, pitch: 0 };
-  for (let n = 0; n < 200; n++) {
-    walk(q, 1, 0, 0.04);
-    for (const s of posts) assert(Math.hypot(q.x - s.x, q.z) >= reach - 1e-9);
-  }
-  assert(q.x > 13);
   // Le P.C. est derrière le départ : on s'arrête aussi à portée de la colonelle.
   const office = posts.find((s) => s.id === 0);
   const o = start();
@@ -50,7 +92,7 @@ test("Arrêt à portée du détenteur et glissement le long de la façade", () =
   assert(Math.abs(office.z - o.z - reach) < 1e-9);
   o.yaw = Math.PI;
   assert(approach(o, office).ready);
-  // Trop près (ancienne position) : reculer reste possible, avancer non.
+  // Trop près : reculer reste possible, avancer non.
   const r = { x: 0, z: 1.5, yaw: 0, pitch: 0 };
   walk(r, 1, 0, 0.04);
   assert.equal(r.z, 1.5);
@@ -100,8 +142,12 @@ test("Construction de la scène et suivi de la caméra sans contexte graphique",
     lookAt,
   );
   for (const fn of clock) fn(1);
-  assert(scene.children.length > 50);
+  // Le décor fixe est fusionné : peu d'appels de dessin pour toute la base.
+  let meshes = 0;
+  scene.traverse((o) => (meshes += o.isMesh ? 1 : 0));
+  assert(meshes > 30 && meshes < 260, meshes + " maillages");
   assert.equal(position[2], p.z);
+  assert.equal(position[1], height(p));
   assert(position[2] < 11);
   assert(lookAt[2] < position[2]);
   scene.updateMatrixWorld(true);

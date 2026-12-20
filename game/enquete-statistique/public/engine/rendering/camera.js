@@ -10,10 +10,10 @@ export function verticalFov([angle, min, max], aspect) {
 export function createCamera(
   host,
   renderer,
-  { position, lookAt, panWidth, fov, hfov },
+  { position, lookAt, panWidth, fov, hfov, far = 140 },
   reduce,
 ) {
-  const camera = new T.PerspectiveCamera(36, 2, 0.1, 140);
+  const camera = new T.PerspectiveCamera(36, 2, 0.1, far);
   let goal = 0,
     pan = 0;
   const resize = () => {

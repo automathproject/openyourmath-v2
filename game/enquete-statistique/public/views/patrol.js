@@ -1,5 +1,5 @@
 import { movement, pad } from "./movement.js";
-import { posts, byNumber, walk, approach, accessible, start } from "../game/patrol.js";
+import { posts, byNumber, walk, approach, accessible, start, guide, itinerary } from "../game/patrol.js";
 import { createSceneManager } from "../engine/scenes/manager.js";
 import { screenButton } from "../components/immersive.js";
 
@@ -83,6 +83,18 @@ export function patrol() {
     const text = (node, value) => {
       if (node.textContent !== value) node.textContent = value;
     };
+    // Le cap et la distance suivent les allées. Le trajet n'est recalculé
+    // qu'après un pas d'un demi-mètre ou un changement d'objectif.
+    let memo = null;
+    function way(post) {
+      if (
+        !memo ||
+        memo.post !== post ||
+        Math.hypot(memo.x - p.x, memo.z - p.z) > 0.5
+      )
+        memo = { post, x: p.x, z: p.z, ...itinerary(p, post) };
+      return { distance: memo.distance, bearing: approach(p, memo.path[0]).bearing };
+    }
     function update() {
       near = flat ? guided : posts.find((s) => approach(p, s).ready);
       const focus =
@@ -119,7 +131,7 @@ export function patrol() {
         text(hint, "En attente d’une mission");
         return;
       }
-      const { distance, bearing } = approach(p, focus);
+      const { distance, bearing } = way(focus);
       const direction =
         Math.abs(bearing) < 0.25 ? "↑" : bearing > 0 ? "→" : "←";
       text(
@@ -146,26 +158,13 @@ export function patrol() {
       // Tourner, reculer, faire un pas de côté ou glisser rend la marche libre ;
       // avancer garde le cap sur le poste.
       if (left || right || q || d || down) destination = null;
-      if (destination) guide(step, dt);
+      if (destination) follow(dt);
       else walk(p, up - down, d - q, dt);
       update();
     }
-    function guide(step, dt) {
-      const { bearing, ready } = approach(p, destination);
-      if (ready) {
-        destination = null;
-        return;
-      }
-      const turn = still
-        ? bearing
-        : Math.sign(bearing) * Math.min(Math.abs(bearing), step * 4);
-      p.yaw += turn;
-      p.pitch = still ? 0 : p.pitch * (1 - Math.min(1, step * 6));
-      // Marcher une fois à peu près face au poste ; s'arrêter si un mur bloque.
-      if (Math.abs(bearing - turn) > 0.35) return;
-      const { x, z } = p;
-      walk(p, 1, 0, dt);
-      if (x === p.x && z === p.z) destination = null;
+    function follow(dt) {
+      const status = destination(p, dt, still);
+      if (status !== "walking") destination = null;
     }
     function show() {
       scene.close();
@@ -202,7 +201,7 @@ export function patrol() {
           host.style.backgroundImage =
             "url(" + (target.id ? "d" + target.id : "base") + ".webp)";
         } else {
-          destination = target;
+          destination = guide(target);
           field.focus({ preventScroll: true });
           reveal();
         }

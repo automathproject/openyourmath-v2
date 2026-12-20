@@ -4,6 +4,18 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
+## Prochaine version, non livrée
+
+**La base devient un quartier militaire.** La patrouille ne se limite plus à une cour rectangulaire. Le joueur parcourt une base clôturée d’environ 95 × 75 m, de nuit : place d’armes avec son mât et le P.C. flanqué de l’état-major, trois casernements en brique, parc auto avec hangar et camions, magasin et sa caisse ouverte, stand de tir de 100 m entre deux merlons, colline de la station radar, poste de garde et barrière à l’entrée est, ordinaire, infirmerie, terrain de sport, château d’eau, miradors, forêt, étoiles et lumières d’un village au loin. Une patrouille fait des allers-retours dans l’allée nord. Les détenteurs des dossiers sont à leur lieu : le sergent près du mât, la caisse Dumont devant l’abri de tir, l’analyste au portail de la station, en haut de la colline. Voir la décision D01 du [journal de conception](conception/decisions.md).
+
+**Orientation.** Des panneaux indiquent les directions aux sorties de la place. Un bouton de lieu conduit le joueur par les allées, à 7,2 m/s au lieu de 4,5 m/s en marche libre ; chaque poste est atteint en moins de 20 s. Le bandeau d’objectif indique la direction de la prochaine allée et la distance du trajet. Le joueur glisse le long des murs et la caméra suit le relief de la colline.
+
+**Rendu.** Le décor fixe de la base est fusionné par matériau : environ 220 appels de dessin pour toute la base, dont une enseigne par texture, et environ 30 000 triangles hors modèle de la colonelle. Le plan lointain de la patrouille passe à 200 m ; le ciel et l’horizon suivent le joueur. Les décors des dossiers et le bureau sont inchangés.
+
+**Compatibilité.** Le serveur, les sauvegardes, les carnets, les tirages et le barème sont inchangés. La position dans la base reste locale à la visite. La capture de référence de la base est à réenregistrer. Livrer les nouveaux modules `public/game/layout.js` et `public/engine/graphics/merge.js`.
+
+**Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image précédente et recharger les onglets suffit.
+
 ## 2026.12.20-3, 20 décembre 2026
 
 **Patrouille plus lisible.** L’invite d’interaction apparaît dans la scène, avec la touche E sur ordinateur et sous le pouce droit sur mobile. À portée d’un poste, le réticule devient doré et un halo marque le détenteur. La scène est ramenée entièrement à l’écran dès le premier déplacement. Le joueur s’arrête à 2,4 m d’un personnage ou d’un objet et glisse autour en longeant la façade. Le bandeau d’objectif tient sur une ligne et ne masque plus l’enseigne. Dans la base, l’onglet « Cour de la base » devient « Patrouille », pour ne plus se confondre avec le poste 01.
