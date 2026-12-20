@@ -14,13 +14,13 @@ export const topic = [
 export const stories = [
   "",
   "Des radios, des jumelles et des batteries disparaissent lors des exercices de nuit. Je soupçonne la deuxième compagnie. Les registres justifient-ils cette accusation ?",
-  "Le contrat fixe une limite à l’écart moyen au centre à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?",
+  "Le contrat d’un lot de cartouches d’entraînement limite l’écart moyen des impacts au centre de la cible, à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?",
   "Le manuel prévoit autant d’alertes à toute heure. Le sergent soupçonne une interférence à heure fixe. L’analyste demande d’abord de vérifier le journal entier. Avez-vous assez de preuves pour la signaler ?",
 ];
 
 export function mission(i, record) {
   if (i !== 2) return stories[i];
-  return `Le contrat fixe à ${record.params.limit} cm l’écart moyen maximal au centre à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?`;
+  return `Le contrat d’un lot de cartouches d’entraînement fixe à ${record.params.limit} cm l’écart moyen maximal des impacts au centre de la cible, à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?`;
 }
 
 // Où trouver les relevés dans le décor du dossier.

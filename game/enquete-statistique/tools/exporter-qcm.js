@@ -42,7 +42,7 @@ const dossiers = {
   2: {
     theme: "intervalle de confiance, test de Student, risques d'erreur, puissance",
     texte:
-      "Question de l'examen du dossier « Dumont Armement » de l'Enquête de la base. Le contrat impose un écart moyen au centre de la cible inférieur ou égal à 12 cm ; on teste la moyenne d'un échantillon de mesures, d'écart-type inconnu, pour décider de refuser ou non le lot.",
+      "Question de l'examen du dossier « Dumont Armement » de l'Enquête de la base. Le contrat d'un lot de cartouches d'entraînement impose un écart moyen des impacts au centre de la cible inférieur ou égal à 12 cm ; on teste la moyenne d'un échantillon de mesures, d'écart-type inconnu, pour décider de refuser ou non le lot.",
   },
   3: {
     theme: "test du khi deux d'adéquation, loi uniforme",
@@ -57,7 +57,7 @@ const formulas = [
   ["(r − 1)(c − 1)", "$(r-1)(c-1)$"],
   ["(4 − 1)(2 − 1) = 3", "$(4-1)(2-1)=3$"],
   ["1/√n", "$1/\\sqrt{n}$"],
-  ["1 − 0,55 = 0,45", "$1-0{,}55=0{,}45$"],
+  ["1 − 0,53 = 0,47", "$1-0{,}53=0{,}47$"],
   ["1 − β", "$1-\\beta$"],
   ["(O − E)² / E", "$(O-E)^2/E$"],
   ["120 × 1/6 = 20", "$120\\times1/6=20$"],

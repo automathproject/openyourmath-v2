@@ -2,7 +2,7 @@
 
 **Document de travail · contient les solutions**
 
-**Suivi.** Les constats prioritaires P1 à P6 sont appliqués le 20 décembre 2026, avec les options recommandées (décisions D11 à D14 du [journal de conception](decisions.md)) : fiche de service chiffrée, σ présenté comme valeur d’étalonnage, choix de taille nommé au débriefing, titre du rapport gradué avec la ligne « Qualité réelle du lot » conservée. Les constats secondaires restent à trancher (Q-R4).
+**Suivi.** Les constats prioritaires P1 à P6 sont appliqués le 20 décembre 2026, avec les options recommandées (décisions D11 à D14 du [journal de conception](decisions.md)) : fiche de service chiffrée, σ présenté comme valeur d’étalonnage, choix de taille nommé au débriefing, titre du rapport gradué avec la ligne « Qualité réelle du lot » conservée. Les constats secondaires sont appliqués le même jour (décision D15), sauf le tampon, laissé au bureau. Les voix du caporal et du radio sont régénérées.
 
 Cette revue relit l’ensemble des textes que l’élève voit, et évalue chacun selon deux critères. Le premier est sa place dans l’histoire : qui parle, ce que dit le lieu, ce que l’objet représente. Le second est son effet sur la compréhension du problème mathématique : ce que l’élève peut en déduire, et ce qu’il risque d’en retenir à tort.
 

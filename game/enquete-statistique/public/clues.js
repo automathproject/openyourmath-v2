@@ -21,7 +21,7 @@ export const clues = [
   {
     colonel: witness(
       "La colonelle",
-      "Avant d’écouter le sergent, dites-moi ce qui pourrait vous faire changer d’avis. Quel résultat vous surprendrait si tout était normal ?",
+      "Trois affaires m’attendent : du matériel qui disparaît d’après les registres de nuit, un lot de cartouches que Dumont dit conforme, et un pic dans le journal du radar. Chaque fois, le sergent a déjà sa conclusion. Avant de l’écouter, dites-moi ce que montreraient ces relevés si tout était normal, et quel écart vous ferait vraiment changer d’avis.",
     ),
     map: object(
       "Plan de la base",
@@ -33,7 +33,7 @@ export const clues = [
     ),
     phone: object(
       "Téléphone",
-      "Message de la colonelle. « Chaque dossier fixe son seuil : lisez-le dans la consigne, il n’est pas toujours de 5 %. Si vous utilisez une p-valeur, comparez-la au seuil avant de l’arrondir. »",
+      "Message de la colonelle. « Le seuil α n’est pas le même dans tous les dossiers : lisez-le dans la consigne avant tout calcul. Au moment de décider, demandez-vous à quoi comparer votre p-valeur, ou votre statistique. Et méfiez-vous des arrondis : face à 5 %, 0,0496 et 0,050 ne racontent pas la même histoire. »",
     ),
     archive: object(
       "Archives",
@@ -57,19 +57,19 @@ export const clues = [
     ),
     corporal: witness(
       "Le caporal",
-      "À 2 h, on change de garde. J’ai séparé les fiches des deux heures qui précèdent la relève de celles des deux heures qui suivent.",
+      "On relève la garde toutes les deux heures. J’ai mis à part les fiches de 0 h à 2 h et celles de 2 h à 4 h : c’est presque la même équipe.",
       "Comparer les deux tours de garde",
       losses.shifts,
     ),
     radio: witness(
       "Le radio",
-      "Les équipes se relaient en décalé. Si vous voulez savoir qui travaillait quand, la fiche de service est au poste de garde.",
+      "Les compagnies ne gardent pas aux mêmes heures. La fiche de service, au poste de garde, dit qui tient chaque créneau.",
       "Comparer à conditions égales",
       losses.control,
     ),
     flag: object(
       "Drapeau",
-      "Sur le planning, la dernière ligne est déchirée. Le caporal dit pouvoir la reconstituer grâce aux totaux des colonnes.",
+      "Au pied du mât, le planning des levers de couleurs a perdu sa dernière ligne. Le caporal dit pouvoir la reconstituer grâce aux totaux des colonnes.",
       "Compter les cases libres",
       losses.degrees,
     ),
@@ -157,7 +157,7 @@ export const clues = [
     ),
     dish: object(
       "Parabole",
-      "Une ancienne fiche indique 12 alertes le matin et 28 le soir, pour 20 attendues dans chaque tranche. L’analyste a souligné les deux lignes.",
+      "Une ancienne fiche indique 12 alertes dans une tranche et 28 dans une autre, pour 20 attendues dans chacune. L’analyste a souligné les deux lignes.",
       "Comparer un déficit et un excès",
       radar.contributions,
     ),

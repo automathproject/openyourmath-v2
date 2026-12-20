@@ -190,7 +190,11 @@ function layout({ company, time, params }) {
         captions: { x2: "Statistique du test", df2: "Degrés de liberté" },
       },
       { key: "test2", prompt },
-      { key: "cause", prompt: "Quel facteur explique le mieux les pertes ?" },
+      {
+        key: "cause",
+        prompt:
+          "D’après les deux tableaux et la fiche de service, quel facteur explique le mieux les pertes ?",
+      },
       { key: "final", prompt: "Votre verdict" },
     ],
   };

@@ -24,7 +24,7 @@ export const lexicon = `<h3>Notions</h3>${definitions({
   "Statistique de test":
     "Nombre calculé sur les données qui mesure l’écart au modèle de H₀, par exemple une somme de contributions (observé − attendu)² / attendu.",
   "Valeur critique":
-    "Seuil que la statistique de test ne dépasse qu’avec une probabilité α sous H₀. Au-delà, on rejette H₀.",
+    "Pour un test à droite, comme le khi deux, seuil que la statistique de test ne dépasse qu’avec une probabilité α sous H₀. Au-delà, on rejette H₀. Un test bilatéral utilise deux valeurs critiques et partage α entre elles.",
   "Quantile d’ordre q":
     "Valeur que la variable ne dépasse qu’avec une probabilité q. Le quantile d’ordre 0,975 laisse 2,5 % à sa droite.",
   "Test unilatéral ou bilatéral":
@@ -38,7 +38,9 @@ export const lexicon = `<h3>Notions</h3>${definitions({
   "Erreur de première espèce": "Rejeter H₀ alors qu’elle est vraie.",
   "Erreur de seconde espèce": "Ne pas rejeter H₀ alors qu’elle est fausse.",
   Puissance:
-    "Probabilité de rejeter H₀ pour une alternative donnée. Elle vaut 1 − β, où β est le risque de seconde espèce.",
+    "Probabilité de rejeter H₀ pour une alternative donnée. Elle vaut 1 − β, où β est le risque de seconde espèce. À seuil fixé, elle augmente avec la taille de l’échantillon et l’écart à détecter, et diminue avec la dispersion.",
+  "Contribution au khi deux":
+    "Terme (observé − attendu)² / attendu d’une case. La statistique est la somme des contributions. Une forte contribution peut venir d’un excès comme d’un déficit.",
   "Facteur de confusion":
     "Variable liée aux deux phénomènes comparés, susceptible d’expliquer une association.",
 })}<h3>Au tableur</h3><p>Fonctions de LibreOffice Calc et d’Excel en français. Le nom anglais est entre parenthèses. Séparez les arguments par un point-virgule.</p>${definitions(

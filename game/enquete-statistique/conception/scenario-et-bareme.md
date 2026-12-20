@@ -50,10 +50,10 @@ Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage l
 
 | Source | Texte découvert |
 |---|---|
-| **La colonelle** | Avant d’écouter le sergent, dites-moi ce qui pourrait vous faire changer d’avis. Quel résultat vous surprendrait si tout était normal ? |
+| **La colonelle** | Trois affaires m’attendent : du matériel qui disparaît d’après les registres de nuit, un lot de cartouches que Dumont dit conforme, et un pic dans le journal du radar. Chaque fois, le sergent a déjà sa conclusion. Avant de l’écouter, dites-moi ce que montreraient ces relevés si tout était normal, et quel écart vous ferait vraiment changer d’avis. |
 | **Plan de la base** | Trois annotations au crayon. Dans la cour, deux registres à recouper. Chez Dumont, une moyenne à comparer au contrat. À la station, une répartition à vérifier. |
 | **Chemises cartonnées** | Sur chaque fiche, deux phrases à compléter avant de calculer. « Pour l’instant, je suppose que… » puis « Pour me faire changer d’avis, il faudrait montrer que… » |
-| **Téléphone** | Message de la colonelle. « Chaque dossier fixe son seuil : lisez-le dans la consigne, il n’est pas toujours de 5 %. Si vous utilisez une p-valeur, comparez-la au seuil avant de l’arrondir. » |
+| **Téléphone** | Message de la colonelle. « Le seuil α n’est pas le même dans tous les dossiers : lisez-le dans la consigne avant tout calcul. Au moment de décider, demandez-vous à quoi comparer votre p-valeur, ou votre statistique. Et méfiez-vous des arrondis : face à 5 %, 0,0496 et 0,050 ne racontent pas la même histoire. » |
 | **Archives** | Un rapport affirme que tout est normal. Dans la marge, la colonelle a écrit « Avez-vous prouvé cela ou simplement manqué de preuves du contraire ? » |
 | **Tampon** | Avant de signer, relisez vos choix. La reprise permet de corriger les nombres, mais les décisions restent enregistrées. |
 | **Lampe verte** | Pense-bête du bureau. « Au tableur, changez l’affichage à trois décimales. Gardez les valeurs complètes dans les formules. » |
@@ -81,9 +81,9 @@ Le registre d’inventaire regroupe 400 observations par compagnie. Le registre 
 | Source | Texte découvert |
 |---|---|
 | **Le sergent** | J’ai compté les pertes de la deuxième compagnie. Le caporal me demande combien de pièces on lui avait confiées. Pourquoi ça changerait mon rapport ? |
-| **Le caporal** | À 2 h, on change de garde. J’ai séparé les fiches des deux heures qui précèdent la relève de celles des deux heures qui suivent. |
-| **Le radio** | Les équipes se relaient en décalé. Si vous voulez savoir qui travaillait quand, la fiche de service est au poste de garde. |
-| **Drapeau** | Sur le planning, la dernière ligne est déchirée. Le caporal dit pouvoir la reconstituer grâce aux totaux des colonnes. |
+| **Le caporal** | On relève la garde toutes les deux heures. J’ai mis à part les fiches de 0 h à 2 h et celles de 2 h à 4 h : c’est presque la même équipe. |
+| **Le radio** | Les compagnies ne gardent pas aux mêmes heures. La fiche de service, au poste de garde, dit qui tient chaque créneau. |
+| **Drapeau** | Au pied du mât, le planning des levers de couleurs a perdu sa dernière ligne. Le caporal dit pouvoir la reconstituer grâce aux totaux des colonnes. |
 | **Poste de garde** | Fiche de service. De 22 h à 0 h et de 4 h à 6 h, la deuxième compagnie tient environ 2 gardes sur 10. De 0 h à 2 h et de 2 h à 4 h, environ 8 sur 10. |
 | **Caisse ouverte** | Une fiche vierge demande combien de pertes on aurait prévues pour la compagnie 2 si toutes les compagnies avaient le même taux de perte. |
 | **Camions** | Le même numéro de bordereau figure dans les deux registres. Le chauffeur inscrit à la fois la compagnie et l’heure sur chaque fiche. |
@@ -94,7 +94,7 @@ Le registre d’inventaire regroupe 400 observations par compagnie. Le registre 
 Les chiffres de ces pistes reprennent les deux registres de l’exemple ci-dessous.
 
 - **Le sergent · Comparer les taux.** Pour la deuxième compagnie, calculez 25 ÷ (25 + 169). Recommencez pour les deux autres. Le classement des taux est-il le même que celui des nombres de pertes ?
-- **Le caporal · Comparer les deux tours de garde.** Avant la relève, je lis 0 sur 100. Après, 31 sur 100. Comparez aussi les deux autres créneaux. Que faudrait-il savoir sur les équipes de garde ?
+- **Le caporal · Comparer les deux tours de garde.** De 0 h à 2 h, je lis 0 pertes sur 100. De 2 h à 4 h, 31 sur 100. Comparez aussi les deux autres créneaux. Qui tient la garde dans ces deux créneaux, d’après la fiche de service ?
 - **Le radio · Comparer à conditions égales.** Les créneaux 0 h – 2 h et 2 h – 4 h ont presque la même équipe de garde : environ 8 gardes sur 10 pour la deuxième compagnie. Comparez leurs taux de perte dans le tableau 2. Qu’est-ce qui change d’un créneau à l’autre ?
 - **Drapeau · Compter les cases libres.** Fixez les totaux de lignes et de colonnes. Dès qu’une case « Perdu » est remplie, sa voisine est imposée. La dernière ligne est aussi imposée. Combien de cases reste-t-il à choisir dans chaque tableau ?
 - **Poste de garde · Recouper les registres.** Repérez le créneau au taux de perte le plus élevé. Qui y est souvent de garde ? Une équipe aussi soigneuse que les autres pourrait-elle perdre davantage de matériel sur l’ensemble de la nuit ?
@@ -117,7 +117,7 @@ Les chiffres de ces pistes reprennent les deux registres de l’exemple ci-desso
 1. Pour chacun des tableaux, poser H₀ « l’issue de l’inventaire est indépendante du groupe » contre H₁ « il existe une association ». Le groupe désigne successivement la compagnie et le créneau.
 2. Calculer chaque effectif attendu E = total de ligne × total de colonne / 400. Additionner les contributions (O − E)² / E de **toutes** les cases pour obtenir χ². Les degrés de liberté valent (nombre de lignes − 1) × (nombre de colonnes − 1).
 3. Saisir **deux statistiques et deux degrés de liberté**. Aucune p-valeur n’est demandée. Choisir pour chaque tableau entre « Rejeter l’indépendance » et « Ne pas rejeter l’indépendance ». Le jeu attend deux rejets.
-4. Choisir le facteur explicatif parmi la compagnie, le créneau horaire et le hasard. Retenir **le créneau horaire**. Entre « Accuser la deuxième compagnie » et **« Ne pas retenir l’accusation »**, choisir la seconde réponse.
+4. Choisir le facteur explicatif, « d’après les deux tableaux et la fiche de service », parmi la compagnie, le créneau horaire et le hasard. Retenir **le créneau horaire**. Entre « Accuser la deuxième compagnie » et **« Ne pas retenir l’accusation »**, choisir la seconde réponse.
 
 ### Exemple corrigé sur les mêmes 400 observations
 
@@ -177,7 +177,7 @@ Sous H₀, la deuxième compagnie aurait en moyenne 194 × 33 / 400 = 16,005 per
 
 ### Mission reçue par l’élève
 
-> Le contrat fixe à 12 cm l’écart moyen maximal au centre à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?
+> Le contrat d’un lot de cartouches d’entraînement fixe à 12 cm l’écart moyen maximal des impacts au centre de la cible, à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?
 >
 > Calculez l’intervalle bilatéral à 95 % sur les 20 premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Au seuil de 5 %, les mesures permettent-elles de conclure que la moyenne dépasse 12 cm ? L’écart-type de la population est inconnu.
 >
@@ -320,7 +320,7 @@ Le journal donne les effectifs de 120 alertes sur une journée. Les six tranches
 | **L’analyste** | J’ai laissé deux lignes dans mon rapport. Je dois d’abord dire si la journée entière paraît inhabituelle. C’est seulement dans ce cas qu’on me demande à quelle heure chercher. |
 | **Bâtiment de veille** | Une tache masque la dernière ligne d’une copie du journal. Le total de 120 est encore lisible. Peut-on retrouver le nombre manquant ? |
 | **Console** | Le manuel donne la même probabilité à chacune des six tranches. La colonne « Prévision » du journal est encore vide. |
-| **Parabole** | Une ancienne fiche indique 12 alertes le matin et 28 le soir, pour 20 attendues dans chaque tranche. L’analyste a souligné les deux lignes. |
+| **Parabole** | Une ancienne fiche indique 12 alertes dans une tranche et 28 dans une autre, pour 20 attendues dans chacune. L’analyste a souligné les deux lignes. |
 
 #### Pistes facultatives du dossier 3
 
@@ -575,14 +575,14 @@ Que désigne la puissance du test dans le dossier Dumont Armement ?
 
 #### Q12 · Groupe 3
 
-Supposons une puissance de 55 % pour une moyenne réelle de 13 cm avec 20 mesures. Sur 100 échantillons indépendants de cette taille, combien conduiraient à accepter le lot à tort, en moyenne ?
+Supposons une puissance de 53 % pour une moyenne réelle de 13 cm avec 20 mesures. Sur 100 échantillons indépendants de cette taille, combien conduiraient à accepter le lot à tort, en moyenne ?
 
 - A. 5
-- B. 45
-- C. 55
+- B. 47
+- C. 53
 - D. 95
 
-**Réponse B.** Le risque β vaut 1 − 0,55 = 0,45. On attend donc environ 45 acceptations erronées sur 100 dans cet exemple.
+**Réponse B.** Le risque β vaut 1 − 0,53 = 0,47. On attend donc environ 47 acceptations erronées sur 100 dans cet exemple, celui de la jauge du dossier.
 
 #### Q10 · Groupe 4
 

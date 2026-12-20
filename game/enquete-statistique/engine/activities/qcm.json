@@ -157,15 +157,15 @@
     "id": "Q12",
     "dossier": 2,
     "groupe": 3,
-    "question": "Supposons une puissance de 55 % pour une moyenne réelle de 13 cm avec 20 mesures. Sur 100 échantillons indépendants de cette taille, combien conduiraient à accepter le lot à tort, en moyenne ?",
+    "question": "Supposons une puissance de 53 % pour une moyenne réelle de 13 cm avec 20 mesures. Sur 100 échantillons indépendants de cette taille, combien conduiraient à accepter le lot à tort, en moyenne ?",
     "choix": {
       "A": "5",
-      "B": "45",
-      "C": "55",
+      "B": "47",
+      "C": "53",
       "D": "95"
     },
     "reponse": "B",
-    "explication": "Le risque β vaut 1 − 0,55 = 0,45. On attend donc environ 45 acceptations erronées sur 100 dans cet exemple."
+    "explication": "Le risque β vaut 1 − 0,53 = 0,47. On attend donc environ 47 acceptations erronées sur 100 dans cet exemple, celui de la jauge du dossier."
   },
   {
     "id": "Q13",

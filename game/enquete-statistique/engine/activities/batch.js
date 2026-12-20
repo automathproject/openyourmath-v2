@@ -136,7 +136,7 @@ function layout({ values, params }) {
   const { limit, sizes, alpha } = params;
   return {
     ...statisticalSheet(params, { degrees: false }),
-    context: `À 100 m, le contrat impose un écart moyen au centre inférieur ou égal à ${limit} cm. Les mesures sont supposées indépendantes et de même loi normale. Faut-il refuser le lot ?`,
+    context: `À 100 m, le contrat impose un écart moyen des impacts au centre de la cible inférieur ou égal à ${limit} cm. Les mesures sont supposées indépendantes et suivre approximativement une même loi normale. Faut-il refuser le lot ?`,
     instruction: `Calculez l’intervalle bilatéral à 95 % sur les ${sizes.first} premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Au seuil de ${percent(alpha)}, les mesures permettent-elles de conclure que la moyenne dépasse ${limit} cm ? L’écart-type de la population est inconnu.`,
     tables: [
       [
@@ -172,7 +172,7 @@ function explain(solution, result, params) {
       : solution.truth > params.limit
         ? "Erreur de seconde espèce : vous avez accepté un lot non conforme."
         : "Erreur de première espèce : vous avez refusé un lot conforme.") +
-    " Un test correctement mené peut se tromper. À seuil fixé, un échantillon plus grand augmente ici la puissance sans garantir une p-valeur plus faible. La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %, et non au test unilatéral à " +
+    " Accepter le lot, c’est ne pas avoir de preuve suffisante d’un dépassement ; ce n’est pas prouver sa conformité. Un test correctement mené peut se tromper. À seuil fixé, un échantillon plus grand augmente ici la puissance sans garantir une p-valeur plus faible. La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %, et non au test unilatéral à " +
     percent(params.alpha) +
     " de votre dossier. Choisir la taille après avoir regardé les premières mesures modifie le risque réel de première espèce : dans une vraie procédure de contrôle, la taille se fixe avant le relevé, d’après la puissance visée."
   );

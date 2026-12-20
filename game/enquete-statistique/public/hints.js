@@ -10,7 +10,7 @@ export const losses = {
     return `Pour la deuxième compagnie, calculez ${lost} ÷ (${lost} + ${kept}). Recommencez pour les deux autres. Le classement des taux est-il le même que celui des nombres de pertes ?`;
   },
   shifts: ({ time }) =>
-    `Avant la relève, je lis ${time[1][0]} sur ${total(time[1])}. Après, ${time[2][0]} sur ${total(time[2])}. Comparez aussi les deux autres créneaux. Que faudrait-il savoir sur les équipes de garde ?`,
+    `De 0 h à 2 h, je lis ${time[1][0]} pertes sur ${total(time[1])}. De 2 h à 4 h, ${time[2][0]} sur ${total(time[2])}. Comparez aussi les deux autres créneaux. Qui tient la garde dans ces deux créneaux, d’après la fiche de service ?`,
   control:
     "Les créneaux 0 h – 2 h et 2 h – 4 h ont presque la même équipe de garde : environ 8 gardes sur 10 pour la deuxième compagnie. Comparez leurs taux de perte dans le tableau 2. Qu’est-ce qui change d’un créneau à l’autre ?",
   degrees:
