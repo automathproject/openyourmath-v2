@@ -84,7 +84,7 @@ Le registre d’inventaire regroupe 400 observations par compagnie. Le registre 
 | **Le caporal** | À 2 h, on change de garde. J’ai séparé les fiches des deux heures qui précèdent la relève de celles des deux heures qui suivent. |
 | **Le radio** | Les équipes se relaient en décalé. Si vous voulez savoir qui travaillait quand, la fiche de service est au poste de garde. |
 | **Drapeau** | Sur le planning, la dernière ligne est déchirée. Le caporal dit pouvoir la reconstituer grâce aux totaux des colonnes. |
-| **Poste de garde** | Entre minuit et 4 h, plus de la moitié des gardes sont attribuées à la deuxième compagnie. |
+| **Poste de garde** | Fiche de service. De 22 h à 0 h et de 4 h à 6 h, la deuxième compagnie tient environ 2 gardes sur 10. De 0 h à 2 h et de 2 h à 4 h, environ 8 sur 10. |
 | **Caisse ouverte** | Une fiche vierge demande combien de pertes on aurait prévues pour la compagnie 2 si toutes les compagnies avaient le même taux de perte. |
 | **Camions** | Le même numéro de bordereau figure dans les deux registres. Le chauffeur inscrit à la fois la compagnie et l’heure sur chaque fiche. |
 | **Panneaux des compagnies** | À côté de chaque effectif observé, le comptable a laissé une place pour une prévision et une autre pour l’écart à cette prévision. |
@@ -95,7 +95,7 @@ Les chiffres de ces pistes reprennent les deux registres de l’exemple ci-desso
 
 - **Le sergent · Comparer les taux.** Pour la deuxième compagnie, calculez 25 ÷ (25 + 169). Recommencez pour les deux autres. Le classement des taux est-il le même que celui des nombres de pertes ?
 - **Le caporal · Comparer les deux tours de garde.** Avant la relève, je lis 0 sur 100. Après, 31 sur 100. Comparez aussi les deux autres créneaux. Que faudrait-il savoir sur les équipes de garde ?
-- **Le radio · Comparer à conditions égales.** Imaginez que vous ne gardiez que les fiches de 2 h à 4 h. Pouvez-vous retrouver dans vos deux tableaux le taux de perte de chaque compagnie sur ces seules fiches ?
+- **Le radio · Comparer à conditions égales.** Les créneaux 0 h – 2 h et 2 h – 4 h ont presque la même équipe de garde : environ 8 gardes sur 10 pour la deuxième compagnie. Comparez leurs taux de perte dans le tableau 2. Qu’est-ce qui change d’un créneau à l’autre ?
 - **Drapeau · Compter les cases libres.** Fixez les totaux de lignes et de colonnes. Dès qu’une case « Perdu » est remplie, sa voisine est imposée. La dernière ligne est aussi imposée. Combien de cases reste-t-il à choisir dans chaque tableau ?
 - **Poste de garde · Recouper les registres.** Repérez le créneau au taux de perte le plus élevé. Qui y est souvent de garde ? Une équipe aussi soigneuse que les autres pourrait-elle perdre davantage de matériel sur l’ensemble de la nuit ?
 - **Caisse ouverte · Calculer un effectif théorique.** Il y a 33 pertes sur 400 pièces. Appliquez ce taux aux 194 pièces de la compagnie 2. Gardez le résultat exact, même s’il n’est pas entier. Comparez-le aux 25 pertes observées.
@@ -222,7 +222,7 @@ Exemple après un achat de dix mesures. Le compteur et la jauge s’adaptent aus
 3. Choisir **« Refuser le lot »** si p < 0,05 et **« Accepter le lot »** sinon. Dans ce dernier cas, on manque de preuves d’un dépassement. La conformité reste incertaine.
 4. Répondre, même sans achat, à « Que permet un échantillon plus grand à seuil fixé ? ». La réponse attendue est **« Mieux détecter un dépassement réel »**. Les deux distracteurs sont « Augmenter le seuil de risque » et « Garantir une décision sans erreur ».
 
-**Deux précautions pour le corrigé.** La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %. Le test demandé est à 5 %. Par ailleurs, essayer plusieurs tailles jusqu’à obtenir un rejet change le risque d’erreur. Le rapport permet de revenir sur les tailles acquises après le verdict.
+**Deux précautions pour le corrigé.** La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %. Le test demandé est à 5 %. Par ailleurs, essayer plusieurs tailles jusqu’à obtenir un rejet change le risque d’erreur. Le débriefing le dit à l’élève : choisir la taille après avoir regardé les premières mesures modifie le risque réel de première espèce ; dans une vraie procédure de contrôle, la taille se fixe avant le relevé, d’après la puissance visée. Le rapport permet de revenir sur les tailles acquises après le verdict.
 
 ### Exemple corrigé où dix mesures de plus font remonter la p-valeur
 
@@ -304,7 +304,7 @@ Entre 20 et 30 mesures, la p-valeur augmente dans environ **36,7 %** des séries
 
 ### Mission reçue par l’élève
 
-> Le manuel prévoit autant d’alertes à toute heure. Un analyste soupçonne une interférence à heure fixe. Avez-vous assez de preuves pour la signaler ?
+> Le manuel prévoit autant d’alertes à toute heure. Le sergent soupçonne une interférence à heure fixe. L’analyste demande d’abord de vérifier le journal entier. Avez-vous assez de preuves pour la signaler ?
 >
 > Les 120 alertes sont-elles réparties comme le prévoit le manuel ? Examinez les six tranches au seuil de α (5 % ou 1 %) avant de conclure.
 >
@@ -508,7 +508,7 @@ Comment étudier le lien entre compagnie et pertes en tenant compte des horaires
 - C. Doubler le nombre d'exercices observés.
 - D. Interroger le sergent.
 
-**Réponse B.** À créneau égal, on compare les compagnies dans les mêmes conditions. Si les taux deviennent semblables dans chaque créneau, l’horaire est une explication plausible du lien initial.
+**Réponse B.** À créneau égal, on compare les compagnies dans les mêmes conditions. Cette comparaison demande un tableau croisé compagnie × créneau, que les deux registres séparés ne donnent pas. Si les taux deviennent semblables dans chaque créneau, l’horaire est une explication plausible du lien initial.
 
 <a id="exam-2"></a>
 

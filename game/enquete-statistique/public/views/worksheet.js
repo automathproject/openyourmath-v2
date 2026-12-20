@@ -71,9 +71,23 @@ export function answers(c) {
       "",
     )}</tbody></table></div>${sol.truth != null ? "<p>Moyenne réelle du lot : " + sol.truth + " cm.</p>" : ""}`;
 }
+// Titre du rapport : il ne dit « Reprenez le dossier » que si le verdict est
+// faux. Une décision justifiée que la qualité réelle du lot contredit est
+// présentée comme le risque assumé du test (revue des textes, P5).
+function verdictTitle(c) {
+  const r = c.result;
+  if (!r.correct) return "« Reprenez le dossier. »";
+  if (r.failed.length) return "« Verdict juste. Certains calculs sont à revoir. »";
+  if (r.truth === false)
+    return c.answer?.truth > c.params.limit
+      ? "« Décision justifiée. Le lot était pourtant non conforme : c’est le risque de seconde espèce, que des mesures supplémentaires auraient réduit. »"
+      : "« Décision justifiée. Le lot était pourtant conforme : c’est le risque de première espèce, fixé par le seuil. »";
+  if (!r.bonus) return "« Verdict juste. Relisez la dernière question. »";
+  return "« Bon travail, officier. »";
+}
 function correction(data, i, c) {
   const r = c.result;
-  return `<div class="stamp">Verdict enregistré</div><div class="row"><h2>Rapport de la colonelle</h2><strong class="gold">${r.delta > 0 ? "+" : ""}${r.delta} pts</strong></div><h3>${r.correct && !r.failed.length && r.bonus ? "« Bon travail, officier. »" : "« Reprenez le dossier. »"}</h3>${c.method?.name ? "<strong>Méthode · " + esc(c.method.name) + "</strong>" : ""}<p>${esc(c.explanation)}</p>${examLink(data, i, c.exam)}${compareSteps(c)}${answers(c)}
+  return `<div class="stamp">Verdict enregistré</div><div class="row"><h2>Rapport de la colonelle</h2><strong class="gold">${r.delta > 0 ? "+" : ""}${r.delta} pts</strong></div><h3>${verdictTitle(c)}</h3>${c.method?.name ? "<strong>Méthode · " + esc(c.method.name) + "</strong>" : ""}<p>${esc(c.explanation)}</p>${examLink(data, i, c.exam)}${compareSteps(c)}${answers(c)}
  ${Object.entries(r.breakdown)
    .map(
      ([label, v]) =>

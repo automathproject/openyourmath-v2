@@ -41,7 +41,7 @@ Créneau de garde & Pièces perdues & Pièces retrouvées \\
 \end{tabular}
 \end{center}
 
-Une note du poste de garde précise qu'entre minuit et 4 h, plus de la moitié des gardes sont attribuées à la deuxième compagnie.
+La fiche de service du poste de garde précise que la deuxième compagnie tient environ 2 gardes sur 10 de 22 h à 0 h et de 4 h à 6 h, et environ 8 sur 10 de 0 h à 2 h et de 2 h à 4 h.
 
 On travaille au seuil de $5\%$. Conserver toute la précision des calculs intermédiaires et donner les résultats finaux à trois décimales, sauf les effectifs observés et les degrés de liberté, qui sont entiers.}
 \begin{enumerate}
@@ -141,7 +141,7 @@ Les deux tests rejettent l'indépendance au seuil de $5\%$, et aussi au seuil de
 \textbf{Au tableur.} Effectif attendu : \texttt{=total\_ligne*total\_colonne/400} ; contribution : \texttt{=(O-E)\^{}2/E} ; statistique : \texttt{=SOMME(...)} des contributions ; valeur critique : \texttt{=LOI.KHIDEUX.INVERSE.DROITE(0,05;ddl)} (CHISQ.INV.RT) ; $p$-valeur : \texttt{=LOI.KHIDEUX.DROITE(X2;ddl)} (CHISQ.DIST.RT).}
 \item \question{Quel renseignement du poste de garde change la lecture du premier tableau ? Quelle comparaison supplémentaire demanderiez-vous ? Dites à la colonelle si vous retenez l'accusation et justifiez la réponse.}
 \indication{Repérer le créneau au taux de perte le plus élevé. Qui y est souvent de garde ? Une équipe aussi soigneuse que les autres pourrait-elle perdre davantage de matériel sur l'ensemble de la nuit ?}
-\reponse{La deuxième compagnie enregistre le taux de perte le plus élevé. Mais elle assure plus de la moitié des gardes entre minuit et 4 h, période qui contient le créneau de 2 h à 4 h, où l'on perd $31\%$ des pièces contre au plus $1\%$ ailleurs. Une compagnie aussi soigneuse que les autres accumulerait donc plus de pertes du seul fait de ses horaires : l'horaire est un \textbf{facteur de confusion plausible}.
+\reponse{La deuxième compagnie enregistre le taux de perte le plus élevé. Mais elle tient environ 8 gardes sur 10 entre minuit et 4 h, période qui contient le créneau de 2 h à 4 h, où l'on perd $31\%$ des pièces contre au plus $1\%$ ailleurs. Les créneaux de 0 h à 2 h et de 2 h à 4 h ont presque la même équipe de garde, et pourtant on y perd $0\%$ puis $31\%$ des pièces : à équipe égale, c'est l'heure qui change. Une compagnie aussi soigneuse que les autres accumulerait donc plus de pertes du seul fait de ses horaires : l'horaire est un \textbf{facteur de confusion plausible}.
 
 Le premier test établit une association entre compagnie et pertes, pas sa cause. Les deux tableaux marginaux ne permettent pas de reconstituer les taux par compagnie à horaire fixé. Il faut demander le tableau croisé des pertes et des pièces confiées par compagnie \emph{à l'intérieur de chaque créneau}, puis comparer les compagnies à créneau égal (et, si besoin, pondérer les taux par une répartition horaire commune). Que la seconde statistique soit plus grande que la première ne désigne pas une cause.
 

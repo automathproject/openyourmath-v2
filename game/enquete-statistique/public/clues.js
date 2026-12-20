@@ -75,7 +75,7 @@ export const clues = [
     ),
     guard: object(
       "Poste de garde",
-      "Entre minuit et 4 h, plus de la moitié des gardes sont attribuées à la deuxième compagnie.",
+      "Fiche de service. De 22 h à 0 h et de 4 h à 6 h, la deuxième compagnie tient environ 2 gardes sur 10. De 0 h à 2 h et de 2 h à 4 h, environ 8 sur 10.",
       "Recouper les registres",
       losses.confounding,
     ),

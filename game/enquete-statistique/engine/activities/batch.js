@@ -174,7 +174,7 @@ function explain(solution, result, params) {
         : "Erreur de première espèce : vous avez refusé un lot conforme.") +
     " Un test correctement mené peut se tromper. À seuil fixé, un échantillon plus grand augmente ici la puissance sans garantir une p-valeur plus faible. La borne inférieure de l’intervalle bilatéral à 95 % correspond à un test unilatéral à 2,5 %, et non au test unilatéral à " +
     percent(params.alpha) +
-    " de votre dossier."
+    " de votre dossier. Choisir la taille après avoir regardé les premières mesures modifie le risque réel de première espèce : dans une vraie procédure de contrôle, la taille se fixe avant le relevé, d’après la puissance visée."
   );
 }
 export default activity({

@@ -153,7 +153,7 @@ function layout({ counts, params }) {
       {
         key: "peak",
         prompt:
-          "Quelle tranche signaler selon sa contribution à la statistique ?",
+          "Quelle tranche signaler ? Retenez la tranche en excès dont la contribution à la statistique est la plus forte.",
       },
     ],
   };

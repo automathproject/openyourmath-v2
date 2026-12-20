@@ -12,7 +12,7 @@ export const losses = {
   shifts: ({ time }) =>
     `Avant la relève, je lis ${time[1][0]} sur ${total(time[1])}. Après, ${time[2][0]} sur ${total(time[2])}. Comparez aussi les deux autres créneaux. Que faudrait-il savoir sur les équipes de garde ?`,
   control:
-    "Imaginez que vous ne gardiez que les fiches de 2 h à 4 h. Pouvez-vous retrouver dans vos deux tableaux le taux de perte de chaque compagnie sur ces seules fiches ?",
+    "Les créneaux 0 h – 2 h et 2 h – 4 h ont presque la même équipe de garde : environ 8 gardes sur 10 pour la deuxième compagnie. Comparez leurs taux de perte dans le tableau 2. Qu’est-ce qui change d’un créneau à l’autre ?",
   degrees:
     "Fixez les totaux de lignes et de colonnes. Dès qu’une case « Perdu » est remplie, sa voisine est imposée. La dernière ligne est aussi imposée. Combien de cases reste-t-il à choisir dans chaque tableau ?",
   confounding:

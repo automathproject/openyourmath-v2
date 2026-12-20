@@ -148,7 +148,7 @@ function layout({ company, time, params }) {
   return {
     ...statisticalSheet(params),
     context:
-      "Deux registres classent les mêmes pièces par compagnie puis par créneau. On suppose les observations individuelles indépendantes. Entre minuit et 4 h, plus de la moitié des gardes sont attribuées à la deuxième compagnie. Peut-on la mettre en cause ?",
+      "Deux registres classent les mêmes pièces par compagnie puis par créneau. On suppose les observations individuelles indépendantes. D’après la fiche de service, la deuxième compagnie tient environ 2 gardes sur 10 de 22 h à 0 h et de 4 h à 6 h, et environ 8 sur 10 de 0 h à 2 h et de 2 h à 4 h. Peut-on la mettre en cause ?",
     discussion:
       "Les deux tests permettent-ils d’accuser une compagnie ? Quel rôle joue le créneau horaire ?",
     legacyLabels: { p: "p-valeur", p2: "p-valeur · T2" },

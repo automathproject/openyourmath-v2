@@ -82,7 +82,7 @@ Comment vérifier que la compagnie n'a pas d'effet propre sur les pertes ?
 - D. Interroger le sergent.
 
 **Réponse : B.**
-En fixant le facteur caché (le créneau), on compare les compagnies dans les mêmes conditions. Si les pertes sont alors semblables, le lien observé venait du créneau et non de la compagnie.
+En fixant le facteur caché (le créneau), on compare les compagnies dans les mêmes conditions. Cette comparaison demande un tableau croisé compagnie × créneau. Si les pertes sont alors semblables, le lien observé venait du créneau et non de la compagnie.
 
 ---
 

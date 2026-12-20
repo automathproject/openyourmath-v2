@@ -130,7 +130,7 @@ Paramètres de départ suggérés : probabilité de perte de 3 % sauf 30 % sur 2
 
 ### Dossier 3 : les alertes radar (test d'adéquation du khi deux)
 
-**Histoire.** La base reçoit des alertes radar. Le manuel affirme qu'elles sont **réparties uniformément sur les 24 heures**. Un analyste soupçonne qu'une partie sont de **fausses alertes** causées par une interférence à heure fixe.
+**Histoire.** La base reçoit des alertes radar. Le manuel affirme qu'elles sont **réparties uniformément sur les 24 heures**. Le sergent soupçonne qu'une partie sont de **fausses alertes** causées par une interférence à heure fixe ; l'analyste demande d'abord de vérifier le journal entier.
 
 **Données.** Environ 120 alertes, comptées par **6 tranches de 4 heures** (effectif attendu de 20 par tranche sous l'hypothèse uniforme). Deux cas, tirés au hasard pour chaque élève (environ 50/50) :
 
