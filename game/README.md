@@ -2,9 +2,44 @@
 
 [Catalogue des jeux](https://jeu.openyourmath.org/) · [Fiche pédagogique de L’Enquête de la base](enquete-statistique/pedagogie/README.md)
 
-**Pour créer un jeu**, suivre la [méthode en huit phases](docs/methode-creation.md), copier le [modèle de cahier des charges](docs/cahier-des-charges-modele.md), puis consulter les [contrats et les versions de sauvegarde](docs/architecture.md). Utiliser la [liste de validation](docs/checklist-validation.md) à chaque livraison. Pour préparer un cours, consulter les [documents pédagogiques](#documents-pédagogiques-dun-jeu).
+**Pour créer un jeu avec une IA**, ouvrir le [message de démarrage ou de reprise](docs/prompt-nouveau-jeu.md). L’[entretien de conception](docs/protocole-conception-ia.md) guide les choix pédagogiques et les premiers essais. Pour préparer un cours, consulter les [documents pédagogiques](#documents-pédagogiques-dun-jeu).
+
+**Pour réaliser le jeu**, suivre la [méthode en huit phases](docs/methode-creation.md), consulter les [contrats et les versions de sauvegarde](docs/architecture.md) puis appliquer la [liste de validation](docs/checklist-validation.md).
 
 **Pour essayer la méthode**, lancer `npm run exemple` depuis `game/` puis ouvrir [La balance en local](http://127.0.0.1:3220/algebre/). Ce [prototype d’algèbre](exemples/algebre/README.md) contient une question, un [cahier des charges rempli](exemples/algebre/conception/cahier-des-charges.md), une fiche TeX, un dessin SVG, la reprise sans compte et une séance enseignant. Il reste hors du catalogue public.
+
+## Concevoir un jeu avec une IA
+
+On peut partir d’une phrase comme « Je souhaite créer un jeu sur les probabilités conditionnelles ». L’IA commence par identifier le public, la compétence visée et la manière de l’observer. Elle pose quelques questions à la fois et propose des pistes argumentées si un choix reste ouvert.
+
+| Pour… | Utiliser… |
+|---|---|
+| Indiquer à un agent du dépôt comment démarrer | Les [consignes pour les agents](AGENTS.md) |
+| Commencer ou reprendre dans une conversation | Les [deux messages prêts à copier](docs/prompt-nouveau-jeu.md) |
+| Conduire l’entretien, choisir les questions et faire valider les décisions | Le [protocole de conception assistée par IA](docs/protocole-conception-ia.md) |
+| Décrire le jeu retenu | Le [modèle de cahier des charges](docs/cahier-des-charges-modele.md) |
+| Conserver les arbitrages et la prochaine action | Le [modèle de journal de conception](docs/decisions-conception-modele.md) |
+
+**Premier échange.** Depuis le dossier des jeux, un agent qui charge les consignes locales dispose du parcours à suivre. Depuis la racine du dépôt ou avec un autre outil, demander explicitement la lecture de `game/AGENTS.md`. Sans accès au dépôt, joindre les documents indiqués dans le message de démarrage.
+
+**Au fil des échanges.** Dans le dossier du jeu, conserver les règles actuelles dans `conception/cahier-des-charges.md` et les arbitrages dans `conception/decisions.md`. Le concepteur peut déléguer des choix. L’IA distingue ce qui est validé, provisoire ou encore ouvert. À la reprise, elle relit les documents et vérifie l’état des travaux avant de poser une nouvelle question.
+
+### De l’entretien à la réalisation
+
+Les huit phases de l’entretien suivent les décisions du concepteur. Les huit phases de la méthode technique suivent l’ordre de construction. Par exemple, on discute du rendu et de la reprise avant de coder le premier écran. On peut alors vérifier le correcteur indépendamment de la scène.
+
+| Entretien avec le concepteur | Résultat attendu | Phases de la [méthode technique](docs/methode-creation.md) |
+|---|---|---|
+| 1. Cadrage pédagogique | Compétence, preuve et contexte de classe | 1. Apprentissage |
+| 2. Conception du jeu | Décision du joueur et conséquences | 2. Actions du joueur |
+| 3. Conception mathématique | Exercice TeX, corrigé et critères | 3 et 4. Référence et activité |
+| 4. Règles et progression | Scénario, aides et exemples de scores | 2 et 5. Règles et partie jouable |
+| 5. Direction artistique et interactions | Maquette et geste accessible | 6. Représentation |
+| 6. Séances et espace enseignant | Droits, suivi et reprise sans compte | 7. Reprise et classe |
+| 7. Prototype fonctionnel | Une situation complète à faire essayer | 4 à 7. Première réalisation |
+| 8. Réalisation, vérifications et livraison | Extension validée, contrôles et limites | 8. Qualification de la version |
+
+Aux [points de validation](docs/protocole-conception-ia.md#points-de-validation), le concepteur vérifie les choix qui engagent la suite. L’essai du prototype précède l’extension aux autres situations. La publication demande une instruction explicite.
 
 ## Trouver une ressource
 
