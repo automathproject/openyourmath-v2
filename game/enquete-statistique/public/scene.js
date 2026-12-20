@@ -6,7 +6,7 @@ import { lighting } from "./game/scenes/environment.js";
 
 /** @param {import("./engine/contracts.js").Scene} definition */
 export function mount(host, definition, view, sound, interactions) {
-  const pose = view.portrait ? definition.portraitCamera : definition.camera;
+  const pose = view.camera ?? (view.portrait ? definition.portraitCamera : definition.camera);
   // Un clic sur la colonelle lui fait tendre le dossier, en plus de l'inspection habituelle.
   let gesture = () => {};
   const picking = interactions && {
@@ -19,6 +19,7 @@ export function mount(host, definition, view, sound, interactions) {
   return render3d(host, pose, build, picking);
 
   function build(context) {
+    if (view.move) context.clock.push(view.move);
     const shapes = primitives(context);
     const graphics = { ...shapes, ...props(shapes) };
     const characterSet = characters(

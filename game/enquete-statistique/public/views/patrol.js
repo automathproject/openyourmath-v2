@@ -1,0 +1,210 @@
+import { movement, pad } from "./movement.js";
+import { posts, walk, approach, accessible, start } from "../game/patrol.js";
+import { createSceneManager } from "../engine/scenes/manager.js";
+import { screenButton } from "../components/immersive.js";
+
+export function patrolView(data) {
+  return `<section class="patrol" aria-label="Patrouille dans la base">
+    <div class="field" tabindex="0" aria-label="Déplacement à la première personne">
+      <div class="terrain">Chargement de la base…</div>
+      <div class="objective"><strong></strong><em class="name"></em><span></span></div>
+      <div class="reticle" aria-hidden="true"></div>
+      ${screenButton()}
+      ${pad}
+      <button class="primary collect" hidden><kbd aria-hidden="true">E</kbd><span class="label"><span class="act"></span><span class="item"></span></span></button>
+    </div>
+    <div class="patrolBar"><span role="status"></span><button class="switchView small">Mode 2D</button></div>
+    <small class="keys">ZQSD ou flèches pour marcher et tourner · Glisser pour regarder · E pour interagir</small>
+    <div class="directions">${posts.map(({ id, name }) => `<button data-post="${id}" ${accessible(data, id) ? "" : "disabled"}>0${id} · ${name} ${data.cases[id - 1]?.result ? "✓" : accessible(data, id) ? "" : "· Fermé"}</button>`).join("")}</div>
+  </section>`;
+}
+export function patrol() {
+  let p = start(),
+    target,
+    flat = false;
+  const scene = createSceneManager(() => true);
+  let stop = () => {};
+  function close() {
+    scene.close();
+    stop();
+    stop = () => {};
+  }
+  function reset() {
+    close();
+    p = start();
+    target = null;
+    flat = false;
+  }
+  function mount(root, data, dialog) {
+    const find = (s) => root.querySelector(s),
+      field = find(".field"),
+      host = find(".terrain"),
+      action = find(".collect"),
+      act = find(".collect .act"),
+      item = find(".collect .item"),
+      status = find("[role=status]"),
+      toggle = find(".switchView"),
+      heading = find(".objective strong"),
+      name = find(".objective .name"),
+      hint = find(".objective span");
+    const controller = new AbortController();
+    const on = (el, event, fn) =>
+      el.addEventListener(event, fn, { signal: controller.signal });
+    stop = () => controller.abort();
+    const open = (post) => accessible(data, post.id);
+    const available = posts.filter(open);
+    const first =
+      available.find((s) => !data.cases[s.id - 1].result) || available[0];
+    if (!target || !open(target) || data.cases[target.id - 1].result)
+      target = first;
+    let destination, prev = performance.now(), guided = null, near, revealed = false;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Garder toute la scène à l'écran dès que le joueur s'y engage, pour que
+    // l'invite d'interaction ne tombe pas sous la ligne de flottaison.
+    function reveal() {
+      const { top, bottom } = field.getBoundingClientRect();
+      if (top >= 0 && bottom <= innerHeight) return;
+      field.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+    }
+    const { clear, key: k } = movement(root, host, p, dialog, controller.signal, {
+      enabled: () => !flat,
+      interact: () => { if (!action.hidden) action.click(); },
+      onTurn: () => { destination = null; },
+      onPress: () => { if (!revealed) { revealed = true; reveal(); } },
+    });
+    const text = (node, value) => {
+      if (node.textContent !== value) node.textContent = value;
+    };
+    function update() {
+      near = flat ? guided : posts.find((s) => approach(p, s).ready);
+      const focus =
+        near && !data.cases[near.id - 1]?.result ? near : target || near;
+      const allowed = near && open(near);
+      action.hidden = !allowed;
+      field.classList.toggle("ready", !!allowed);
+      if (allowed) {
+        action.dataset.act = "case:" + near.id;
+        // L'action et l'objet remis : une ligne au bureau, deux sur mobile.
+        text(act, data.cases[near.id - 1].result ? "Relire" : near.action);
+        text(item, near.item);
+      } else delete action.dataset.act;
+      text(
+        status,
+        allowed
+          ? ""
+          : near
+            ? data.solo
+              ? "Terminez le dossier précédent."
+              : "Dossier fermé par l’enseignant."
+            : flat
+              ? "Choisissez un lieu à rejoindre."
+              : destination
+                ? "En route. Tournez ou reculez pour reprendre la main."
+                : "Approchez-vous du détenteur du dossier.",
+      );
+      // Un badge numéroté suffit : l'enseigne du bâtiment et les boutons de
+      // lieu portent déjà le nom du poste, et le bandeau ne doit pas la masquer.
+      text(heading, focus ? "0" + focus.id : "PC");
+      text(name, focus ? focus.name : "Poste de commandement");
+      if (!focus) {
+        text(hint, "En attente d’une mission");
+        return;
+      }
+      const { distance, bearing } = approach(p, focus);
+      const direction =
+        Math.abs(bearing) < 0.25 ? "↑" : bearing > 0 ? "→" : "←";
+      text(
+        hint,
+        focus.goal +
+          (flat || near === focus
+            ? ""
+            : "  " + direction + " " + Math.ceil(distance) + " m"),
+      );
+    }
+    function tick() {
+      const now = performance.now(),
+        dt = (now - prev) / 1000;
+      prev = now;
+      if (dialog.open || document.hidden) {
+        clear();
+        return;
+      }
+      // Lire chaque touche une fois par image : un appui bref compte ainsi pour un pas.
+      const [up, down, left, right, q, d] = ["up", "down", "left", "right", "q", "d"].map(k);
+      const step = Math.min(dt, 0.08);
+      p.yaw += (right - left) * step * 1.95;
+      // Un bouton de lieu oriente le joueur en douceur puis le conduit au poste.
+      // Tourner, reculer, faire un pas de côté ou glisser rend la marche libre ;
+      // avancer garde le cap sur le poste.
+      if (left || right || q || d || down) destination = null;
+      if (destination) guide(step, dt);
+      else walk(p, up - down, d - q, dt);
+      update();
+    }
+    function guide(step, dt) {
+      const { bearing, ready } = approach(p, destination);
+      if (ready) {
+        destination = null;
+        return;
+      }
+      const turn = still
+        ? bearing
+        : Math.sign(bearing) * Math.min(Math.abs(bearing), step * 4);
+      p.yaw += turn;
+      p.pitch = still ? 0 : p.pitch * (1 - Math.min(1, step * 6));
+      // Marcher une fois à peu près face au poste ; s'arrêter si un mur bloque.
+      if (Math.abs(bearing - turn) > 0.35) return;
+      const { x, z } = p;
+      walk(p, 1, 0, dt);
+      if (x === p.x && z === p.z) destination = null;
+    }
+    function show() {
+      scene.close();
+      clear();
+      guided = null;
+      root.classList.toggle("guided", flat);
+      text(toggle, flat ? "Mode 3D" : "Mode 2D");
+      if (flat) {
+        host.replaceChildren();
+        host.style.backgroundImage = "url(base.webp)";
+      } else {
+        host.style.backgroundImage = "";
+        scene.open(
+          host,
+          async () => {
+            const { mountBase } = await import("../game/scenes/base.js");
+            return (el) =>
+              mountBase(el, p, tick, () => (near && open(near) ? near.id : 0));
+          },
+          () => {
+            flat = true;
+            show();
+            text(status, "3D indisponible. Choisissez un lieu en 2D.");
+          },
+        );
+      }
+      update();
+    }
+    for (const button of root.querySelectorAll("[data-post]")) {
+      on(button, "click", () => {
+        target = posts.find((s) => s.id === Number(button.dataset.post));
+        if (flat) {
+          guided = target;
+          host.style.backgroundImage = "url(d" + target.id + ".webp)";
+        } else {
+          destination = target;
+          field.focus({ preventScroll: true });
+          reveal();
+        }
+        update();
+      });
+    }
+    on(toggle, "click", () => {
+      flat = !flat;
+      show();
+    });
+    if (!window.WebGL2RenderingContext) flat = true;
+    show();
+  }
+  return { mount, close, reset, isFlat: () => flat };
+}

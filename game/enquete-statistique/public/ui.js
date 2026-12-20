@@ -1,3 +1,4 @@
+import { patrol } from "./views/patrol.js";
 import { esc } from "./forms.js";
 import { accessController } from "./controllers/access.js";
 import { teacherController } from "./controllers/teacher.js";
@@ -12,13 +13,16 @@ import { notifications } from "./components/notifications.js";
 import { modal } from "./components/modal.js";
 import { bindNavigation, display } from "./components/navigation.js";
 import { exploration } from "./views/exploration.js";
+import { immersive } from "./components/immersive.js";
 import { createSceneManager } from "./engine/scenes/manager.js";
 import { lobby } from "./views/lobby.js";
 import { examView } from "./views/exams.js";
-import { dossierView } from "./views/worksheet.js";
+import { dossierView, briefcaseView } from "./views/worksheet.js";
 import { lexicon } from "./lexicon.js";
 import * as audio from "./ambience.js";
 import { call, offline } from "./access.js";
+const tour = patrol();
+const immersion = immersive();
 const $ = (s) => document.querySelector(s);
 const root = $("#game");
 const prefix = "enquete.v1.";
@@ -97,15 +101,15 @@ const myGames = parties({
   toast,
 });
 const getData = () => data;
-const { visitView, notes, world, audioButton } = exploration({
+const stage = exploration({
   root,
-  dialog,
-  scenes,
   show,
   getData,
   token: () => auth.token,
   read: (k) => cache().read(k),
   save: (k, v, i) => (sync ? sync.discover(i, v) : cache().save(k, v)),
+  refresh: () => render(false),
+  briefcase: (i, shown) => briefcaseView(data, i, shown),
 });
 const { nav, home, hub, about, identity } = lobby({
   getData,
@@ -114,13 +118,13 @@ const { nav, home, hub, about, identity } = lobby({
   read: (k) => (sharedDevice ? null : read(k)),
   show,
   offline,
-  visitView,
+  hubView: stage.hubView,
   soundButton,
 });
 function help() {
   show(
     "Règles du jeu",
-    `<ol><li><b>Ouvrez un dossier.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Dans chaque lieu, cliquez sur les personnages et les objets. Ouvrez le carnet pour relire vos découvertes ou choisir l’exploration en 2D au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de risque indiqué dans le dossier : il varie d’un dossier et d’un élève à l’autre.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision ${data?.timing === "none" ? "l’emporte." : "puis le meilleur temps l’emportent."}</li></ol><p>Dans « Ma partie », conservez votre code personnel. Pour continuer ailleurs, ouvrez « Mes parties » et saisissez ce code. En classe, votre enseignant peut le renouveler. Sur un poste partagé, déconnectez-vous avant de partir.</p>`,
+    `<ol><li><b>Rejoignez le sergent, la caisse Dumont ou l’analyste. À proximité, utilisez E ou le bouton d’interaction.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Chaque dossier s’ouvre dans son décor. Cliquez sur les personnages et les objets. Le sergent et le caporal, le compteur de mesures ou la console vous remettent les relevés. « Tous les documents » les affiche directement. Le bureau de la colonelle est un onglet du décor. Ouvrez le carnet pour relire vos découvertes ou passez en 2D pour explorer au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de risque indiqué dans le dossier : il varie d’un dossier et d’un élève à l’autre.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision ${data?.timing === "none" ? "l’emporte." : "puis le meilleur temps l’emportent."}</li></ol><p>Dans « Ma partie », conservez votre code personnel. Pour continuer ailleurs, ouvrez « Mes parties » et saisissez ce code. En classe, votre enseignant peut le renouveler. Sur un poste partagé, déconnectez-vous avant de partir.</p>`,
   );
 }
 function lex() {
@@ -141,7 +145,13 @@ const { openExam, fillExam, reviewExam } = examView({
   effectsEnabled: () => effects,
 });
 const dossier = () =>
-  dossierView(data, current, { hub, identity, visitView, soundButton });
+  dossierView(data, current, {
+    hub,
+    identity,
+    stageView: stage.stageView,
+    documents: stage.documents,
+    soundButton,
+  });
 const state = () => ({ auth, data, current, effects });
 function navigate(next, index = current) {
   page = next;
@@ -212,7 +222,15 @@ function confirmAction(label, detail, act) {
   );
 }
 function render(top = true) {
+  tour.close();
+  stage.keep(main);
   display(main, page, { home, hub, dossier, teacher, ranking }, nav, top);
+  stage.mount(main);
+  const base = main.querySelector(".patrol");
+  if (base) tour.mount(base, data, dialog);
+  // Le mode immersif ne vaut que pour une scène : le quitter ailleurs.
+  if (immersion.active() && !main.querySelector(".stage, .patrol")) immersion.exit();
+  immersion.sync();
   if (page === "dossier") player.hydrate();
   if (auth && !offline && !auth.teacher) games.remember(auth, data);
   if (auth)
@@ -245,6 +263,8 @@ async function enter(q, restore, temporary = false) {
     ...(temporary || q.temporary ? { temporary: true } : {}),
     name: result.me?.name,
   };
+  tour.reset();
+  stage.reset();
   data = result;
   signalTime(document.hidden);
   sync =
@@ -262,8 +282,9 @@ async function enter(q, restore, temporary = false) {
   if (offline) save("solo", auth);
   else if (data.teacher) games.remember(auth, data);
   dialog.close();
-  page =
-    restore?.page || (data.teacher ? "teacher" : data.solo ? "dossier" : "hub");
+  const resumeSheet =
+    data.solo && q.action !== "solo" && data.cases[data.current - 1]?.method?.solved;
+  page = restore?.page || (data.teacher ? "teacher" : resumeSheet ? "dossier" : "hub");
   current = restore?.current || data.current;
   if (page === "dossier" && !data.cases[current - 1]) page = "hub";
   render();
@@ -295,15 +316,22 @@ async function handle(act) {
   if (a === "nextQuestion") return fillExam(i);
   if (a === "review") return reviewExam(i);
   if ((a === "case" || a === "hub") && dialog.open) dialog.close();
-  if (a === "notes") return notes(i);
-  if (a === "world" || a === "flat") {
-    if (effects) audio.stop();
-    return world(i, a === "flat");
+  if (a === "immersive") return immersion.toggle();
+  if (a === "verdict") {
+    immersion.exit();
+    main.querySelector("#verdict")?.scrollIntoView({ block: "start" });
+    return;
+  }
+  if (["notes", "place", "world", "flat", "patrol", "docs", "showDocs", "briefcase", "caseAll"].includes(a)) {
+    if (!["notes", "showDocs", "docs", "briefcase", "caseAll"].includes(a) && effects) audio.stop();
+    stage.act(a, i, page === "dossier" ? current : 0);
+    return;
   }
   if (a === "audio") {
-    await audio.toggle(dialog.dataset.ambience);
+    await audio.toggle(dialog.dataset.ambience ?? stage.sound());
     if (!audio.enabled()) audio.speak();
-    $("#audio").innerHTML = audioButton();
+    for (const el of root.querySelectorAll("#audio"))
+      el.innerHTML = stage.audioButton();
     audio.cue("ring");
     return;
   }

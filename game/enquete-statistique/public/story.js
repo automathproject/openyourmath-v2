@@ -23,8 +23,12 @@ export function mission(i, record) {
   return `Le contrat fixe à ${record.params.limit} cm l’écart moyen maximal au centre à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?`;
 }
 
-export const cluesToFind = {
-  1: " Explorez la cour pour retrouver la fiche de service et vérifier les témoignages.",
-};
+// Où trouver les relevés dans le décor du dossier.
+export const whereDocuments = [
+  "",
+  "Le sergent détient le registre par compagnie et le caporal le registre par créneau. Explorez aussi la cour pour retrouver la fiche de service et vérifier les témoignages.",
+  "Le compteur de mesures, au stand, donne accès aux relevés du lot.",
+  "La console de la station affiche le journal des alertes.",
+];
 
 export const ids = title.slice(1).map((_, index) => index + 1);

@@ -2,70 +2,87 @@ import { render2d } from "../engine/rendering/renderer2d.js";
 import { places, loadPlace } from "../game/places.js";
 import { notebook } from "../components/notebook.js";
 import { inspection } from "../engine/interactions/inspection.js";
-import { hintFor, clueText } from "../clues.js";
+import { createSceneManager } from "../engine/scenes/manager.js";
+import { hintFor, clueText, holders } from "../clues.js";
 import * as audio from "../ambience.js";
 import icons from "../icons.js";
 import { b } from "../components/controls.js";
 import { dialogue } from "../components/dialogues.js";
+import { esc } from "../forms.js";
+import { screenButton } from "../components/immersive.js";
 
-export function exploration({
-  root,
-  dialog,
-  scenes,
-  show,
-  getData,
-  token,
-  read,
-  save,
-}) {
-  const $ = (selector) => dialog.querySelector(selector);
-  const bookFor = (i) =>
-    notebook(token() + ".clues." + i, places[i].entries, {
+// Le décor est le lieu principal de l’enquête. Il s’affiche dans la page du
+// dossier (lieu du dossier et bureau de la colonelle) et dans la base (bureau),
+// sans fenêtre séparée. Il survit aux rendus de la page tant que le lieu et le
+// mode ne changent pas. Les relevés détenus par un témoin ou un objet
+// s’ajoutent aux documents du dossier ; les pistes restent facultatives.
+export function exploration({ root, show, getData, token, read, save, refresh, briefcase }) {
+  const scenes = createSceneManager(() => true);
+  const chosen = new Map();
+  let flat = !window.WebGL2RenderingContext,
+    hubPlace = "patrol",
+    stage = null,
+    kept = null,
+    // Dossier dont le porte-documents est ouvert, et relevé tout juste remis.
+    caseOwner = null,
+    pulse = false;
+  const prompt =
+    "Interrogez les personnages et examinez les objets en cliquant dessus.";
+  const bookFor = (p) =>
+    notebook(token() + ".clues." + p, places[p].entries, {
       read,
-      save: (key, ids) => save(key, ids, i),
+      save: (key, ids) => save(key, ids, p),
     });
-  const notebookButton = (i) =>
+  const placeOf = (owner) => chosen.get(owner) ?? owner;
+  const record = (p) => (p ? getData().cases[p - 1] : null);
+  const viewOf = (p) => places[p].view?.(getData(), record(p)) ?? {};
+  // La clé change avec le lieu, le mode ou ce que le décor montre (mesures
+  // achetées, verdicts rendus) : le décor est alors remonté.
+  function keyOf(owner) {
+    const p = placeOf(owner);
+    let hash = 0;
+    for (const ch of JSON.stringify(viewOf(p)))
+      hash = (hash * 31 + ch.charCodeAt(0)) | 0;
+    return [owner, p, flat ? "2d" : "3d", (hash >>> 0).toString(36)].join(":");
+  }
+
+  // Relevés ouverts : un ensemble d’index de tableaux de la fiche, par dossier.
+  const docsKey = (i) => "enquete.v1.docs." + token() + "." + i;
+  function openedTables(i) {
+    try {
+      return JSON.parse(sessionStorage.getItem(docsKey(i)) || "[]");
+    } catch {
+      return [];
+    }
+  }
+  function openTables(i, tables) {
+    const found = openedTables(i);
+    const fresh = tables.filter((j) => !found.includes(j));
+    if (fresh.length)
+      sessionStorage.setItem(docsKey(i), JSON.stringify([...found, ...fresh]));
+    return fresh.length > 0;
+  }
+  function documents(i) {
+    const data = getData(),
+      c = data.cases[i - 1],
+      all = c.sheet.tables.map((_, j) => j);
+    if (c.result || data.status === "closed") return all;
+    return all.filter((j) => openedTables(i).includes(j));
+  }
+  function showAll(i) {
+    openTables(
+      i,
+      getData().cases[i - 1].sheet.tables.map((_, j) => j),
+    );
+  }
+
+  const notebookButton = (p) =>
     b(
-      "notes:" + i,
-      'Carnet <span data-count="' +
-        i +
-        '">' +
-        bookFor(i).progress() +
-        "</span>",
+      "notes:" + p,
+      'Carnet <span data-count="' + p + '">' + bookFor(p).progress() + "</span>",
       "BookOpen",
       "small",
     );
-  const visitView = (i) =>
-    b("world:" + i, "Explorer en 3D", "Eye", "small") + notebookButton(i);
-  function line(i, id) {
-    const clue = places[i].entries[id];
-    const record = getData().cases[i - 1];
-    return dialogue(
-      clue,
-      clueText(clue, record),
-      clue.topic && record ? hintFor(clue, record) : "",
-    );
-  }
-  function notes(i) {
-    const ids = bookFor(i).ids();
-    show(
-      "Carnet · " + places[i].title,
-      '<div class="kicker">Indices relevés · ' +
-        bookFor(i).progress() +
-        "</div>" +
-        (ids.length
-          ? ids
-              .map((id) => '<div class="entry">' + line(i, id) + "</div>")
-              .join("")
-          : "<p>Aucun indice pour le moment. Explorez les lieux pour interroger les témoins et examiner les objets.</p>") +
-        '<div class="actions compact">' +
-        b("world:" + i, "Explorer en 3D", "Eye", "primary") +
-        b("flat:" + i, "Explorer en 2D", "ListChecks") +
-        b("dismiss", "Retour", "FolderOpen") +
-        "</div>",
-      true,
-    );
-  }
   const audioButton = () =>
     b(
       "audio",
@@ -73,30 +90,157 @@ export function exploration({
       audio.enabled() ? "Volume2" : "VolumeX",
       "small",
     );
-  async function world(i, flat = false) {
-    const data = getData();
-    const c = i ? data.cases[i - 1] : null;
-    const prompt =
-      "Interrogez les personnages et examinez les objets en cliquant dessus.";
+  function line(p, id) {
+    const clue = places[p].entries[id];
+    const r = record(p);
+    return dialogue(
+      clue,
+      clueText(clue, r),
+      clue.topic && r ? hintFor(clue, r) : "",
+    );
+  }
+  function notes(p) {
+    const ids = bookFor(p).ids();
     show(
-      places[i].title,
-      `<div class="vista" style="--still:url(${places[i].still})"><span>Chargement du décor…</span></div>
-    <div class="discovery" role="status"><div class="kicker">Recherche d’indices</div><div class="witness">${prompt}</div></div>
-    <div class="actions compact">${notebookButton(i)}<span id="mode">${b("flat:" + i, "Explorer en 2D", "ListChecks")}</span><span id="audio">${audioButton()}</span>${b("dismiss", "Retour", "FolderOpen", "primary")}</div>`,
+      "Carnet · " + places[p].title,
+      '<div class="kicker">Indices relevés · ' +
+        bookFor(p).progress() +
+        "</div>" +
+        (ids.length
+          ? ids
+              .map((id) => '<div class="entry">' + line(p, id) + "</div>")
+              .join("")
+          : "<p>Aucun indice pour le moment. Explorez les lieux pour interroger les témoins et examiner les objets.</p>") +
+        '<div class="actions compact">' +
+        b("dismiss", "Retour au décor", "Eye", "primary") +
+        "</div>",
       true,
     );
-    dialog.classList.add("theater");
-    dialog.dataset.ambience = places[i].sound;
-    const host = $(".vista");
-    const book = bookFor(i);
-    const status = $(".discovery .kicker");
-    const message = $(".witness");
+  }
+
+  // Onglets du lieu : le dossier et le bureau, ou la patrouille et le bureau dans la base.
+  // L'onglet de la base ne reprend pas « Cour de la base », nom du poste 01.
+  function tabs(owner) {
+    const tab = (act, label, icon, on) =>
+      b(act, label, icon, "small" + (on ? " on" : ""), 'aria-pressed="' + on + '"');
+    const current = owner ? placeOf(owner) : hubPlace === "office" ? 0 : null;
+    return (
+      '<div class="actions compact places" aria-label="Lieux">' +
+      (owner
+        ? tab("place:" + owner, places[owner].title, "Eye", current === owner)
+        : tab("patrol", "Patrouille", "Crosshair", current === null)) +
+      tab("place:0", places[0].title, "House", current === 0) +
+      "</div>"
+    );
+  }
+  function stageView(owner) {
+    const p = placeOf(owner);
+    const holder = owner ? holders[owner] : {};
+    return `<section class="stage" data-stage="${keyOf(owner)}" aria-label="${esc(places[p].title)}">
+    ${tabs(owner)}
+    <div class="scene">
+    <div class="vista" style="--still:url(${places[p].still})"><span>Chargement du décor…</span></div>
+    <div class="hud">${owner ? `<button type="button" class="case-button" data-act="briefcase:${owner}" aria-expanded="false">${icons.Briefcase}<span>Porte-documents</span><b data-docs></b></button>` : ""}${screenButton()}</div>
+    ${owner ? '<aside class="briefcase" aria-label="Porte-documents" hidden></aside>' : ""}
+    </div>
+    <div class="discovery" role="status"><div class="kicker">Recherche d’indices · ${esc(places[p].title)}</div><div class="witness">${prompt}</div></div>
+    <div class="actions compact stage-actions">${notebookButton(p)}<span class="mode">${flat ? b("world:" + p, "Explorer en 3D", "Eye", "small") : b("flat:" + p, "Explorer en 2D", "ListChecks", "small")}</span><span id="audio">${audioButton()}</span>${owner && Object.keys(holder).length ? b("docs:" + owner, "Tous les documents", "FolderOpen", "small") : ""}${owner ? b("hub", "Base", "House", "small only-immersive") + b("verdict:" + owner, "Fiche de verdict", "Gavel", "small only-immersive") : ""}</div>
+  </section>`;
+  }
+  function hubView(waiting, patrolHtml) {
+    return hubPlace === "office"
+      ? stageView(0)
+      : tabs(0) + (waiting ? "" : patrolHtml);
+  }
+
+  // Avant le rendu : garder le décor actif pour le replacer s’il n’a pas changé.
+  function keep(main) {
+    kept = stage && main.contains(stage.element) ? stage : null;
+  }
+  // Après le rendu : replacer le décor gardé ou monter le nouveau.
+  function mount(main) {
+    const section = main.querySelector(".stage");
+    if (!section) return close();
+    const owner = Number(section.dataset.stage.split(":")[0]);
+    if (kept && kept.key === section.dataset.stage && kept.ready) {
+      section.replaceWith(kept.element);
+      // Les onglets suivent l’état courant (par exemple après un verdict).
+      stage = kept;
+      kept = null;
+      return fill();
+    }
+    kept = null;
+    open(section, owner);
+  }
+  // Porte-documents : compteur, état du bouton et feuilles, à jour après
+  // chaque rendu de la page (relevé remis, mesures achetées, verdict).
+  let papers = "";
+  function fill() {
+    const section = stage?.element;
+    const panel = section?.querySelector(".briefcase");
+    if (!panel) return;
+    const owner = Number(section.dataset.stage.split(":")[0]);
+    const button = section.querySelector(".case-button");
+    const shown = documents(owner);
+    button.querySelector("[data-docs]").textContent =
+      shown.length + "/" + getData().cases[owner - 1].sheet.tables.length;
+    const on = caseOwner === owner;
+    button.setAttribute("aria-expanded", String(on));
+    button.classList.toggle("on", on);
+    if (pulse) {
+      pulse = false;
+      button.classList.remove("pulse");
+      void button.offsetWidth;
+      button.classList.add("pulse");
+    }
+    panel.hidden = !on;
+    if (!on) return;
+    // Ne remplacer les feuilles que si elles changent, pour garder le défilement.
+    const html =
+      '<header><div><div class="kicker">Dossier 0' + owner + "</div><h2 tabindex=\"-1\">Porte-documents</h2></div>" +
+      b("briefcase:" + owner, "Fermer", "X", "small") +
+      "</header>" +
+      briefcase(owner, shown);
+    if (html !== papers || !panel.firstChild) panel.innerHTML = papers = html;
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || caseOwner === null || document.querySelector("dialog[open]")) return;
+    caseOwner = null;
+    fill();
+  });
+  function close() {
+    kept = null;
+    stage = null;
+    if (scenes.close()) audio.stop();
+  }
+  // Remplace le décor courant (changement de lieu ou de mode) sans rendre la page.
+  function replace(owner) {
+    const section = root.querySelector(".stage");
+    if (!section) return;
+    const fresh = document.createElement("div");
+    fresh.innerHTML = stageView(owner);
+    const next = fresh.firstElementChild;
+    section.replaceWith(next);
+    open(next, owner);
+  }
+  function open(section, owner) {
+    const p = placeOf(owner);
+    const $ = (s) => section.querySelector(s);
+    const host = $(".vista"),
+      status = $(".discovery .kicker"),
+      message = $(".witness");
+    const current = { key: section.dataset.stage, element: section, ready: false, sound: places[p].sound };
+    stage = current;
+    if (caseOwner !== owner) caseOwner = null;
+    papers = "";
+    fill();
+    const book = bookFor(p);
     const { describe, inspect } = inspection(
-      places[i].entries,
+      places[p].entries,
       book,
       (id, clue, { fresh, complete }) => {
         if (fresh) {
-          for (const count of root.querySelectorAll('[data-count="' + i + '"]'))
+          for (const count of root.querySelectorAll('[data-count="' + p + '"]'))
             count.textContent = book.progress();
           audio.cue("mark");
         }
@@ -105,10 +249,20 @@ export function exploration({
           : complete
             ? "Dernier indice · Lieu exploré"
             : "Indice ajouté au carnet";
-        message.innerHTML = line(i, id);
-        audio.speak(
-          clue.person ? clueText(clue, getData().cases[i - 1]) : null,
-        );
+        message.innerHTML = line(p, id);
+        const held = owner && p === owner ? holders[p][id] : null;
+        if (held) {
+          const added = openTables(owner, held.tables);
+          message.insertAdjacentHTML(
+            "beforeend",
+            `<p class="handover">${icons.Briefcase}<span>${esc(held.label)} · ${added ? "rangé dans le porte-documents" : "déjà dans le porte-documents"}</span>${b("showDocs", "Consulter", "", "small")}</p>`,
+          );
+          if (added) {
+            pulse = true;
+            refresh();
+          }
+        }
+        audio.speak(clue.person ? clueText(clue, record(p)) : null);
       },
       () => {
         status.textContent = "Rien à signaler ici";
@@ -119,24 +273,97 @@ export function exploration({
     function showFlat(fallback = false) {
       render2d(
         host,
-        places[i].entries,
+        places[p].entries,
         { describe, inspect },
         (clue) => icons[clue.person ? "UserRound" : "Eye"],
       );
-      $(".witness").textContent =
+      current.ready = true;
+      message.textContent =
         (fallback ? "3D indisponible. " : "") +
         "Choisissez une personne à interroger ou un objet à examiner.";
-      $("#mode").innerHTML = fallback
-        ? ""
-        : b("world:" + i, "Explorer en 3D", "Eye");
+      if (fallback) $(".mode").innerHTML = "";
     }
-    if (flat) return showFlat();
-    const view = places[i].view?.(data, c) ?? {};
-    await scenes.open(
+    if (flat) {
+      scenes.close();
+      return showFlat();
+    }
+    const view = viewOf(p);
+    scenes.open(
       host,
-      () => loadPlace(places[i], view, audio.cue, { describe, inspect }),
+      async () => {
+        const mountScene = await loadPlace(places[p], view, audio.cue, {
+          describe,
+          inspect,
+        });
+        return (el) => {
+          current.ready = true;
+          return mountScene(el);
+        };
+      },
       () => showFlat(true),
     );
   }
-  return { visitView, notes, world, audioButton };
+
+  // Actions du décor. Retourne true si l’action a été traitée.
+  function act(a, i, owner) {
+    if (a === "notes") return notes(i), true;
+    if (a === "place" || a === "world" || a === "flat") {
+      if (a !== "place") flat = a === "flat";
+      if (owner === 0 && i === 0 && hubPlace !== "office") {
+        hubPlace = "office";
+        refresh();
+        return true;
+      }
+      chosen.set(owner, i);
+      replace(owner);
+      return true;
+    }
+    if (a === "patrol") {
+      hubPlace = "patrol";
+      refresh();
+      return true;
+    }
+    if (a === "docs") {
+      showAll(i);
+      // En plein écran, les documents s’ouvrent dans le porte-documents.
+      if (document.body.classList.contains("immersive")) caseOwner = i;
+      refresh();
+      if (caseOwner !== i)
+        root.querySelector("#documents")?.scrollIntoView({ block: "start" });
+      return true;
+    }
+    if (a === "showDocs" || a === "briefcase") {
+      const target = a === "briefcase" ? i : owner;
+      caseOwner = a === "briefcase" && caseOwner === target ? null : target;
+      fill();
+      if (caseOwner !== null)
+        stage?.element.querySelector(".briefcase h2")?.focus?.();
+      return true;
+    }
+    if (a === "caseAll") {
+      showAll(i);
+      caseOwner = i;
+      refresh();
+      return true;
+    }
+    return false;
+  }
+  function reset() {
+    caseOwner = null;
+    chosen.clear();
+    hubPlace = "patrol";
+    close();
+  }
+  return {
+    stageView,
+    hubView,
+    documents,
+    keep,
+    mount,
+    close,
+    act,
+    reset,
+    audioButton,
+    sound: () => stage?.sound,
+  };
 }

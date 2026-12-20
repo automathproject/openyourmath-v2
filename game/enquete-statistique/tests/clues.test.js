@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { clues, hintFor } from "../public/clues.js";
+import { clues, hintFor, holders } from "../public/clues.js";
 import { identify } from "../engine/method.js";
 import { cases } from "../engine/cases/index.js";
 
@@ -90,5 +90,21 @@ test("Les pistes reprennent le seuil tiré pour le dossier", () => {
     );
     const d3 = cases[3].generate({ seed: "seuil/3", alpha });
     assert(hintFor(clues[3].analyst, view(3, d3)).includes("à " + decimal + "."));
+  }
+});
+
+test("Les relevés du dossier sont remis par des témoins ou objets existants", () => {
+  const expected = [[], ["sergeant", "corporal"], ["display"], ["screen"]];
+  assert.deepEqual(holders.map((h) => Object.keys(h)), expected);
+  for (const i of [1, 2, 3]) {
+    const data = cases[i].generate({ seed: "scenario/" + i });
+    const tables = cases[i].describe(data, 20).sheet.tables;
+    const given = Object.entries(holders[i]).flatMap(([id, held]) => {
+      assert(Object.hasOwn(clues[i], id), id);
+      assert(held.label && /^(le|la|l’) /.test(held.by), id);
+      return held.tables;
+    });
+    // Chaque tableau de la fiche est remis par un détenteur, une seule fois.
+    assert.deepEqual(given.sort(), tables.map((_, j) => j));
   }
 });

@@ -88,52 +88,58 @@ try {
   await wait('[data-act="solo"]');
   await capture("accueil", "main");
   await click("solo");
-  await wait('[data-act="world:1"]');
-  await click("hub");
+  await wait(".terrain[data-triangles] canvas");
+  await capture("base", ".field");
+  await page.locator(".switchView").evaluate((el) => el.click());
   for (const [i, targets] of spots.entries()) {
     if (i) {
+      await page.locator('[data-post="' + i + '"]').evaluate((el) => el.click());
       await click("case:" + i);
-      await wait('[data-act="world:' + i + '"]');
-    }
-    await click("world:" + i);
-    await wait(".vista[data-triangles] canvas");
-    await capture("scene-" + i, ".vista");
+    } else await click("place:0");
+    await wait(".stage .vista[data-triangles] canvas");
+    await capture("scene-" + i, ".stage .vista");
     const names = await page.evaluate((points) => {
-      const canvas = document.querySelector(".vista canvas");
+      const canvas = document.querySelector(".stage .vista canvas");
       const rect = canvas.getBoundingClientRect();
+      // Les positions sont relevées sur une vue de 978 pixels de large.
+      const scale = rect.width / 978;
       return points.map(([x, y]) => {
         canvas.dispatchEvent(
           new PointerEvent("click", {
-            clientX: rect.left + x,
-            clientY: rect.top + y,
+            clientX: rect.left + x * scale,
+            clientY: rect.top + y * scale,
             pointerType: "mouse",
           }),
         );
-        return document.querySelector(".witness b")?.textContent;
+        return document.querySelector(".stage .witness b")?.textContent;
       });
     }, targets);
     assert.deepEqual(
       names,
       targets.map((p) => p[2]),
     );
+    if (i) await capture("documents-" + i, "#documents");
     await click("flat:" + i);
-    await wait(".vista.flat");
-    await capture("liste-" + i, ".vista");
+    await wait(".stage .vista.flat");
+    await capture("liste-" + i, ".stage .vista");
     const labels = await page
-      .locator(".vista.flat button")
+      .locator(".stage .vista.flat button")
       .evaluateAll((buttons) =>
         buttons.map((btn) => {
           btn.click();
-          return document.querySelector(".witness b")?.textContent;
+          return document.querySelector(".stage .witness b")?.textContent;
         }),
       );
     assert.deepEqual(labels.sort(), names.sort());
     await page
-      .locator('dialog [data-act="notes:' + i + '"]')
+      .locator('.stage [data-act="notes:' + i + '"]')
       .evaluate((el) => el.click());
+    await page.locator("#modal-title", { hasText: "Carnet" }).waitFor();
     assert.equal(await page.locator(".entry").count(), targets.length);
     await capture("carnet-" + i, "dialog");
     await click("dismiss");
+    await click("world:" + i);
+    await wait(".stage .vista[data-triangles] canvas");
     if (i === 2)
       for (const n of [30, 40]) {
         await click("buy");
@@ -141,12 +147,12 @@ try {
           .locator(".sample")
           .getByText(n + " mesures sur 40")
           .waitFor();
-        await click("world:2");
-        await wait(".vista[data-triangles] canvas");
-        await capture("mesures-" + n, ".vista");
-        await click("dismiss");
+        // Le décor est remonté pour afficher les nouvelles mesures.
+        await wait(".stage .vista[data-triangles] canvas");
+        await capture("mesures-" + n, ".stage .vista");
       }
     if (i) await click("hub");
+    else await click("patrol");
   }
   const { numbers, choices } = cases[1].solve(player.cases[1].data);
   const credentials = { token: response.token, i: 1 };
@@ -160,6 +166,7 @@ try {
     action: "verdict",
     answers: { ...numbers, ...choices },
   });
+  await page.locator('[data-post="1"]').evaluate((el) => el.click());
   await click("case:1");
   await wait('[data-act="exam:1"]');
   await click("exam:1");

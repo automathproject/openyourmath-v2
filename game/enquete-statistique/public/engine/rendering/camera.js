@@ -1,9 +1,16 @@
 import * as T from "../../three.module.min.js";
 
+// Angle vertical qui donne l'angle horizontal voulu ([degrés, min, max]), borné
+// pour ne pas écraser la vue d'une scène très large ni l'étirer en portrait.
+export function verticalFov([angle, min, max], aspect) {
+  const half = (angle * Math.PI) / 360;
+  const v = (360 / Math.PI) * Math.atan(Math.tan(half) / aspect);
+  return Math.min(max, Math.max(min, v));
+}
 export function createCamera(
   host,
   renderer,
-  { position, lookAt, panWidth, fov },
+  { position, lookAt, panWidth, fov, hfov },
   reduce,
 ) {
   const camera = new T.PerspectiveCamera(36, 2, 0.1, 140);
@@ -14,7 +21,9 @@ export function createCamera(
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = fov ?? 36 * Math.max(1, 1.75 / camera.aspect);
+    camera.fov = hfov
+      ? verticalFov(hfov, camera.aspect)
+      : (fov ?? 36 * Math.max(1, 1.75 / camera.aspect));
     camera.updateProjectionMatrix();
   };
   const observer = new ResizeObserver(resize);

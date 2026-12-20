@@ -52,7 +52,7 @@ try {
   await student.fill("[data-form=join] [name=code]", code);
   await student.fill("[data-form=join] [name=name]", "Élève témoin");
   await student.click("[data-form=join] button[type=submit]");
-  await student.waitForSelector('[data-act="case:3"]');
+  await student.waitForSelector('[data-post="3"]:enabled');
   const state = async () =>
     (
       await teacher.request.post(url + "api", {
@@ -60,8 +60,14 @@ try {
       })
     ).json();
   for (const i of [3, 2, 1]) {
+    // Le rechargement du troisième dossier réinitialise la vue de la base.
+    await student.waitForSelector(".patrol");
+    if (!(await student.locator(".guided").count())) await student.click(".switchView");
+    await student.click('[data-post="' + i + '"]');
     await act(student, "case:" + i);
     if (i === 2) {
+      // Les mesures et leur achat s’affichent avec les documents du dossier.
+      await act(student, "docs:2");
       await act(student, "buy");
       await student.getByText("30 mesures sur 40").waitFor();
     }
@@ -124,6 +130,9 @@ try {
   solo.on("pageerror", (e) => errors.push(e.message));
   await solo.goto(url);
   await act(solo, "solo");
+  await solo.click(".switchView");
+  await solo.click('[data-post="1"]');
+  await act(solo, "case:1");
   await solo.fill("[name=method]", "khi deux indépendance");
   await solo.click("[data-form=method] button[type=submit]");
   await solo.fill("[name=x]", "7,23");

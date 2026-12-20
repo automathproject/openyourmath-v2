@@ -108,6 +108,6 @@ export function examView({ dialog, show, scenes, getData, effectsEnabled }) {
 export function nextCase(data, i) {
   const next = data.route[data.route.indexOf(i) + 1];
   return next && data.open.includes(next)
-    ? b("case:" + next, "Dossier suivant", "FolderOpen", "primary")
-    : b("hub", "Retour au bureau", "House", "primary");
+    ? b("hub", "Rejoindre la mission suivante", "House", "primary")
+    : b("hub", "Retour à la base", "House", "primary");
 }

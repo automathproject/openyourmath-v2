@@ -1,11 +1,12 @@
 import { places } from "../game/places.js";
 import { b, submit } from "../components/controls.js";
-import { title, mission, cluesToFind } from "../story.js";
+import { title, mission, whereDocuments } from "../story.js";
 import { esc, val, fieldsMarkup, tablesMarkup } from "../forms.js";
 import { sample, compareSteps } from "../sample.js";
 import { choice, label } from "./format.js";
 import { examLink, nextCase } from "./exams.js";
 import icons from "../icons.js";
+import { holders } from "../clues.js";
 export function tableMarkup(c, tools = true) {
   return tablesMarkup(c.sheet.tables, (j) =>
     tools
@@ -88,19 +89,60 @@ function correction(data, i, c) {
    .join("")}<hr>
  ${c.exam?.next ? b("exam:" + i, "Examen de grade", "GraduationCap", "primary") : nextCase(data, i)}`;
 }
+// Les relevés s’ouvrent depuis le décor ; « Tous les documents » les ouvre d’un coup.
+function documentsPanel(data, i, c, shown) {
+  const tables = c.sheet.tables
+    .map((table, j) =>
+      shown.includes(j)
+        ? tablesMarkup([table], () =>
+            '<div class="actions compact">' +
+            b("copy:" + j, "Copier", "Copy") +
+            b("csv:" + j, "Télécharger en CSV", "Download") +
+            "</div>",
+          )
+        : "",
+    )
+    .join("");
+  const all = shown.length === c.sheet.tables.length;
+  return `<h2>Documents de l’enquête</h2><p>${esc(c.sheet.instruction)}</p>
+ <p>Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à <strong>3 décimales</strong>.${esc(c.sheet.precision)}</p>
+ ${all ? "" : `<div class="notice documents-hint"><p>${icons.FolderOpen} ${esc(whereDocuments[i])}</p>${b("docs:" + i, "Tous les documents", "FolderOpen", "small")}</div>`}
+ ${c.params.sizes && shown.includes(0) ? sample(c, data, b) : ""}
+ ${tables}
+ ${c.values && shown.length ? '<label class="check"><input id="comma" type="checkbox" checked>Copier avec une virgule décimale</label>' : ""}`;
+}
+// Porte-documents du décor : les relevés obtenus, présentés comme des feuilles
+// avec leurs boutons de copie, et les relevés encore détenus par un témoin.
+export function briefcaseView(data, i, shown) {
+  const c = data.cases[i - 1];
+  const owners = {};
+  for (const { tables, label, by } of Object.values(holders[i] ?? {}))
+    for (const j of tables) owners[j] = { label, who: by };
+  const tools = (j) => () =>
+    '<div class="actions compact">' +
+    b("copy:" + j, "Copier", "Copy", "small") +
+    b("csv:" + j, "CSV", "Download", "small") +
+    "</div>";
+  const papers = c.sheet.tables
+    .map((table, j) =>
+      shown.includes(j)
+        ? `<article class="paper">${c.params.sizes && j === 0 ? sample(c, data, b) : ""}${tablesMarkup([table], tools(j))}</article>`
+        : `<article class="paper sealed">${icons.LockKeyhole}<div><h3>${esc(owners[j]?.label ?? table[0])}</h3><p>${owners[j]?.who ? "Détenu par " + esc(owners[j].who) + ". " : ""}Explorez le décor pour l’obtenir.</p></div></article>`,
+    )
+    .join("");
+  const all = shown.length === c.sheet.tables.length;
+  return `<p class="brief-note">${esc(c.sheet.instruction)} Résultats finaux à 3 décimales.</p>${papers}${all ? "" : '<div class="actions compact">' + b("caseAll:" + i, "Tout ouvrir sans explorer", "FolderOpen", "small") + "</div>"}`;
+}
 export function dossierView(
   data,
   i,
-  { hub, identity, visitView, soundButton },
+  { hub, identity, stageView, documents, soundButton },
 ) {
   const c = data.cases[i - 1];
   if (!c || (!data.open.includes(i) && !c.result && data.status !== "closed"))
     return hub();
-  return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(${places[i].still})"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${esc(mission(i, c))} »</p><div class="actions compact scene-actions">${visitView(i)}${b("world:0", "Bureau en 3D", "House", "small")}${soundButton()}</div></div>
- <div class="work"><section class="panel"><h2>Données de l’enquête</h2><p>${esc(c.sheet.instruction)}${esc(cluesToFind[i])}</p>
- <p>Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à <strong>3 décimales</strong>.${esc(c.sheet.precision)}</p>
- ${c.params.sizes ? sample(c, data, b) : ""}
- ${tableMarkup(c)}
- ${c.values ? '<label class="check"><input id="comma" type="checkbox" checked>Copier avec une virgule décimale</label>' : ""}</section>
- <section class="panel">${c.result ? correction(data, i, c) : data.status === "closed" ? "<h2>Séance terminée</h2><p>Vous n’avez pas rendu de verdict.</p>" : verdict(data, i, c)}</section></div></div>`;
+  return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(${places[i].still})"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${esc(mission(i, c))} »</p><div class="actions compact scene-actions">${b("hub", "Retour à la base", "House", "small")}${soundButton()}</div></div>
+ ${stageView(i)}
+ <div class="work"><section class="panel" id="documents">${documentsPanel(data, i, c, documents(i))}</section>
+ <section class="panel" id="verdict">${c.result ? correction(data, i, c) : data.status === "closed" ? "<h2>Séance terminée</h2><p>Vous n’avez pas rendu de verdict.</p>" : verdict(data, i, c)}</section></div></div>`;
 }

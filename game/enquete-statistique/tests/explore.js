@@ -65,22 +65,37 @@ try {
   await page.fill("form[data-form=join] [name=name]", "Élève");
   await page.click("form[data-form=join] button[type=submit]");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // Les relevés attendus dans le panneau des documents après exploration.
+  const tablesOf = [0, 2, 1, 1];
   async function explore(i) {
-    await click("world:" + i);
-    const vista = page.locator(".vista canvas");
+    const stage = page.locator(".stage");
+    const vista = stage.locator(".vista canvas");
     await vista.waitFor();
-    await page.waitForSelector(".vista[data-triangles]");
-    assert.equal(await page.locator(".witness b").count(), 0);
+    await page.waitForSelector(".stage .vista[data-triangles]");
+    assert.equal(await page.locator("dialog[open]").count(), 0);
+    assert.equal(await stage.locator(".witness b").count(), 0);
     assert.equal(
-      await page.locator("dialog [data-count]").innerText(),
+      await stage.locator("[data-count]").innerText(),
       "0/" + spots[i].length,
     );
+    if (i) {
+      assert.equal(await page.locator("#documents .tablebox").count(), 0);
+      assert(await page.locator("#documents .documents-hint").isVisible());
+    }
+    if (i === 3) {
+      // « Tous les documents » ouvre les relevés sans passer par le décor.
+      await stage.locator('[data-act="docs:3"]').click();
+      await page.locator("#documents .tablebox").first().waitFor();
+      assert.equal(await page.locator("#documents .documents-hint").count(), 0);
+    }
+    // Les positions sont relevées sur une vue de 978 pixels de large.
+    const scale = (await vista.boundingBox()).width / 978;
     let n = 0;
     for (const [x, y, name] of spots[i]) {
-      await vista.click({ position: { x, y } });
-      const got = await page.locator(".witness").innerText();
+      await vista.click({ position: { x: x * scale, y: y * scale } });
+      const got = await stage.locator(".witness").innerText();
       assert(got.includes(name), name + " => " + got);
-      const lead = page.locator(".witness .lead");
+      const lead = stage.locator(".witness .lead");
       assert.equal(await lead.count(), i ? 1 : 0);
       if (i) {
         assert(!(await lead.locator("p").isVisible()));
@@ -88,9 +103,29 @@ try {
         assert(await lead.locator("p").isVisible());
         await lead.locator("summary").click();
       }
+      const handover = stage.locator(".witness .handover");
+      if (await handover.count())
+        assert.match(
+          await handover.innerText(),
+          i === 3 ? /déjà dans le porte-documents/ : /rangé dans le porte-documents/,
+        );
       assert.equal(
-        await page.locator("dialog [data-count]").innerText(),
+        await stage.locator("[data-count]").innerText(),
         ++n + "/" + spots[i].length,
+      );
+    }
+    // Le décor reste en place quand les documents s’ajoutent à la page.
+    assert.equal(await stage.locator("canvas").count(), 1);
+    if (i) {
+      assert.equal(
+        await page.locator("#documents .tablebox").count(),
+        tablesOf[i],
+      );
+      assert.equal(await page.locator("#documents .documents-hint").count(), 0);
+      // Le porte-documents du décor compte les relevés remis.
+      assert.equal(
+        await stage.locator(".case-button [data-docs]").innerText(),
+        tablesOf[i] + "/" + tablesOf[i],
       );
     }
     console.log(
@@ -98,14 +133,14 @@ try {
       i,
       n,
       "indices,",
-      await page.locator(".vista").getAttribute("data-triangles"),
+      await stage.locator(".vista").getAttribute("data-triangles"),
       "triangles",
     );
     const [x, y, name] = spots[i][0];
-    await vista.tap({ position: { x, y } });
-    assert.equal(await page.locator(".witness b").innerText(), name);
+    await vista.tap({ position: { x: x * scale, y: y * scale } });
+    assert.equal(await stage.locator(".witness b").innerText(), name);
     assert(
-      (await page.locator(".discovery").innerText())
+      (await stage.locator(".discovery").innerText())
         .toLowerCase()
         .includes("déjà"),
     );
@@ -115,14 +150,40 @@ try {
       await click("audio");
       await page.getByRole("button", {name: "Activer le son"}).waitFor();
     }
-    await page.locator('dialog [data-act="notes:' + i + '"]').click();
+    await stage.locator('[data-act="notes:' + i + '"]').click();
+    // Toute action attend d'abord l'envoi au serveur des indices relevés
+    // (sync.flush) : le carnet s'ouvre après cet aller-retour.
+    await page.locator("#modal-title", { hasText: "Carnet" }).waitFor();
     assert.equal(await page.locator("dialog .entry").count(), n);
     assert.equal(await page.locator("dialog .entry .lead").count(), i ? n : 0);
     await click("dismiss");
+    if (i === 1) {
+      // Le bureau de la colonelle est un onglet du décor du dossier.
+      await stage.locator('[data-act="place:0"]').click();
+      await page.locator(".stage .discovery", { hasText: "Bureau" }).waitFor();
+      await page.waitForSelector(".stage .vista[data-triangles] canvas");
+      assert.equal(await page.locator(".stage [data-count]").innerText(), "7/7");
+      await page.locator('.stage [data-act="place:1"]').click();
+      await page.waitForSelector(".stage .vista[data-triangles] canvas");
+      assert.equal(await page.locator(".stage [data-count]").innerText(), "8/8");
+    }
   }
+  // Dans la base, le bureau remplace la cour dans le même décor.
+  await click("place:0");
   await explore(0);
+  await click("patrol");
   for (const i of [1, 2, 3]) {
-    await click("case:" + i);
+    await page.waitForSelector(".terrain[data-triangles] canvas");
+    await page.click('[data-post="' + i + '"]');
+    const collect = page.locator('[data-act="case:' + i + '"]');
+    assert.equal(await collect.count(), 0);
+    await page.keyboard.down("z");
+    try {
+      await collect.waitFor({ timeout: 20000 });
+    } finally {
+      await page.keyboard.up("z");
+    }
+    await page.keyboard.press("e");
     await explore(i);
     if (i === 2) {
       for (const n of [20, 30, 40]) {
@@ -131,6 +192,8 @@ try {
           .locator(".sample")
           .getByText(n + " mesures sur 40")
           .waitFor();
+        // Le stand est remonté pour montrer les mesures achetées.
+        await page.waitForSelector(".stage .vista[data-triangles] canvas");
         await click("notes:2");
         const counter = page
           .locator(".entry")
@@ -148,7 +211,11 @@ try {
   }
   await page.locator('footer a[href="/"]').click();
   await page.locator(".fiche").click();
+  if (!await page.locator(".guided").count()) await page.click(".switchView");
+  await page.click('[data-post="1"]');
   await click("case:1");
+  await page.locator(".stage [data-count]").waitFor();
+  assert.equal(await page.locator("#documents .tablebox").count(), 2);
   await click("notes:1");
   assert.equal(await page.locator(".entry").count(), 8);
   await click("dismiss");
@@ -160,19 +227,18 @@ try {
   const loaded = [];
   page.on("request", r => loaded.push(r.url()));
   await page.reload();
-  await click("world:1");
-  await page.waitForSelector(".vista.flat");
+  await page.waitForSelector(".stage .vista.flat button");
   assert(!loaded.some(url => /three\..*\.js|game\/scenes\//.test(url)));
-  await page.keyboard.press("Enter");
-  assert((await page.locator(".witness").innerText()).includes("Le sergent"));
-  assert.equal(await page.locator("dialog [data-count]").innerText(), "8/8");
+  await page.locator(".stage .vista.flat button").first().press("Enter");
+  assert((await page.locator(".stage .witness").innerText()).includes("Le sergent"));
+  assert.equal(await page.locator(".stage [data-count]").innerText(), "8/8");
   await page.setViewportSize({ width: 375, height: 760 });
-  await page.locator(".witness summary").press("Enter");
-  assert(await page.locator(".witness .lead p").isVisible());
+  await page.locator(".stage .witness .lead summary").press("Enter");
+  assert(await page.locator(".stage .witness .lead p").isVisible());
   assert(
-    await page
-      .locator("dialog")
-      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
   );
   assert.deepEqual(errors, []);
   console.log("Carnet, clavier et mode sans WebGL validés en classe.");

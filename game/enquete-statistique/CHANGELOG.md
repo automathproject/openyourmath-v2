@@ -4,6 +4,26 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
+## 2026.12.20-3, 20 décembre 2026
+
+**Patrouille plus lisible.** L’invite d’interaction apparaît dans la scène, avec la touche E sur ordinateur et sous le pouce droit sur mobile. À portée d’un poste, le réticule devient doré et un halo marque le détenteur. La scène est ramenée entièrement à l’écran dès le premier déplacement. Le joueur s’arrête à 2,4 m d’un personnage ou d’un objet et glisse autour en longeant la façade. Le bandeau d’objectif tient sur une ligne et ne masque plus l’enseigne. Dans la base, l’onglet « Cour de la base » devient « Patrouille », pour ne plus se confondre avec le poste 01.
+
+**Déplacement.** Un appui bref sur une touche ou une flèche tactile fait un petit pas au lieu d’être ignoré. La patrouille s’affiche à la fréquence de l’écran, les autres décors restent à 25 images par seconde. L’angle de vue horizontal vise 100°, borné en portrait et sur un écran très large : sur mobile, le stand et la station radar entrent dans le champ. Un bouton de lieu tourne la caméra en douceur et conduit le joueur jusqu’au poste. Tourner, reculer, se déplacer latéralement ou glisser sur la scène reprend la main.
+
+**Plein écran et porte-documents.** Sur ordinateur, un bouton passe la patrouille ou le décor du dossier en plein écran ; la page entière passe en plein écran, si bien que les rendus et les fenêtres n’en font pas sortir. Les relevés remis par les témoins se rangent dans un porte-documents posé sur le décor, avec leur copie et leur CSV, la jauge et l’achat de mesures du dossier 2 ; les relevés manquants indiquent leur détenteur. Le panneau des documents sous le décor est conservé.
+
+**Compatibilité.** Le serveur, les sauvegardes, les carnets et le barème sont inchangés. La position dans la cour reste locale à la visite. Les tests navigateur suivent le nouveau libellé de remise et vérifient le compteur du porte-documents ; la règle de portée et l’angle de vue ont leurs tests unitaires. Livrer `public/components/immersive.js` avec les autres modules clients.
+
+**Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image précédente et recharger les onglets suffit.
+
+## 2026.12.20-2, 20 décembre 2026
+
+**Le décor devient le lieu principal de l’enquête.** La page du dossier affiche directement la cour, le stand ou la station radar, sans fenêtre séparée. Le bureau de la colonelle est un onglet du même décor, dans chaque dossier et dans la base. Le sergent et le caporal remettent les deux registres du dossier 1, le compteur de mesures les relevés du dossier 2 avec la jauge et l’achat, la console le journal radar du dossier 3. « Tous les documents » ouvre tous les relevés sans exploration. Les indices et les pistes restent facultatifs.
+
+**Compatibilité.** Le serveur, le barème, les achats, les règles de classe, les clés des carnets et les sauvegardes sont inchangés. Les relevés ouverts sont conservés dans le stockage de session de l’onglet. Les tests navigateur ouvrent désormais les documents avant un achat et convertissent les positions des cibles à la taille du décor.
+
+**Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image précédente et recharger les onglets suffit.
+
 ## 2026.12.20-1, 20 décembre 2026
 
 **Consolidation.** La plateforme appelle le scénario de l’enquête et les écrans délèguent les commandes à des contrôleurs distincts. Les sauvegardes identifient le jeu, le schéma et le scénario. Les lignes historiques reconnues reçoivent ces champs lors de la prochaine écriture réussie. Le schéma SQLite et les clés locales sont inchangés. Aucun changement de format incompatible ne doit être livré sans conversion testée. L’exemple d’algèbre utilise une base séparée et reste hors de l’image.

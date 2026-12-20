@@ -47,8 +47,9 @@ export function render3d(host, pose, build, interactions) {
         for (const fn of clock) fn(t);
         motion.update();
         renderer.render(scene, motion.camera);
+        interactions?.project?.(motion.camera);
         host.dataset.triangles = String(renderer.info.render.triangles);
-      }, reduce),
+      }, reduce, pose.interval),
     );
     return dispose;
   } catch (error) {

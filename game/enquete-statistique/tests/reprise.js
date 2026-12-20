@@ -40,13 +40,16 @@ try {
     );
   const a = await page();
   await click(a, "solo");
+  await a.click(".switchView");
+  await a.click('[data-post="1"]');
+  await click(a, "case:1");
   await a.fill("[name=method]", "khi deux indépendance");
   await submit(a, "method");
   await a.fill("[name=x]", "7,23");
   await click(a, "notes:1");
-  await click(a, "flat:1");
-  await a.locator(".vista.flat button").first().click();
   await click(a, "dismiss");
+  await click(a, "flat:1");
+  await a.locator(".stage .vista.flat button").first().click();
   await click(a, "playerAccess");
   await click(a, "savedCode:0");
   const secret = await code(a);
@@ -102,6 +105,9 @@ try {
   await click(shared, "savedCode:0");
   assert(await code(shared));
   await click(shared, "dismiss");
+  await shared.click(".switchView");
+  await shared.click('[data-post="1"]');
+  await click(shared, "case:1");
   await shared.fill("[name=method]", "khi deux indépendance");
   await submit(shared, "method");
   await shared.fill("[name=x]", "8,45");

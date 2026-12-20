@@ -173,3 +173,17 @@ export function clueText(clue, record) {
   return clue.text.replace(/\{(limit|first|defective|alerts)\}/g,
     (_, key) => key === "first" ? params.sizes.first : params[key]);
 }
+
+// Témoins et objets qui remettent les relevés du dossier. Les index renvoient
+// aux tableaux de la fiche (sheet.tables). Les relevés ne rapportent ni ne
+// coûtent de points : le bouton « Tous les documents » les ouvre aussi.
+// « by » complète « Détenu par » dans le porte-documents.
+export const holders = [
+  {},
+  {
+    sergeant: { tables: [0], label: "Registre par compagnie", by: "le sergent" },
+    corporal: { tables: [1], label: "Registre par créneau", by: "le caporal" },
+  },
+  { display: { tables: [0], label: "Relevés des mesures", by: "le compteur de mesures" } },
+  { screen: { tables: [0], label: "Journal des alertes", by: "la console" } },
+];
