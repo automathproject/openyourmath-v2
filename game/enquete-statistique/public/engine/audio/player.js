@@ -65,5 +65,6 @@ export function createPlayer() {
   function retheme(playTick) {
     if (enabled()) background(playTick);
   }
-  return { enabled, unlock, toggle, stop, note, retheme };
+  const context = () => audio;
+  return { enabled, unlock, toggle, stop, note, retheme, context };
 }

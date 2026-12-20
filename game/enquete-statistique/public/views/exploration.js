@@ -320,7 +320,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
             refresh();
           }
         }
-        audio.speak(clue.person ? clueText(clue, record(p)) : null);
+        audio.speak(clue.person ? p + "/" + id : null, places[p].sound);
       },
       () => {
         talk(false);
