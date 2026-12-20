@@ -4,6 +4,8 @@ WORKDIR /srv/enquete
 COPY package.json server.js ./
 COPY engine/ ./engine/
 COPY public/ ./public/
+# Les droits de la copie de travail suivent les fichiers : rendre tout lisible par l’utilisateur du service.
+RUN chmod -R a+rX /srv/enquete
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3200 GAME_DB=/data/sessions.sqlite
 USER enquete
 EXPOSE 3200
