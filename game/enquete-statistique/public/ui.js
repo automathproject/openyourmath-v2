@@ -17,7 +17,7 @@ import { immersive } from "./components/immersive.js";
 import { createSceneManager } from "./engine/scenes/manager.js";
 import { lobby } from "./views/lobby.js";
 import { examView } from "./views/exams.js";
-import { dossierView, briefcaseView } from "./views/worksheet.js";
+import { dossierView, briefcaseView, missionView } from "./views/worksheet.js";
 import { lexicon } from "./lexicon.js";
 import * as audio from "./ambience.js";
 import { call, offline } from "./access.js";
@@ -41,6 +41,8 @@ root.innerHTML =
 const main = $("main"),
   dialog = $("dialog");
 let effects = false;
+// Onglet du dossier (décision D18) : Terrain (décor) ou Analyse (documents et fiche).
+let view = "terrain";
 const scenes = createSceneManager(() => dialog.open);
 // Un seul bouton de son dans tout le jeu : il règle l’ambiance, les voix et
 // les effets (sonnerie d’un nouveau dossier, tampon).
@@ -108,7 +110,7 @@ const stage = exploration({
   refresh: () => render(false),
   briefcase: (i, shown) => briefcaseView(data, i, shown),
 });
-const { nav, home, hub, about, identity } = lobby({
+const { nav, home, hub, about, me } = lobby({
   getData,
   getPage: () => page,
   shared: () => sharedDevice,
@@ -144,12 +146,15 @@ const { openExam, fillExam, reviewExam } = examView({
 const dossier = () =>
   dossierView(data, current, {
     hub,
-    identity,
+    me,
     stageView: stage.stageView,
     documents: stage.documents,
+    view,
   });
 const state = () => ({ auth, data, current, effects });
 function navigate(next, index = current) {
+  // Un dossier s’ouvre sur son décor, sauf si l’on y revient déjà en analyse.
+  if (next === "dossier" && (page !== "dossier" || index !== current)) view = "terrain";
   page = next;
   current = index;
   render();
@@ -222,6 +227,8 @@ function render(top = true) {
   stage.keep(main);
   display(main, page, { home, hub, dossier, teacher, ranking }, nav, top);
   stage.mount(main);
+  // Dossier et base tiennent sur un écran : le pied de page s’efface (décision D18).
+  document.body.classList.toggle("fit", page === "dossier" || page === "hub");
   const base = main.querySelector(".patrol");
   if (base) tour.mount(base, data, dialog);
   // Le mode immersif ne vaut que pour une scène : le quitter ailleurs.
@@ -234,7 +241,7 @@ function render(top = true) {
   if (auth)
     sessionStorage.setItem(
       prefix + "active",
-      JSON.stringify({ auth, page, current }),
+      JSON.stringify({ auth, page, current, view }),
     );
   else sessionStorage.removeItem(prefix + "active");
 }
@@ -283,6 +290,7 @@ async function enter(q, restore, temporary = false) {
   const resumeSheet =
     data.solo && q.action !== "solo" && data.cases[data.current - 1]?.method?.solved;
   page = restore?.page || (data.teacher ? "teacher" : resumeSheet ? "dossier" : "hub");
+  view = resumeSheet && !restore?.page ? "analyse" : restore?.view || "terrain";
   current = restore?.current || data.current;
   if (page === "dossier" && !data.cases[current - 1]) page = "hub";
   render();
@@ -295,6 +303,19 @@ async function send(action, params = {}) {
   dialog.close();
   render(false);
 }
+// Change d’onglet sans rendre la page : le décor reste monté.
+function showView(next) {
+  view = next === "analyse" ? "analyse" : "terrain";
+  const screen = main.querySelector(".fit-screen[data-view]");
+  if (!screen) return;
+  screen.dataset.view = view;
+  for (const tab of screen.querySelectorAll('[role="tab"]')) {
+    const on = tab.dataset.act === "view:" + view;
+    tab.setAttribute("aria-selected", String(on));
+    tab.classList.toggle("on", on);
+  }
+  sessionStorage.setItem(prefix + "active", JSON.stringify({ auth, page, current, view }));
+}
 async function handle(act) {
   const [a, k] = act.split(":"),
     i = Number(k);
@@ -306,11 +327,19 @@ async function handle(act) {
   if (a === "review") return reviewExam(i);
   if ((a === "case" || a === "hub") && dialog.open) dialog.close();
   if (a === "immersive") return immersion.toggle();
+  if (a === "view") return showView(k);
+  if (a === "mission") return show("Mission", missionView(data, i));
   if (a === "verdict") {
     immersion.exit();
+    showView("analyse");
     main.querySelector("#verdict")?.scrollIntoView({ block: "start" });
     return;
   }
+  // « Tous les documents » ouvre l’onglet Analyse, sauf en plein écran où les
+  // relevés s’ouvrent dans le porte-documents.
+  // Après le verdict, ils s’ouvrent dans le porte-documents du décor.
+  if (a === "docs" && !immersion.active())
+    showView(data.cases[i - 1]?.result ? "terrain" : "analyse");
   if (["notes", "place", "world", "flat", "patrol", "docs", "showDocs", "briefcase", "caseAll", "hush"].includes(a)) {
     stage.act(a, i, page === "dossier" ? current : 0);
     // Changement de lieu : l'ambiance prend le thème du nouveau lieu.

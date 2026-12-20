@@ -89,14 +89,20 @@ try {
       "0/" + spots[i].length,
     );
     if (i) {
+      // Les documents sont dans l’onglet Analyse (décision D18).
       assert.equal(await page.locator("#documents .tablebox").count(), 0);
-      assert(await page.locator("#documents .documents-hint").isVisible());
+      assert.equal(await page.locator("#documents .documents-hint").count(), 1);
+      assert(!(await page.locator("#documents").isVisible()));
     }
     if (i === 3) {
-      // « Tous les documents » ouvre les relevés sans passer par le décor.
+      // « Tous les documents » ouvre les relevés dans l’onglet Analyse, sans
+      // passer par le décor ; l’onglet Terrain ramène au décor, toujours monté.
       await stage.locator('[data-act="docs:3"]').click();
       await page.locator("#documents .tablebox").first().waitFor();
+      assert(await page.locator("#documents").isVisible());
       assert.equal(await page.locator("#documents .documents-hint").count(), 0);
+      await click("view:terrain");
+      await stage.locator(".vista canvas").waitFor();
     }
     // Les positions sont relevées sur une vue de 978 pixels de large.
     const scale = (await vista.boundingBox()).width / 978;
@@ -217,14 +223,19 @@ try {
     await reach(i, "case:" + i);
     await explore(i);
     if (i === 2) {
+      // Depuis le décor, la réserve de mesures est dans le porte-documents ;
+      // il couvre les outils : on le ferme (Échap) avant d'ouvrir le carnet.
       for (const n of [20, 30, 40]) {
+        await click("briefcase:2");
         if (n > 20) await click("buy");
         await page
-          .locator(".sample")
+          .locator(".briefcase .sample")
           .getByText(n + " mesures sur 40")
           .waitFor();
         // Le stand est remonté pour montrer les mesures achetées.
         await page.waitForSelector(".stage .vista[data-triangles] canvas");
+        await page.keyboard.press("Escape");
+        await page.locator(".briefcase").waitFor({ state: "hidden" });
         await click("notes:2");
         const counter = page
           .locator(".entry")
@@ -240,7 +251,10 @@ try {
     }
     await click("hub");
   }
-  await page.locator('footer a[href="/"]').click();
+  // Sur les écrans de jeu, le pied de page s’efface : on sort par l’en-tête,
+  // qui passe par la fenêtre « Quitter la partie ».
+  await page.locator("header a.exit").click();
+  await click("leaveNow");
   await page.locator(".fiche").click();
   if (!await page.locator(".guided").count()) await page.click(".switchView");
   await page.click('[data-post="1"]');

@@ -386,8 +386,10 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     }
     if (a === "docs") {
       showAll(i);
-      // En plein écran, les documents s’ouvrent dans le porte-documents.
-      if (document.body.classList.contains("immersive")) caseOwner = i;
+      // En plein écran, et après le verdict (le rapport occupe l’onglet
+      // Analyse), les documents s’ouvrent dans le porte-documents.
+      if (document.body.classList.contains("immersive") || getData().cases[i - 1]?.result)
+        caseOwner = i;
       refresh();
       if (caseOwner !== i)
         root.querySelector("#documents")?.scrollIntoView({ block: "start" });

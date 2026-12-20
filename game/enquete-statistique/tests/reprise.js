@@ -43,9 +43,12 @@ try {
   await a.click(".switchView");
   await a.click('[data-post="1"]');
   await click(a, "case:1");
+  // La fiche est dans l’onglet Analyse, le décor dans l’onglet Terrain (D18).
+  await click(a, "view:analyse");
   await a.fill("[name=method]", "khi deux indépendance");
   await submit(a, "method");
   await a.fill("[name=x]", "7,23");
+  await click(a, "view:terrain");
   await click(a, "notes:1");
   await click(a, "dismiss");
   await click(a, "flat:1");
@@ -108,6 +111,7 @@ try {
   await shared.click(".switchView");
   await shared.click('[data-post="1"]');
   await click(shared, "case:1");
+  await click(shared, "view:analyse");
   await shared.fill("[name=method]", "khi deux indépendance");
   await submit(shared, "method");
   await shared.fill("[name=x]", "8,45");

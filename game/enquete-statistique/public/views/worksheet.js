@@ -1,4 +1,3 @@
-import { places } from "../game/places.js";
 import { b, submit } from "../components/controls.js";
 import { title, mission, whereDocuments } from "../story.js";
 import { esc, val, fieldsMarkup, tablesMarkup } from "../forms.js";
@@ -27,12 +26,16 @@ function mystery(data, i, method, sheet) {
  <p id="method-help">Indiquez seulement le nom et le type du test. Vous pouvez réessayer sans perdre de points.${method.revealable ? "" : " Après trois essais, vous pourrez demander la réponse à la colonelle (−" + data.rules.reveal + " pts au verdict)."}</p>
  <div class="actions compact">${submit("Vérifier la méthode")}${b("lex", "Lexique", "BookOpen", "plain")}${method.revealable ? b("reveal", "Demander la réponse · −" + data.rules.reveal + " pts", "Eye", "plain") : ""}</div></form>`;
 }
-function verdict(data, i, c) {
-  if (c.method && !c.method.solved) return mystery(data, i, c.method, c.sheet);
+// Dossier 2 : la réserve de mesures se règle avant le calcul de la p-valeur.
+// Sur l’écran d’analyse, elle ouvre la fiche, à côté de la liste qu’elle
+// complète (décision D18).
+function verdict(data, i, c, shown = []) {
+  const reserve = c.params.sizes && shown.includes(0) ? sample(c, data, b) : "";
+  if (c.method && !c.method.solved) return reserve + mystery(data, i, c.method, c.sheet);
   const guidance = esc(c.sheet.guidance);
-  return `<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${c.retry && !c.retry.failed.length ? '<p class="notice">Vos calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => label(c, k)).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
+  return `${reserve}<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${c.retry && !c.retry.failed.length ? '<p class="notice">Vos calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => label(c, k)).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
  ${fieldsMarkup(c.sheet)}
- <p>Votre décision sera définitive.${c.retry ? "" : " Une seule reprise des calculs est possible (−" + data.rules.retry + " pts)."}</p>${submit(c.retry ? "Valider la reprise" : "Rendre mon verdict", "ShieldCheck")}</form>`;
+ <div class="verdict-foot"><p>Votre décision sera définitive.${c.retry ? "" : " Une seule reprise des calculs est possible (−" + data.rules.retry + " pts)."}</p>${submit(c.retry ? "Valider la reprise" : "Rendre mon verdict", "ShieldCheck")}</div></form>`;
 }
 export function answers(c) {
   const sol = c.answer,
@@ -85,23 +88,27 @@ function verdictTitle(c) {
   if (!r.bonus) return "« Verdict juste. Relisez la dernière question. »";
   return "« Bon travail, officier. »";
 }
+// Rapport en deux blocs (décision D18) : à gauche le verdict, l’explication,
+// le détail des points et l’examen ; à droite l’évolution de l’échantillon,
+// les réponses attendues et la suite. Sur ordinateur, chacun tient sa colonne.
 function correction(data, i, c) {
   const r = c.result;
-  return `<div class="stamp">Verdict enregistré</div><div class="row"><h2>Rapport de la colonelle</h2><strong class="gold">${r.delta > 0 ? "+" : ""}${r.delta} pts</strong></div><h3>${verdictTitle(c)}</h3>${c.method?.name ? "<strong>Méthode · " + esc(c.method.name) + "</strong>" : ""}<p>${esc(c.explanation)}</p>${examLink(data, i, c.exam)}${compareSteps(c)}${answers(c)}
- ${Object.entries(r.breakdown)
-   .map(
-     ([label, v]) =>
-       '<div class="row"><span>' +
-       (c.params.sizes && label === "Enquête"
-         ? "Taille de l’échantillon"
-         : label) +
-       "</span><b>" +
-       (v > 0 ? "+" : "") +
-       v +
-       " pts</b></div>",
-   )
-   .join("")}<hr>
- ${c.exam?.next ? b("exam:" + i, "Examen de grade", "GraduationCap", "primary") : nextCase(data, i)}`;
+  const points = Object.entries(r.breakdown)
+    .map(
+      ([label, v]) =>
+        '<div class="row"><span>' +
+        (c.params.sizes && label === "Enquête"
+          ? "Taille de l’échantillon"
+          : label) +
+        "</span><b>" +
+        (v > 0 ? "+" : "") +
+        v +
+        " pts</b></div>",
+    )
+    .join("");
+  return `<div class="report"><div class="report-text"><div class="stamp">Verdict enregistré</div><div class="row"><h2>Rapport de la colonelle</h2><strong class="gold">${r.delta > 0 ? "+" : ""}${r.delta} pts</strong></div><h3>${verdictTitle(c)}</h3>${c.method?.name ? "<strong>Méthode · " + esc(c.method.name) + "</strong>" : ""}<p>${esc(c.explanation)}</p><div class="points">${points}</div>${examLink(data, i, c.exam)}</div>
+ <div class="report-data">${compareSteps(c)}${answers(c)}<hr>
+ ${c.exam?.next ? b("exam:" + i, "Examen de grade", "GraduationCap", "primary") : nextCase(data, i)}</div></div>`;
 }
 // Les relevés s’ouvrent depuis le décor ; « Tous les documents » les ouvre d’un coup.
 function documentsPanel(data, i, c, shown) {
@@ -121,7 +128,6 @@ function documentsPanel(data, i, c, shown) {
   return `<h2>Documents de l’enquête</h2><p>${esc(c.sheet.instruction)}</p>
  <p>Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à <strong>3 décimales</strong>.${esc(c.sheet.precision)}</p>
  ${all ? "" : `<div class="notice documents-hint"><p>${icons.FolderOpen} ${esc(whereDocuments[i])}</p>${b("docs:" + i, "Tous les documents", "FolderOpen", "small")}</div>`}
- ${c.params.sizes && shown.includes(0) ? sample(c, data, b) : ""}
  ${tables}
  ${c.values && shown.length ? '<label class="check"><input id="comma" type="checkbox" checked>Copier avec une virgule décimale</label>' : ""}`;
 }
@@ -147,16 +153,31 @@ export function briefcaseView(data, i, shown) {
   const all = shown.length === c.sheet.tables.length;
   return `<p class="brief-note">${esc(c.sheet.instruction)} Résultats finaux à 3 décimales.</p>${papers}${all ? "" : '<div class="actions compact">' + b("caseAll:" + i, "Tout ouvrir sans explorer", "FolderOpen", "small") + "</div>"}`;
 }
+// Le dossier tient sur un écran (décision D18) : une barre fine (dossier,
+// mission sur demande, onglets, enquêteur), puis l’onglet Terrain (le décor)
+// ou l’onglet Analyse (documents et fiche de verdict côte à côte). Les deux
+// onglets restent dans la page : passer de l’un à l’autre garde le décor monté.
+export function missionView(data, i) {
+  const c = data.cases[i - 1];
+  return `<div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h2>${title[i]}</h2><p>« ${esc(mission(i, c))} »</p><div class="actions compact">${b("dismiss", "Retour à l’enquête", "Eye", "primary")}</div>`;
+}
+export function viewTabs(view) {
+  const tab = (id, label, icon) =>
+    `<button type="button" role="tab" class="small${view === id ? " on" : ""}" data-act="view:${id}" aria-selected="${view === id}" aria-controls="case-${id}" id="tab-${id}">${icons[icon]}${label}</button>`;
+  return `<div class="view-tabs actions compact" role="tablist" aria-label="Écran du dossier">${tab("terrain", "Terrain", "Eye")}${tab("analyse", "Analyse", "ClipboardList")}</div>`;
+}
 export function dossierView(
   data,
   i,
-  { hub, identity, stageView, documents },
+  { hub, me, stageView, documents, view = "terrain" },
 ) {
   const c = data.cases[i - 1];
   if (!c || (!data.open.includes(i) && !c.result && data.status !== "closed"))
     return hub();
-  return `<div class="wrap">${identity()}<div class="briefing" style="--art:url(${places[i].still})"><div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h1>${title[i]}</h1><p>« ${esc(mission(i, c))} »</p><div class="actions compact scene-actions">${b("hub", "Retour à la base", "House", "small")}</div></div>
- ${stageView(i)}
- <div class="work"><section class="panel" id="documents">${documentsPanel(data, i, c, documents(i))}</section>
- <section class="panel" id="verdict">${c.result ? correction(data, i, c) : data.status === "closed" ? "<h2>Séance terminée</h2><p>Vous n’avez pas rendu de verdict.</p>" : verdict(data, i, c)}</section></div></div>`;
+  return `<div class="wrap fit-screen" data-view="${view}">
+ <div class="screen-bar"><div class="screen-title"><div class="kicker">Dossier 0${i}</div><h1>${title[i]}</h1></div>${b("mission:" + i, "Mission", "FileText", "small plain mission")}${viewTabs(view)}${me()}</div>
+ <div class="screen-body">
+ <div class="pane" id="case-terrain" role="tabpanel" aria-labelledby="tab-terrain">${stageView(i)}</div>
+ <div class="pane work${c.result ? " done" : ""}" id="case-analyse" role="tabpanel" aria-labelledby="tab-analyse"><section class="panel" id="documents">${documentsPanel(data, i, c, documents(i))}</section>
+ <section class="panel" id="verdict">${c.result ? correction(data, i, c) : data.status === "closed" ? "<h2>Séance terminée</h2><p>Vous n’avez pas rendu de verdict.</p>" : verdict(data, i, c, documents(i))}</section></div></div></div>`;
 }

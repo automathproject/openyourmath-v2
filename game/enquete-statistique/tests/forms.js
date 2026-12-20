@@ -66,9 +66,11 @@ try {
     if (!(await student.locator(".guided").count())) await student.click(".switchView");
     await student.click('[data-post="' + i + '"]');
     await act(student, "case:" + i);
+    // La fiche est dans l’onglet Analyse, à côté des documents (décision D18).
+    // « Tous les documents », sous le décor, y conduit aussi.
+    await act(student, i === 2 ? "docs:2" : "view:analyse");
     if (i === 2) {
-      // Les mesures et leur achat s’affichent avec les documents du dossier.
-      await act(student, "docs:2");
+      // La réserve de mesures ouvre la fiche, à côté de la liste des mesures.
       await act(student, "buy");
       await student.getByText("30 mesures sur 40").waitFor();
     }
@@ -134,6 +136,7 @@ try {
   await solo.click(".switchView");
   await solo.click('[data-post="1"]');
   await act(solo, "case:1");
+  await act(solo, "view:analyse");
   await solo.fill("[name=method]", "khi deux indépendance");
   await solo.click("[data-form=method] button[type=submit]");
   await solo.fill("[name=x]", "7,23");

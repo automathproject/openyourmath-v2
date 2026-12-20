@@ -53,16 +53,17 @@ ${page === "home" ? (offline ? "" : b("teacher", "<span>Espace enseignant</span>
       `<img class="scene" src="${places[i].still}" alt=""><h2>${title[i]}</h2><p class="gold">${topic[i]}</p><p>${stories[i]}</p><p>En solo, les dossiers s’ouvrent dans l’ordre. En classe, suivez les consignes de votre enseignant.</p><div class="actions">${b(read("solo") ? "resumeSolo" : "solo", read("solo") ? "Reprendre en solo" : "Jouer en solo", "Play", "primary")}${offline ? "" : b("join", "Rejoindre", "Users")}</div>`,
     );
   }
-  function identity() {
+  // Enquêteur en une ligne, à droite de la barre de l’écran (décision D18).
+  function me() {
     const data = getData();
-    return `<div class="row identity"><div><div class="kicker">${data.solo ? "Partie solo" : "Séance " + data.code}</div><h2>${esc(data.me.name)}</h2>${offline ? "" : b("playerAccess", "Ma partie · Code de reprise", "LockKeyhole", "plain player-access")}</div><div class="medal">${icons.Medal}<div>${data.me.grade}<strong>${data.me.score} pts</strong></div></div></div>`;
+    return `<div class="me identity"><div class="who"><b>${esc(data.me.name)}</b><small>${data.solo ? "Partie solo" : "Séance " + data.code}</small></div>${offline ? "" : b("playerAccess", '<span class="sr-label">Ma partie · Code de reprise</span>', "LockKeyhole", "plain player-access", 'title="Ma partie · Code de reprise"')}<div class="medal">${icons.Medal}<div>${data.me.grade}<strong>${data.me.score} pts</strong></div></div></div>`;
   }
   function hub() {
     const data = getData();
     const closed = data.status === "closed",
       waiting = data.status === "waiting";
-    return `<div class="wrap">${identity()}<section class="brief"><div class="kicker">Base 07</div><h1>${closed ? "Séance terminée" : waiting ? "En attente du départ" : data.me.done === data.route.length && data.me.examDone === data.examTotal ? "Enquêtes terminées" : "Sur le terrain"}</h1>
- <p>${closed ? "Les scores sont figés. Vous pouvez relire vos dossiers." : waiting ? "La séance démarrera dès que l’enseignant donnera le signal." : data.me.done === data.route.length ? (data.me.examDone < data.examTotal ? "Vos trois verdicts sont enregistrés. Terminez les examens de grade encore ouverts." : "Vos trois verdicts sont enregistrés. Retrouvez vos corrections dans chaque dossier.") : "Choisissez un lieu pour vous orienter, puis rejoignez-le à pied."}</p>
+    return `<div class="wrap fit-screen base-screen"><div class="screen-bar"><div class="screen-title"><div class="kicker">Base 07</div><h1>${closed ? "Séance terminée" : waiting ? "En attente du départ" : data.me.done === data.route.length && data.me.examDone === data.examTotal ? "Enquêtes terminées" : "Sur le terrain"}</h1></div>
+ <p class="screen-note">${closed ? "Les scores sont figés. Vous pouvez relire vos dossiers." : waiting ? "La séance démarrera dès que l’enseignant donnera le signal." : data.me.done === data.route.length ? (data.me.examDone < data.examTotal ? "Vos trois verdicts sont enregistrés. Terminez les examens de grade encore ouverts." : "Vos trois verdicts sont enregistrés. Retrouvez vos corrections dans chaque dossier.") : "Choisissez un lieu pour vous orienter, puis rejoignez-le à pied."}</p>
  ${
    data.examTotal && data.me.done
      ? `<div class="actions compact exams"><b>Examens de grade · ${data.me.examPoints} / ${data.examTotal * data.examPointsPerQuestion} pts</b>${ids
@@ -82,7 +83,8 @@ ${page === "home" ? (offline ? "" : b("teacher", "<span>Espace enseignant</span>
          .join("")}</div>`
      : ""
  }
- ${hubView(waiting, patrolView(data, soundButton()))}<div class="actions">${waiting ? soundButton() : ""}${b("help", "Règles du jeu", "CircleHelp", "plain")}</div></section></div>`;
+${b("help", "Règles du jeu", "CircleHelp", "small plain rules")}${me()}</div>
+ <div class="screen-body">${hubView(waiting, patrolView(data, soundButton()))}${waiting ? '<div class="actions">' + soundButton() + "</div>" : ""}</div></div>`;
   }
-  return { nav, home, hub, about, identity };
+  return { nav, home, hub, about, me };
 }

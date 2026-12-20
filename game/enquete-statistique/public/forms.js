@@ -87,7 +87,11 @@ export function tablesMarkup(tables = [], buttons = () => "") {
   return tables
     .map(
       ([name, headers, ...rows], j) =>
-        '<div class="tablebox"><h3>' +
+        // Une longue liste de valeurs (N°, valeur) se range en colonnes sur
+        // l’écran d’analyse, pour tenir sans défilement (décision D18).
+        '<div class="tablebox' +
+        (headers.length === 2 && rows.length > 10 ? " long" : "") +
+        '"><h3>' +
         esc(name) +
         '</h3><div class="scroll"><table><thead><tr>' +
         headers.map((x) => "<th>" + esc(x) + "</th>").join("") +

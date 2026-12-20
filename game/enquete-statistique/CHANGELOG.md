@@ -4,6 +4,12 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
+## Prochaine version, non livrée
+
+**Un écran sans défilement sur ordinateur.** Dans un dossier, une barre mince donne le titre, la mission (bouton « Mission »), le joueur et ses points, et deux onglets séparent le **Terrain**, où le décor remplit l’écran, et l’**Analyse**, où les documents et la fiche de verdict sont côte à côte. « Tous les documents » et « Fiche de verdict » mènent à l’onglet Analyse ; l’onglet choisi est gardé au rechargement. Après le verdict, le rapport de la colonelle occupe toute la largeur sur deux colonnes, et les relevés s’ouvrent dans le porte-documents du décor. La base suit la même barre. Le pied de page est masqué sur ces écrans ; « Jeux », dans l’en-tête, reste la sortie vers le catalogue. Voir la décision D18 du [journal de conception](conception/decisions.md).
+
+**Compatibilité.** Aucun changement de données, de serveur ni de barème : les parties en cours reprennent telles quelles. Les captures de référence de la base et des décors sont à réenregistrer.
+
 ## 2026.12.20-4, 20 décembre 2026
 
 **Première livraison depuis 2026.12.20-1.** Les versions 2026.12.20-2 et 2026.12.20-3, décrites plus bas, n’ont jamais été installées seules : cette version les inclut.
