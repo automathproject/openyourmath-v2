@@ -1,5 +1,8 @@
 import { clues } from "../clues.js";
 
+// Les dossiers se jouent dans la base, autour de leur détenteur (décision D20).
+const inBase = (i) => () => import("./scenes/base.js").then(({ site }) => site(i));
+
 // Les descriptions et le mode liste sont utilisables sans charger Three.js.
 export const places = [
   {
@@ -21,7 +24,7 @@ export const places = [
     still: "d1.webp",
     entries: clues[1],
     sound: "outside",
-    load: () => import("./scenes/yard.js"),
+    load: inBase(1),
   },
   {
     title: "Stand de mesure",
@@ -31,14 +34,14 @@ export const places = [
       return { values, remaining, power: params.power[values.length] / 100 };
     },
     sound: "range",
-    load: () => import("./scenes/shooting-range.js"),
+    load: inBase(2),
   },
   {
     title: "Station radar",
     still: "d3.webp",
     entries: clues[3],
     sound: "outside",
-    load: () => import("./scenes/radar.js"),
+    load: inBase(3),
   },
 ];
 

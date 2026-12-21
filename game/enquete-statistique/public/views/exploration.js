@@ -10,6 +10,7 @@ import { b } from "../components/controls.js";
 import { dialogue } from "../components/dialogues.js";
 import { esc } from "../forms.js";
 import { screenButton } from "../components/immersive.js";
+import { hold, cover } from "./transition.js";
 
 // Le décor est le lieu principal de l’enquête. Il s’affiche dans la page du
 // dossier (lieu du dossier et bureau de la colonelle) et dans la base (bureau),
@@ -324,10 +325,17 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     stage = null;
     if (scenes.close()) audio.speak();
   }
+  // Garde l'image du décor affiché pour le fondu vers l'écran suivant. from :
+  // lieu quitté, pour le glissement de caméra au retour dans la base (0 si
+  // c'était le bureau).
+  function depart(from = null) {
+    hold(root.querySelector(".stage .vista"), from);
+  }
   // Remplace le décor courant (changement de lieu ou de mode) sans rendre la page.
   function replace(owner) {
     const section = root.querySelector(".stage");
     if (!section) return;
+    depart();
     const fresh = document.createElement("div");
     fresh.innerHTML = stageView(owner);
     const next = fresh.firstElementChild;
@@ -338,8 +346,10 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
   function open(section, owner) {
     const p = placeOf(owner);
     const $ = (s) => section.querySelector(s);
-    const host = $(".vista"),
-      band = $(".discovery"),
+    const host = $(".vista");
+    // L'image de la scène quittée s'efface sur ce décor (transition.js).
+    cover(host, flat);
+    const band = $(".discovery"),
       status = $(".discovery .kicker .status"),
       message = $(".witness"),
       closer = $(".hush");
@@ -460,6 +470,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       return true;
     }
     if (a === "patrol") {
+      depart(0);
       hubPlace = "patrol";
       refresh();
       return true;
@@ -495,6 +506,8 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     toolButtons,
     panels,
     seeDocs,
+    depart,
+    leaving: (owner) => depart(placeOf(owner) === owner ? owner : 0),
     panelOpen: () => panel,
     keep,
     mount,

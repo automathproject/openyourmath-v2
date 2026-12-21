@@ -31,6 +31,20 @@ export function render3d(host, pose, build, interactions) {
     if (release) cleanup.push(release);
     const motion = createCamera(host, renderer, pose, reduce);
     cleanup.push(motion.dispose);
+    // Copie de l'image courante, pour un fondu vers l'écran suivant : rendue
+    // et copiée dans la même tâche, avant que le navigateur n'efface le tampon.
+    host.capture = () => {
+      const { domElement: from } = renderer;
+      if (!from.width || !from.height) return null;
+      motion.update();
+      renderer.render(scene, motion.camera);
+      const copy = document.createElement("canvas");
+      copy.width = from.width;
+      copy.height = from.height;
+      copy.getContext("2d").drawImage(from, 0, 0);
+      return copy;
+    };
+    cleanup.push(() => delete host.capture);
     if (interactions)
       cleanup.push(
         bindPicking(

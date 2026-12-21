@@ -198,13 +198,13 @@ Toutes les valeurs ci-dessous sont des valeurs par défaut, réglables par l'ens
 
 ### 9.0 La base, monde de la patrouille
 
-Décision D01 du [journal de conception](decisions.md). La patrouille se déroule dans une base militaire clôturée d'environ 95 × 75 m. Le joueur y marche d'un lieu à l'autre. Au lieu d'un dossier, il entre dans son décor en gros plan (§ 9.2, 9.3). Au P.C., il entre dans le bureau de la colonelle (§ 9.1).
+Décision D01 du [journal de conception](decisions.md). La patrouille se déroule dans une base militaire clôturée d'environ 95 × 75 m. Le joueur y marche d'un lieu à l'autre. Au lieu d'un dossier, l'enquête se joue dans la base même (décision D20) : la caméra glisse des yeux du joueur au cadrage du lieu, où les témoins et objets du dossier sont posés, puis revient aux yeux du joueur à la sortie. Au P.C., il entre dans le bureau de la colonelle (§ 9.1), en fondu.
 
-- **Place d'armes, point de départ.** Mât des couleurs, P.C. et ailes de l'état-major au sud. Le sergent attend près du mât (dossier 1).
+- **Place d'armes, point de départ.** Mât des couleurs, P.C. et ailes de l'état-major au sud. Lieu du dossier 1 : le sergent près du mât, le caporal et le radio, une caisse ouverte et vide, une guérite et sa fiche de service, deux camions. Le sergent attend au lieu du dossier en cours.
 - **Casernements.** Trois bâtiments en brique à deux niveaux, « Compagnie 1, 2, 3 », bordent la place au nord.
-- **Parc auto et magasin.** À l'ouest : hangar ouvert, camions bâchés, magasin avec son quai et une caisse ouverte.
-- **Stand de tir.** Au nord-ouest, derrière une allée : abri de tir, merlons de terre, allée de 100 m qui sort de la clôture. La caisse Dumont attend devant l'abri (dossier 2), près de la camionnette du fournisseur.
-- **Colline radar.** Au nord-est, une route monte vers une station clôturée : antenne tournante, abri technique, groupe électrogène. L'analyste attend au portail (dossier 3).
+- **Parc auto et magasin.** À l'ouest : hangar ouvert, camions bâchés, magasin avec son quai.
+- **Stand de tir.** Au nord-ouest, derrière une allée : abri de tir, merlons de terre, allée de 100 m qui sort de la clôture. Lieu du dossier 2 : la caisse Dumont devant l'abri, près de la camionnette du fournisseur, le compteur de mesures, le graphique des écarts sur deux poteaux et la jauge de puissance.
+- **Colline radar.** Au nord-est, une route monte vers une station clôturée : antenne tournante, abri technique, groupe électrogène. Lieu du dossier 3 : l'analyste au portail, la console de veille, l'abri technique (bâtiment de veille) et la parabole.
 - **Décor sans enjeu.** Poste de garde et barrière à l'entrée est, ordinaire et infirmerie au sud-ouest, terrain de sport et parcours du combattant au sud-est, château d'eau, clôture et miradors, forêt et lumières d'un village au loin.
 - **Orientation.** Panneaux indicateurs aux sorties de la place. Les boutons de lieu conduisent le joueur par les allées (D02).
 - **Sobriété.** Le décor statique est fusionné par matériau pour limiter les appels de dessin sur les postes de classe.
@@ -219,6 +219,8 @@ Décision D01 du [journal de conception](decisions.md). La patrouille se déroul
 
 ### 9.2 La cour de la base, la nuit (dossiers 1 et 3)
 
+Intention d'ambiance des premiers décors. Depuis D20, la cour est la place d'armes de la base (§ 9.0).
+
 - **Ambiance :** trois heures du matin, tout est bleu nuit, longues ombres.
 - **Espace :** grand rectangle de béton entouré de bâtiments bas en brique.
 - **Lumière :** quatre projecteurs sur des mâts balaient le sol, leurs faisceaux se croisent au centre.
@@ -226,6 +228,8 @@ Décision D01 du [journal de conception](decisions.md). La patrouille se déroul
 - **Sons :** pas lourds sur le béton, vrombissement des projecteurs, chien qui aboie au loin, voix du jeune sergent qui chuchote un indice de temps en temps.
 
 ### 9.3 Le stand de tir (dossier 2, Dumont Armement)
+
+Intention d'ambiance des premiers décors. Depuis D20, le stand est celui de la base (§ 9.0) et se joue de nuit, comme toute la base, tant que Q1 n'est pas tranchée.
 
 - **Ambiance :** longue allée à ciel ouvert, fin d'après-midi, lumière dorée qui rase le sol.
 - **Éléments :** au premier plan un poste de tir en bois avec une table, une boîte de cartouches « Dumont Armement » et un petit écran affichant le budget de points et le nombre de tirs ; à 100 mètres une grande cible en papier à cercles concentriques, où **chaque tir laisse un impact noir qui s'accumule** (l'élève voit le nuage s'élargir ou se resserrer) ; sur le côté la **jauge de puissance**, grand cadran vertical qui se remplit à chaque série de dix tirs pendant que le compteur de points descend.

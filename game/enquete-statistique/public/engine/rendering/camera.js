@@ -7,24 +7,27 @@ export function verticalFov([angle, min, max], aspect) {
   const v = (360 / Math.PI) * Math.atan(Math.tan(half) / aspect);
   return Math.min(max, Math.max(min, v));
 }
-export function createCamera(
-  host,
-  renderer,
-  { position, lookAt, panWidth, fov, hfov, far = 140 },
-  reduce,
-) {
+// pose.hfov peut changer d'une image à l'autre (glissement de caméra) : l'angle
+// suit sans redimensionner le rendu.
+export function createCamera(host, renderer, pose, reduce) {
+  const { position, lookAt, fov, far = 140 } = pose;
   const camera = new T.PerspectiveCamera(36, 2, 0.1, far);
   let goal = 0,
-    pan = 0;
+    pan = 0,
+    angle = pose.hfov;
+  const lens = () => {
+    angle = pose.hfov;
+    camera.fov = angle
+      ? verticalFov(angle, camera.aspect)
+      : (fov ?? 36 * Math.max(1, 1.75 / camera.aspect));
+    camera.updateProjectionMatrix();
+  };
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = host;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = hfov
-      ? verticalFov(hfov, camera.aspect)
-      : (fov ?? 36 * Math.max(1, 1.75 / camera.aspect));
-    camera.updateProjectionMatrix();
+    lens();
   };
   const observer = new ResizeObserver(resize);
   observer.observe(host);
@@ -38,9 +41,10 @@ export function createCamera(
       if (!reduce) goal = id ? pan : (x - 0.5) * 2;
     },
     update() {
+      if (pose.hfov !== angle) lens();
       pan += (goal - pan) * 0.05;
       camera.position.set(
-        position[0] + pan * panWidth,
+        position[0] + pan * (pose.panWidth ?? 0),
         position[1],
         position[2],
       );

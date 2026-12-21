@@ -332,6 +332,12 @@ async function handle(act) {
   if (a === "nextQuestion") return fillExam(i);
   if (a === "review") return reviewExam(i);
   if ((a === "case" || a === "hub") && dialog.open) dialog.close();
+  // Entrer dans un lieu depuis la base : la caméra y glisse, puis l'image reste
+  // le temps que l'écran du lieu s'affiche (transition.js). Au retour, le
+  // décor du dossier garde son image et la base fait glisser la caméra.
+  if (page === "hub" && main.querySelector(".patrol") && (a === "case" || (a === "place" && i === 0)))
+    await tour.leave(i);
+  if (a === "hub" && page === "dossier") stage.leaving(current);
   if (a === "immersive") return immersion.toggle();
   if (a === "view") return showView(k);
   if (a === "mission") return show("Mission", missionView(data, i));
@@ -346,6 +352,7 @@ async function handle(act) {
   if (a === "docs" && !immersion.active() && !data.cases[i - 1]?.result) showView("analyse");
   if (["notes", "place", "world", "flat", "patrol", "docs", "showDocs", "briefcase", "caseAll", "hush", "closePanel"].includes(a)) {
     stage.act(a, i, page === "dossier" ? current : 0);
+    if (a === "place" && page === "hub") tour.settle();
     // Changement de lieu : l'ambiance prend le thème du nouveau lieu.
     if (["place", "world", "flat", "patrol"].includes(a))
       audio.retheme(stage.sound() ?? "outside");
@@ -421,7 +428,9 @@ async function handle(act) {
     return navigate(a === "hub" && data.teacher ? "teacher" : a);
   }
   if (data?.teacher) return admin.action(a, k);
-  return player.action(a, i);
+  await player.action(a, i);
+  // Dossier fermé : on reste dans la base, la caméra revient au joueur.
+  if (a === "case" && page === "hub") tour.settle();
 }
 async function form(f) {
   const v = Object.fromEntries(new FormData(f)),

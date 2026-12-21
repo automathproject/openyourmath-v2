@@ -18,24 +18,72 @@ import {
   fence,
   hill,
   ground,
+  sites,
+  shot,
+  walkFov,
 } from "../layout.js";
 
-export function mountBase(host, p, tick, ready) {
+// La patrouille : marche fluide, plan lointain à 200 m (la base est grande et
+// le ciel suit le joueur). p.shot impose un autre plan de caméra, le temps
+// d'un glissement vers le lieu d'un dossier (views/patrol.js). sergeant dit où
+// attend le sergent. ready() donne le numéro du poste à portée d'interaction
+// (0 pour le P.C.), null sinon.
+export function mountBase(host, p, tick, ready, { sergeant = 1 } = {}) {
   const position = [p.x, height(p), p.z],
     lookAt = [p.x, height(p), p.z - 1];
-  // Marche fluide et angle horizontal stable du portrait au grand écran.
-  // Plan lointain à 200 m : la base est grande et le ciel suit le joueur.
-  const pose = { position, lookAt, panWidth: 0, hfov: [100, 55, 80], interval: 0, far: 200 };
-  return render3d(host, pose, (context) =>
-    buildBase(context, p, tick, position, lookAt, ready),
-  );
+  const pose = { position, lookAt, panWidth: 0, hfov: walkFov, interval: 0, far: 200 };
+  return render3d(host, pose, (context) => buildPatrol(context, p, tick, pose, ready, { sergeant }));
+}
+export function buildPatrol(context, p, tick, pose, ready = () => null, { sergeant = 1 } = {}) {
+  follow(context, buildWorld(context, { sergeant }), p, tick, pose, ready);
+}
+
+// Le lieu d'un dossier : la même base, cadrée sur ses témoins et ses objets,
+// qui deviennent des cibles à examiner (scene.js, exploration.js).
+export function site(i) {
+  const camera = shot(i);
+  return {
+    world: true,
+    camera,
+    build(context, view, sound) {
+      const { sky } = buildWorld(context, { site: i, sergeant: i, view, sound });
+      sky.position.set(camera.position[0], 0, camera.position[2]);
+    },
+  };
+}
+
+function follow(context, { sky, halos, halo }, p, tick, pose, ready) {
+  const { position, lookAt } = pose;
+  context.clock.push((t) => {
+    sky.position.set(p.x, 0, p.z);
+    tick();
+    const id = p.shot ? null : ready();
+    for (const { id: post, ring } of halos) ring.visible = post === id;
+    halo.opacity = context.reduce ? 0.6 : 0.45 + 0.25 * Math.sin(t * 4);
+    if (p.shot) {
+      for (let i = 0; i < 3; i++) {
+        position[i] = p.shot.position[i];
+        lookAt[i] = p.shot.lookAt[i];
+      }
+      pose.hfov = p.shot.hfov;
+      return;
+    }
+    pose.hfov = walkFov;
+    position[0] = p.x;
+    position[1] = height(p);
+    position[2] = p.z;
+    lookAt[0] = p.x + Math.sin(p.yaw);
+    lookAt[1] = position[1] + Math.tan(p.pitch);
+    lookAt[2] = p.z - Math.cos(p.yaw);
+  });
 }
 
 // La base de nuit, d'après le plan de layout.js. Le décor fixe est construit
 // dans un groupe fusionné par matériau à la fin ; les éléments animés (drapeau,
-// parabole, patrouille, halos) et la colonelle restent à part.
-// ready() donne le numéro du poste à portée d'interaction (0 pour le P.C.), null sinon.
-export function buildBase(context, p, tick, position, lookAt, ready = () => null) {
+// parabole, patrouille, halos) et la colonelle restent à part. site : lieu
+// du dossier où l'on enquête (0 dans la patrouille) ; ses témoins et objets
+// restent à part, cliquables. view et sound : état et sons du dossier.
+function buildWorld(context, { site = 0, sergeant = 1, view = {}, sound = () => {} } = {}) {
   const { scene, assets } = context;
   const dynamic = primitives(context);
   const world = dynamic.group(0, 0, 0);
@@ -45,6 +93,15 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
   const { box, cyl, mesh, geo, sign, ink, steel, wood, white, gold } = k;
   const { person } = characters(d, {}, context.reduce);
   const H = hill.height;
+  // Cible du dossier en cours : à son lieu, l'objet reste à part et cliquable ;
+  // ailleurs, il rejoint le décor fusionné, ou le décor animé (moving).
+  const holder = (id, place, moving = false) => {
+    if (site !== place) return moving ? d : k;
+    const at = dynamic.target(id, dynamic.group(0, 0, 0));
+    const b = primitives({ ...context, scene: at });
+    return { ...b, ...props(b), assets };
+  };
+  const tag = (id, place, o) => (site === place ? dynamic.target(id, o) : o);
 
   lighting(dynamic, false);
   scene.fog.near = 22;
@@ -175,16 +232,18 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
       : [b.x + az * offset, b.z + az * (b.d / 2 + out)];
   }
   // Boîte orientée selon la façade : largeur le long du mur, épaisseur devant.
-  function flat(b, face, offset, out, y, w, h, t, color) {
+  // B : primitives où construire (le décor fusionné, ou une cible à part).
+  function flat(b, face, offset, out, y, w, h, t, color, B = k) {
     const [x, z] = at(b, face, offset, out + t / 2);
-    return faces[face][0] ? box(x, y, z, t, h, w, color) : box(x, y, z, w, h, t, color);
+    return faces[face][0] ? B.box(x, y, z, t, h, w, color) : B.box(x, y, z, w, h, t, color);
   }
-  function label(b, face, text, y, w, h, bg, fg) {
+  function label(b, face, text, y, w, h, bg, fg, B = k) {
     const [x, z] = at(b, face, 0, 0.09);
-    sign(text, x, y, z, w, h, bg, fg).rotation.y = faces[face][2];
+    B.sign(text, x, y, z, w, h, bg, fg).rotation.y = faces[face][2];
   }
-  function building(b) {
+  function building(b, B = k) {
     const { x, z, w, d: depth, h, face = "s", color, floors = 1 } = b;
+    const { box } = B;
     const y = b.y ?? 0;
     box(x, y + h / 2, z, w, h, depth, color);
     box(x, y + h + 0.12, z, w + 0.45, 0.24, depth + 0.45, ink);
@@ -201,22 +260,26 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
           if (side === face && f === 0 && Math.abs(off) < door / 2 + 0.7) continue;
           if (side === face && f === 0 && b.skip?.some((o) => Math.abs(off - o) < 1.9)) continue;
           const on = b.glass || hash(x + off, z + wy + side.charCodeAt(0)) < (b.light ? 0.55 : 0.35);
-          flat(b, side, off, 0, wy, 1, 1.2, 0.1, ink);
-          flat(b, side, off, 0.1, wy, 0.84, 1.02, 0.05, on ? lit : pane);
-          flat(b, side, off, 0.15, wy, 0.05, 1.02, 0.03, steel);
+          flat(b, side, off, 0, wy, 1, 1.2, 0.1, ink, B);
+          flat(b, side, off, 0.1, wy, 0.84, 1.02, 0.05, on ? lit : pane, B);
+          flat(b, side, off, 0.15, wy, 0.05, 1.02, 0.03, steel, B);
         }
       }
     }
-    flat(b, face, 0, 0, y + 1.25, door, 2.5, 0.14, ink);
-    flat(b, face, 0, 0, y + 2.68, door + 0.8, 0.12, 0.9, 0x3a3f46);
-    flat(b, face, 0, 0, y + 0.075, door + 0.6, 0.15, 0.7, 0x5d6673);
+    flat(b, face, 0, 0, y + 1.25, door, 2.5, 0.14, ink, B);
+    flat(b, face, 0, 0, y + 2.68, door + 0.8, 0.12, 0.9, 0x3a3f46, B);
+    flat(b, face, 0, 0, y + 0.075, door + 0.6, 0.15, 0.7, 0x5d6673, B);
     if (b.label) {
       const lw = Math.min(6, Math.max(2.2, b.label.length * 0.27));
       const ly = floors > 1 ? y + h - 0.75 : Math.max(y + 3.05, y + h - 0.55);
-      label(b, face, b.label, ly, lw, lw / 6, "#d7e1d7", "#1b2b3c");
+      label(b, face, b.label, ly, lw, lw / 6, "#d7e1d7", "#1b2b3c", B);
     }
   }
-  for (const b of buildings) building(b);
+  // Les casernements portent les panneaux des compagnies (dossier 1) ; l'abri
+  // de la station radar est le bâtiment de veille (dossier 3).
+  const owner = { "compagnie-1": 1, "compagnie-2": 1, "compagnie-3": 1, "abri-radar": 3 };
+  const clue = { 1: "quarters", 3: "cabin" };
+  for (const b of buildings) building(b, owner[b.id] ? holder(clue[owner[b.id]], owner[b.id]) : k);
   const pc = buildings[0];
   label(pc, "n", "BUREAU DE LA COLONELLE", 2.84, 4.4, 0.42);
   label(pc, "n", "P.C.   /   BASE  07", 4.55, 3.4, 0.6);
@@ -237,8 +300,9 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
   sign("PARC AUTO", -34.64, 4.8, -1, 3.6, 0.6).rotation.y = Math.PI / 2;
   box(-39, 0.025, -1, 8, 0.05, 16, 0x4a4f55);
   for (const z of [-6, 0, 5]) box(-39, 5.1, z, 1.2, 0.08, 0.3, lamp);
-  function truck(x, z) {
-    const t = g.group(x, 0, z);
+  function truck(x, z, B = k) {
+    const { box, cyl } = B;
+    const t = B.group(x, 0, z);
     box(0, 0.69, 0, 1.85, 0.64, 3.45, k.grass, t);
     box(0, 1.28, 1.19, 1.78, 1.06, 1.13, k.grass, t);
     box(0, 1.45, 1.77, 1.55, 0.46, 0.05, ink, t);
@@ -257,22 +321,34 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
     box(-28 + dx, 2.3, -11.96, 2.6, 2.4, 0.1, 0x5b6268);
     for (let j = 0; j < 6; j++) box(-28 + dx, 1.3 + j * 0.4, -11.9, 2.6, 0.04, 0.04, ink);
   }
-  // La caisse ouverte, vide : le matériel a disparu ici.
-  {
-    const c = g.group(-22.6, 0, -9.2);
-    c.rotation.y = 0.3;
-    for (const a of [-1, 1]) {
-      box(a * 0.74, 0.36, 0, 0.1, 0.72, 0.98, wood, c);
-      box(0, 0.36, a * 0.45, 1.58, 0.72, 0.08, wood, c);
-    }
-    box(0, 0.08, 0, 1.4, 0.1, 0.84, ink, c);
-    box(0, 1.1, -0.62, 1.58, 0.96, 0.08, wood, c).rotation.x = -0.3;
-  }
-
   // --- Place d'armes ---------------------------------------------------------
-  box(2.6, 0.15, -2.6, 1.1, 0.3, 1.1, 0x8a8f96);
-  box(2.6, 0.36, -2.6, 0.7, 0.12, 0.7, 0x9aa0a6);
-  d.flag(2.6, -2.6, 8.5);
+  // Le lieu du dossier 1 : le mât des couleurs, la caisse ouverte où le
+  // matériel a disparu, la guérite et sa fiche de service, deux camions.
+  {
+    const { mast: [mx, mz, mh], crate: [cx, cz, turn], booth: [bx, bz], trucks: parked, light: [lx, ly, lz] } = sites[1];
+    const F = holder("flag", 1, true);
+    F.box(mx, 0.15, mz, 1.1, 0.3, 1.1, 0x8a8f96);
+    F.box(mx, 0.36, mz, 0.7, 0.12, 0.7, 0x9aa0a6);
+    F.flag(mx, mz, mh);
+    const C = holder("crate", 1);
+    const c = C.group(cx, 0, cz);
+    c.rotation.y = turn;
+    for (const a of [-1, 1]) {
+      C.box(a * 0.86, 0.41, 0, 0.12, 0.82, 1.11, wood, c);
+      C.box(0, 0.41, a * 0.54, 1.83, 0.82, 0.09, wood, c);
+    }
+    C.box(0, 0.1, 0, 1.61, 0.12, 0.96, ink, c);
+    C.box(0, 1.29, -0.68, 1.83, 1.1, 0.1, wood, c).rotation.x = -0.26;
+    const G = holder("guard", 1);
+    G.box(bx, 1.2, bz, 1.5, 2.4, 1.5, 0x425469);
+    G.box(bx, 2.48, bz, 1.8, 0.16, 1.8, ink);
+    G.box(bx, 1.5, bz + 0.76, 1.1, 0.8, 0.04, lit);
+    G.box(bx, 1.06, bz + 0.79, 1.2, 0.06, 0.08, ink);
+    G.sign("GARDE", bx, 2.12, bz + 0.77, 1.1, 0.26);
+    d.bulb(bx, 1.9, bz + 1.2, 3, 4);
+    for (const [x, z, r] of parked) truck(x, z, holder("trucks", 1)).rotation.y = r;
+    d.bulb(lx, ly, lz, 7, 12);
+  }
   box(-9, 0.2, 6, 1.4, 0.4, 1, 0x8a8f96);
   box(-9, 1.5, 6, 0.6, 2.2, 0.3, 0x9aa0a6);
   box(-9, 2.7, 6, 0.8, 0.2, 0.4, 0x8a8f96);
@@ -328,11 +404,17 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
   }
   for (let z = range.back - 12; z > range.end; z -= 14) box(range.x0 - 2, 2.8, z, 0.25, 0.25, 0.25, lamp);
   sign("DANGER · ZONE DE TIR", range.x0 - 2.4, 1.6, -44.6, 3.6, 0.6, "#b23a2e", "#ffffff");
-  // La caisse Dumont devant l'abri, la camionnette du fournisseur à côté.
-  const dumont = posts.find((s) => s.id === 2);
-  box(dumont.x, 0.53, dumont.z, 1.9, 1.06, 1.15, 0x926335);
-  for (const dx of [-0.78, 0.78]) box(dumont.x + dx, 0.53, dumont.z, 0.14, 1.12, 1.2, ink);
-  sign("DUMONT", dumont.x, 0.6, dumont.z + 0.586, 1.34, 0.4);
+  // Le lieu du dossier 2 : la caisse Dumont devant l'abri, le compteur de
+  // mesures, le graphique des écarts et la jauge de puissance ; la camionnette
+  // du fournisseur à côté.
+  {
+    const dumont = posts.find((s) => s.id === 2);
+    const L = holder("lot", 2);
+    L.box(dumont.x, 0.53, dumont.z, 1.9, 1.06, 1.15, 0x926335);
+    for (const dx of [-0.78, 0.78]) L.box(dumont.x + dx, 0.53, dumont.z, 0.14, 1.12, 1.2, ink);
+    L.sign("DUMONT ARMEMENT", dumont.x, 0.62, dumont.z + 0.586, 1.5, 0.3);
+    stand();
+  }
   box(-15.5, 1.25, -30, 3.8, 1.9, 1.95, 0xd9d6cc);
   box(-12.9, 0.95, -30, 1.4, 1.3, 1.9, 0xd9d6cc);
   box(-12.25, 1.35, -30, 0.06, 0.55, 1.7, ink);
@@ -361,19 +443,23 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
     box((gate[0] + gate[1]) / 2, H + 2.9, z1, gate[1] - gate[0] + 0.3, 0.2, 0.2, ink);
     sign("03   STATION RADAR", (gate[0] + gate[1]) / 2, H + 2.5, z1 + 0.14, 3.4, 0.56);
   }
-  cyl(34.5, H + 2.5, -35, 0.35, 0.6, 5, steel);
-  box(34.5, H + 5, -35, 1.6, 0.15, 1.6, ink);
-  box(35, H + 0.6, -30.6, 1.6, 1.2, 1, 0x5c6b4f);
-  cyl(35.6, H + 1.6, -30.6, 0.06, 0.06, 0.9, ink);
+  const [gx, gz] = sites[3].generator;
+  box(gx, H + 0.6, gz, 1.6, 1.2, 1, 0x5c6b4f);
+  cyl(gx + 0.6, H + 1.6, gz, 0.06, 0.06, 0.9, ink);
   cyl(29, H + 4.2, -35.4, 0.03, 0.05, 3.2, steel);
   box(29, H + 5.85, -35.4, 0.12, 0.12, 0.12, far(0xff3b30));
-  const dish = dynamic.group(34.5, H + 5.6, -35);
-  const bowl = dynamic.group(0, 0, 0, dish);
+  // La parabole sur son mât (dossier 3) et la console de veille.
+  const P = holder("dish", 3, true);
+  P.cyl(34.5, H + 2.5, -35, 0.35, 0.6, 5, steel);
+  P.box(34.5, H + 5, -35, 1.6, 0.15, 1.6, ink);
+  const dish = P.group(34.5, H + 5.6, -35);
+  const bowl = P.group(0, 0, 0, dish);
   bowl.rotation.z = 0.87;
-  dynamic.cyl(0, 0.24, 0, 2, 0.5, 0.5, white, bowl, 24);
-  dynamic.cyl(0, 0.51, 0, 1.84, 1.84, 0.04, steel, bowl, 24);
-  dynamic.cyl(0, 1, 0, 0.06, 0.08, 1.1, ink, bowl);
-  dynamic.cyl(0, 1.6, 0, 0.14, 0.14, 0.2, lit, bowl);
+  P.cyl(0, 0.24, 0, 2, 0.5, 0.5, white, bowl, 24);
+  P.cyl(0, 0.51, 0, 1.84, 1.84, 0.04, steel, bowl, 24);
+  P.cyl(0, 1, 0, 0.06, 0.08, 1.1, ink, bowl);
+  P.cyl(0, 1.6, 0, 0.14, 0.14, 0.2, lit, bowl);
+  console3();
 
   // --- Château d'eau, clôture, miradors, arbres, lampadaires ------------------
   for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) cyl(42 + a * 1.3, 5.5, -12 + b * 1.3, 0.12, 0.16, 11, 0x6b6f72);
@@ -452,9 +538,18 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
     return f;
   };
   const settle = (f) => mergeStatic(f, assets);
-  settle(figure(0, 0, 0x6a1725, 0xd19a73));
+  // Le sergent attend au lieu du dossier en cours ; le caporal et le radio
+  // restent sur la place d'armes, l'analyste au portail de la station radar.
+  {
+    const [x, z, turn] = sites[sergeant].sergeant;
+    settle(tag("sergeant", sergeant, figure(x, z, 0x6a1725, 0xd19a73, turn)));
+    const [cx, cz, ct] = sites[1].corporal;
+    settle(tag("corporal", 1, figure(cx, cz, 0x245535, 0xe2a273, ct)));
+    const [rx, rz, rt] = sites[1].radio;
+    settle(tag("radio", 1, figure(rx, rz, 0x243a69, 0xaa6647, rt)));
+  }
   const radar = posts.find((s) => s.id === 3);
-  const analyst = figure(radar.x, radar.z, 0x243761, 0xa96d48);
+  const analyst = tag("analyst", 3, figure(radar.x, radar.z, 0x243761, 0xa96d48));
   dynamic.box(0, 1.12, 0.315, 0.45, 0.32, 0.045, 0x192331, analyst);
   dynamic.box(0, 1.12, 0.345, 0.38, 0.26, 0.02, own("tablette", () => g.glow(0x77efe0)), analyst);
   settle(analyst);
@@ -473,21 +568,23 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
     settle(f);
   }
 
-  // Halo au sol sous le détenteur à portée : le repère d'interaction dans la scène.
+  // Halo au sol sous le détenteur à portée : le repère d'interaction de la
+  // patrouille.
   const halo = own("halo-poste", () => g.glow(0xffc65a, 0.5));
-  const halos = posts.map(({ x, z, id }) => {
-    const ring = dynamic.mesh(geo(T.RingGeometry, 0.78, 1, 40), halo, x, ground(x, z) + 0.07, z);
-    ring.rotation.x = -Math.PI / 2;
-    ring.visible = false;
-    return { id, ring };
-  });
+  const halos = site
+    ? []
+    : posts.map(({ x, z, id }) => {
+        const ring = dynamic.mesh(geo(T.RingGeometry, 0.78, 1, 40), halo, x, ground(x, z) + 0.07, z);
+        ring.rotation.x = -Math.PI / 2;
+        ring.visible = false;
+        return { id, ring };
+      });
 
   mergeStatic(world, assets);
   mergeStatic(sky, assets);
   const lane = [-26, 18];
   context.clock.push((t) => {
     dish.rotation.y = t * 0.52;
-    sky.position.set(p.x, 0, p.z);
     if (!context.reduce) {
       // Aller-retour à 1,3 m/s, demi-tour au bout de l'allée.
       const span = lane[1] - lane[0],
@@ -496,15 +593,111 @@ export function buildBase(context, p, tick, position, lookAt, ready = () => null
       patrol.position.x = lane[0] + (back ? 2 * span - s : s);
       patrol.rotation.y = back ? -Math.PI / 2 : Math.PI / 2;
     }
-    tick();
-    const id = ready();
-    for (const { id: post, ring } of halos) ring.visible = post === id;
-    halo.opacity = context.reduce ? 0.6 : 0.45 + 0.25 * Math.sin(t * 4);
-    position[0] = p.x;
-    position[1] = height(p);
-    position[2] = p.z;
-    lookAt[0] = p.x + Math.sin(p.yaw);
-    lookAt[1] = position[1] + Math.tan(p.pitch);
-    lookAt[2] = p.z - Math.cos(p.yaw);
   });
+  return { sky, halos, halo };
+
+  // Stand de mesure (dossier 2) : compteur, graphique et jauge ne montrent les
+  // mesures que dans le dossier ; dans la patrouille, ils restent au repos.
+  function stand() {
+    const { display: [mx, mz], chart: [cx, cz, size], gauge: [gx, gz, gh], light: [lx, ly, lz] } = sites[2];
+    const live = site === 2;
+    const { values = [], remaining = 0, power = 0 } = live ? view : {};
+    const M = holder("display", 2);
+    M.box(mx, 0.5, mz, 0.12, 1, 0.12, steel);
+    M.box(mx, 1.45, mz, 1.98, 0.93, 0.1, ink);
+    M.sign(live ? values.length + " MESURES" : "CONTRÔLE DU LOT", mx, 1.61, mz + 0.07, 1.8, 0.32);
+    if (live) M.sign("RÉSERVE   " + remaining + " PTS", mx, 1.25, mz + 0.07, 1.8, 0.32);
+    // Graphique des écarts : une cible de contrôle sur deux poteaux. Les
+    // anneaux sont espacés comme dans le premier décor (cible de 4,32 m).
+    const C = holder("chart", 2);
+    const cy = size / 2 + 0.35,
+      scale = size / 4.32;
+    for (const a of [-1, 1]) C.box(cx + a * (size / 2 - 0.2), cy - 0.1, cz - 0.14, 0.14, size + 0.5, 0.14, wood);
+    C.box(cx, cy, cz - 0.05, size + 0.16, size + 0.16, 0.08, wood);
+    const face = C.canvas(768, 768, (c, w, h) => {
+      c.fillStyle = "#fff4da";
+      c.fillRect(0, 0, w, h);
+      for (let j = 1; j <= 6; j++) {
+        c.beginPath();
+        c.arc(384, 384, j * 60, 0, 7);
+        c.strokeStyle = "#633425";
+        c.lineWidth = 4;
+        c.stroke();
+        if (j === 1) {
+          c.fillStyle = "#b54229";
+          c.fill();
+        }
+      }
+    });
+    C.mesh(C.geo(T.PlaneGeometry, size, size), face, cx, cy, cz);
+    const dot = own("impact", () => g.glow(0x1d1b19));
+    const marks = values.map((v, j) => {
+      const a = j * 2.39996 + v * 0.54,
+        r = v * 0.096 * scale;
+      return C.mesh(C.geo(T.CircleGeometry, 0.045, 10), dot, cx + r * Math.cos(a), cy + r * Math.sin(a), cz + 0.02);
+    });
+    // Jauge de puissance : colonne, barre qui monte avec les mesures, titre.
+    const J = holder("gauge", 2);
+    J.box(gx, gh / 2 + 0.35, gz, 0.5, gh, 0.25, ink);
+    J.sign(live ? "PUISSANCE   " + Math.round(power * 100) + " %" : "PUISSANCE", gx, gh + 0.72, gz + 0.13, 2, 0.34);
+    d.bulb(lx, ly, lz, 8, 12);
+    if (!live) return;
+    const bar = J.box(gx, 0.4, gz + 0.14, 0.34, 1, 0.06, lit);
+    let last = 0;
+    context.clock.push((t) => {
+      const n = Math.min(values.length, Math.floor(t * 8));
+      marks.forEach((m, j) => (m.visible = j < n));
+      bar.scale.y = Math.max(0.001, ((gh - 0.1) * power * n) / Math.max(1, values.length));
+      bar.position.y = 0.4 + bar.scale.y / 2;
+      if (n > last) sound("mark");
+      last = n;
+    });
+  }
+
+  // Console de veille (dossier 3), devant l'abri, écran tourné vers le portail.
+  function console3() {
+    const { console: [x, z, turn], light: [lx, ly, lz] } = sites[3];
+    const S = holder("screen", 3);
+    const desk = S.group(x, H, z);
+    desk.rotation.y = turn;
+    const ice = own("glace", () => g.glow(0x84f8f2)),
+      amber = own("ambre", () => g.glow(0xffad5b));
+    S.box(0, 0.55, 0, 1.7, 1.1, 0.85, 0x102436, desk);
+    S.box(0, 1.06, 0, 1.92, 0.1, 1.04, 0x456372, desk);
+    S.box(0, 1.6, 0, 1.87, 1.15, 0.12, ink, desk);
+    const screen = S.canvas(512, 300, (c, w, h) => {
+      c.fillStyle = "#002226";
+      c.fillRect(0, 0, w, h);
+      c.translate(w / 2, h / 2);
+      c.strokeStyle = "#38a99a";
+      c.lineWidth = 2;
+      for (let j = 0; j < 4; j++) {
+        c.beginPath();
+        c.arc(0, 0, 34 + j * 35, 0, Math.PI * 2);
+        c.stroke();
+      }
+      for (let j = 0; j < 8; j++) {
+        c.rotate(Math.PI / 4);
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(140, 0);
+        c.stroke();
+      }
+      c.fillStyle = "#22ac8c";
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.arc(0, 0, 139, -1.23, -0.64);
+      c.fill();
+      c.fillStyle = "#adffad";
+      for (const [px, py] of [[48, -56], [-70, 28], [78, 40]]) {
+        c.beginPath();
+        c.arc(px, py, 6, 0, Math.PI * 2);
+        c.fill();
+      }
+    });
+    S.mesh(S.geo(T.PlaneGeometry, 1.71, 1), screen, 0, 1.6, 0.071, desk);
+    for (let j = 0; j < 7; j++) S.box(-0.59 + j * 0.19, 1.13, 0.34, 0.12, 0.04, 0.12, j % 3 ? ice : amber, desk);
+    dynamic.put(scene, new T.PointLight(0x3ceae6, 3, 3.5), x, H + 1.7, z + 0.6);
+    d.bulb(lx, ly, lz, 5, 9);
+  }
 }

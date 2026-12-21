@@ -1,5 +1,7 @@
 import { movement, pad } from "./movement.js";
-import { posts, byNumber, walk, approach, accessible, start, guide, itinerary } from "../game/patrol.js";
+import { posts, byNumber, walk, approach, accessible, start, guide, itinerary, height } from "../game/patrol.js";
+import { shot, walkFov } from "../game/layout.js";
+import { hold, origin, cover, glide } from "./transition.js";
 import { createSceneManager } from "../engine/scenes/manager.js";
 import { screenButton } from "../components/immersive.js";
 import icons from "../icons.js";
@@ -33,11 +35,31 @@ export function patrol() {
     target,
     flat = false;
   const scene = createSceneManager(() => true);
-  let stop = () => {};
+  let stop = () => {},
+    depart = async () => {};
   function close() {
     scene.close();
     stop();
     stop = () => {};
+    depart = async () => {};
+    p.shot = null;
+  }
+  // Plan des yeux du joueur, regard porté à la même distance que celui d'un
+  // cadrage, pour que le glissement de l'un à l'autre reste régulier.
+  function eyes(like) {
+    const reach = Math.hypot(...like.lookAt.map((v, i) => v - like.position[i]));
+    const position = [p.x, height(p), p.z];
+    const dir = [Math.sin(p.yaw), Math.tan(p.pitch), -Math.cos(p.yaw)];
+    const n = Math.hypot(...dir);
+    return { position, lookAt: position.map((v, i) => v + (dir[i] * reach) / n), hfov: walkFov };
+  }
+  // Entrer dans un lieu (numéro du poste, 0 pour le P.C.) : la caméra glisse
+  // des yeux du joueur au cadrage du lieu, ou s'avance vers la porte du P.C.
+  // L'image finale est gardée pour le fondu vers l'écran du lieu.
+  const leave = (id) => depart(id);
+  // L'entrée n'a pas eu lieu (dossier fermé) : rendre la main au joueur.
+  function settle() {
+    p.shot = null;
   }
   function reset() {
     close();
@@ -86,7 +108,7 @@ export function patrol() {
       field.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
     }
     const { clear, key: k } = movement(root, host, p, dialog, controller.signal, {
-      enabled: () => !flat,
+      enabled: () => !flat && !p.shot,
       interact: () => { if (!action.hidden) action.click(); },
       onTurn: () => { destination = null; },
       onPress: () => {
@@ -115,7 +137,8 @@ export function patrol() {
       const focus =
         near && !data.cases[near.id - 1]?.result ? near : target || near;
       const allowed = near && open(near);
-      action.hidden = !allowed;
+      // Pendant un glissement de caméra, ni invite ni message.
+      action.hidden = !allowed || !!p.shot;
       field.classList.toggle("ready", !!allowed);
       if (allowed) {
         // Le P.C. ouvre le bureau de la colonelle, les autres postes leur dossier.
@@ -126,7 +149,7 @@ export function patrol() {
       } else delete action.dataset.act;
       text(
         status,
-        allowed
+        allowed || p.shot
           ? ""
           : near
             ? data.solo
@@ -161,8 +184,9 @@ export function patrol() {
       const now = performance.now(),
         dt = (now - prev) / 1000;
       prev = now;
-      if (dialog.open || document.hidden) {
+      if (dialog.open || document.hidden || p.shot) {
         clear();
+        if (p.shot) update();
         return;
       }
       // Lire chaque touche une fois par image : un appui bref compte ainsi pour un pas.
@@ -191,17 +215,37 @@ export function patrol() {
       toggle.title = toggle.getAttribute("aria-label");
       // En 2D, choisir un lieu est l'interaction principale : la liste reste ouverte.
       menu.open = flat;
+      // Retour d'un lieu : l'image du lieu quitté s'efface sur la base, et la
+      // caméra glisse de son cadrage aux yeux du joueur.
+      const back = origin();
+      cover(host, flat);
       if (flat) {
         host.replaceChildren();
         host.style.backgroundImage = "url(base.webp)";
       } else {
         host.style.backgroundImage = "";
+        if (back && !still) {
+          const from = shot(back);
+          p.shot = from;
+          (function wait() {
+            if (!host.isConnected || !p.shot) return;
+            if (!host.dataset.triangles) return requestAnimationFrame(wait);
+            glide(from, eyes(from), 900, (pose) => {
+              if (p.shot) p.shot = pose;
+            }).then(() => {
+              p.shot = null;
+              update();
+            });
+          })();
+        }
         scene.open(
           host,
           async () => {
             const { mountBase } = await import("../game/scenes/base.js");
             return (el) =>
-              mountBase(el, p, tick, () => (near && open(near) ? near.id : null));
+              mountBase(el, p, tick, () => (near && open(near) ? near.id : null), {
+                sergeant: first.id || 1,
+              });
           },
           () => {
             flat = true;
@@ -242,8 +286,22 @@ export function patrol() {
       flat = !flat;
       show();
     });
+    depart = async (id) => {
+      if (flat || !host.capture) return;
+      const post = posts.find((s) => s.id === id);
+      if (post && !still && Math.hypot(p.x - post.x, p.z - post.z) < 14) {
+        destination = null;
+        clear();
+        const to = id
+          ? shot(id)
+          : { position: [0, height(post), post.z - 0.4], lookAt: [0, height(post), post.z + 3], hfov: walkFov };
+        p.shot = eyes(to);
+        await glide(p.shot, to, id ? 1100 : 600, (pose) => (p.shot = pose));
+      }
+      hold(host);
+    };
     if (!window.WebGL2RenderingContext) flat = true;
     show();
   }
-  return { mount, close, reset, isFlat: () => flat };
+  return { mount, close, reset, leave, settle, isFlat: () => flat };
 }

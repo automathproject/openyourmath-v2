@@ -1802,3 +1802,9 @@ body.immersive {overflow:hidden}
 @media (max-width:900px) {.screen-bar .mission {flex:1 1 100%;max-width:100%;justify-content:flex-start;order:1}.screen-bar .view-tabs,.screen-bar .game-tools,.screen-bar .me {order:2}}
 @media (max-width:1500px) and (min-width:901px) {.fit-screen:not(.base-screen) .me .who {display:none}}
 @media (max-width:1366px) and (min-width:901px) {.fit-screen .screen-bar {column-gap:10px}.screen-bar .mission {max-width:15em}}
+
+/* Passage d'une scène à l'autre (D20) : l'image de la scène quittée s'efface
+   sur la nouvelle dès sa première image. */
+.scene-cover{position:absolute;object-fit:cover;pointer-events:none;opacity:1;transition:opacity .4s ease}
+.scene-cover.gone{opacity:0}
+@media (prefers-reduced-motion:reduce){.scene-cover{transition-duration:.15s}}

@@ -82,6 +82,55 @@ export const towers = [
 ];
 export const range = { x0: -38, x1: -22, front: -33, back: -38, end: -134 };
 export const compound = { x0: 27.5, z0: -37.5, x1: 36.5, z1: -28.5, gate: [30.5, 33.5] };
+
+// Lieux des dossiers : l'enquête se joue dans la base, autour du détenteur de
+// chaque dossier (patrol.js). Chaque lieu donne la place de ses témoins et de
+// ses objets, et le cadrage de la caméra quand on y enquête. Le sergent suit
+// l'enquête d'un lieu à l'autre : il attend au lieu du dossier en cours.
+// Angle horizontal du cadrage, le même dans la patrouille et dans le dossier,
+// pour que le passage de l'un à l'autre ne change pas l'image.
+export const shotFov = [70, 32, 64];
+// Angle horizontal de la marche : large et stable du portrait au grand écran.
+export const walkFov = [100, 55, 80];
+export const sites = {
+  1: {
+    sergeant: [0, 0, 0],
+    corporal: [1.9, -0.5, -0.25],
+    radio: [4.4, -1.1, -0.45],
+    crate: [-2.3, 1.3, -0.28],
+    booth: [6.6, -2.9],
+    trucks: [[-7.4, -3, 0.5], [-9.4, -5.4, 0.5]],
+    mast: [2.6, -2.6, 7.4],
+    light: [1.6, 4.2, 0.6],
+    camera: { position: [0.8, 3, 11.6], lookAt: [0.8, 2.5, -2.6] },
+  },
+  2: {
+    sergeant: [-32.7, -30.8, 0.3],
+    display: [-27.3, -30.2],
+    chart: [-34.4, -32.55, 3],
+    gauge: [-36.55, -32.55, 3],
+    light: [-31.5, 3.6, -29],
+    camera: { position: [-30.4, 3.1, -20.6], lookAt: [-30.4, 1.9, -33] },
+  },
+  3: {
+    sergeant: [30.6, -30.3, 0.35],
+    console: [34.6, -31.1, -0.35],
+    generator: [35.6, -32.6],
+    light: [32.6, hill.height + 2.2, -30.4],
+    camera: {
+      position: [31.4, ground(31.4, -20.8) + 3.6, -20.8],
+      lookAt: [31.6, hill.height + 2.6, -33.5],
+    },
+  },
+};
+// Cadrage de la caméra d'un lieu, prêt pour le rendu (renderer3d).
+export const shot = (i) => ({
+  position: [...sites[i].camera.position],
+  lookAt: [...sites[i].camera.lookAt],
+  hfov: shotFov,
+  panWidth: 1.2,
+  far: 200,
+});
 export const solids = [
   ...buildings.map((b) => box(b.x, b.z, b.w, b.d)),
   // Hangar ouvert à l'est : fond et côtés.
@@ -90,8 +139,9 @@ export const solids = [
   [-43.2, 6.9, -35, 7.3],
   ...trucks.map(({ x, z }) => box(x, z + 0.3, 2, 4.8)),
   box(-28, -11.4, 8, 1.2), // quai du magasin
-  box(-22.6, -9.2, 1.6, 1.1), // caisse ouverte
   box(2.6, -2.6, 1.1, 1.1), // socle du mât
+  // Témoins et objets des dossiers (sites, plus bas).
+  ...siteSolids(),
   box(-9, 6, 1.4, 1), // monument
   box(42, -12, 3.6, 3.6), // château d'eau
   box(-15, -30, 5.2, 2.1), // camionnette Dumont
@@ -117,6 +167,25 @@ export const solids = [
   ...towers.map(([x, z]) => box(x, z, 2.4, 2.4)),
   box(40.4, 1.6, 0.6, 0.6),
 ];
+
+function siteSolids() {
+  const { 1: yard, 2: stand, 3: radar } = sites;
+  const at = ([x, z], w, d = w) => box(x, z, w, d);
+  return [
+    at(yard.corporal, 0.6),
+    at(yard.radio, 0.6),
+    at(yard.crate, 1.9, 1.4),
+    at(yard.booth, 1.7),
+    ...yard.trucks.map((t) => at(t, 2.6, 3.6)),
+    at(stand.sergeant, 0.6),
+    at(stand.display, 2.1, 0.5),
+    at(stand.chart, stand.chart[2], 0.3),
+    at(stand.gauge, 0.5, 0.4),
+    at(radar.sergeant, 0.6),
+    at(radar.console, 2, 1.1),
+    at(radar.generator, 1.6, 1),
+  ];
+}
 
 export function free(x, z) {
   if (x < inside.minX || x > inside.maxX || z < inside.minZ || z > inside.maxZ)

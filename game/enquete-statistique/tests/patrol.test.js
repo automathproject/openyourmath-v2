@@ -116,31 +116,26 @@ test("Accès solo, fermeture, correction et absence de raccourci direct", () => 
 test("Construction de la scène et suivi de la caméra sans contexte graphique", async (t) => {
   const { Scene } = await import("../public/three.module.min.js");
   const { resources } = await import("../public/engine/rendering/resources.js");
-  const { buildBase } = await import("../public/game/scenes/base.js");
+  const { buildPatrol } = await import("../public/game/scenes/base.js");
+  const { shot, walkFov } = await import("../public/game/layout.js");
   const scene = new Scene(),
     assets = resources(),
     clock = [],
     p = start(),
     position = [0, 1.63, 11],
-    lookAt = [];
+    lookAt = [],
+    pose = { position, lookAt, hfov: walkFov };
   const previous = globalThis.document;
   globalThis.document = {
-    createElement: () => ({
-      getContext: () => ({ fillText() {}, fillRect() {} }),
-    }),
+    // Contexte 2D factice : toute méthode de dessin est sans effet.
+    createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => {} }) }),
   };
   t.after(() => {
     assets.dispose();
     if (previous) globalThis.document = previous;
     else delete globalThis.document;
   });
-  buildBase(
-    { scene, clock, assets, reduce: true },
-    p,
-    () => walk(p, 1, 0, 0.04),
-    position,
-    lookAt,
-  );
+  buildPatrol({ scene, clock, assets, reduce: true }, p, () => walk(p, 1, 0, 0.04), pose);
   for (const fn of clock) fn(1);
   // Le décor fixe est fusionné : peu d'appels de dessin pour toute la base.
   let meshes = 0;
@@ -154,6 +149,47 @@ test("Construction de la scène et suivi de la caméra sans contexte graphique",
   scene.traverse((obj) =>
     assert(obj.matrixWorld.elements.every(Number.isFinite)),
   );
+  // Dans la patrouille, rien n'est cliquable.
+  scene.traverse((obj) => assert(!obj.userData.interaction, obj.userData.interaction));
+  // Un plan imposé (glissement vers un lieu) remplace le regard du joueur.
+  p.shot = shot(1);
+  for (const fn of clock) fn(1.04);
+  assert.deepEqual(position, shot(1).position);
+  assert.equal(pose.hfov, shot(1).hfov);
+  p.shot = null;
+  for (const fn of clock) fn(1.08);
+  assert.equal(pose.hfov, walkFov);
+});
+
+test("Chaque dossier se joue dans la base, avec ses témoins et objets cliquables", async (t) => {
+  const { Scene } = await import("../public/three.module.min.js");
+  const { resources } = await import("../public/engine/rendering/resources.js");
+  const { site } = await import("../public/game/scenes/base.js");
+  const { clues } = await import("../public/clues.js");
+  const previous = globalThis.document;
+  globalThis.document = {
+    createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => {} }) }),
+  };
+  t.after(() => {
+    if (previous) globalThis.document = previous;
+    else delete globalThis.document;
+  });
+  for (const i of [1, 2, 3]) {
+    const scene = new Scene(),
+      assets = resources(),
+      clock = [];
+    const { camera, build, world } = site(i);
+    assert(world);
+    build({ scene, clock, assets, reduce: true }, i === 2 ? { values: [3, 5, 8], remaining: 4, power: 0.5 } : {}, () => {});
+    for (const fn of clock) fn(9);
+    const ids = new Set();
+    scene.traverse((o) => o.userData.interaction && ids.add(o.userData.interaction));
+    assert.deepEqual([...ids].sort(), Object.keys(clues[i]).sort(), "lieu " + i);
+    // La caméra du lieu regarde ses témoins, depuis la base.
+    assert.equal(camera.position.length, 3);
+    assert(camera.far >= 140);
+    assets.dispose();
+  }
 });
 
 test("Angle horizontal stable de la patrouille, borné en portrait et sur un écran très large", async () => {
