@@ -108,7 +108,7 @@ const stage = exploration({
   read: (k) => cache().read(k),
   save: (k, v, i) => (sync ? sync.discover(i, v) : cache().save(k, v)),
   refresh: () => render(false),
-  briefcase: (i, shown) => briefcaseView(data, i, shown),
+  briefcase: (i, shown, readonly) => briefcaseView(data, i, shown, readonly),
 });
 const { nav, home, hub, about, me } = lobby({
   getData,
@@ -119,11 +119,12 @@ const { nav, home, hub, about, me } = lobby({
   offline,
   hubView: stage.hubView,
   soundButton,
+  tools: (owner) => stage.toolButtons(owner),
 });
 function help() {
   show(
     "Règles du jeu",
-    `<ol><li><b>Rejoignez le sergent, la caisse Dumont ou l’analyste. À proximité, utilisez E ou le bouton d’interaction.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Chaque dossier s’ouvre dans son décor. Cliquez sur les personnages et les objets. Le sergent et le caporal, le compteur de mesures ou la console vous remettent les relevés. « Tous les documents » les affiche directement. Le bureau de la colonelle est un onglet du décor. Ouvrez le carnet pour relire vos découvertes ou passez en 2D pour explorer au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de risque indiqué dans le dossier : il varie d’un dossier et d’un élève à l’autre.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision ${data?.timing === "none" ? "l’emporte." : "puis le meilleur temps l’emportent."}</li></ol><p>Dans « Ma partie », conservez votre code personnel. Pour continuer ailleurs, ouvrez « Mes parties » et saisissez ce code. En classe, votre enseignant peut le renouveler. Sur un poste partagé, déconnectez-vous avant de partir.</p>`,
+    `<ol><li><b>Rejoignez le sergent, la caisse Dumont ou l’analyste. À proximité, utilisez E ou le bouton d’interaction.</b> En solo, terminez chaque enquête pour débloquer la suivante. En classe, l’enseignant décide de l’ordre.</li><li><b>Cherchez des indices.</b> Chaque dossier s’ouvre dans son décor. Cliquez sur les personnages et les objets. Le sergent et le caporal, le compteur de mesures ou la console vous remettent les relevés. Ils se rangent dans le porte-documents (touche P), où « Tout ouvrir sans explorer » les affiche directement. Le bureau de la colonelle est un onglet du décor. Le carnet (touche C) regroupe vos découvertes du dossier et du bureau, à côté du décor ou de la fiche. La mission (touche M) rappelle l’étape en cours, et F passe du terrain à la fiche. Passez en 2D pour explorer au clavier. Dépliez « Piste » sous un indice pour obtenir une aide facultative sans perdre de points. Les témoins peuvent se tromper.</li><li><b>Identifiez la méthode.</b> Examinez les relevés, puis proposez le nom du test adapté. Les essais sont sans pénalité. Le lexique est disponible en cas de doute.</li><li><b>Analysez vos données.</b> Copiez le tableau dans Excel ou LibreOffice. Effectuez vos calculs au seuil de risque indiqué dans le dossier : il varie d’un dossier et d’un élève à l’autre.</li><li><b>Rendez votre verdict.</b> Une décision est définitive. Une erreur de calcul entraîne une seule reprise (−${data?.rules.retry ?? 5} points). Les valeurs sont acceptées à 0,05 près, les p-valeurs des dossiers 2 et 3 à 0,01 près et les degrés de liberté doivent être exacts.</li>${data && !data.examTotal ? "" : "<li><b>Passez les examens de grade.</b> Après chaque verdict, la colonelle pose cinq questions dans son bureau. Une bonne réponse rapporte 5 points, soit 75 points au total. Chaque réponse est définitive.</li>"}<li><b>Montez en grade.</b> Les calculs, la décision et l’interprétation rapportent des points. En cas d’égalité, le moins d’erreurs de décision ${data?.timing === "none" ? "l’emporte." : "puis le meilleur temps l’emportent."}</li></ol><p>Dans « Ma partie », conservez votre code personnel. Pour continuer ailleurs, ouvrez « Mes parties » et saisissez ce code. En classe, votre enseignant peut le renouveler. Sur un poste partagé, déconnectez-vous avant de partir.</p>`,
   );
 }
 function lex() {
@@ -149,6 +150,7 @@ const dossier = () =>
     me,
     stageView: stage.stageView,
     documents: stage.documents,
+    tools: (owner) => stage.toolButtons(owner),
     view,
   });
 const state = () => ({ auth, data, current, effects });
@@ -227,6 +229,9 @@ function render(top = true) {
   stage.keep(main);
   display(main, page, { home, hub, dossier, teacher, ranking }, nav, top);
   stage.mount(main);
+  // Fiche affichée : ses relevés sont vus. Puis panneau latéral et pastilles.
+  if (page === "dossier" && view === "analyse") stage.seeDocs(current);
+  stage.panels();
   // Dossier et base tiennent sur un écran : le pied de page s’efface (décision D18).
   document.body.classList.toggle("fit", page === "dossier" || page === "hub");
   const base = main.querySelector(".patrol");
@@ -315,6 +320,7 @@ function showView(next) {
     tab.classList.toggle("on", on);
   }
   sessionStorage.setItem(prefix + "active", JSON.stringify({ auth, page, current, view }));
+  if (view === "analyse") stage.seeDocs(current);
 }
 async function handle(act) {
   const [a, k] = act.split(":"),
@@ -335,12 +341,10 @@ async function handle(act) {
     main.querySelector("#verdict")?.scrollIntoView({ block: "start" });
     return;
   }
-  // « Tous les documents » ouvre l’onglet Analyse, sauf en plein écran où les
-  // relevés s’ouvrent dans le porte-documents.
-  // Après le verdict, ils s’ouvrent dans le porte-documents du décor.
-  if (a === "docs" && !immersion.active())
-    showView(data.cases[i - 1]?.result ? "terrain" : "analyse");
-  if (["notes", "place", "world", "flat", "patrol", "docs", "showDocs", "briefcase", "caseAll", "hush"].includes(a)) {
+  // « Tout ouvrir sans explorer », dans la fiche, y reste ; en plein écran et
+  // après le verdict, les relevés s’ouvrent dans le panneau du porte-documents.
+  if (a === "docs" && !immersion.active() && !data.cases[i - 1]?.result) showView("analyse");
+  if (["notes", "place", "world", "flat", "patrol", "docs", "showDocs", "briefcase", "caseAll", "hush", "closePanel"].includes(a)) {
     stage.act(a, i, page === "dossier" ? current : 0);
     // Changement de lieu : l'ambiance prend le thème du nouveau lieu.
     if (["place", "world", "flat", "patrol"].includes(a))
@@ -474,6 +478,28 @@ root.addEventListener("click", (e) => {
     await sync?.flush();
     return myGames.act("leave");
   });
+});
+// Raccourcis de l’enquête (décision D19) : C carnet, P porte-documents,
+// M mission, F terrain ou fiche. Ils ne jouent ni dans un champ, ni avec une
+// fenêtre ouverte, ni avec Ctrl, Alt ou Cmd. ZQSD, les flèches et E restent
+// au déplacement dans la patrouille.
+document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || dialog.open) return;
+  if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  if (page !== "dossier" && page !== "hub") return;
+  const key = e.key.toLowerCase(),
+    owner = page === "dossier" ? current : 0;
+  // Chaque raccourci suppose la commande correspondante à l’écran.
+  const has = (q) => main.querySelector(q);
+  let act = null;
+  if (key === "c" && has('[data-tool="notes"]')) act = "notes:" + owner;
+  else if (key === "p" && has('[data-tool="docs"]')) act = "briefcase:" + owner;
+  else if (page === "dossier" && key === "m" && has('[data-act="mission:' + current + '"]')) act = "mission:" + current;
+  else if (page === "dossier" && key === "f" && has('[data-act="view:analyse"]'))
+    act = view === "analyse" ? "view:terrain" : "verdict:" + current;
+  if (!act) return;
+  e.preventDefault();
+  void handle(act);
 });
 root.addEventListener("change", (e) => {
   if (e.target.id !== "shared") return;

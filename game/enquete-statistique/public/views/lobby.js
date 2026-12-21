@@ -14,6 +14,7 @@ export function lobby({
   offline,
   hubView,
   soundButton,
+  tools,
 }) {
   const nav = () => {
     const page = getPage(),
@@ -83,8 +84,8 @@ ${page === "home" ? (offline ? "" : b("teacher", "<span>Espace enseignant</span>
          .join("")}</div>`
      : ""
  }
-${b("help", "Règles du jeu", "CircleHelp", "small plain rules")}${me()}</div>
- <div class="screen-body">${hubView(waiting, patrolView(data, soundButton()))}${waiting ? '<div class="actions">' + soundButton() + "</div>" : ""}</div></div>`;
+${tools(0)}${b("help", "Règles du jeu", "CircleHelp", "small plain rules")}${me()}</div>
+ <div class="screen-body">${hubView(waiting, patrolView(data, soundButton()))}${waiting ? '<div class="actions">' + soundButton() + "</div>" : ""}<aside class="side-panel" id="side-panel" data-owner="0" aria-label="Carnet et porte-documents" hidden tabindex="-1"></aside></div></div>`;
   }
   return { nav, home, hub, about, me };
 }

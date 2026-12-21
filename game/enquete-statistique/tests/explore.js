@@ -89,19 +89,24 @@ try {
       "0/" + spots[i].length,
     );
     if (i) {
-      // Les documents sont dans l’onglet Analyse (décision D18).
+      // Les documents sont dans l’onglet Fiche (décision D18) ; l’objectif
+      // demande d’abord les relevés (décision D19).
       assert.equal(await page.locator("#documents .tablebox").count(), 0);
       assert.equal(await page.locator("#documents .documents-hint").count(), 1);
       assert(!(await page.locator("#documents").isVisible()));
+      assert.match(await page.locator(".screen-bar .goal").innerText(), /Obtenez les relevés · 0\//);
     }
     if (i === 3) {
-      // « Tous les documents » ouvre les relevés dans l’onglet Analyse, sans
-      // passer par le décor ; l’onglet Terrain ramène au décor, toujours monté.
-      await stage.locator('[data-act="docs:3"]').click();
-      await page.locator("#documents .tablebox").first().waitFor();
-      assert(await page.locator("#documents").isVisible());
+      // « Tout ouvrir sans explorer », dans le porte-documents (touche P),
+      // ouvre les relevés sans passer par le décor ; Échap le referme.
+      await page.keyboard.press("p");
+      await page.locator(".side-panel h2", { hasText: "Porte-documents" }).waitFor();
+      await page.locator('.side-panel [data-act="caseAll:3"]').click();
+      await page.locator(".side-panel .paper:not(.sealed) .tablebox").first().waitFor();
       assert.equal(await page.locator("#documents .documents-hint").count(), 0);
-      await click("view:terrain");
+      assert.doesNotMatch(await page.locator(".screen-bar .goal").innerText(), /Obtenez/);
+      await page.keyboard.press("Escape");
+      await page.locator(".side-panel").waitFor({ state: "hidden" });
       await stage.locator(".vista canvas").waitFor();
     }
     // Les positions sont relevées sur une vue de 978 pixels de large.
@@ -148,11 +153,14 @@ try {
         tablesOf[i],
       );
       assert.equal(await page.locator("#documents .documents-hint").count(), 0);
-      // Le porte-documents du décor compte les relevés remis.
-      assert.equal(
-        await stage.locator(".case-button [data-docs]").innerText(),
-        tablesOf[i] + "/" + tablesOf[i],
-      );
+      // Les relevés remis sont tous là : l’objectif passe à la suite, et la
+      // pastille du porte-documents compte ceux qui n’ont pas été consultés.
+      assert.doesNotMatch(await page.locator(".screen-bar .goal").innerText(), /Obtenez/);
+      if (i < 3)
+        assert.equal(
+          await page.locator('.screen-bar [data-tool="docs"] .badge').innerText(),
+          String(tablesOf[i]),
+        );
     }
     console.log(
       "Scène",
@@ -177,13 +185,24 @@ try {
       await click("audio");
       await page.getByRole("button", {name: "Activer le son"}).waitFor();
     }
-    await stage.locator('[data-act="notes:' + i + '"]').click();
+    // Le carnet du dossier (touche C) s’ouvre en panneau latéral : il regroupe
+    // le lieu du dossier et le bureau (décision D19).
+    // La pastille compte les indices relevés depuis la dernière lecture.
+    assert.equal(
+      await page.locator('.screen-bar [data-tool="notes"] .badge').innerText(),
+      String(n),
+    );
+    await page.locator('.screen-bar [data-act="notes:' + i + '"]').click();
     // Toute action attend d'abord l'envoi au serveur des indices relevés
     // (sync.flush) : le carnet s'ouvre après cet aller-retour.
-    await page.locator("#modal-title", { hasText: "Carnet" }).waitFor();
-    assert.equal(await page.locator("dialog .entry").count(), n);
-    assert.equal(await page.locator("dialog .entry .lead").count(), i ? n : 0);
-    await click("dismiss");
+    await page.locator(".side-panel h2", { hasText: "Carnet" }).waitFor();
+    const here = page.locator('.side-panel [data-place="' + i + '"] .entry');
+    assert.equal(await here.count(), n);
+    assert.equal(await here.locator(".lead").count(), i ? n : 0);
+    assert.equal(await page.locator(".side-panel .entry.new").count(), n);
+    await click("closePanel");
+    await page.locator(".side-panel").waitFor({ state: "hidden" });
+    assert(!(await page.locator('.screen-bar [data-tool="notes"] .badge').isVisible()));
     if (i === 1) {
       // Le bureau de la colonelle est un onglet du décor du dossier.
       await stage.locator('[data-act="place:0"]').click();
@@ -227,15 +246,16 @@ try {
       // il couvre les outils : on le ferme (Échap) avant d'ouvrir le carnet.
       for (const n of [20, 30, 40]) {
         await click("briefcase:2");
-        if (n > 20) await click("buy");
+        // La réserve est aussi en tête de la fiche, dans l’onglet masqué.
+        if (n > 20) await page.locator('.side-panel [data-act="buy"]').click();
         await page
-          .locator(".briefcase .sample")
+          .locator(".side-panel .sample")
           .getByText(n + " mesures sur 40")
           .waitFor();
         // Le stand est remonté pour montrer les mesures achetées.
         await page.waitForSelector(".stage .vista[data-triangles] canvas");
         await page.keyboard.press("Escape");
-        await page.locator(".briefcase").waitFor({ state: "hidden" });
+        await page.locator(".side-panel").waitFor({ state: "hidden" });
         await click("notes:2");
         const counter = page
           .locator(".entry")
@@ -245,8 +265,8 @@ try {
           await counter.innerText(),
           new RegExp("vos " + n + " mesures"),
         );
-        assert.equal(await page.locator("dialog .entry").count(), 5);
-        await click("dismiss");
+        assert.equal(await page.locator('.side-panel [data-place="2"] .entry').count(), 5);
+        await click("closePanel");
       }
     }
     await click("hub");
@@ -259,11 +279,11 @@ try {
   if (!await page.locator(".guided").count()) await page.click(".switchView");
   await page.click('[data-post="1"]');
   await click("case:1");
-  await page.locator(".stage [data-count]").waitFor();
+  await page.locator(".stage [data-count]").waitFor({ state: "attached" });
   assert.equal(await page.locator("#documents .tablebox").count(), 2);
   await click("notes:1");
-  assert.equal(await page.locator(".entry").count(), 8);
-  await click("dismiss");
+  assert.equal(await page.locator('.side-panel [data-place="1"] .entry').count(), 8);
+  await click("closePanel");
   await page.addInitScript(() => {
     Object.defineProperty(window, "WebGL2RenderingContext", {
       value: undefined,

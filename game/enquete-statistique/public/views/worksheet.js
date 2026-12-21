@@ -125,16 +125,22 @@ function documentsPanel(data, i, c, shown) {
     )
     .join("");
   const all = shown.length === c.sheet.tables.length;
-  return `<h2>Documents de l’enquête</h2><p>${esc(c.sheet.instruction)}</p>
+  return `<h2>Porte-documents</h2><p>${esc(c.sheet.instruction)}</p>
  <p>Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à <strong>3 décimales</strong>.${esc(c.sheet.precision)}</p>
- ${all ? "" : `<div class="notice documents-hint"><p>${icons.FolderOpen} ${esc(whereDocuments[i])}</p>${b("docs:" + i, "Tous les documents", "FolderOpen", "small")}</div>`}
+ ${all ? "" : `<div class="notice documents-hint"><p>${icons.FolderOpen} ${esc(whereDocuments[i])}</p>${b("docs:" + i, "Tout ouvrir sans explorer", "FolderOpen", "small")}</div>`}
  ${tables}
  ${c.values && shown.length ? '<label class="check"><input id="comma" type="checkbox" checked>Copier avec une virgule décimale</label>' : ""}`;
 }
 // Porte-documents du décor : les relevés obtenus, présentés comme des feuilles
 // avec leurs boutons de copie, et les relevés encore détenus par un témoin.
-export function briefcaseView(data, i, shown) {
+// Porte-documents d’un dossier. Dans la base (readonly), les relevés obtenus
+// de chaque dossier, en lecture seule, sous le titre du dossier.
+export function briefcaseView(data, i, shown, readonly = false) {
   const c = data.cases[i - 1];
+  if (readonly)
+    return `<section class="brief-case"><h3>Dossier 0${i} · ${title[i]}</h3>${c.sheet.tables
+      .map((table, j) => (shown.includes(j) ? `<article class="paper">${tablesMarkup([table], () => "")}</article>` : ""))
+      .join("")}</section>`;
   const owners = {};
   for (const { tables, label, by } of Object.values(holders[i] ?? {}))
     for (const j of tables) owners[j] = { label, who: by };
@@ -161,23 +167,38 @@ export function missionView(data, i) {
   const c = data.cases[i - 1];
   return `<div class="kicker">Dossier 0${i} · Mission de la colonelle</div><h2>${title[i]}</h2><p>« ${esc(mission(i, c))} »</p><div class="actions compact">${b("dismiss", "Retour à l’enquête", "Eye", "primary")}</div>`;
 }
+// Onglets de l’écran du dossier : le terrain (décor) et la fiche (porte-documents
+// et fiche de verdict). F bascule de l’un à l’autre (décision D19).
 export function viewTabs(view) {
   const tab = (id, label, icon) =>
-    `<button type="button" role="tab" class="small${view === id ? " on" : ""}" data-act="view:${id}" aria-selected="${view === id}" aria-controls="case-${id}" id="tab-${id}">${icons[icon]}${label}</button>`;
-  return `<div class="view-tabs actions compact" role="tablist" aria-label="Écran du dossier">${tab("terrain", "Terrain", "Eye")}${tab("analyse", "Analyse", "ClipboardList")}</div>`;
+    `<button type="button" role="tab" class="small${view === id ? " on" : ""}" data-act="view:${id}" aria-selected="${view === id}" aria-controls="case-${id}" id="tab-${id}" aria-keyshortcuts="F" title="${label} (F)">${icons[icon]}${label}</button>`;
+  return `<div class="view-tabs actions compact" role="tablist" aria-label="Écran du dossier">${tab("terrain", "Terrain", "Eye")}${tab("analyse", "Fiche", "ClipboardList")}<kbd aria-hidden="true">F</kbd></div>`;
+}
+// Suivi d’objectif (décision D19) : l’étape en cours, d’après l’état connu du
+// dossier. Un clic ou M ouvre la mission.
+export function objective(data, i, shown) {
+  const c = data.cases[i - 1];
+  const total = c.sheet.tables.length;
+  if (c.result) return c.exam?.next ? "Verdict rendu · examen de grade au bureau" : "Dossier clos · relisez le rapport";
+  if (data.status === "closed") return "Séance terminée";
+  if (shown.length < total) return "Obtenez les relevés · " + shown.length + "/" + total;
+  if (c.method && !c.method.solved) return "Identifiez la méthode dans la fiche";
+  if (c.retry) return "Reprise : vérifiez vos calculs";
+  return "Calculez, puis rendez votre verdict";
 }
 export function dossierView(
   data,
   i,
-  { hub, me, stageView, documents, view = "terrain" },
+  { hub, me, stageView, documents, tools, view = "terrain" },
 ) {
   const c = data.cases[i - 1];
   if (!c || (!data.open.includes(i) && !c.result && data.status !== "closed"))
     return hub();
   return `<div class="wrap fit-screen" data-view="${view}">
- <div class="screen-bar"><div class="screen-title"><div class="kicker">Dossier 0${i}</div><h1>${title[i]}</h1></div>${b("mission:" + i, "Mission", "FileText", "small plain mission")}${viewTabs(view)}${me()}</div>
+ <div class="screen-bar"><div class="screen-title"><div class="kicker">Dossier 0${i}</div><h1>${title[i]}</h1></div>${b("mission:" + i, '<span class="goal">' + esc(objective(data, i, documents(i))) + "</span><kbd>M</kbd>", "Crosshair", "small plain mission", 'aria-keyshortcuts="M" title="Mission · ' + esc(objective(data, i, documents(i))) + ' (M)"')}${viewTabs(view)}${tools(i)}${me()}</div>
  <div class="screen-body">
  <div class="pane" id="case-terrain" role="tabpanel" aria-labelledby="tab-terrain">${stageView(i)}</div>
  <div class="pane work${c.result ? " done" : ""}" id="case-analyse" role="tabpanel" aria-labelledby="tab-analyse"><section class="panel" id="documents">${documentsPanel(data, i, c, documents(i))}</section>
- <section class="panel" id="verdict">${c.result ? correction(data, i, c) : data.status === "closed" ? "<h2>Séance terminée</h2><p>Vous n’avez pas rendu de verdict.</p>" : verdict(data, i, c, documents(i))}</section></div></div></div>`;
+ <section class="panel" id="verdict">${c.result ? correction(data, i, c) : data.status === "closed" ? "<h2>Séance terminée</h2><p>Vous n’avez pas rendu de verdict.</p>" : verdict(data, i, c, documents(i))}</section></div>
+ <aside class="side-panel" id="side-panel" data-owner="${i}" aria-label="Carnet et porte-documents" hidden tabindex="-1"></aside></div></div>`;
 }

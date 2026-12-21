@@ -66,11 +66,12 @@ try {
     if (!(await student.locator(".guided").count())) await student.click(".switchView");
     await student.click('[data-post="' + i + '"]');
     await act(student, "case:" + i);
-    // La fiche est dans l’onglet Analyse, à côté des documents (décision D18).
-    // « Tous les documents », sous le décor, y conduit aussi.
-    await act(student, i === 2 ? "docs:2" : "view:analyse");
+    // La fiche est dans l’onglet Fiche, à côté du porte-documents (D18, D19).
+    await act(student, "view:analyse");
     if (i === 2) {
-      // La réserve de mesures ouvre la fiche, à côté de la liste des mesures.
+      // « Tout ouvrir sans explorer » donne la liste des mesures ; la réserve
+      // ouvre alors la fiche.
+      await act(student, "docs:2");
       await act(student, "buy");
       await student.getByText("30 mesures sur 40").waitFor();
     }

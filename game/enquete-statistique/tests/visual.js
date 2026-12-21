@@ -131,12 +131,15 @@ try {
       );
     assert.deepEqual(labels.sort(), names.sort());
     await page
-      .locator('.stage [data-act="notes:' + i + '"]')
+      .locator('.screen-bar [data-act="notes:' + i + '"]')
       .evaluate((el) => el.click());
-    await page.locator("#modal-title", { hasText: "Carnet" }).waitFor();
-    assert.equal(await page.locator(".entry").count(), targets.length);
-    await capture("carnet-" + i, "dialog");
-    await click("dismiss");
+    await page.locator(".side-panel h2", { hasText: "Carnet" }).waitFor();
+    assert.equal(
+      await page.locator('.side-panel [data-place="' + i + '"] .entry').count(),
+      targets.length,
+    );
+    await capture("carnet-" + i, ".side-panel");
+    await click("closePanel");
     await click("world:" + i);
     await wait(".stage .vista[data-triangles] canvas");
     if (i === 2)

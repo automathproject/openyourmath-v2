@@ -35,13 +35,13 @@ export function immersive() {
     if (!document.fullscreenElement && active()) exit();
   });
   // Sans plein écran (refusé ou indisponible), Échap quitte le mode immersif
-  // si aucune fenêtre ni le porte-documents n’est ouvert.
+  // si aucune fenêtre ni le panneau latéral n’est ouvert.
   document.addEventListener("keydown", (e) => {
     if (
       e.key === "Escape" &&
       active() &&
       !document.fullscreenElement &&
-      !document.querySelector("dialog[open], .briefcase:not([hidden])")
+      !document.querySelector("dialog[open], .side-panel:not([hidden])")
     )
       exit();
   });

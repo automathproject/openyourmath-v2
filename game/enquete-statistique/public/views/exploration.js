@@ -23,8 +23,9 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     hubPlace = "patrol",
     stage = null,
     kept = null,
-    // Dossier dont le porte-documents est ouvert, et relevé tout juste remis.
-    caseOwner = null,
+    // Panneau latéral ouvert (carnet ou porte-documents, décision D19), et
+    // relevé tout juste remis.
+    panel = null,
     pulse = false;
   const prompt =
     "Interrogez les personnages et examinez les objets en cliquant dessus.";
@@ -76,13 +77,6 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     );
   }
 
-  const notebookButton = (p) =>
-    b(
-      "notes:" + p,
-      'Carnet <span data-count="' + p + '">' + bookFor(p).progress() + "</span>",
-      "BookOpen",
-      "small",
-    );
   // Un seul bouton de son : ambiance, voix et effets (ui.js).
   const audioButton = () =>
     b(
@@ -101,23 +95,141 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       clue.topic && r ? hintFor(clue, r) : "",
     );
   }
-  function notes(p) {
-    const ids = bookFor(p).ids();
-    show(
-      "Carnet · " + places[p].title,
-      '<div class="kicker">Indices relevés · ' +
-        bookFor(p).progress() +
-        "</div>" +
-        (ids.length
-          ? ids
-              .map((id) => '<div class="entry">' + line(p, id) + "</div>")
-              .join("")
-          : "<p>Aucun indice pour le moment. Explorez les lieux pour interroger les témoins et examiner les objets.</p>") +
-        '<div class="actions compact">' +
-        b("dismiss", "Retour au décor", "Eye", "primary") +
-        "</div>",
-      true,
+  // Pastilles « nouveau » : indices et relevés déjà vus dans le carnet ou le
+  // porte-documents, gardés pour l’onglet du navigateur.
+  // Clés rangées avec le cache du joueur : effacées avec lui en quittant.
+  const seenKey = (kind, n) => "enquete.v1." + token() + ".seen." + kind + "." + n;
+  function seen(kind, n) {
+    try {
+      return JSON.parse(sessionStorage.getItem(seenKey(kind, n)) || "[]");
+    } catch {
+      return [];
+    }
+  }
+  function see(kind, n, ids) {
+    const old = seen(kind, n);
+    if (ids.every((id) => old.includes(id))) return;
+    sessionStorage.setItem(seenKey(kind, n), JSON.stringify([...new Set([...old, ...ids])]));
+  }
+  // Un carnet par dossier : son lieu puis le bureau de la colonelle. Dans la
+  // base, le bureau puis les lieux des dossiers où un indice a été relevé.
+  // Les clés enregistrées restent celles de chaque lieu.
+  const notePlaces = (owner) =>
+    owner
+      ? [owner, 0]
+      : [0, 1, 2, 3].filter((p) => p === 0 || bookFor(p).ids().length);
+  const unseenNotes = (owner) =>
+    notePlaces(owner).reduce(
+      (n, p) => n + bookFor(p).ids().filter((id) => !seen("clues", p).includes(id)).length,
+      0,
     );
+  const unseenDocs = (owner) =>
+    owner && !getData().cases[owner - 1]?.result
+      ? documents(owner).filter((j) => !seen("docs", owner).includes(j)).length
+      : 0;
+  function notesView(owner) {
+    const places_ = notePlaces(owner);
+    const html = places_
+      .map((p) => {
+        const book = bookFor(p),
+          old = seen("clues", p),
+          ids = book.ids().slice().reverse();
+        return (
+          '<section class="notes-place" data-place="' + p + '"><h3>' + esc(places[p].title) +
+          ' <small>' + book.progress() + "</small></h3>" +
+          (ids.length
+            ? ids
+                .map((id) => {
+                  const fresh = !old.includes(id);
+                  return '<div class="entry' + (fresh ? " new" : "") + '">' +
+                    (fresh ? '<span class="new-tag">Nouveau</span>' : "") + line(p, id) + "</div>";
+                })
+                .join("")
+            : '<p class="empty">Aucun indice pour le moment. Interrogez les témoins et examinez les objets.</p>') +
+          "</section>"
+        );
+      })
+      .join("");
+    for (const p of places_) see("clues", p, bookFor(p).ids());
+    return html;
+  }
+  function docsView(owner) {
+    if (owner) {
+      const shown = documents(owner);
+      see("docs", owner, shown);
+      return briefcase(owner, shown);
+    }
+    const data = getData();
+    const html = [1, 2, 3]
+      .filter((i) => data.cases[i - 1] && documents(i).length)
+      .map((i) => briefcase(i, documents(i), true))
+      .join("");
+    return html || '<p class="empty">Aucun relevé pour le moment. Les témoins et les objets des dossiers vous les remettront.</p>';
+  }
+  // Barre d’outils de l’enquête (décision D19) : la même sur la patrouille, le
+  // terrain et la fiche. En plein écran, une copie apparaît dans la scène.
+  function toolButtons(owner, extra = "") {
+    const tool = (kind, act, label, icon, key) =>
+      `<button type="button" class="small tool" data-tool="${kind}" data-owner="${owner}" data-act="${act}:${owner}" aria-expanded="false" aria-controls="side-panel" aria-keyshortcuts="${key}" title="${label} (${key})">${icons[icon]}<span class="label">${label}</span><kbd>${key}</kbd><b class="badge" hidden></b></button>`;
+    return (
+      '<div class="game-tools actions compact' + extra + '" role="toolbar" aria-label="Outils de l’enquête">' +
+      tool("notes", "notes", "Carnet", "BookOpen", "C") +
+      tool("docs", "briefcase", "Porte-documents", "Briefcase", "P") +
+      "</div>"
+    );
+  }
+  function tools() {
+    for (const button of root.querySelectorAll("[data-tool]")) {
+      const kind = button.dataset.tool,
+        owner = Number(button.dataset.owner);
+      const on = panel?.kind === kind && panel.owner === owner;
+      button.setAttribute("aria-expanded", String(on));
+      button.classList.toggle("on", on);
+      const n = kind === "notes" ? unseenNotes(owner) : unseenDocs(owner);
+      const badge = button.querySelector(".badge");
+      badge.hidden = !n;
+      badge.textContent = n ? String(n) : "";
+      button.title = button.title.replace(/ · \d+ nouveaux?$/, "") + (n ? " · " + n + (n > 1 ? " nouveaux" : " nouveau") : "");
+      if (kind === "docs" && pulse) {
+        button.classList.remove("pulse");
+        void button.offsetWidth;
+        button.classList.add("pulse");
+      }
+    }
+    pulse = false;
+  }
+  // Panneau latéral : à gauche de la zone de jeu, il laisse voir la fiche ou
+  // le décor. Il se ferme en changeant d’écran, avec Fermer ou avec Échap.
+  let panelHtml = "";
+  function panels() {
+    const el = root.querySelector(".side-panel");
+    if (panel && (!el || Number(el.dataset.owner) !== panel.owner)) panel = null;
+    if (el) {
+      el.hidden = !panel;
+      if (panel) {
+        const html =
+          '<header><div><div class="kicker">' + (panel.owner ? "Dossier 0" + panel.owner : "Base 07") +
+          '</div><h2 tabindex="-1">' + (panel.kind === "notes" ? "Carnet d’enquête" : "Porte-documents") + "</h2></div>" +
+          b("closePanel", "Fermer", "X", "small", 'title="Fermer (Échap)"') +
+          '</header><div class="panel-body">' +
+          (panel.kind === "notes" ? notesView(panel.owner) : docsView(panel.owner)) +
+          "</div>";
+        // Ne remplacer le contenu que s’il change, pour garder le défilement.
+        if (html !== panelHtml || !el.firstChild) el.innerHTML = panelHtml = html;
+      } else panelHtml = "";
+    }
+    tools();
+  }
+  function toggle(kind, owner, force) {
+    const open = force ?? !(panel?.kind === kind && panel.owner === owner);
+    const before = panel;
+    panel = open ? { kind, owner } : null;
+    panels();
+    if (panel) root.querySelector(".side-panel h2")?.focus({ preventScroll: true });
+    else if (before)
+      [...root.querySelectorAll('[data-tool="' + before.kind + '"]')]
+        .find((el) => el.offsetParent)
+        ?.focus({ preventScroll: true });
   }
 
   // Onglets du lieu dans un dossier : son décor et le bureau de la colonelle.
@@ -143,13 +255,13 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       "</div>"
     );
   }
-  // Le décor est l’écran de jeu : lieux en haut à gauche, porte-documents et
-  // plein écran en haut à droite, outils (carnet, 2D/3D, son) dessous, bandeau
-  // de dialogue et accès à la base et à la fiche de verdict en bas. Sur un
-  // écran étroit, le bandeau et les outils repassent sous le décor (game.css).
+  // Le décor est l’écran de jeu : lieux en haut à gauche, plein écran, 2D/3D
+  // et son en haut à droite, bandeau de dialogue et accès à la base en bas.
+  // Le carnet, le porte-documents et la fiche sont dans la barre de l’écran ;
+  // en plein écran, une copie apparaît dans la scène. Sur un écran étroit, le
+  // bandeau et les outils repassent sous le décor (game.css).
   function stageView(owner) {
     const p = placeOf(owner);
-    const holder = owner ? holders[owner] : {};
     const mode = flat
       ? b("world:" + p, "3D", "Eye", "small", 'aria-label="Explorer en 3D" title="Explorer en 3D"')
       : b("flat:" + p, "2D", "ListChecks", "small", 'aria-label="Explorer en 2D" title="Explorer en 2D"');
@@ -157,15 +269,13 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     <div class="scene">
     <div class="vista" style="--still:url(${places[p].still})"><span>Chargement du décor…</span></div>
     ${tabs(owner)}
-    <div class="hud">${owner ? `<button type="button" class="case-button" data-act="briefcase:${owner}" aria-expanded="false">${icons.Briefcase}<span>Porte-documents</span><b data-docs></b></button>` : ""}${screenButton()}</div>
-    ${owner ? '<aside class="briefcase" aria-label="Porte-documents" hidden></aside>' : ""}
+    <div class="hud">${toolButtons(owner, " only-immersive")}${screenButton()}</div>
     <div class="scene-foot">
-    <div class="discovery" role="status"><div class="kicker">Recherche d’indices · ${esc(places[p].title)}</div><div class="witness">${prompt}</div><button type="button" class="hush" data-act="hush" aria-label="Fermer la réplique" title="Fermer (Échap)" hidden>${icons.X}</button></div>
-    ${owner ? `<div class="foot-actions">${b("hub", "Base", "House", "small")}${b("verdict:" + owner, "Fiche de verdict", "Gavel", "small")}</div>` : ""}
+    <div class="discovery" role="status"><div class="kicker"><span class="status">Recherche d’indices · ${esc(places[p].title)}</span> · <span data-count="${p}">${bookFor(p).progress()}</span></div><div class="witness">${prompt}</div><button type="button" class="hush" data-act="hush" aria-label="Fermer la réplique" title="Fermer (Échap)" hidden>${icons.X}</button></div>
+    ${owner ? `<div class="foot-actions">${b("hub", "Base", "House", "small")}${b("verdict:" + owner, "Fiche de verdict", "Gavel", "small only-immersive")}</div>` : ""}
     </div>
-    <div class="hud-tools">${notebookButton(p)}<span class="mode">${mode}</span><span class="audio">${audioButton()}</span></div>
+    <div class="hud-tools"><span class="mode">${mode}</span><span class="audio">${audioButton()}</span></div>
     </div>
-    ${owner && Object.keys(holder).length ? `<div class="actions compact stage-actions">${b("docs:" + owner, "Tous les documents", "FolderOpen", "small")}</div>` : ""}
   </section>`;
   }
   function hubView(waiting, patrolHtml) {
@@ -186,60 +296,27 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       // Les onglets suivent l’état courant (par exemple après un verdict).
       stage = kept;
       kept = null;
-      return fill();
+      return;
     }
     kept = null;
     open(section, owner);
   }
-  // Porte-documents : compteur, état du bouton et feuilles, à jour après
-  // chaque rendu de la page (relevé remis, mesures achetées, verdict).
-  let papers = "";
-  function fill() {
-    const section = stage?.element;
-    const panel = section?.querySelector(".briefcase");
-    if (!panel) return;
-    const owner = Number(section.dataset.stage.split(":")[0]);
-    const button = section.querySelector(".case-button");
-    const shown = documents(owner);
-    button.querySelector("[data-docs]").textContent =
-      shown.length + "/" + getData().cases[owner - 1].sheet.tables.length;
-    const on = caseOwner === owner;
-    button.setAttribute("aria-expanded", String(on));
-    button.classList.toggle("on", on);
-    if (pulse) {
-      pulse = false;
-      button.classList.remove("pulse");
-      void button.offsetWidth;
-      button.classList.add("pulse");
-    }
-    panel.hidden = !on;
-    if (!on) return;
-    // Ne remplacer les feuilles que si elles changent, pour garder le défilement.
-    const html =
-      '<header><div><div class="kicker">Dossier 0' + owner + "</div><h2 tabindex=\"-1\">Porte-documents</h2></div>" +
-      b("briefcase:" + owner, "Fermer", "X", "small") +
-      "</header>" +
-      briefcase(owner, shown);
-    if (html !== papers || !panel.firstChild) panel.innerHTML = papers = html;
-  }
-  // Échap ferme d’abord la réplique affichée, puis le porte-documents, avant
+  // Échap ferme d’abord le panneau latéral, puis la réplique affichée, avant
   // de quitter le plein écran (immersive.js écoute ensuite).
   document.addEventListener(
     "keydown",
     (e) => {
       if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
-      if (caseOwner === null && stage?.talking?.()) {
+      if (panel) {
+        toggle(panel.kind, panel.owner, false);
+        e.stopImmediatePropagation();
+      } else if (stage?.talking?.()) {
         stage.hush();
         e.stopImmediatePropagation();
       }
     },
     { capture: true },
   );
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || caseOwner === null || document.querySelector("dialog[open]")) return;
-    caseOwner = null;
-    fill();
-  });
   // Le son n'est pas coupé en quittant le décor : ui.js règle l'ambiance du
   // lieu suivant. Seule la voix du témoin s'interrompt.
   function close() {
@@ -256,13 +333,14 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     const next = fresh.firstElementChild;
     section.replaceWith(next);
     open(next, owner);
+    tools();
   }
   function open(section, owner) {
     const p = placeOf(owner);
     const $ = (s) => section.querySelector(s);
     const host = $(".vista"),
       band = $(".discovery"),
-      status = $(".discovery .kicker"),
+      status = $(".discovery .kicker .status"),
       message = $(".witness"),
       closer = $(".hush");
     const idle = "Recherche d’indices · " + places[p].title;
@@ -288,9 +366,6 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       },
     };
     stage = current;
-    if (caseOwner !== owner) caseOwner = null;
-    papers = "";
-    fill();
     const book = bookFor(p);
     const { describe, inspect } = inspection(
       places[p].entries,
@@ -300,6 +375,8 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
           for (const count of root.querySelectorAll('[data-count="' + p + '"]'))
             count.textContent = book.progress();
           audio.cue("mark");
+          // Carnet ouvert : il s’enrichit ; sinon sa pastille compte la nouveauté.
+          panels();
         }
         status.textContent = !fresh
           ? "Déjà dans le carnet"
@@ -313,7 +390,7 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
           const added = openTables(owner, held.tables);
           message.insertAdjacentHTML(
             "beforeend",
-            `<p class="handover">${icons.Briefcase}<span>${esc(held.label)} · ${added ? "rangé dans le porte-documents" : "déjà dans le porte-documents"}</span>${b("showDocs", "Consulter", "", "small")}</p>`,
+            `<p class="handover">${icons.Briefcase}<span>${esc(held.label)} · ${added ? "rangé dans le porte-documents" : "déjà dans le porte-documents"}</span>${b("showDocs", "Consulter · P", "", "small")}</p>`,
           );
           if (added) {
             pulse = true;
@@ -366,7 +443,10 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
 
   // Actions du décor. Retourne true si l’action a été traitée.
   function act(a, i, owner) {
-    if (a === "notes") return notes(i), true;
+    if (a === "notes") return toggle("notes", i), true;
+    if (a === "briefcase") return toggle("docs", i), true;
+    if (a === "showDocs") return toggle("docs", owner, true), true;
+    if (a === "closePanel") return panel && toggle(panel.kind, panel.owner, false), true;
     if (a === "hush") return stage?.hush?.(), true;
     if (a === "place" || a === "world" || a === "flat") {
       if (a !== "place") flat = a === "flat";
@@ -384,35 +464,26 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
       refresh();
       return true;
     }
-    if (a === "docs") {
+    // « Tout ouvrir sans explorer » : dans la fiche, les relevés s’ajoutent à
+    // la colonne du porte-documents ; en plein écran et après le verdict, ils
+    // s’ouvrent dans le panneau.
+    if (a === "docs" || a === "caseAll") {
       showAll(i);
-      // En plein écran, et après le verdict (le rapport occupe l’onglet
-      // Analyse), les documents s’ouvrent dans le porte-documents.
-      if (document.body.classList.contains("immersive") || getData().cases[i - 1]?.result)
-        caseOwner = i;
+      if (a === "caseAll" || document.body.classList.contains("immersive") || getData().cases[i - 1]?.result)
+        panel = { kind: "docs", owner: i };
       refresh();
-      if (caseOwner !== i)
-        root.querySelector("#documents")?.scrollIntoView({ block: "start" });
-      return true;
-    }
-    if (a === "showDocs" || a === "briefcase") {
-      const target = a === "briefcase" ? i : owner;
-      caseOwner = a === "briefcase" && caseOwner === target ? null : target;
-      fill();
-      if (caseOwner !== null)
-        stage?.element.querySelector(".briefcase h2")?.focus?.();
-      return true;
-    }
-    if (a === "caseAll") {
-      showAll(i);
-      caseOwner = i;
-      refresh();
+      if (!panel) root.querySelector("#documents")?.scrollIntoView({ block: "start" });
       return true;
     }
     return false;
   }
+  // Fiche affichée : les relevés de la colonne de gauche sont vus.
+  function seeDocs(i) {
+    if (i) see("docs", i, documents(i));
+    tools();
+  }
   function reset() {
-    caseOwner = null;
+    panel = null;
     chosen.clear();
     hubPlace = "patrol";
     close();
@@ -421,6 +492,10 @@ export function exploration({ root, show, getData, token, read, save, refresh, b
     stageView,
     hubView,
     documents,
+    toolButtons,
+    panels,
+    seeDocs,
+    panelOpen: () => panel,
     keep,
     mount,
     close,
