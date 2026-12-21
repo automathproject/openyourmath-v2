@@ -4,13 +4,15 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
-## Prochaine version, non livrée
+## 2026.12.21-1, 21 décembre 2026
 
 **Un écran sans défilement sur ordinateur.** Dans un dossier, une barre mince donne le titre, la mission (bouton « Mission »), le joueur et ses points, et deux onglets séparent le **Terrain**, où le décor remplit l’écran, et l’**Analyse**, où les documents et la fiche de verdict sont côte à côte. « Tous les documents » et « Fiche de verdict » mènent à l’onglet Analyse ; l’onglet choisi est gardé au rechargement. Après le verdict, le rapport de la colonelle occupe toute la largeur sur deux colonnes, et les relevés s’ouvrent dans le porte-documents du décor. La base suit la même barre. Le pied de page est masqué sur ces écrans ; « Jeux », dans l’en-tête, reste la sortie vers le catalogue. Voir la décision D18 du [journal de conception](conception/decisions.md).
 
 **Un carnet, un porte-documents et une barre d’outils comme dans un jeu.** Le carnet de chaque dossier regroupe le lieu du dossier et le bureau ; il s’ouvre, comme le porte-documents, dans un panneau latéral qui laisse voir la fiche ou le décor, y compris dans la patrouille. La barre de l’écran donne l’étape en cours (elle ouvre la mission), les onglets Terrain et Fiche, le carnet et le porte-documents, avec une pastille pour les nouveautés. Raccourcis : C carnet, P porte-documents, M mission, F terrain ou fiche. « Analyse » devient « Fiche », « Documents de l’enquête » devient « Porte-documents » et « Tous les documents » disparaît du dessous du décor. Voir la décision D19 et l’[étude de la vue du joueur](conception/etude-vue-joueur.md).
 
-**Compatibilité.** Aucun changement de données, de serveur ni de barème : les parties en cours reprennent telles quelles. Les captures de référence de la base et des décors sont à réenregistrer.
+**Compatibilité.** Aucun changement de données, de serveur ni de barème : les parties en cours reprennent telles quelles, avec leurs carnets (les clés restent celles de chaque lieu). À la reprise, les indices déjà relevés comptent une fois comme nouveaux dans la pastille du carnet : la lecture est mémorisée par onglet du navigateur. Les captures de référence de la base et des décors sont à réenregistrer.
+
+**Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image 2026.12.20-4 et recharger les onglets suffit.
 
 ## 2026.12.20-4, 20 décembre 2026
 

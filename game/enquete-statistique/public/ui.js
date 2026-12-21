@@ -37,7 +37,7 @@ let data = null,
   page = "home",
   current = 1;
 root.innerHTML =
-  '<main></main><footer><div class="wrap"><a href="/">Catalogue des jeux</a> <span aria-hidden="true">·</span> <a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-20">20 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
+  '<main></main><footer><div class="wrap"><a href="/">Catalogue des jeux</a> <span aria-hidden="true">·</span> <a href="https://openyourmath.org/" target="_blank" rel="noopener noreferrer">openyourmath.org</a> <span aria-hidden="true">–</span> <span>Mis à jour le <time datetime="2026-12-21">21 décembre 2026</time></span></div></footer><dialog aria-labelledby="modal-title"></dialog><div class="toast" role="status" hidden></div>';
 const main = $("main"),
   dialog = $("dialog");
 let effects = false;
