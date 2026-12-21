@@ -53,7 +53,7 @@ Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage l
 | **La colonelle** | Trois affaires m’attendent : du matériel qui disparaît d’après les registres de nuit, un lot de cartouches que Dumont dit conforme, et un pic dans le journal du radar. Chaque fois, le sergent a déjà sa conclusion. Avant de l’écouter, dites-moi ce que montreraient ces relevés si tout était normal, et quel écart vous ferait vraiment changer d’avis. |
 | **Plan de la base** | Trois annotations au crayon. Dans la cour, deux registres à recouper. Chez Dumont, une moyenne à comparer au contrat. À la station, une répartition à vérifier. |
 | **Chemises cartonnées** | Sur chaque fiche, deux phrases à compléter avant de calculer. « Pour l’instant, je suppose que… » puis « Pour me faire changer d’avis, il faudrait montrer que… » |
-| **Téléphone** | Message de la colonelle. « Le seuil α n’est pas le même dans tous les dossiers : lisez-le dans la consigne avant tout calcul. Au moment de décider, demandez-vous à quoi comparer votre p-valeur, ou votre statistique. Et méfiez-vous des arrondis : face à 5 %, 0,0496 et 0,050 ne racontent pas la même histoire. » |
+| **Téléphone** | Message de la colonelle. « Le seuil α n’est pas le même dans tous les dossiers : lisez-le dans la fiche de verdict avant tout calcul. Au moment de décider, demandez-vous à quoi comparer votre p-valeur, ou votre statistique. Et méfiez-vous des arrondis : face à 5 %, 0,0496 et 0,050 ne racontent pas la même histoire. » |
 | **Archives** | Un rapport affirme que tout est normal. Dans la marge, la colonelle a écrit « Avez-vous prouvé cela ou simplement manqué de preuves du contraire ? » |
 | **Tampon** | Avant de signer, relisez vos choix. La reprise permet de corriger les nombres, mais les décisions restent enregistrées. |
 | **Lampe verte** | Pense-bête du bureau. « Au tableur, changez l’affichage à trois décimales. Gardez les valeurs complètes dans les formules. » |
@@ -70,9 +70,11 @@ Le score cumulé ne descend jamais sous zéro. À égalité, le jeu départage l
 
 > Des radios, des jumelles et des batteries disparaissent lors des exercices de nuit. Je soupçonne la deuxième compagnie. Les registres justifient-ils cette accusation ?
 >
-> Comparez les deux tableaux au seuil de α (5 % ou 1 %). Explorez la cour pour retrouver la fiche de service et vérifier les témoignages.
+> Traitez chaque tableau séparément : ils classent les mêmes 400 pièces, une fois par compagnie, une fois par créneau. Pour chacun, cherchez si le taux de perte dépend du classement des pièces. Confrontez ensuite vos deux conclusions et la fiche de service pour répondre à la colonelle.
 >
-> Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à **3 décimales**. Indiquez les degrés de liberté en nombres entiers.
+> Le seuil α (5 % ou 1 %) est donné dans la fiche de verdict, dès le choix de la méthode, et rappelé à côté de chaque décision.
+>
+> Gardez toute la précision dans les calculs intermédiaires. Donnez les valeurs saisies dans la fiche à **3 décimales**. Indiquez les degrés de liberté en nombres entiers.
 
 Le registre d’inventaire regroupe 400 observations par compagnie. Le registre de nuit regroupe les **mêmes 400 observations** par créneau. Additionner les deux registres compterait chaque opération deux fois. L’élève peut commencer par vérifier le soupçon de la colonelle, puis chercher ce qui distingue les affectations des trois compagnies.
 
@@ -179,9 +181,9 @@ Sous H₀, la deuxième compagnie aurait en moyenne 194 × 33 / 400 = 16,005 per
 
 > Le contrat d’un lot de cartouches d’entraînement fixe à 12 cm l’écart moyen maximal des impacts au centre de la cible, à 100 m. Le fournisseur garantit la conformité du lot, mais le sergent en doute. Faut-il refuser la livraison ?
 >
-> Calculez l’intervalle bilatéral à 95 % sur les 20 premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Au seuil de 5 %, les mesures permettent-elles de conclure que la moyenne dépasse 12 cm ? L’écart-type de la population est inconnu.
+> Calculez l’intervalle bilatéral à 95 % sur les 20 premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Les mesures permettent-elles de conclure que la moyenne dépasse 12 cm ? L’écart-type de la population est inconnu.
 >
-> Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à **3 décimales**.
+> Gardez toute la précision dans les calculs intermédiaires. Donnez les valeurs saisies dans la fiche à **3 décimales**.
 
 L’élève reçoit 20 mesures en centimètres et une réserve de 8 points. Il peut s’arrêter à 20, acheter 10 mesures pour 4 points, puis en acheter 10 de plus au même prix. Les mesures déjà obtenues restent dans l’échantillon. Le choix de la taille précède le calcul de la p-valeur demandé par la consigne.
 
@@ -306,9 +308,9 @@ Entre 20 et 30 mesures, la p-valeur augmente dans environ **36,7 %** des séries
 
 > Le manuel prévoit autant d’alertes à toute heure. Le sergent soupçonne une interférence à heure fixe. L’analyste demande d’abord de vérifier le journal entier. Avez-vous assez de preuves pour la signaler ?
 >
-> Les 120 alertes sont-elles réparties comme le prévoit le manuel ? Examinez les six tranches au seuil de α (5 % ou 1 %) avant de conclure.
+> Les 120 alertes sont-elles réparties comme le prévoit le manuel ? Examinez les six tranches avant de conclure.
 >
-> Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à **3 décimales**. Indiquez les degrés de liberté en nombres entiers.
+> Gardez toute la précision dans les calculs intermédiaires. Donnez les valeurs saisies dans la fiche à **3 décimales**. Indiquez les degrés de liberté en nombres entiers.
 
 Le journal donne les effectifs de 120 alertes sur une journée. Les six tranches ont la même durée et la loi de référence est entièrement spécifiée. L’élève peut être tenté de retenir immédiatement l’heure où le nombre est le plus élevé.
 

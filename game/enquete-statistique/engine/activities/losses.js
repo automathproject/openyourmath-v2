@@ -152,7 +152,11 @@ function layout({ company, time, params }) {
     discussion:
       "Les deux tests permettent-ils d’accuser une compagnie ? Quel rôle joue le créneau horaire ?",
     legacyLabels: { p: "p-valeur", p2: "p-valeur · T2" },
-    instruction: "Comparez les deux tableaux au seuil de " + threshold + ".",
+    // Le seuil figure dans la fiche de verdict, pas dans le porte-documents.
+    instruction:
+      "Traitez chaque tableau séparément : ils classent les mêmes " +
+      company.flat().reduce((sum, n) => sum + n, 0) +
+      " pièces, une fois par compagnie, une fois par créneau. Pour chacun, cherchez si le taux de perte dépend du classement des pièces. Confrontez ensuite vos deux conclusions et la fiche de service pour répondre à la colonelle.",
     guidance:
       "Pour chaque tableau, comparez la statistique calculée à la valeur critique au seuil de " +
       threshold +

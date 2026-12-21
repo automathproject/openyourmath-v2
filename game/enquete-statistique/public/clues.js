@@ -33,7 +33,7 @@ export const clues = [
     ),
     phone: object(
       "Téléphone",
-      "Message de la colonelle. « Le seuil α n’est pas le même dans tous les dossiers : lisez-le dans la consigne avant tout calcul. Au moment de décider, demandez-vous à quoi comparer votre p-valeur, ou votre statistique. Et méfiez-vous des arrondis : face à 5 %, 0,0496 et 0,050 ne racontent pas la même histoire. »",
+      "Message de la colonelle. « Le seuil α n’est pas le même dans tous les dossiers : lisez-le dans la fiche de verdict avant tout calcul. Au moment de décider, demandez-vous à quoi comparer votre p-valeur, ou votre statistique. Et méfiez-vous des arrondis : face à 5 %, 0,0496 et 0,050 ne racontent pas la même histoire. »",
     ),
     archive: object(
       "Archives",

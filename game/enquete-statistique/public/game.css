@@ -1808,3 +1808,4 @@ body.immersive {overflow:hidden}
 .scene-cover{position:absolute;object-fit:cover;pointer-events:none;opacity:1;transition:opacity .4s ease}
 .scene-cover.gone{opacity:0}
 @media (prefers-reduced-motion:reduce){.scene-cover{transition-duration:.15s}}
+.threshold {margin:.1rem 0 .5rem;font-size:.95rem}

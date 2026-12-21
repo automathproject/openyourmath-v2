@@ -16,10 +16,14 @@ export function tableMarkup(c, tools = true) {
       : "",
   );
 }
+// Le seuil du dossier est donné dans la fiche, dès l’énigme de la méthode,
+// et non dans le porte-documents (décision D21).
+const threshold = (sheet) =>
+  sheet.threshold ? `<p class="threshold">Seuil du dossier · <strong>α = ${esc(sheet.threshold)}</strong></p>` : "";
 function mystery(data, i, method, sheet) {
   return `<form data-form="method">
  <div class="kicker">${icons.LockKeyhole} Énigme · Dossier 0${i}</div>
- <h2>Quelle méthode choisir ?</h2>
+ <h2>Quelle méthode choisir ?</h2>${threshold(sheet)}
  <p>« Observez les données et la question posée. ${esc(sheet.methodPrompt)} »</p>
  ${method.hint ? `<p class="method-hint" role="status"><b>Indice de la colonelle</b><br>${esc(method.hint)}</p>` : ""}
  <label>Nom du test<input required maxlength="120" type="text" name="method" autocomplete="off" placeholder="Votre proposition" aria-describedby="method-help"></label>
@@ -33,7 +37,7 @@ function verdict(data, i, c, shown = []) {
   const reserve = c.params.sizes && shown.includes(0) ? sample(c, data, b) : "";
   if (c.method && !c.method.solved) return reserve + mystery(data, i, c.method, c.sheet);
   const guidance = esc(c.sheet.guidance);
-  return `${reserve}<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${c.retry && !c.retry.failed.length ? '<p class="notice">Vos calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => label(c, k)).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
+  return `${reserve}<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${threshold(c.sheet)}${c.retry && !c.retry.failed.length ? '<p class="notice">Vos calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => label(c, k)).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
  ${fieldsMarkup(c.sheet)}
  <div class="verdict-foot"><p>Votre décision sera définitive.${c.retry ? "" : " Une seule reprise des calculs est possible (−" + data.rules.retry + " pts)."}</p>${submit(c.retry ? "Valider la reprise" : "Rendre mon verdict", "ShieldCheck")}</div></form>`;
 }
@@ -126,7 +130,7 @@ function documentsPanel(data, i, c, shown) {
     .join("");
   const all = shown.length === c.sheet.tables.length;
   return `<h2>Porte-documents</h2><p>${esc(c.sheet.instruction)}</p>
- <p>Ne faites aucun arrondi dans les calculs intermédiaires. Donnez les résultats finaux à <strong>3 décimales</strong>.${esc(c.sheet.precision)}</p>
+ <p>Gardez toute la précision dans les calculs intermédiaires. Donnez les valeurs saisies dans la fiche à <strong>3 décimales</strong>.${esc(c.sheet.precision)}</p>
  ${all ? "" : `<div class="notice documents-hint"><p>${icons.FolderOpen} ${esc(whereDocuments[i])}</p>${b("docs:" + i, "Tout ouvrir sans explorer", "FolderOpen", "small")}</div>`}
  ${tables}
  ${c.values && shown.length ? '<label class="check"><input id="comma" type="checkbox" checked>Copier avec une virgule décimale</label>' : ""}`;
@@ -157,7 +161,7 @@ export function briefcaseView(data, i, shown, readonly = false) {
     )
     .join("");
   const all = shown.length === c.sheet.tables.length;
-  return `<p class="brief-note">${esc(c.sheet.instruction)} Résultats finaux à 3 décimales.</p>${papers}${all ? "" : '<div class="actions compact">' + b("caseAll:" + i, "Tout ouvrir sans explorer", "FolderOpen", "small") + "</div>"}`;
+  return `<p class="brief-note">${esc(c.sheet.instruction)} Valeurs de la fiche à 3 décimales.</p>${papers}${all ? "" : '<div class="actions compact">' + b("caseAll:" + i, "Tout ouvrir sans explorer", "FolderOpen", "small") + "</div>"}`;
 }
 // Le dossier tient sur un écran (décision D18) : une barre fine (dossier,
 // mission sur demande, onglets, enquêteur), puis l’onglet Terrain (le décor)

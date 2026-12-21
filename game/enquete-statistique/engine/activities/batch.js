@@ -137,7 +137,7 @@ function layout({ values, params }) {
   return {
     ...statisticalSheet(params, { degrees: false }),
     context: `À 100 m, le contrat impose un écart moyen des impacts au centre de la cible inférieur ou égal à ${limit} cm. Les mesures sont supposées indépendantes et suivre approximativement une même loi normale. Faut-il refuser le lot ?`,
-    instruction: `Calculez l’intervalle bilatéral à 95 % sur les ${sizes.first} premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Au seuil de ${percent(alpha)}, les mesures permettent-elles de conclure que la moyenne dépasse ${limit} cm ? L’écart-type de la population est inconnu.`,
+    instruction: `Calculez l’intervalle bilatéral à 95 % sur les ${sizes.first} premières mesures. Fixez ensuite la taille finale de votre échantillon avant de calculer la p-valeur. Les mesures permettent-elles de conclure que la moyenne dépasse ${limit} cm ? L’écart-type de la population est inconnu.`,
     tables: [
       [
         "Écarts au centre",

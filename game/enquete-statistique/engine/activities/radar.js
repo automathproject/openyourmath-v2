@@ -130,9 +130,7 @@ function layout({ counts, params }) {
       params.alerts +
       " alertes sont-elles réparties comme le prévoit le manuel ? Examinez les " +
       params.slots +
-      " tranches au seuil de " +
-      threshold +
-      " avant de conclure.",
+      " tranches avant de conclure.",
     tables: [
       [
         "Journal des alertes",

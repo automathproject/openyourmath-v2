@@ -18,7 +18,9 @@ test("Radar autonome : les deux journaux donnent le verdict du TeX aux deux seui
         sheet.tables[0].slice(2).map((row) => row[1]),
         counts,
       );
-      assert.match(sheet.instruction, new RegExp(alpha * 100 + " %"));
+      // Le seuil est donné par la fiche, pas par la consigne (décision D21).
+      assert.equal(sheet.threshold, alpha * 100 + " %");
+      assert.doesNotMatch(sheet.instruction, /seuil/);
       assert(!("real" in radar.describe(data)));
       const input = index
         ? { x: 18.4, df: 5, p: 0.002, final: "reject", peak: "5" }
