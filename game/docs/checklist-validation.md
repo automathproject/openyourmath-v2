@@ -24,7 +24,7 @@ Pour chaque version, consigner le jeu, les versions du schéma et du scénario, 
 - [ ] Avant modification, produire les sauvegardes et captures témoins. Après chaque étape, lancer les tests, rouvrir les mêmes parties et comparer les vues par rôle.
 - [ ] Redémarrer avec la même base. Vérifier une ancienne partie et le refus sans écriture d’un format inconnu.
 - [ ] Vérifier le catalogue, les chemins publics, la séparation du serveur et les liens de documentation.
-- [ ] Pour une livraison, [publier la même révision](../README.md#publier-une-mise-à-jour-des-jeux) sur GitHub et la forge, effectuer le pull sur le VPS et comparer les trois identifiants de commit.
-- [ ] Pour une livraison, reconstruire l’image, tester localement et documenter le retour arrière. Consigner séparément la décision de déployer.
+- [ ] Pour une livraison, [publier la même révision](livraison.md#5-publier-la-révision) sur GitHub et la forge, effectuer le pull sur le VPS et comparer les trois identifiants de commit.
+- [ ] Pour une livraison, suivre le [guide](livraison.md) : construire l’image depuis le commit, l’essayer en lecture seule, vérifier qu’aucune classe ne joue et documenter le retour arrière. Consigner séparément la décision de déployer.
 
 Les [commandes du guide](../README.md#vérifier-le-parcours-complet) couvrent les tests automatisés de l’enquête. La [comparaison visuelle](../README.md#comparer-le-rendu-avant-et-après-une-modification) complète le contrôle des interactions.

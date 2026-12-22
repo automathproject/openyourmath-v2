@@ -101,7 +101,7 @@ Réaliser une seule question avec le vrai correcteur, une action représentative
 
 Étendre uniquement ce qui a été retenu après l’essai. Réutiliser les [contrats](architecture.md), expliquer les écarts et appliquer la [liste de validation](checklist-validation.md). Comparer les exercices à leur corrigé, les tirages de référence, les interactions, les droits et la reprise. Si une diffusion scolaire est prévue, vérifier les PDF avec et sans corrigés.
 
-**À produire** — Le jeu documenté, les résultats des contrôles et les limites connues. Distinguer l’essai local, la publication des sources et la mise en production. Pour un déploiement explicitement demandé, suivre la [procédure commune](../README.md#publier-une-mise-à-jour-des-jeux) et consigner la version effectivement publiée.
+**À produire** — Le jeu documenté, les résultats des contrôles et les limites connues. Distinguer l’essai local, la publication des sources et la mise en production. Pour un déploiement explicitement demandé, suivre la [procédure commune](livraison.md) et consigner la version effectivement publiée.
 
 ## Points de validation
 

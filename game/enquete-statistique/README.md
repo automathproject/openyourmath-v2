@@ -132,29 +132,14 @@ Les séances closes sont verrouillées et consultables pendant 30 jours. Le serv
 
 ## Préparer une livraison indépendante
 
-Suivre la [procédure commune de publication](../README.md#publier-une-mise-à-jour-des-jeux) pour synchroniser GitHub, la forge et le dépôt du VPS, puis installer les images testées.
+Suivre le [guide de livraison des jeux](../docs/livraison.md#mettre-à-jour-un-jeu), écrit avec l’enquête comme exemple.
 
-La première version installée le 16 décembre 2026 porte l’étiquette `2026.12.16-1`. Le jeu utilise le répertoire `~/enquete-base` sur le VPS, le réseau `openyourmath-v2_default` et le volume `enquete-base_donnees`. La configuration initiale du proxy a été conservée dans `~/enquete-base/deploy/backups/Caddyfile.before-2026.12.16-1`. La première installation ne dispose pas d’une image antérieure. Pour retirer le jeu, supprimer uniquement le bloc jeu.openyourmath.org, valider et recharger Caddy, puis arrêter le service du jeu sans supprimer le volume.
+Particularités de l’enquête :
 
-La procédure de mise à jour suppose un réseau Caddy Docker existant, un DNS pour le sous-domaine choisi et une machine cible de même architecture que l’image testée. Les commandes partent du dossier du jeu. Utiliser des étiquettes de version distinctes, sans écraser l’image précédente.
-
-```sh
-npm test
-docker build -f deploy/Dockerfile -t enquete-base:v1 .
-docker run --rm -p 127.0.0.1:3200:3200 --memory=256m --cpus=0.50 enquete-base:v1
-```
-
-Ouvrir http://127.0.0.1:3200/enquete-statistique/ et valider le parcours dans le navigateur, puis arrêter le conteneur de test. Transporter uniquement l’image testée, les scripts et le fichier Compose, par le canal d’administration habituel. Conserver un répertoire indépendant sur le VPS, ici `~/enquete-base`, et préserver ses fichiers cachés entre versions.
-
-```sh
-docker save enquete-base:v1 -o enquete-v1.tar
-# Sur la cible, dans le répertoire du jeu contenant deploy/
-docker load -i enquete-v1.tar
-export PROXY_NETWORK=openyourmath-v2_default
-./deploy/release.sh v1
-```
-
-Le nom du réseau est à contrôler sur la cible. Le conteneur utilise un utilisateur dédié (UID 11220), une racine en lecture seule et un volume SQLite distinct. Les limites sont de 256 Mio, un demi-processeur et 64 processus. Le port 3200 est interne au réseau Docker. Le bloc jeu.openyourmath.org du [Caddyfile racine](../../Caddyfile) est le seul à ajouter au proxy après validation du DNS. Il suppose que le catalogue est aussi en service. Vérifier la configuration Caddy complète avant son rechargement à chaud. Contrôler ensuite le HTTPS, le domaine principal, le jeu et la consommation des ressources en charge. Ces vérifications sur le VPS ne sont pas couvertes par les essais locaux.
+- Le jeu utilise le répertoire `~/enquete-base` sur le VPS, le réseau `openyourmath-v2_default` et le volume `enquete-base_donnees`. La première version installée, le 16 décembre 2026, porte l’étiquette `2026.12.16-1`.
+- Le conteneur utilise un utilisateur dédié (UID 11220), une racine en lecture seule et un volume SQLite distinct. Les limites sont de 256 Mio, un demi-processeur et 64 processus. Le port 3200 est interne au réseau Docker.
+- `deploy/activite.cjs` indique si une classe joue, avant toute mise en service.
+- Pour retirer le jeu, supprimer son routage du [Caddyfile racine](../../Caddyfile), valider et recharger Caddy, puis arrêter le service du jeu sans supprimer le volume.
 
 ### Voix des personnages
 
@@ -179,6 +164,8 @@ python3 -m venv ~/.cache/openyourmath/piper && ~/.cache/openyourmath/piper/bin/p
 `node tools/voices/generate.js --audition <répertoire>` écrit une page d’écoute avec trois voix candidates par personnage. Les licences des voix sont dans [public/voices/CREDITS.md](public/voices/CREDITS.md).
 
 ## Sauvegarde et retour arrière
+
+Sur le VPS, depuis `~/enquete-base` :
 
 ```sh
 ./deploy/backup.sh

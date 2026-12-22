@@ -31,7 +31,7 @@ case "$RESULTAT" in
   different)
     cat >&2 <<'EOF'
 ⚠️  Caddy n'applique pas le Caddyfile du dépôt. Si le changement concerne un jeu,
-    mettre d'abord son conteneur en service (game/README.md). Puis :
+    mettre d'abord son conteneur en service (game/docs/livraison.md). Puis :
   docker compose exec -T caddy caddy validate --config - --adapter caddyfile < Caddyfile
   docker compose exec -T caddy caddy reload --config - --adapter caddyfile < Caddyfile
 EOF

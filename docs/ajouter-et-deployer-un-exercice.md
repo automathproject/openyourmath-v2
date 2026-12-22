@@ -222,7 +222,7 @@ d'écart, il affiche les commandes à lancer.
 
 Les jeux de `game/` (jeu.openyourmath.org) ont leurs propres images, versions et
 sauvegardes. Ni `pnpm release:content` ni `deploy-server.sh` ne les livrent :
-suivre [la procédure des jeux](../game/README.md#publier-une-mise-à-jour-des-jeux).
+suivre [la procédure des jeux](../game/docs/livraison.md).
 Les deux livraisons partagent seulement la branche `main`, le `git pull` sur le
 serveur et le `Caddyfile`.
 

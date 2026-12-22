@@ -339,51 +339,15 @@ Node 24 ou plus suffit, sans installation de paquets. Les tests de ce dossier ne
 4. Déclarer le préfixe dans `games` de [dev.js](dev.js), puis ajouter une fiche dans [catalogue/site/index.html](catalogue/site/index.html), avec son illustration copiée dans `catalogue/site/`. Ajouter le lien « Mes parties » vers `/<prefixe>/#parties`. Placer son volet `<details class="prerequis">` après le lien du jeu, dans le même article, pour qu’il se déplie sans lancer la partie. Y décrire les prérequis sans révéler les méthodes que le jeu fait découvrir. Mettre à jour la liste attendue dans [le test du catalogue](catalogue/tests/catalogue.test.js), qui vérifie que chaque fiche mène à un jeu doté d’un serveur et d’une fiche pédagogique.
 5. Ajouter les tests du nouveau jeu au script `test` de [package.json](package.json) et sa documentation au [tableau des ressources](#trouver-une-ressource). Vérifier depuis `game/` que `npm test` les exécute et que `npm start` permet d’ouvrir le jeu depuis le catalogue.
 6. Ajouter au bloc jeu.openyourmath.org du Caddyfile racine un `handle` pour le préfixe, avant le `handle` final du catalogue.
+7. [Installer le jeu sur le serveur](docs/livraison.md#installer-un-nouveau-jeu).
 
 ### Publier une mise à jour des jeux
 
-1. Vérifier les changements depuis la racine du dépôt. Exclure les données de séance, les sauvegardes et les travaux sans rapport avec la livraison. Mettre à jour la date affichée et le journal du jeu. Lancer les [tests](#vérifier-le-parcours-complet) et tester les images avec une étiquette de version neuve.
-2. Enregistrer les fichiers de la livraison dans un commit sur `main`. Publier la même révision sur GitHub et sur la forge de l’Éducation nationale. Vérifier les deux identifiants avant de poursuivre.
-
-```sh
-git push origin main
-git push gitlab main
-git rev-parse main
-git ls-remote origin refs/heads/main
-git ls-remote gitlab refs/heads/main
-```
-
-3. Sur le VPS, vérifier la branche et l’absence de modifications locales dans le dépôt. Conserver une copie du Caddyfile en service avant le pull. Interrompre la mise à jour si les révisions divergent.
-
-```sh
-cd ~/automathproject/openyourmath-v2
-git status --short --branch
-git pull --ff-only origin main
-git rev-parse HEAD
-```
-
-4. Comparer la révision aux deux dépôts distants. Le pull actualise les sources. Les conteneurs utilisent les images testées, transférées séparément. Vérifier que les fichiers Compose et les scripts de livraison installés correspondent au commit. Vérifier en lecture seule dans la base du jeu (`players[].seen`) qu’aucune séance de classe n’est active ; sinon, reporter la mise en service. [Sauvegarder la base](enquete-statistique/README.md#sauvegarde-et-retour-arrière) et comparer les parties avec les deux moteurs en lecture seule.
-5. Pour un changement d’adresse, préparer et valider le routage avant la bascule. Un fichier monté individuellement peut rester attaché à l’ancienne copie après un pull. Lancer `./scripts/check-caddy.sh` sur le VPS, qui compare le Caddyfile du dépôt à la configuration active sans rien modifier. Pour recharger le fichier du dépôt, utiliser l’entrée standard depuis la racine du dépôt sur le VPS, après vérification des autres domaines.
-
-```sh
-docker exec -i openyourmath-v2-caddy-1 caddy validate --config - --adapter caddyfile < Caddyfile
-# Lors de la bascule uniquement, après le démarrage du jeu
-docker exec -i openyourmath-v2-caddy-1 caddy reload --config - --adapter caddyfile < Caddyfile
-```
-
-6. [Mettre le jeu en service](enquete-statistique/README.md#préparer-une-livraison-indépendante), activer le routage si nécessaire, vérifier les anciennes et nouvelles adresses puis mettre à jour le catalogue. Contrôler le HTTPS, le domaine principal, les accès de reprise, la conservation des parties et la santé des services. En cas d’échec, rétablir les versions précédentes et leur routage en conservant le volume de données.
+Suivre le [guide de livraison](docs/livraison.md#mettre-à-jour-un-jeu) : version, tests, image, envoi, mise en service, contrôles et retour arrière. Pour un jeu jamais mis en ligne, commencer par [son installation](docs/livraison.md#installer-un-nouveau-jeu).
 
 ### Déployer le catalogue
 
-Le catalogue est servi par une image Caddy en lecture seule (UID 11221, 64 Mio, un quart de processeur), sans volume. Les commandes partent de `catalogue/`.
-
-```sh
-docker build -f deploy/Dockerfile -t jeu-catalogue:2026.12.20-1 .
-docker run --rm -p 127.0.0.1:3300:3300 --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges jeu-catalogue:2026.12.20-1
-docker save jeu-catalogue:2026.12.20-1 -o catalogue.tar
-```
-
-Sur le VPS, dans `~/jeu-catalogue` contenant `deploy/compose.yaml` et `deploy/release.sh`, charger l’image puis lancer `./deploy/release.sh 2026.12.20-1`. `./deploy/release.sh rollback` remet l’image précédente. Une modification du catalogue n’exige ni redémarrage des jeux ni rechargement de Caddy.
+Le catalogue est servi par une image Caddy en lecture seule (UID 11221, 64 Mio, un quart de processeur), sans volume. Le livrer après les jeux qu’il présente, selon [sa procédure](docs/livraison.md#mettre-à-jour-le-catalogue). Une modification du catalogue n’exige ni redémarrage des jeux ni rechargement de Caddy.
 
 ## Documents pédagogiques d’un jeu
 
