@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const DEFAULT_REQUIRED_MAJOR = 22;
+const DEFAULT_REQUIRED_MAJOR = 26;
 
 function getRequiredMajorFromNvmrc() {
   try {

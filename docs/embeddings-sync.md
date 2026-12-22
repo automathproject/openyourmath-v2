@@ -68,7 +68,7 @@ vers `cache/embeddings/` sans aucun appel API :
 
 Prérequis :
 
-- Node 22 actif (`source ~/.nvm/nvm.sh && nvm use`)
+- Node 26 actif (`source ~/.nvm/nvm.sh && nvm use`)
 - dépendances installées (`pnpm install`)
 - GitHub CLI installé et connecté (`gh auth login`)
 

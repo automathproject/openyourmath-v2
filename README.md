@@ -7,7 +7,7 @@ Application web pour servir des exercices de mathématiques LaTeX avec recherche
 ### Développement local
 
 ```bash
-# Installation des dépendances (Node 22 + pnpm via corepack)
+# Installation des dépendances (Node 26 + pnpm : npm install -g pnpm)
 pnpm install
 
 # Générer incrémentalement le cache JSON et la base SQLite (sans TikZ)
@@ -168,7 +168,7 @@ pnpm dev
 `cache/embeddings/` depuis la DB. Si un fichier de cache existait déjà mais avec
 un `content_hash` différent, il est remplacé.
 
-Prérequis : Node 22 (`.nvmrc`) et `gh` connecté (`gh auth login`). Par défaut,
+Prérequis : Node 26 (`.nvmrc`) et `gh` connecté (`gh auth login`). Par défaut,
 les commandes utilisent le tag `db-snapshot-dev` et l'archive locale ignorée par
 Git `data/openyourmath-db-snapshot.tgz`.
 

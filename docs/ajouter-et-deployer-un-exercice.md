@@ -4,7 +4,7 @@ Cette procédure est le parcours de référence, depuis la création d'un exerci
 
 ## Prérequis
 
-- Node 22 et pnpm (voir `.nvmrc`) ;
+- Node 26 et pnpm (voir `.nvmrc`) ;
 - dépendances installées avec `pnpm install` ;
 - Pandoc pour construire le contenu ;
 - LaTeX uniquement si l'exercice contient du TikZ ;

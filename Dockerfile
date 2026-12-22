@@ -5,7 +5,7 @@
 # la compilation de better-sqlite3) à chaque version. On en retire la version :
 # le fichier produit est identique d'une release à l'autre, et BuildKit réutilise
 # les couches d'installation tant que les dépendances ne bougent pas.
-FROM node:22-alpine AS manifest
+FROM node:26-alpine AS manifest
 WORKDIR /app
 COPY package.json ./
 RUN node -e "const fs = require('fs'); const p = JSON.parse(fs.readFileSync('package.json', 'utf8')); delete p.version; fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');"
@@ -13,14 +13,13 @@ RUN node -e "const fs = require('fs'); const p = JSON.parse(fs.readFileSync('pac
 # ---- Stage 1: Builder ----
 # Ce stage sert à construire le build SvelteKit
 # Le contenu (DB, SVGs) est construit localement avant Docker
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 
 # Installer les dépendances système minimales pour better-sqlite3 et le build
 RUN apk add --no-cache \
     python3 \
     make \
     g++ \
-    && corepack enable \
     && addgroup -g 1001 -S nodejs \
     && adduser -S sveltekit -u 1001
 
@@ -33,7 +32,9 @@ COPY --from=manifest /app/package.json ./package.json
 COPY pnpm-lock.yaml .nvmrc ./
 COPY scripts/check-node-version.js ./scripts/check-node-version.js
 
-# Corepack va automatiquement installer la bonne version de pnpm selon package.json
+# Node 26 ne fournit plus Corepack : installer pnpm à la version que fixe le
+# champ packageManager de package.json (« pnpm@x.y.z »)
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 RUN pnpm install --frozen-lockfile --prod=false
 
 # Copier le code source ET les artéfacts pré-construits localement
@@ -46,12 +47,11 @@ RUN pnpm run build:app
 
 # ---- Stage 2: Production ----
 # Ce stage crée l'image finale, propre et légère
-FROM node:22-alpine AS production
+FROM node:26-alpine AS production
 
 # Installer sqlite au runtime
 RUN apk add --no-cache \
     sqlite \
-    && corepack enable \
     && addgroup -g 1001 -S nodejs \
     && adduser -S sveltekit -u 1001
 
@@ -67,16 +67,18 @@ COPY --from=manifest /app/package.json ./package.json
 COPY pnpm-lock.yaml ./
 
 # Installer UNIQUEMENT les dépendances de production
-# Corepack utilisera automatiquement la version de pnpm définie dans package.json
+# pnpm est installé à la version définie dans package.json, puis retiré
 # better-sqlite3 sera installé et compilé pour cet environnement
 # Les outils de compilation sont ajoutés et retirés dans ce seul RUN : une couche
 # Docker est additive, donc les supprimer dans un RUN ultérieur les laisserait
 # peser dans l'image (~300 Mo) tout en les rendant invisibles.
 RUN apk add --no-cache --virtual .build-deps python3 make g++ && \
+    npm install -g "$(node -p "require('./package.json').packageManager")" && \
     pnpm install --frozen-lockfile --prod --ignore-scripts && \
     pnpm rebuild better-sqlite3 && \
     pnpm store prune && \
     rm -rf ~/.pnpm-store && \
+    npm uninstall -g pnpm && npm cache clean --force && \
     apk del .build-deps
 
 # Le vrai package.json, avec sa version, une fois les dépendances installées
