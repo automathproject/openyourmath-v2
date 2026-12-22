@@ -1,0 +1,246 @@
+// Mission 1, les balises : minimum, maximum et identification.
+// Référence mathématique : exercice Tj5w.
+import { probability, random } from "../../../commun/engine/index.js";
+import { choix, nombre } from "../etapes.js";
+
+export const parametres = { moyenneA: 10, moyenneB: 15 };
+const { moyenneA, moyenneB } = parametres;
+export const moyenneMin = 1 / (1 / moyenneA + 1 / moyenneB);
+export const premier = (t) => 1 - Math.exp(-t / moyenneMin);
+export const dernier = (t) =>
+  (1 - Math.exp(-t / moyenneA)) * (1 - Math.exp(-t / moyenneB));
+
+// Nuits simulées par inversion, montrées après la dernière étape.
+export function simuler(graine, n = 400) {
+  const r = random(graine);
+  const premieres = [], dernieres = [];
+  let deA = 0;
+  for (let k = 0; k < n; k++) {
+    const a = -moyenneA * Math.log(1 - r());
+    const b = -moyenneB * Math.log(1 - r());
+    premieres.push(Math.min(a, b));
+    dernieres.push(Math.max(a, b));
+    deA += a < b;
+  }
+  const croissant = (x, y) => x - y;
+  return {
+    premieres: premieres.sort(croissant),
+    dernieres: dernieres.sort(croissant),
+    deA,
+  };
+}
+
+export default {
+  id: "balises",
+  numero: 1,
+  titre: "Les balises",
+  resume: "Deux balises surveillent la route. Quand viendra la première alerte ? Quand auront-elles émis toutes les deux ?",
+  situation:
+    "Deux balises, A et B, surveillent l’itinéraire du convoi. Chacune émet un signal après une durée aléatoire. La colonelle veut savoir ce qu’elle peut attendre du réseau.",
+  modele: [
+    "L’attente $T_A$ de la balise A suit une loi exponentielle de moyenne $10$ minutes.",
+    "L’attente $T_B$ de la balise B suit une loi exponentielle de moyenne $15$ minutes.",
+    "On note $U=\\min(T_A,T_B)$ l’instant de la première alerte et $V=\\max(T_A,T_B)$ l’instant où les deux balises ont émis.",
+  ],
+  repliques: {
+    ouverture: {
+      qui: "La colonelle",
+      texte: "Quand aurai-je une première alerte ? Et quand les aurai-je toutes les deux ?",
+    },
+    "min-hypothese": {
+      qui: "L’adjudante",
+      texte: "Vous multipliez des probabilités. En avez-vous le droit ?",
+    },
+    "max-quantite": {
+      qui: "Le sergent",
+      texte: "Pour avoir les deux balises, on additionne les attentes.",
+    },
+    identification: {
+      qui: "Le sergent",
+      texte: "Un signal ! Mais l’appareil n’affiche pas de quelle balise il vient. C’est du une chance sur deux.",
+    },
+  },
+  piece: "J’ai multiplié des probabilités : avais-je le droit ?",
+  bilans: [
+    { seuil: 65, texte: "Vous savez ce que vous attendez, et ce que vous supposez. Le réseau est en service." },
+    { seuil: 35, texte: "Le réseau est en service. Avant de calculer, écrivez l’événement : est-ce « l’une ou l’autre », ou « les deux » ?" },
+    { seuil: 0, texte: "Le réseau est en service, avec les résultats corrigés. Reprenez les deux événements de départ : tout en découle." },
+  ],
+  simuler,
+  etapes: [
+    choix({
+      id: "min-quantite",
+      points: 10,
+      question: "Par quelle quantité commencer pour trouver la loi de $U$, l’instant de la première alerte ?",
+      propositions: [
+        { texte: "$P(U>t)$, car $\\{U>t\\}=\\{T_A>t\\}\\cap\\{T_B>t\\}$" },
+        {
+          texte: "$P(U\\le t)$, car $\\{U\\le t\\}=\\{T_A\\le t\\}\\cap\\{T_B\\le t\\}$",
+          erreur: "Votre événement dit que les deux balises ont émis avant $t$. Pour une première alerte, combien de balises suffisent ?",
+        },
+        {
+          texte: "$P(U>t)$, car $\\{U>t\\}=\\{T_A>t\\}\\cup\\{T_B>t\\}$",
+          erreur: "Avec une réunion, il suffirait qu’une seule balise soit encore muette. L’autre aurait pu donner l’alerte avant $t$.",
+        },
+        {
+          texte: "$P(U=t)$, puis on fait varier $t$",
+          erreur: "Les attentes ont une densité : $P(U=t)=0$ pour tout $t$. Cette quantité n’apprend rien sur la loi.",
+        },
+      ],
+      explication: "La première alerte vient après $t$ exactement quand les deux balises sont encore muettes à l’instant $t$. On obtient une intersection, plus commode qu’une réunion.",
+    }),
+    choix({
+      id: "min-hypothese",
+      points: 10,
+      question: "Que faut-il supposer pour écrire $P(T_A>t,\\,T_B>t)=P(T_A>t)\\times P(T_B>t)$ ?",
+      propositions: [
+        { texte: "$T_A$ et $T_B$ sont indépendantes." },
+        {
+          texte: "$T_A$ et $T_B$ suivent la même loi.",
+          erreur: "Deux variables de même loi peuvent être liées. Si $T_B=T_A$, l’égalité est fausse. Ici, les moyennes sont d’ailleurs différentes.",
+        },
+        {
+          texte: "$\\{T_A>t\\}$ et $\\{T_B>t\\}$ sont incompatibles.",
+          erreur: "Deux événements incompatibles ne se produisent jamais ensemble : la probabilité de l’intersection serait nulle.",
+        },
+        {
+          texte: "Rien : les deux lois sont sans mémoire.",
+          erreur: "L’absence de mémoire décrit une balise seule. Elle ne dit rien du lien entre les deux balises.",
+        },
+      ],
+      explication: "Le produit vient de l’indépendance, et de rien d’autre. On l’admet dans la suite : chaque balise a sa propre horloge et sa propre alimentation.",
+    }),
+    choix({
+      id: "min-loi",
+      points: 10,
+      question: "Quelle est la fonction de répartition de $U$, pour $t\\ge 0$ ?",
+      propositions: [
+        { texte: "$P(U\\le t)=1-e^{-t/6}$" },
+        {
+          texte: "$P(U\\le t)=1-e^{-t/25}$",
+          erreur: "Vous avez additionné les moyennes. La première alerte arriverait alors en moyenne après $25$ minutes, plus tard que chacune des balises. Ce sont les taux $1/10$ et $1/15$ qui s’additionnent.",
+        },
+        {
+          texte: "$P(U\\le t)=e^{-t/6}$",
+          erreur: "Votre fonction décroît et vaut $1$ en $t=0$ : c’est $P(U>t)$, et non $P(U\\le t)$.",
+        },
+        {
+          texte: "$P(U\\le t)=(1-e^{-t/10})(1-e^{-t/15})$",
+          erreur: "Vous avez multiplié $P(T_A\\le t)$ et $P(T_B\\le t)$. Ce produit exige que les deux balises aient émis, alors qu’une seule suffit.",
+        },
+      ],
+      explication: "$P(U>t)=e^{-t/10}\\times e^{-t/15}=e^{-t/6}$, car $\\dfrac{1}{10}+\\dfrac{1}{15}=\\dfrac{1}{6}$. Donc $P(U\\le t)=1-e^{-t/6}$ : $U$ suit une loi exponentielle. La première alerte arrive en moyenne après $6$ minutes, plus tôt que chaque balise seule.",
+    }),
+    choix({
+      id: "max-quantite",
+      points: 10,
+      question: "Et pour $V$, l’instant où les deux balises ont émis, par quelle quantité commencer ?",
+      propositions: [
+        { texte: "$P(V\\le t)$, car $\\{V\\le t\\}=\\{T_A\\le t\\}\\cap\\{T_B\\le t\\}$" },
+        {
+          texte: "$P(V>t)$, car $\\{V>t\\}=\\{T_A>t\\}\\cap\\{T_B>t\\}$",
+          erreur: "Cette intersection décrit deux balises encore muettes : c’est la méthode du minimum. Pour que $V$ dépasse $t$, il suffit qu’une seule balise tarde.",
+        },
+        {
+          texte: "$P(V\\le t)$, car $\\{V\\le t\\}=\\{T_A\\le t\\}\\cup\\{T_B\\le t\\}$",
+          erreur: "Avec une réunion, une seule balise suffirait. Or on veut que les deux aient émis avant $t$.",
+        },
+        {
+          texte: "La loi de $T_A+T_B$, car il faut attendre les deux balises",
+          erreur: "Les deux attentes se déroulent en même temps, pas l’une après l’autre. Si A émet à $8$ minutes et B à $12$, tout est reçu à $12$ minutes, pas à $20$.",
+        },
+      ],
+      explication: "Les deux balises ont émis avant $t$ exactement quand chacune a émis avant $t$. Pour le maximum, c’est donc $\\{V\\le t\\}$ qui est une intersection.",
+    }),
+    choix({
+      id: "max-hypothese",
+      points: 10,
+      question: "On écrit ensuite $P(V\\le t)=P(T_A\\le t)\\times P(T_B\\le t)$. Quelle découverte rendrait ce calcul injustifié ?",
+      propositions: [
+        { texte: "Les deux balises partagent une batterie : si elle faiblit, elles émettent toutes les deux plus tard." },
+        {
+          texte: "Les deux balises n’ont pas la même attente moyenne.",
+          erreur: "C’est déjà le cas ici, avec $10$ et $15$ minutes. Le produit n’exige pas que les lois soient identiques.",
+        },
+        {
+          texte: "La balise A émet le plus souvent avant la balise B.",
+          erreur: "A est plus rapide en moyenne, mais l’instant où elle émet ne renseigne pas pour autant sur l’attente de B.",
+        },
+        {
+          texte: "La balise B n’a toujours pas émis après $30$ minutes.",
+          erreur: "Une longue attente est possible avec une loi exponentielle. Elle ne crée aucun lien entre les deux balises.",
+        },
+      ],
+      explication: "Une batterie commune lie les deux attentes : une balise en retard annonce que l’autre le sera aussi. L’indépendance tombe, et le produit avec elle.",
+    }),
+    choix({
+      id: "max-repartition",
+      points: 10,
+      question: "Quelle est la fonction de répartition de $V$, pour $t\\ge 0$ ?",
+      propositions: [
+        { texte: "$F_V(t)=(1-e^{-t/10})(1-e^{-t/15})$" },
+        {
+          texte: "$F_V(t)=1-e^{-t/6}$",
+          erreur: "C’est la loi de la première alerte, trouvée à l’étape 3. La seconde balise ne peut pas émettre en même temps que la première à chaque fois.",
+        },
+        {
+          texte: "$F_V(t)=(1-e^{-t/10})+(1-e^{-t/15})$",
+          erreur: "Votre formule tend vers $2$ en $+\\infty$ : ce n’est pas une fonction de répartition. L’indépendance donne un produit, pas une somme.",
+        },
+        {
+          texte: "$F_V(t)=1-(1-e^{-t/10})(1-e^{-t/15})$",
+          erreur: "Votre formule vaut $1$ en $t=0$, puis décroît : c’est $P(V>t)$. Le passage au complémentaire était utile pour le minimum, pas ici.",
+        },
+      ],
+      explication: "$F_V(t)=P(T_A\\le t)\\,P(T_B\\le t)=(1-e^{-t/10})(1-e^{-t/15})$. On vérifie que $F_V(0)=0$ et que $F_V$ tend vers $1$. Ce n’est pas une loi exponentielle.",
+    }),
+    choix({
+      id: "max-densite",
+      points: 10,
+      question: "Quelle est la densité de $V$, pour $t\\ge 0$ ?",
+      propositions: [
+        { texte: "$\\tfrac{1}{10}e^{-t/10}(1-e^{-t/15})+\\tfrac{1}{15}e^{-t/15}(1-e^{-t/10})$" },
+        {
+          texte: "$\\tfrac{1}{10}e^{-t/10}\\times\\tfrac{1}{15}e^{-t/15}$",
+          erreur: "Vous avez multiplié les dérivées. La dérivée d’un produit $uv$ est $u'v+uv'$. L’intégrale de votre formule vaut d’ailleurs $0{,}04$ et non $1$.",
+        },
+        {
+          texte: "$\\tfrac{1}{10}e^{-t/10}+\\tfrac{1}{15}e^{-t/15}$",
+          erreur: "Vous avez additionné les deux densités : l’intégrale vaut $2$. Dans $u'v+uv'$, chaque dérivée reste multipliée par l’autre facteur.",
+        },
+        {
+          texte: "$t+10e^{-t/10}+15e^{-t/15}-6e^{-t/6}$",
+          erreur: "Vous avez intégré $F_V$. Votre formule tend vers $+\\infty$, son intégrale ne peut pas valoir $1$. La densité s’obtient en dérivant la fonction de répartition.",
+        },
+        {
+          texte: "$e^{-t/10}(1-e^{-t/15})+e^{-t/15}(1-e^{-t/10})$",
+          erreur: "La forme $u'v+uv'$ est bonne, mais la dérivée de $1-e^{-t/10}$ n’est pas $e^{-t/10}$. L’intégrale de votre formule vaut $13$ et non $1$.",
+        },
+        {
+          texte: "$\\tfrac{1}{6}e^{-t/6}$",
+          erreur: "C’est bien une densité, d’intégrale $1$, mais celle de $U$, la première alerte. Repartez de $F_V$.",
+        },
+      ],
+      explication: "On dérive le produit $F_V=uv$ avec $u=1-e^{-t/10}$ et $v=1-e^{-t/15}$, donc $u'=\\tfrac{1}{10}e^{-t/10}$ et $v'=\\tfrac{1}{15}e^{-t/15}$. Contrôle : l’intégrale de $u'v+uv'$ sur $[0,+\\infty[$ vaut $\\left(1-\\tfrac{6}{10}\\right)+\\left(1-\\tfrac{6}{15}\\right)=1$.",
+    }),
+    nombre({
+      id: "identification",
+      points: 10,
+      question: "Le premier signal arrive. Quelle est la probabilité qu’il vienne de la balise A, $P(T_A<T_B)$ ?",
+      champ: probability(0.001),
+      attendu: moyenneB / (moyenneA + moyenneB),
+      pieges: [
+        {
+          valeur: 0.5,
+          erreur: "Deux issues ne sont pas forcément équiprobables. La balise A émet en moyenne plus tôt que B.",
+        },
+        {
+          valeur: moyenneA / (moyenneA + moyenneB),
+          erreur: "Vous avez comparé les moyennes : la balise la plus lente serait la plus souvent première. Comparez plutôt les taux d’émission, $1/10$ et $1/15$.",
+        },
+      ],
+      indice: "Supposez que A émet à l’instant $t$ : il faut que B soit encore muette. Pondérez par la densité de $T_A$, puis intégrez sur $t$.",
+      explication: "$P(T_A<T_B)=\\displaystyle\\int_0^{+\\infty}\\tfrac{1}{10}e^{-t/10}\\,e^{-t/15}\\,dt=\\tfrac{1}{10}\\times 6=0{,}6$. C’est la part du taux de A dans le taux total : $\\dfrac{1/10}{1/10+1/15}$. Le signal vient plutôt de A, mais quatre fois sur dix il vient de B.",
+    }),
+  ],
+};

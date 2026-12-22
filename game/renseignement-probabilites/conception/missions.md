@@ -27,14 +27,14 @@ Les missions suivent les chapitres 2 et 3 du polycopié. Le chapitre 1 (tribus, 
 |---|---|---|---|
 | 1. Exponentielle | Densité, minimum et maximum, identification du capteur | 2.II.2 Loi exponentielle | Terminée |
 | 2. Loi mixte | Fonction de répartition, saut, espérance | 2.I.6 Espérance et 2.II.2 | Proposée |
-| 3. Changement de variable | Méthode de la fonction de répartition, loi de Cauchy | 2.II.5 Loi de Cauchy | Proposée |
+| 3. Changement de variable | Méthode de la fonction de répartition, espérance infinie | 2.II.5, variante de la loi de Cauchy | Validée |
 | 4. Cible localisée | Densité d’un couple, marginales, covariance, indépendance | 2.III.7 Indépendance | Validée |
-| 5. Somme | Convolution, fonction caractéristique, loi normale et table | 2.III.10 Fonction caractéristique | Proposée |
+| 5. Somme | Convolution, fonction caractéristique, loi normale et table | 2.III.10 Fonction caractéristique | Validée |
 | 6. Simulation | Inversion, uniforme dans un disque, Box-Müller | 3.III Simulation de lois | Proposée |
 | 7. Tchebychev et bosses glissantes | Convergences en probabilité et presque sûre, Borel-Cantelli | 3.I.3 Types de convergence | Validée, sauf Borel-Cantelli, proposé |
-| 8. Grands nombres | Loi des grands nombres et son hypothèse | 3.I.6 Loi des grands nombres | Proposée |
+| 8. Grands nombres | Loi des grands nombres et son hypothèse | 3.I.6 Loi des grands nombres | Validée |
 | 9. Tchebychev ou TCL | Convergence en loi, choix de l’outil | 3.I.5 Théorème central limite | Validée |
-| 10. Approximations | Binomiale vers Poisson ou normale, correction de continuité | 3.I.4 et 3.I.5 | Proposée |
+| 10. Approximations | Binomiale vers Poisson ou normale, correction de continuité | 3.I.4 et 3.I.5 | Validée |
 | 11. Monte Carlo | Nombre de tirages sans connaître $p$ | 3.II Monte Carlo | Validée, variantes à trancher |
 
 La mission 1 n’utilise que l’indépendance d’événements pour le minimum et le maximum : elle peut donc précéder les couples.
@@ -43,7 +43,7 @@ La mission 1 n’utilise que l’indépendance d’événements pour le minimum 
 
 ## 1. Bloc exponentielle
 
-Le bloc est terminé. Il part de la loi exponentielle, vue comme le temps d’attente d’un signal. Il traite le minimum et le maximum de capteurs indépendants, puis l’identification du capteur.
+Le bloc est terminé et codé. Il part de la loi exponentielle, vue comme le temps d’attente d’un signal. Il traite le minimum et le maximum de capteurs indépendants, puis l’identification du capteur.
 
 | Question | Étapes | Distracteurs |
 |---|---|---|
@@ -51,6 +51,19 @@ Le bloc est terminé. Il part de la loi exponentielle, vue comme le temps d’at
 | Maximum | Les trois mêmes étapes, puis 4. Densité par dérivation du produit | Cinq, dont l’intégration au lieu de la dérivation |
 
 **Contrôle automatique complémentaire.** L’intégrale de la densité doit valoir un.
+
+**Valeurs et distracteurs codés, validés le 22 décembre 2026 (D19).** Deux balises indépendantes, d’attentes exponentielles $T_A$ (moyenne 10 minutes) et $T_B$ (moyenne 15 minutes) ; $U$ est leur minimum et $V$ leur maximum. Le texte exact des distracteurs validés le 18 décembre n’était pas dans le récapitulatif : ceux-ci ont été rédigés le 22 décembre. Les commentaires complets sont dans [balises.js](../engine/missions/balises.js).
+
+| Étape | Réponse | Distracteurs et erreur typique |
+|---|---|---|
+| 1. Minimum, quantité | $P(U>t)$, par une intersection | $P(U\le t)$ par une intersection : événement du maximum · réunion au lieu d’intersection · $P(U=t)$, toujours nulle |
+| 2. Minimum, hypothèse | Indépendance | Même loi · événements incompatibles · absence de mémoire |
+| 3. Minimum, expression | $1-e^{-t/6}$ | $1-e^{-t/25}$ : moyennes additionnées · $e^{-t/6}$ : complémentaire oublié · produit des fonctions de répartition : loi du maximum |
+| 4. Maximum, quantité | $P(V\le t)$, par une intersection | $P(V>t)$ par une intersection : méthode du minimum · réunion · loi de $T_A+T_B$, l’erreur du sergent |
+| 5. Maximum, hypothèse | Une batterie commune rend le produit injustifié | Moyennes différentes · A souvent première · longue attente de B |
+| 6. Maximum, expression | $(1-e^{-t/10})(1-e^{-t/15})$ | $1-e^{-t/6}$ : loi du minimum · somme, de limite 2 · complémentaire |
+| 7. Densité du maximum | $\frac{1}{10}e^{-t/10}(1-e^{-t/15})+\frac{1}{15}e^{-t/15}(1-e^{-t/10})$ | Produit des dérivées (intégrale 0,04) · somme des densités (2) · intégration au lieu de la dérivation · dérivée intérieure oubliée (13) · densité du minimum (1, donc le contrôle seul ne suffit pas) |
+| 8. Identification | $P(T_A<T_B)=0{,}6$ | 0,5 : équiprobabilité · 0,4 : moyennes comparées au lieu des taux |
 
 <a id="mission-loi-mixte"></a>
 
@@ -70,10 +83,10 @@ $$
 | Étape | Réponse | Distracteurs et erreur typique |
 |---|---|---|
 | 1. $P(T = 0)$ | 0,4, le saut de $F$ en 0 | 0 : « une probabilité ponctuelle est toujours nulle » |
-| 2. Expression de $F$ pour $t \ge 0$ | $1 - 0{,}6\,e^{-t/10}$ | $1 - e^{-t/10}$ : voie libre oubliée · $0{,}6\,(1 - e^{-t/10})$ : le saut manque et la limite vaut 0,6 |
+| 2. Expression de $F$ pour $t \ge 0$ | $1 - 0{,}6\,e^{-t/10}$ | $1 - e^{-t/10}$ : probabilité conditionnelle sachant la voie fermée · $0{,}6\,(1 - e^{-t/10})$ : le saut manque et la limite vaut 0,6 |
 | 3. Nature de la loi | Ni discrète ni absolument continue | À densité $0{,}06\,e^{-t/10}$ : son intégrale vaut 0,6 et non 1 |
-| 4. Attente moyenne | 6 minutes | 10 : voie libre oubliée · 4 : poids inversés |
-| 5. Décision : marge suffisante dans 95 % des cas | $10\ln 12 \approx 24{,}8$ minutes | $10\ln 20 \approx 30{,}0$ : voie libre oubliée |
+| 4. Attente moyenne | 6 minutes | 10 : espérance conditionnelle sachant la voie fermée · 4 : poids inversés |
+| 5. Décision : marge suffisante dans 95 % des cas | $10\ln 12 \approx 24{,}85$, soit 24,9 minutes par excès (24,8 accepté) | $10\ln 20 \approx 30{,}0$ : calcul conditionnel sachant la voie fermée |
 
 **Contrôle automatique.** $F$ est croissante, nulle avant 0, vaut 0,4 en 0 et tend vers 1.
 
@@ -81,58 +94,76 @@ $$
 
 ## 3. Le faisceau : changement de variable
 
-Un émetteur tournant est placé à $d = 1$ km d’une route rectiligne. L’angle $\Theta$ de chaque éclair qui atteint la route est uniforme sur $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$. L’impact a pour abscisse $X = d\tan\Theta$, mesurée depuis le pied de la perpendiculaire.
+Un émetteur tournant est placé à 1 km d’une route rectiligne. Une colline arrête les éclairs vers l’ouest. L’angle $\Theta$ est uniforme sur $\left]0, \frac{\pi}{2}\right[$ et l’éclair touche la route à la distance $X = \tan\Theta$ du point le plus proche, en kilomètres.
 
-| Étape | Réponse | Distracteurs et erreur typique |
-|---|---|---|
-| 1. Fonction de répartition | $F_X(x) = \dfrac12 + \dfrac1\pi\arctan\dfrac{x}{d}$ | $\dfrac1\pi\arctan\dfrac{x}{d}$ : borne inférieure oubliée, $F$ devient négative |
-| 2. Densité | $f_X(x) = \dfrac{d}{\pi\,(d^2 + x^2)}$ | $\dfrac1\pi$ : dérivée oubliée, l’intégrale est infinie · $\dfrac1\pi\left(1 + \dfrac{x^2}{d^2}\right)$ : multiplier par la dérivée de la tangente au lieu de diviser |
-| 3. $P(\lvert X\rvert \le d)$ | $\dfrac12$ | $\dfrac14$ : un seul côté compté · 1 : confusion entre $d$ et le bord du support |
-| 4. Espérance de $X$ | Elle n’existe pas : $\lvert x\rvert f_X(x)$ n’est pas intégrable | 0 par symétrie : 0 est la médiane, pas l’espérance · $+\infty$ : seule $E(\lvert X\rvert)$ est infinie |
+**Pourquoi un seul côté.** Avec les deux côtés, $X$ suit la loi de Cauchy, déjà traitée dans le cours, le TD (z2ZN) et le TP1 (Q07). Ici, réciter ses formules est une erreur repérable.
 
-**Contrôle automatique.** L’intégrale de la densité vaut un, puis comparaison avec un histogramme simulé.
+**Étapes codées, validées le 22 décembre 2026 (D25).** Cinq étapes, 60 points. Les commentaires complets sont dans [faisceau.js](../engine/missions/faisceau.js), l’énoncé et le corrigé dans `Qm3f.tex`.
+
+| Étape | Points | Réponse | Distracteurs et erreur typique |
+|---|---:|---|---|
+| 1. Fonction de répartition | 10 | $\frac2\pi\arctan x$ | $\frac12+\frac1\pi\arctan x$ : Cauchy récitée · $\frac1\pi\arctan x$ : longueur de l’intervalle · $\frac2\pi\tan x$ : inverse oubliée |
+| 2. Densité | 10 | $\frac{2}{\pi(1+x^2)}$ | $\frac2\pi$ : l’erreur du sergent, intégrale infinie · $\frac2\pi(1+x^2)$ : dérivée de la tangente · $\frac{1}{\pi(1+x^2)}$ : Cauchy, intégrale $\frac12$ |
+| 3. $P(X\le 1)$ | 10 | 0,5 | 0,25 : ouest compté · 0,637 : densité constante · 0,318 : densité prise pour une probabilité · 0,785 : angle · 1 |
+| 4. Espérance de $X$ | 10 | $+\infty$ | 1 km : $\tan(E(\Theta))$ · 1 km : médiane · 0 par symétrie · finie, car la densité tend vers 0 |
+| 5. Décision : longueur à surveiller pour voir 90 % des éclairs | 20 | $\tan(0{,}45\pi)\approx 6{,}3$ km | 3,08 : Cauchy · 1,8 : impacts réguliers · 1,41 : angle · 1,26 : facteur $\frac2\pi$ oublié · 0,9 : proportion · 0,025 : calculatrice en degrés |
+
+**Contrôle automatique.** L’intégrale de la densité redonne la fonction de répartition ; au bilan, un histogramme simulé est comparé à la densité.
 
 <a id="mission-cible"></a>
 
 ## 4. Cible localisée : couples de variables
 
-Deux capteurs donnent chacun une coordonnée de la cible. La mission oppose une zone carrée à une zone en disque, pour que la densité d’un couple ne soit plus confondue avec un produit de marginales.
+Deux capteurs donnent chacun une coordonnée de la cible. La mission oppose une zone carrée à un demi-disque, pour que la densité d’un couple ne soit plus confondue avec un produit de marginales. Le demi-disque remplace le disque, déjà traité dans le recueil de TD (exercice T8Ws : densité du couple et loi de $X$).
 
-| Zone | Densité du couple | Marginales | Indépendance |
-|---|---|---|---|
-| Carré | uniforme | uniformes | oui |
-| Disque unité | $1/\pi$ sur le disque | non uniformes | non |
+| Zone | Densité du couple | Marginales | Covariance | Indépendance |
+|---|---|---|---|---|
+| Carré $[-1,1]^2$ | $\frac14$ | uniformes, égales à $\frac12$ | nulle | oui |
+| Demi-disque $x^2+y^2\le 1$, $y\ge 0$ | $\frac2\pi$ | $f_X(x)=\frac2\pi\sqrt{1-x^2}$ sur $[-1,1]$, $f_Y(y)=\frac4\pi\sqrt{1-y^2}$ sur $[0,1]$ | nulle | non |
 
-**Déroulé de la mission du disque (validé)**
+**Pourquoi demander la marginale de $Y$.** Celle de $X$ est la même que dans le disque du TD. Celle de $Y$ change, et les deux variables n’ont plus la même loi.
 
-1. Densité du couple : $\dfrac{1}{\pi}$ sur le disque unité.
-2. Marginale de $x$ : $f_X(x) = \dfrac{2}{\pi}\sqrt{1 - x^2}$ sur $[-1, 1]$.
-3. Covariance : zéro par symétrie. Elle est posée avant l’indépendance pour piéger la confusion entre décorrélé et indépendant.
-4. Question clé : la densité du couple est-elle le produit des marginales ?
+**Covariance avant indépendance.** Elle est posée d’abord pour piéger la confusion entre décorrélé et indépendant. Seule la symétrie ouest-est la rend nulle : $E(Y)=\frac{4}{3\pi}$ n’est pas nulle.
 
-**Contrôle automatique.** Un point hors du support. Pour le disque, un point près du bord où le produit des marginales est positif alors que la densité du couple est nulle.
+**Étapes codées, validées le 22 décembre 2026 (D23).** Sept étapes de 10 points. Les commentaires complets sont dans [cible.js](../engine/missions/cible.js).
+
+| Étape | Réponse | Distracteurs et erreur typique |
+|---|---|---|
+| 1. Carré, densité du couple | $\frac14$ | 1 : aire oubliée · $\frac12$ : densité d’une seule coordonnée · 4 : aire |
+| 2. Carré, indépendance | Oui, le couple est partout le produit des marginales | Oui, car uniforme : bonne conclusion, mauvaise raison · même loi · même cible |
+| 3. Demi-disque, densité du couple | $\frac2\pi$ | $\frac1\pi$ : disque entier · $\frac\pi2$ : aire · $\frac14$ : carré · $\frac12$ : moitié du carré |
+| 4. Demi-disque, marginale de $Y$ | $\frac4\pi\sqrt{1-y^2}$ | 1 : supposée uniforme · $\frac2\pi\sqrt{1-y^2}$ : moitié ouest oubliée (intégrale $\frac12$) · $2\sqrt{1-y^2}$ : densité oubliée ($\frac\pi2$) · $\frac2\pi$ : pas d’intégration |
+| 5. Demi-disque, covariance | Nulle, par symétrie ouest-est | Nulle, car indépendantes : bonne valeur, mauvaise raison · positive, car $E(Y)>0$ · négative |
+| 6. Demi-disque, question clé | Non : en $(0{,}8\,;0{,}8)$, produit 0,292 et densité nulle | Oui, covariance nulle : l’erreur du sergent · oui, car uniforme · non, car lois différentes : bonne conclusion, mauvaise raison |
+| 7. Décision : on mesure $X=0{,}8$, jusqu’où chercher $Y$ ? | 0,6 km | 1 : information ignorée · 0,2 : contrainte linéaire · 0,36 : racine oubliée |
+
+**Contrôle automatique.** Un point hors du support, et un point proche d’un coin nord du carré où le produit des marginales est positif alors que la densité du couple est nulle.
 
 <a id="mission-somme"></a>
 
 ## 5. L’heure de départ : somme de variables
 
+**Codée, validée le 22 décembre 2026 (D28).** Six étapes, 70 points. Les commentaires complets sont dans [depart.js](../engine/missions/depart.js), l’énoncé et le corrigé dans `Lx7s.tex`.
+
 **Partie A, convolution.** Deux barrages imposent des attentes indépendantes $X$ et $Y$, exponentielles de moyenne 10 minutes. On pose $S = X + Y$ et $\lambda = \frac{1}{10}$.
 
-| Étape | Réponse | Distracteurs et erreur typique |
-|---|---|---|
-| 1. Bornes de la convolution | $x$ de 0 à $t$ | De 0 à $+\infty$ : support de $f_Y(t - x)$ oublié, l’intégrale diverge |
-| 2. Densité de $S$ | $\lambda^2 t\,e^{-\lambda t}$ pour $t \ge 0$ | $\lambda^2 e^{-\lambda t}$ : intégration oubliée · $2\lambda e^{-2\lambda t}$ : c’est la densité du minimum · $\frac{\lambda}{2} e^{-\lambda t/2}$ : même moyenne, mais la somme n’est pas exponentielle |
-| 3. $P(S > 20)$ | $3e^{-2} \approx 0{,}406$ | $e^{-4} \approx 0{,}018$ : minimum · $e^{-1} \approx 0{,}368$ : exponentielle de moyenne 20 |
+| Étape | Points | Réponse | Distracteurs et erreur typique |
+|---|---:|---|---|
+| 1. Bornes de la convolution | 10 | De 0 à $t$ | de 0 à $+\infty$ · de $t$ à $+\infty$ · de $-t$ à $t$ : support oublié |
+| 2. Densité de $S$ | 10 | $\lambda^2 t\,e^{-\lambda t}$ | $\lambda^2 e^{-\lambda t}$ : intégration oubliée · $2\lambda e^{-2\lambda t}$ : minimum · $\frac{\lambda}{2} e^{-\lambda t/2}$ : même moyenne, l’erreur du sergent |
+| 3. $P(S > 20)$ | 10 | $3e^{-2} \approx 0{,}406$ | 0,018 : chaque attente dépasse 20 · 0,368 : exponentielle de moyenne 20 · 0,594 : contraire · 0,135 et 0,271 : terme oublié · 0,5 : moyenne prise pour médiane |
 
-**Partie B, fonction caractéristique et décision.** Les deux étapes de route durent, en minutes, $T_1 \sim \mathcal N(40, 3^2)$ et $T_2 \sim \mathcal N(30, 4^2)$, indépendantes.
+**Partie B, fonction caractéristique et décision.** Les deux étapes de route ont des durées normales indépendantes : espérance 40 et écart type 3, espérance 30 et écart type 4.
 
-| Étape | Réponse | Distracteurs et erreur typique |
-|---|---|---|
-| 4. $\varphi_{T_1 + T_2}$ | $\varphi_{T_1}\,\varphi_{T_2}$, par indépendance | $\varphi_{T_1} + \varphi_{T_2}$ : vaut 2 en 0 au lieu de 1 |
-| 5. Loi de la durée totale | $\mathcal N(70, 5^2)$ | Écart type 7 : écarts types additionnés · écart type 25 : variance prise pour l’écart type |
-| 6. Décision : durée à annoncer pour un risque de retard de 5 % | $70 + 1{,}645 \times 5 \approx 78{,}2$ minutes | 79,8 : quantile bilatéral 1,96 · 81,5 : écart type 7 · 111,1 : écart type 25 |
+| Étape | Points | Réponse | Distracteurs et erreur typique |
+|---|---:|---|---|
+| 4. Fonction caractéristique de $T_1+T_2$ | 10 | $\varphi_1\varphi_2$, par indépendance | $\varphi_1\varphi_2$, car normales : mauvaise raison · $\varphi_1+\varphi_2$ : vaut 2 en 0 · en $\frac t2$ : moyenne |
+| 5. Loi de la durée de route | 10 | Normale, espérance 70, écart type 5 | écart type 7 : l’erreur du sergent · écart type 25 : variance · « on ne peut pas savoir » : indépendance oubliée |
+| 6. Décision : durée à annoncer pour 5 % de retards | 20 | $70 + 1{,}645 \times 5 \approx 78{,}2$ minutes | 79,8 : quantile bilatéral · 76,4 : quantile à 90 % · 81,5 : écart type 7 · 111,1 : variance · 71,6 : écart type oublié · 61,8 : mauvais côté · 70 : moyenne |
 
-**Contrôle automatique.** Intégrale de la densité égale à un ; $\varphi(0) = 1$ ; comparaison avec une simulation.
+L’étape 6 donne trois valeurs de la table normale ; le joueur choisit la bonne.
+
+**Contrôle automatique.** Comparaison des deux lois avec une simulation ; au bilan, 1 000 trajets simulés face à la densité normale.
 
 <a id="mission-simulation"></a>
 
@@ -195,35 +226,51 @@ Ce contre-exemple est placé dans la même mission, avec le même capteur et la 
 
 **Contrôle automatique.** Le nombre de pics sur les cent premiers tours, comparé à la simulation.
 
-### Complément proposé : Borel-Cantelli
+### Complément : Borel-Cantelli et deux échos
 
-Deux échos parasites peuvent apparaître au tour $n \ge 1$. Le joueur dit, pour chacun, s’il finit par disparaître presque sûrement.
-
-| Écho | Réponse | Distracteur et erreur typique |
+| Écho | Réponse | Erreur typique visée |
 |---|---|---|
-| Probabilité $\frac{1}{n^2}$ au tour $n$ | Il disparaît : la somme converge, sans hypothèse d’indépendance | « Il faut l’indépendance » : elle n’est requise que pour la réciproque |
-| Probabilité $\frac1n$ au tour $n$, tours indépendants | Il revient une infinité de fois : la somme diverge | « Il disparaît, car $\frac1n$ tend vers 0 » : confusion entre terme et somme |
+| Probabilité $\frac{1}{n^2}$ au tour $n$, indépendance inconnue | Il disparaît presque sûrement : la somme converge | « Il faut l’indépendance » : seule la seconde partie du lemme la demande |
+| Présent au tour $n$ quand $R<\frac1n$, avec un seul tirage uniforme $R$ | Il disparaît presque sûrement, dès que $\frac1n\le R$ | « La somme diverge, donc il revient » : les tours ne sont pas indépendants |
 
-Pour les bosses glissantes, la somme diverge aussi, mais les tours ne sont pas indépendants. Le lemme ne conclut pas ; c’est l’argument « un pic par balayage » qui donne la réponse.
+Le second écho remplace celui de probabilité $\frac1n$ à tours indépendants, qui est l’exemple même du cours.
+
+### Étapes codées, validées le 22 décembre 2026 (D24)
+
+Huit étapes, 90 points. Les commentaires complets sont dans [pont.js](../engine/missions/pont.js), l’énoncé et le corrigé dans `Vt6p.tex`.
+
+| Étape | Points | Réponse | Distracteurs |
+|---|---:|---|---|
+| 1. Espérance de $M_n$ | 10 | $d$ | $\frac dn$ · $nd$ · dépend des mesures |
+| 2. Variance de $M_n$ | 10 | $\frac{\sigma^2}{n}$ | les quatre validés ci-dessus |
+| 3. Condition pour que $M_n$ soit exactement normale | 10 | Bruits indépendants et normaux | décorrélés et normaux · indépendants de même loi · espérance nulle et variance connue |
+| 4. Nombre de mesures avec Tchebychev | 20 | 320 (321 accepté) | 160 et 80 : carrés oubliés · 16 : risque oublié · 0,8 ou 1 : inégalité inversée |
+| 5. Bosses, convergence en probabilité | 10 | Oui, $P(E_n=1)=\frac1k$ | oui, l’écho finit par éviter le pont · non, probabilité positive · non, somme divergente |
+| 6. Bosses, trajectoire | 10 | Non, un passage par balayage | les trois validés ci-dessus |
+| 7. Écho $\frac{1}{n^2}$ | 10 | Oui, la somme converge | oui, le terme tend vers 0 · il faut l’indépendance · non |
+| 8. Écho $R<\frac1n$ | 10 | Il disparaît presque sûrement | il revient, la somme diverge · il disparaît, car $\frac1n\to0$ · on ne peut rien dire |
+
+**Découpage des bosses.** Le balayage $k$ compte $k$ cases, donc $k$ tours. Sur les cent premiers tours, le pont est touché 13 ou 14 fois.
 
 <a id="mission-lgn"></a>
 
 ## 8. Le capteur menteur : loi des grands nombres
 
-On reprend l’émetteur de la mission 3, dont la position $x_0$ le long de la route est inconnue. Les impacts $X_1, \dots, X_n$ sont indépendants et de même loi que $x_0 + d\tan\Theta$, avec $d = 1$ km. L’équipe estime $x_0$ par leur moyenne. L’énoncé rappelle la densité et la fonction caractéristique $\varphi(t) = e^{i x_0 t - d\lvert t\rvert}$.
+**Codée, validée le 22 décembre 2026 (D26).** Cinq étapes, 60 points : 20 pour l’étape 2, 10 pour les autres. Les commentaires complets sont dans [menteur.js](../engine/missions/menteur.js), l’énoncé et le corrigé dans `Zk4n.tex`. L’équipe fait la moyenne $\bar X_n$ des impacts de la mission 3, indépendants et de même loi que $X=\tan\Theta$, pour savoir où poster une patrouille. Plus elle mesure, plus la moyenne s’éloigne. L’énoncé rappelle $P(X\le x)=\frac2\pi\arctan x$.
 
 | Étape | Réponse | Distracteurs et erreur typique |
 |---|---|---|
-| 1. Hypothèse de la loi des grands nombres qui manque | L’existence de l’espérance | L’indépendance · la même loi · un bruit gaussien, qui n’est jamais exigé |
-| 2. Fonction caractéristique de $\bar X_n$ | $\varphi\!\left(\frac tn\right)^n = e^{i x_0 t - d\lvert t\rvert}$ | $e^{i x_0 t - d\lvert t\rvert/n}$ : puissance $n$ oubliée sur le bruit · $e^{i n x_0 t - n d\lvert t\rvert}$ : c’est celle de la somme |
-| 3. $P(\lvert\bar X_{100} - x_0\rvert > 1\text{ km})$ | $\dfrac12$, comme pour un seul impact | $\dfrac{1}{200}$ : risque divisé par $n$ · 0 : loi des grands nombres appliquée à tort |
-| 4. Décision | Renoncer à la moyenne | Débrancher l’appareil, qui fonctionne · multiplier les mesures par cent, sans effet |
+| 1. Hypothèse de la loi des grands nombres qui manque | Une espérance finie | L’indépendance · la même loi · un bruit gaussien, qui n’est jamais exigé |
+| 2. $E(\min(X,10))$ | $\frac1\pi\ln 101+10\left(1-\frac2\pi\arctan 10\right)\approx 2{,}10$ km | 1,47 : éclairs au-delà de 10 km oubliés · 0,63 : ceux en deçà oubliés · 3,57 et 2,94 : facteur 2 de trop dans la primitive · 1 : médiane · 10 : le plafond |
+| 3. Vers quoi tend $\bar X_n$ ? | $+\infty$ presque sûrement : elle dépasse à terme $E(\min(X,A))$, pour tout $A$ | 1 km, la médiane · 2,10 km : le plafond 10 pris pour la vérité · elle oscille sans dériver |
+| 4. Probabilité qu’un éclair au moins sur cent tombe au-delà de 100 km | $1-\left(\frac2\pi\arctan 100\right)^{100}\approx 0{,}47$ | 0,006 : un seul éclair · 0,64 : probabilités additionnées · 0,53 : événement contraire |
+| 5. Décision | Renoncer à la moyenne, garder une proportion d’éclairs vus | Débrancher l’appareil, qui fonctionne · multiplier les mesures par cent, ce qui aggrave la dérive · écarter les éclairs au-delà de 10 km : résultat fixé par le seuil choisi |
 
-Tchebychev ne s’applique pas non plus, faute de variance.
+L’étape 4 explique les sauts : un seul éclair au-delà de 100 km ajoute plus de 1 km à une moyenne de cent mesures. Tchebychev ne s’applique pas non plus, faute de variance.
 
-**Au verdict.** Deux courbes de moyennes cumulées s’affichent : celle d’un capteur gaussien se stabilise, celle des impacts continue de sauter. La médiane des impacts se stabilise vers $x_0$ : la colonelle peut la montrer, sans la demander, car elle sort du programme.
+**Au verdict.** Deux courbes de moyennes cumulées s’affichent : celle d’un capteur gaussien se stabilise, celle des impacts monte par sauts. L’axe des mesures est logarithmique, jusqu’à 100 000 : sur une échelle ordinaire, la courbe paraît souvent se stabiliser. La médiane, elle, se stabilise à 1 km.
 
-**Contrôle automatique.** Proportion simulée de moyennes à plus de 1 km de $x_0$, pour $n = 1$, 10 et 100 : elle reste proche de 0,5.
+**Contrôle automatique.** Médiane simulée des moyennes : environ 3,8 km pour 100 mesures, 5,3 pour 1 000 et 6,7 pour 10 000.
 
 <a id="mission-tcl"></a>
 
@@ -248,33 +295,47 @@ Distracteur : oublier le facteur deux, ce qui donne 16 mesures.
 
 **Quand le pari rate.** Le pari rate si le risque réel du capteur dépasse 5 % avec 64 mesures, donc avec le capteur à pics rares. La sanction porte sur le choix de l’outil et non sur la chance du tirage. Au verdict, une simulation de nombreuses séries de 64 mesures montre ce risque au joueur.
 
-**Barème.** Budget de départ de 400 points ; une mesure coûte un point ; pénalité de 600 points si le pari rate.
+**Barème, divisé par dix le 22 décembre 2026 (D27).** Un point pour dix mesures économisées sur 400, moins 60 points si le pari rate, arrondi à l’entier. L’équilibre de D12 est conservé.
 
 | Choix | Mesures | Capteur gaussien | Capteur à pics rares | Moyenne sans lire l’indice |
 |---|---:|---:|---:|---:|
-| Tchebychev | 320 | 80 | 80 | **80** |
-| Théorème central limite | 64 | 336 | 336 − 600 = **−264** | **36** |
+| Tchebychev | 320 | 8 | 8 | **8** |
+| Théorème central limite | 64 | 34 | **−26** | **4** |
 
-Le bon outil dépend donc du capteur, et parier à l’aveugle rapporte moins que la prudence. Un joueur qui choisit le théorème central limite seulement si l’écart type empirique est compris entre 1 et 4 m obtient environ 206 points en moyenne.
+Un joueur qui choisit le théorème central limite seulement si l’écart type empirique est compris entre 1 et 4 m obtient environ 21 points en moyenne. Le score peut être négatif, y compris le cumul : sinon la pénalité disparaîtrait pour qui commence par cette mission.
 
-**Condition d’application.** Le score de la mission doit pouvoir être négatif et se déduire du cumul. Si on le ramenait à zéro, parier à l’aveugle rapporterait 168 points en moyenne et l’enjeu disparaîtrait.
+### Étapes codées, validées le 22 décembre 2026 (D27)
+
+Quatre étapes. Les commentaires complets sont dans [appareil.js](../engine/missions/appareil.js), l’énoncé et le corrigé dans `Rw8d.tex`.
+
+| Étape | Points | Réponse | Distracteurs |
+|---|---:|---|---|
+| 1. Limite en loi de $\sqrt n\,(M_n-d)$ | 10 | Loi normale centrée, de variance $\sigma^2$ | variance $\frac{\sigma^2}{n}$ · constante 0 · variance infinie |
+| 2. Nombre de mesures, deux écarts types | 10 | 64 (65 et 62 acceptés) | 16 : facteur 2 oublié · 32 : facteur 2 non élevé au carré · 8 : $\sqrt n$ · 320 : Tchebychev |
+| 3. Pari après dix mesures d’essai | 8, 34 ou −26 | Dépend du capteur ; un seul essai | — |
+| 4. Le TCL garantit-il 5 % à 64 mesures ? | 10 | Non, il ne dit pas à partir de quel $n$ l’approximation est bonne | oui, car $64>30$ · oui, hypothèses vérifiées · non, réservé aux bruits normaux : mauvaise raison |
+
+Le maximum affiché est 64, mais un joueur qui reçoit le capteur à pics rares ne peut dépasser 38.
 
 <a id="mission-approximations"></a>
 
 ## 10. L’état du matériel : approximations
 
+**Codée, validée le 22 décembre 2026 (D29).** Cinq étapes, 60 points. Les commentaires complets sont dans [materiel.js](../engine/missions/materiel.js), l’énoncé et le corrigé dans `Bq5t.tex`.
+
 **Situation A, événement rare.** 500 balises tombent en panne indépendamment, avec la probabilité 0,004 chacune.
 
-**Situation B, grand effectif.** 400 caisses sont endommagées indépendamment, avec la probabilité 0,1 chacune. On peut remplacer 45 caisses.
+**Situation B, grand effectif.** 225 caisses sont abîmées indépendamment, avec la probabilité 0,2 chacune. Le critère du cours pour la loi de Poisson ($p\le 0{,}1$) n’est pas rempli.
 
-| Étape | Réponse | Distracteurs et erreur typique |
-|---|---|---|
-| 1. A : loi approchée | $\mathcal P(2)$ | $\mathcal P(0{,}004)$ : $p$ au lieu de $np$ · $\mathcal N(2, 1{,}99)$ : « beaucoup d’essais, donc loi normale », alors que $np$ est trop petit |
-| 2. A : probabilité d’aucune panne | $e^{-2} \approx 0{,}135$ (valeur exacte 0,135) | $e^{-0{,}004} \approx 0{,}996$ · $1 - e^{-2} \approx 0{,}865$ : événement contraire |
-| 3. B : loi approchée | $\mathcal N(40, 36)$ | $\mathcal N(40, 40)$ : variance de la loi de Poisson |
-| 4. B : décision, probabilité que 45 remplacements suffisent | $\Phi\!\left(\frac{45{,}5 - 40}{6}\right) \approx 0{,}820$ (valeur exacte 0,821) | 0,798 : correction de continuité oubliée · 0,561 : division par la variance |
+| Étape | Points | Réponse | Distracteurs et erreur typique |
+|---|---:|---|---|
+| 1. A : loi approchée | 10 | Poisson de paramètre 2 | paramètre 0,004 : $p$ au lieu de $np$ · normale : l’erreur du sergent · exponentielle : durée |
+| 2. A : probabilité d’aucune panne | 10 | $e^{-2} \approx 0{,}135$ (exacte 0,135) | 0,996 : une seule balise · 0,865 : contraire · 0,271 : une panne · 0 |
+| 3. B : loi approchée | 10 | Normale, espérance 45, écart type 6 | écart type 36 : variance · Poisson 45 : pas un événement rare · variance 45 : celle de Poisson |
+| 4. B : probabilité que 50 caisses suffisent | 10 | $\Phi\!\left(\frac{50{,}5 - 45}{6}\right) \approx 0{,}820$ (exacte 0,821) | 0,797 : correction oubliée · 0,560 : variance · 0,18 : contraire · 0,773 : correction inversée |
+| 5. Décision : stock minimal pour 95 % des cas | 20 | 55 (exact : 0,941 avec 54, 0,957 avec 55) | 54 : arrondi vers le bas · 57 : quantile bilatéral · 53 : quantile à 90 % · 47 : écart type oublié · 45 : moyenne · 104 et 105 : variance |
 
-**Contrôle automatique.** Comparaison avec la probabilité binomiale exacte.
+**Contrôle automatique.** Comparaison avec la probabilité binomiale exacte, dans les tests et au bilan.
 
 <a id="mission-monte-carlo"></a>
 

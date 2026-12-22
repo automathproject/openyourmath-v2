@@ -8,7 +8,7 @@ Ce scénario combine les trois fils retenus par le concepteur : une opération c
 
 Un convoi de ravitaillement doit rejoindre un poste isolé. Le joueur est officier de quart en salle de veille : les dossiers lui arrivent un par un et chacun appelle une décision. Dans le même temps, les relevés du réseau se contredisent. Le sergent est sûr qu’un appareil a été saboté.
 
-La vérité apparaît à la mission 8 : **aucun appareil ne ment**. On a calculé une moyenne là où aucune espérance n’existe. L’outil était bon, l’hypothèse était fausse. C’est l’idée du jeu : avant d’appliquer un théorème, vérifier ce qu’il demande.
+La vérité apparaît à la mission 8 : **aucun appareil ne ment**. On a calculé une moyenne là où l’espérance est infinie. L’outil était bon, l’hypothèse était fausse. C’est l’idée du jeu : avant d’appliquer un théorème, vérifier ce qu’il demande.
 
 | Fil | Rôle | Ce que voit le joueur |
 |---|---|---|
@@ -22,7 +22,7 @@ La vérité apparaît à la mission 8 : **aucun appareil ne ment**. On a calcul�
 - **Le sergent** est pressé. Il défend l’erreur typique de la mission, avec un argument qui paraît raisonnable.
 - **L’adjudante** est prudente. Elle réclame une garantie de plus, parfois sans raison.
 
-Ni l’un ni l’autre n’a toujours raison. À la mission 9, avec un capteur gaussien, la prudence coûte 256 points. À la mission 11, elle est gratuite. Suivre toujours la même voix ne doit donc jamais suffire.
+Ni l’un ni l’autre n’a toujours raison. À la mission 9, avec un capteur gaussien, la prudence coûte 26 points. À la mission 11, elle est gratuite. Suivre toujours la même voix ne doit donc jamais suffire.
 
 ## Jouer mission par mission
 
@@ -58,14 +58,14 @@ Ni l’un ni l’autre n’a toujours raison. À la mission 9, avec un capteur g
 
 ### 3. Le faisceau — changement de variable
 
-- **Situation.** Un émetteur tournant, caché à 1 km de la route, envoie des éclairs dans des directions uniformes. Des capteurs relèvent leur point d’impact sur la route.
+- **Situation.** Un émetteur tournant, caché à 1 km de la route, envoie des éclairs dans des directions uniformes. Une colline arrête ceux qui partent vers l’ouest. Des capteurs relèvent leur point d’impact sur la route.
 - **Le sergent.** « Angle uniforme, donc impacts uniformes. »
-- **Décision.** Donner la loi des impacts et la probabilité de toucher le tronçon central.
-- **Pièce du carnet.** *Loi symétrique, mais espérance introuvable. À garder.*
+- **Décision.** Donner la loi des impacts, puis la longueur de route à surveiller pour voir neuf éclairs sur dix.
+- **Pièce du carnet.** *Des impacts bien réels, mais une espérance infinie. À garder.*
 
 ### 4. La cible — couples
 
-- **Situation.** Deux capteurs donnent chacun une coordonnée d’un véhicule inconnu, dans une zone carrée puis dans un disque.
+- **Situation.** Deux capteurs donnent chacun une coordonnée d’un véhicule inconnu, dans une zone carrée puis dans un demi-disque, au nord de la route.
 - **Le sergent.** « Covariance nulle : les deux coordonnées n’ont rien à voir. »
 - **Décision.** Dire si connaître une coordonnée renseigne sur l’autre.
 - **Pièce du carnet.** *Décorrélé ne veut pas dire indépendant.*
@@ -94,11 +94,11 @@ Ni l’un ni l’autre n’a toujours raison. À la mission 9, avec un capteur g
 
 ### 8. Le capteur menteur — loi des grands nombres
 
-- **Situation.** On cherche l’émetteur de la mission 3 en faisant la moyenne des impacts. La position annoncée saute sans arrêt.
+- **Situation.** On fait la moyenne des impacts de la mission 3 pour poster une patrouille. Plus on mesure, plus la position annoncée s’éloigne.
 - **Le sergent.** « Appareil saboté. Je le débranche. »
 - **L’adjudante.** « Multiplions les mesures par cent, la moyenne se calmera. »
 - **Décision.** Débrancher l’appareil, continuer les mesures, ou renoncer à la moyenne.
-- **Révélation.** Tous deux se trompent. L’appareil fonctionne et cent fois plus de mesures ne changeraient rien : la loi des impacts n’a pas d’espérance, et leur moyenne a la même loi qu’un seul impact.
+- **Révélation.** Tous deux se trompent. L’appareil fonctionne et cent fois plus de mesures aggraveraient la dérive : l’espérance des impacts est infinie, et leur moyenne tend vers l’infini.
 - **La colonelle.** « Pas de saboteur, donc. Seulement un théorème qu’on n’a pas lu jusqu’au bout. L’affaire est close. »
 
 L’affaire doit être close ici : si le soupçon durait, il soufflerait la réponse de la mission 9.
@@ -117,7 +117,7 @@ Les deux voix sont volontairement équilibrées, car la bonne réponse dépend d
 
 - **Situation.** Avant la dernière étape, il faut prévoir les pannes de balises et les caisses endommagées.
 - **Le sergent.** « Beaucoup d’essais, donc loi normale. »
-- **Décision.** Choisir l’approximation adaptée à chaque comptage.
+- **Décision.** Choisir l’approximation adaptée à chaque comptage, puis le nombre de caisses de rechange.
 - **Pièce du carnet.** *Une approximation a un domaine d’emploi.*
 
 ### 11. Le croissant — Monte Carlo

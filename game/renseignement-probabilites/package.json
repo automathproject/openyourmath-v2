@@ -1,0 +1,12 @@
+{
+  "name": "renseignement-probabilites",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.js && node tests/browser-cible.js && node tests/browser-pont.js && node tests/browser-faisceau.js && node tests/browser-menteur.js && node tests/browser-appareil.js && node tests/browser-depart.js && node tests/browser-materiel.js"
+  }
+}

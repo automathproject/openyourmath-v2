@@ -1,0 +1,37 @@
+\uuid{Tj5w}
+\titre{Première et dernière alertes de deux balises}
+\niveau{L3}
+\module{Probabilité et statistique}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{loi exponentielle, minimum, maximum, indépendance, fonction de répartition, densité}
+\auteur{OpenYourMath}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{OpenYourMath}
+\difficulte{2}
+\contenu{
+\texte{Deux balises, A et B, surveillent une route. La balise A émet un signal après une durée $T_A$ de loi exponentielle de moyenne $10$ minutes, la balise B après une durée $T_B$ de loi exponentielle de moyenne $15$ minutes. On note $U=\min(T_A,T_B)$ l'instant de la première alerte et $V=\max(T_A,T_B)$ l'instant où les deux balises ont émis.}
+\question{Pour $t\geq 0$, exprimer l'événement $\{U>t\}$ à l'aide de $T_A$ et de $T_B$.}
+\reponse{La première alerte survient après $t$ si et seulement si aucune balise n'a émis à l'instant $t$. Donc $\{U>t\}=\{T_A>t\}\cap\{T_B>t\}$.}
+\question{Quelle hypothèse permet de calculer $P(U>t)$ à partir des lois de $T_A$ et de $T_B$ ? On l'admet dans la suite.}
+\reponse{Il faut supposer que $T_A$ et $T_B$ sont indépendantes. Alors $P(U>t)=P(T_A>t)\,P(T_B>t)$.}
+\question{En déduire la loi de $U$.}
+\reponse{Pour $t\geq 0$, on a $P(U>t)=e^{-t/10}\,e^{-t/15}=e^{-t/6}$, car $\dfrac{1}{10}+\dfrac{1}{15}=\dfrac{1}{6}$. Donc $P(U\leq t)=1-e^{-t/6}$ : $U$ suit la loi exponentielle de moyenne $6$ minutes.}
+\question{Pour $t\geq 0$, exprimer l'événement $\{V\leq t\}$ à l'aide de $T_A$ et de $T_B$.}
+\reponse{Les deux balises ont émis à l'instant $t$ si et seulement si chacune a émis avant $t$. Donc $\{V\leq t\}=\{T_A\leq t\}\cap\{T_B\leq t\}$.}
+\question{Les deux balises partagent en fait une batterie : si elle faiblit, elles émettent toutes les deux plus tard. Peut-on encore écrire $P(V\leq t)=P(T_A\leq t)\,P(T_B\leq t)$ ?}
+\reponse{Ce calcul n'est plus justifié. Une batterie commune lie les deux attentes, qui ne sont alors plus indépendantes. Dans la suite, on revient à des balises indépendantes.}
+\question{Déterminer la fonction de répartition $F_V$ de $V$.}
+\reponse{Par indépendance, pour $t\geq 0$,
+\[F_V(t)=\left(1-e^{-t/10}\right)\left(1-e^{-t/15}\right),\]
+et $F_V(t)=0$ si $t<0$.}
+\question{En déduire une densité de $V$ et vérifier que son intégrale vaut $1$.}
+\reponse{La fonction $F_V$ est continue sur $\mathbb{R}$ et dérivable sauf éventuellement en $0$. En dérivant le produit, on obtient pour $t\geq 0$
+\[f_V(t)=\frac{1}{10}e^{-t/10}\left(1-e^{-t/15}\right)+\frac{1}{15}e^{-t/15}\left(1-e^{-t/10}\right),\]
+et $f_V(t)=0$ si $t<0$. En développant, $f_V(t)=\frac{1}{10}e^{-t/10}+\frac{1}{15}e^{-t/15}-\frac{1}{6}e^{-t/6}$, dont l'intégrale sur $[0,+\infty[$ vaut $1+1-1=1$.}
+\question{Un premier signal est reçu. Quelle est la probabilité qu'il vienne de la balise A ?}
+\reponse{Les variables étant indépendantes,
+\[P(T_A<T_B)=\int_0^{+\infty}\frac{1}{10}e^{-t/10}\,P(T_B>t)\,dt=\int_0^{+\infty}\frac{1}{10}e^{-t/6}\,dt=\frac{6}{10}.\]
+Le premier signal vient de la balise A avec la probabilité $0{,}6$.}
+}

@@ -1,0 +1,462 @@
+{
+  "balises": {
+    "uuid": "Tj5w",
+    "data": {
+      "moyenneA": 10,
+      "moyenneB": 15
+    },
+    "questions": [
+      {
+        "anchor": "\\{U>t\\}",
+        "fields": [
+          "min-quantite"
+        ]
+      },
+      {
+        "anchor": "Quelle hypothèse",
+        "fields": [
+          "min-hypothese"
+        ]
+      },
+      {
+        "anchor": "la loi de $U$",
+        "fields": [
+          "min-loi"
+        ]
+      },
+      {
+        "anchor": "\\{V\\leq t\\}",
+        "fields": [
+          "max-quantite"
+        ]
+      },
+      {
+        "anchor": "partagent en fait une batterie",
+        "fields": [
+          "max-hypothese"
+        ]
+      },
+      {
+        "anchor": "fonction de répartition $F_V$",
+        "fields": [
+          "max-repartition"
+        ]
+      },
+      {
+        "anchor": "densité de $V$",
+        "fields": [
+          "max-densite"
+        ]
+      },
+      {
+        "anchor": "vienne de la balise A",
+        "fields": [
+          "identification"
+        ]
+      }
+    ],
+    "numbers": {
+      "identification": 0.6
+    }
+  },
+  "barrage": {
+    "uuid": "bRg7",
+    "data": {
+      "libre": 0.4,
+      "moyenne": 10,
+      "confiance": 0.95
+    },
+    "questions": [
+      {
+        "anchor": "P(T=0)",
+        "fields": [
+          "immediat"
+        ]
+      },
+      {
+        "anchor": "Déterminer $F(t)$",
+        "fields": [
+          "repartition"
+        ]
+      },
+      {
+        "anchor": "discrète ? absolument continue",
+        "fields": [
+          "nature"
+        ]
+      },
+      {
+        "anchor": "attente moyenne",
+        "fields": [
+          "moyenne"
+        ]
+      },
+      {
+        "anchor": "plus petite marge",
+        "fields": [
+          "marge"
+        ]
+      }
+    ],
+    "numbers": {
+      "immediat": 0.4,
+      "moyenne": 6,
+      "marge": 24.849
+    }
+  },
+  "cible": {
+    "uuid": "Hc8n",
+    "data": {
+      "demiCote": 1,
+      "rayon": 1,
+      "releve": 0.8
+    },
+    "questions": [
+      {
+        "anchor": "sur le carré",
+        "fields": [
+          "carre-densite"
+        ]
+      },
+      {
+        "anchor": "indépendantes dans le carré",
+        "fields": [
+          "carre-independance"
+        ]
+      },
+      {
+        "anchor": "couple sur $D$",
+        "fields": [
+          "demi-densite"
+        ]
+      },
+      {
+        "anchor": "densité marginale de $Y$",
+        "fields": [
+          "demi-marginale"
+        ]
+      },
+      {
+        "anchor": "covariance",
+        "fields": [
+          "demi-covariance"
+        ]
+      },
+      {
+        "anchor": "produit des marginales",
+        "fields": [
+          "demi-independance"
+        ]
+      },
+      {
+        "anchor": "on mesure $X=0{,}8$",
+        "fields": [
+          "demi-decision"
+        ]
+      }
+    ],
+    "numbers": {
+      "carre-densite": 0.25,
+      "demi-densite": 0.6366,
+      "demi-decision": 0.6
+    }
+  },
+  "pont": {
+    "uuid": "Vt6p",
+    "data": {
+      "sigma": 2,
+      "epsilon": 0.5,
+      "risque": 0.05
+    },
+    "questions": [
+      {
+        "anchor": "l'espérance de $M_n$",
+        "fields": [
+          "pont-esperance"
+        ]
+      },
+      {
+        "anchor": "la variance de $M_n$",
+        "fields": [
+          "pont-variance"
+        ]
+      },
+      {
+        "anchor": "suit une loi normale",
+        "fields": [
+          "pont-loi"
+        ]
+      },
+      {
+        "anchor": "Bienaymé-Tchebychev",
+        "fields": [
+          "pont-nombre"
+        ]
+      },
+      {
+        "anchor": "converge en probabilité",
+        "fields": [
+          "pont-probabilite"
+        ]
+      },
+      {
+        "anchor": "presque sûrement vers $0$",
+        "fields": [
+          "pont-trajectoire"
+        ]
+      },
+      {
+        "anchor": "dfrac{1}{n^2}",
+        "fields": [
+          "echo-carre"
+        ]
+      },
+      {
+        "anchor": "tiré une seule fois",
+        "fields": [
+          "echo-unique"
+        ]
+      }
+    ],
+    "numbers": {
+      "pont-nombre": 320
+    }
+  },
+  "faisceau": {
+    "uuid": "Qm3f",
+    "data": {
+      "distance": 1,
+      "part": 0.9
+    },
+    "questions": [
+      {
+        "anchor": "fonction de répartition $F$",
+        "fields": [
+          "faisceau-repartition"
+        ]
+      },
+      {
+        "anchor": "une densité de $X$",
+        "fields": [
+          "faisceau-densite"
+        ]
+      },
+      {
+        "anchor": "moins de $1$ km de $O$",
+        "fields": [
+          "faisceau-proche"
+        ]
+      },
+      {
+        "anchor": "l'espérance de $X$ est infinie",
+        "fields": [
+          "faisceau-esperance"
+        ]
+      },
+      {
+        "anchor": "faut-il surveiller",
+        "fields": [
+          "faisceau-longueur"
+        ]
+      }
+    ],
+    "numbers": {
+      "faisceau-proche": 0.5,
+      "faisceau-longueur": 6.313751514675041
+    }
+  },
+  "menteur": {
+    "uuid": "Zk4n",
+    "data": {
+      "plafond": 10,
+      "eclairs": 100,
+      "seuil": 100
+    },
+    "questions": [
+      {
+        "anchor": "Quelle hypothèse de la loi des grands nombres",
+        "fields": [
+          "menteur-hypothese"
+        ]
+      },
+      {
+        "anchor": "Calculer $E(\\min(X,A))$",
+        "fields": [
+          "menteur-plafond"
+        ]
+      },
+      {
+        "anchor": "tend presque sûrement vers $+\\infty$",
+        "fields": [
+          "menteur-limite"
+        ]
+      },
+      {
+        "anchor": "au moins un éclair sur cent",
+        "fields": [
+          "menteur-saut"
+        ]
+      },
+      {
+        "anchor": "Un observateur propose",
+        "fields": [
+          "menteur-decision"
+        ]
+      }
+    ],
+    "numbers": {
+      "menteur-plafond": 2.103548835051289,
+      "menteur-saut": 0.471986529023267
+    }
+  },
+  "appareil": {
+    "uuid": "Rw8d",
+    "data": {
+      "sigma": 2,
+      "epsilon": 0.5,
+      "rarete": 0.002,
+      "fond": 0.5
+    },
+    "questions": [
+      {
+        "anchor": "limite en loi",
+        "fields": [
+          "appareil-loi"
+        ]
+      },
+      {
+        "anchor": "deux écarts types",
+        "fields": [
+          "appareil-nombre"
+        ]
+      },
+      {
+        "anchor": "P(|M_{64}-d|",
+        "fields": [
+          "appareil-choix"
+        ]
+      },
+      {
+        "anchor": "Le théorème central limite garantit-il",
+        "fields": [
+          "appareil-portee"
+        ]
+      }
+    ],
+    "numbers": {
+      "appareil-nombre": 64
+    }
+  },
+  "depart": {
+    "uuid": "Lx7s",
+    "data": {
+      "attente": 10,
+      "seuil": 20,
+      "etapes": [
+        [
+          40,
+          3
+        ],
+        [
+          30,
+          4
+        ]
+      ],
+      "quantile": 1.645
+    },
+    "questions": [
+      {
+        "anchor": "n'est pas nul",
+        "fields": [
+          "depart-bornes"
+        ]
+      },
+      {
+        "anchor": "une densité de $S$",
+        "fields": [
+          "depart-densite"
+        ]
+      },
+      {
+        "anchor": "plus de $20$ minutes",
+        "fields": [
+          "depart-retard"
+        ]
+      },
+      {
+        "anchor": "la fonction caractéristique de $T_1+T_2$",
+        "fields": [
+          "depart-caracteristique"
+        ]
+      },
+      {
+        "anchor": "la loi de $T_1+T_2$",
+        "fields": [
+          "depart-loi"
+        ]
+      },
+      {
+        "anchor": "faut-il annoncer",
+        "fields": [
+          "depart-annonce"
+        ]
+      }
+    ],
+    "numbers": {
+      "depart-retard": 0.4060058497098381,
+      "depart-annonce": 78.225
+    }
+  },
+  "materiel": {
+    "uuid": "Bq5t",
+    "data": {
+      "balises": {
+        "n": 500,
+        "p": 0.004
+      },
+      "caisses": {
+        "n": 225,
+        "p": 0.2
+      },
+      "stock": 50,
+      "quantile": 1.645
+    },
+    "questions": [
+      {
+        "anchor": "la loi de $N$",
+        "fields": [
+          "materiel-rare"
+        ]
+      },
+      {
+        "anchor": "aucune balise",
+        "fields": [
+          "materiel-aucune"
+        ]
+      },
+      {
+        "anchor": "la loi de $C$",
+        "fields": [
+          "materiel-nombreux"
+        ]
+      },
+      {
+        "anchor": "$50$ caisses de rechange suffisent",
+        "fields": [
+          "materiel-stock"
+        ]
+      },
+      {
+        "anchor": "au minimum",
+        "fields": [
+          "materiel-decision"
+        ]
+      }
+    ],
+    "numbers": {
+      "materiel-aucune": 0.1353352832366127,
+      "materiel-stock": 0.8203,
+      "materiel-decision": 55
+    }
+  }
+}

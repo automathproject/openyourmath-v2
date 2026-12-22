@@ -1,0 +1,28 @@
+\uuid{Qm3f}
+\titre{Impacts d'un faisceau tournant sur une route}
+\niveau{L3}
+\module{Probabilité et statistique}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{changement de variable, fonction de répartition, espérance infinie, quantile}
+\auteur{OpenYourMath}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{OpenYourMath}
+\difficulte{3}
+\contenu{
+\texte{Un émetteur tournant est placé à $1$ km d'une route rectiligne. On note $O$ le point de la route le plus proche de l'émetteur. Une colline arrête les éclairs envoyés vers l'ouest. L'angle $\Theta$ entre la direction de $O$ et celle d'un éclair suit la loi uniforme sur $\left]0,\frac{\pi}{2}\right[$. L'éclair touche la route à l'est de $O$, à la distance $X=\tan\Theta$, en kilomètres.}
+\question{Déterminer la fonction de répartition $F$ de $X$.}
+\reponse{Si $x\leq 0$, alors $F(x)=0$, car $X>0$. Si $x>0$, la tangente étant strictement croissante sur $\left]0,\frac{\pi}{2}\right[$,
+\[F(x)=P(\tan\Theta\leq x)=P(\Theta\leq\arctan x)=\frac{2}{\pi}\arctan x.\]}
+\question{En déduire une densité de $X$.}
+\reponse{On dérive $F$ : $f(x)=\dfrac{2}{\pi(1+x^2)}$ si $x>0$, et $f(x)=0$ sinon.}
+\question{Calculer la probabilité qu'un éclair touche la route à moins de $1$ km de $O$.}
+\reponse{$P(X\leq 1)=\dfrac{2}{\pi}\arctan 1=\dfrac{2}{\pi}\times\dfrac{\pi}{4}=\dfrac{1}{2}$.}
+\question{Montrer que l'espérance de $X$ est infinie.}
+\reponse{Pour tout $A>0$,
+\[\int_0^A x f(x)\,dx=\int_0^A\frac{2x}{\pi(1+x^2)}\,dx=\frac{1}{\pi}\ln(1+A^2),\]
+qui tend vers $+\infty$ quand $A$ tend vers $+\infty$. Comme $X$ est positive, $E(X)=+\infty$.}
+\question{Quelle longueur de route, à partir de $O$, faut-il surveiller pour voir $90\,\%$ des éclairs ?}
+\reponse{On cherche $x$ tel que $\dfrac{2}{\pi}\arctan x=0{,}9$, soit $x=\tan(0{,}45\,\pi)\approx 6{,}31$. Il faut surveiller environ $6{,}3$ km.}
+}

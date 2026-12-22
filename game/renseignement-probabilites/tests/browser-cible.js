@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { parcours } from "./navigateur.js";
+
+await parcours("La cible · calcul de 2/π, raisons fausses, figures et bilan vérifiés sur ordinateur et mobile.", async ({ page, mobile, controle, valider, etape, option }) => {
+  const a = await page({ width: 1280, height: 900 });
+  await a.click("#solo");
+  await a.click("[data-mission=cible]");
+  const nombre = async (x) => {
+    await a.fill("[name=x]", x);
+    await valider(a);
+  };
+  const texte = async (t) => {
+    await a.locator(".option", { hasText: t }).click();
+    await valider(a);
+  };
+  await etape(a, 1, 7);
+  await nombre("1");
+  await a.getByText(/Combien vaut cette aire/).waitFor();
+  await nombre("1/4");
+  await etape(a, 2, 7);
+  await texte("la cible est uniforme dans sa zone");
+  await a.getByText(/La conclusion est juste, mais pas la raison/).waitFor();
+  await texte("partout égale");
+  await etape(a, 3, 7);
+  await a.fill("[name=x]", "2/π");
+  await a.getByText("≈ 0,63662").waitFor();
+  await valider(a);
+  await etape(a, 4, 7);
+  assert.equal(await a.locator(".option").count(), 5);
+  await option(a, "\\tfrac{4}{\\pi}").click();
+  await valider(a);
+  await etape(a, 5, 7);
+  await texte("symétrique entre");
+  await etape(a, 6, 7);
+  await controle(a, "cible-6");
+  await a.click("#personal");
+  await a.waitForSelector("#secret:not([hidden])");
+  const code = await a.innerText("#secret output");
+  await texte("la covariance est nulle");
+  await a.getByText(/la réciproque est fausse/).waitFor();
+  await texte("le produit est positif");
+  await etape(a, 7, 7);
+  await controle(a, "cible-7");
+  await nombre("racine(1-0,8^2)");
+  await a.getByText("Mission accomplie · 55 / 70 points").waitFor();
+  await controle(a, "cible-bilan");
+  const b = await mobile();
+  await b.getByText("Reprendre avec un code").click();
+  await b.fill("#reprise input", code);
+  await b.click("#reprise button");
+  await b.click("[data-mission=cible]");
+  await b.getByText("Mission accomplie · 55 / 70 points").waitFor();
+  assert(await b.locator("#etape svg .point").count() > 10);
+  await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
+  await controle(b, "cible-mobile");
+});

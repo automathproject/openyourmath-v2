@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { parcours } from "./navigateur.js";
+
+await parcours("Le capteur menteur · hypothèse, plafond, dérive, sauts et fin de l’énigme vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape }) => {
+  const a = await mobile();
+  await a.click("#solo");
+  await a.click("[data-mission=menteur]");
+  const texte = async (t) => {
+    await a.locator(".option", { hasText: t }).click();
+    await valider(a);
+  };
+  await etape(a, 1);
+  await controle(a, "menteur-mobile-1");
+  await texte("espérance finie");
+  await etape(a, 2);
+  await a.fill("[name=x]", "ln(101)/π");
+  await a.getByText("≈ 1,46904", { exact: true }).waitFor();
+  await valider(a);
+  await a.getByText(/ne disparaissent pas/).waitFor();
+  await controle(a, "menteur-mobile-2");
+  await a.fill("[name=x]", "ln(101)/π+10(1-2/π×arctan(10))");
+  await valider(a);
+  await etape(a, 3);
+  await texte("Elle tend presque sûrement vers +");
+  await etape(a, 4);
+  await a.fill("[name=x]", "1-(2/π×arctan(100))^100");
+  await valider(a);
+  await etape(a, 5);
+  await controle(a, "menteur-mobile-5");
+  await texte("cent fois plus");
+  await a.getByText(/mesures supplémentaires/).waitFor();
+  await texte("Renoncer à la moyenne");
+  await a.getByText("Mission accomplie · 45 / 60 points").waitFor();
+  await a.getByText(/L’affaire est close/).waitFor();
+  await controle(a, "menteur-mobile-bilan");
+  await a.click("#personal");
+  await a.waitForSelector("#secret:not([hidden])");
+  const code = await a.innerText("#secret output");
+  const b = await page({ width: 1280, height: 900 });
+  await b.getByText("Reprendre avec un code").click();
+  await b.fill("#reprise input", code);
+  await b.click("#reprise button");
+  await b.click("[data-mission=menteur]");
+  await b.getByText("Mission accomplie · 45 / 60 points").waitFor();
+  await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
+  assert.equal(await b.locator("#etape svg polyline").count(), 2);
+  await controle(b, "menteur-bureau");
+});

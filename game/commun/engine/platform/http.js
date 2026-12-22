@@ -24,6 +24,7 @@ export function startGameServer({
     ".css": "text/css; charset=utf-8",
     ".svg": "image/svg+xml",
     ".ttf": "font/ttf",
+    ".woff2": "font/woff2",
     ".webp": "image/webp",
     ".gltf": "model/gltf+json",
     ".bin": "application/octet-stream",

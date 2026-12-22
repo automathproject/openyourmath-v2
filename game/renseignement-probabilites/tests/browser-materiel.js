@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { parcours } from "./navigateur.js";
+
+await parcours("L’état du matériel · Poisson, normale, correction de continuité, stock et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape }) => {
+  const a = await mobile();
+  await a.click("#solo");
+  await a.click("[data-mission=materiel]");
+  const texte = async (t) => {
+    await a.locator(".option", { hasText: t }).click();
+    await valider(a);
+  };
+  await etape(a, 1);
+  await controle(a, "materiel-mobile-1");
+  await texte("La loi normale");
+  await a.getByText(/nombre négatif de pannes/).waitFor();
+  await texte(/Poisson de paramètre 2/);
+  await etape(a, 2);
+  await a.fill("[name=x]", "0,996^500");
+  await valider(a);
+  await etape(a, 3);
+  await texte(/écart type 6/);
+  await etape(a, 4);
+  await controle(a, "materiel-mobile-4");
+  await a.fill("[name=x]", "0,797");
+  await valider(a);
+  await a.getByText(/oublié la correction de continuité/).waitFor();
+  await a.fill("[name=x]", "0,821");
+  await valider(a);
+  await etape(a, 5);
+  await a.fill("[name=x]", "55");
+  await valider(a);
+  await a.getByText("Mission accomplie · 50 / 60 points").waitFor();
+  await controle(a, "materiel-mobile-bilan");
+  await a.click("#personal");
+  await a.waitForSelector("#secret:not([hidden])");
+  const code = await a.innerText("#secret output");
+  const b = await page({ width: 1280, height: 900 });
+  await b.getByText("Reprendre avec un code").click();
+  await b.fill("#reprise input", code);
+  await b.click("#reprise button");
+  await b.click("[data-mission=materiel]");
+  await b.getByText("Mission accomplie · 50 / 60 points").waitFor();
+  await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
+  assert.equal(await b.locator("#etape svg").count(), 1);
+  await controle(b, "materiel-bureau");
+});

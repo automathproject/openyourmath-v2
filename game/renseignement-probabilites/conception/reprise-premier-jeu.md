@@ -43,8 +43,8 @@ La saisie libre du nom de la méthode (`engine/method.js`) : elle contredit la d
 
 ## Points à régler avant ou pendant le prototype
 
-1. **Formules.** Le jeu échappe tout le texte et n’affiche pas de formule. Or les distracteurs sont surtout des formules. KaTeX est déjà une dépendance d’openyourmath. Le serveur des jeux ne sert pas le format `woff2` : prendre les polices `ttf` ou une sortie MathML.
-2. **Étapes successives.** Une activité envoie et corrige toute sa fiche d’un coup. Le libellé d’une étape peut donc révéler la réponse de la précédente. Faire de chaque étape une activité, ouverte par le serveur après la précédente.
+1. **Formules.** Le jeu échappe tout le texte et n’affiche pas de formule. Or les distracteurs sont surtout des formules. KaTeX est déjà une dépendance d’openyourmath. Le serveur des jeux ne sert pas le format `woff2` : prendre les polices `ttf` ou une sortie MathML. **Réglé le 22 décembre** : `kit/math.js`.
+2. **Étapes successives.** Une activité envoie et corrige toute sa fiche d’un coup. Le libellé d’une étape peut donc révéler la réponse de la précédente. Faire de chaque étape une activité, ouverte par le serveur après la précédente. **Réglé dans le prototype** : `engine/etapes.js` et `engine/game.js`.
 3. **Score négatif.** `totalScore` accepte un plancher plus bas, mais `adjustScore` refuse un score corrigé négatif. Il faudra aussi vérifier l’affichage et les grades.
 4. **Déploiement.** L’image se construit depuis `game/`, avec le socle et le jeu. Reprendre le Dockerfile de l’enquête.
 
