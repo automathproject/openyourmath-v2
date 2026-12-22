@@ -1,0 +1,26 @@
+{
+  "uuid": "qBPU",
+  "source_path": "amscc/qBPU.tex",
+  "summary": "L'exercice demande de modéliser la distance à l'horizon et la hauteur d'un objet masqué par la courbure terrestre en assimilant la Terre à une sphère. Il s'agit d'établir des expressions géométriques puis d'en déduire des approximations pour de petites hauteurs ou distances.",
+  "concepts": [
+    "équivalent",
+    "développement limité",
+    "erreur relative",
+    "approximation",
+    "théorème de Pythagore"
+  ],
+  "methods": [
+    "calcul d'équivalent",
+    "quotient d'équivalents",
+    "modélisation géométrique"
+  ],
+  "objects": [
+    "fonction racine carrée",
+    "fonction cosinus",
+    "sphère",
+    "distance"
+  ],
+  "content_hash": "61ee65c49bfa3b90d0ab6e50a7f085c452461c005fb00445cf1962a2604151dc",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:53.980Z"
+}

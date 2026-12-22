@@ -1,0 +1,26 @@
+{
+  "uuid": "RAKJ",
+  "source_path": "amscc/RAKJ.tex",
+  "summary": "L'exercice demande le calcul du PGCD unitaire de deux polynômes et la détermination de leurs coefficients de Bézout. Il traite également de l'identification des racines communes et de la décomposition en éléments simples d'une fraction rationnelle.",
+  "concepts": [
+    "plus grand commun diviseur",
+    "identité de Bézout",
+    "polynômes premiers entre eux",
+    "racine de polynôme",
+    "décomposition en éléments simples",
+    "fraction rationnelle"
+  ],
+  "methods": [
+    "algorithme d'Euclide",
+    "division euclidienne de polynômes",
+    "remontée de l'algorithme d'Euclide"
+  ],
+  "objects": [
+    "polynôme unitaire",
+    "anneau des polynômes",
+    "fraction rationnelle"
+  ],
+  "content_hash": "5a872cd96b57f592120a8621210e46e3af5ea092b047ca4b302a384ad2c5de0b",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:15:55.973Z"
+}

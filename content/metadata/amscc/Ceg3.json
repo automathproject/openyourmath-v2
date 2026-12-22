@@ -1,0 +1,26 @@
+{
+  "uuid": "Ceg3",
+  "source_path": "amscc/Ceg3.tex",
+  "summary": "L'exercice demande de modéliser la propagation d'une rumeur au sein d'un régiment à l'aide d'une équation différentielle. Il s'agit de déterminer l'expression de la proportion de personnes informées en fonction du temps et d'étudier les propriétés de cette fonction.",
+  "concepts": [
+    "équation différentielle du premier ordre",
+    "équation logistique",
+    "solution constante",
+    "condition initiale",
+    "centre de symétrie"
+  ],
+  "methods": [
+    "séparation des variables",
+    "décomposition en éléments simples",
+    "intégration",
+    "résolution d'équation exponentielle"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "proportion",
+    "solution d'équation différentielle"
+  ],
+  "content_hash": "2e6d452541cccd00f8d1a1332faf082f43ac5c9d3236ae18b2bfacf5293d03b5",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:17:01.883Z"
+}

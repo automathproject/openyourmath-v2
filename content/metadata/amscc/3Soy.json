@@ -1,0 +1,25 @@
+{
+  "uuid": "3Soy",
+  "source_path": "amscc/3Soy.tex",
+  "summary": "L'exercice demande de déterminer les instants de synchronisation de deux capteurs ayant des périodicités et des décalages différents. Il s'agit de résoudre des systèmes de congruences linéaires et d'en déduire le nombre de solutions dans un intervalle donné.",
+  "concepts": [
+    "congruence",
+    "système de congruences",
+    "théorème chinois",
+    "inverse modulaire",
+    "plus grand commun diviseur"
+  ],
+  "methods": [
+    "méthode de substitution",
+    "résolution d'équation linéaire modulaire",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "entier naturel",
+    "système de deux congruences",
+    "intervalle d'entiers"
+  ],
+  "content_hash": "f765d4de6deec2267eac9d6d9139e9220183023ff70fb8eae32fcc9a9e543f21",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:12.599Z"
+}

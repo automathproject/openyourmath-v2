@@ -1,0 +1,26 @@
+{
+  "uuid": "94m8",
+  "source_path": "amscc/94m8.tex",
+  "summary": "L'exercice propose de mettre en œuvre un système de chiffrement RSA miniature avec des paramètres donnés. Il demande d'effectuer le chiffrement et le déchiffrement d'un message entier ainsi que de justifier la validité mathématique du processus.",
+  "concepts": [
+    "congruence",
+    "petit théorème de Fermat",
+    "inverse modulaire",
+    "lemme de Gauss",
+    "nombres premiers entre eux",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "algorithme d'Euclide",
+    "exponentiation rapide",
+    "calcul de PGCD"
+  ],
+  "objects": [
+    "entier",
+    "couple de clés",
+    "modulo"
+  ],
+  "content_hash": "11418c2726502504ed2fd36a68c5c69e76173e40db378fc43588d70969497044",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:16.534Z"
+}

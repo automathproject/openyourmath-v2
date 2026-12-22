@@ -1,0 +1,26 @@
+{
+  "uuid": "uFW3",
+  "source_path": "amscc/uFW3.tex",
+  "summary": "L'exercice demande de calculer une valeur approchée de $\\sqrt{101}$ et $\\sqrt{99}$ avec une précision garantie. Il s'appuie sur l'étude de la fonction $f(x)=\\sqrt{1+x}$ au voisinage de 0.",
+  "concepts": [
+    "développement limité",
+    "formule de Taylor-Young",
+    "formule de Taylor-Lagrange",
+    "majoration du reste",
+    "valeur approchée",
+    "classe de différentiabilité"
+  ],
+  "methods": [
+    "calcul de dérivées successives",
+    "majoration d'une fonction",
+    "estimation d'erreur"
+  ],
+  "objects": [
+    "fonction racine carrée",
+    "polynôme de Taylor",
+    "reste de Taylor"
+  ],
+  "content_hash": "e38b3f06958cb9dcf93fb9bf754e4aa1c8afccf9832c3d69ba09168ce7db9f1f",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:15:02.824Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "S7GG",
+  "source_path": "amscc/S7GG.tex",
+  "summary": "L'exercice porte sur la détection d'erreurs dans une trame de bits via l'utilisation de polynômes sur le corps $\\mathbb{Z}/2\\mathbb{Z}$. Il demande de calculer une trame transmise et d'analyser la capacité du système à détecter des erreurs portant sur un, deux ou trois bits.",
+  "concepts": [
+    "anneau des polynômes",
+    "corps fini",
+    "division euclidienne de polynômes",
+    "congruence de polynômes",
+    "polynômes premiers entre eux",
+    "lemme de Gauss",
+    "identité de Bézout"
+  ],
+  "methods": [
+    "calcul de reste",
+    "division euclidienne",
+    "raisonnement par l'absurde",
+    "étude des restes modulo un polynôme"
+  ],
+  "objects": [
+    "polynôme sur $\\mathbb{Z}/2\\mathbb{Z}$",
+    "polynôme générateur",
+    "trame de bits"
+  ],
+  "content_hash": "1906e6b61beb137a0cd0fc6336de0f5b46178361a791cc60f2570ce89c41ef40",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:16:01.089Z"
+}

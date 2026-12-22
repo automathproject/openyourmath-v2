@@ -1,0 +1,23 @@
+{
+  "uuid": "13V4",
+  "source_path": "amscc/13V4.tex",
+  "summary": "L'exercice demande le calcul de restes de puissances d'entiers modulo un nombre donné, notamment pour déterminer un chiffre des unités ou un inverse modulaire.",
+  "concepts": [
+    "congruence",
+    "petit théorème de Fermat",
+    "inverse modulaire",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "exponentiation rapide",
+    "élévations au carré successives",
+    "division euclidienne de l'exposant"
+  ],
+  "objects": [
+    "puissance d'entier",
+    "entier modulo n"
+  ],
+  "content_hash": "12a2d816afd2e64686fd20263e272ca1978d619d177769609379327d986b965c",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:03.138Z"
+}

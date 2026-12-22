@@ -1,0 +1,27 @@
+{
+  "uuid": "U0kP",
+  "source_path": "amscc/U0kP.tex",
+  "summary": "L'exercice demande de modéliser la composition d'un convoi de véhicules sous contraintes de capacité et de nombre total par un système linéaire. Il s'agit d'en déterminer l'ensemble des solutions réelles, puis les solutions entières positives, et enfin d'optimiser une fonction de consommation linéaire.",
+  "concepts": [
+    "système d'équations linéaires",
+    "espace solution",
+    "équation diophantienne",
+    "optimisation linéaire",
+    "contrainte d'intégralité"
+  ],
+  "methods": [
+    "méthode du pivot de Gauss",
+    "résolution paramétrée",
+    "étude de fonction linéaire",
+    "énumération de solutions"
+  ],
+  "objects": [
+    "système linéaire",
+    "vecteur solution",
+    "variable entière",
+    "fonction coût"
+  ],
+  "content_hash": "a629179003b4c2b1ec7a2121b8f64d29fcc7891ec4fd0aeb5cff786dfa181e21",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:12.708Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "Ps5o",
+  "source_path": "amscc/Ps5o.tex",
+  "summary": "L'exercice porte sur la modélisation de la masse de sel dans une cuve avec un flux d'entrée et de sortie. Il s'agit de déterminer l'évolution de la concentration saline et de comparer le temps nécessaire pour atteindre un seuil précis avec le temps de remplissage maximal de la cuve.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "coefficient variable",
+    "condition initiale",
+    "modélisation mathématique",
+    "solution générale",
+    "solution particulière"
+  ],
+  "methods": [
+    "méthode de la variation de la constante",
+    "résolution d'équation homogène",
+    "intégration",
+    "résolution d'équation algébrique"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "concentration",
+    "masse de sel",
+    "volume"
+  ],
+  "content_hash": "2e0bfdcc61065c3f681961792031336561a9fde83f22f36e5ee65983210e3ace",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:17:18.113Z"
+}

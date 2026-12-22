@@ -1,0 +1,25 @@
+{
+  "uuid": "geOb",
+  "source_path": "amscc/geOb.tex",
+  "summary": "L'exercice demande de justifier l'existence et de calculer l'inverse d'un entier modulo n. Il s'agit ensuite de résoudre plusieurs équations de congruences linéaires.",
+  "concepts": [
+    "inverse modulaire",
+    "congruence linéaire",
+    "plus grand commun diviseur",
+    "identité de Bézout",
+    "critère d'existence des solutions d'une congruence linéaire"
+  ],
+  "methods": [
+    "algorithme d'Euclide",
+    "remontée de l'algorithme d'Euclide",
+    "simplification de congruence"
+  ],
+  "objects": [
+    "entier relatif",
+    "classe d'équivalence modulo n",
+    "équation modulaire"
+  ],
+  "content_hash": "68dd4f9bff2fb7979605d7c02a50f9290e74f61bc7ace6f8c325ad74dde98000",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:44.362Z"
+}

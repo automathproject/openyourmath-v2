@@ -1,0 +1,27 @@
+{
+  "uuid": "43Vn",
+  "source_path": "amscc/43Vn.tex",
+  "summary": "L'exercice demande de déterminer les coefficients d'une fonction rationnelle pour qu'elle approxime la fonction cosinus au voisinage de 0. Il s'agit ensuite de comparer la précision de cette approximation rationnelle avec celle d'un polynôme de Taylor.",
+  "concepts": [
+    "développement limité",
+    "équivalent",
+    "approximation rationnelle",
+    "ordre de grandeur",
+    "comparaison d'erreurs"
+  ],
+  "methods": [
+    "composition de développements limités",
+    "identification de coefficients",
+    "calcul de quotient de développements limités",
+    "calcul d'équivalent"
+  ],
+  "objects": [
+    "fonction rationnelle",
+    "polynôme",
+    "fonction cosinus",
+    "reste de développement limité"
+  ],
+  "content_hash": "a3563a52050c290f28c995b458f47e402530383379b996ebf0cdef228120273d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:27.161Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "ad56",
+  "source_path": "amscc/ad56.tex",
+  "summary": "L'exercice demande de déterminer des polynômes passant par un ensemble de points donnés, correspondant à des mesures de capteurs. Il traite de l'existence et de l'unicité d'un polynôme d'interpolation ainsi que de la caractérisation de l'ensemble des solutions.",
+  "concepts": [
+    "interpolation de Lagrange",
+    "déterminant de Vandermonde",
+    "divisibilité des polynômes",
+    "racine d'un polynôme",
+    "système linéaire"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "calcul de déterminant",
+    "formule d'interpolation de Lagrange",
+    "identification de racines"
+  ],
+  "objects": [
+    "polynôme",
+    "système d'équations",
+    "anneau des polynômes sur R"
+  ],
+  "content_hash": "5c7885edd5c6cd0d24b0f79d4882ff84aa5200faa3f80f7eaa1d456809c17a8e",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:16:05.731Z"
+}

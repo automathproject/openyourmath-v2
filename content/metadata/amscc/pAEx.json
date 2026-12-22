@@ -1,0 +1,28 @@
+{
+  "uuid": "pAEx",
+  "source_path": "amscc/pAEx.tex",
+  "summary": "L'exercice demande d'encadrer la différence entre la fonction exponentielle et son développement limité à l'ordre 1. L'objectif est d'utiliser ces encadrements pour obtenir une valeur approchée de e^{0,1} avec une précision garantie et de démontrer une inégalité globale sur les réels.",
+  "concepts": [
+    "formule de Taylor",
+    "reste intégral",
+    "développement limité",
+    "équivalent",
+    "croissance de l'intégrale",
+    "convexité"
+  ],
+  "methods": [
+    "encadrement d'intégrale",
+    "calcul d'intégrale",
+    "majoration",
+    "minoration"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "reste de Taylor",
+    "valeur approchée",
+    "intervalle"
+  ],
+  "content_hash": "33de200ea7d874639d241e492a6396300cad076cacb598322a9310c6185ae8dd",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:44.358Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "sjo8",
+  "source_path": "amscc/sjo8.tex",
+  "summary": "L'exercice demande de justifier et d'analyser la précision d'une règle empirique permettant de calculer le temps de doublement d'une quantité en croissance exponentielle. Il s'agit d'établir une expression analytique de ce temps puis d'en déduire une approximation pour les faibles taux de croissance.",
+  "concepts": [
+    "développement limité",
+    "croissance exponentielle",
+    "logarithme népérien",
+    "équivalent",
+    "approximation linéaire"
+  ],
+  "methods": [
+    "composition de développements limités",
+    "quotient de développements limités",
+    "calcul de limite"
+  ],
+  "objects": [
+    "fonction logarithme",
+    "expression rationnelle",
+    "taux de croissance"
+  ],
+  "content_hash": "5cb0f5dcb819373f5626426d9c7a5c30f5f7e286013c0ed3497f086e121cf8b5",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:58.342Z"
+}

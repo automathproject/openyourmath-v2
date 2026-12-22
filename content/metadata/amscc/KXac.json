@@ -1,0 +1,28 @@
+{
+  "uuid": "KXac",
+  "source_path": "amscc/KXac.tex",
+  "summary": "L'exercice porte sur l'étude de la structure multiplicative de l'anneau $\\mathbb{Z}/6\\mathbb{Z}$. Il demande de construire la table de multiplication, d'identifier les éléments inversibles et de résoudre une équation idempotente.",
+  "concepts": [
+    "classe de congruence",
+    "anneau quotient",
+    "élément inversible",
+    "diviseur commun",
+    "lemme de Gauss",
+    "diviseur de zéro",
+    "corps"
+  ],
+  "methods": [
+    "calcul modulo n",
+    "recherche d'inverse",
+    "résolution d'équation polynomiale",
+    "vérification par table de multiplication"
+  ],
+  "objects": [
+    "anneau Z/6Z",
+    "classe d'équivalence",
+    "entier premier"
+  ],
+  "content_hash": "f39c7ca9ade99f773f41a64548bcdd0b38c5c42d4e7e4878121f9c89dc2deaa6",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:26.857Z"
+}

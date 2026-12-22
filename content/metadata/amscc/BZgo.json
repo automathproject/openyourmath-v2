@@ -1,0 +1,26 @@
+{
+  "uuid": "BZgo",
+  "source_path": "amscc/BZgo.tex",
+  "summary": "L'exercice demande l'étude de la compatibilité et la résolution d'un système d'équations linéaires à trois inconnues dépendant de deux paramètres réels. Il s'agit de déterminer le nombre de solutions en fonction de ces paramètres.",
+  "concepts": [
+    "système linéaire",
+    "rang d'une matrice",
+    "matrice augmentée",
+    "théorème de Rouché-Capelli",
+    "compatibilité d'un système",
+    "espace des solutions"
+  ],
+  "methods": [
+    "méthode du pivot de Gauss",
+    "échelonnement de matrice",
+    "résolution par remontée"
+  ],
+  "objects": [
+    "système d'équations linéaires",
+    "matrice augmentée",
+    "paramètre réel"
+  ],
+  "content_hash": "87e1b618a5015ca92c41c73c7c2711b6eb6b161710b951307ba1dc101470afbb",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:57.880Z"
+}

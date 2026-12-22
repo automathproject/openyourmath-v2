@@ -1,0 +1,29 @@
+{
+  "uuid": "QxCt",
+  "source_path": "amscc/QxCt.tex",
+  "summary": "L'exercice demande de déterminer l'ensemble des fonctions dérivables sur $\\mathbb{R}$ satisfaisant une équation différentielle linéaire du premier ordre dont le coefficient de la dérivée s'annule en zéro. Il s'agit de résoudre l'équation sur des intervalles disjoints puis de recoller les solutions en étudiant la dérivabilité au point singulier.",
+  "concepts": [
+    "équation différentielle linéaire homogène du premier ordre",
+    "dérivabilité",
+    "continuité",
+    "croissances comparées",
+    "théorème d'existence et d'unicité",
+    "point singulier"
+  ],
+  "methods": [
+    "séparation des variables",
+    "calcul de primitive",
+    "étude de limite",
+    "calcul de taux d'accroissement",
+    "changement de variable"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "équation différentielle",
+    "intervalle",
+    "constante réelle"
+  ],
+  "content_hash": "cb65922cfa5d500ea42115db5ce5a28486f2b8d3f07c268be72b3df7ff30ae2a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:17:31.724Z"
+}

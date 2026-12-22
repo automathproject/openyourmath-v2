@@ -1,27 +1,24 @@
 {
   "uuid": "yp7e",
   "source_path": "amscc/yp7e.tex",
-  "summary": "Calcul de sommes infinies de termes factoriels, en utilisant des changements d'indices et des décompositions algébriques pour exploiter la série connue de l'exponentielle.",
+  "summary": "L'exercice demande le calcul exact de plusieurs sommes de séries numériques dont le terme général est une fraction rationnelle en n divisée par n!. L'objectif est d'exprimer ces résultats en fonction de la constante e.",
   "concepts": [
     "série numérique",
-    "somme infinie",
-    "factorielle",
-    "changement d'indice",
-    "décomposition algébrique",
-    "série exponentielle"
+    "série exponentielle",
+    "convergence de série",
+    "linéarité de la somme"
   ],
   "methods": [
     "changement d'indice",
     "décomposition de somme",
-    "simplification algébrique",
-    "réécriture de termes"
+    "simplification factorielle"
   ],
   "objects": [
-    "somme de termes factoriels",
-    "série exponentielle",
-    "polynôme en n"
+    "somme infinie",
+    "terme général",
+    "constante d'Euler"
   ],
-  "content_hash": "ec5415211517457a25b548ab4b3db9f21fdfd6c8874183826a98e8769d67d9d9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:41:04.548Z"
+  "content_hash": "aa01956a9c457724a80f961920d46e96ba2c8cacf1614c2c5f1c0c4e3e304bdf",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:16:56.118Z"
 }

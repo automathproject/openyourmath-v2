@@ -1,0 +1,27 @@
+{
+  "uuid": "F6mf",
+  "source_path": "amscc/F6mf.tex",
+  "summary": "L'exercice porte sur l'étude des matrices de rotation dans le plan. Il demande d'en établir les propriétés algébriques, d'en calculer des puissances et d'appliquer ce formalisme à un changement de repère pour un drone.",
+  "concepts": [
+    "matrice de rotation",
+    "commutativité",
+    "matrice inversible",
+    "matrice transpose",
+    "matrice orthogonale",
+    "formules d'addition trigonométriques"
+  ],
+  "methods": [
+    "produit matriciel",
+    "récurrence",
+    "calcul de puissance de matrice",
+    "changement de base"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "vecteur colonne",
+    "angle réel"
+  ],
+  "content_hash": "29fce9ef2c57b7dfa3864ccaf2d11d14b99e87f00351e1f3575d4a3f87073d03",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:15:24.065Z"
+}

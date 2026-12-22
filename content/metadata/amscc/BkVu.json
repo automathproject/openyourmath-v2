@@ -1,0 +1,25 @@
+{
+  "uuid": "BkVu",
+  "source_path": "amscc/BkVu.tex",
+  "summary": "L'exercice demande de déterminer l'intervalle de validité d'approximations du sinus et du cosinus pour des petits angles. Il s'agit de quantifier l'erreur relative de ces approximations pour des seuils de précision donnés.",
+  "concepts": [
+    "formule de Taylor",
+    "polynôme de Taylor",
+    "reste de Taylor",
+    "majoration du reste",
+    "erreur relative"
+  ],
+  "methods": [
+    "majoration de dérivée",
+    "calcul de polynôme de Taylor",
+    "minoration de fonction"
+  ],
+  "objects": [
+    "fonction sinus",
+    "fonction cosinus",
+    "angle en radians"
+  ],
+  "content_hash": "d7c0bb779f8f259bd83b88829cef37ecfd05f20ce06cf3b10830cb4f3e3ea32a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:35.052Z"
+}

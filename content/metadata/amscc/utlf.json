@@ -1,0 +1,29 @@
+{
+  "uuid": "utlf",
+  "source_path": "amscc/utlf.tex",
+  "summary": "L'exercice modélise la pharmacocinétique d'un principe actif passant de l'estomac au sang. Il demande de résoudre un système d'équations différentielles linéaires du premier ordre pour déterminer l'évolution des quantités de substance et identifier le maximum de la concentration sanguine.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "solution générale",
+    "solution particulière",
+    "équation différentielle homogène",
+    "condition initiale",
+    "étude de fonction",
+    "maximum d'une fonction"
+  ],
+  "methods": [
+    "méthode de variation de la constante",
+    "recherche de solution particulière",
+    "calcul de dérivée",
+    "résolution d'équation différentielle à coefficients constants"
+  ],
+  "objects": [
+    "système d'équations différentielles",
+    "fonction exponentielle",
+    "variable temporelle",
+    "valeur maximale"
+  ],
+  "content_hash": "3edbfa48120022a0caafe40ac39d6c5c1f1ea1e0fc642853098013c126794c21",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:17:57.473Z"
+}

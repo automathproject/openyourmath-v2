@@ -1,0 +1,28 @@
+{
+  "uuid": "kQEo",
+  "source_path": "amscc/kQEo.tex",
+  "summary": "L'exercice demande le calcul de déterminants de matrices issues de transformations d'une matrice $A$ donnée et l'étude de l'inversibilité des matrices antisymétriques selon leur dimension.",
+  "concepts": [
+    "déterminant",
+    "matrice inversible",
+    "matrice antisymétrique",
+    "linéarité du déterminant",
+    "propriétés du déterminant",
+    "matrice transposée"
+  ],
+  "methods": [
+    "opérations élémentaires sur les colonnes",
+    "calcul de déterminant par produit de matrices",
+    "factorisation par un scalaire",
+    "échange de colonnes"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice 3x3",
+    "matrice 2x2",
+    "vecteurs colonnes"
+  ],
+  "content_hash": "88f65cf1ec1683f2f8794133bfd092522f271246832208c268a4761fd04575cf",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:18.223Z"
+}

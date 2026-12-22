@@ -1,0 +1,25 @@
+{
+  "uuid": "Sf1c",
+  "source_path": "amscc/Sf1c.tex",
+  "summary": "L'exercice demande la résolution d'un système linéaire de trois équations à trois inconnues. Il aborde d'abord un cas où le système admet une solution unique, puis un cas où le système dépend d'un paramètre réel k.",
+  "concepts": [
+    "système linéaire",
+    "déterminant",
+    "formules de Cramer",
+    "compatibilité d'un système",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "substitution",
+    "étude selon les valeurs d'un paramètre"
+  ],
+  "objects": [
+    "système d'équations linéaires",
+    "matrice carrée 3x3",
+    "paramètre réel"
+  ],
+  "content_hash": "4a98224b302dc915a2bc776724646bcf1e47d2649f94c6014afad25cf04adc13",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:06.176Z"
+}

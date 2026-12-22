@@ -1,0 +1,26 @@
+{
+  "uuid": "aGhK",
+  "source_path": "amscc/aGhK.tex",
+  "summary": "L'exercice porte sur le chiffrement affine, où chaque lettre est transformée selon une application linéaire modulo 26. Il demande d'effectuer des opérations de chiffrement et de déchiffrement, de déterminer les conditions d'existence de l'inverse et de retrouver une clé inconnue à partir de couples de lettres.",
+  "concepts": [
+    "congruence",
+    "inverse modulaire",
+    "élément inversible",
+    "système d'équations linéaires modulo n",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "résolution d'équation linéaire modulaire",
+    "calcul d'inverse modulo n",
+    "substitution",
+    "méthode par différence"
+  ],
+  "objects": [
+    "application affine",
+    "entier modulo 26",
+    "couple de clés"
+  ],
+  "content_hash": "9db90a9fd399fd1edd63f176e3cdeb45c30633c2d1b02bfcabdf586c0215e0e7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:40.443Z"
+}

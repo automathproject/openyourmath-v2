@@ -1,0 +1,27 @@
+{
+  "uuid": "GEB9",
+  "source_path": "amscc/GEB9.tex",
+  "summary": "L'exercice demande de démontrer la divisibilité d'une expression polynomiale par plusieurs entiers premiers et leur produit. Il explore ensuite l'application du petit théorème de Fermat pour tester la primalité d'un entier et examine la validité de sa réciproque.",
+  "concepts": [
+    "petit théorème de Fermat",
+    "congruence",
+    "divisibilité",
+    "nombre premier",
+    "lemme de Gauss",
+    "plus grand commun diviseur",
+    "pseudo-premier"
+  ],
+  "methods": [
+    "calcul de congruence",
+    "raisonnement par divisibilité",
+    "test de primalité"
+  ],
+  "objects": [
+    "entier relatif",
+    "expression polynomiale",
+    "produit d'entiers"
+  ],
+  "content_hash": "6fa17dd0341416ce1da2a199372278e683af79eafb9810f548f0df71126d81d3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:21.336Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "DVVL",
+  "source_path": "amscc/DVVL.tex",
+  "summary": "L'exercice demande de calculer et d'étudier la position du centre de gravité d'un mât télescopique composé d'éléments dont la masse suit une progression géométrique. Il s'agit de déterminer la valeur du centre de gravité pour un nombre fini et infini d'éléments, puis d'en étudier la monotonie et la convergence.",
+  "concepts": [
+    "série géométrique",
+    "convergence de série",
+    "dérivation terme à terme",
+    "limite de suite",
+    "monotonie de suite",
+    "moyenne pondérée"
+  ],
+  "methods": [
+    "calcul de somme partielle",
+    "sommation de série numérique",
+    "majoration par la limite"
+  ],
+  "objects": [
+    "série numérique",
+    "suite numérique",
+    "raison géométrique"
+  ],
+  "content_hash": "8cdbb0f6184b3cd7f31e08714a8472ae11d973cb2ea05ed5e289b69e38e7a20a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:16:19.808Z"
+}

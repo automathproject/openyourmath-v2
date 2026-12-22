@@ -1,0 +1,27 @@
+{
+  "uuid": "IjPy",
+  "source_path": "amscc/IjPy.tex",
+  "summary": "L'exercice porte sur les propriétés de la trace d'une matrice carrée. Il demande de vérifier la commutativité de la trace pour un produit, d'étudier l'existence d'un commutateur égal à la matrice identité et d'analyser la relation entre la trace du produit d'une matrice par sa transposée et la nullité de la matrice.",
+  "concepts": [
+    "trace d'une matrice",
+    "linéarité de la trace",
+    "propriété d'invariance par permutation cyclique",
+    "matrice transposée",
+    "matrice identité",
+    "produit matriciel"
+  ],
+  "methods": [
+    "calcul matriciel",
+    "sommation double",
+    "preuve par l'absurde",
+    "utilisation des propriétés de la trace"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice réelle",
+    "commutateur de matrices"
+  ],
+  "content_hash": "80f1220789ea55c452e7dd2bce65774cf716186758139832f62b49b0b54aa59c",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:15:35.214Z"
+}

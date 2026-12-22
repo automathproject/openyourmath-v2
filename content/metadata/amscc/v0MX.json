@@ -1,0 +1,26 @@
+{
+  "uuid": "v0MX",
+  "source_path": "amscc/v0MX.tex",
+  "summary": "L'exercice demande de calculer l'aire d'un triangle et d'un parallélogramme définis par trois points dans le plan. Il traite également de la condition d'alignement de trois points et de l'évolution d'une aire après une transformation linéaire.",
+  "concepts": [
+    "déterminant",
+    "colinéarité",
+    "transformation linéaire",
+    "aire d'un parallélogramme",
+    "propriété multiplicative du déterminant"
+  ],
+  "methods": [
+    "calcul de déterminant 2x2",
+    "caractérisation de l'alignement par le déterminant",
+    "calcul d'image de vecteurs par une matrice"
+  ],
+  "objects": [
+    "vecteurs du plan",
+    "matrice 2x2",
+    "triangle",
+    "parallélogramme"
+  ],
+  "content_hash": "f07e3eced5be19617528d2ff9fa4eeb4d4f0cf87e3ba421151a08466865f12b3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:22.790Z"
+}

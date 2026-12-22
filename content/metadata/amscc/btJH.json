@@ -1,0 +1,27 @@
+{
+  "uuid": "btJH",
+  "source_path": "amscc/btJH.tex",
+  "summary": "L'exercice demande de modéliser la vidange d'une citerne cylindrique à l'aide de la loi de Torricelli. Il s'agit de déterminer l'expression de la hauteur d'eau en fonction du temps et de calculer l'instant où la citerne est vide.",
+  "concepts": [
+    "équation différentielle du premier ordre",
+    "variables séparables",
+    "solution constante",
+    "unicité de la solution",
+    "équation différentielle non linéaire",
+    "condition initiale"
+  ],
+  "methods": [
+    "séparation des variables",
+    "intégration",
+    "résolution de problème de Cauchy",
+    "identification de constantes"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "équation différentielle",
+    "solution particulière"
+  ],
+  "content_hash": "1669d670baea89454fe4d8581c6aaf2227070db1b9c0d41b710cd7277e239192",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:17:36.143Z"
+}

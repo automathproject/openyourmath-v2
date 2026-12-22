@@ -1,0 +1,26 @@
+{
+  "uuid": "ceck",
+  "source_path": "amscc/ceck.tex",
+  "summary": "L'exercice porte sur l'étude de l'irréductibilité et la factorisation de polynômes dans les anneaux $\\mathbb{Q}[X]$, $\\mathbb{R}[X]$ et $\\mathbb{C}[X]$. Il demande de déterminer si certains polynômes sont irréductibles et de les décomposer en produit de facteurs irréductibles.",
+  "concepts": [
+    "polynôme irréductible",
+    "racine d'un polynôme",
+    "corps de nombres",
+    "discriminant d'un trinôme",
+    "décomposition en facteurs irréductibles"
+  ],
+  "methods": [
+    "recherche de racines rationnelles",
+    "identité remarquable",
+    "calcul de discriminant",
+    "factorisation dans $\\mathbb{C}[X]$"
+  ],
+  "objects": [
+    "polynôme univarié",
+    "anneau des polynômes",
+    "racine complexe"
+  ],
+  "content_hash": "bf3efc8771b881d350db6a38e98fb00e4157d596bc61688a1563717982dd4580",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:16:13.495Z"
+}

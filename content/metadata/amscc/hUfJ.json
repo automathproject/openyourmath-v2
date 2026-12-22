@@ -1,0 +1,25 @@
+{
+  "uuid": "hUfJ",
+  "source_path": "amscc/hUfJ.tex",
+  "summary": "L'exercice porte sur la mise en œuvre d'un système de détection d'erreurs basé sur une clé de contrôle modulo 97. Il demande de calculer une clé, de vérifier la validité d'un identifiant et de démontrer les capacités de détection du système face à des erreurs de saisie spécifiques.",
+  "concepts": [
+    "congruence",
+    "division euclidienne",
+    "nombre premier",
+    "lemme de Gauss",
+    "divisibilité"
+  ],
+  "methods": [
+    "calcul de reste",
+    "raisonnement par l'absurde",
+    "étude de la variation d'un entier"
+  ],
+  "objects": [
+    "entier naturel",
+    "clé de contrôle",
+    "modulo"
+  ],
+  "content_hash": "be5b69292ba09cde7945f2ca81ae5d9e5f52eac6437248e510fef673343c6133",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:48.482Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "pvBp",
+  "source_path": "amscc/pvBp.tex",
+  "summary": "L'exercice demande le calcul de plusieurs limites en zéro présentant des formes indéterminées. Il s'agit de déterminer la valeur de ces limites en utilisant des approximations polynomiales au voisinage de zéro.",
+  "concepts": [
+    "développement limité",
+    "forme indéterminée",
+    "limite de fonction",
+    "équivalent",
+    "ordre d'un développement limité"
+  ],
+  "methods": [
+    "substitution dans un développement limité",
+    "calcul de limite par développement limité",
+    "réduction au même dénominateur"
+  ],
+  "objects": [
+    "quotient de fonctions",
+    "fonction exponentielle",
+    "fonction trigonométrique",
+    "fonction logarithme",
+    "fonction racine carrée"
+  ],
+  "content_hash": "aa27d522a011bc3cdccef357e8a6270ccfd56deef11879bbb7a8ebbe67d68e4f",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:14:48.463Z"
+}

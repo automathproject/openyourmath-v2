@@ -1,0 +1,27 @@
+{
+  "uuid": "sNq2",
+  "source_path": "amscc/sNq2.tex",
+  "summary": "L'exercice demande de modéliser l'évolution de la masse de sel dans une cuve soumise à un flux d'entrée et de sortie. Il s'agit de déterminer l'expression de la concentration en sel au cours du temps et d'étudier sa limite asymptotique.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "coefficient variable",
+    "solution homogène",
+    "solution particulière",
+    "limite de fonction",
+    "modélisation mathématique"
+  ],
+  "methods": [
+    "méthode de la variation de la constante",
+    "calcul de primitive",
+    "résolution d'équation différentielle",
+    "étude de limite"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "équation différentielle",
+    "concentration"
+  ],
+  "content_hash": "a0c36ff55663d6cb2fc99b91db2f35e46e116799946b7aeecbc955025ffd64ed",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:17:52.675Z"
+}

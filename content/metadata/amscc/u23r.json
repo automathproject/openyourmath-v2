@@ -1,0 +1,26 @@
+{
+  "uuid": "u23r",
+  "source_path": "amscc/u23r.tex",
+  "summary": "L'exercice demande d'établir des critères de divisibilité par 9 et 11 en utilisant l'écriture décimale d'un entier naturel. Il s'agit ensuite d'appliquer ces résultats pour vérifier la divisibilité d'un nombre par 99 et pour détecter une erreur de calcul dans un produit.",
+  "concepts": [
+    "congruence",
+    "divisibilité",
+    "écriture décimale",
+    "lemme de Gauss",
+    "plus grand commun diviseur"
+  ],
+  "methods": [
+    "calcul de congruence",
+    "somme alternée des chiffres",
+    "somme des chiffres",
+    "preuve par neuf"
+  ],
+  "objects": [
+    "entier naturel",
+    "base dix",
+    "modulo"
+  ],
+  "content_hash": "16917ac8be0a386e5090ddf83204c0553552f0d1a0241458bf4a8fda5cf8c35e",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-22T16:13:53.158Z"
+}
