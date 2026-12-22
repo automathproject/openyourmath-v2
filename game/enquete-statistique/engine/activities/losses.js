@@ -206,8 +206,19 @@ function layout({ company, time, params }) {
 function explain() {
   return "Les deux tests rejettent l’indépendance. La deuxième compagnie assure davantage de gardes dans les créneaux à risque. Dans ce registre simulé, seul le créneau modifie le risque de perte. Les tableaux seuls ne prouvent pas la cause des pertes. Faute de preuves suffisantes, on ne retient pas l’accusation.";
 }
+// Question subsidiaire : conditions du khi deux d’indépendance.
+const conditions = {
+  options: {
+    normal: "Les nombres de pertes suivent une loi normale",
+    independent: "Les observations individuelles sont indépendantes",
+    balanced: "Les groupes comparés ont le même effectif",
+    expected: "Chaque effectif théorique vaut au moins 5",
+  },
+  correct: ["independent", "expected"],
+};
 export default activity({
   id: "losses",
+  conditions,
   generate: statisticalDraw(params, draw),
   params,
   publicParams,

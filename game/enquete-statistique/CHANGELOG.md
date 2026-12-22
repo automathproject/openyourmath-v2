@@ -8,7 +8,9 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 **Les dossiers se jouent dans la base.** Plus de décor séparé : la place d’armes, le stand et la station radar de la patrouille accueillent les témoins et objets de chaque dossier. En parlant au sergent, à la caisse Dumont ou à l’analyste, la caméra glisse des yeux du joueur au cadrage du lieu, puis l’écran du dossier s’ouvre sur la même image ; « Base » ramène la caméra aux yeux du joueur. Le bureau de la colonelle s’ouvre en fondu. Le sergent attend au lieu du dossier en cours. Le stand se joue désormais de nuit. Voir la décision D20.
 
-**Compatibilité.** Aucun changement de données, de serveur ni de barème : les clés des indices sont les mêmes, les carnets en cours les gardent. Les captures de référence de la base et des décors sont à réenregistrer.
+**Une question subsidiaire sur les conditions du test.** Dans chaque fiche de verdict, une question facultative, repliée à côté du seuil, demande de cocher les conditions que le test suppose : +10 points si la sélection est exacte, sans pénalité. L’enseignant peut régler ces points. Le seuil du dossier figure désormais en tête de la fiche et plus dans les consignes ; la consigne du dossier 1 est reformulée. Voir les décisions D21 et D22.
+
+**Compatibilité.** Aucun changement de données ni de serveur : les clés des indices sont les mêmes, les carnets en cours les gardent. Les verdicts déjà rendus gardent leurs points. Le barème gagne trois réglages (`cond1` à `cond3`, 10 points par défaut), que les séances en cours reçoivent avec leur valeur par défaut. Les captures de référence de la base et des décors sont à réenregistrer.
 
 **Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image 2026.12.21-1 et recharger les onglets suffit.
 

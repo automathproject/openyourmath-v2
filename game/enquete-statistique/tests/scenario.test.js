@@ -99,3 +99,30 @@ test("Deux tests justes ne suffisent pas à justifier une accusation", () => {
     "Fausse accusation": -30,
   });
 });
+
+test("La question subsidiaire rapporte des points si la sélection est exacte, sans pénalité sinon", () => {
+  for (const i of [1, 2, 3]) {
+    const d = cases[i],
+      key = d.id === "losses" ? "losses" : d.id === "batch" ? "batch" : "radar",
+      data = d.generate({ seed: refs[key]?.seeds?.[0] ?? "scenario/" + i, alpha: 0.05 });
+    const sol = d.solve(data, d.id === "batch" ? 20 : undefined);
+    const options = Object.keys(d.describe(data, d.id === "batch" ? 20 : undefined).sheet.conditions.options);
+    // La fiche publique ne révèle pas les bonnes réponses.
+    assert(!("correct" in d.describe(data, d.id === "batch" ? 20 : undefined).sheet.conditions));
+    assert.equal(sol.conditions.length, 2);
+    const base = { ...sol.numbers, ...sol.choices };
+    const score = (conditions) =>
+      scoreVerdict(d.id, d.evaluate(data, d.id === "batch" ? 20 : undefined, { ...base, conditions }).criteria, {
+        i,
+        rules: defaults,
+        failed: [],
+        spent: 0,
+      }).breakdown["Conditions du test"];
+    assert.equal(score([...sol.conditions].reverse()), defaults["cond" + i]);
+    assert.equal(score(options), 0);
+    assert.equal(score(sol.conditions.slice(0, 1)), 0);
+    assert.equal(score([]), undefined);
+    assert.equal(score(undefined), undefined);
+    assert.throws(() => d.evaluate(data, d.id === "batch" ? 20 : undefined, { ...base, conditions: ["inconnue"] }));
+  }
+});

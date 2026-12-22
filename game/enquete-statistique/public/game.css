@@ -1809,3 +1809,11 @@ body.immersive {overflow:hidden}
 .scene-cover.gone{opacity:0}
 @media (prefers-reduced-motion:reduce){.scene-cover{transition-duration:.15s}}
 .threshold {margin:.1rem 0 .5rem;font-size:.95rem}
+.sheet-meta {display:flex;justify-content:space-between;align-items:baseline;gap:12px;position:relative;margin:0 0 .2rem;line-height:1.3}
+.sheet-meta .threshold {margin:0}
+.conditions summary {cursor:pointer;font-weight:700;font-size:.86rem;color:var(--gold, #f5c04e);white-space:nowrap}
+.conditions:has(input:checked) summary::after {content:" ✓"}
+.conditions-box {position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:var(--panel);border:1px solid #ffffff2e;border-radius:10px;padding:10px 12px;box-shadow:0 8px 28px #000c;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.conditions-box p {grid-column:1/-1;margin:0 0 4px !important;font-size:.88rem;color:var(--muted)}
+.conditions-box .check {font-size:.9rem;align-items:flex-start}
+@media(max-width:700px){.conditions-box{grid-template-columns:1fr}}

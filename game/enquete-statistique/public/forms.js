@@ -29,7 +29,9 @@ export function fieldsMarkup({ groups, labels, types, options }) {
               esc(captions[k] ?? labels[k]) +
               '<input required name="' +
               esc(k) +
-              '" placeholder="Votre valeur" inputmode="' +
+              '" placeholder="' +
+              (types[k] === "probability" ? "Entre 0 et 1" : "Votre valeur") +
+              '" inputmode="' +
               (types[k] === "integer" ? "numeric" : "decimal") +
               '" autocomplete="off"></label>',
           )
@@ -67,6 +69,13 @@ export function readFields(form) {
   const values = {};
   for (const el of form.elements) {
     if (!el.name) continue;
+    if (el.type === "checkbox") {
+      if (el.name.startsWith("cond_")) {
+        values.conditions ??= [];
+        if (el.checked) values.conditions.push(el.name.slice(5));
+      }
+      continue;
+    }
     const value =
       el.tagName === "SELECT"
         ? el.value
@@ -81,6 +90,29 @@ export function readFields(form) {
     values[el.name] = value;
   }
   return values;
+}
+
+// Question subsidiaire de la fiche : une case par condition proposée.
+// Repliée au pied de la fiche, elle s’ouvre par-dessus sans l’allonger.
+export function conditionsMarkup(sheet, points) {
+  const list = sheet.conditions?.options;
+  if (!list) return "";
+  return (
+    '<details class="conditions"><summary>Question subsidiaire · +' +
+    esc(points) +
+    ' pts</summary><div class="conditions-box"><p>Quelles conditions votre test suppose-t-il ? Cochez toutes celles qui s’appliquent. Points si la sélection est exacte, sans pénalité sinon.</p>' +
+    Object.entries(list)
+      .map(
+        ([k, text]) =>
+          '<label class="check"><input type="checkbox" name="cond_' +
+          esc(k) +
+          '">' +
+          esc(text) +
+          "</label>",
+      )
+      .join("") +
+    "</div></details>"
+  );
 }
 
 export function tablesMarkup(tables = [], buttons = () => "") {

@@ -163,8 +163,19 @@ export function explain(solution) {
         slotNames[solution.choices.peak] +
         " contribue le plus au khi deux. Le scénario simulé comportait bien une interférence.";
 }
+// Question subsidiaire : conditions du khi deux d’adéquation.
+const conditions = {
+  options: {
+    independent: "Les horaires des alertes sont indépendants et de même loi",
+    observed: "Chaque tranche compte autant d’alertes observées",
+    expected: "Chaque effectif théorique vaut au moins 5",
+    normal: "Le nombre d’alertes suit une loi normale",
+  },
+  correct: ["independent", "expected"],
+};
 export default activity({
   id: "radar",
+  conditions,
   generate: statisticalDraw(params, draw),
   params,
   publicParams,

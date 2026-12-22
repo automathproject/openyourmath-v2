@@ -77,6 +77,9 @@ export const scenario = {
       return [
         ...Object.keys(cases[i].fields),
         ...Object.keys(cases[i].choices),
+        ...Object.keys(cases[i].conditions?.options ?? {}).map(
+          (k) => "cond_" + k,
+        ),
       ];
   },
 };

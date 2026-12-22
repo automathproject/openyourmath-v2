@@ -1,6 +1,6 @@
 import { b, submit } from "../components/controls.js";
 import { title, mission, whereDocuments } from "../story.js";
-import { esc, val, fieldsMarkup, tablesMarkup } from "../forms.js";
+import { esc, val, fieldsMarkup, tablesMarkup, conditionsMarkup } from "../forms.js";
 import { sample, compareSteps } from "../sample.js";
 import { choice, label } from "./format.js";
 import { examLink, nextCase } from "./exams.js";
@@ -37,9 +37,32 @@ function verdict(data, i, c, shown = []) {
   const reserve = c.params.sizes && shown.includes(0) ? sample(c, data, b) : "";
   if (c.method && !c.method.solved) return reserve + mystery(data, i, c.method, c.sheet);
   const guidance = esc(c.sheet.guidance);
-  return `${reserve}<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2>${threshold(c.sheet)}${c.retry && !c.retry.failed.length ? '<p class="notice">Vos calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => label(c, k)).join(", ") + ". Vos décisions sont figées.</p>" : "<p>" + guidance + "</p>"}
+  return `${reserve}<form data-form="verdict">${c.method?.revealed ? '<div class="kicker method-ok">' + icons.Eye + " Méthode révélée · " + esc(c.method.name) + " (−" + data.rules.reveal + " pts)</div>" : c.method?.solved ? '<div class="kicker method-ok">' + icons.CircleCheck + " Méthode identifiée</div>" : ""}<h2>Fiche de verdict</h2><div class="sheet-meta">${threshold(c.sheet)}${conditionsMarkup(c.sheet, data.rules["cond" + i] ?? 0)}</div>${c.retry && !c.retry.failed.length ? '<p class="notice">Vos calculs sont corrects. Confirmez sans pénalité. Vos décisions sont figées.</p>' : c.retry ? '<p class="notice">Reprise unique (−' + data.rules.retry + " points). Vérifiez ces calculs : " + c.retry.failed.map((k) => label(c, k)).join(", ") + ". Vos décisions sont figées.</p>" : guidance ? "<p>" + guidance + "</p>" : ""}
  ${fieldsMarkup(c.sheet)}
  <div class="verdict-foot"><p>Votre décision sera définitive.${c.retry ? "" : " Une seule reprise des calculs est possible (−" + data.rules.retry + " pts)."}</p>${submit(c.retry ? "Valider la reprise" : "Rendre mon verdict", "ShieldCheck")}</div></form>`;
+}
+// Ligne de la question subsidiaire dans le tableau des réponses.
+function conditionsRow(c) {
+  const list = c.sheet.conditions?.options,
+    expected = c.answer.conditions,
+    r = c.result;
+  if (!list || !expected) return "";
+  const text = (keys) =>
+    keys?.length ? keys.map((k) => list[k]).join(" ; ") : "Aucune";
+  const given = r?.conditions;
+  const right =
+    given &&
+    given.length === expected.length &&
+    expected.every((k) => given.includes(k));
+  return (
+    "<tr><td>Conditions du test</td>" +
+    (r
+      ? '<td class="' + (right ? "good" : "bad") + '">' + esc(given ? text(given) : "—") + "</td>"
+      : "") +
+    "<td>" +
+    esc(text(expected)) +
+    "</td></tr>"
+  );
 }
 export function answers(c) {
   const sol = c.answer,
@@ -74,9 +97,7 @@ export function answers(c) {
         })
         .join(""),
     )
-    .join(
-      "",
-    )}</tbody></table></div>${sol.truth != null ? "<p>Moyenne réelle du lot : " + sol.truth + " cm.</p>" : ""}`;
+    .join("")}${conditionsRow(c)}</tbody></table></div>${sol.truth != null ? "<p>Moyenne réelle du lot : " + sol.truth + " cm.</p>" : ""}`;
 }
 // Titre du rapport : il ne dit « Reprenez le dossier » que si le verdict est
 // faux. Une décision justifiée que la qualité réelle du lot contredit est

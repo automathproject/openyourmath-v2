@@ -25,9 +25,17 @@ export function playerController({
         ...retry?.numbers,
         ...cache().read(draftKey()),
         ...retry?.choices,
+        ...Object.fromEntries(
+          (retry?.conditions ?? []).map((k) => ["cond_" + k, "on"]),
+        ),
       };
     for (const el of f.elements)
-      if (el.name) {
+      if (el.type === "checkbox" && el.name.startsWith("cond_")) {
+        if (retry) {
+          el.checked = draft[el.name] === "on";
+          el.disabled = true;
+        } else if (draft[el.name] !== undefined) el.checked = draft[el.name] === "on";
+      } else if (el.name) {
         if (draft[el.name] !== undefined)
           el.value =
             typeof draft[el.name] === "number"

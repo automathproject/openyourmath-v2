@@ -6,7 +6,23 @@
  * @returns {T & import("./contracts.js").Activity & {choices:Record<string,string[]>}}
  */
 export function activity(spec) {
-  const { fields, options = {}, solve, layout, assess } = spec;
+  const { fields, options = {}, layout, assess, conditions } = spec;
+  // Question subsidiaire facultative : les conditions du test. Les
+  // propositions sont publiques, les bonnes réponses restent dans la solution.
+  const solve = (data, observation) => ({
+    ...spec.solve(data, observation),
+    ...(conditions && { conditions: conditions.correct }),
+  });
+  function pickConditions(raw = []) {
+    const keys = Object.keys(conditions.options);
+    if (!Array.isArray(raw) || !raw.every((k) => keys.includes(k)))
+      throw Error("Condition inconnue.");
+    const picked = keys.filter((k) => raw.includes(k));
+    const exact =
+      picked.length === conditions.correct.length &&
+      conditions.correct.every((k) => picked.includes(k));
+    return { picked, exact };
+  }
   const choices = Object.fromEntries(
     Object.entries(options).map(([key, list]) => [key, Object.keys(list)]),
   );
@@ -18,6 +34,7 @@ export function activity(spec) {
       Object.entries(fields).map(([key, value]) => [key, value.kind]),
     );
     sheet.options = options;
+    if (conditions) sheet.conditions = { options: conditions.options };
     return { ...visible, params, sheet };
   }
   function evaluate(data, observation, input) {
@@ -40,12 +57,19 @@ export function activity(spec) {
         throw Error("Complétez tous les choix de la fiche.");
       selected[key] = value;
     }
+    // Laissée vide, la question subsidiaire n’est pas comptée.
+    const answered = conditions && pickConditions(input?.conditions);
+    const picked = answered?.picked.length ? answered : null;
     return {
       numbers,
       choices: selected,
       failed,
-      criteria: assess(selected, solution),
+      ...(picked && { conditions: picked.picked }),
+      criteria: {
+        ...assess(selected, solution),
+        ...(picked && { conditions: picked.exact }),
+      },
     };
   }
-  return { ...spec, choices, describe, evaluate };
+  return { ...spec, solve, choices, describe, evaluate };
 }

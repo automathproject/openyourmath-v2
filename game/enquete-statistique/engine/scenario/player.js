@@ -16,15 +16,17 @@ function grade(s, p, i, a, now) {
     !p.last || now - p.last >= 3000,
     "Attendez trois secondes avant un nouvel envoi.",
   );
-  const input = c.retry ? { ...a, ...c.retry.choices } : a;
-  const { numbers, choices, failed, criteria } = dossier.evaluate(
+  const input = c.retry
+    ? { ...a, ...c.retry.choices, conditions: c.retry.conditions }
+    : a;
+  const { numbers, choices, conditions, failed, criteria } = dossier.evaluate(
     c.data,
     size(i, p),
     input,
   );
   p.last = now;
   if (failed.length && !c.retry) {
-    c.retry = { failed, numbers, choices };
+    c.retry = { failed, numbers, choices, conditions };
     return;
   }
   const reward = scoreVerdict(dossier.id, criteria, {
@@ -35,7 +37,7 @@ function grade(s, p, i, a, now) {
     retry: !!activeRetry(c, i)?.failed.length,
     revealed: !!c.method?.revealed,
   });
-  c.result = { at: now, ...reward, failed, numbers, choices };
+  c.result = { at: now, ...reward, failed, numbers, choices, conditions };
   delete c.retry;
 }
 

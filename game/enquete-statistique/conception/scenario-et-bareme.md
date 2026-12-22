@@ -16,20 +16,20 @@ La colonelle confie trois décisions à l’élève. Peut-on accuser une compagn
 
 | Affaire | Difficulté centrale | Enquête, maximum | Examen | Total possible |
 |---|---|---:|---:|---:|
-| 1. Les pertes de matériel | Distinguer une association d’une cause | 80 | 25 | **105** |
-| 2. Dumont Armement | Décider avec une information limitée | 98 | 25 | **123** |
-| 3. Les alertes radar | Distinguer un pic fortuit d’une anomalie | 80 | 25 | **105** |
-| **Partie complète** | **3 verdicts et 15 questions** | **258** | **75** | **333** |
+| 1. Les pertes de matériel | Distinguer une association d’une cause | 90 | 25 | **115** |
+| 2. Dumont Armement | Décider avec une information limitée | 108 | 25 | **133** |
+| 3. Les alertes radar | Distinguer un pic fortuit d’une anomalie | 90 | 25 | **115** |
+| **Partie complète** | **3 verdicts et 15 questions** | **288** | **75** | **363** |
 
-Le maximum de 333 points suppose que l’élève conserve toute sa réserve au dossier 2 et que sa décision concorde avec la qualité réelle du lot. Avec 30 ou 40 mesures, le plafond passe respectivement à **329 ou 325 points**.
+Le maximum de 363 points suppose que l’élève conserve toute sa réserve au dossier 2, que sa décision concorde avec la qualité réelle du lot et qu’il réponde exactement aux trois questions subsidiaires (+10 chacune, D22). Avec 30 ou 40 mesures, le plafond passe respectivement à **359 ou 355 points**. Les seuils de grade sont inchangés.
 
 ### Déroulement commun
 
 1. **Recevoir la mission.** En solo, chaque verdict ouvre le dossier suivant. En classe, l’enseignant pilote l’ouverture des dossiers pour toute la classe. Chacun reçoit ses propres données, qui restent stables pendant la partie.
 2. **Recueillir des indices.** Les témoignages et les documents découverts rejoignent le carnet. L’élève peut rendre son verdict sans avoir tout trouvé. Les découvertes ne rapportent aucun point directement. Dans chaque dossier, l’élève peut déplier « Piste » sous une découverte, dans la scène ou le carnet. L’aide est gratuite et reprend les données visibles de la partie. Le bureau propose sept rappels communs.
 3. **Identifier la méthode.** L’élève saisit le nom du test. La colonelle adapte son indice à l’erreur et précise sa piste après une nouvelle tentative. Les essais sont gratuits. Après trois essais infructueux, l’élève peut demander la réponse : la méthode est révélée et le verdict perd **10 points**. La bonne méthode, trouvée ou révélée, débloque la fiche de verdict.
-4. **Calculer et décider.** Aux dossiers 1 et 3, le seuil de risque α est tiré pour chaque élève : **5 % ou 1 %**, avec la même probabilité. Le dossier 2 reste à **5 %**, parce que sa note dépend de la puissance du test (voir [Ce que rapporte un achat](#ce-que-rapporte-un-achat-sur-de-nombreuses-parties)). La consigne de chaque dossier indique son seuil, comme les libellés de la fiche et les pistes qui en dépendent. Les dossiers ouverts avant cette règle restent à 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
-5. **Rendre le verdict.** Une erreur numérique ouvre une seule reprise à **−5 points**. Les décisions et les réponses d’interprétation du premier envoi restent figées. La colonelle explique la conclusion et détaille les points.
+4. **Calculer et décider.** Aux dossiers 1 et 3, le seuil de risque α est tiré pour chaque élève : **5 % ou 1 %**, avec la même probabilité. Le dossier 2 reste à **5 %**, parce que sa note dépend de la puissance du test (voir [Ce que rapporte un achat](#ce-que-rapporte-un-achat-sur-de-nombreuses-parties)). La fiche de verdict indique le seuil en tête, comme ses libellés et les pistes qui en dépendent ; les consignes du porte-documents ne le donnent pas (D21). Les dossiers ouverts avant cette règle restent à 5 %. L’élève conserve la précision des calculs intermédiaires et donne ses résultats finaux à trois décimales. Les degrés de liberté sont entiers. Le jeu accepte un écart de 0,05 sur les statistiques et les bornes, de 0,01 sur les p-valeurs et exige des degrés de liberté exacts.
+5. **Rendre le verdict.** Une question subsidiaire facultative, repliée à côté du seuil, demande de cocher les conditions du test parmi quatre propositions : **+10 points** si la sélection est exacte, rien sinon, sans pénalité (D22). Une erreur numérique ouvre une seule reprise à **−5 points**. Les décisions, les conditions cochées et les réponses d’interprétation du premier envoi restent figées. La colonelle explique la conclusion et détaille les points.
 6. **Passer l’examen de grade.** Cinq questions par dossier, une tentative par question, **+5** si la réponse est juste et **0** sinon. Chaque réponse donne accès à son explication. On peut reprendre l’examen plus tard tant que le dossier reste ouvert. La classe reçoit les mêmes questions, avec les choix mélangés pour chaque élève.
 
 ### Grades et classement
@@ -156,9 +156,10 @@ Sous H₀, la deuxième compagnie aurait en moyenne 194 × 33 / 400 = 16,005 per
 | Quatre résultats numériques justes et deux décisions de rejet correctes | +40 |
 | Créneau horaire identifié comme facteur explicatif | +40 |
 | Accusation portée contre la deuxième compagnie | −30 |
+| Question subsidiaire : observations indépendantes et effectifs théoriques au moins 5, seuls cochés | +10 |
 | Examen de grade | 0 à +25 |
 
-**Maximum de 105 points** avec l’[examen 1](#exam-1). La reprise coûte 5 points. Le bonus de 40 pour l’horaire est indépendant des calculs. Le verdict prudent évite la pénalité et intervient au classement.
+**Maximum de 115 points** avec l’[examen 1](#exam-1). La reprise coûte 5 points. Le bonus de 40 pour l’horaire est indépendant des calculs. Le verdict prudent évite la pénalité et intervient au classement.
 
 | Parcours | Enquête seule |
 |---|---:|
@@ -262,9 +263,10 @@ L’intervalle initial s’étend **de 11,656 cm à 13,707 cm** dans les trois p
 | Explication correcte du gain de puissance à seuil fixé | +20 |
 | Décision en accord ou en désaccord avec la qualité réelle | +30 ou −30 |
 | Réserve restante pour 20, 30 ou 40 mesures | +8, +4 ou 0 |
+| Question subsidiaire : mesures indépendantes et loi approximativement normale, seules cochées | +10 |
 | Examen de grade | 0 à +25 |
 
-**Maximum de 123 points** avec l’[examen 2](#exam-2). La reprise coûte 5 points. Les achats réduisent la réserve créditée à la fin. Il n’y a pas de deuxième débit. La ligne « Taille de l’échantillon » récompense l’explication de la puissance même si l’élève conserve les 20 mesures. La ligne « Qualité réelle du lot » dépend uniquement de la décision et de la vérité cachée.
+**Maximum de 133 points** avec l’[examen 2](#exam-2). La reprise coûte 5 points. Les achats réduisent la réserve créditée à la fin. Il n’y a pas de deuxième débit. La ligne « Taille de l’échantillon » récompense l’explication de la puissance même si l’élève conserve les 20 mesures. La ligne « Qualité réelle du lot » dépend uniquement de la décision et de la vérité cachée.
 
 Les scores suivants supposent des calculs et une décision conformes au test, une explication correcte de la puissance, sans reprise ni QCM.
 
@@ -379,9 +381,10 @@ Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les vale
 | Trois résultats numériques justes et décision correcte | +40 |
 | Décision correcte et bon signalement, y compris « Rien à signaler » | +40 |
 | Fausse alerte en présence d’une fluctuation fortuite | −30 |
+| Question subsidiaire : horaires indépendants et de même loi, effectifs théoriques au moins 5, seuls cochés | +10 |
 | Examen de grade | 0 à +25 |
 
-**Maximum de 105 points** avec l’[examen 3](#exam-3). La reprise coûte 5 points. Le bonus exige à la fois le bon verdict et le bon signalement. Il reste accessible après une erreur de calcul. Manquer une anomalie fait perdre les deux blocs de points sans pénalité supplémentaire.
+**Maximum de 115 points** avec l’[examen 3](#exam-3). La reprise coûte 5 points. Le bonus exige à la fois le bon verdict et le bon signalement. Il reste accessible après une erreur de calcul. Manquer une anomalie fait perdre les deux blocs de points sans pénalité supplémentaire.
 
 | Situation | Réponse de l’élève, calculs justes | Enquête seule |
 |---|---|---:|
@@ -429,7 +432,7 @@ Les pistes chiffrées utilisent le journal A ci-dessous. Le jeu reprend les vale
 - [ ] Peut-on retrouver le raisonnement attendu à partir des seules informations accessibles à l’élève ?
 - [ ] Les exemples corrigés, les décisions et les points sont-ils encore cohérents pour chaque branche ? `npm test` recalcule les corrigés des [exercices](../exercices/README.md) et les compare au moteur.
 - [ ] Pour le dossier 2, a-t-on comparé les trois tailles, les deux qualités réelles et le coût d’une reprise ?
-- [ ] Le nouveau maximum permet-il d’atteindre les grades prévus ? Avec le barème actuel, 258 points d’enquête et quatre bonnes réponses suffisent pour atteindre le grade de colonel.
+- [ ] Le nouveau maximum permet-il d’atteindre les grades prévus ? Avec le barème actuel, 258 points d’enquête et quatre bonnes réponses suffisent pour atteindre le grade de colonel ; les questions subsidiaires ajoutent jusqu’à 30 points.
 - [ ] Les cinq groupes de chaque examen contiennent-ils chacun au moins une question ? Chaque explication reste-t-elle juste après mélange des réponses ? Après une modification de la banque, relancer `node tools/exporter-qcm.js`.
 
 ### Où retrouver les textes et les règles

@@ -177,8 +177,19 @@ function explain(solution, result, params) {
     " de votre dossier. Choisir la taille après avoir regardé les premières mesures modifie le risque réel de première espèce : dans une vraie procédure de contrôle, la taille se fixe avant le relevé, d’après la puissance visée."
   );
 }
+// Question subsidiaire : conditions du test de Student sur une moyenne.
+const conditions = {
+  options: {
+    sigma: "L’écart-type de la population est connu",
+    independent: "Les mesures sont indépendantes",
+    thirty: "L’échantillon compte au moins 30 mesures",
+    normal: "Les mesures suivent approximativement une loi normale",
+  },
+  correct: ["independent", "normal"],
+};
 export default activity({
   id: "batch",
+  conditions,
   generate: statisticalDraw(params, draw),
   params,
   publicParams,

@@ -63,6 +63,9 @@ export function teacherViews({ getData, selectedPlayer, show, toast }) {
     fine2: "Erreur sur le lot",
     fine3: "Fausse alerte",
     truth: "Qualité du lot identifiée",
+    cond1: "Conditions du test · dossier 1",
+    cond2: "Conditions du test · dossier 2",
+    cond3: "Conditions du test · dossier 3",
     budget: "Réserve initiale",
     cost: "Coût de 10 mesures",
     retry: "Coût de la reprise",
@@ -80,7 +83,7 @@ export function teacherViews({ getData, selectedPlayer, show, toast }) {
       `<form data-form="rules"><label>Chronomètre<select name="timing"><option value="session">Temps de séance</option><option value="none" ${data.timing === "none" ? "selected" : ""}>Sans chronomètre</option></select></label><p>Valeurs en points. Entrez les pénalités en valeur positive. Deux achats au maximum. Le barème sera figé au démarrage.</p>${data.examTotal ? "<p>Les trois examens ajoutent jusqu’à 75 points. Chacune des 15 questions rapporte 5 points.</p>" : ""}${[
         [
           "Tests et bonus",
-          ["base1", "base2", "base3", "bonus1", "bonus2", "bonus3", "truth"],
+          ["base1", "base2", "base3", "bonus1", "bonus2", "bonus3", "truth", "cond1", "cond2", "cond3"],
         ],
         [
           "Pénalités et réserve",

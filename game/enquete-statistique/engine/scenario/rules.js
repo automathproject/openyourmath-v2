@@ -18,6 +18,9 @@ export const defaults = {
   fine2: 30,
   fine3: 30,
   truth: 30,
+  cond1: 10,
+  cond2: 10,
+  cond3: 10,
   budget: 8,
   cost: 4,
   retry: 5,
@@ -110,6 +113,9 @@ export function scoreVerdict(
     breakdown["Qualité réelle du lot"] = truth ? r.truth : -r["fine" + i];
     breakdown["Réserve restante"] = r.budget - spent;
   }
+  // Question subsidiaire facultative : points si la sélection est exacte.
+  if (criteria.conditions !== undefined)
+    breakdown["Conditions du test"] = criteria.conditions ? r["cond" + i] : 0;
   if (penalty) breakdown["Fausse accusation"] = -r["fine" + i];
   if (retry) breakdown["Reprise"] = -r.retry;
   if (revealed) breakdown["Méthode révélée"] = -r.reveal;
