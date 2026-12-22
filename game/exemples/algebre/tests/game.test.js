@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { equation } from "../engine/equation.js";
 import { play } from "../engine/game.js";
-import { executeSession } from "../../kit.js";
-import { openStore } from "../../serveur.js";
+import { executeSession } from "../../../commun/engine/index.js";
+import { openStore } from "../../../commun/engine/server.js";
 import references from "../exercices/references.json" with { type: "json" };
 const i = equation.id;
 

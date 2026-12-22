@@ -1,10 +1,10 @@
-import { render3d } from "./engine/rendering/renderer3d.js";
-import { primitives } from "./engine/graphics/primitives.js";
+import { render3d } from "./kit/engine/rendering/renderer3d.js";
+import { primitives } from "./kit/engine/graphics/primitives.js";
 import { props } from "./game/objects/props.js";
 import { characters } from "./game/objects/characters.js";
 import { lighting } from "./game/scenes/environment.js";
 
-/** @param {import("./engine/contracts.js").Scene} definition */
+/** @param {import("./kit/engine/contracts.js").Scene} definition */
 export function mount(host, definition, view, sound, interactions) {
   const pose = view.camera ?? (view.portrait ? definition.portraitCamera : definition.camera);
   // Lieu d'un dossier dans la base : le monde construit lui-même sa lumière.

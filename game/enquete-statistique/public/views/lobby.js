@@ -1,9 +1,9 @@
 import { patrolView } from "./patrol.js";
 import { title, topic, stories, ids } from "../story.js";
 import { places } from "../game/places.js";
-import { esc } from "../forms.js";
-import { b } from "../components/controls.js";
-import icons from "../icons.js";
+import { esc } from "../kit/forms.js";
+import { b } from "../kit/components/controls.js";
+import icons from "../kit/icons.js";
 
 export function lobby({
   getData,

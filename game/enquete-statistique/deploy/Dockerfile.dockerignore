@@ -1,0 +1,10 @@
+*
+!commun/
+!commun/**
+commun/tests
+!enquete-statistique/
+enquete-statistique/*
+!enquete-statistique/engine/
+!enquete-statistique/public/
+!enquete-statistique/server.js
+!enquete-statistique/package.json

@@ -1,4 +1,4 @@
-import * as T from "../../three.module.min.js";
+import * as T from "../../kit/three.module.min.js";
 
 export const camera = {
   position: [0, 3.1, 7.53],

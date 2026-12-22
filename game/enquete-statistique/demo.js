@@ -3,13 +3,25 @@ import { cpSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 const out = join(import.meta.dirname, "demo-dist");
 mkdirSync(out, { recursive: true });
-cpSync(join(import.meta.dirname, "public"), out, { recursive: true });
-cpSync(join(import.meta.dirname, "engine"), join(out, "engine"), {
+// public/kit est un lien vers le socle commun : la démo en reçoit une copie.
+cpSync(join(import.meta.dirname, "public"), out, {
+  recursive: true,
+  dereference: true,
+});
+// Même disposition que dans le dépôt, pour garder les imports relatifs.
+const commun = join(import.meta.dirname, "..", "commun");
+const moteur = join(out, "moteur");
+cpSync(
+  join(import.meta.dirname, "engine"),
+  join(moteur, "enquete-statistique", "engine"),
+  { recursive: true },
+);
+cpSync(join(commun, "engine"), join(moteur, "commun", "engine"), {
   recursive: true,
 });
 writeFileSync(
-  join(out, "access.js"),
-  `import {play} from './engine/game.js'
+  join(out, "kit", "access.js"),
+  `import {play} from '../moteur/enquete-statistique/engine/game.js'
 export const offline=true
 export async function call(q){
  const key='enquete.demo'

@@ -2,9 +2,9 @@ import { movement, pad } from "./movement.js";
 import { posts, byNumber, walk, approach, accessible, start, guide, itinerary, height } from "../game/patrol.js";
 import { shot, walkFov } from "../game/layout.js";
 import { hold, origin, cover, glide } from "./transition.js";
-import { createSceneManager } from "../engine/scenes/manager.js";
-import { screenButton } from "../components/immersive.js";
-import icons from "../icons.js";
+import { createSceneManager } from "../kit/engine/scenes/manager.js";
+import { screenButton } from "../kit/components/immersive.js";
+import icons from "../kit/icons.js";
 
 // La patrouille est l'écran de jeu : objectif en haut à gauche, menu des
 // lieux, son, 2D/3D et plein écran en haut à droite, état et invite

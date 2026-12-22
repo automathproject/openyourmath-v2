@@ -1,4 +1,4 @@
-import { activity, integer } from "../../kit.js";
+import { activity, integer } from "../../../commun/engine/index.js";
 
 export const equation = activity({
   id: "equation-01",

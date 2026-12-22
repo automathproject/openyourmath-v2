@@ -20,6 +20,6 @@ Ces consignes concernent `game/` et ses sous-dossiers. Les liens partent de ce f
 
 - Suivre la [méthode de création](docs/methode-creation.md) et les [contrats](docs/architecture.md). Commencer par une situation jouable de bout en bout. Faire essayer ce prototype avant de généraliser.
 - Le TeX OpenYourMath fait foi pour le raisonnement. Identifier les éventuelles sources générées. Comparer le corrigé, un calcul indépendant et l’activité. Séparer génération reproductible, correction, points, rendu et gestion des séances.
-- Réutiliser les composants disponibles et motiver les nouvelles abstractions. Préserver les parties, les tirages et les accès existants. Garder les solutions privées côté serveur.
+- Réutiliser le [socle commun](commun/README.md) et motiver les nouvelles abstractions. Ne jamais importer un jeu depuis un autre, ni nommer un jeu dans le socle. Préserver les parties, les tirages et les accès existants. Garder les solutions privées côté serveur.
 - Appliquer la [liste de validation](docs/checklist-validation.md) adaptée au périmètre. Rapporter les tests réellement exécutés, les écarts et les vérifications restantes.
 - Une demande de conception ou d’essai local ne vaut pas autorisation de publier. Sur demande explicite de livraison, suivre la [procédure commune](docs/livraison.md), y compris GitHub, la forge, le pull sur le VPS, la sauvegarde et les contrôles après déploiement.

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { startGameServer } from "./engine/platform/http.js";
+import { startGameServer } from "../commun/engine/platform/http.js";
 import { execute } from "./engine/service.js";
 
 startGameServer({

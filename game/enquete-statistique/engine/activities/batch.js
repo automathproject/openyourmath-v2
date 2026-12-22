@@ -1,11 +1,11 @@
-import { drawUntil } from "../random.js";
-import { activity } from "./activity.js";
+import { drawUntil } from "../../../commun/engine/random.js";
+import { activity } from "../../../commun/engine/activities/activity.js";
 import { statisticalDraw, percent, statisticalSheet } from "./statistics.js";
 // Dossier 2 · Dumont Armement : intervalle de Student sur les premières
 // mesures, puis test unilatéral à droite sur toutes les mesures acquises.
-import { normal, student } from "../maths/statistique/distributions.js";
+import { normal, student } from "../../../commun/engine/maths/distributions.js";
 import { oneSampleT } from "../maths/statistique/tests.js";
-import { number, probability } from "../answers.js";
+import { number, probability } from "../../../commun/engine/answers.js";
 import { vocabulary } from "../maths/statistique/vocabulaire.js";
 
 export const params = {

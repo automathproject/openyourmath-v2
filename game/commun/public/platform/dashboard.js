@@ -1,6 +1,6 @@
 import { b } from "../components/controls.js";
 import { esc } from "../forms.js";
-import { status } from "../views/format.js";
+import { status } from "../format.js";
 
 export function rankingTable(data, columns, admin = false) {
   const header = columns

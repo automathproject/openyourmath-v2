@@ -1,0 +1,25 @@
+# Socle commun des jeux
+
+Ce dossier contient ce que les jeux partagent : [L’Enquête de la base](../enquete-statistique/README.md), l’[exemple d’algèbre](../exemples/algebre/README.md) et les prochains. **Un jeu dépend du socle. Le socle ne dépend d’aucun jeu** et n’en nomme aucun : [les tests](tests/commun.test.js) le vérifient.
+
+| Dossier | Contenu | Comment l’importer |
+|---|---|---|
+| [engine/](engine/index.js) | Séances, joueurs, reprise, scores, brouillons, activités, types de réponse, tirages, lois | `../../commun/engine/index.js`, utilisable aussi dans le navigateur |
+| [engine/server.js](engine/server.js) | Serveur HTTP et SQLite | `../commun/engine/server.js`, réservé à Node |
+| [public/](public/) | Formulaires, commandes, parties, tableau de bord, export, son, moteur 3D, polices, [styles de base](public/base.css) | `./kit/…` depuis le `public/` du jeu |
+
+## Brancher un jeu
+
+1. Dans `server.js`, appeler `startGameServer` avec `root`, `prefix`, `database`, `host`, `port` et `execute`. Le serveur publie `public/` du jeu sous son préfixe, et `commun/public/` sous `<préfixe>/kit/`. Le moteur n’est jamais publié.
+2. Si des tests Node importent les modules du navigateur, créer le lien `public/kit` : `ln -s ../../commun/public <jeu>/public/kit`. Le serveur l’ignore. Il sert à Node et à l’éditeur.
+3. Dans la page, charger `kit/base.css` avant la feuille du jeu, qui peut redéfinir chaque couleur.
+4. Construire l’image depuis `game/`, sur le modèle du [Dockerfile de l’enquête](../enquete-statistique/deploy/Dockerfile).
+
+## Avant d’ajouter ou de modifier un module
+
+- N’y placer que du code déjà utile à deux jeux, ou sans aucune trace de scénario. Un texte propre à un jeu passe en paramètre.
+- Une modification touche tous les jeux. Lancer `npm test`, puis les parcours navigateur de chacun.
+- Un jeu en production garde le socle embarqué dans son image. Il ne change qu’à sa prochaine livraison.
+- L’ordre des appels au générateur aléatoire fait partie des parties enregistrées : ne pas le modifier.
+
+**Restent dans l’enquête**, parce qu’ils sont écrits pour elle : l’examen de grade, l’écran d’accès, le barème, les décors, les personnages et la mise en page. Les extraire si le deuxième jeu montre ce qui leur est commun.

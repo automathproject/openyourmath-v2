@@ -1,7 +1,7 @@
 import { cases, ids } from "../cases/index.js";
 import { examView } from "../exam.js";
 import { methodView } from "../method.js";
-import { rank } from "../platform/scores.js";
+import { rank } from "../../../commun/engine/platform/scores.js";
 import { size, activeRetry } from "./observation.js";
 import { examPoints } from "./exams.js";
 import { rulesOf, summary } from "./results.js";
@@ -9,7 +9,7 @@ const solution = (i, c, p) => cases[i].solve(c.data, size(i, p));
 function visible(s, p, i, teacher) {
   const c = p.cases[i],
     d = c.data;
-  /** @type {Record<string,any> & {sheet:import("../activities/contracts.js").PublicSheet}} */
+  /** @type {Record<string,any> & {sheet:import("../../../commun/engine/activities/contracts.js").PublicSheet}} */
   const info = cases[i].describe(d, size(i, p));
   if (c.result || teacher)
     Object.assign(info, { answer: solution(i, c, p), result: c.result });

@@ -1,6 +1,6 @@
 import { ids } from "../cases/index.js";
-import { must } from "../platform/sessions.js";
-import { configureTiming } from "../platform/timing.js";
+import { must } from "../../../commun/engine/platform/sessions.js";
+import { configureTiming } from "../../../commun/engine/platform/timing.js";
 import { points } from "./results.js";
 import { defaults } from "./rules.js";
 export function teacherAction(s, q, p, audit) {

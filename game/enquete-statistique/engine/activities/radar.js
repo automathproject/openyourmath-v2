@@ -1,10 +1,10 @@
 // Dossier 3 · Les alertes radar : khi deux d'adéquation à la loi uniforme.
 // Les deux scénarios (journée ordinaire ou anomalie) sont équiprobables.
-import { drawUntil, integerBetween } from "../random.js";
-import { activity } from "./activity.js";
+import { drawUntil, integerBetween } from "../../../commun/engine/random.js";
+import { activity } from "../../../commun/engine/activities/activity.js";
 import { statisticalDraw, percent, statisticalSheet } from "./statistics.js";
 import { goodnessOfFit } from "../maths/statistique/tests.js";
-import { number, integer, probability } from "../answers.js";
+import { number, integer, probability } from "../../../commun/engine/answers.js";
 import {
   vocabulary,
   chiSquareFamily,

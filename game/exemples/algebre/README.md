@@ -25,7 +25,7 @@ Par défaut, garder le code avant de quitter. Cocher « Mémoriser » sur un app
 
 Pour un autre prototype, copier ce répertoire sans `var/` à côté de l’original. Changer les identifiants du jeu et de l’étape, l’UUID du nouvel exercice, le préfixe de stockage navigateur, l’adresse, le port et la variable de base. Mettre à jour les tests et les commandes de lancement. Conserver les identifiants lors des évolutions compatibles d’un jeu déjà distribué.
 
-Les [imports du moteur](../kit.js) et la [liste des modules publics](../serveur.js) concentrent les dépendances au code réutilisable de l’enquête. Aucun dossier statistique, décor 3D ou correcteur de l’enquête n’est chargé. Les données privées restent sur le serveur. Avant une publication indépendante, extraire les modules effectivement partagés dans un emplacement commun et vérifier les deux images.
+Le jeu importe [le moteur](../../commun/engine/index.js) et [le serveur](../../commun/engine/server.js) du [socle commun](../../commun/README.md). Aucun dossier statistique, décor 3D ou correcteur de l’enquête n’est chargé. Les données privées restent sur le serveur. Avant une publication indépendante, extraire les modules effectivement partagés dans un emplacement commun et vérifier les deux images.
 
 ## Vérifier
 

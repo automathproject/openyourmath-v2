@@ -1,9 +1,9 @@
 import { ids } from "../story.js";
-import { val } from "../forms.js";
+import { val } from "../kit/forms.js";
 import { threshold, choice, label } from "./format.js";
 
-import { sessionRows, exportSession } from "../platform/export.js";
-export { csv } from "../platform/export.js";
+import { sessionRows, exportSession } from "../kit/platform/export.js";
+export { csv } from "../kit/platform/export.js";
 export function exportAll(data) {
   const columns = [["Dossiers traités", (p) => p.done]];
   if (data.examTotal)

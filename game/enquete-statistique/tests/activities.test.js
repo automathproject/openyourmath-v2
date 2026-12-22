@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import refs from "../exercices/references.json" with { type: "json" };
 import radar from "../engine/activities/radar.js";
-import { activity } from "../engine/activities/activity.js";
-import { integer } from "../engine/answers.js";
-import { fieldsMarkup, readFields, tablesMarkup } from "../public/forms.js";
+import { activity } from "../../commun/engine/activities/activity.js";
+import { integer } from "../../commun/engine/answers.js";
+import { fieldsMarkup, readFields, tablesMarkup } from "../../commun/public/forms.js";
 import { cases } from "../engine/cases/index.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -108,17 +108,23 @@ test("Chaque fiche expose exactement ses champs, ses libellés et les observatio
 
 test("Les imports pédagogiques ne dépendent ni des séances, ni du scénario, ni du navigateur", () => {
   const root = join(import.meta.dirname, "..", "engine");
-  for (const dir of ["activities", "maths/statistique"]) {
-    for (const file of readdirSync(join(root, dir)).filter((x) =>
+  const commun = join(import.meta.dirname, "..", "..", "commun", "engine");
+  for (const dir of [
+    join(root, "activities"),
+    join(root, "maths/statistique"),
+    join(commun, "activities"),
+    join(commun, "maths"),
+  ]) {
+    for (const file of readdirSync(dir).filter((x) =>
       x.endsWith(".js"),
     )) {
-      const source = readFileSync(join(root, dir, file), "utf8");
+      const source = readFileSync(join(dir, file), "utf8");
       for (const [, path] of source.matchAll(
         /(?:from\s+|import\s*\(?\s*)["']([^"']+)["']/g,
       )) {
         assert.match(
           path,
-          /^(\.\/[\w-]+\.js|\.\.\/(?:answers|random|maths\/statistique\/[\w-]+)\.js)$/,
+          /^(\.\/[\w-]+\.js|\.\.\/maths\/statistique\/[\w-]+\.js|\.\.\/\.\.\/(?:\.\.\/)?\.\.\/commun\/engine\/(?:answers|random|activities\/activity|maths\/[\w-]+)\.js)$/,
           file + " → " + path,
         );
       }

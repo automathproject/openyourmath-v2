@@ -1,26 +1,26 @@
 import { patrol } from "./views/patrol.js";
-import { esc } from "./forms.js";
+import { esc } from "./kit/forms.js";
 import { accessController } from "./controllers/access.js";
 import { teacherController } from "./controllers/teacher.js";
 import { playerController } from "./controllers/player.js";
-import { liveSession } from "./controllers/live.js";
+import { liveSession } from "./kit/controllers/live.js";
 import { investigationSteps } from "./game/progress.js";
-import { library } from "./platform/library.js";
-import { parties } from "./platform/parties.js";
-import { syncProgress } from "./platform/progress.js";
-import { b } from "./components/controls.js";
-import { notifications } from "./components/notifications.js";
-import { modal } from "./components/modal.js";
-import { bindNavigation, display } from "./components/navigation.js";
+import { library } from "./kit/platform/library.js";
+import { parties } from "./kit/platform/parties.js";
+import { syncProgress } from "./kit/platform/progress.js";
+import { b } from "./kit/components/controls.js";
+import { notifications } from "./kit/components/notifications.js";
+import { modal } from "./kit/components/modal.js";
+import { bindNavigation, display } from "./kit/components/navigation.js";
 import { exploration } from "./views/exploration.js";
-import { immersive } from "./components/immersive.js";
-import { createSceneManager } from "./engine/scenes/manager.js";
+import { immersive } from "./kit/components/immersive.js";
+import { createSceneManager } from "./kit/engine/scenes/manager.js";
 import { lobby } from "./views/lobby.js";
 import { examView } from "./views/exams.js";
 import { dossierView, briefcaseView, missionView } from "./views/worksheet.js";
 import { lexicon } from "./lexicon.js";
 import * as audio from "./ambience.js";
-import { call, offline } from "./access.js";
+import { call, offline } from "./kit/access.js";
 const tour = patrol();
 const immersion = immersive();
 const $ = (s) => document.querySelector(s);
@@ -69,6 +69,7 @@ const show = modal(dialog, {
   },
 });
 const myGames = parties({
+  title: "L’Enquête de la base",
   library: games,
   show,
   call,

@@ -1,10 +1,10 @@
-import { b, submit } from "../components/controls.js";
+import { b, submit } from "../kit/components/controls.js";
 import { title, mission, whereDocuments } from "../story.js";
-import { esc, val, fieldsMarkup, tablesMarkup, conditionsMarkup } from "../forms.js";
+import { esc, val, fieldsMarkup, tablesMarkup, conditionsMarkup } from "../kit/forms.js";
 import { sample, compareSteps } from "../sample.js";
 import { choice, label } from "./format.js";
 import { examLink, nextCase } from "./exams.js";
-import icons from "../icons.js";
+import icons from "../kit/icons.js";
 import { holders } from "../clues.js";
 export function tableMarkup(c, tools = true) {
   return tablesMarkup(c.sheet.tables, (j) =>

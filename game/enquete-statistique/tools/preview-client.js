@@ -9,7 +9,7 @@ import {
   readFields,
   esc,
   val,
-} from "../public/forms.js";
+} from "../../commun/public/forms.js";
 
 const select = document.querySelector("#example");
 const output = document.querySelector("output");

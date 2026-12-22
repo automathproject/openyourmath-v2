@@ -1,7 +1,9 @@
 import { createServer } from "node:http";
 import { openStore } from "./sqlite.js";
-import { readFileSync, readdirSync, lstatSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { extname, join } from "node:path";
+
+const kit = join(import.meta.dirname, "../../public");
 
 // Chaque processus choisit son répertoire public et sa propre base.
 export function startGameServer({
@@ -12,7 +14,6 @@ export function startGameServer({
   database,
   port,
   host,
-  modules = {},
 }) {
   const store = openStore(database);
   store.clean(Date.now());
@@ -47,15 +48,10 @@ export function startGameServer({
     }
   }
   indexAssets(dir, prefix);
+  // Le socle du navigateur est le même pour tous les jeux, sous kit/. Le lien
+  // symbolique public/kit ne sert qu’à Node et à l’éditeur : il est ignoré ici.
+  indexAssets(kit, prefix + "kit/");
   assets.set(prefix, assets.get(prefix + "index.html"));
-  // Modules JS explicitement fournis par le serveur au démarrage.
-  for (const [name, file] of Object.entries(modules)) {
-    if (!lstatSync(file).isFile()) throw Error("Module indisponible : " + name);
-    assets.set(prefix + "kit/" + name, {
-      type: types[".js"],
-      file: readFileSync(file),
-    });
-  }
   const redirects = new Map([
     [prefix.slice(0, -1), prefix],
     ["/", prefix],

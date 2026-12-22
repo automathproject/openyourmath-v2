@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { cases, ids } from "../engine/cases/index.js";
 
 const engine = join(import.meta.dirname, "..", "engine");
+const commun = join(import.meta.dirname, "..", "..", "commun", "engine");
 
 test("Chaque dossier décrit son contenu mathématique avec la même interface", () => {
   for (const i of ids) {
@@ -51,11 +52,12 @@ test("L’interface ne reçoit aucun paramètre secret", () => {
 test("La mécanique de jeu ne suppose aucun domaine mathématique", () => {
   // Barème, méthode, types de réponses et tirage servent à tout domaine.
   for (const file of [
-    "game.js", "method.js", "answers.js", "random.js", "exam.js",
-    ...readdirSync(join(engine, "random")).map((name) => "random/" + name),
+    ...["game.js", "method.js", "exam.js"].map((name) => join(engine, name)),
+    ...["answers.js", "random.js"].map((name) => join(commun, name)),
+    ...readdirSync(join(commun, "random")).map((name) => join(commun, "random", name)),
   ])
     assert.doesNotMatch(
-      readFileSync(join(engine, file), "utf8"),
+      readFileSync(file, "utf8"),
       /maths\/|chiP|student|independent|goodnessOfFit|khi|chi2|pearson|p-valeur|alpha|0\.05/i,
       file,
     );
@@ -63,9 +65,12 @@ test("La mécanique de jeu ne suppose aucun domaine mathématique", () => {
 
 test("Les mathématiques ne connaissent pas le jeu", () => {
   const dir = join(engine, "maths", "statistique");
-  for (const file of readdirSync(dir))
+  for (const file of [
+    ...readdirSync(dir).map((name) => join(dir, name)),
+    ...readdirSync(join(commun, "maths")).map((name) => join(commun, "maths", name)),
+  ])
     assert.doesNotMatch(
-      readFileSync(join(dir, file), "utf8"),
+      readFileSync(file, "utf8"),
       /cases\/|dossier|compagnie|radar|alerte|colonelle|points|barème/i,
       file,
     );

@@ -1,7 +1,7 @@
-import * as T from "../../three.module.min.js";
-import { render3d } from "../../engine/rendering/renderer3d.js";
-import { primitives } from "../../engine/graphics/primitives.js";
-import { mergeStatic } from "../../engine/graphics/merge.js";
+import * as T from "../../kit/three.module.min.js";
+import { render3d } from "../../kit/engine/rendering/renderer3d.js";
+import { primitives } from "../../kit/engine/graphics/primitives.js";
+import { mergeStatic } from "../../kit/engine/graphics/merge.js";
 import { props } from "../objects/props.js";
 import { characters } from "../objects/characters.js";
 import { lighting } from "./environment.js";

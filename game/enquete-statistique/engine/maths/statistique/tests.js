@@ -1,5 +1,5 @@
 // Tests statistiques usuels, sans référence au jeu.
-import { chiP } from "./distributions.js";
+import { chiP } from "../../../../commun/engine/maths/distributions.js";
 
 export const sum = (a) => a.reduce((s, v) => s + v, 0);
 export const mean = (a) => sum(a) / a.length;

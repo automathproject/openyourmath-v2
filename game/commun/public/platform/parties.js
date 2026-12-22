@@ -1,8 +1,9 @@
 import { b, submit } from "../components/controls.js";
 import { esc } from "../forms.js";
-import { date } from "../views/format.js";
+import { date } from "../format.js";
 
 export function parties({
+  title,
   library,
   show,
   call,
@@ -77,7 +78,7 @@ export function parties({
     ${
       key.temporary
         ? "<p class='gold'>Poste partagé : cette partie n’est pas mémorisée sur cet ordinateur. Notez votre code personnel de reprise avant de quitter, sinon vous ne pourrez plus la reprendre une fois l’onglet fermé.</p>"
-        : "<p>Pour la reprendre, rouvrez L’Enquête de la base depuis le catalogue : elle est mémorisée sur cet appareil. Sur un autre appareil, il vous faudra votre code personnel de reprise.</p>"
+        : "<p>Pour la reprendre, rouvrez ${esc(title)} depuis le catalogue : elle est mémorisée sur cet appareil. Sur un autre appareil, il vous faudra votre code personnel de reprise.</p>"
     }
     <div class="actions compact">${b("dismiss", "Rester")}${key.temporary ? code + go : go + code}</div>`,
     );

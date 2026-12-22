@@ -1,4 +1,4 @@
-import * as T from "../../three.module.min.js";
+import * as T from "../../kit/three.module.min.js";
 
 export function props({ scene, clock, put, group, box, cyl, glow }) {
   const ink = 0x142033,

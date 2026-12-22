@@ -1,4 +1,4 @@
-import { pick, shuffled } from "./random.js";
+import { pick, shuffled } from "../../commun/engine/random.js";
 
 // Une variante par groupe. Le tirage est figé dans la séance, même si la
 // banque change entre deux déploiements.

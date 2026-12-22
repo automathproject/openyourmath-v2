@@ -1,15 +1,15 @@
-import { render2d } from "../engine/rendering/renderer2d.js";
+import { render2d } from "../kit/engine/rendering/renderer2d.js";
 import { places, loadPlace } from "../game/places.js";
-import { notebook } from "../components/notebook.js";
-import { inspection } from "../engine/interactions/inspection.js";
-import { createSceneManager } from "../engine/scenes/manager.js";
+import { notebook } from "../kit/components/notebook.js";
+import { inspection } from "../kit/engine/interactions/inspection.js";
+import { createSceneManager } from "../kit/engine/scenes/manager.js";
 import { hintFor, clueText, holders } from "../clues.js";
 import * as audio from "../ambience.js";
-import icons from "../icons.js";
-import { b } from "../components/controls.js";
-import { dialogue } from "../components/dialogues.js";
-import { esc } from "../forms.js";
-import { screenButton } from "../components/immersive.js";
+import icons from "../kit/icons.js";
+import { b } from "../kit/components/controls.js";
+import { dialogue } from "../kit/components/dialogues.js";
+import { esc } from "../kit/forms.js";
+import { screenButton } from "../kit/components/immersive.js";
 import { hold, cover } from "./transition.js";
 
 // Le décor est le lieu principal de l’enquête. Il s’affiche dans la page du

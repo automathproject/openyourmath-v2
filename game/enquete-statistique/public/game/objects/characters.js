@@ -1,5 +1,5 @@
-import * as T from "../../three.module.min.js";
-import { GLTFLoader } from "../../engine/vendor/GLTFLoader.js";
+import * as T from "../../kit/three.module.min.js";
+import { GLTFLoader } from "../../kit/engine/vendor/GLTFLoader.js";
 
 // Modèle 3D de la colonelle (squelette et animations « repos », « geste », « salut »),
 // produit hors du jeu : voir conception/prototypes/personnages/README.md.

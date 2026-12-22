@@ -1,5 +1,5 @@
 import { ids } from "../cases/index.js";
-import { totalScore } from "../platform/scores.js";
+import { totalScore } from "../../../commun/engine/platform/scores.js";
 import { defaults, gradeFor, duration } from "./rules.js";
 // Les séances créées avant l’ajout d’une règle prennent sa valeur par défaut.
 export const rulesOf = (s) => ({ ...defaults, ...s.rules });

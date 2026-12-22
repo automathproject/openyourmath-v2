@@ -1,15 +1,15 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { Scene } from "../public/three.module.min.js";
-import { resources } from "../public/engine/rendering/resources.js";
-import { primitives } from "../public/engine/graphics/primitives.js";
-import { createSceneManager } from "../public/engine/scenes/manager.js";
+import { Scene } from "../../commun/public/three.module.min.js";
+import { resources } from "../../commun/public/engine/rendering/resources.js";
+import { primitives } from "../../commun/public/engine/graphics/primitives.js";
+import { createSceneManager } from "../../commun/public/engine/scenes/manager.js";
 import { places } from "../public/game/places.js";
 import { spots } from "./spots.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { notebook } from "../public/components/notebook.js";
-import { inspection } from "../public/engine/interactions/inspection.js";
+import { notebook } from "../../commun/public/components/notebook.js";
+import { inspection } from "../../commun/public/engine/interactions/inspection.js";
 
 test("Les deux modes partagent les découvertes sans confondre deux joueurs", () => {
   const data = new Map([["a", ["retiré"]]]);

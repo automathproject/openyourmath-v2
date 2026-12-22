@@ -2,10 +2,10 @@ import {
   dashboard,
   rankingTable,
   participantActions,
-} from "../platform/dashboard.js";
-import { b, submit } from "../components/controls.js";
+} from "../kit/platform/dashboard.js";
+import { b, submit } from "../kit/components/controls.js";
 import { title, ids } from "../story.js";
-import { esc, val } from "../forms.js";
+import { esc, val } from "../kit/forms.js";
 import { fmtTime, status, threshold, choice, label } from "./format.js";
 import { answers, tableMarkup } from "./worksheet.js";
 import { examHistory } from "./exams.js";

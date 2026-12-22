@@ -32,7 +32,9 @@ test("Le jeu est servi sous /enquete-statistique/, l’ancien préfixe redirige,
     assert.doesNotMatch(page, /(?:src|href)="\//);
     await read(prefix + "index.html", "text/html");
     await read(prefix + "ui.js", "text/javascript");
-    await read(prefix + "engine/rendering/renderer3d.js", "text/javascript");
+    await read(prefix + "kit/engine/rendering/renderer3d.js", "text/javascript");
+    await read(prefix + "kit/base.css", "text/css");
+    await read(prefix + "kit/body.ttf", "font/ttf");
     await read(prefix + "game/scenes/office.js", "text/javascript");
     await read(prefix + "game.css", "text/css");
     await read(prefix + "d1.webp", "image/webp");
@@ -57,6 +59,9 @@ test("Le jeu est servi sous /enquete-statistique/, l’ancien préfixe redirige,
       prefix + "absent",
       prefix + "engine/game.js",
       prefix + "engine/activities/batch.js",
+      prefix + "kit/engine/platform/game.js",
+      prefix + "kit/package.json",
+      "/commun/engine/teacher.js",
       prefix + "exercices/references.json",
       prefix + "exercices/dossiers/jmUz.tex",
       prefix + "tools/preview.html",

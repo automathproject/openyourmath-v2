@@ -1,11 +1,11 @@
-import { drawUntil, pick } from "../random.js";
-import { activity } from "./activity.js";
+import { drawUntil, pick } from "../../../commun/engine/random.js";
+import { activity } from "../../../commun/engine/activities/activity.js";
 import { statisticalDraw, percent, statisticalSheet } from "./statistics.js";
 // Dossier 1 · Les pertes de matériel : deux khi deux d'indépendance.
 // Les tests établissent des associations ; l'explication causale (le créneau,
 // pas la compagnie) vient de la simulation.
 import { independent } from "../maths/statistique/tests.js";
-import { number, integer } from "../answers.js";
+import { number, integer } from "../../../commun/engine/answers.js";
 import {
   vocabulary,
   chiSquareFamily,

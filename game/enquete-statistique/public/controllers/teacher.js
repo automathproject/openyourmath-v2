@@ -1,5 +1,5 @@
-import { b, submit } from "../components/controls.js";
-import { esc } from "../forms.js";
+import { b, submit } from "../kit/components/controls.js";
+import { esc } from "../kit/forms.js";
 const $ = (s) => document.querySelector(s);
 import { teacherViews } from "../views/teacher.js";
 import { date } from "../views/format.js";

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { random } from "../engine/random.js";
-import { student, chiP } from "../engine/maths/statistique/distributions.js";
+import { random } from "../../commun/engine/random.js";
+import { student, chiP } from "../../commun/engine/maths/distributions.js";
 import {
   independent,
   goodnessOfFit,
@@ -283,7 +283,7 @@ test("Méthode révélée après trois essais, avec pénalité au verdict", () =
   }
 });
 test("Types de réponses : tolérance, entier exact, probabilité", async () => {
-  const { number, integer, probability } = await import("../engine/answers.js");
+  const { number, integer, probability } = await import("../../commun/engine/answers.js");
   const x = number(0.05), df = integer(), p = probability(0.01);
   assert(x.correct(1, 1.05) && !x.correct(1, 1.0501));
   assert(df.valid(2.5) && !df.correct(2, 2.5) && df.correct(3, 3));

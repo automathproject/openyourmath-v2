@@ -1,8 +1,8 @@
 import { cases, ids } from "../cases/index.js";
 import { identify, reveal } from "../method.js";
 import { submitExam } from "../exam.js";
-import { must } from "../platform/sessions.js";
-import { setDraft } from "../platform/progress.js";
+import { must } from "../../../commun/engine/platform/sessions.js";
+import { setDraft } from "../../../commun/engine/platform/progress.js";
 import { scoreVerdict, purchase } from "./rules.js";
 import { examPoints } from "./exams.js";
 import { rulesOf } from "./results.js";

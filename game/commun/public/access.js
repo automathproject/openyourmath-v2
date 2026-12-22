@@ -1,5 +1,5 @@
 // Adaptateur HTTP, interchangeable avec le mode démo local. L’adresse relative
-// vise /enquete-statistique/api : chaque jeu du catalogue garde son API sous son préfixe.
+// vise <préfixe>/api : chaque jeu du catalogue garde son API sous son préfixe.
 export async function call(q) {
   const res = await fetch("api", {
     method: "POST",

@@ -1,4 +1,4 @@
-import * as T from "../../three.module.min.js";
+import * as T from "../../kit/three.module.min.js";
 export function lighting({ scene, put }, daylight) {
   const night = 0x152e56;
   scene.background = new T.Color(daylight ? 0xf9b570 : night);

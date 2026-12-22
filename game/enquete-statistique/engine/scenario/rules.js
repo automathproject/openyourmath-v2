@@ -1,4 +1,4 @@
-import { elapsed } from "../platform/timing.js";
+import { elapsed } from "../../../commun/engine/platform/timing.js";
 export const grades = [
   "Sous-lieutenant",
   "Lieutenant",

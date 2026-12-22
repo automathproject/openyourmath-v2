@@ -1,7 +1,7 @@
-import { createGame, must, rank, setDraft, totalScore } from "../../kit.js";
+import { createGame, must, rank, setDraft, totalScore } from "../../../commun/engine/index.js";
 import references from "../exercices/references.json" with { type: "json" };
 import { equation, feedback } from "./equation.js";
-/** @typedef {import("../../kit.js").Player & {data:{a:number,b:number,c:number},errors:number,last?:number,result?:{at:number,delta:number},adjustments?:{at:number,delta:number}[]}} Participant */
+/** @typedef {import("../../../commun/engine/index.js").Player & {data:{a:number,b:number,c:number},errors:number,last?:number,result?:{at:number,delta:number},adjustments?:{at:number,delta:number}[]}} Participant */
 const id = equation.id;
 const complete = (_, p) => Boolean(p.result);
 const points = (_, p) =>

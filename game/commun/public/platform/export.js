@@ -1,5 +1,5 @@
 import { fr } from "../forms.js";
-import { date, status, fmtTime } from "../views/format.js";
+import { date, status, fmtTime } from "../format.js";
 export function csv(rows, name) {
   const quote = (x) => {
     let s = fr(x, 10);

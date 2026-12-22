@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execute } from "../engine/service.js";
 import { play } from "../engine/game.js";
-import { teacherAccess } from "../engine/teacher.js";
+import { teacherAccess } from "../../commun/engine/teacher.js";
 
 // Même modèle de révision que les deux stockages, sans réseau ni disque.
 function memory(initial) {

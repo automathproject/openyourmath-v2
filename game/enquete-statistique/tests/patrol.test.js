@@ -114,8 +114,8 @@ test("Accès solo, fermeture, correction et absence de raccourci direct", () => 
 });
 
 test("Construction de la scène et suivi de la caméra sans contexte graphique", async (t) => {
-  const { Scene } = await import("../public/three.module.min.js");
-  const { resources } = await import("../public/engine/rendering/resources.js");
+  const { Scene } = await import("../../commun/public/three.module.min.js");
+  const { resources } = await import("../../commun/public/engine/rendering/resources.js");
   const { buildPatrol } = await import("../public/game/scenes/base.js");
   const { shot, walkFov } = await import("../public/game/layout.js");
   const scene = new Scene(),
@@ -162,8 +162,8 @@ test("Construction de la scène et suivi de la caméra sans contexte graphique",
 });
 
 test("Chaque dossier se joue dans la base, avec ses témoins et objets cliquables", async (t) => {
-  const { Scene } = await import("../public/three.module.min.js");
-  const { resources } = await import("../public/engine/rendering/resources.js");
+  const { Scene } = await import("../../commun/public/three.module.min.js");
+  const { resources } = await import("../../commun/public/engine/rendering/resources.js");
   const { site } = await import("../public/game/scenes/base.js");
   const { clues } = await import("../public/clues.js");
   const previous = globalThis.document;
@@ -193,7 +193,7 @@ test("Chaque dossier se joue dans la base, avec ses témoins et objets cliquable
 });
 
 test("Angle horizontal stable de la patrouille, borné en portrait et sur un écran très large", async () => {
-  const { verticalFov } = await import("../public/engine/rendering/camera.js");
+  const { verticalFov } = await import("../../commun/public/engine/rendering/camera.js");
   const horizontal = (v, aspect) =>
     (360 / Math.PI) * Math.atan(Math.tan((v * Math.PI) / 360) * aspect);
   const fov = [100, 55, 80];

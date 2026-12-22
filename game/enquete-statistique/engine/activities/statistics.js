@@ -1,4 +1,4 @@
-import { pick, random } from "../random.js";
+import { pick, random } from "../../../commun/engine/random.js";
 
 export const percent = (alpha) => String(alpha * 100).replace(".", ",") + " %";
 // Le tirage du seuil ne consomme aucun nombre du flux des observations.

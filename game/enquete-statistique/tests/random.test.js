@@ -7,7 +7,7 @@ import {
   pick,
   shuffled,
   drawUntil,
-} from "../engine/random.js";
+} from "../../commun/engine/random.js";
 import { cases } from "../engine/cases/index.js";
 
 test("La suite historique est stable et chaque source possède son propre état", () => {

@@ -1,4 +1,4 @@
-import { fr, readFields } from "../forms.js";
+import { fr, readFields } from "../kit/forms.js";
 import { csv } from "../views/export.js";
 import * as audio from "../ambience.js";
 const $ = (s) => document.querySelector(s);

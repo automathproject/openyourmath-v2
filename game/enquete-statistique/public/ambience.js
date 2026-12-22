@@ -1,5 +1,5 @@
-import { createPlayer } from "./engine/audio/player.js";
-import { createVoices } from "./engine/audio/voices.js";
+import { createPlayer } from "./kit/engine/audio/player.js";
+import { createVoices } from "./kit/engine/audio/voices.js";
 import { ambience, cue as playCue } from "./game/sounds.js";
 
 const player = createPlayer();

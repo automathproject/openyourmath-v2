@@ -1,5 +1,5 @@
-import { createGame } from "./platform/game.js";
-import { randomCode } from "./platform/sessions.js";
+import { createGame } from "../../commun/engine/platform/game.js";
+import { randomCode } from "../../commun/engine/platform/sessions.js";
 import { drawExam, makeExam } from "./exam.js";
 import { cases, ids } from "./cases/index.js";
 import { defaults } from "./scenario/rules.js";
@@ -9,7 +9,7 @@ import { view } from "./scenario/view.js";
 import { act } from "./scenario/player.js";
 import { teacherAction } from "./scenario/teacher.js";
 export { grades } from "./scenario/rules.js";
-export { rank } from "./platform/scores.js";
+export { rank } from "../../commun/engine/platform/scores.js";
 export const newCode = () => randomCode();
 function initialize(s, p) {
   Object.assign(p, {

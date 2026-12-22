@@ -1,12 +1,11 @@
 import { join } from "node:path";
-import { startGameServer, modules } from "../serveur.js";
-import { executeSession } from "../kit.js";
+import { startGameServer } from "../../commun/engine/server.js";
+import { executeSession } from "../../commun/engine/index.js";
 import { play } from "./engine/game.js";
 
 startGameServer({
   root: import.meta.dirname,
   prefix: "/algebre/",
-  modules,
   database:
     process.env.ALGEBRA_DB ||
     join(import.meta.dirname, "var", "sessions.sqlite"),

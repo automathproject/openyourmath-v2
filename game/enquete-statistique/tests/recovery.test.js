@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execute } from "../engine/service.js";
-import { openStore } from "../engine/platform/sqlite.js";
+import { openStore } from "../../commun/engine/platform/sqlite.js";
 import { play } from "../engine/game.js";
 
 function setup(t) {

@@ -1,5 +1,5 @@
 // Les numéros et les clés locales historiques restent propres à l’enquête.
-/** @type {import("../engine/contracts.js").DescribeSteps} */
+/** @type {import("../kit/engine/contracts.js").DescribeSteps} */
 export function investigationSteps(view) {
   return [
     { id: 0, collect: true },

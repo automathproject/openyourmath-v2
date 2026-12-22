@@ -57,12 +57,12 @@ Committer les seuls fichiers de la livraison sur `main`, sans données de séanc
 
 ### 3. Construire l’image depuis le commit
 
-L’export du commit évite d’embarquer un travail en cours.
+L’export du commit évite d’embarquer un travail en cours. La construction part de `game/`, car l’image contient le jeu et le [socle commun](../commun/README.md).
 
 ```sh
 SRC=$(mktemp -d)
 git -C .. archive HEAD game | tar -x -C "$SRC"
-docker build -f "$SRC/game/enquete-statistique/deploy/Dockerfile" -t "enquete-base:$VERSION" "$SRC/game/enquete-statistique"
+docker build -f "$SRC/game/enquete-statistique/deploy/Dockerfile" -t "enquete-base:$VERSION" "$SRC/game"
 ```
 
 ### 4. Essayer l’image comme en production
@@ -191,7 +191,7 @@ ssh oym-vps './jeu-catalogue/deploy/release.sh rollback'
    - `release.sh` : le nom de l’image dans `docker image inspect` ;
    - `Dockerfile` : l’utilisateur, le port, le chemin de santé et les fichiers copiés. Les UID 11220 et 11221 sont pris ;
    - `backup.sh` et `activite.cjs` : le service Compose et le chemin de la base. Sans données, retirer les deux, l’appel à `backup.sh` dans `release.sh` et le volume ;
-   - `.dockerignore` : n’autoriser que les fichiers utiles à l’exécution.
+   - `Dockerfile.dockerignore` : n’autoriser que le socle `commun/` et les fichiers du jeu utiles à l’exécution.
 2. **Ajouter le routage** dans le bloc jeu.openyourmath.org du [Caddyfile racine](../../Caddyfile), avant le `handle` final du catalogue :
 
    ```

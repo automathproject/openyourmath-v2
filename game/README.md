@@ -59,10 +59,10 @@ Les chemins de ce tableau sont relatifs au dossier du jeu. Le serveur garde les 
 |---|---|---|
 | Que doit savoir faire l’élève et comment le justifier ? | `exercices/dossiers/<uuid>.tex` et `exercices/references.json` | [Énoncé et corrigé de Dumont](enquete-statistique/exercices/dossiers/jmUz.tex) et [correspondance avec le jeu](enquete-statistique/exercices/references.json) |
 | Comment calculer le résultat ? | `engine/maths/<domaine>/` pour les fonctions et le vocabulaire du domaine | [Calcul du test de Student](enquete-statistique/engine/maths/statistique/tests.js) |
-| Quelles données montrer et quelles réponses accepter ? | `engine/activities/` pour le tirage, la fiche, le corrigé numérique et les critères. `engine/answers.js` pour les types de réponse. | [Activité Dumont](enquete-statistique/engine/activities/batch.js) et [tolérances numériques](enquete-statistique/engine/answers.js) |
+| Quelles données montrer et quelles réponses accepter ? | `engine/activities/` pour le tirage, la fiche, le corrigé numérique et les critères. `engine/answers.js` pour les types de réponse. | [Activité Dumont](enquete-statistique/engine/activities/batch.js) et [tolérances numériques](commun/engine/answers.js) |
 | Que gagne le joueur et que peut-il faire ensuite ? | `engine/scenario/` pour la progression, les coûts et le barème | [Achats et attribution des points](enquete-statistique/engine/scenario/rules.js) |
 | Qui peut agir, voir le corrigé ou reprendre une partie ? | Moteur de séance et serveur pour les droits, la sauvegarde et les données transmises à chaque rôle | [Séance](enquete-statistique/engine/game.js) et [serveur](enquete-statistique/server.js) |
-| Comment présenter la situation et recueillir la saisie ? | `public/` pour le rendu, les interactions, le récit et le son | [Formulaires](enquete-statistique/public/forms.js), [indices](enquete-statistique/public/clues.js) et [récit](enquete-statistique/public/story.js) |
+| Comment présenter la situation et recueillir la saisie ? | `public/` pour le rendu, les interactions, le récit et le son | [Formulaires](commun/public/forms.js), [indices](enquete-statistique/public/clues.js) et [récit](enquete-statistique/public/story.js) |
 
 **Sens des dépendances.** Le moteur appelle l’activité et les règles du scénario. L’activité utilise les mathématiques, les types de réponse et, si nécessaire, un générateur à graine. Elle doit pouvoir s’exécuter sans importer le scénario, la base de données ou le navigateur. Le navigateur de l’élève reçoit une fiche publique et envoie ses réponses au serveur.
 
@@ -80,7 +80,7 @@ Dans `exercices/references.json`, associer à l’identifiant stable de l’acti
 
 ### 2. Construire une activité autonome
 
-Le [contrat d’activité](enquete-statistique/engine/activities/activity.js) de l’enquête permet de tester trois opérations sans créer de joueur.
+Le [contrat d’activité](commun/engine/activities/activity.js) de l’enquête permet de tester trois opérations sans créer de joueur.
 
 | Appel | Résultat et responsabilité |
 |---|---|
@@ -129,14 +129,14 @@ Pour une activité à données variables, voir [Générer des valeurs reproducti
 
 Choisir l’activité explicitement, puis lui passer la graine entière comme une chaîne de caractères. Une graine peut s’appeler `série-A` ou `scenario/1`. Sa dernière partie ne sélectionne aucun dossier. Pour reproduire un exercice, conserver ensemble l’identifiant de l’activité, la graine, les paramètres imposés et, si nécessaire, la quantité de données visibles. Dans le [registre de l’enquête](enquete-statistique/exercices/references.json), un même tirage de Dumont sert aux trois tailles d’échantillon.
 
-Les fonctions suivantes sont regroupées dans [engine/random.js](enquete-statistique/engine/random.js). Elles restent dans l’enquête jusqu’à leur réutilisation par un deuxième jeu.
+Les fonctions suivantes sont regroupées dans [engine/random.js](commun/engine/random.js). Elles font partie du [socle commun](commun/README.md).
 
 | Fonction | Usage |
 |---|---|
-| [`random(seed)`](enquete-statistique/engine/random/generator.js) | Crée une source locale `r`. Chaque appel `r()` donne un nombre entre 0 inclus et 1 exclu. Créer la source une fois par tirage, avant les tentatives. |
-| [`integerBetween(r, min, max)`](enquete-statistique/engine/random/sampling.js) | Tire un entier entre deux bornes incluses. La source fournit 32 bits par appel, soit au plus 2³² valeurs possibles. |
+| [`random(seed)`](commun/engine/random/generator.js) | Crée une source locale `r`. Chaque appel `r()` donne un nombre entre 0 inclus et 1 exclu. Créer la source une fois par tirage, avant les tentatives. |
+| [`integerBetween(r, min, max)`](commun/engine/random/sampling.js) | Tire un entier entre deux bornes incluses. La source fournit 32 bits par appel, soit au plus 2³² valeurs possibles. |
 | `pick(r, liste)` et `shuffled(r, liste)` | Choisir un élément dans une liste non vide ou mélanger une copie de la liste sans modifier l’original. |
-| [`drawUntil(draw, accept, options)`](enquete-statistique/engine/random/constraints.js) | Renvoie le premier candidat accepté. Après `maxAttempts` échecs (10 000 par défaut), lève une erreur avec le message choisi. |
+| [`drawUntil(draw, accept, options)`](commun/engine/random/constraints.js) | Renvoie le premier candidat accepté. Après `maxAttempts` échecs (10 000 par défaut), lève une erreur avec le message choisi. |
 
 **Exemple d’algèbre à exécuter depuis `game/`.** Pour proposer une équation avec une solution entière, tirer la solution puis construire le second membre. Seul le coefficient de l’inconnue doit être tiré à nouveau s’il vaut zéro.
 
@@ -188,10 +188,10 @@ Commencer par décrire les actions disponibles. Un bouton « Examiner la balance
 | Déclarer le lieu, son illustration, les entrées interactives, son ambiance et le chargement du décor | [Registre des lieux](enquete-statistique/public/game/places.js) |
 | Décrire les témoins, les objets, les répliques et les aides | [Indices](enquete-statistique/public/clues.js) et [pistes](enquete-statistique/public/hints.js) |
 | Préparer le décor, le cadrage et les objets propres au jeu | [Cour](enquete-statistique/public/game/scenes/yard.js), [personnages](enquete-statistique/public/game/objects/characters.js) et [véhicules](enquete-statistique/public/game/objects/trucks.js) |
-| Fournir les formes, les matériaux, la caméra et la boucle de rendu | [Primitives](enquete-statistique/public/engine/graphics/primitives.js), [caméra](enquete-statistique/public/engine/rendering/camera.js) et [rendu 3D](enquete-statistique/public/engine/rendering/renderer3d.js) |
-| Identifier une cible à la souris ou au toucher et offrir les mêmes choix au clavier | [Sélection 3D](enquete-statistique/public/engine/interactions/picking.js) et [liste 2D](enquete-statistique/public/engine/rendering/renderer2d.js) |
-| Interpréter la sélection et retrouver les découvertes lors d’une nouvelle visite | [Inspection](enquete-statistique/public/engine/interactions/inspection.js), [carnet](enquete-statistique/public/components/notebook.js) et [vue d’exploration](enquete-statistique/public/views/exploration.js) |
-| Jouer les effets et lire les dialogues | [Lecteur audio](enquete-statistique/public/engine/audio/player.js), [synthèse vocale](enquete-statistique/public/engine/audio/speech.js) et [sons de l’enquête](enquete-statistique/public/game/sounds.js) |
+| Fournir les formes, les matériaux, la caméra et la boucle de rendu | [Primitives](commun/public/engine/graphics/primitives.js), [caméra](commun/public/engine/rendering/camera.js) et [rendu 3D](commun/public/engine/rendering/renderer3d.js) |
+| Identifier une cible à la souris ou au toucher et offrir les mêmes choix au clavier | [Sélection 3D](commun/public/engine/interactions/picking.js) et [liste 2D](commun/public/engine/rendering/renderer2d.js) |
+| Interpréter la sélection et retrouver les découvertes lors d’une nouvelle visite | [Inspection](commun/public/engine/interactions/inspection.js), [carnet](commun/public/components/notebook.js) et [vue d’exploration](enquete-statistique/public/views/exploration.js) |
+| Jouer les effets et lire les dialogues | [Lecteur audio](commun/public/engine/audio/player.js), [synthèse vocale](enquete-statistique/public/engine/audio/speech.js) et [sons de l’enquête](enquete-statistique/public/game/sounds.js) |
 
 **Exemple de module de décor.** Dans un jeu qui reprend le contrat de l’enquête, une scène exporte un cadrage et une fonction de construction. Cet exemple représente un instrument de laboratoire par un boîtier et un plateau. Les deux pièces partagent la même cible.
 
@@ -215,7 +215,7 @@ export function build({ assemble, box, cyl, clock }) {
 2. **Enregistrer le lieu.** Ajouter son titre, son image, ses entrées, son ambiance et une fonction de chargement telle que `load: () => import("./scenes/laboratoire.js")`. Garder les imports de Three.js dans les modules chargés à la demande. L’enquête associe un lieu à chaque dossier et réserve le lieu 0 au bureau. Un autre jeu peut utiliser des clés de lieu indépendantes de la progression.
 3. **Limiter les données du décor.** La fonction facultative `view` prépare les seules valeurs nécessaires à l’affichage. La signature complète est `build(graphics, view, sound)`. Au [stand de mesure](enquete-statistique/public/game/scenes/shooting-range.js), la hauteur de la jauge dépend de la puissance publique de l’activité pour la taille achetée. Une formule ou une table pédagogique recopiée dans le décor risquerait de diverger du corrigé.
 4. **Prévoir le mode accessible.** Les deux rendus utilisent `describe(id)` pour le libellé et `inspect(id)` pour l’action. La 2D de l’enquête est une liste de boutons HTML utilisables au clavier. Une mécanique nécessitant une position, une distance ou un déplacement demandera une représentation accessible de cette information. La synthèse vocale et les sons restent facultatifs.
-5. **Fermer proprement.** Le [gestionnaire de scènes](enquete-statistique/public/engine/scenes/manager.js) ignore une importation terminée après fermeture ou changement de lieu. Le montage renvoie une fonction de nettoyage. Y rattacher les nouveaux écouteurs ou minuteries et enregistrer les ressources graphiques créées hors des primitives dans [les collections de la scène](enquete-statistique/public/engine/rendering/resources.js). Tester aussi une fermeture pendant le chargement.
+5. **Fermer proprement.** Le [gestionnaire de scènes](commun/public/engine/scenes/manager.js) ignore une importation terminée après fermeture ou changement de lieu. Le montage renvoie une fonction de nettoyage. Y rattacher les nouveaux écouteurs ou minuteries et enregistrer les ressources graphiques créées hors des primitives dans [les collections de la scène](commun/public/engine/rendering/resources.js). Tester aussi une fermeture pendant le chargement.
 
 #### Comparer le rendu avant et après une modification
 
@@ -252,16 +252,16 @@ Un élève peut commencer en classe et poursuivre sur un autre ordinateur. Le se
 
 ### Répartir les responsabilités
 
-L’enquête fournit deux répertoires de référence, [la plateforme serveur](enquete-statistique/engine/platform/) et [les composants du navigateur](enquete-statistique/public/platform/). Le prototype local utilise les mêmes modules par deux points d’entrée, [le moteur](exemples/kit.js) et [le serveur](exemples/serveur.js). Les modules restent physiquement dans l’enquête en attendant un deuxième jeu à livrer indépendamment.
+Le [socle commun](commun/README.md) fournit [la plateforme serveur](commun/engine/platform/) et [les composants du navigateur](commun/public/platform/). Un jeu les utilise par deux points d’entrée, [le moteur](commun/engine/index.js) et [le serveur](commun/engine/server.js). Il n’importe jamais les fichiers d’un autre jeu.
 
 | Fonction | Partie réutilisable | Décision du jeu |
 |---|---|---|
-| Séance | [Création, démarrage, clôture, journal et expiration](enquete-statistique/engine/platform/sessions.js) | Première activité ouverte, étapes et conditions de fin |
-| Participant | [Identifiant stable, pseudonyme et jetons de poste](enquete-statistique/engine/platform/players.js) | Initialisation des tirages et de la progression à la première inscription |
-| Accès | [Code individuel](enquete-statistique/engine/platform/recovery.js) et [accès enseignant](enquete-statistique/engine/teacher.js) | Éléments à exposer dans chaque vue autorisée |
-| Sauvegarde | [Contrôle de révision](enquete-statistique/engine/platform/service.js), [SQLite](enquete-statistique/engine/platform/sqlite.js) et [brouillons](enquete-statistique/engine/platform/progress.js) | Champs autorisés, données devenues obsolètes et décisions définitives |
-| Résultats | [Cumul et classement](enquete-statistique/engine/platform/scores.js), [temps](enquete-statistique/engine/platform/timing.js) | Récompenses, pénalités, critères de départage et fin du parcours |
-| Enseignant | [Interventions](enquete-statistique/engine/platform/administration.js), [tableau de bord](enquete-statistique/public/platform/dashboard.js) et [CSV](enquete-statistique/public/platform/export.js) | Colonnes, contrôles spécifiques, détails des corrections et bilan |
+| Séance | [Création, démarrage, clôture, journal et expiration](commun/engine/platform/sessions.js) | Première activité ouverte, étapes et conditions de fin |
+| Participant | [Identifiant stable, pseudonyme et jetons de poste](commun/engine/platform/players.js) | Initialisation des tirages et de la progression à la première inscription |
+| Accès | [Code individuel](commun/engine/platform/recovery.js) et [accès enseignant](commun/engine/teacher.js) | Éléments à exposer dans chaque vue autorisée |
+| Sauvegarde | [Contrôle de révision](commun/engine/platform/service.js), [SQLite](commun/engine/platform/sqlite.js) et [brouillons](commun/engine/platform/progress.js) | Champs autorisés, données devenues obsolètes et décisions définitives |
+| Résultats | [Cumul et classement](commun/engine/platform/scores.js), [temps](commun/engine/platform/timing.js) | Récompenses, pénalités, critères de départage et fin du parcours |
+| Enseignant | [Interventions](commun/engine/platform/administration.js), [tableau de bord](commun/public/platform/dashboard.js) et [CSV](commun/public/platform/export.js) | Colonnes, contrôles spécifiques, détails des corrections et bilan |
 
 Dans l’enquête, [la composition du jeu](enquete-statistique/engine/game.js) relie [les commandes du joueur](enquete-statistique/engine/scenario/player.js), [les décisions de l’enseignant](enquete-statistique/engine/scenario/teacher.js), [le calcul des résultats](enquete-statistique/engine/scenario/results.js) et [les vues par rôle](enquete-statistique/engine/scenario/view.js). Côté navigateur, [les contrôleurs](enquete-statistique/public/controllers/) séparent la connexion, les commandes et la synchronisation. Les écrans restent dans [les vues](enquete-statistique/public/views/).
 
@@ -295,9 +295,9 @@ Le [test de plateforme](enquete-statistique/tests/platform.test.js) fait tourner
 ### Prévoir le retour du joueur
 
 1. **Distinguer les accès.** Le code de séance invite la classe. L’identifiant du joueur relie ses résultats et ses tirages. Un jeton autorise un poste. Le code personnel délivre un nouveau jeton pour la même partie. Garder les droits enseignants séparés. Un pseudonyme et un délai d’absence ne prouvent jamais l’identité.
-2. **Proposer deux parcours.** Sur un appareil personnel, [la bibliothèque](enquete-statistique/public/platform/library.js) retrouve les accès enregistrés. Sur un poste partagé, limiter la mémoire à l’onglet, proposer de conserver le code et permettre la déconnexion. Dans le catalogue statique, le lien `/<prefixe>/#parties` ouvre [Mes parties](enquete-statistique/public/platform/parties.js) dans le jeu concerné. Le catalogue ne lit aucun jeton.
+2. **Proposer deux parcours.** Sur un appareil personnel, [la bibliothèque](commun/public/platform/library.js) retrouve les accès enregistrés. Sur un poste partagé, limiter la mémoire à l’onglet, proposer de conserver le code et permettre la déconnexion. Dans le catalogue statique, le lien `/<prefixe>/#parties` ouvre [Mes parties](commun/public/platform/parties.js) dans le jeu concerné. Le catalogue ne lit aucun jeton.
 3. **Protéger le code.** Le transmettre à la demande, hors projection et en HTTPS. Générer le QR localement. Le fragment de reprise est retiré de l’adresse et la validation reste explicite. Exclure les secrets des journaux, exports, classements et paramètres de requête. Limiter les essais. Prévoir le renouvellement et la révocation des anciens postes. Sans poste autorisé ni code, une partie solo est irrécupérable.
-4. **Distinguer les données.** Conserver côté serveur les tirages, achats, réponses, tentatives et points. Garder son et préférences graphiques sur le poste. [Synchroniser](enquete-statistique/public/platform/progress.js) les saisies intermédiaires et les identifiants des découvertes. Fusionner les découvertes. Versionner les brouillons pour empêcher une écriture tardive de remplacer un calcul récent. Invalider les champs rendus faux par un achat ou une validation. Un brouillon ne rapporte jamais de points.
+4. **Distinguer les données.** Conserver côté serveur les tirages, achats, réponses, tentatives et points. Garder son et préférences graphiques sur le poste. [Synchroniser](commun/public/platform/progress.js) les saisies intermédiaires et les identifiants des découvertes. Fusionner les découvertes. Versionner les brouillons pour empêcher une écriture tardive de remplacer un calcul récent. Invalider les champs rendus faux par un achat ou une validation. Un brouillon ne rapporte jamais de points.
 5. **Choisir le chronomètre.** Le mode `session` mesure la durée depuis le départ du participant. Le mode `active` estime le temps passé dans un onglet visible grâce à des signaux datés par le serveur. Il convient à l’entraînement individuel. Le mode `none` supprime le départage au temps. Figer la règle au démarrage. Conserver la politique historique pour les anciennes sauvegardes.
 6. **Fixer les durées de conservation.** Dans l’enquête, une partie solo expire 30 jours après la dernière écriture. Une classe ouverte attend la clôture de l’enseignant, puis les résultats restent lisibles 30 jours. L’oubli sur un poste retire l’accès local et conserve le dossier serveur jusqu’à son expiration.
 

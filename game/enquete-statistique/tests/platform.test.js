@@ -1,15 +1,15 @@
 import { investigationSteps } from "../public/game/progress.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createSession } from "../engine/platform/sessions.js";
-import { addPlayer, join } from "../engine/platform/players.js";
-import { administer } from "../engine/platform/administration.js";
-import { totalScore, rank } from "../engine/platform/scores.js";
-import { rankingTable } from "../public/platform/dashboard.js";
-import { sessionRows } from "../public/platform/export.js";
-import { syncProgress } from "../public/platform/progress.js";
+import { createSession } from "../../commun/engine/platform/sessions.js";
+import { addPlayer, join } from "../../commun/engine/platform/players.js";
+import { administer } from "../../commun/engine/platform/administration.js";
+import { totalScore, rank } from "../../commun/engine/platform/scores.js";
+import { rankingTable } from "../../commun/public/platform/dashboard.js";
+import { sessionRows } from "../../commun/public/platform/export.js";
+import { syncProgress } from "../../commun/public/platform/progress.js";
 import { play } from "../engine/game.js";
-import { openStore } from "../engine/platform/sqlite.js";
+import { openStore } from "../../commun/engine/platform/sqlite.js";
 import { execute } from "../engine/service.js";
 
 test("Un parcours sans dossiers, grades ni QCM utilise les mêmes séances et outils enseignants", () => {

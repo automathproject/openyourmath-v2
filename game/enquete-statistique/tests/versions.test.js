@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { play } from "../engine/game.js";
 import { execute } from "../engine/service.js";
-import { openStore } from "../engine/platform/sqlite.js";
+import { openStore } from "../../commun/engine/platform/sqlite.js";
 const version = {
   gameId: "enquete-statistique",
   schemaVersion: 1,
@@ -76,7 +76,7 @@ test("Refuser une sauvegarde étrangère, incomplète ou future avant tout accè
   }
 });
 test("Un identifiant d’étape textuel conserve sa version sans modifier les clés historiques", async () => {
-  const { setDraft, collect } = await import("../engine/platform/progress.js");
+  const { setDraft, collect } = await import("../../commun/engine/platform/progress.js");
   const p = {};
   setDraft(p, 1, { x: "2" });
   setDraft(p, "equation-01", { x: "3" });

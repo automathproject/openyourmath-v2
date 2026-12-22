@@ -1,4 +1,4 @@
-import { fr, val } from "./forms.js";
+import { fr, val } from "./kit/forms.js";
 
 export function sample(c, data, button) {
   // Paramètres publics du dossier, fournis par le serveur (engine/activities/batch.js).

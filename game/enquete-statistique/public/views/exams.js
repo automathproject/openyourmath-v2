@@ -1,5 +1,5 @@
-import { b, submit } from "../components/controls.js";
-import { esc } from "../forms.js";
+import { b, submit } from "../kit/components/controls.js";
+import { esc } from "../kit/forms.js";
 import { title } from "../story.js";
 import { places, loadPlace } from "../game/places.js";
 import * as audio from "../ambience.js";
