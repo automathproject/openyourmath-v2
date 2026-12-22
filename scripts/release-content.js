@@ -39,10 +39,14 @@ function run(command, args) {
   if (result.status !== 0) throw new Error(`Commande échouée : ${command} ${args.join(' ')}`);
 }
 
+// Les jeux (game/) sont exclus de l'image par .dockerignore et livrés à part :
+// un travail en cours dans ce dossier ne bloque pas une release du site.
+export const RELEASE_STATUS_ARGS = ['status', '--porcelain', '--untracked-files=all', '--', '.', ':!game'];
+
 function assertReleasePreconditions() {
-  const changes = capture('git', ['status', '--porcelain', '--untracked-files=all']);
+  const changes = capture('git', RELEASE_STATUS_ARGS);
   if (changes) {
-    throw new Error('Le dépôt doit être propre avant une release. Committer ou remiser les modifications en cours.');
+    throw new Error('Le dépôt doit être propre (hors game/) avant une release. Committer ou remiser les modifications en cours.');
   }
 
   const branch = capture('git', ['branch', '--show-current']);

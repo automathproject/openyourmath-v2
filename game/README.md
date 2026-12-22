@@ -362,8 +362,8 @@ git pull --ff-only origin main
 git rev-parse HEAD
 ```
 
-4. Comparer la révision aux deux dépôts distants. Le pull actualise les sources. Les conteneurs utilisent les images testées, transférées séparément. Vérifier que les fichiers Compose et les scripts de livraison installés correspondent au commit. [Sauvegarder la base](enquete-statistique/README.md#sauvegarde-et-retour-arrière) et comparer les parties avec les deux moteurs en lecture seule.
-5. Pour un changement d’adresse, préparer et valider le routage avant la bascule. Un fichier monté individuellement peut rester attaché à l’ancienne copie après un pull. Comparer le contenu dans le conteneur et sur le VPS. Pour recharger le fichier du dépôt, utiliser l’entrée standard depuis la racine du dépôt sur le VPS, après vérification des autres domaines.
+4. Comparer la révision aux deux dépôts distants. Le pull actualise les sources. Les conteneurs utilisent les images testées, transférées séparément. Vérifier que les fichiers Compose et les scripts de livraison installés correspondent au commit. Vérifier en lecture seule dans la base du jeu (`players[].seen`) qu’aucune séance de classe n’est active ; sinon, reporter la mise en service. [Sauvegarder la base](enquete-statistique/README.md#sauvegarde-et-retour-arrière) et comparer les parties avec les deux moteurs en lecture seule.
+5. Pour un changement d’adresse, préparer et valider le routage avant la bascule. Un fichier monté individuellement peut rester attaché à l’ancienne copie après un pull. Lancer `./scripts/check-caddy.sh` sur le VPS, qui compare le Caddyfile du dépôt à la configuration active sans rien modifier. Pour recharger le fichier du dépôt, utiliser l’entrée standard depuis la racine du dépôt sur le VPS, après vérification des autres domaines.
 
 ```sh
 docker exec -i openyourmath-v2-caddy-1 caddy validate --config - --adapter caddyfile < Caddyfile

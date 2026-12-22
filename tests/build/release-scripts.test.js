@@ -1,9 +1,13 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { parseUuidArgs } from '../../scripts/build-tikz.js';
 import { prepareUuidArgs, sourceNeedsTikz } from '../../scripts/prepare-exercise.js';
 import { addedExercisePaths } from '../../scripts/prepare-new-exercises.js';
-import { isReleaseVersion } from '../../scripts/release-content.js';
+import { isReleaseVersion, RELEASE_STATUS_ARGS } from '../../scripts/release-content.js';
 
 describe('prepare-exercise', () => {
   it('detects TikZ while ignoring commented code', () => {
@@ -57,5 +61,21 @@ describe('release-content', () => {
     expect(isReleaseVersion('2.4.3-rc.1')).toBe(true);
     expect(isReleaseVersion('v2.4.3')).toBe(false);
     expect(isReleaseVersion('2.4')).toBe(false);
+  });
+
+  it('ignores work in progress in game/ only, which stays out of the image', () => {
+    const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'release-status-'));
+    const status = () => execFileSync('git', RELEASE_STATUS_ARGS, { cwd: repo, encoding: 'utf8' }).trim();
+    try {
+      execFileSync('git', ['init', '-q'], { cwd: repo });
+      fs.mkdirSync(path.join(repo, 'game'));
+      fs.writeFileSync(path.join(repo, 'game', 'brouillon.js'), '');
+      expect(status()).toBe('');
+      fs.writeFileSync(path.join(repo, 'autre.js'), '');
+      expect(status()).toBe('?? autre.js');
+    } finally {
+      fs.rmSync(repo, { recursive: true, force: true });
+    }
+    expect(fs.readFileSync('.dockerignore', 'utf8')).toMatch(/^\/game\/$/m);
   });
 });

@@ -36,5 +36,8 @@ echo "Déploiement de ghcr.io/automathproject/openyourmath:$VERSION"
 docker compose pull app
 docker compose up -d app --force-recreate
 docker compose ps app
+# Avertit seulement : le Caddyfile est partagé avec les jeux, son rechargement
+# reste une décision manuelle.
+sh ./scripts/check-caddy.sh || true
 echo "\nVérification conseillée :"
 echo "  curl --fail --silent --show-error https://openyourmath.org/api/health"

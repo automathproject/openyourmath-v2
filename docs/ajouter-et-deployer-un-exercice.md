@@ -187,7 +187,8 @@ pnpm release:content:check  # vérifie les préconditions sans publier
 pnpm release:content
 ```
 
-Cette commande exige un dépôt propre sur `main`, exécute les tests de build,
+Cette commande exige un dépôt propre sur `main` (hors `game/`, qui n'entre pas
+dans l'image), exécute les tests de build,
 reconstruit le cache et la base de façon incrémentale, vérifie que toutes les
 images référencées sont bien présentes dans les artefacts Docker, puis construit et pousse
 `ghcr.io/automathproject/openyourmath:<version>`. Elle affiche ensuite les
@@ -212,6 +213,18 @@ requiert ni Node ni pnpm sur le serveur. Comme la valeur est persistée dans `.e
 ultérieurement reste cohérent, sans dépendre d'un `export` de shell éphémère.
 
 Le healthcheck interne du conteneur vérifie également `/api/health`.
+
+Le script termine en comparant le `Caddyfile` à la configuration active de Caddy
+(`./scripts/check-caddy.sh`, utilisable seul). Il ne recharge rien : en cas
+d'écart, il affiche les commandes à lancer.
+
+### Et les jeux ?
+
+Les jeux de `game/` (jeu.openyourmath.org) ont leurs propres images, versions et
+sauvegardes. Ni `pnpm release:content` ni `deploy-server.sh` ne les livrent :
+suivre [la procédure des jeux](../game/README.md#publier-une-mise-à-jour-des-jeux).
+Les deux livraisons partagent seulement la branche `main`, le `git pull` sur le
+serveur et le `Caddyfile`.
 
 ### Retour arrière
 
