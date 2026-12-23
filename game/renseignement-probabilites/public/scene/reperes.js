@@ -2,13 +2,15 @@
 // les lois du jeu : barrière libre quatre fois sur dix, balises exponentielles,
 // direction du faisceau uniforme. Ils illustrent l’énoncé et ne donnent aucune réponse.
 import * as T from "../kit/three.module.min.js";
-import { CLASSES, classes, segment } from "../essais.js";
+import { CLASSES, classes, colonnesBarrage, etapeCumul, proportions, segment } from "../essais.js";
 
 // Échelles au sol, partagées avec la lecture des gestes : 1 km de route, 1 km de zone.
 export const KM_ROUTE = 1.7, KM_ZONE = 1.9, CENTRE = 0.7;
 
 const rouge = 0xe0573f;
 const or = 0xffca61, bleu = 0x6fb7ff, vert = 0x7fd6a4;
+// Deux bleus alternés : les couches d’une pile restent distinctes.
+const teinte = (k) => (k ? (k % 2 ? bleu : 0x4a8fd6) : or);
 const expo = (m) => -m * Math.log(1 - Math.random());
 
 // Étiquette posée sur le sol, face à la caméra ; h : hauteur des lettres.
@@ -73,9 +75,137 @@ export function reperes(g, reduce) {
           b.position.y = 0.08 + h / 2;
         });
       },
+      barres,
+    };
+  };
+  // Colonnes qui se superposent : la pile déjà formée glisse d’une tranche vers la droite,
+  // la colonne suivante se soulève pour la laisser passer, puis se pose dessus. Chaque pile
+  // garde ses couches visibles, et la courbe des proportions avance avec elle. La colonne
+  // des attentes nulles part la première : sa place vide montre la courbe à 0, puis le saut.
+  // debut, l : abscisse de l’instant 0 et largeur d’une tranche de pas minutes.
+  const cumulable = (h, xs, z, debut, l, pas, nulle) => {
+    const H = 2.3, N = 100, fin = etapeCumul(xs.length).debut;
+    const couches = new T.InstancedMesh(geo(T.BoxGeometry, l - 0.06, 1, 0.1), new T.MeshBasicMaterial(), (xs.length * (xs.length - 1)) / 2);
+    couches.position.z = z;
+    couches.frustumCulled = false;
+    g.liberer(couches.material);
+    g.liberer(couches);
+    h.groupe.add(couches);
+    // Rangée k : les colonnes 0 à k − 1, sous la colonne k.
+    const rangees = xs.flatMap((_, k) => Array.from({ length: k }, (_, j) => [k, j]));
+    rangees.forEach(([, j], i) => couches.setColorAt(i, new T.Color(teinte(j))));
+    const haut = mesh(geo(T.BoxGeometry, 1, 0.03, 0.03), glow(0xf7f6ef, 0.6), 0, H + 0.08, z, h.groupe);
+    const gauche = xs[0] - l / 2, droite = xs.at(-1) + l / 2;
+    haut.scale.x = droite - gauche;
+    haut.position.x = (gauche + droite) / 2;
+    const un = plaque(h.groupe, "1", gauche - 0.25, z, 0.3);
+    un.position.y = H + 0.08;
+    un.rotation.x = 0;
+    // Ruban : deux sommets par point, face à la caméra.
+    const bouts = Array.from({ length: N + 1 }, (_, k) => debut + ((xs.length - 2) * l * k) / N);
+    const forme = new T.BufferGeometry(), points = new Float32Array(6 * (N + 1)), faces = [];
+    for (let k = 0; k < N; k++) faces.push(2 * k, 2 * k + 2, 2 * k + 1, 2 * k + 1, 2 * k + 2, 2 * k + 3);
+    forme.setAttribute("position", new T.BufferAttribute(points, 3));
+    forme.setIndex(faces);
+    g.liberer(forme);
+    const trait = new T.MeshBasicMaterial({ color: 0xfff6dc, side: T.DoubleSide });
+    g.liberer(trait);
+    const courbe = mesh(forme, trait, 0, 0, z + 0.1, h.groupe);
+    courbe.frustumCulled = false;
+    // Le saut en 0 : la courbe à hauteur 0, rond vide, pointillé, rond plein.
+    const saut = g.group(0, 0, z + 0.1, h.groupe), creme = glow(0xfff6dc);
+    mesh(geo(T.BoxGeometry, debut - gauche - 0.07, 0.07, 0.02), creme, (gauche + debut - 0.07) / 2, 0.08, 0, saut);
+    mesh(geo(T.TorusGeometry, 0.075, 0.022, 8, 20), creme, debut, 0.08, 0, saut);
+    const plein = mesh(geo(T.SphereGeometry, 0.1, 14, 10), creme, debut, 0, 0, saut);
+    const tirets = Array.from({ length: 7 }, () => mesh(geo(T.BoxGeometry, 0.035, 0.055, 0.02), creme, debut, 0, 0, saut));
+    let f0 = 0;
+    const entre = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+    const m = new T.Matrix4();
+    let n = xs.map(() => 0), p = 0, but = 0, avant;
+    function dessiner() {
+      const max = Math.max(8, ...n), total = n.reduce((s, x) => s + x, 0) || 1, echelle = entre(p, 0, 0.6);
+      const cote = H * ((1 - echelle) / max + echelle / total);
+      const sommes = [0];
+      n.forEach((x) => sommes.push(sommes.at(-1) + x));
+      // Avancement de la colonne k : elle se soulève, la pile glisse, elle se pose.
+      const u = xs.map((_, k) => { const e = etapeCumul(k); return k ? (p - e.debut) / e.duree : 1; });
+      h.barres.forEach((b, k) => {
+        const haute = Math.max(0.02, cote * n[k]), base = cote * sommes[k];
+        const leve = k ? entre(u[k], 0, 0.3) * (base + 0.22) - entre(u[k], 0.75, 1) * 0.22 : 0;
+        b.scale.y = haute;
+        b.position.y = 0.08 + leve + haute / 2;
+        b.scale.z = 1 - 0.75 * echelle;
+      });
+      rangees.forEach(([k, j], i) => {
+        const haute = u[k] > 0 ? Math.max(0.001, cote * n[j]) : 0;
+        const x = xs[k - 1] + (xs[k] - xs[k - 1]) * entre(u[k], 0.25, 0.75);
+        m.makeScale(haute ? 1 : 0, haute, haute ? 1 : 0).setPosition(x, 0.08 + cote * sommes[j] + haute / 2, 0);
+        couches.setMatrixAt(i, m);
+      });
+      h.barres[0].visible = !(u[1] > 0);
+      nulle.visible = p < 0.6;
+      couches.instanceMatrix.needsUpdate = true;
+      couches.visible = p > 0;
+      haut.visible = un.visible = p > 0.6;
+      // La courbe s’allonge jusqu’au bord de la dernière colonne posée.
+      const posees = u.filter((x) => x >= 1).length, bord = debut + (posees - 1) * l;
+      saut.visible = u[1] > 0.6;
+      plein.position.y = 0.08 + H * f0;
+      tirets.forEach((o, i) => (o.position.y = 0.08 + (H * f0 * (i + 1)) / (tirets.length + 1)));
+      forme.setDrawRange(0, 6 * Math.max(0, Math.min(N, bouts.filter((x) => x <= bord + 0.01).length - 1)));
+      courbe.visible = posees > 1;
+    }
+    clock.push((t) => {
+      const dt = Math.min(0.1, t - (avant ?? t));
+      avant = t;
+      if (p === but) return;
+      p = reduce ? but : but > p ? Math.min(but, p + dt) : Math.max(but, p - 6 * dt);
+      dessiner();
+    });
+    return (valeurs, colonnes, cumul) => {
+      n = colonnes;
+      but = cumul && valeurs.length ? fin : 0;
+      if (reduce) p = but;
+      proportions(valeurs, bouts.map((x) => Math.max(0, ((x - debut) / l) * pas))).forEach((part, k) => {
+        const y = 0.08 + H * part;
+        points.set([bouts[k], y - 0.035, 0, bouts[k], y + 0.035, 0], 6 * k);
+      });
+      f0 = proportions(valeurs, [0])[0];
+      forme.attributes.position.needsUpdate = true;
+      dessiner();
     };
   };
   const plaque = plaques(g);
+  // Étiquette tournée vers la caméra, au texte changeant ; l, h : sa taille dans la scène.
+  const etiquette = (p, l, h) => {
+    const toile = document.createElement("canvas"), H = 96;
+    toile.width = Math.round((H * l) / h);
+    toile.height = H;
+    const image = new T.CanvasTexture(toile);
+    image.colorSpace = T.SRGBColorSpace;
+    const face = new T.SpriteMaterial({ map: image, depthTest: false, fog: false });
+    g.liberer(image);
+    g.liberer(face);
+    const s = new T.Sprite(face);
+    s.scale.set(l, h, 1);
+    s.renderOrder = 6;
+    p.add(s);
+    let lu;
+    s.userData.ecrire = (texte) => {
+      if (texte === lu) return;
+      lu = texte;
+      const c = toile.getContext("2d");
+      c.fillStyle = "#0b1a33";
+      c.fillRect(0, 0, toile.width, H);
+      c.font = "700 62px Barlow, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillStyle = "#ffca61";
+      c.fillText(texte, toile.width / 2, H / 2 + 4, toile.width - 24);
+      image.needsUpdate = true;
+    };
+    return s;
+  };
   // Des points tirés au hasard dans un cadre, un à la fois.
   const tirs = (p, n, tirer, couleur) => {
     const points = Array.from({ length: n }, () => lampe(p, 0, 0.09, 0, couleur, 0.06));
@@ -145,9 +275,9 @@ export function reperes(g, reduce) {
       const { pas, n } = CLASSES.barrage;
       const debut = 0.85, l = 0.4;
       const xs = [0.2, ...Array.from({ length: n + 1 }, (_, k) => debut + (k + 0.5) * l)];
-      const h = colonnes(p, xs, -1.2, l - 0.06, (k) => (k ? bleu : or));
-      plaque(h.groupe, "nulle", 0.2, -0.75, 0.75);
-      for (const v of [10, 20, 30, 40, 50]) plaque(h.groupe, v + "", debut + (v / pas) * l, -0.75, 0.46);
+      const h = colonnes(p, xs, -1.2, l - 0.06, teinte);
+      const poser = cumulable(h, xs, -1.2, debut, l, pas, plaque(h.groupe, "nulle", 0.2, -0.75, 0.75));
+      for (const v of [0, 10, 20, 30, 40, 50]) plaque(h.groupe, v + "", debut + (v / pas) * l, v ? -0.75 : -0.12, v ? 0.46 : 0.3);
       plaque(h.groupe, "attente (min)", 2.9, 0.05, 1.9);
       return {
         ouvrir: (oui) => (but = oui ? 1.25 : 0),
@@ -161,8 +291,7 @@ export function reperes(g, reduce) {
           const v = e?.attendu ? e.valeurs.slice(0, e.valeurs.length - e.attendu) : (e?.valeurs ?? []);
           h.groupe.visible = v.length > 0;
           if (!e) return;
-          const { c, dela } = classes(v.filter((t) => t > 0), pas, n);
-          h.poser([v.filter((t) => t === 0).length, ...c, dela]);
+          poser(v, colonnesBarrage(v), e.cumul);
         },
       };
     },
@@ -224,7 +353,12 @@ export function reperes(g, reduce) {
       for (const [x, z] of [[-k, o - k], [k, o - k], [k, o + k], [-k, o + k]]) placer("piquet", carre, x, 0, z);
       carre.visible = false;
       const mur = mesh(geo(T.BoxGeometry, 1, 1, 0.09), glow(or, 0.8), 0, 0, 0, p);
-      mur.visible = false;
+      // Les deux bouts du mur, et le sens des deux axes.
+      const mots = g.group(0, 0, 0, p);
+      const bouts = [0, 1].map(() => etiquette(mots, 0.66, 0.34));
+      plaque(mots, "X, est", k + 0.5, o - 0.4, 0.95);
+      plaque(mots, "Y, nord", 0, o - k - 0.4, 1.2);
+      mur.visible = mots.visible = false;
       let ou = "demi";
       tirs(repos, 26, () => {
         if (ou === "carre") return [k * (2 * Math.random() - 1), o + k * (2 * Math.random() - 1)];
@@ -239,18 +373,26 @@ export function reperes(g, reduce) {
           demi.visible = zone === "demi";
           carre.visible = zone === "carre";
           engin.visible = !e;
-          mur.visible = !!e;
+          mur.visible = mots.visible = !!e;
           if (zone !== ou) {
             ou = zone;
             repos.userData.retirer();
           }
           if (!e) return;
           // Mur dressé sur la coupe : sa longueur fois sa hauteur ne change pas.
-          const [a, b] = segment(e), l = b - a, m = ((a + b) / 2) * k, h = 1.5 / l;
+          const [a, b] = segment(e), l = b - a, m = ((a + b) / 2) * k, h = 1.15 / l;
           mur.scale.set(l * k, h, 1);
           mur.rotation.y = e.fixe === "x" ? Math.PI / 2 : 0;
           if (e.fixe === "x") mur.position.set(e.coupe * k, 0.1 + h / 2, o - m);
           else mur.position.set(m, 0.1 + h / 2, o - e.coupe * k);
+          const fr = (v) => v.toLocaleString("fr-FR", { maximumFractionDigits: 2 }).replace("-", "−");
+          bouts.forEach((s, i) => {
+            const v = i ? b : a;
+            s.visible = !!e.bouts;
+            s.userData.ecrire(fr(v));
+            if (e.fixe === "x") s.position.set(e.coupe * k, 0.4, o - v * k * 0.94);
+            else s.position.set(v * k * 0.94, 0.4, o - e.coupe * k);
+          });
         },
       };
     },

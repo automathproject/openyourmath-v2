@@ -4,6 +4,21 @@ import { fr } from "./kit/forms.js";
 
 const part = (k, n, d = 0) => fr((100 * k) / n, d) + " %";
 const milliers = (n) => n.toLocaleString("fr-FR");
+// Les histogrammes qui se regardent de face : leur bouton, la formule écrite sur la scène
+// et ce qu’il faut y lire. Même ordre que dans la scène.
+export const lois = {
+  balises: [
+    { nom: "Densité", formule: "$f_U(t)=\\dfrac16\\,e^{-t/6}$", texte: "En blanc, la densité de la première alerte $U$, exponentielle de moyenne $6$ minutes. En pointillé, la part due à A : $\\dfrac{1}{10}\\,e^{-t/6}$, soit $60$ % de la hauteur à tout instant. Savoir quand l’alerte arrive n’apprend donc pas quelle balise l’a donnée." },
+  ],
+  barrage: [
+    { nom: "Densité", formule: "$0{,}06\\,e^{-t/10}$ pour $t>0$", texte: "La courbe décrit les attentes strictement positives : $0{,}6\\times\\dfrac{1}{10}\\,e^{-t/10}$. L’aire sous la courbe vaut $0{,}6$, et non $1$. Il manque $0{,}4$, la probabilité de l’attente nulle : la tige jaune, dont la hauteur n’est pas une densité. En rouge, les attentes au-delà de votre marge." },
+  ],
+  cible: [
+    { nom: "$X$", formule: "$f_X(x)=\\dfrac{2}{\\pi}\\sqrt{1-x^2}$", texte: "La courbe blanche est la densité de $X$, celle que l’on obtient par le calcul. Les colonnes viennent des cibles simulées : elles suivent la courbe, aux écarts du hasard près. Leur aire totale vaut $1$, comme l’aire sous la courbe." },
+    { nom: "$Y$", formule: "$f_Y(y)=\\dfrac{4}{\\pi}\\sqrt{1-y^2}$", texte: "La courbe blanche est la densité de $Y$. Elle est la plus haute près de la route, en $y=0$, là où le demi-disque est le plus large. L’aire des colonnes et l’aire sous la courbe valent $1$." },
+    { nom: "$Y$ si $X\\approx 0{,}8$", formule: "$\\dfrac{1}{0{,}6}$ sur $[0\\,;0{,}6]$", texte: "En blanc, la densité de $Y$ si $X=0{,}8$ : $Y$ est alors uniforme sur $[0\\,;0{,}6]$. En pointillé, sa densité quand on ne sait rien de $X$. Les deux diffèrent : $X$ et $Y$ sont dépendantes. Les colonnes gardent les cibles où $X$ est entre 0,7 et 0,9 : quelques-unes dépassent donc 0,6." },
+  ],
+};
 export const terrain = {
   balises: (b) =>
     `${b.nuits.length} nuits simulées. Chaque nuit compte à l’instant de la première alerte : en jaune si elle vient de A, en bleu si elle vient de B. La part de jaune reste proche de 60 % dans les premières colonnes, puis varie quand il reste peu de nuits. L’heure de l’alerte ne dit pas quelle balise l’a donnée.`,

@@ -38,6 +38,19 @@ await parcours("Essayer sur place · clic, glissement, clavier, 2D, résumés r�
   assert.doesNotMatch(await etatDe(), /moyenne|95 %/);
   await pause(d, 700);
   await controle(d, "3d-6-essai-barrage");
+  // Les colonnes s’empilent une à une ; aucun convoi n’est ajouté.
+  await d.getByRole("button", { name: "Cumuler les colonnes" }).click();
+  for (const k of [1, 2, 3, 4, 5, 6]) {
+    await pause(d, 450);
+    await controle(d, "3d-6-cumul-" + k);
+  }
+  await pause(d, 9000);
+  await controle(d, "3d-6-cumul");
+  assert.match(await etatDe(), /^201 convois/);
+  assert.match(await d.innerText("#essais .legende"), /au plus t minutes/);
+  await d.getByRole("button", { name: "Séparer les colonnes" }).click();
+  await pause(d, 1500);
+  await controle(d, "3d-6-separe");
   await d.click(".retour-salle");
   await d.locator("#essais").waitFor({ state: "hidden" });
   await d.click("[data-mission=faisceau]");
@@ -60,6 +73,7 @@ await parcours("Essayer sur place · clic, glissement, clavier, 2D, résumés r�
   await d.click("#reperes [data-volet=essais]");
   await pause(d, 2200);
   assert.equal(await d.getByRole("button", { name: "Passer au demi-disque" }).count(), 0);
+  assert.match(await d.innerText("#essais .guide"), /toutes les valeurs de Y encore possibles/);
   await d.locator("#essais input").focus();
   for (let k = 0; k < 8; k++) await d.keyboard.press("ArrowRight");
   assert.match(await etatDe(), /X est fixée à 0,4 km/);
@@ -106,5 +120,10 @@ await parcours("Essayer sur place · clic, glissement, clavier, 2D, résumés r�
     await b.click("#reperes [data-volet=essais]");
     if (m !== "cible") await b.getByRole("button", { name: / 200$/ }).click();
     await controle(b, "3d-11-2d-" + m);
+    if (m === "barrage") {
+      await b.getByRole("button", { name: "Cumuler les colonnes" }).click();
+      await b.waitForSelector("#essais svg .empile", { state: "attached" });
+      await controle(b, "3d-11-2d-cumul");
+    }
   }
 }, { relief: true });

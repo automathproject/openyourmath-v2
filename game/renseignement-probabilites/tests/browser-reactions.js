@@ -63,6 +63,59 @@ await parcours("Réactions des lieux · bilan, énoncé replié, rejouer, essai 
   await a.click(".retour-salle");
   assert.equal(await reaction(a), null);
 
+  // Une scène 3D à la fois : le rendu logiciel est lent.
+  await a.close();
+  // Les balises n’ont rien à manipuler : leur histogramme se clique pourtant.
+  const d = await page({ width: 1182, height: 890 });
+  await jouer(d, missions.slice(0, 2));
+  for (const id of ["balises", "barrage"]) {
+    await d.click(`[data-mission=${id}]`);
+    await d.click("#reperes [data-aller=bilan]");
+    await d.waitForTimeout(2300);
+    const { width, height } = await d.locator("#scene canvas").boundingBox(), ouverte = () => d.locator("#scene").getAttribute("data-loi");
+    // On descend au milieu de l’image jusqu’à toucher une colonne.
+    for (let y = 0.4; y < 0.85 && (await ouverte()) === null; y += 0.06) await d.locator("#scene canvas").click({ position: { x: width * 0.45, y: height * y } });
+    assert.equal(await ouverte(), "0", id);
+    assert.match(await d.innerText("#terrain p"), id === "balises" ? /pointillé/ : /tige jaune/);
+    await d.waitForTimeout(2000);
+    await controle(d, "loi-" + id);
+    await d.click(".retour-salle");
+  }
+
+  await d.close();
+
+  // La cible : ses histogrammes se regardent de face, au clic, au bouton, et Échap en revient.
+  const c = await page({ width: 1182, height: 890 });
+  await jouer(c, missions.slice(3, 4));
+  await c.click("[data-mission=cible]");
+  await c.click("#reperes [data-aller=bilan]");
+  const loi = () => c.locator("#scene").getAttribute("data-loi"), scene = c.locator("#scene canvas");
+  assert.equal(await c.locator("#scene .bandeau").count(), 0);
+  await c.waitForTimeout(2500);
+  // Au milieu de la première rangée de colonnes ; loin au bord, rien ne se passe.
+  await scene.click({ position: { x: 20, y: 300 } });
+  assert.equal(await loi(), null);
+  await scene.click({ position: { x: 190, y: 278 } });
+  assert.equal(await loi(), "0");
+  assert.equal(await c.locator("#terrain [data-loi='0']").getAttribute("aria-pressed"), "true");
+  assert.equal(await c.locator("#scene .bandeau.droite .katex").count(), 1);
+  await c.waitForTimeout(2200);
+  await controle(c, "loi-x");
+  await scene.click({ position: { x: 100, y: 100 } });
+  assert.equal(await loi(), null);
+  await c.click("#terrain [data-loi='2']");
+  assert.match(await c.innerText("#terrain p"), /pointillé/);
+  await c.keyboard.press("Escape");
+  assert.equal(await loi(), null);
+  assert.match(await c.innerText("#terrain p"), /600 cibles/);
+  await c.click("#terrain [data-loi='1']");
+  await c.click("#reperes [data-volet=essais]");
+  assert.equal(await loi(), null);
+  assert.match(await c.innerText("#scene .bandeau"), /En jaune/);
+  await c.click(".retour-salle");
+  assert.equal(await c.locator("#scene .bandeau").count(), 0);
+
+  await c.close();
   // Animations réduites : l’état final est affiché d’emblée, pour les onze lieux.
   const b = await mobile();
   await b.emulateMedia({ reducedMotion: "reduce" });

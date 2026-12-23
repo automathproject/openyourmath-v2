@@ -28,19 +28,71 @@ export function surveiller(mesurer, alleger, horloge = () => performance.now()) 
   };
 }
 
-export function vue3d({ hote, ouvrir, echec, essais, nuitee }) {
+export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit = (_) => {} }) {
   const gestionnaire = createSceneManager(() => !hote.hidden);
-  let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true, reaction, nuits;
+  let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true, reaction, nuits, loi, bandeau;
   // Au bilan, la réaction du lieu prend la place de l’essai libre.
   const libre = () => (reaction ? undefined : essais.etat());
+  // Une ligne lisible posée sur la scène : ce que montre le mur jaune, ou une densité.
+  function annoncer(texte, cote = "") {
+    if (!texte) return void bandeau?.remove();
+    bandeau ??= document.createElement("p");
+    bandeau.className = "bandeau " + cote;
+    if (bandeau.dataset.texte !== texte) bandeau.innerHTML = math((bandeau.dataset.texte = texte));
+    if (bandeau.parentNode !== hote) hote.append(bandeau);
+  }
+  const lois = () => (reaction && pilote?.placer ? detail.lois(reaction.id) : undefined);
+  function legender() {
+    // Hors des lieux à manipuler, la scène n’attend un clic que si elle a un histogramme.
+    hote.classList.toggle("lisible", !!lois());
+    if (loi === undefined) annoncer(libre()?.titre);
+    else annoncer(lois()[loi].formule, "droite");
+  }
+  // i : histogramme à voir de face, rien pour revenir à l’ensemble.
+  function detailler(i) {
+    if (!lois()) i = undefined;
+    loi = i;
+    pilote?.detailler?.(i);
+    hote.querySelector(".inspect-tip")?.setAttribute("hidden", "");
+    if (i === undefined) delete hote.dataset.loi;
+    else hote.dataset.loi = i;
+    legender();
+    detail.change(i);
+  }
+  // Un clic sur un histogramme le montre de face ; un clic ailleurs, ou Échap, en revient.
+  function choisir(ev) {
+    if (!lois() || ev.target.tagName !== "CANVAS") return;
+    ev.stopPropagation();
+    const i = pilote.camera && pilote.viseLoi(ev, hote.getBoundingClientRect(), pilote.camera);
+    if (ev.type === "click") return void ((i !== undefined || loi !== undefined) && detailler(i));
+    const bulle = hote.querySelector(".inspect-tip"), mot = loi !== undefined ? "Revenir à l’ensemble" : i !== undefined && "Voir de face";
+    ev.target.style.cursor = mot ? "pointer" : "";
+    bulle.hidden = !mot || ev.pointerType === "touch";
+    if (bulle.hidden) return;
+    bulle.textContent = mot;
+    bulle.style.left = Math.max(6, Math.min(ev.offsetX + 14, hote.clientWidth - bulle.offsetWidth - 6)) + "px";
+    bulle.style.top = Math.max(6, ev.offsetY - bulle.offsetHeight - 8) + "px";
+  }
+  hote.addEventListener("click", choisir, true);
+  hote.addEventListener("pointermove", choisir, true);
+  document.addEventListener("keydown", (ev) => ev.key === "Escape" && loi !== undefined && detailler());
+  // La vue de face remplit la scène : elle est recadrée quand la scène change de forme.
+  let forme;
+  new ResizeObserver(() => {
+    const f = hote.clientWidth / hote.clientHeight;
+    if (loi !== undefined && pilote?.viser && Math.abs(f / forme - 1) > 0.02) viser();
+    forme = f;
+  }).observe(hote);
   function reagir(rejouer) {
     if (!pilote?.placer) return;
+    if (loi !== undefined && (rejouer || !reaction)) detailler();
     const k = reaction && missions.findIndex((m) => m.id === reaction.id);
     // Lu par les tests : la mission dont le lieu réagit.
     if (reaction && lieu === k) hote.dataset.reaction = reaction.id;
     else delete hote.dataset.reaction;
     pilote.reagir(reaction && lieu === k ? { k, bilan: reaction.bilan } : undefined, rejouer);
     pilote.essayer(libre());
+    legender();
   }
   const vierge = () => missions.every((m) => !m.bilan && !m.finies.length);
   const libelle = (m) => `${m.numero}. ${m.titre}${m.bilan ? " · terminée" : m.ferme ? " · pas encore ouverte" : ""}`;
@@ -113,6 +165,8 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee }) {
           const cadre = pose(), veiller = surveiller(mesurer, alleger);
           pilote = {
             passe: () => essais.passe(),
+            bruit,
+            aspect: () => h.clientWidth / h.clientHeight,
             nuitee(e) {
               hote.dataset.nuits = e.fini ? "fin" : "en cours";
               nuitee(e);
@@ -176,12 +230,18 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee }) {
     },
     rejouer: () => reagir(true),
     prete: () => !!pilote?.placer,
-    essayer: () => pilote?.essayer?.(libre()),
+    detailler,
+    essayer() {
+      pilote?.essayer?.(libre());
+      if (pilote?.placer) legender();
+    },
     fermer() {
       hote.hidden = true;
       if (!monte) return;
       monte = false;
-      nuits = undefined;
+      nuits = loi = undefined;
+      delete hote.dataset.loi;
+      annoncer();
       delete hote.dataset.nuits;
       pilote = undefined;
       delete hote.dataset.pret;

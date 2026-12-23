@@ -19,10 +19,27 @@ export function classes(valeurs, pas, n) {
   for (const x of valeurs) x < pas * n ? c[Math.floor(x / pas)]++ : dela++;
   return { c, dela };
 }
+// Attentes au barrage : la colonne des nulles, une par tranche, puis le reste.
+export function colonnesBarrage(valeurs) {
+  const { pas, n } = CLASSES.barrage, { c, dela } = classes(valeurs.filter((t) => t > 0), pas, n);
+  return [valeurs.filter((t) => t === 0).length, ...c, dela];
+}
+// Cumul animé : début et durée, en secondes, de la pose de la colonne k. Les trois
+// premières sont lentes, pour que le geste se comprenne ; les suivantes vont plus vite.
+export const etapeCumul = (k) => ({ debut: 0.8 + 1.3 * Math.min(Math.max(k - 1, 0), 3) + 0.6 * Math.max(k - 4, 0), duree: k <= 3 ? 1.3 : 0.6 });
+// Proportion de valeurs inférieures ou égales à chaque instant de la liste croissante ts.
+export function proportions(valeurs, ts) {
+  const v = [...valeurs].sort((a, b) => a - b);
+  let k = 0;
+  return ts.map((t) => {
+    while (k < v.length && v[k] <= t) k++;
+    return k / (v.length || 1);
+  });
+}
 export const CLASSES = { barrage: { pas: 5, n: 10 }, faisceau: { pas: 0.5, n: 8 } };
 
 const compter = (noms, n) => noms.map((nom, k) => [nom, [1, 20, 200][k]]).map(([nom, k]) => ({ nom, faire: (e, alea) => n(e, k, alea) }));
-const recommencer = { nom: "Recommencer", faire: (e) => { e.valeurs = []; e.lot = 0; e.serie++; } };
+const recommencer = { nom: "Recommencer", faire: (e) => { e.valeurs = []; e.lot = 0; e.serie++; e.cumul = false; } };
 const ajouter = (tirer) => (e, k, alea) => {
   k = Math.min(k, MAX - e.valeurs.length);
   for (let i = 0; i < k; i++) e.valeurs.push(tirer(alea));
@@ -34,14 +51,19 @@ const ajouter = (tirer) => (e, k, alea) => {
 export const EXPERIENCES = {
   barrage: {
     // La question posée suit l’avancée de l’essai, sans jamais donner la réponse.
-    guide: ({ valeurs: v }) =>
-      !v.length ? "Le convoi devra-t-il attendre au barrage ? Envoyez-en un, puis quelques autres."
+    guide: ({ valeurs: v, cumul }) =>
+      cumul && v.length ? "La pile glisse, et chaque colonne se pose dessus. De combien la courbe saute-t-elle à l’instant 0 ? De quelle hauteur s’approche-t-elle à droite ?"
+      : !v.length ? "Le convoi devra-t-il attendre au barrage ? Envoyez-en un, puis quelques autres."
       : v.length < 100 ? "Certains passent tout de suite, d’autres attendent. Est-ce rare de ne pas attendre du tout ? Envoyez 200 convois."
       : "Comparez la colonne jaune aux colonnes bleues. Une même valeur, exactement 0 minute, revient sans cesse : est-ce possible pour une loi à densité ?",
-    legende: "En jaune, les convois passés sans attendre. En bleu, ceux qui ont attendu, par tranches de 5 minutes.",
+    legende: ({ cumul }) => cumul ? "À l’instant t, la hauteur de la courbe est la part des convois qui ont attendu au plus t minutes. En 0, le rond plein donne sa valeur. La ligne du haut correspond à tous les convois." : "En jaune, les convois passés sans attendre. En bleu, ceux qui ont attendu, par tranches de 5 minutes.",
     geste: "Envoyer un convoi",
     creer: () => ({ valeurs: [], serie: 0 }),
-    boutons: () => [...compter(["Envoyer un convoi", "En envoyer 20", "En envoyer 200"], ajouter((alea) => (alea() < 0.4 ? 0 : expo(10, alea)))), recommencer],
+    boutons: (e) => [
+      ...compter(["Envoyer un convoi", "En envoyer 20", "En envoyer 200"], ajouter((alea) => (alea() < 0.4 ? 0 : expo(10, alea)))), recommencer,
+      // En dernier : le rang des autres boutons ne change pas quand il apparaît.
+      ...(e.valeurs.length >= 20 ? [{ nom: e.cumul ? "Séparer les colonnes" : "Cumuler les colonnes", faire: (s) => { s.cumul = !s.cumul; } }] : []),
+    ],
     texte({ valeurs: v, dernier }, fait) {
       if (!v.length) return "Aucun convoi envoyé.";
       const x = v.at(-1);
@@ -82,9 +104,22 @@ export const EXPERIENCES = {
   cible: {
     guide: ({ zone, fixe }) => {
       const a = fixe.toUpperCase(), b = fixe === "x" ? "Y" : "X";
-      return `Un capteur donne ${a}. Où la cible peut-elle encore être ? Déplacez le curseur d’un bord à l’autre : ${zone === "carre" ? "la partie jaune change-t-elle de longueur ?" : `la partie jaune change-t-elle, cette fois ? Connaître ${a} renseigne-t-il sur ${b} ?`}`;
+      return `Le capteur donne ${a}. En jaune, toutes les valeurs de ${b} encore possibles. Déplacez le curseur d’un bord à l’autre : ${zone === "carre" ? "leur étendue change-t-elle ?" : `leur étendue change-t-elle, cette fois ? Connaître ${a} renseigne-t-il sur ${b} ?`}`;
     },
-    legende: "La longueur jaune montre les positions encore possibles. Plus elle est courte, plus elle est haute : la même probabilité s’y concentre.",
+    legende: ({ fixe }) => {
+      const a = fixe.toUpperCase(), b = fixe === "x" ? "Y" : "X";
+      return `La hauteur jaune est la densité de ${b} quand ${a} est connue. Son aire vaut toujours 1 : plus l’étendue est courte, plus la densité est haute.`;
+    },
+    // À chaque nouvelle question, la zone et la coordonnée connue sont celles dont elle parle.
+    suivre(e, id) {
+      e.zone = id.startsWith("carre") ? "carre" : "demi";
+      e.fixe = id === "demi-marginale" ? "y" : "x";
+      e.coupe = 0;
+    },
+    // Écrit sur la scène, à côté du mur jaune.
+    titre: ({ fixe, coupe }) => `En jaune : $${fixe === "x" ? "Y" : "X"}$ possible si $${fixe.toUpperCase()}=${nombre(coupe, 2).replace("-", "−").replace(",", "{,}")}$`,
+    // Les bouts de la partie jaune ne sont chiffrés que s’ils ne donnent aucune réponse.
+    bouts: (e, fait) => e.zone === "carre" || fait("demi-decision"),
     geste: "Faire glisser pour déplacer la coupe",
     creer: () => ({ zone: "carre", fixe: "x", coupe: 0, serie: 0 }),
     // Le demi-disque n’arrive qu’avec le second relevé.
@@ -121,13 +156,35 @@ function barres(colonnes, etiquettes, unite, nom) {
     return `<rect class="${c.classe}" x="${(20 + k * L + 3).toFixed(1)}" y="${(170 - h).toFixed(1)}" width="${(L - 6).toFixed(1)}" height="${h.toFixed(1)}"/>${c.n ? `<text text-anchor="middle" x="${(20 + (k + 0.5) * L).toFixed(1)}" y="${(164 - h).toFixed(1)}">${c.n}</text>` : ""}<text text-anchor="middle" x="${(20 + (k + 0.5) * L).toFixed(1)}" y="190">${etiquettes[k]}</text>`;
   }).join("") + `<path class="grille" d="M20 170H540"/><text text-anchor="end" x="540" y="207">${unite}</text>`);
 }
+// Les colonnes empilées de gauche à droite, et la courbe des proportions cumulées.
+function cumulees(valeurs, l) {
+  const { pas, n } = CLASSES.barrage, L = 520 / l.length, Y = (p) => 170 - 150 * p;
+  const ts = Array.from({ length: pas * n + 1 }, (_, t) => t), F = proportions(valeurs, ts);
+  const X = (t) => 20 + L + (t / pas) * L, haute = (c) => (150 * c) / valeurs.length;
+  const sommes = [0], traces = [];
+  l.forEach((c) => sommes.push(sommes.at(-1) + c));
+  const blocs = l.map((c, k) => {
+    const rect = (j, classe = "") => `<rect class="${classe} ${j ? (j % 2 ? "" : "pair") : "nul"}" x="${(23 + k * L).toFixed(1)}" y="${(170 - haute(sommes[j + 1])).toFixed(1)}" width="${(L - 6).toFixed(1)}" height="${haute(l[j]).toFixed(1)}"/>`;
+    const e = etapeCumul(k), pts = ts.map((t, i) => [t, i]).filter(([t]) => k && t >= (k - 1) * pas && t <= k * pas);
+    const trace = "M" + pts.map(([t, i]) => `${X(t).toFixed(1)} ${Y(F[i]).toFixed(1)}`).join("L");
+    // Dessinée après toutes les piles : aucune ne la recouvre en glissant.
+    if (pts.length) traces.push(`<path class="trait-essai trace" style="--debut:${e.debut}s;--duree:${e.duree}s" d="${trace}"/>`);
+    // La colonne des nulles rejoint la première tranche ; à sa place, la courbe à 0 et le saut.
+    if (!k) return `<g class="bond" style="--debut:${etapeCumul(1).debut}s;--duree:${etapeCumul(1).duree}s"><path class="trait-essai" d="M20 170H${X(0) - 6}"/><path class="trait-essai tirets" d="M${X(0)} 164V${Y(F[0]).toFixed(1)}"/><circle class="vide" cx="${X(0)}" cy="170" r="5"/></g>`;
+    return `<g class="empile${k === 1 ? " premiere" : ""}" style="--debut:${e.debut}s;--duree:${e.duree}s;--pas:${-L.toFixed(1)}px;--base:${haute(sommes[k]).toFixed(1)}px"><g class="pile">${l.slice(0, k).map((_, j) => rect(j)).join("")}</g>${rect(k, "bloc")}</g>`;
+  });
+  const plein = `<circle class="plein" cx="${X(0)}" cy="${Y(F[0]).toFixed(1)}" r="6"/>`;
+  return svg(560, 210, "Colonnes cumulées de gauche à droite : part des convois qui ont attendu au plus t minutes.",
+    `<path class="grille" d="M20 20H540M20 170H540"/>${blocs.slice(1).join("")}${traces.join("")}${blocs[0].replace("</g>", plein + "</g>")}` +
+    `<text x="22" y="14">1</text>${[0, 10, 20, 30, 40, 50].map((t) => `<text text-anchor="middle" x="${X(t).toFixed(1)}" y="190">${t}</text>`).join("")}<text text-anchor="end" x="540" y="207">t, en minutes</text>`);
+}
 const DESSINS = {
-  barrage({ valeurs }) {
-    const { pas, n } = CLASSES.barrage, nuls = valeurs.filter((t) => t === 0).length;
-    const { c, dela } = classes(valeurs.filter((t) => t > 0), pas, n);
+  barrage({ valeurs, cumul }) {
+    const { pas, n } = CLASSES.barrage, l = colonnesBarrage(valeurs);
+    if (cumul) return cumulees(valeurs, l);
     return barres(
-      [{ n: nuls, classe: "nul" }, ...c.map((k) => ({ n: k, classe: "" })), { n: dela, classe: "" }],
-      ["0", ...c.map((_, k) => (k % 2 ? "" : `${k * pas}-${(k + 1) * pas}`)), `> ${n * pas}`],
+      l.map((n, k) => ({ n, classe: k ? "" : "nul" })),
+      ["0", ...l.slice(1, -1).map((_, k) => (k % 2 ? "" : `${k * pas}-${(k + 1) * pas}`)), `> ${n * pas}`],
       "attente, en minutes",
       "Nombre de convois selon leur attente. Les attentes nulles ont leur propre colonne.",
     );
@@ -155,7 +212,7 @@ const DESSINS = {
 // tant que la page reste ouverte.
 export function essais({ hote, change, scenePrete = () => false, alea = Math.random }) {
   const etats = {};
-  let m, relief, signature, attendu = false;
+  let m, relief, signature, suivie, attendu = false;
   const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fait = (id) => m.finies.some((e) => e.id === id);
   const jeu = () => EXPERIENCES[m.id];
@@ -184,14 +241,16 @@ export function essais({ hote, change, scenePrete = () => false, alea = Math.ran
       i.previousElementSibling.textContent = lu;
     });
     $(".guide").textContent = x.guide(e);
-    $(".legende").textContent = e.valeurs && !e.valeurs.length ? "" : x.legende;
+    const legende = typeof x.legende === "function" ? x.legende(e) : x.legende;
+    $(".legende").textContent = e.valeurs && !e.valeurs.length ? "" : legende;
     $("[role=status]").textContent = attendu ? (complet.lot > 1 ? `Les ${complet.lot} convois passent au barrage…` : "Le convoi arrive au barrage…") : x.texte(e, fait);
     $(".dessin").innerHTML = relief || (m.id === "barrage" && !e.valeurs.length) ? "" : DESSINS[m.id](e);
   }
   function agir(fn) {
     const avant = etat().serie;
     fn(etat());
-    attendu = !!relief && !reduit && m.id === "barrage" && etat().serie !== avant && etat().lot > 0 && scenePrete();
+    // Cumuler ne touche pas aux convois encore en route.
+    if (etat().serie !== avant || !attendu) attendu = !!relief && !reduit && m.id === "barrage" && etat().serie !== avant && etat().lot > 0 && scenePrete();
     rafraichir();
     change();
   }
@@ -205,6 +264,8 @@ export function essais({ hote, change, scenePrete = () => false, alea = Math.ran
       hote.hidden = !m;
       if (!m) return;
       etats[m.id] ??= jeu().creer();
+      const question = mission.courante?.id;
+      if (question && jeu().suivre && suivie !== question) jeu().suivre(etat(), (suivie = question));
       if (avant !== m.id) {
         signature = undefined;
         hote.innerHTML = `<h2>Essayer sur place <small>sans effet sur le score</small></h2><p class="guide"></p><div class="dessin"></div><div class="commandes"></div><p role="status"></p><p class="conseil legende"></p>`;
@@ -213,7 +274,7 @@ export function essais({ hote, change, scenePrete = () => false, alea = Math.ran
     },
     connait: (x) => !!EXPERIENCES[x.id] && !!x.situation,
     // attendu : nombre de convois tirés mais pas encore passés.
-    etat: () => m && { id: m.id, attendu: attendu ? etat().lot : 0, ...etat() },
+    etat: () => m && { id: m.id, attendu: attendu ? etat().lot : 0, bouts: jeu().bouts?.(etat(), fait), titre: jeu().titre?.(etat()), ...etat() },
     // Les camions sont passés : le résultat s’affiche.
     passe() {
       if (!attendu) return;

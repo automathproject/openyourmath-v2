@@ -40,6 +40,11 @@ function outils(g, p) {
     }
     return {
       poser,
+      // Dessinées après le fond d’un graphique, les pièces restent seules visibles.
+      detacher(oui) {
+        matiere.transparent = oui;
+        o.renderOrder = oui ? 7 : 0;
+      },
       cacher: (i) => poser(i, 0, -5, 0, 0, 0, 0),
       teindre(i, c) {
         o.setColorAt(i, t.set(c));
@@ -72,6 +77,105 @@ function outils(g, p) {
     },
   };
 }
+// Un histogramme vu de face : fond sombre derrière, repères et courbe devant.
+// d : { ou, tourne, debut, fin, pas, haut, unite, courbe(x), repere?(x), atome?, demi? }
+// atome : probabilité portée par la seule valeur « debut » ; demi : demi-épaisseur des colonnes.
+const HAUTEUR = 1.7, GAUCHE = 0.62, DROITE = 0.3, BAS = 0.58, TOIT = 0.5, PX = 230;
+function tableau(o, g, d, largeur) {
+  const L = GAUCHE + largeur + DROITE, H = BAS + HAUTEUR + TOIT, toile = document.createElement("canvas");
+  toile.width = Math.round(L * PX);
+  toile.height = Math.round(H * PX);
+  const image = new T.CanvasTexture(toile), pivot = g.group(d.ou[0], SOL, d.ou[1], o.groupe);
+  image.colorSpace = T.SRGBColorSpace;
+  const plan = new T.PlaneGeometry(L, H), calque = new T.MeshBasicMaterial({ map: image, transparent: true, depthTest: false, depthWrite: false, fog: false });
+  // La nuit remplit l’arrière et le dessous : seul le graphique reste à l’écran.
+  const vaste = new T.PlaneGeometry(40, 40), nuit = new T.MeshBasicMaterial({ color: 0x0b1a33, transparent: true, depthTest: false, depthWrite: false, fog: false });
+  const sous = new T.MeshBasicMaterial({ color: 0x0b1a33, transparent: true, depthTest: false, depthWrite: false, fog: false });
+  for (const x of [image, plan, calque, vaste, nuit, sous]) g.liberer(x);
+  const avant = (d.demi ?? 0.07) + 0.01;
+  const milieu = [(DROITE - GAUCHE) / 2, (HAUTEUR + TOIT - BAS) / 2];
+  const fond = new T.Mesh(vaste, nuit), bas = new T.Mesh(vaste, sous), devant = new T.Mesh(plan, calque);
+  fond.position.z = -0.12;
+  fond.renderOrder = 6;
+  bas.position.set(0, -20, avant - 0.005);
+  bas.renderOrder = 7;
+  devant.position.set(...milieu, avant);
+  devant.renderOrder = 8;
+  pivot.add(fond, bas, devant);
+  pivot.rotation.y = d.tourne;
+  pivot.visible = false;
+  return {
+    pivot,
+    // Boîte sensible au clic, dans le repère du lieu.
+    boite: new T.Box3().setFromPoints([[-largeur / 2, 0, -0.2], [largeur / 2, 1.3, 0.2]].map(([x, y, z]) => new T.Vector3(x, y + SOL, z).applyAxisAngle(new T.Vector3(0, 1, 0), d.tourne).add(new T.Vector3(d.ou[0], 0, d.ou[1])))),
+    vue: { centre: [d.ou[0], SOL + milieu[1], d.ou[1]], recul: [Math.sin(d.tourne), Math.cos(d.tourne)], decale: milieu[0], largeur: L, hauteur: H, avant },
+    // Le graphique apparaît en fin d’approche, quand la caméra est presque en face.
+    voir(s) {
+      pivot.visible = s > 0.5;
+      nuit.opacity = sous.opacity = calque.opacity = doux(entre(s, 0.5, 1));
+    },
+    // maxi : densité en haut du tableau.
+    dessiner(maxi) {
+      const c = toile.getContext("2d"), X = (x) => (GAUCHE + (largeur * (x - d.debut)) / (d.fin - d.debut)) * PX, Y = (y) => (TOIT + HAUTEUR * (1 - y / maxi)) * PX;
+      const ecrire = (t, x, y, a = "center") => { c.textAlign = a; c.fillText(t, x, y); };
+      const nombre = (v) => String(Math.round(v * 100) / 100).replace(".", ",").replace("-", "−");
+      c.clearRect(0, 0, toile.width, toile.height);
+      c.font = "600 40px Barlow, sans-serif";
+      c.textBaseline = "middle";
+      c.lineWidth = 2;
+      for (let y = 0; y <= maxi; y += d.haut) {
+        c.strokeStyle = y ? "#ffffff30" : "#e9eefb";
+        c.beginPath(); c.moveTo(X(d.debut), Y(y)); c.lineTo(X(d.fin), Y(y)); c.stroke();
+        c.fillStyle = "#c3cfe6";
+        ecrire(nombre(y), X(d.debut) - 16, Y(y), "right");
+      }
+      for (let x = d.debut; x <= d.fin + 1e-9; x += d.pas) ecrire(nombre(x), X(x), Y(0) + 34);
+      ecrire(d.unite, X((d.debut + d.fin) / 2), Y(0) + 86);
+      ecrire("densité", X(d.debut) - 16, TOIT * PX - 50, "left");
+      const tracer = (f, couleur, trait, tirets = []) => {
+        c.strokeStyle = couleur; c.lineWidth = trait; c.lineJoin = "round"; c.setLineDash(tirets);
+        c.beginPath();
+        for (let i = 0; i <= 400; i++) { const x = d.debut + ((d.fin - d.debut) * i) / 400; c[i ? "lineTo" : "moveTo"](X(x), Y(f(x))); }
+        c.stroke(); c.setLineDash([]);
+      };
+      if (d.repere) {
+        tracer(d.repere, "#0b1a33", 14);
+        tracer(d.repere, "#ffffff", 6, [20, 16]);
+      }
+      // Un bord sombre détache la courbe des colonnes claires.
+      tracer(d.courbe, "#0b1a33", 18);
+      tracer(d.courbe, "#ffffff", 9);
+      if (d.atome) {
+        // Une probabilité ponctuelle n’a pas de hauteur de densité : tige et point, à part.
+        c.strokeStyle = c.fillStyle = "#ffca61";
+        c.lineWidth = 10;
+        c.beginPath(); c.moveTo(X(d.debut), Y(0)); c.lineTo(X(d.debut), Y(maxi)); c.stroke();
+        c.beginPath(); c.arc(X(d.debut), Y(maxi), 15, 0, 2 * Math.PI); c.fill();
+        ecrire(d.atome, X(d.debut) + 32, Y(maxi), "left");
+      }
+      image.needsUpdate = true;
+    },
+  };
+}
+// Passage de la vue d’ensemble à un histogramme de face. caches : ce qui s’efface alors.
+function deFace(lois, colonnes, caches) {
+  let choix, zoom = 0;
+  return {
+    lois,
+    // i : histogramme vu de face, rien pour l’ensemble ; s : avancée du changement.
+    montrer(i, s) {
+      choix = i;
+      zoom = i === undefined ? 0 : s;
+      colonnes.detacher(i !== undefined);
+      for (const n of caches) n.visible = i === undefined;
+      lois.forEach((l, j) => l.voir(j === i ? s : 0));
+      this.avancer(1);
+    },
+    ensemble: () => choix === undefined,
+    // Hauteur d’une unité de densité : base dans la vue d’ensemble, pleine de face.
+    echelle: (j, base, pleine) => (choix === undefined ? base : j === choix ? base + (pleine - base) * zoom : 0),
+  };
+}
 const demi = (r, cx, cz) => Array.from({ length: 25 }, (_, k) => Math.PI * (1 + k / 24)).map((a) => [cx + r * Math.cos(a), cz + r * Math.sin(a)]);
 const compter = (l, n, rang) => {
   const c = Array(n).fill(0);
@@ -91,22 +195,27 @@ function croissant() {
 
 export const REACTIONS = [
   // 1. Première alerte : l’instant et la balise sont indépendants.
-  (o) => {
+  (o, _geste, g) => {
     const N = 8, PAS = 3, l = 0.5, x = (t) => -2 + (t / PAS) * l, z = 0.95, h = o.cubes(2 * N);
-    for (let k = 0; k <= 4; k++) o.plaque(k * 6 + "", x(k * 6), z + 0.42, 0.42, 0.3);
-    o.plaque("première alerte (min)", 0, z + 0.95, 2.4, 0.3);
-    let nuits;
+    const reperes = [0, 1, 2, 3, 4].map((k) => o.plaque(k * 6 + "", x(k * 6), z + 0.42, 0.42, 0.3));
+    reperes.push(o.plaque("première alerte (min)", 0, z + 0.95, 2.4, 0.3));
+    const face = deFace([tableau(o, g, { ou: [0, z], tourne: 0, debut: 0, fin: N * PAS, pas: 6, haut: 0.05, unite: "t (min)", courbe: (t) => Math.exp(-t / 6) / 6, repere: (t) => Math.exp(-t / 6) / 10, demi: 0.15 }, N * l)], h, reperes);
+    let nuits, pleine;
     return {
+      ...face,
       vue: { position: [0.4, 2.7, 6], lookAt: [0, 0.95, 0.3] },
       duree: 6,
       preparer(b) {
         nuits = b.nuits;
         for (let k = 0; k < N; k++) { h.teindre(k, OR); h.teindre(N + k, BLEU); }
+        const c = compter(nuits, N, ([a, b]) => Math.floor(Math.min(a, b) / PAS)), maxi = 1.08 * Math.max(1 / 6, Math.max(...c) / (nuits.length * PAS));
+        pleine = HAUTEUR / maxi;
+        face.lois[0].dessiner(maxi);
       },
       avancer(u) {
         const vues = nuits.slice(0, Math.round(u * nuits.length)), rang = ([a, b]) => Math.floor(Math.min(a, b) / PAS);
         const deA = compter(vues.filter(([a, b]) => a < b), N, rang), deB = compter(vues.filter(([a, b]) => a >= b), N, rang);
-        const e = 1.7 / (0.42 * nuits.length);
+        const e = face.echelle(0, (1.7 * PAS) / 0.42, pleine) / (nuits.length * PAS);
         for (let k = 0; k < N; k++) {
           h.colonne(k, x((k + 0.5) * PAS), z, l - 0.06, deA[k] * e);
           h.colonne(N + k, x((k + 0.5) * PAS), z, l - 0.06, deB[k] * e, 0.3, deA[k] * e);
@@ -115,33 +224,41 @@ export const REACTIONS = [
     };
   },
   // 2. L’atome en zéro, puis la marge qui laisse passer 5 % des convois.
-  (o) => {
+  (o, _geste, g) => {
     const N = 12, l = 0.34, z = -1.2, h = o.cubes(N + 1), mur = o.mur(0.05, 2.3, 0.7);
-    o.plaque("nulle", 0.2, z + 0.45, 0.75);
-    o.plaque("attente (min)", 2.7, z + 1.05, 1.6, 0.3);
-    let v, pas, posees = false;
+    const reperes = [o.plaque("nulle", 0.2, z + 0.45, 0.75), o.plaque("attente (min)", 2.7, z + 1.05, 1.6, 0.3)];
+    // La partie continue seule : son aire vaut 0,6, le reste est porté par l’attente nulle.
+    const dessin = { ou: [0.85 + (N * l) / 2, z], tourne: 0, debut: 0, fin: 60, pas: 10, haut: 0.02, unite: "t (min)", courbe: (t) => 0.06 * Math.exp(-t / 10), atome: "P(T = 0) = 0,4", demi: 0.2 };
+    const face = deFace([tableau(o, g, dessin, N * l)], h, reperes);
+    let v, pas, pleine, posees = false;
     return {
+      ...face,
       vue: { position: [1.7, 2.9, 5.2], lookAt: [1.6, 0.75, -0.9] },
       duree: 6,
       preparer({ attentes, marge }) {
         // Cinq colonnes avant le mur : aucune n’est à cheval sur la marge.
         pas = marge / 5;
         const x = (t) => 0.85 + (t / pas) * l;
-        if (!posees) for (const t of [10, 20, 30, 40, 50]) o.plaque(t + "", x(t), z + 0.45, 0.42);
+        if (!posees) for (const t of [10, 20, 30, 40, 50]) reperes.push(o.plaque(t + "", x(t), z + 0.45, 0.42));
         posees = true;
         // Ordre d’arrivée quelconque mais fixe : la liste reçue est triée.
         v = attentes.map((_, k) => attentes[(k * 149) % attentes.length]);
         h.teindre(0, OR);
         for (let k = 0; k < N; k++) h.teindre(k + 1, k < 5 ? BLEU : ROUGE);
         mur.position.x = x(marge);
+        dessin.fin = N * pas;
+        const c = compter(v.filter((t) => t > 0), N, (t) => Math.floor(t / pas)), maxi = Math.max(0.075, (1.15 * Math.max(...c)) / (v.length * pas));
+        pleine = HAUTEUR / maxi;
+        face.lois[0].dessiner(maxi);
       },
       avancer(u) {
         const vues = v.slice(0, Math.round(entre(u, 0, 0.8) * v.length));
-        const c = compter(vues.filter((t) => t > 0), N, (t) => Math.min(N - 1, Math.floor(t / pas))), e = 2.3 / (0.42 * v.length);
-        h.colonne(0, 0.2, z, l, vues.filter((t) => t === 0).length * e, 0.4);
+        const c = compter(vues.filter((t) => t > 0), N, (t) => (face.ensemble() ? Math.min(N - 1, Math.floor(t / pas)) : Math.floor(t / pas))), e = face.echelle(0, (2.3 * pas) / 0.42, pleine) / (v.length * pas);
+        // De face, l’attente nulle devient une tige, et la dernière colonne ne cumule plus la suite.
+        h.colonne(0, 0.2, z, l, face.ensemble() ? vues.filter((t) => t === 0).length * e : 0, 0.4);
         c.forEach((n, k) => h.colonne(k + 1, 0.85 + (k + 0.5) * l, z, l - 0.05, n * e, 0.4));
         const s = doux(entre(u, 0.8, 1));
-        mur.visible = s > 0;
+        mur.visible = s > 0 && face.ensemble();
         mur.scale.y = Math.max(0.01, s);
         mur.position.y = SOL + 1.15 * s;
         mur.position.z = z;
@@ -171,19 +288,34 @@ export const REACTIONS = [
     };
   },
   // 4. Marginales au bord du demi-disque, puis loi de Y quand X est connue.
-  (o) => {
+  (o, _geste, g) => {
     const k = KM_ZONE, NX = 10, NY = 5, bord = k + 0.22, nuee = o.points(600), h = o.cubes(NX + 2 * NY);
-    o.plaque("X", -k - 0.35, CENTRE + 0.3, 0.42);
-    o.plaque("Y", bord, CENTRE + 0.35, 0.36);
+    const noms = [o.plaque("X", -k - 0.35, CENTRE + 0.3, 0.42), o.plaque("Y", bord, CENTRE + 0.35, 0.36)];
     const si = o.plaque("Y si X ≈ 0,8", bord + 0.95, CENTRE + 0.35, 1.35, 0.3);
+    // Les trois histogrammes se regardent de face, avec leur densité.
+    const marge = (y) => (4 / Math.PI) * Math.sqrt(Math.max(0, 1 - y * y)), pile = Math.PI / 2;
+    const lois = [
+      tableau(o, g, { ou: [0, CENTRE + 0.2], tourne: 0, debut: -1, fin: 1, pas: 0.5, haut: 0.2, unite: "x (km)", courbe: (x) => marge(x) / 2 }, 2 * k),
+      tableau(o, g, { ou: [bord, CENTRE - k / 2], tourne: pile, debut: 0, fin: 1, pas: 0.2, haut: 0.5, unite: "y (km)", courbe: marge }, k),
+      tableau(o, g, { ou: [bord + 0.4, CENTRE - k / 2], tourne: pile, debut: 0, fin: 1, pas: 0.2, haut: 0.5, unite: "y (km)", courbe: (y) => (y <= 0.6 ? 1 / 0.6 : 0), repere: marge }, k),
+    ];
+    const face = deFace(lois, h, noms), echelles = [0.8, 0.8, 0.8];
     let points, choisis;
     return {
+      ...face,
       vue: { position: [1.5, 4.7, 5], lookAt: [0.45, 0.1, 0.05] },
       duree: 7,
       preparer(b) {
         points = b.demi;
         choisis = points.filter(([x]) => Math.abs(x - b.releve) < 0.1);
         for (let i = 0; i < NX + 2 * NY; i++) h.teindre(i, i < NX + NY ? BLEU : OR);
+        // Vu de face, chaque histogramme remplit son tableau.
+        const densites = [[points.map(([x]) => (x + 1) / 2), NX, 2], [points.map(([, y]) => y), NY, 1], [choisis.map(([, y]) => y), NY, 1]];
+        densites.forEach(([l, n, large], j) => {
+          const c = compter(l, n, (v) => Math.floor(v * n)), maxi = 1.08 * Math.max([2 / Math.PI, 4 / Math.PI, 1 / 0.6][j], (Math.max(...c) * n) / (large * Math.max(1, l.length)));
+          echelles[j] = HAUTEUR / maxi;
+          lois[j].dessiner(maxi);
+        });
       },
       avancer(u) {
         const n = Math.round(entre(u, 0, 0.6) * points.length), s = doux(entre(u, 0.7, 0.9)), vues = points.slice(0, n);
@@ -195,11 +327,12 @@ export const REACTIONS = [
         });
         // Hauteurs en densité : les trois lois se comparent.
         const enX = compter(vues, NX, ([x]) => Math.floor(((x + 1) * NX) / 2)), enY = compter(vues, NY, ([, y]) => Math.floor(y * NY));
-        const enSi = compter(choisis, NY, ([, y]) => Math.floor(y * NY)), e = 0.8;
-        enX.forEach((c, i) => h.colonne(i, (-1 + (2 * (i + 0.5)) / NX) * k, CENTRE + 0.2, (2 * k) / NX - 0.05, (e * c * NX) / (2 * points.length), 0.12));
-        enY.forEach((c, i) => h.colonne(NX + i, bord, CENTRE - ((i + 0.5) / NY) * k, 0.14, (e * c * NY) / points.length, k / NY - 0.05));
-        enSi.forEach((c, i) => h.colonne(NX + NY + i, bord + 0.4, CENTRE - ((i + 0.5) / NY) * k, 0.14, (s * e * c * NY) / Math.max(1, choisis.length), k / NY - 0.05));
-        si.visible = s > 0;
+        const enSi = compter(choisis, NY, ([, y]) => Math.floor(y * NY));
+        const [eX, eY, eSi] = echelles.map((x, j) => face.echelle(j, 0.8, x));
+        enX.forEach((c, i) => h.colonne(i, (-1 + (2 * (i + 0.5)) / NX) * k, CENTRE + 0.2, (2 * k) / NX - 0.05, (eX * c * NX) / (2 * points.length), 0.12));
+        enY.forEach((c, i) => h.colonne(NX + i, bord, CENTRE - ((i + 0.5) / NY) * k, 0.14, (eY * c * NY) / points.length, k / NY - 0.05));
+        enSi.forEach((c, i) => h.colonne(NX + NY + i, bord + 0.4, CENTRE - ((i + 0.5) / NY) * k, 0.14, (s * eSi * c * NY) / Math.max(1, choisis.length), k / NY - 0.05));
+        si.visible = s > 0 && face.ensemble();
       },
     };
   },
@@ -384,5 +517,5 @@ export const REACTIONS = [
   },
 ].map((creer) => (g, p, geste) => {
   const o = outils(g, p);
-  return { groupe: o.groupe, ...creer(o, geste) };
+  return { groupe: o.groupe, ...creer(o, geste, g) };
 });

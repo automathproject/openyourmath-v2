@@ -378,6 +378,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     }
     if (k !== f.vus) {
       f.vus = k;
+      pilote.bruit?.("file");
       const passes = f.rang(k - 1);
       afficherNombre(passes, f.lot);
       gestes[1].essayer({ ...f.e, attendu: f.lot - passes });
@@ -466,10 +467,11 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   const garer = (t) => avancerCamion(essai, t);
   // La réaction du lieu, quand le bilan de sa mission est affiché.
   const faites = {};
-  let reaction, avance = 0;
+  let reaction, avance = 0, loi, profil = 0;
   function reagir(r, rejouer) {
     if (r?.k !== reaction?.k || rejouer) {
       if (reaction) {
+        if (loi !== undefined) reaction.jeu.montrer((loi = undefined));
         reaction.jeu.groupe.visible = false;
         reaction.jeu.finir?.();
         if (gestes[reaction.k]?.repos) gestes[reaction.k].repos.visible = true;
@@ -489,8 +491,41 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     }
     voisins();
   }
-  // Le lieu voisin gênerait la lecture : il s’efface pendant l’expérience ou la réaction.
+  // Un histogramme de la réaction, vu de face ; rien pour revenir à l’ensemble.
+  function detailler(i) {
+    if (!reaction?.jeu.lois || i === loi) return;
+    loi = i;
+    avance = 1;
+    profil = reduce ? 1 : 0;
+    reaction.jeu.montrer(i, profil);
+    viser(vise);
+  }
+  // L’histogramme sous le pointeur.
+  function viseLoi(e, cadre, camera) {
+    if (!reaction?.jeu.lois || loi !== undefined) return;
+    rayon.setFromCamera(new T.Vector2((2 * (e.clientX - cadre.left)) / cadre.width - 1, 1 - (2 * (e.clientY - cadre.top)) / cadre.height), camera);
+    const r = rayon.ray.clone().applyMatrix4(reaction.jeu.groupe.matrixWorld.clone().invert()), p = new T.Vector3();
+    const touches = reaction.jeu.lois.map((l, i) => [r.intersectBox(l.boite, p) ? p.distanceTo(r.origin) : Infinity, i]).sort((a, b) => a[0] - b[0]);
+    return touches[0][0] < Infinity ? touches[0][1] : undefined;
+  }
+  // Tout ce qui se trouve devant l’histogramme est coupé : camions, relief, arbres.
+  let pres = 0.1;
+  function couper(d) {
+    pres = d;
+    const c = pilote.camera;
+    if (!c || c.near === d) return;
+    c.near = d;
+    c.updateProjectionMatrix();
+  }
+  function deFace(v, x, z) {
+    const angle = 34, t = Math.tan((angle * Math.PI) / 360), d = Math.max(v.largeur / 2 / t, (v.hauteur / 2 / t) * (pilote.aspect?.() ?? 1.5));
+    const [cx, cy, cz] = v.centre, [sx, sz] = v.recul, X = x + cx + v.decale * sz, Z = z + cz - v.decale * sx;
+    return { position: [X + d * sx, cy, Z + d * sz], lookAt: [X, cy, Z], hfov: [angle, 3, 120], pres: d - v.avant - 0.02 };
+  }
+  // Le lieu voisin et le convoi gêneraient la lecture : ils s’effacent pendant l’expérience
+  // ou la réaction.
   function voisins() {
+    for (const c of camions) c.visible = essaye === undefined && !reaction;
     const cache = { 1: 2, 2: 3, 3: 2 }[reaction?.k ?? essaye];
     groupes.forEach((p, j) => (p.visible = j !== cache));
   }
@@ -498,7 +533,6 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     const k = { barrage: 1, faisceau: 2, cible: 3 }[e?.id];
     if (essaye !== undefined && essaye !== k) gestes[essaye].essayer();
     essaye = k;
-    for (const c of camions) c.visible = k === undefined;
     voisins();
     if (k !== 1) {
       passage = undefined;
@@ -528,6 +562,14 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   function avancer(t) {
     if (passage.departs) return avancerFile(t);
     const s = t - passage.debut, arrivee = 0.7, u = s - arrivee - passage.attente;
+    const entendre = (nom) => {
+      if ((passage.bruits ??= new Set()).has(nom)) return;
+      passage.bruits.add(nom);
+      pilote.bruit?.(nom);
+    };
+    entendre("arrive");
+    if (u > 0) entendre("part");
+    if (u > 0 && passage.attente) entendre("barriere");
     if (s >= arrivee) {
       const part = u < 0 ? (s - arrivee) / passage.attente : 1;
       afficherAttente(part < 1 ? Math.max(0.1, passage.minutes * part) : passage.minutes, part);
@@ -681,6 +723,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     const [x, z] = k === undefined ? [] : LIEUX[k];
     const cible = k === undefined
       ? final ? vuePoste : vueEnsemble
+      : reaction?.k === k && loi !== undefined ? deFace(reaction.jeu.lois[loi].vue, x, z - 1.7)
       : reaction?.k === k && reaction.jeu.vue ? situer(reaction.jeu.vue, x, z - 1.7) : {
           1: { position: [x + 1.7, 3.1, z + 6.1], lookAt: [x + 0.75, 1.15, z - 1.9] },
           2: { position: [x + 3.8, 5.6, z + 7], lookAt: [x + 3.1, 0.8, z - 1.3] },
@@ -688,9 +731,10 @@ export function vallee(contexte, pose, pilote, etroit = false) {
         }[k] ?? { position: [x + 1.6, 4.4, z + 6.4], lookAt: [x, 1.15, z - 1.2] };
     if (reduce) {
       cadrer(cible);
+      couper(cible.pres ?? 0.1);
     } else {
-      depart = { position: [...pose.position], lookAt: [...pose.lookAt], hfov: pose.hfov };
-      arrivee = { hfov: CHAMP, ...cible };
+      depart = { position: [...pose.position], lookAt: [...pose.lookAt], hfov: pose.hfov, pres };
+      arrivee = { hfov: CHAMP, pres: 0.1, ...cible };
       debut = maintenant;
     }
     veilleuse.intensity = k === undefined || k === 1 ? 0 : 15;
@@ -781,6 +825,10 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       for (const c of ["position", "lookAt"])
         for (let i = 0; i < 3; i++) pose[c][i] = depart[c][i] + (arrivee[c][i] - depart[c][i]) * s;
       if (depart.hfov !== arrivee.hfov) pose.hfov = u === 1 ? arrivee.hfov : depart.hfov.map((a, i) => a + (arrivee.hfov[i] - a) * s);
+      // La coupe se fait en fin d’approche, et s’annule dès le départ.
+      const a = depart.pres, b = arrivee.pres;
+      if (a !== b) couper(a + (b - a) * (b > a ? s ** 6 : 1 - (1 - s) ** 6));
+      if (loi !== undefined && profil < 1) reaction.jeu.montrer(loi, (profil = Math.max(profil, s)));
       if (u === 1) {
         arrivee = undefined;
         // Les numéros attendent que la caméra du départ soit en haut.
@@ -788,5 +836,5 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       }
     }
   }
-  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, reagir, nuits: rejouerNuits, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
+  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, reagir, detailler, viseLoi, nuits: rejouerNuits, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
 }
