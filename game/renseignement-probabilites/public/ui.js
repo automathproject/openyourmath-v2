@@ -104,6 +104,7 @@ function accueil() {
   $("#infos").hidden = true;
   affichage.quitter();
   decor();
+  scene.nouvelle();
   const parties = book.list();
   const classes = book.credentials().filter((a) => a.teacher);
   $("#game").innerHTML = `<section class="carte">

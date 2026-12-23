@@ -30,7 +30,8 @@ export function surveiller(mesurer, alleger, horloge = () => performance.now()) 
 
 export function vue3d({ hote, ouvrir, echec, essais }) {
   const gestionnaire = createSceneManager(() => !hote.hidden);
-  let pilote, missions, lieu, monte = false, visible = true, finale = false;
+  let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true;
+  const vierge = () => missions.every((m) => !m.bilan && !m.finies.length);
   const libelle = (m) => `${m.numero}. ${m.titre}${m.bilan ? " · terminée" : m.ferme ? " · pas encore ouverte" : ""}`;
   const parId = (id) => missions.find((m) => "m" + m.numero === id);
   // Lire un point de l’image oblige la carte graphique à finir son travail.
@@ -99,7 +100,10 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
         ]);
         return (h) => {
           const cadre = pose(), veiller = surveiller(mesurer, alleger);
-          pilote = { passe: () => essais.passe() };
+          pilote = {
+            passe: () => essais.passe(),
+            depart: (oui) => (oui ? (hote.dataset.depart = "oui") : delete hote.dataset.depart),
+          };
           const fermer = render3d(h, cadre, (c) => vallee({ ...c, sources }, cadre, pilote, h.clientWidth < 600), {
             describe: (id) => (id === "m" + (lieu + 1) && essais.geste()) || libelle(parId(id)),
             project: (camera) => {
@@ -107,6 +111,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
               if (visible && !hote.dataset.leger) veiller();
             },
             inspect: (id) => {
+              if (hote.dataset.depart) return void pilote.passer();
               if (lieu !== undefined) return void (id === "m" + (lieu + 1) && essais.lancer());
               const m = id && parId(id);
               if (m && (!m.ferme || m.situation)) ouvrir(m.id);
@@ -114,6 +119,9 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
           });
           if (memoire.lire()) alleger();
           actualiser();
+          // Une partie neuve s’ouvre sur le départ du convoi, une seule fois.
+          if (ouverture && lieu === undefined && vierge()) pilote.partir();
+          ouverture = false;
           hote.dataset.pret = "oui";
           return fermer;
         };
@@ -128,8 +136,12 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       finale = id === "nuit" || id === "decisions";
       if (finale !== avant && pilote?.placer) viser();
     },
-    // L’arrivée au poste, rejouée depuis n’importe quelle page de la salle.
+    nouvelle() {
+      ouverture = true;
+    },
+    // Le départ ou l’arrivée, rejoués depuis n’importe quelle page de la salle.
     revoir() {
+      if (lieu === undefined && !missions[0].bilan) return void pilote?.partir?.();
       finale = true;
       if (lieu === undefined && missions.every((m) => m.bilan)) pilote?.viser?.(undefined, true, true);
     },
@@ -142,6 +154,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       pilote = undefined;
       delete hote.dataset.pret;
       delete hote.dataset.leger;
+      delete hote.dataset.depart;
       gestionnaire.close();
     },
   };

@@ -215,4 +215,4 @@ body > header {align-items:center} body > header span {flex:1;text-align:right}
 .jeu .dessin svg {max-height:26dvh}
 @media (max-width:859px) {.jeu [data-serre="3"][data-page=bilan] .figures svg {max-height:12dvh} .jeu [data-serre="3"][data-page=bilan] figcaption {font-size:.8rem;line-height:1.2}}
 /* Sans animation demandée, il n’y a rien à rejouer. */
-#revoir {margin-top:8px} @media (prefers-reduced-motion:reduce) {#revoir {display:none}}
+#revoir {margin:8px 0} @media (prefers-reduced-motion:reduce) {#revoir {display:none}}

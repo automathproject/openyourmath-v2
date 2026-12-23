@@ -8,7 +8,18 @@ await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2
   const a = await page({ width: 1280, height: 860 });
   await a.click("#solo");
   await prete(a);
-  await pause(a, 1500);
+  // Une partie neuve s’ouvre sur le départ du convoi ; toucher la scène l’abrège.
+  const depart = a.locator("#scene[data-depart]");
+  await depart.waitFor({ state: "attached", timeout: 3000 });
+  await pause(a, 700);
+  await controle(a, "3d-0-depart");
+  await a.locator("#scene canvas").click({ position: { x: 200, y: 60 } });
+  await depart.waitFor({ state: "detached", timeout: 2000 });
+  await a.click("#revoir");
+  await depart.waitFor({ state: "attached", timeout: 2000 });
+  // Sans geste, la caméra s’élève d’elle-même.
+  await depart.waitFor({ state: "detached", timeout: 20000 });
+  await pause(a, 4500);
   await controle(a, "3d-1-ensemble");
   const triangles = Number(await a.locator("#scene").getAttribute("data-triangles"));
   assert(triangles > 5000 && triangles < 160000, "triangles : " + triangles);
@@ -36,6 +47,7 @@ await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2
   await a.click("#relief");
   await prete(a);
   assert.equal(await a.locator(".carte-convoi").count(), 0);
+  assert.equal(await a.locator("#scene[data-depart]").count(), 0, "le départ ne se rejoue pas tout seul");
 
   // Chaque lieu de près, puis la vallée quand le convoi est arrivé.
   const b = await mobile();

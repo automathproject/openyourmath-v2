@@ -675,6 +675,50 @@ def herbe():
     return [p]
 
 
+def depot():
+    """Garage du départ, en mètres ; la baie ouverte regarde vers z positif."""
+    d, l = Piece("murs"), Piece("interieur", matiere="lumiere")
+    MUR, TOIT, BORD = "#6f665f", "#46566e", "#8c7a68"
+    d.boite(0, 0.1, 0.3, 13.4, 0.2, 9, BETON, biseau=0.04)
+    # Bureau à gauche, baie à droite, un toit à deux pentes pour les deux.
+    d.boite(-4.1, 2, 0, 4.8, 3.8, 7.6, MUR, biseau=0.03)
+    d.boite(2.3, 2.1, -3.7, 8.2, 4, 0.3, MUR, biseau=0.02)
+    d.boite(6.3, 2.1, 0, 0.3, 4, 7.6, MUR, biseau=0.02)
+    d.boite(2.4, 3.95, 3.75, 8.1, 0.6, 0.34, FER, biseau=0.02, eclat=LAITON)
+    for x in (-1.6, 6.25):
+        d.boite(x, 2, 3.75, 0.42, 3.8, 0.42, BORD, biseau=0.03)
+    d.profil([(-4.5, 3.95), (4.5, 3.95), (0, 6.1)], -6.45, 6.45, MUR, biseau=0.02)
+    for s in (-1, 1):
+        d.poutre((0, 5.05 + 1.2, 0), (0, 3.95, s * 5), 13.9, 0.22, TOIT, biseau=0.03)
+        for k in range(8):
+            x = -6.1 + 12.2 * k / 7
+            d.poutre((x, 6.4, s * 0.05), (x, 4.1, s * 4.95), 0.1, 0.12, "#5a6c86")
+    # Intérieur éclairé.
+    l.boite(2.3, 2.1, -3.5, 7.6, 3.5, 0.06, "#d8923c", biseau=0)
+    l.boite(6.1, 2.1, 0, 0.06, 3.5, 7, "#b87430", biseau=0)
+    l.boite(-1.66, 2.1, 0, 0.06, 3.5, 7, "#b87430", biseau=0)
+    l.boite(2.3, 3.7, 1, 1.6, 0.12, 0.5, "#fff0c0", biseau=0)
+    for k, (x, y, z, t) in enumerate(((5, 0.75, -2.4, 1.1), (3.8, 0.7, -2.6, 1), (4.6, 1.8, -2.5, 0.9), (-0.8, 0.75, -2.5, 1.1))):
+        d.boite(x, y, z, t, t, t, VERT_CLAIR if k % 2 else VERT, biseau=0.03, eclat=KAKI)
+    for x in (-5.3, -3.1):
+        d.boite(x, 2.3, 3.84, 1.5, 1.24, 0.1, FER_SOMBRE, biseau=0.02, eclat=LAITON)
+        for a in (-0.33, 0.33):
+            for b in (-0.27, 0.27):
+                l.boite(x + a, 2.3 + b, 3.9, 0.56, 0.46, 0.03, CHAUD, biseau=0)
+    return [d, l]
+
+
+def lampadaire():
+    """Lampadaire de cour, en mètres ; le bras part vers x positif."""
+    m, f = Piece("mat"), Piece("ampoule", matiere="lumiere")
+    m.boite(0, 0.2, 0, 0.7, 0.4, 0.7, BETON, biseau=0.04)
+    m.cylindre(0, 2.6, 0, 0.12, 4.8, FER, n=6, r2=0.08)
+    m.poutre((0, 4.9, 0), (1.3, 5.2, 0), 0.1, 0.1, FER)
+    m.cylindre(1.3, 5.08, 0, 0.5, 0.3, FER_CLAIR, n=8, r2=0.16)
+    f.cylindre(1.3, 4.88, 0, 0.34, 0.12, "#ffe2a0", n=8)
+    return [m, f]
+
+
 def modeles():
     """{nom: (pièces, échelle)}"""
     return {
@@ -684,4 +728,5 @@ def modeles():
         "capteur": (capteur(), 0.5), "mire": (mire(), 0.5), "piquet": (piquet(0.95), 0.5), "fanion": (piquet(1.8, True), 0.5),
         "tour": (tour(), 0.4), "hangar": (hangar(), 0.3), "sacs": (sacs(), 0.36), "drapeau": (drapeau(), 0.5),
         "baraque": (baraque(), 0.3), "antenne": (antenne(), 0.3), "herbe": (herbe(), 0.5),
+        "depot": (depot(), 0.3), "lampadaire": (lampadaire(), 0.36),
     }

@@ -9,6 +9,8 @@ import { CENTRE, KM_ROUTE, KM_ZONE, reperes } from "./reperes.js";
 
 const LIEUX = [[-13, 6.4], [-7.6, 7.4], [-1.8, 6.2], [4.2, 7], [10.4, 6], [13.6, 0.8], [7.6, -0.8], [1.6, 0.2], [-4.6, -0.9], [-10.8, -1.4], [-7.4, -7.6]];
 const DEPART = [-19, 5.4], POSTE = [2.4, -9];
+// Dépôt d’où sort le convoi, à gauche du début de la route.
+const DEPOT = [-23.7, -1.4];
 const N = LIEUX.length;
 const FIN = N + 1;
 const COULEURS = { n0: "#7fd6a4", n1: "#ffca61", n2: "#ff9d8a", ici: "#f7f6ef", ouverte: "#bbc9dd", fermee: "#5b6b82" };
@@ -55,7 +57,11 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   const longueurs = allonge.map((p, k) => (k ? p.distanceTo(allonge[k - 1]) : 0)).map(((s) => (l) => (s += l))(0));
   const BOUT = 1 + longueurs.at(-1) / PAR_T;
   // t : 0 au départ, 1 au poste ; au-delà, la distance parcourue dans la cour.
+  // Avant la route, t est négatif : les camions sortent du dépôt et traversent sa cour.
+  const cour0 = new T.CatmullRomCurve3([[-19, 5.4], [-20.6, 5.05], [-22, 4.3], [-22.85, 2.7], [-23, 0.8], [-23, -1.2]].map(([x, z]) => new T.Vector3(x, 0.05, z)));
+  const LONGUEUR0 = cour0.getLength(), PAR_T0 = 73;
   function piste(t) {
+    if (t < 0) return cour0.getPointAt(Math.min(1, (-t * PAR_T0) / LONGUEUR0));
     if (t <= 1) return route(t);
     const d = Math.min(longueurs.at(-1), (t - 1) * PAR_T), k = Math.max(1, longueurs.findIndex((l) => l >= d));
     return allonge[k - 1].clone().lerp(allonge[k], (d - longueurs[k - 1]) / (longueurs[k] - longueurs[k - 1]));
@@ -85,7 +91,9 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   const bruit = (x, z) => Math.sin(x * 0.7 + 1.3) * Math.cos(z * 0.9) + 0.5 * Math.sin(x * 1.9 + z * 1.4);
   const relief = (x, z) => {
     const bord = Math.max(0, Math.abs(x) - 18, -z - 13, z - 11);
-    return -0.06 + Math.min(7.5, 0.045 * bord ** 1.75) * (0.75 + 0.35 * bruit(x * 0.6, z * 0.6));
+    // Le dépôt du départ est sur un replat.
+    const replat = Math.min(1, Math.max(0, (Math.hypot(x - DEPOT[0], z - DEPOT[1] - 3) - 6) / 6));
+    return -0.06 + replat * Math.min(7.5, 0.045 * bord ** 1.75) * (0.75 + 0.35 * bruit(x * 0.6, z * 0.6));
   };
   const sol = new T.PlaneGeometry(110, 90, 88, 72);
   sol.rotateX(-Math.PI / 2);
@@ -144,8 +152,25 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   }
   // Le poste d’arrivée est vu de près à la fin : rien ne pousse devant ni dans ses murs.
   const devantPoste = (e) => e.x > -7 && e.x < 9.5 && e.z > -14.5 && e.z < -3;
-  for (const l of [...arbres, ...pierres]) l.splice(0, l.length, ...l.filter((e) => !devantPoste(e)));
+  const devantDepot = (e) => e.x > -28 && e.x < -13 && e.z > -4.5 && e.z < 15;
+  for (const l of [...arbres, ...pierres]) l.splice(0, l.length, ...l.filter((e) => !devantPoste(e) && !devantDepot(e)));
+  // Le dépôt du départ, sa cour et son lampadaire.
+  const depot = group(DEPOT[0], 0, DEPOT[1]);
+  poser("depot", depot);
+  tache(depot, 0, 0.02, 0.2, 5, 3.6, 0, 0.6);
+  tache(depot, 0.7, 0.09, 2.2, 3, 3.4, 0xffb45c, 0.6);
+  poser("lampadaire", depot, 2.75, 0, 2.3).rotation.y = -0.5;
+  tache(depot, 3.2, 0.08, 2.6, 3, 2.4, 0xffc070, 0.7);
+  for (const [x, z, a] of [[-1.5, 2.1, 0.3], [-0.75, 2.0, -0.2], [3.5, 1.2, 0.5]]) poser("caisse", depot, x, 0, z).rotation.y = a;
+  const aire = new T.ShapeGeometry(new T.Shape([[-2.5, 0.6], [-2.3, 3.6], [-0.6, 5.2], [1.6, 6.9], [4.1, 7.6], [5.3, 7.5], [5.3, 6.1], [4.4, 4.6], [4.3, 1.4], [3.4, 0.5]].map(([x, z]) => new T.Vector2(x, -z))));
+  aire.rotateX(-Math.PI / 2);
+  liberer(aire);
+  mesh(aire, new T.MeshStandardMaterial({ color: 0x6d6257, roughness: 1 }), DEPOT[0], 0.03, DEPOT[1]);
   const semis = [...arbres.map((l, k) => semer(k ? "sapin-b" : "sapin-a", l)), ...pierres.map((l, k) => semer(k ? "rocher-b" : "rocher-a", l))];
+
+  // Premier plan du départ : herbes sèches et rochers au bord de la route.
+  semer("herbe", [[-22.6, 8.4, 0.9], [-21.9, 9.2, 0.7], [-20.9, 7.9, 0.6], [-18.4, 8.9, 0.8], [-17.4, 7.7, 0.7], [-16.6, 8.3, 1], [-23.6, 7.3, 0.8], [-19.7, 9.4, 0.6], [-15.6, 7.6, 0.8]].map(([x, z, taille], k) => ({ x, y: -0.05, z, taille, tour: k, teinte: 0.9 })));
+  semer("rocher-a", [[-22.9, 9.1, 0.42], [-17.1, 8.8, 0.36], [-24.8, 7.6, 0.6]].map(([x, z, taille], k) => ({ x, y: -0.05, z, taille, tour: 2 * k, teinte: 1 })));
 
   // Étoiles, visibles la nuit seulement.
   const etoiles = new T.BufferGeometry();
@@ -270,7 +295,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   function ranger() {
     // En entrant dans la cour, les camions se rapprochent.
     const e = espace - 0.007 * Math.min(1, Math.max(0, (ou - 0.94) / (BOUT - 0.954)));
-    camions.forEach((c, k) => avancerCamion(c, Math.max(0, ou - k * e)));
+    camions.forEach((c, k) => avancerCamion(c, ou - k * e));
   }
 
   // Poussière derrière les camions, quand ils arrivent au poste.
@@ -505,9 +530,42 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   // Son champ est plus ouvert en hauteur : sur un écran étroit, la tour et les trois
   // camions restent dans l’image.
   const vuePoste = { position: [5.75, 2, -2.1], lookAt: [3, 2.15, -10.5], hfov: [60, 26, 86] }, APPROCHE = 0.935;
-  let auPoste = false;
+  // auDepart : secondes écoulées depuis la sortie du dépôt, tant que la caméra y reste.
+  const vueDepart = { position: [-19.4, 1.75, 11.8], lookAt: [-20.3, 1.65, 1], hfov: [60, 26, 86] }, SORTIE_DEPOT = -0.05;
+  let auPoste = false, auDepart, duree = 1.5;
   let depart, arrivee, debut, jour = 0, lever = 0, dernier = 0, maintenant = 0;
   const CHAMP = pose.hfov;
+  function cadrer(cible) {
+    pose.position.splice(0, 3, ...cible.position);
+    pose.lookAt.splice(0, 3, ...cible.lookAt);
+    pose.hfov = cible.hfov ?? CHAMP;
+  }
+  // Première image du jeu : les camions quittent le dépôt, puis la caméra s’élève
+  // jusqu’à montrer toute la vallée.
+  function partir() {
+    if (reduce) return;
+    viser();
+    auDepart = 0;
+    ou = SORTIE_DEPOT;
+    ranger();
+    arrivee = undefined;
+    cadrer(vueDepart);
+    pose.panWidth = 0.5;
+    numeroter(false);
+    veilleuse.intensity = 15;
+    veilleuse.position.set(-20.5, 2.6, 6);
+    pilote.depart?.(true);
+  }
+  // La vue s’élève : à son tour, ou tout de suite si le joueur touche la scène.
+  function numeroter(oui) {
+    pastilles.forEach((p) => (p.sprite.visible = oui));
+    anneau.visible = oui && anneau.userData.utile;
+  }
+  function lever0() {
+    viser();
+    duree = 3;
+    numeroter(false);
+  }
   const viser = (k, final = false, rejouer = false) => {
     if (final && (!auPoste || rejouer) && !reduce) {
       // Le convoi refait son dernier tronçon pendant que le jour se lève.
@@ -515,6 +573,11 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       jour = 0.2;
       ranger();
     }
+    if (auDepart !== undefined) {
+      auDepart = undefined;
+      pilote.depart?.(false);
+    }
+    duree = 1.5;
     auPoste = final;
     prolongement.visible = final;
     const [x, z] = k === undefined ? [] : LIEUX[k];
@@ -526,9 +589,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
           3: { position: [x + (etroit ? 3.5 : 4.9), etroit ? 4.6 : 6.2, z + (etroit ? 3.1 : 4.7)], lookAt: [x + 0.2, 0.5, z - 0.8] },
         }[k] ?? { position: [x + 1.6, 4.4, z + 6.4], lookAt: [x, 1.15, z - 1.2] };
     if (reduce) {
-      pose.position.splice(0, 3, ...cible.position);
-      pose.lookAt.splice(0, 3, ...cible.lookAt);
-      pose.hfov = cible.hfov ?? CHAMP;
+      cadrer(cible);
     } else {
       depart = { position: [...pose.position], lookAt: [...pose.lookAt], hfov: pose.hfov };
       arrivee = { hfov: CHAMP, ...cible };
@@ -537,8 +598,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     veilleuse.intensity = k === undefined || k === 1 ? 0 : 15;
     if (k !== undefined) veilleuse.position.set(x + 1.3, 3.2, z + 1.6);
     pose.panWidth = final ? 0.5 : k === undefined ? 1.1 : k > 0 && k < 4 ? 0 : 0.4;
-    pastilles.forEach((p) => (p.sprite.visible = k === undefined && !final));
-    anneau.visible = k === undefined && anneau.userData.utile;
+    numeroter(k === undefined && !final);
   };
   // etats : un mot par mission. ici : première mission non terminée, onze à la fin.
   function placer(etats, ici) {
@@ -591,10 +651,14 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     const dt = Math.min(0.1, t - dernier);
     dernier = t;
     if (reduce || ou === undefined) return;
+    // Sur téléphone, la scène peut être derrière un autre onglet : le départ et
+    // l’arrivée attendent qu’on la regarde.
+    if (!scene.visible && (auPoste || auDepart !== undefined)) return;
+    if (auDepart !== undefined && (auDepart += dt) > 5.2) lever0();
     if (passage) avancer(t);
     if (ou !== but) {
       // Au poste, le convoi arrive lentement et freine.
-      const pas = dt * (auPoste ? Math.min(0.022, 0.003 + 0.6 * Math.abs(but - ou)) : 0.055);
+      const pas = dt * (auPoste ? Math.min(0.022, 0.003 + 0.6 * Math.abs(but - ou)) : ou < 0.05 && but < 0.1 ? 0.004 + 0.016 * Math.min(1, (ou - SORTIE_DEPOT) / 0.012) : 0.055);
       ou = Math.abs(but - ou) <= pas ? but : ou + Math.sign(but - ou) * pas;
       ranger();
     }
@@ -604,12 +668,16 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (jour) voiler(t, jour);
     anneau.scale.setScalar(1 + 0.05 * Math.sin(t * 3));
     if (arrivee) {
-      const u = Math.min(1, (t - debut) / 1.5), s = u * u * (3 - 2 * u);
+      const u = Math.min(1, (t - debut) / duree), s = u * u * (3 - 2 * u);
       for (const c of ["position", "lookAt"])
         for (let i = 0; i < 3; i++) pose[c][i] = depart[c][i] + (arrivee[c][i] - depart[c][i]) * s;
       if (depart.hfov !== arrivee.hfov) pose.hfov = u === 1 ? arrivee.hfov : depart.hfov.map((a, i) => a + (arrivee.hfov[i] - a) * s);
-      if (u === 1) arrivee = undefined;
+      if (u === 1) {
+        arrivee = undefined;
+        // Les numéros attendent que la caméra du départ soit en haut.
+        if (duree === 3) numeroter(true);
+      }
     }
   });
-  Object.assign(pilote, { placer, viser, essayer, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
+  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
 }
