@@ -9,7 +9,7 @@ export function verticalFov([angle, min, max], aspect) {
 }
 // pose.hfov peut changer d'une image à l'autre (glissement de caméra) : l'angle
 // suit sans redimensionner le rendu.
-export function createCamera(host, renderer, pose, reduce) {
+export function createCamera(host, renderer, pose, reduce, redraw) {
   const { position, lookAt, fov, far = 140 } = pose;
   const camera = new T.PerspectiveCamera(36, 2, 0.1, far);
   let goal = 0,
@@ -28,6 +28,8 @@ export function createCamera(host, renderer, pose, reduce) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     lens();
+    // Changer la taille efface l’image : la redessiner aussitôt évite un clignotement.
+    redraw?.(camera);
   };
   const observer = new ResizeObserver(resize);
   observer.observe(host);

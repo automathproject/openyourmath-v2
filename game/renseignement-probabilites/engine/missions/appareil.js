@@ -46,6 +46,7 @@ export function simuler(graine, series = 2000) {
 export default {
   id: "appareil",
   numero: 9,
+  apres: [7, 8],
   titre: "L’appareil de remplacement",
   resume: "Un nouveau télémètre arrive. Prendre 320 mesures sûres, ou en risquer 64 ?",
   situation:
@@ -70,6 +71,7 @@ export default {
     },
   },
   piece: "Le théorème central limite est vrai à la limite. À 64 mesures, cela dépend de l’appareil.",
+  trace: "un itinéraire à reprendre",
   bilans: [
     { seuil: 38, texte: "La distance est fixée, et vous savez ce que vaut votre garantie. Le convoi repart." },
     { seuil: 8, texte: "La distance est fixée. Relisez ce que le théorème central limite promet, et ce qu’il ne promet pas." },

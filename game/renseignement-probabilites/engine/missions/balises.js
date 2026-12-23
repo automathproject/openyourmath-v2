@@ -61,6 +61,7 @@ export default {
     },
   },
   piece: "J’ai multiplié des probabilités : avais-je le droit ?",
+  trace: "une alerte mal comprise",
   bilans: [
     { seuil: 65, texte: "Vous savez ce que vous attendez, et ce que vous supposez. Le réseau est en service." },
     { seuil: 35, texte: "Le réseau est en service. Avant de calculer, écrivez l’événement : est-ce « l’une ou l’autre », ou « les deux » ?" },

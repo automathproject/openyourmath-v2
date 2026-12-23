@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("L’appareil de remplacement · 64 mesures, pari unique, score négatif et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape }) => {
+await parcours("L’appareil de remplacement · 64 mesures, pari unique, score négatif et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, jusqua }) => {
   const vus = new Set();
   // Une chance sur deux par partie : rejouer jusqu’à voir les deux appareils.
   for (let k = 0; vus.size < 2 && k < 14; k++) {
@@ -24,11 +24,11 @@ await parcours("L’appareil de remplacement · 64 mesures, pari unique, score n
     await texte("approximation du théorème");
     await etape(p, 4, 4);
     const perdu = (await p.getByText("−26 / 34").count()) === 1;
-    if (!perdu) await p.getByText("34 / 34").waitFor();
+    if (!perdu) await p.getByText("34 / 34").waitFor({ state: "attached" });
     if (vus.has(perdu)) { await p.close(); continue; }
     vus.add(perdu);
     await texte("sans dire à partir de quand");
-    await p.getByText(`Mission accomplie · ${perdu ? "4" : "64"} / 64 points`).waitFor();
+    await jusqua(p, p.getByText(`Mission accomplie · ${perdu ? "4" : "64"} / 64 points`));
     await p.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
     assert.equal(await p.getByText("Réponse attendue").count(), 0);
     await controle(p, "appareil-" + (perdu ? "perdu" : "gagne"));

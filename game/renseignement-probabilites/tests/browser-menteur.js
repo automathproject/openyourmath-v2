@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("Le capteur menteur · hypothèse, plafond, dérive, sauts et fin de l’énigme vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape }) => {
+await parcours("Le capteur menteur · hypothèse, plafond, dérive, sauts et fin de l’énigme vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, jusqua }) => {
   const a = await mobile();
   await a.click("#solo");
   await a.click("[data-mission=menteur]");
@@ -30,7 +30,7 @@ await parcours("Le capteur menteur · hypothèse, plafond, dérive, sauts et fin
   await texte("cent fois plus");
   await a.getByText(/mesures supplémentaires/).waitFor();
   await texte("Renoncer à la moyenne");
-  await a.getByText("Mission accomplie · 45 / 60 points").waitFor();
+  await jusqua(a, a.getByText("Mission accomplie · 45 / 60 points"));
   await a.getByText(/L’affaire est close/).waitFor();
   await controle(a, "menteur-mobile-bilan");
   await a.click("#personal");
@@ -41,7 +41,7 @@ await parcours("Le capteur menteur · hypothèse, plafond, dérive, sauts et fin
   await b.fill("#reprise input", code);
   await b.click("#reprise button");
   await b.click("[data-mission=menteur]");
-  await b.getByText("Mission accomplie · 45 / 60 points").waitFor();
+  await jusqua(b, b.getByText("Mission accomplie · 45 / 60 points"));
   await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
   assert.equal(await b.locator("#etape svg polyline").count(), 2);
   await controle(b, "menteur-bureau");

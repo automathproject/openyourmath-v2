@@ -185,6 +185,80 @@ const comptages = (b) => {
     bande(162, "Caisses abîmées", b.caisses, b.debut, xb, 9, 0.075, (y) => courbe(xb, y, b.debut, 70, 45, 36, "premiere") + `<path class="seuil" d="M${xb(b.stock + 0.5)} 190V282"/><text class="or" x="${xb(b.stock + 0.5) + 6}" y="212">${b.stock} caisses</text>`, 10)
   }</svg>`;
 };
+// Mission 6 : ce que produit une formule, face à la loi voulue.
+const tirees = {
+  attentes: (v) =>
+    trace({
+      debut: -5,
+      fin: 50,
+      axe: [0, 10, 20, 30, 40, 50],
+      niveaux: [0, 0.4, 1],
+      courbes: [{ f: (t) => 1 - 0.6 * Math.exp(-t / 10), classe: "" }],
+      simulees: [v],
+      description: `Fonction de répartition de ${v.length} attentes simulées, de ${fr(v[0], 1)} à ${fr(v.at(-1), 1)} minutes, face à celle de l’attente au barrage.`,
+      extra: (X, ligne) => ligne([[-5, 0], [0, 0], [0, 0.4]], "theorie"),
+    }),
+  impacts: (v) => {
+    const echelle = v.at(-1) > 0.5 ? 1 : 2;
+    return trace({
+      fin: 10,
+      echelle,
+      niveaux: [0, 0.5, 1],
+      courbes: [{ f: (x) => 2 / (Math.PI * (1 + x * x)) / echelle, classe: "" }],
+      description: `Histogramme de ${v.length} impacts simulés, jusqu’à ${fr(v.at(-1), 1)} km, face à la densité de l’impact.`,
+      extra: (X) => barres(X, v, 0, 0.5, 20, echelle),
+    });
+  },
+  points: (v) => {
+    const x = (t) => (280 + 120 * t).toFixed(1);
+    const haut = Math.max(...v.map(([, b]) => b)) > 1 ? 252 : 132;
+    const y = (t) => (haut - 120 * t).toFixed(1);
+    return `<svg viewBox="0 0 560 ${haut + 10}" role="img" aria-label="${v.length} points simulés, face au demi-disque de rayon 1 km. Le plus lointain est à ${fr(Math.max(...v.map((p) => Math.hypot(...p))), 1)} km du centre.">${dome(x, y)}${v.map((p) => `<circle class="tir" cx="${x(p[0])}" cy="${y(p[1])}" r="2"/>`).join("")}</svg>`;
+  },
+};
+const voulue = {
+  attentes: "En clair, la fonction de répartition voulue, en minutes.",
+  impacts: "En clair, la densité voulue, par kilomètre.",
+  points: "Le demi-disque est la zone de la cible.",
+};
+export const essai = ({ type, valeurs }) =>
+  figure(tirees[type](valeurs), `Votre formule, en bleu, sur ${valeurs.length} tirages. ${voulue[type]}`);
+const bonne = ({ type, valeurs }) =>
+  figure(tirees[type](valeurs), `La bonne formule, en bleu, sur ${valeurs.length} tirages. ${voulue[type]}`);
+const cibles = (b) =>
+  `<svg viewBox="0 0 560 176" role="img" aria-label="Deux nuages de points dans un demi-disque. Avec la racine de U, ils sont répartis partout. Avec U, ils s’entassent près du centre.">${
+    [[20, "Rayon √U", b.juste], [300, "Rayon U", b.sergent]].map(([gauche, titre, points]) => {
+      const x = (t) => (gauche + 120 + 120 * t).toFixed(1), y = (t) => (164 - 120 * t).toFixed(1);
+      return `<text text-anchor="middle" x="${x(0)}" y="24">${titre}</text>${dome(x, y)}${points.map((p) => `<circle class="${Math.hypot(...p) <= 0.5 ? "point" : "tir"}" cx="${x(p[0])}" cy="${y(p[1])}" r="2"/>`).join("")}`;
+    }).join("")
+  }</svg>`;
+const proches = (points) => part(points.filter((p) => Math.hypot(...p) <= 0.5).length, points.length);
+// Mission 11 : le terrain de 1 km de côté, la zone et le rectangle de la carte.
+const terrain = (points = []) => {
+  const x = (t) => (120 + 320 * t).toFixed(1), y = (t) => (328 - 320 * t).toFixed(1);
+  const arc = (cy, r, a, b) =>
+    Array.from({ length: 61 }, (_, k) => a + (k * (b - a)) / 60).map((t) => {
+      const u = 0.5 + r * Math.cos(t);
+      return x(u) + "," + y(cy + r * Math.sin(t) + 0.02 * Math.sin(20 * u));
+    });
+  const a = Math.asin(0.1 / 0.25), b = Math.asin(0.5 / 0.55);
+  const bord = [...arc(0.5, 0.25, a, Math.PI - a), ...arc(0.1, 0.55, Math.PI - b, b)].join(" ");
+  return `<svg viewBox="0 0 560 336" role="img" aria-label="Terrain carré de 1 km de côté. La zone en croissant tient dans un rectangle de 500 mètres sur 200 mètres.${points.length ? ` ${points.length} points sont répartis au hasard sur le terrain.` : ""}"><rect class="zone" x="${x(0)}" y="${y(1)}" width="320" height="320"/>${points.map(([u, v, oui]) => `<circle class="${oui ? "point" : "tir"}" cx="${x(u / 1000)}" cy="${y(v / 1000)}" r="${oui ? 3 : 1.6}"/>`).join("")}<polygon class="zone pleine" points="${bord}"/><rect class="seuil" x="${x(0.25)}" y="${y(0.775)}" width="160" height="64"/></svg>`;
+};
+const proportions = (b) => {
+  const e = 0.08;
+  return trace({
+    fin: b.n,
+    axe: [0, 6000, 12000, 18000],
+    graduation: (t) => t.toLocaleString("fr-FR"),
+    echelle: 100 * e,
+    niveaux: [0, 0.5, 1],
+    courbes: [{ f: () => b.aire / e, classe: "" }],
+    releves: [b.releves.map(([n, m]) => [n, Math.min(1, m / e)])],
+    description: "Proportion de points dans la zone selon le nombre de tirages. Elle se stabilise près de la vraie valeur, bien à l’intérieur de la marge de 0,01.",
+    extra: (X) => [-0.01, 0.01].map((d) => `<path class="seuil" d="M${X(0)} ${Y((b.aire + d) / e)}H${X(b.n)}"/>`).join(""),
+  });
+};
 // Mission 9 : erreur moyenne de 64 mesures, une bande par sorte d’appareil.
 const erreurs = (b) => {
   const x = (v) => (20 + ((v + 1) / 3) * 520).toFixed(1);
@@ -208,6 +282,13 @@ export const figures = {
     figure(rayons(), "Huit éclairs séparés de 10° chacun. Les angles sont réguliers, pas les impacts."),
   "depart-densite": () =>
     figure(sommes(), "En clair, la densité de $S$, par minute. En jaune, l’exponentielle de même moyenne, $20$ minutes."),
+  "simulateur-attente": bonne,
+  "simulateur-impact": bonne,
+  "simulateur-rayon": bonne,
+  "simulateur-couple": ({ valeurs }) =>
+    figure(tirees.points(valeurs), `Le simulateur du sergent, sur ${valeurs.length} tirages : un seul $U$ pour le rayon et pour l’angle.`),
+  "croissant-borne": () =>
+    figure(terrain(), "Le terrain, la zone et le rectangle de $500$ m sur $200$ m, en pointillé."),
   "demi-independance": () =>
     figure(temoin(), "Zones où chaque fonction est positive. Au point (0,8 ; 0,8), la densité du couple vaut 0 et le produit des marginales 0,292."),
   "pont-trajectoire": () =>
@@ -226,6 +307,11 @@ export const bilans = {
     figure(durees(b), `En clair, la densité de la durée de route, par minute. En bleu, ${b.durees.length.toLocaleString("fr-FR")} trajets simulés : ${part(b.durees.filter((x) => x > b.annonce).length, b.durees.length)} dépassent la durée annoncée, pour 5 % prévus.`),
   materiel: (b) =>
     figure(comptages(b), `En bleu, les probabilités exactes. En jaune, la loi normale de mêmes espérance et variance ; en clair, la loi de Poisson. Pour les balises, seule la loi de Poisson convient ; pour les caisses, la loi normale suffit.`),
+  simulateur: (b) =>
+    figure(cibles(b), `${b.juste.length} cibles simulées par formule. En jaune, celles à moins de 500 m du centre : ${proches(b.juste)} avec $\\sqrt U$, ${proches(b.sergent)} avec $U$, pour 25 % prévus.`),
+  croissant: (b) =>
+    figure(terrain(b.points), `Les ${b.points.length.toLocaleString("fr-FR")} premiers points d’une nouvelle série. En jaune, ceux qui tombent dans la zone.`) +
+    figure(proportions(b), `En bleu, la proportion au fil de cette série, en % : ${part(b.touches, b.n)} après ${b.n.toLocaleString("fr-FR")} tirages. En clair, la vraie valeur, ${part(b.aire, 1)}, que l’équipe ne connaît pas. En pointillé, la marge de 0,01, soit un point. L’erreur est bien plus petite que la garantie : Tchebychev est prudent, mais ici cela ne coûte rien.`),
   appareil: (b) =>
     figure(erreurs(b), `Erreur, en mètres, de la moyenne de 64 mesures, sur ${b.series.toLocaleString("fr-FR")} séries simulées par appareil. En jaune, les erreurs d’au moins 0,5 m : ${part(b.regulier.risque * b.series, b.series)} des séries avec un bruit normal, ${part(b.rares.risque * b.series, b.series)} avec des pics rares. Les deux appareils ont pourtant le même écart type.`),
   menteur: (b) =>

@@ -69,6 +69,7 @@ export default {
     },
   },
   piece: "Rare à chaque instant ne veut pas dire fini.",
+  trace: "une distance incertaine au pont",
   bilans: [
     { seuil: 70, texte: "La distance est garantie et vous savez quels échos ignorer. Le convoi s’engage sur le pont." },
     { seuil: 40, texte: "Le convoi s’engage sur le pont. Relisez ce que chaque théorème suppose avant de l’appliquer." },

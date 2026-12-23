@@ -43,6 +43,7 @@ export function simuler(graine, n = 100000) {
 export default {
   id: "menteur",
   numero: 8,
+  apres: [3],
   titre: "Le capteur menteur",
   resume: "Plus on mesure, plus la position annoncée s’éloigne. L’appareil a-t-il été saboté ?",
   situation:
@@ -71,6 +72,7 @@ export default {
     },
   },
   piece: "Personne n’a menti. Avant d’appliquer un théorème, lire ce qu’il demande.",
+  trace: "un appareil accusé à tort",
   bilans: [
     { seuil: 45, texte: "Pas de saboteur, donc. Seulement un théorème qu’on n’avait pas lu jusqu’au bout. L’affaire est close." },
     { seuil: 25, texte: "Pas de saboteur : l’appareil disait vrai. Reprenez ce que la loi des grands nombres demande. L’affaire est close." },

@@ -6,7 +6,8 @@
   "engines": {"node": ">=24"},
   "scripts": {
     "start": "node server.js",
+    "exporter:qcm": "node tools/exporter-qcm.js",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/browser.js && node tests/browser-cible.js && node tests/browser-pont.js && node tests/browser-faisceau.js && node tests/browser-menteur.js && node tests/browser-appareil.js && node tests/browser-depart.js && node tests/browser-materiel.js"
+    "test:browser": "node tests/browser.js && node tests/browser-cible.js && node tests/browser-pont.js && node tests/browser-faisceau.js && node tests/browser-menteur.js && node tests/browser-appareil.js && node tests/browser-depart.js && node tests/browser-materiel.js && node tests/browser-simulateur.js && node tests/browser-croissant.js && node tests/browser-epilogue.js && node tests/browser-debats.js && node tests/browser-classe.js && node tests/browser-3d.js && node tests/browser-essais.js && node tests/browser-ecran.js"
   }
 }

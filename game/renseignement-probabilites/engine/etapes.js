@@ -5,7 +5,8 @@ import { activity, shuffled } from "../../commun/engine/index.js";
 
 // La première proposition écrite est la bonne. Le joueur ne reçoit que des
 // positions, tirées au sort : ni la clé ni l’ordre d’écriture ne sortent d’ici.
-export function choix({ id, propositions, ...reste }) {
+// apercu : facultatif, montre ce que produit une proposition (mission 6).
+export function choix({ id, propositions, apercu, ...reste }) {
   const cles = propositions.map((_, k) => "p" + k);
   const interne = activity({
     id,
@@ -42,6 +43,8 @@ export function choix({ id, propositions, ...reste }) {
     commenter: (data, x) => proposition(data, x).erreur,
     ecrire: (data, x) => proposition(data, x).texte,
     solution: propositions[0].texte,
+    apercu: apercu && ((data, x) => apercu(proposition(data, x))),
+    temoin: apercu && (() => apercu(propositions[0])),
   };
 }
 

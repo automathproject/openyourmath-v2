@@ -49,6 +49,7 @@ export default {
     },
   },
   piece: "Cette loi n’a pas de densité, mais elle a une fonction de répartition.",
+  trace: "une attente imprévue au barrage",
   bilans: [
     { seuil: 50, texte: "Votre marge tient, et vous savez pourquoi. Le convoi part." },
     { seuil: 25, texte: "Le convoi passera. Relisez tout de même ce que devient la voie libre dans vos calculs." },

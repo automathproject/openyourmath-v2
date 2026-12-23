@@ -64,6 +64,7 @@ export default {
     },
   },
   piece: "Décorrélé ne veut pas dire indépendant.",
+  trace: "une patrouille mal dirigée",
   bilans: [
     { seuil: 55, texte: "Une coordonnée, et vous réduisez la zone de recherche. La patrouille est en route." },
     { seuil: 30, texte: "La patrouille est en route. La prochaine fois, regardez la forme de la zone avant de multiplier." },

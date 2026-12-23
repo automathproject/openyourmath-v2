@@ -52,6 +52,7 @@ export default {
     },
   },
   piece: "Une approximation a un domaine d’emploi.",
+  trace: "des caisses mal comptées",
   bilans: [
     { seuil: 45, texte: "Le chargement est prêt, sans une caisse de trop. En route pour la dernière étape." },
     { seuil: 25, texte: "Le chargement est prêt. Revoyez ce qui sépare un événement rare d’un grand effectif avant de choisir une approximation." },

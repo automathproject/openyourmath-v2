@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, erreurs typiques, brouillon, reprise par code et bilan vérifiés.", async ({ page, mobile, controle, option, valider, etape }) => {
+await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, erreurs typiques, brouillon, reprise par code et bilan vérifiés.", async ({ page, mobile, controle, option, valider, etape, jusqua }) => {
   // Téléphone : erreurs typiques, second essai, brouillon, rechargement, code.
   const a = await mobile();
   await a.check("#remember");
@@ -71,11 +71,13 @@ await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, er
   await a.getByText("≈ 20,7944").waitFor();
   await controle(a, "mobile-calcul");
   await valider(b);
-  await b.getByText(/Mission accomplie · 30/).waitFor();
+  await jusqua(b, b.getByText(/Mission accomplie · 30/));
   await b.getByText("Pièce ajoutée au carnet").waitFor();
   await controle(b, "bureau-5-bilan");
   await b.click("#etape [data-salle]");
-  await b.getByText("Carnet", { exact: true }).waitFor();
+  await b.click("#reperes [data-aller=carnet]");
+  await b.getByRole("heading", { name: "Carnet" }).waitFor();
+  await b.click("#reperes [data-aller=dossiers]");
 
   // Mission 1 dans la même partie : erreurs typiques, puis bilan.
   const choisir = async (tex) => {
@@ -116,18 +118,24 @@ await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, er
   await b.fill("[name=x]", "(1/10)/(1/10+1/15)");
   await b.getByText("= 0,6", { exact: true }).waitFor();
   await valider(b);
-  await b.getByText("Mission accomplie · 70 / 80 points").waitFor();
+  await jusqua(b, b.getByText("Mission accomplie · 70 / 80 points"));
   await controle(b, "bureau-balises-bilan");
   await b.click("#etape [data-salle]");
-  await b.getByText("100 / 614 points").waitFor();
+  await b.getByText("100 / 814 points").waitFor();
   await b.click("#home");
   assert.equal(await b.locator("[data-ouvrir]").count(), 0, "partie non mémorisée");
   await a.reload();
   await a.click("[data-ouvrir]");
-  await a.getByText("100 / 614 points").waitFor();
-  assert.equal(await a.getByText("Relire le dossier").count(), 2);
+  await a.getByText("100 / 814 points").waitFor();
+  // Ordre conseillé, sans rien fermer.
+  assert.equal(await a.getByText("Conseillée maintenant").count(), 1);
+  await a.locator("[data-mission=faisceau].primary", { hasText: "Conseillée maintenant" }).waitFor();
+  assert.equal(await a.locator("[data-mission].primary").count(), 1);
+  await a.getByText(/^De préférence après les missions 3 et 4$/).waitFor();
+  assert.equal(await a.locator("[data-mission]:disabled").count(), 0);
+  assert.equal(await a.getByText("Trancher le désaccord").count(), 2);
   await controle(a, "mobile-9-salle");
   await a.click("[data-mission=balises]");
-  await a.getByText("Mission accomplie · 70 / 80 points").waitFor();
+  await jusqua(a, a.getByText("Mission accomplie · 70 / 80 points"));
   await controle(a, "mobile-balises-bilan");
 });

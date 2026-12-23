@@ -29,7 +29,9 @@ export function render3d(host, pose, build, interactions) {
     host.replaceChildren(renderer.domElement);
     const release = build({ scene, clock, reduce, assets });
     if (release) cleanup.push(release);
-    const motion = createCamera(host, renderer, pose, reduce);
+    const motion = createCamera(host, renderer, pose, reduce, (camera) =>
+      renderer.render(scene, camera),
+    );
     cleanup.push(motion.dispose);
     // Copie de l'image courante, pour un fondu vers l'écran suivant : rendue
     // et copiée dans la même tâche, avant que le navigateur n'efface le tampon.

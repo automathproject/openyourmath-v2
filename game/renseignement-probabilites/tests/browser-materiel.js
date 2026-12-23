@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("L’état du matériel · Poisson, normale, correction de continuité, stock et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape }) => {
+await parcours("L’état du matériel · Poisson, normale, correction de continuité, stock et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, jusqua }) => {
   const a = await mobile();
   await a.click("#solo");
   await a.click("[data-mission=materiel]");
@@ -29,7 +29,7 @@ await parcours("L’état du matériel · Poisson, normale, correction de contin
   await etape(a, 5);
   await a.fill("[name=x]", "55");
   await valider(a);
-  await a.getByText("Mission accomplie · 50 / 60 points").waitFor();
+  await jusqua(a, a.getByText("Mission accomplie · 50 / 60 points"));
   await controle(a, "materiel-mobile-bilan");
   await a.click("#personal");
   await a.waitForSelector("#secret:not([hidden])");
@@ -39,7 +39,7 @@ await parcours("L’état du matériel · Poisson, normale, correction de contin
   await b.fill("#reprise input", code);
   await b.click("#reprise button");
   await b.click("[data-mission=materiel]");
-  await b.getByText("Mission accomplie · 50 / 60 points").waitFor();
+  await jusqua(b, b.getByText("Mission accomplie · 50 / 60 points"));
   await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
   assert.equal(await b.locator("#etape svg").count(), 1);
   await controle(b, "materiel-bureau");

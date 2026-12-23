@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("La cible · calcul de 2/π, raisons fausses, figures et bilan vérifiés sur ordinateur et mobile.", async ({ page, mobile, controle, valider, etape, option }) => {
+await parcours("La cible · calcul de 2/π, raisons fausses, figures et bilan vérifiés sur ordinateur et mobile.", async ({ page, mobile, controle, valider, etape, option, jusqua }) => {
   const a = await page({ width: 1280, height: 900 });
   await a.click("#solo");
   await a.click("[data-mission=cible]");
@@ -42,14 +42,14 @@ await parcours("La cible · calcul de 2/π, raisons fausses, figures et bilan v�
   await etape(a, 7, 7);
   await controle(a, "cible-7");
   await nombre("racine(1-0,8^2)");
-  await a.getByText("Mission accomplie · 55 / 70 points").waitFor();
+  await jusqua(a, a.getByText("Mission accomplie · 55 / 70 points"));
   await controle(a, "cible-bilan");
   const b = await mobile();
   await b.getByText("Reprendre avec un code").click();
   await b.fill("#reprise input", code);
   await b.click("#reprise button");
   await b.click("[data-mission=cible]");
-  await b.getByText("Mission accomplie · 55 / 70 points").waitFor();
+  await jusqua(b, b.getByText("Mission accomplie · 55 / 70 points"));
   assert(await b.locator("#etape svg .point").count() > 10);
   await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
   await controle(b, "cible-mobile");

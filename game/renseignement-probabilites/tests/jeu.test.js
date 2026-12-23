@@ -144,6 +144,11 @@ test("Brouillon, reprise par code et tirage conservés", async (t) => {
   assert.equal(autre.progress.drafts.repartition.values.x, "2");
 });
 
+test("Ordre conseillé · une mission ne renvoie qu’à des missions précédentes", () => {
+  assert.deepEqual(missions.map((m) => m.numero), missions.map((_, k) => k + 1));
+  for (const m of missions) for (const n of m.apres ?? []) assert(n > 0 && n < m.numero, m.id);
+});
+
 test("L’ordre des propositions varie d’un joueur à l’autre", () => {
   const vus = new Set();
   for (let k = 0; k < 40; k++) {
@@ -158,8 +163,7 @@ test("Classe · la vue enseignant ne contient ni jeton ni tirage", async (t) => 
   const prof = await send("create");
   const cle = { code: prof.code, token: prof.token };
   const eleve = await send("join", { code: prof.code, name: "Lou" });
-  assert.equal(eleve.missions, undefined);
-  await send("start", cle);
+  await send("mission", { ...cle, i: "barrage", ouvrir: true });
   await send("answer", { code: prof.code, token: eleve.token, i: "immediat", essai: 1, x: 0.4 });
   const vue = await send("state", cle);
   assert.equal(vue.players[0].score, 10);

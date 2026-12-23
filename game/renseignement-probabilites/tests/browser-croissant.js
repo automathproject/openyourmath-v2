@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { parcours } from "./navigateur.js";
+
+await parcours("Le croissant · majoration, 18 000 tirages, lecture et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option, jusqua }) => {
+  const a = await mobile();
+  await a.click("#solo");
+  await a.click("[data-mission=croissant]");
+  const texte = async (t) => {
+    await a.locator(".option", { hasText: t }).click();
+    await valider(a);
+  };
+  await etape(a, 1);
+  await controle(a, "croissant-mobile-1");
+  await option(a, /^p\(1-p\)$/).click();
+  await valider(a);
+  await etape(a, 2);
+  await texte("car c’est le maximum");
+  await a.getByText(/n’utilise pas la carte/).waitFor();
+  await controle(a, "croissant-mobile-2");
+  await texte("augmente avec");
+  await etape(a, 3);
+  await a.fill("[name=x]", "500");
+  await valider(a);
+  await a.getByText(/C’est le nombre du sergent/).waitFor();
+  await a.fill("[name=x]", "0,09/(0,05×0,01^2)");
+  await valider(a);
+  await etape(a, 4);
+  await controle(a, "croissant-mobile-4");
+  await texte("séries malchanceuses");
+  await etape(a, 5);
+  await option(a, /^100$/).click();
+  await valider(a);
+  await jusqua(a, a.getByText("Mission accomplie · 45 / 60 points"));
+  await controle(a, "croissant-mobile-bilan");
+  await a.click("#personal");
+  await a.waitForSelector("#secret:not([hidden])");
+  const code = await a.innerText("#secret output");
+  const b = await page({ width: 1280, height: 900 });
+  await b.getByText("Reprendre avec un code").click();
+  await b.fill("#reprise input", code);
+  await b.click("#reprise button");
+  await b.click("[data-mission=croissant]");
+  await jusqua(b, b.getByText("Mission accomplie · 45 / 60 points"));
+  await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
+  assert.equal(await b.locator("svg[role=img]").count(), 3);
+  await controle(b, "croissant-bureau");
+});

@@ -458,5 +458,94 @@
       "materiel-stock": 0.8203,
       "materiel-decision": 55
     }
+  },
+  "simulateur": {
+    "uuid": "Nw2k",
+    "data": {
+      "libre": 0.4,
+      "attente": 10,
+      "rayon": 0.5
+    },
+    "questions": [
+      {
+        "anchor": "la même loi que $T$",
+        "fields": [
+          "simulateur-attente"
+        ]
+      },
+      {
+        "anchor": "la même loi que l'impact $X$",
+        "fields": [
+          "simulateur-impact"
+        ]
+      },
+      {
+        "anchor": "à moins de $500$ mètres",
+        "fields": [
+          "simulateur-proche"
+        ]
+      },
+      {
+        "anchor": "la même loi que $R$",
+        "fields": [
+          "simulateur-rayon"
+        ]
+      },
+      {
+        "anchor": "d'angle $\\pi U$",
+        "fields": [
+          "simulateur-couple"
+        ]
+      }
+    ],
+    "numbers": {
+      "simulateur-proche": 0.25
+    }
+  },
+  "croissant": {
+    "uuid": "Mc9d",
+    "data": {
+      "rectangle": [
+        0.5,
+        0.2
+      ],
+      "ecart": 0.01,
+      "risque": 0.05
+    },
+    "questions": [
+      {
+        "anchor": "la variance de $X_1$",
+        "fields": [
+          "croissant-variance"
+        ]
+      },
+      {
+        "anchor": "une majoration de $p(1-p)$",
+        "fields": [
+          "croissant-borne"
+        ]
+      },
+      {
+        "anchor": "inégalité de Tchebychev",
+        "fields": [
+          "croissant-tirages"
+        ]
+      },
+      {
+        "anchor": "on observe une proportion",
+        "fields": [
+          "croissant-lecture"
+        ]
+      },
+      {
+        "anchor": "Par combien faut-il multiplier",
+        "fields": [
+          "croissant-precision"
+        ]
+      }
+    ],
+    "numbers": {
+      "croissant-tirages": 18000
+    }
   }
 }

@@ -7,6 +7,9 @@ import {
   totalScore,
 } from "../../commun/engine/index.js";
 import missions from "./missions/index.js";
+import debats from "./debats.js";
+import { rejouer } from "./nuit.js";
+import { accessible, ouvrir, suivi, tableau } from "./classe.js";
 
 // Barème validé (D18) : tous les points au premier essai, la moitié au
 // second, puis la réponse est donnée et la partie continue. Un pari n’a qu’un
@@ -17,7 +20,7 @@ const permis = (e) => e.essais ?? essais;
 const texte = (t, ...tirage) => (typeof t === "function" ? t(...tirage) : t);
 const gain = (etape, n) => (n === 1 ? etape.points : etape.points / 2);
 const somme = (etapes) => etapes.reduce((s, e) => s + e.points, 0);
-const toutes = missions.flatMap((m) => m.etapes);
+const toutes = [...missions.flatMap((m) => m.etapes), ...debats];
 
 // Une étape jamais tentée n’est pas enregistrée : son tirage se déduit de la
 // graine du joueur. Une partie ancienne accueille ainsi les missions ajoutées.
@@ -27,9 +30,15 @@ const etat = (p, e) =>
     essais: [],
   };
 const courante = (p, m) => m.etapes.find((e) => !etat(p, e).fin);
-const ouverte = (p, id) => {
-  const m = missions.find((m) => m.etapes.some((e) => e.id === id));
-  const e = m && courante(p, m);
+// Un désaccord s’ouvre quand sa mission est finie : il en utilise les résultats.
+const debatOuvert = (p, d) =>
+  !courante(p, missions.find((m) => m.id === d.mission));
+const ouverte = (s, p, id) => {
+  const d = debats.find((d) => d.id === id);
+  const m = missions.find((m) => m.id === d?.mission || m.etapes.some((e) => e.id === id));
+  if (!m || !accessible(s, m)) return;
+  if (d) return debatOuvert(p, d) && !etat(p, d).fin ? d : undefined;
+  const e = courante(p, m);
   return e?.id === id ? e : undefined;
 };
 const gains = (p, etapes) =>
@@ -61,6 +70,9 @@ function etapeFinie(e, { data, essais, fin }) {
     explication: texte(e.explication, data, essais.at(-1).x),
     points: fin.delta,
     maximum: e.points,
+    // La bonne formule simulée et, si l’étape est perdue, la dernière essayée.
+    temoin: e.temoin?.(),
+    rate: essais.at(-1).juste ? undefined : e.apercu?.(data, essais.at(-1).x),
   };
 }
 // Le joueur ne reçoit de l’étape en cours que l’énoncé, ses propositions et le
@@ -78,17 +90,44 @@ function etapeOuverte(mission, e, { data, essais: faits }) {
     essais: permis(e),
     enJeu: gain(e, faits.length + 1),
     ...(dernier && {
-      retour: { x: dernier.x, texte: e.commenter(data, dernier.x) },
+      retour: {
+        x: dernier.x,
+        texte: e.commenter(data, dernier.x),
+        apercu: e.apercu?.(data, dernier.x),
+      },
     }),
   };
 }
 
-function dossier(p, m) {
+function desaccord(p, m, ferme) {
+  const d = debats.find((d) => d.mission === m.id);
+  if (!d) return;
+  const e = etat(p, d);
+  if (ferme && !e.fin) return;
+  return {
+    titre: d.titre,
+    avis: d.avis,
+    ...(e.fin
+      ? { finie: etapeFinie(d, e) }
+      : { courante: etapeOuverte({ etapes: [d], repliques: {} }, d, e) }),
+  };
+}
+
+const commencee = (p, m) => m.etapes.some((e) => p.etapes[e.id]);
+function dossier(s, p, m) {
+  const ferme = !accessible(s, m);
+  // D’une mission pas encore ouverte, l’élève ne connaît que le titre.
+  if (ferme && !commencee(p, m))
+    return { id: m.id, numero: m.numero, titre: m.titre, apres: [], total: m.etapes.length, finies: [], ferme };
   const e = courante(p, m);
   const score = total(gains(p, m.etapes));
+  const niveau = m.bilans.findIndex((b) => score >= b.seuil);
   return {
     id: m.id,
+    ferme: ferme || undefined,
     numero: m.numero,
+    // Missions conseillées avant celle-ci : un conseil, jamais un verrou.
+    apres: m.apres ?? [],
     titre: m.titre,
     resume: m.resume,
     situation: m.situation,
@@ -101,11 +140,15 @@ function dossier(p, m) {
       .filter((x) => etat(p, x).fin)
       .map((x) => etapeFinie(x, etat(p, x))),
     ...(e
-      ? { courante: etapeOuverte(m, e, etat(p, e)) }
+      ? !ferme && { courante: etapeOuverte(m, e, etat(p, e)) }
       : {
           bilan: {
-            texte: m.bilans.find((b) => score >= b.seuil).texte,
+            texte: m.bilans[niveau].texte,
+            // Sur la carte du convoi : 0, étape bien passée ; sinon, une trace.
+            niveau,
+            trace: niveau ? m.trace : undefined,
             piece: m.piece,
+            desaccord: desaccord(p, m, ferme),
             // Le barrage garde la graine des premières parties.
             ...m.simuler(
               p.graine + (m.id === "barrage" ? "" : "/" + m.id) + "/simulation",
@@ -114,6 +157,11 @@ function dossier(p, m) {
         }),
   };
 }
+
+const epilogue = {
+  qui: "La colonelle",
+  texte: "Vous m’avez donné des nombres. Ce sont vos hypothèses qui ont fait passer le convoi.",
+};
 
 export const scenario = {
   format: {
@@ -124,18 +172,24 @@ export const scenario = {
   soloName: "Officier de quart",
   setup(s) {
     s.timing = "none";
+    if (s.solo) return;
+    // Une classe joue au fil du cours : pas de départ commun, on rejoint quand
+    // on veut. Aucune mission n’est ouverte tant que l’enseignant ne le décide.
+    s.status = "live";
+    s.ouvertes = [];
   },
   initialize(s, p) {
     p.graine = [s.code, p.id, crypto.randomUUID()].join("/");
     p.etapes = {};
   },
   points,
-  complete: (_, p) => missions.every((m) => !courante(p, m)),
-  draftFields(_, p, i) {
-    if (ouverte(p, i)) return ["x"];
+  complete: (_, p) => toutes.every((e) => etat(p, e).fin),
+  onAction: ouvrir,
+  draftFields(s, p, i) {
+    if (ouverte(s, p, i)) return ["x"];
   },
-  act(_, p, q, now) {
-    const e = q.action === "answer" && ouverte(p, q.i);
+  act(s, p, q, now) {
+    const e = q.action === "answer" && ouverte(s, p, q.i);
     must(e, "Cette étape est fermée.");
     const etape = (p.etapes[e.id] ??= etat(p, e));
     // Un double envoi du même essai ne doit pas consommer le suivant.
@@ -156,24 +210,34 @@ export const scenario = {
   },
   view(s, who) {
     const teacher = who === s;
-    const board = rank(s.players.map((p) => summary(s, p)));
     const base = {
       code: s.code,
       solo: s.solo,
       teacher,
       status: s.status,
       route: toutes.map((e) => e.id),
-      board,
     };
-    if (teacher) return { ...base, players: board, log: s.log };
-    const vue = {
+    if (teacher) {
+      const board = rank(s.players.map((p) => ({ ...summary(s, p), suivi: suivi(p) })));
+      return { ...base, board, players: board, log: s.log, missions: tableau(s) };
+    }
+    const me = summary(s, who);
+    const visibles = missions.filter((m) => accessible(s, m) || commencee(who, m));
+    // En classe, la nuit se joue à la clôture, avec les seules décisions prises.
+    const fini = missions.every((m) => !courante(who, m)) ||
+      (s.status === "closed" && visibles.length > 0);
+    return {
       ...base,
-      me: summary(s, who),
+      // Un élève ne reçoit ni le nom ni le score des autres.
+      board: [me],
+      me,
       progress: who.progress,
-      maximum: somme(toutes),
+      maximum: somme([...visibles.flatMap((m) => m.etapes), ...debats.filter((d) => visibles.some((m) => m.id === d.mission))]),
+      missions: missions.map((m) => dossier(s, who, m)),
+      ...(fini && {
+        epilogue: { ...epilogue, nuit: rejouer(who.etapes, who.graine + "/nuit") },
+      }),
     };
-    if (s.status === "waiting") return vue;
-    return { ...vue, missions: missions.map((m) => dossier(who, m)) };
   },
 };
 export const play = createGame(scenario);

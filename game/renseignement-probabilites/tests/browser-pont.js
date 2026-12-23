@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("Le pont · 320 mesures, bosses glissantes, échos et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option }) => {
+await parcours("Le pont · 320 mesures, bosses glissantes, échos et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option, jusqua }) => {
   const a = await mobile();
   await a.click("#solo");
   await a.click("[data-mission=pont]");
@@ -45,14 +45,14 @@ await parcours("Le pont · 320 mesures, bosses glissantes, échos et bilan véri
   await texte("la somme des");
   await a.getByText(/demande des tours indépendants/).waitFor();
   await texte("il ne revient plus");
-  await a.getByText("Mission accomplie · 70 / 90 points").waitFor();
+  await jusqua(a, a.getByText("Mission accomplie · 70 / 90 points"));
   await controle(a, "pont-mobile-bilan");
   const b = await page({ width: 1280, height: 900 });
   await b.getByText("Reprendre avec un code").click();
   await b.fill("#reprise input", code);
   await b.click("#reprise button");
   await b.click("[data-mission=pont]");
-  await b.getByText("Mission accomplie · 70 / 90 points").waitFor();
+  await jusqua(b, b.getByText("Mission accomplie · 70 / 90 points"));
   await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
   assert.equal(await b.locator(".case.touche").count(), 12);
   await controle(b, "pont-bureau");

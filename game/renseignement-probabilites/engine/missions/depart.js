@@ -63,6 +63,7 @@ export default {
     },
   },
   piece: "Les variances s’ajoutent si les étapes sont indépendantes ; la fonction caractéristique donne toute la loi.",
+  trace: "un horaire mal annoncé",
   bilans: [
     { seuil: 50, texte: "Heure transmise au poste. Ils peuvent compter dessus." },
     { seuil: 30, texte: "Heure transmise. Reprenez la somme de deux variables indépendantes : ce qui s’ajoute, et ce qui ne s’ajoute pas." },

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("L’heure de départ · convolution, lois normales, durée annoncée et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option }) => {
+await parcours("L’heure de départ · convolution, lois normales, durée annoncée et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option, jusqua }) => {
   const a = await mobile();
   await a.click("#solo");
   await a.click("[data-mission=depart]");
@@ -37,7 +37,7 @@ await parcours("L’heure de départ · convolution, lois normales, durée annon
   await a.getByText(/Seul un retard compte/).waitFor();
   await a.fill("[name=x]", "70+1,645×5");
   await valider(a);
-  await a.getByText("Mission accomplie · 55 / 70 points").waitFor();
+  await jusqua(a, a.getByText("Mission accomplie · 55 / 70 points"));
   await controle(a, "depart-mobile-bilan");
   await a.click("#personal");
   await a.waitForSelector("#secret:not([hidden])");
@@ -47,7 +47,7 @@ await parcours("L’heure de départ · convolution, lois normales, durée annon
   await b.fill("#reprise input", code);
   await b.click("#reprise button");
   await b.click("[data-mission=depart]");
-  await b.getByText("Mission accomplie · 55 / 70 points").waitFor();
+  await jusqua(b, b.getByText("Mission accomplie · 55 / 70 points"));
   await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
   assert.equal(await b.locator("svg[role=img]").count(), 2);
   await controle(b, "depart-bureau");

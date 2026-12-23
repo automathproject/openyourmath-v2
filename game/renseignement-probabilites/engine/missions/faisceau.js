@@ -49,6 +49,7 @@ export default {
     },
   },
   piece: "Des impacts bien réels, mais une espérance infinie. À garder.",
+  trace: "un guetteur mal placé",
   bilans: [
     { seuil: 45, texte: "Les guetteurs sont en place. Gardez cette loi en tête, elle n’a pas fini de nous occuper." },
     { seuil: 25, texte: "Les guetteurs sont en place. Reprenez le passage de l’angle à la distance : tout part de la fonction de répartition." },

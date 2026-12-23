@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option }) => {
+await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option, jusqua }) => {
   const a = await mobile();
   await a.click("#solo");
   await a.click("[data-mission=faisceau]");
@@ -33,7 +33,7 @@ await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan e
   await a.locator("[name=x]").pressSequentially("0,45π)");
   await a.getByText("≈ 6,31375", { exact: true }).waitFor();
   await valider(a);
-  await a.getByText("Mission accomplie · 45 / 60 points").waitFor();
+  await jusqua(a, a.getByText("Mission accomplie · 45 / 60 points"));
   await controle(a, "faisceau-mobile-bilan");
   await a.click("#personal");
   await a.waitForSelector("#secret:not([hidden])");
@@ -43,7 +43,7 @@ await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan e
   await b.fill("#reprise input", code);
   await b.click("#reprise button");
   await b.click("[data-mission=faisceau]");
-  await b.getByText("Mission accomplie · 45 / 60 points").waitFor();
+  await jusqua(b, b.getByText("Mission accomplie · 45 / 60 points"));
   await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
   assert.equal(await b.locator(".rayon").count(), 8);
   await controle(b, "faisceau-bureau");

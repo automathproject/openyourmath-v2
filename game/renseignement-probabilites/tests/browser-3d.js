@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import missions from "../engine/missions/index.js";
+import { parcours } from "./navigateur.js";
+
+await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2D, convoi et repli sans WebGL vérifiés.", async ({ page, mobile, controle }) => {
+  const prete = (p) => p.waitForSelector("#scene[data-pret] canvas", { state: "attached", timeout: 25000 });
+  const pause = (p, ms) => p.waitForTimeout(ms);
+  const a = await page({ width: 1280, height: 860 });
+  await a.click("#solo");
+  await prete(a);
+  await pause(a, 1500);
+  await controle(a, "3d-1-ensemble");
+  const triangles = Number(await a.locator("#scene").getAttribute("data-triangles"));
+  assert(triangles > 5000 && triangles < 80000, "triangles : " + triangles);
+  // Le survol nomme le lieu ; le clic ouvre son dossier.
+  const boite = await a.locator("#scene canvas").boundingBox();
+  let trouve;
+  for (let y = 0.25; y < 0.95 && !trouve; y += 0.06)
+    for (let x = 0.08; x < 0.95 && !trouve; x += 0.05) {
+      await a.mouse.move(boite.x + x * boite.width, boite.y + y * boite.height);
+      const tip = a.locator(".inspect-tip:not([hidden])");
+      if (await tip.count() && (await tip.innerText()).startsWith("2. Le barrage")) trouve = [x, y];
+    }
+  assert(trouve, "le barrage est introuvable dans la vallée");
+  await a.mouse.click(boite.x + trouve[0] * boite.width, boite.y + trouve[1] * boite.height);
+  await a.getByRole("heading", { name: "Le barrage" }).waitFor();
+  await a.waitForSelector("#scene.proche");
+  await pause(a, 2500);
+  await controle(a, "3d-2-barrage");
+  // Bascule en 2D et retour, dans le dossier puis dans la salle.
+  await a.click("#relief");
+  await a.waitForSelector("#scene", { state: "hidden" });
+  assert.equal(await a.locator("#scene canvas").count(), 0);
+  await a.click(".retour-salle");
+  await a.waitForSelector(".carte-convoi");
+  await a.click("#relief");
+  await prete(a);
+  assert.equal(await a.locator(".carte-convoi").count(), 0);
+
+  // Chaque lieu de près, puis la vallée quand le convoi est arrivé.
+  const b = await mobile();
+  await b.emulateMedia({ reducedMotion: "reduce" });
+  await b.click("#solo");
+  await prete(b);
+  await pause(b, 800);
+  await b.click("#reperes [data-volet=infos]");
+  await pause(b, 500);
+  await controle(b, "3d-3-mobile");
+  await b.click("#reperes [data-aller=dossiers]");
+  for (const m of process.env.CAPTURES ? missions : missions.slice(0, 2)) {
+    await b.click(`[data-mission=${m.id}]`);
+    await pause(b, 500);
+    if (process.env.CAPTURES) await b.locator("#scene").screenshot({ path: `${process.env.CAPTURES}/3d-lieu-${String(m.numero).padStart(2, "0")}.png` });
+    await b.click(".retour-salle");
+  }
+  await b.click("#personal");
+  await b.waitForSelector("#secret:not([hidden])");
+  const code = await b.innerText("#secret output");
+  const appel = async (q) => (await b.request.post(new URL("api", b.url()).href, { data: q })).json();
+  let v = await appel({ action: "resumePlayer", secret: code });
+  const cle = { code: v.code, token: v.token };
+  const jouer = async (liste) => {
+    for (const m of liste) for (const e of m.etapes) {
+      const c = v.missions.find((x) => x.id === m.id).courante;
+      v = await appel({ ...cle, action: "answer", i: e.id, essai: 1, x: e.gain ? 0 : (e.attendu ?? c.options.indexOf(e.propositions[0].texte)) });
+    }
+  };
+  const reprendre = async (nom) => {
+    await a.goto(a.url());
+    await a.emulateMedia({ reducedMotion: "reduce" });
+    await a.reload();
+    await a.getByText("Reprendre avec un code").click();
+    await a.fill("#reprise input", code);
+    await a.click("#reprise button");
+    await prete(a);
+    await pause(a, 800);
+    await controle(a, nom);
+  };
+  await jouer(missions.slice(0, 5));
+  await reprendre("3d-4-milieu");
+  await jouer(missions.slice(5));
+  await reprendre("3d-5-aube");
+
+  // Sans WebGL, le jeu reste entier.
+  const c = await page({ width: 1024, height: 800 });
+  await c.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...r) { return /webgl/.test(type) ? null : get.call(this, type, ...r); };
+    // Three.js signale lui-même l’échec dans la console : c’est attendu ici.
+    console.error = () => {};
+  });
+  await c.reload();
+  await c.click("#solo");
+  await c.getByText("Le jeu continue en 2D.").waitFor();
+  await c.waitForSelector(".carte-convoi");
+}, { relief: true });

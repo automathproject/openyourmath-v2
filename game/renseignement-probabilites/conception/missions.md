@@ -26,16 +26,16 @@ Les missions suivent les chapitres 2 et 3 du polycopié. Le chapitre 1 (tribus, 
 | Mission | Notions travaillées | À ouvrir après (polycopié) | État |
 |---|---|---|---|
 | 1. Exponentielle | Densité, minimum et maximum, identification du capteur | 2.II.2 Loi exponentielle | Terminée |
-| 2. Loi mixte | Fonction de répartition, saut, espérance | 2.I.6 Espérance et 2.II.2 | Proposée |
+| 2. Loi mixte | Fonction de répartition, saut, espérance | 2.I.6 Espérance et 2.II.2 | Validée |
 | 3. Changement de variable | Méthode de la fonction de répartition, espérance infinie | 2.II.5, variante de la loi de Cauchy | Validée |
 | 4. Cible localisée | Densité d’un couple, marginales, covariance, indépendance | 2.III.7 Indépendance | Validée |
 | 5. Somme | Convolution, fonction caractéristique, loi normale et table | 2.III.10 Fonction caractéristique | Validée |
-| 6. Simulation | Inversion, uniforme dans un disque, Box-Müller | 3.III Simulation de lois | Proposée |
-| 7. Tchebychev et bosses glissantes | Convergences en probabilité et presque sûre, Borel-Cantelli | 3.I.3 Types de convergence | Validée, sauf Borel-Cantelli, proposé |
+| 6. Simulation | Inversion avec saut, loi à densité, uniforme dans un demi-disque, indépendance des tirages | 3.III Simulation de lois | Validée |
+| 7. Tchebychev et bosses glissantes | Convergences en probabilité et presque sûre, Borel-Cantelli | 3.I.3 Types de convergence | Validée |
 | 8. Grands nombres | Loi des grands nombres et son hypothèse | 3.I.6 Loi des grands nombres | Validée |
 | 9. Tchebychev ou TCL | Convergence en loi, choix de l’outil | 3.I.5 Théorème central limite | Validée |
 | 10. Approximations | Binomiale vers Poisson ou normale, correction de continuité | 3.I.4 et 3.I.5 | Validée |
-| 11. Monte Carlo | Nombre de tirages sans connaître $p$ | 3.II Monte Carlo | Validée, variantes à trancher |
+| 11. Monte Carlo | Nombre de tirages sans connaître $p$ | 3.II Monte Carlo | Validée |
 
 La mission 1 n’utilise que l’indépendance d’événements pour le minimum et le maximum : elle peut donc précéder les couples.
 
@@ -74,7 +74,7 @@ Cette mission distincte, intégrée au jeu, porte sur la fonction de répartitio
 - **Contexte retenu.** L’analogie du feu rouge, transposée en point de contrôle ou barrage militaire.
 - **Modèle.** L’attente est nulle si la voie est libre ; sinon elle suit une loi continue.
 
-**Valeurs proposées.** La voie est libre avec la probabilité 0,4. Sinon, l’attente suit une loi exponentielle de moyenne 10 minutes.
+**Valeurs.** La voie est libre avec la probabilité 0,4. Sinon, l’attente suit une loi exponentielle de moyenne 10 minutes.
 
 $$
 F(t) = \begin{cases} 0 & \text{si } t < 0 \\ 1 - 0{,}6\,e^{-t/10} & \text{si } t \ge 0 \end{cases}
@@ -169,18 +169,23 @@ L’étape 6 donne trois valeurs de la table normale ; le joueur choisit la bonn
 
 ## 6. Le simulateur : simulation de lois
 
-Le joueur dispose de variables $U$ et $V$ indépendantes, uniformes sur $]0, 1[$. Il choisit la formule de tirage de chaque élément du trajet.
+**Codée, validée le 22 décembre 2026 (D30).** Cinq étapes, 60 points. Les commentaires complets sont dans [simulateur.js](../engine/missions/simulateur.js), l’énoncé et le corrigé dans `Nw2k.tex`.
 
-| Étape | Réponse | Distracteurs et erreur typique |
-|---|---|---|
-| 1. Attente exponentielle de moyenne 10 | $-10\ln(1 - U)$ | $-\frac{1}{10}\ln(1 - U)$ : paramètre inversé · $1 - e^{-U/10}$ : appliquer $F$ au lieu de son inverse |
-| 2. Attente au barrage de la mission 2 | 0 si $U \le 0{,}4$, sinon $-10\ln\dfrac{1 - U}{0{,}6}$ | $-10\ln\dfrac{1 - U}{0{,}6}$ sans condition : attentes négatives · $-10\ln(1 - U)$ si $U > 0{,}4$ : toute attente dépasse 5 minutes |
-| 3. Rayon d’un point uniforme dans le disque unité, avec un angle uniforme | $\sqrt U$, car $P(R \le r) = r^2$ | $U$ : la moitié des points tombe dans le quart central de la surface · $U^2$ : fonction de répartition au lieu de son inverse |
-| 4. Bruit gaussien centré réduit (Box-Müller) | $\sqrt{-2\ln U}\,\cos(2\pi V)$ | $\sqrt{-2\ln U}\,\cos(2\pi U)$ : même tirage utilisé deux fois · $-2\ln U\,\cos(2\pi V)$ : racine oubliée |
+Le joueur dispose de variables $U$ et $V$ indépendantes, uniformes sur $]0, 1[$. Il simule trois lois déjà rencontrées : l’attente de la mission 2, l’impact de la mission 3 et la cible de la mission 4.
 
-$-10\ln U$ est aussi une réponse juste à l’étape 1, car $U$ et $1 - U$ ont la même loi. Il faut l’accepter ou ne pas la proposer, mais jamais la compter comme un distracteur.
+| Étape | Points | Réponse | Distracteurs et erreur typique |
+|---|---:|---|---|
+| 1. Attente au barrage | 20 | 0 si $U \le 0{,}4$, sinon $-10\ln\dfrac{1 - U}{0{,}6}$ | sans condition : attentes négatives · $-10\ln(1 - U)$ si $U > 0{,}4$ : toute attente dépasse 5 minutes · $1-0{,}6\,e^{-U/10}$ : $F$ au lieu de son inverse |
+| 2. Impact du faisceau | 10 | $\tan\left(\frac{\pi U}{2}\right)$ | $\frac2\pi\arctan U$ : $F$ au lieu de son inverse · $\tan U$ : angle limité à 1 radian · $\frac{\pi U}{2}$ : l’angle, pas l’impact |
+| 3. Cible à moins de 500 m du centre | 10 | 0,25 | 0,5 : moitié du rayon · 0,125 : disque entier · 0,393 : aire non divisée · 0,75 : contraire |
+| 4. Distance au centre, avec l’angle $\pi V$ | 10 | $\sqrt U$, car $P(R \le r) = r^2$ | $U$ : l’erreur du sergent · $U^2$ : $F$ au lieu de son inverse · $2U$ : densité prise pour une formule |
+| 5. Même $U$ pour le rayon et l’angle | 10 | Points sur une même courbe | uniformes, car chacun a la bonne loi : marginales et couple confondus · entassés au centre · hors de la zone |
 
-**Contrôle automatique.** Le nuage obtenu avec la formule choisie s’affiche sur la loi attendue. Un mauvais rayon produit un amas visible au centre.
+$\sqrt{1-U}$ et $-10\ln\frac{U}{0{,}6}$ pour $U<0{,}6$ sont aussi justes : ne jamais les ajouter comme distracteurs.
+
+**Nuage de la formule choisie.** Aux étapes 1, 2 et 4, une mauvaise réponse affiche 500 tirages de la formule essayée, face à la loi voulue. Une fois l’étape finie, la bonne formule s’affiche aussi.
+
+**Contrôle automatique.** Les tests comparent chaque formule à la loi voulue sur 20 000 tirages : seule la bonne convient.
 
 <a id="mission-tchebychev"></a>
 
@@ -339,29 +344,25 @@ Le maximum affiché est 64, mais un joueur qui reçoit le capteur à pics rares 
 
 <a id="mission-monte-carlo"></a>
 
-## 11. Monte Carlo
+## 11. Le croissant : Monte Carlo
 
-Le joueur estime la probabilité qu’une cible, uniforme dans le carré, tombe dans une zone tordue (un croissant), en comptant la proportion de tirages qui y tombent. 50 000 tirages suffisent pour une précision de 0,01 avec un risque de 5 %.
+**Codée, validée le 22 décembre 2026 (D31).** Cinq étapes, 60 points. Les commentaires complets sont dans [croissant.js](../engine/missions/croissant.js), l’énoncé et le corrigé dans `Mc9d.tex`.
 
-L’estimateur est donné, car le demander serait trop facile. La difficulté est de fixer le nombre de tirages sans connaître $p$.
+Le joueur estime la probabilité $p$ qu’un point uniforme sur un terrain de 1 km de côté tombe dans une zone au bord irrégulier. L’estimateur est donné, car le demander serait trop facile. La difficulté est de fixer le nombre de tirages sans connaître $p$. La carte aide : la zone tient dans un rectangle de 500 m sur 200 m, donc $p\le 0{,}1$.
 
-1. Variance d’une indicatrice : $p(1 - p)$.
-2. Majoration : $p(1 - p) \le \dfrac14$.
-3. Tchebychev : $n > \dfrac{20 \times \frac14}{\varepsilon^2}$.
+| Étape | Points | Réponse | Distracteurs et erreur typique |
+|---|---:|---|---|
+| 1. Variance d’une indicatrice | 10 | $p(1-p)$ | $p$ : carré de l’espérance oublié · $\sqrt{p(1-p)}$ : écart type · $\frac{p(1-p)}{n}$ : variance de la moyenne |
+| 2. Meilleure majoration | 10 | 0,09, par croissance sur $[0,\frac12]$ | 0,09 car $1-p\le 0{,}9$ : bonne conclusion, mauvaise raison · $\frac14$ : carte ignorée · aucune, car $p$ est inconnu |
+| 3. Décision : nombre de tirages | 20 | $\frac{20\times 0{,}09}{0{,}01^2}=18\,000$ (18 001 accepté) | 50 000 : $\frac14$ · 20 000 : 0,1 · 200 000 : 1 · 60 000 : écart type · 500 : l’erreur du sergent · 180 : carré oublié · 900 et 45 : risque oublié ou inversé · 3 400 à 3 600 : TCL |
+| 4. Lecture du résultat simulé | 10 | $p$ à moins de 0,01, sauf série malchanceuse, au plus 5 sur 100 | certain : risque oublié · égalité par la loi des grands nombres · 5 % des points mal classés |
+| 5. Précision dix fois plus fine | 10 | 100 fois plus de tirages | 10 · $\sqrt{10}$ · 1 |
 
-$$
-n > \frac{20 \times \tfrac14}{(0{,}01)^2} = 50\,000
-$$
+**Retournement de tension.** Ici, tirer est quasi gratuit : la prudence de Tchebychev ne coûte rien, contrairement aux capteurs des missions 7 et 9.
 
-| Distracteur | Valeur |
-|---|---:|
-| Laisser $p$ dans la formule | incalculable |
-| Prendre 1 au lieu de $\frac14$ | 200 000 |
-| Oublier le carré sur $\varepsilon$ | 500 |
+**Contrôle automatique.** Les tests vérifient que la zone tient dans le rectangle, comparent son aire (0,034) à un quadrillage et contrôlent la précision sur 100 séries.
 
-**Retournement de tension.** Ici, tirer est quasi gratuit : la prudence de Tchebychev ne coûte rien, contrairement aux capteurs de la mission précédente.
-
-**Variante proposée, non tranchée.** Estimer le temps de traversée d’une zone où des obstacles apparaissent au hasard. Une traversée très longue est rare mais pèse lourd : un joueur trop confiant s’arrête trop tôt.
+**Écartés, sur proposition de l’IA.** La traversée d’une zone à obstacles aléatoires, car la mission 8 montre déjà l’effet d’un événement rare sur une moyenne. La comparaison avec le théorème central limite, car c’est le sujet de la mission 9.
 
 <a id="suite"></a>
 
@@ -369,8 +370,7 @@ $$
 
 Les onze missions sont écrites et reliées par le [scénario](scenario.md). Le suivi détaillé est dans le [journal de conception](decisions.md#questions-ouvertes).
 
-- [ ] Relire et valider les missions proposées : 2, 3, 5, 6, 8, 10 et le complément Borel-Cantelli de la 7.
-- [ ] Relire et valider le scénario.
+- [x] Les onze missions sont validées.
+- [x] Scénario validé (D16).
 - [ ] Vérifier qu’aucune mission ne reprend un exercice d’examen à venir.
-- [ ] Variante Monte Carlo (traversée d’une zone à obstacles aléatoires) : la garder ou non.
-- [ ] Deuxième question Monte Carlo comparant avec le théorème central limite : oui ou non.
+- [x] Variantes Monte Carlo écartées (D31).
