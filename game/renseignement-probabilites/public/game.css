@@ -218,3 +218,5 @@ body > header {align-items:center} body > header span {flex:1;text-align:right}
 #revoir {margin:8px 0} @media (prefers-reduced-motion:reduce) {#revoir {display:none}}
 #terrain {margin-bottom:.8rem} #terrain[hidden] {display:none} #enonce summary {cursor:pointer;font-weight:700}
 @media (prefers-reduced-motion:reduce) {#rejouer {display:none}}
+#nuits[hidden],#route[hidden],#nuits button[hidden] {display:none} #nuits canvas {display:block;width:100%;max-width:26rem;margin:0 0 .6rem} #nuits-dit {min-height:3em} p.commandes {display:flex;flex-wrap:wrap;gap:8px}
+@media (min-width:860px) and (min-height:800px) {#nuits-dit {min-height:6em}}

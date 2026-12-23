@@ -5,6 +5,7 @@ import * as T from "../kit/three.module.min.js";
 import { primitives } from "../kit/engine/graphics/primitives.js";
 import { ciel as creerCiel } from "./ciel.js";
 import { eau, torrent } from "./eau.js";
+import { calendrier, DUREE, marques } from "./nuits.js";
 import { modeles } from "./modeles.js";
 import { CENTRE, KM_ROUTE, KM_ZONE, reperes } from "./reperes.js";
 
@@ -590,6 +591,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   }
   // La vue s’élève : à son tour, ou tout de suite si le joueur touche la scène.
   function numeroter(oui) {
+    oui &&= !nuits;
     pastilles.forEach((p) => (p.sprite.visible = oui));
     anneau.visible = oui && anneau.userData.utile;
   }
@@ -597,6 +599,68 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     viser();
     duree = 3;
     numeroter(false);
+  }
+  // Les mille nuits : le convoi refait la route, puis le défilé s’accélère.
+  const bornage = marques(g, LIEUX, etroit ? 1.45 : 1);
+  let nuits, passe = 0, dit, escorte = false;
+  // La première nuit, la caméra accompagne le convoi ; elle remonte ensuite.
+  function escorter(dt) {
+    const p = piste(ou - espace), h = etroit ? 1.25 : 1, s = 1 - Math.exp(-2.6 * dt);
+    const but = [[p.x * 0.96, 6.4 * h, p.z + 8.6 * h], [p.x, 0.9, p.z - 0.8]];
+    [pose.position, pose.lookAt].forEach((v, j) => but[j].forEach((c, i) => (v[i] += (c - v[i]) * s)));
+    arrivee = undefined;
+    escorte = true;
+  }
+  function rejouerNuits(d, bout) {
+    if (!d) {
+      if (!nuits) return;
+      nuits = undefined;
+      escorte = false;
+      gestes[1].laisser(false);
+      bornage.groupe.visible = false;
+      cacherFile();
+      camions.forEach((c) => (c.visible = true));
+      ou = but;
+      ranger();
+      if (reduce) eclairer((jour = lever));
+      return;
+    }
+    nuits = d;
+    bornage.preparer(d);
+    gestes[1].laisser(true);
+    passe = reduce || bout ? DUREE : 0;
+    dit = undefined;
+    if (passe === 0) eclairer((jour = 0));
+    numeroter(false);
+    montrerNuits();
+  }
+  function montrerNuits(dt = 0) {
+    const e = calendrier(passe, nuits.total), cle = e.vues + "/" + (e.nuit ?? "") + "/" + !!e.fini;
+    if (e.nuit !== 0 && escorte) {
+      escorte = false;
+      viser();
+    }
+    cacherFile();
+    if (e.nuit !== undefined) {
+      ou = 0.004 + 0.996 * e.u;
+      ranger();
+      bornage.suivre(e.nuit, ou, e.nuit === 0);
+      if (e.nuit === 0) escorter(dt);
+    } else if (e.fini) {
+      ou = but;
+      ranger();
+    } else {
+      // Un flot de camions : à cette vitesse, on ne distingue plus une nuit d’une autre.
+      const flot = [...camions, ...file.slice(0, 3)];
+      flot.forEach((c, k) => {
+        c.visible = true;
+        avancerCamion(c, (e.defile * 0.2 + k / flot.length) % 1);
+      });
+    }
+    if (cle === dit) return;
+    dit = cle;
+    if (e.nuit === undefined) bornage.empiler(e.vues);
+    pilote.nuitee?.(e);
   }
   let vise;
   const viser = (k, final = false, rejouer = false) => {
@@ -694,6 +758,10 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (!scene.visible && (auPoste || auDepart !== undefined)) return;
     if (auDepart !== undefined && (auDepart += dt) > 5.2) lever0();
     if (passage) avancer(t);
+    if (nuits && passe < DUREE) {
+      if (scene.visible) passe += dt;
+      return void (glisserVue(t), montrerNuits(dt));
+    }
     if (ou !== but) {
       // Au poste, le convoi arrive lentement et freine.
       const pas = dt * (auPoste ? Math.min(0.022, 0.003 + 0.6 * Math.abs(but - ou)) : ou < 0.05 && but < 0.1 ? 0.004 + 0.016 * Math.min(1, (ou - SORTIE_DEPOT) / 0.012) : 0.055);
@@ -705,6 +773,9 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     soulever(t, auPoste ? Math.min(1, 25 * Math.abs(but - ou)) : 0);
     if (jour) voiler(t, jour);
     anneau.scale.setScalar(1 + 0.05 * Math.sin(t * 3));
+    glisserVue(t);
+  });
+  function glisserVue(t) {
     if (arrivee) {
       const u = Math.min(1, (t - debut) / duree), s = u * u * (3 - 2 * u);
       for (const c of ["position", "lookAt"])
@@ -716,6 +787,6 @@ export function vallee(contexte, pose, pilote, etroit = false) {
         if (duree === 3) numeroter(true);
       }
     }
-  });
-  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, reagir, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
+  }
+  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, reagir, nuits: rejouerNuits, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
 }

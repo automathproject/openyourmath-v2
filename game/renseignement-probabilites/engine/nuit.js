@@ -48,6 +48,7 @@ export function rejouer(etapes, graine) {
       ? x === 0 ? "Choix sûr" : juste ? "Pari tenu" : "Pari perdu"
       : juste ? "Bonne décision" : prudent ? "Trop prudent" : "Insuffisant";
     return {
+      numero: mission.numero,
       titre: mission.titre,
       incident,
       decision: e.ecrire(data, x),
@@ -61,16 +62,19 @@ export function rejouer(etapes, graine) {
       nuits: 0,
     };
   });
+  // Une nuit par nombre : le bit i vaut 1 si la ligne i a connu un incident.
+  const journal = [];
   let sans = 0;
   for (let k = 0; k < NUITS; k++) {
-    let calme = true;
-    for (const l of lignes)
-      if (r() < l.p) {
-        l.nuits++;
-        calme = false;
-      }
-    if (calme) sans++;
+    let incidents = 0;
+    lignes.forEach((l, i) => {
+      if (r() >= l.p) return;
+      l.nuits++;
+      incidents |= 1 << i;
+    });
+    journal.push(incidents);
+    if (!incidents) sans++;
   }
   const reference = Math.round(NUITS * lignes.reduce((q, l) => q * (1 - l.p0), 1));
-  return { total: NUITS, sans, reference, lignes: lignes.map(({ p, p0, ...l }) => l) };
+  return { total: NUITS, sans, reference, journal, lignes: lignes.map(({ p, p0, ...l }) => l) };
 }

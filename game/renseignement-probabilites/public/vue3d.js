@@ -28,9 +28,9 @@ export function surveiller(mesurer, alleger, horloge = () => performance.now()) 
   };
 }
 
-export function vue3d({ hote, ouvrir, echec, essais }) {
+export function vue3d({ hote, ouvrir, echec, essais, nuitee }) {
   const gestionnaire = createSceneManager(() => !hote.hidden);
-  let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true, reaction;
+  let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true, reaction, nuits;
   // Au bilan, la réaction du lieu prend la place de l’essai libre.
   const libre = () => (reaction ? undefined : essais.etat());
   function reagir(rejouer) {
@@ -60,7 +60,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
     pilote?.alleger?.();
   }
   // Le poste se montre de près avec le récit de la nuit, une fois le convoi arrivé.
-  const viser = () => pilote.viser(lieu, lieu === undefined && finale && missions.every((m) => m.bilan));
+  const viser = () => pilote.viser(lieu, lieu === undefined && finale && !nuits && missions.every((m) => m.bilan));
   function actualiser() {
     if (!pilote?.placer) return;
     const premiere = missions.findIndex((m) => !m.bilan);
@@ -113,6 +113,10 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
           const cadre = pose(), veiller = surveiller(mesurer, alleger);
           pilote = {
             passe: () => essais.passe(),
+            nuitee(e) {
+              hote.dataset.nuits = e.fini ? "fin" : "en cours";
+              nuitee(e);
+            },
             depart: (oui) => (oui ? (hote.dataset.depart = "oui") : delete hote.dataset.depart),
           };
           const fermer = render3d(h, cadre, (c) => vallee({ ...c, sources }, cadre, pilote, h.clientWidth < 600), {
@@ -161,6 +165,15 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       reaction = r;
       reagir();
     },
+    // d : les nuits à rejouer, rien pour revenir ; bout : montrer tout de suite la fin.
+    nuits(d, bout) {
+      const avant = nuits;
+      nuits = d;
+      if (!d) delete hote.dataset.nuits;
+      if (!pilote?.placer || (!d && !avant)) return;
+      pilote.nuits(d, bout);
+      if (!bout) viser();
+    },
     rejouer: () => reagir(true),
     prete: () => !!pilote?.placer,
     essayer: () => pilote?.essayer?.(libre()),
@@ -168,6 +181,8 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       hote.hidden = true;
       if (!monte) return;
       monte = false;
+      nuits = undefined;
+      delete hote.dataset.nuits;
       pilote = undefined;
       delete hote.dataset.pret;
       delete hote.dataset.leger;

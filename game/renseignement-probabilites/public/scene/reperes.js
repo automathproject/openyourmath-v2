@@ -151,6 +151,11 @@ export function reperes(g, reduce) {
       plaque(h.groupe, "attente (min)", 2.9, 0.05, 1.9);
       return {
         ouvrir: (oui) => (but = oui ? 1.25 : 0),
+        // Voie laissée libre pendant que le convoi traverse la vallée.
+        laisser(oui) {
+          libre = !oui;
+          if (oui) but = 1.25;
+        },
         essayer(e) {
           libre = !e;
           const v = e?.attendu ? e.valeurs.slice(0, e.valeurs.length - e.attendu) : (e?.valeurs ?? []);

@@ -5,6 +5,7 @@ import { brancherCalcul, calculer, clavierCalcul } from "./kit/calcul.js";
 import { library } from "./kit/platform/library.js";
 import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
+import { afficherNuits, volet as voletNuits } from "./nuits.js";
 import { terrain } from "./terrain.js";
 import { bilans, essai, figures } from "./courbe.js";
 import { carte, nuit } from "./route.js";
@@ -55,6 +56,7 @@ const affichage = ecran({
   change(id) {
     scene.page(id);
     surLeTerrain(id);
+    if (nuitVive && id !== "nuit" && id !== "decisions") mille();
   },
   retour: () => commande(async () => { if ((await flush()) !== false) salle(); }),
 });
@@ -66,6 +68,7 @@ const surPlace = essais({ hote: $("#essais"), change() {
   }, scenePrete: () => scene.prete() });
 const scene = vue3d({
   essais: surPlace,
+  nuitee: (e) => compterNuits(e),
   hote: $("#scene"),
   ouvrir: (id) => !dossier && ouvrirDossier(id),
   echec() {
@@ -82,6 +85,24 @@ function bouton() {
   $("#relief").textContent = relief ? "2D" : "3D";
   $("#relief").setAttribute("aria-label", relief ? "Passer en 2D" : "Passer en 3D");
   $("#relief").title = relief ? "Passer en 2D" : "Passer en 3D";
+}
+// Les mille nuits dans la vallée : le volet de la route laisse la place à leur compte.
+// geste : « voir », « encore », « bout », ou rien pour revenir au poste.
+let nuitVive, etatNuits;
+function mille(geste) {
+  const rejouees = data.epilogue?.nuit;
+  nuitVive = !!geste && !!rejouees && relief;
+  if ($("#nuits")) {
+    $("#nuits").hidden = !nuitVive;
+    $("#route").hidden = nuitVive;
+  }
+  if (nuitVive && geste !== "bout") affichage.volet("infos");
+  scene.nuits(nuitVive ? rejouees : undefined, geste === "bout");
+  affichage.ajuster();
+}
+function compterNuits(e) {
+  etatNuits = e;
+  if (nuitVive && $("#nuits")) afficherNuits($("#nuits"), data.epilogue.nuit, e);
 }
 // Au bilan, le volet commente ce que montre le lieu ; l’énoncé se replie.
 function surLeTerrain(page) {
@@ -113,7 +134,7 @@ $("#relief").onclick = () =>
 function accueil() {
   if (auth?.temporary) book.remove(auth);
   auth = data = sync = cache = dossier = undefined;
-  nuitVue = false;
+  nuitVue = nuitVive = false;
   $("footer").hidden = $("#secret").hidden = true;
   $("#secret output").textContent = "";
   document.body.classList.remove("prof");
@@ -259,6 +280,7 @@ const progression = (m) =>
 function salle(garder = false) {
   const avant = garder && !dossier ? affichage.ou() : {};
   dossier = undefined;
+  nuitVive &&= relief;
   const { me, maximum, epilogue, solo } = data;
   const missions = data.missions.filter((m) => !m.ferme || m.situation);
   const attente = data.missions.filter((m) => m.ferme && !m.situation);
@@ -278,14 +300,18 @@ function salle(garder = false) {
   const fini = data.missions.every((m) => m.bilan);
   const nuitee = epilogue?.nuit && nuit(epilogue.nuit);
   $("#infos").hidden = false;
-  $("#infos").onclick = (ev) => ev.target.id === "revoir" && scene.revoir();
-  $("#infos").innerHTML = `${carte(data.missions, relief)}${epilogue ? "" : dire({ qui: "La colonelle", texte: "Vous n’aurez jamais la vérité, seulement des mesures. Dites-moi ce que vous supposez en les utilisant." })}`;
+  $("#infos").onclick = (ev) => {
+    if (ev.target.id === "revoir") scene.revoir();
+    const { nuits } = ev.target.dataset;
+    if (nuits) mille(nuits === "poste" ? undefined : nuits);
+  };
+  $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(data.missions, relief)}${epilogue ? "" : dire({ qui: "La colonelle", texte: "Vous n’aurez jamais la vérité, seulement des mesures. Dites-moi ce que vous supposez en les utilisant." })}</div>`;
   $("#game").innerHTML = `<section class="carte page" data-page="dossiers" aria-label="Dossiers">
 ${data.status === "closed" ? "<p>La séance est terminée. Vous pouvez relire vos dossiers.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}
 <ul class="dossiers">${missions.map((m) => `<li><button type="button" class="${m === conseil ? "primary" : ""}" data-mission="${m.id}"><b class="numero n${m.bilan?.niveau ?? ""}">${m.numero}</b><span class="nom">${esc(m.titre)}</span><small>${etat(m)}</small><span class="points">${pts(m.score)} / ${m.maximum}</span>${progression(m)}</button></li>`).join("")}</ul>
 ${attente.length && missions.length && data.status !== "closed" ? `<p class="conseil attente">Pas encore ouverts : ${attente.map((m) => `${m.numero}. ${esc(m.titre)}`).join(" · ")}</p>` : ""}</section>
 ${finies.length ? `<section class="carte page" data-page="carnet"><h2>Carnet</h2><ul>${finies.map((m) => `<li>${math(m.bilan.piece)}</li>`).join("")}</ul></section>` : ""}
-${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le convoi est arrivé" : "La nuit se termine"}</h2>${dire(epilogue)}${nuitee?.resultat ?? ""}${nuitee ? `<p><button type="button" class="primary" data-aller-a="decisions">Voir vos décisions</button></p>` : ""}</section>${nuitee ? `<section class="carte page" data-page="decisions"><h2>Vos décisions</h2>${nuitee.decisions}</section>` : ""}` : ""}`;
+${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le convoi est arrivé" : "La nuit se termine"}</h2>${dire(epilogue)}${nuitee?.resultat ?? ""}${nuitee ? `<p class="commandes">${relief ? `<button type="button" class="primary" id="voir-nuits">Voir ces nuits dans la vallée</button>` : ""}<button type="button" class="${relief ? "" : "primary"}" data-aller-a="decisions">Voir vos décisions</button></p>` : ""}</section>${nuitee ? `<section class="carte page" data-page="decisions"><h2>Vos décisions</h2>${nuitee.decisions}</section>` : ""}` : ""}`;
   affichage.presenter({
     surtitre: `${solo ? "" : `Classe ${esc(data.code)} · ${esc(me.name)} · `}${finies.length} ${finies.length > 1 ? "missions finies" : "mission finie"} sur ${data.missions.length}`,
     titre: "Salle de veille",
@@ -302,12 +328,19 @@ ${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le conv
   for (const el of document.querySelectorAll("[data-mission]"))
     el.onclick = () => ouvrirDossier(el.dataset.mission);
   allerA();
+  if ($("#voir-nuits")) $("#voir-nuits").onclick = () => mille("voir");
   const existe = avant.page && $(`#game [data-page="${avant.page}"]`);
   // L’épilogue s’ouvre de lui-même quand il vient d’arriver.
   affichage.montrer(existe && !(epilogue && !nuitVue) ? avant.page : epilogue && !nuitVue ? "nuit" : "dossiers");
   if (epilogue) nuitVue = true;
   affichage.volet("infos", !!avant.ouvert);
   decor();
+  // La page a été redessinée pendant les nuits : leur volet reste en place.
+  if (nuitVive && $("#nuits")) {
+    $("#nuits").hidden = false;
+    $("#route").hidden = true;
+    if (etatNuits) compterNuits(etatNuits);
+  }
 }
 const allerA = () => {
   for (const el of document.querySelectorAll("[data-aller-a]"))
