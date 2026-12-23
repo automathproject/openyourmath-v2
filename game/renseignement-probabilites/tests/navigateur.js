@@ -54,7 +54,11 @@ try {
       }
       await p.waitForTimeout(100);
     }
-    await cible.first().waitFor();
+    // En cas de blocage, dire ce que le joueur a sous les yeux.
+    await cible.first().waitFor().catch(async (e) => {
+      const vu = await p.evaluate(() => [...document.querySelectorAll("#ecran [data-page], #infos, #essais, #notice, #boite[open]")].filter((x) => x.checkVisibility()).map((x) => (x.dataset.page ?? x.id) + " : " + x.innerText.slice(0, 160)));
+      throw Error(e.message + "\nAffiché : " + JSON.stringify(vu));
+    });
   };
   const etape = (p, n, total = 5) => jusqua(p, p.getByText(`Étape ${n} sur ${total}`, { exact: true }));
 

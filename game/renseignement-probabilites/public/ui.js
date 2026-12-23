@@ -110,7 +110,7 @@ function accueil() {
 <p>Vous êtes officier de quart en salle de veille. Chaque dossier demande une décision. Prévoyez de quoi écrire. Les réponses numériques acceptent un calcul, comme 3×(2+5).</p>
 <p><button type="button" class="primary" id="solo">Prendre le quart</button></p>
 <label class="check"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label></section>
-<form class="carte" id="rejoindre"><h2>Rejoindre ma classe</h2><div class="champs"><label>Code de séance<input name="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label><button>Rejoindre</button></div><label class="check"><input id="garder-classe" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><p class="conseil">Votre enseignant voit ce pseudonyme et vos réponses. Les autres élèves ne les voient pas.</p></form>
+<form class="carte" id="rejoindre"><h2>Rejoindre ma classe</h2><div class="champs"><label>Code de séance<input name="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label><button>Rejoindre</button></div><label class="check"><input id="garder-classe" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><p class="conseil">Votre enseignant voit ce pseudonyme, vos réponses et le temps passé. Les autres élèves ne les voient pas.</p></form>
 ${parties.length ? `<section class="carte"><h2>Mes parties</h2><ul class="parties">${parties.map((a, k) => `<li><button type="button" data-ouvrir="${k}">${a.solo ? "Solo" : `Classe ${esc(a.code)} · ${esc(a.name)}`} · ${a.done} étapes sur ${a.total} · ${pts(a.score)} points</button><button type="button" class="plain" data-oublier="${k}">Oublier</button></li>`).join("")}</ul></section>` : ""}
 <details class="carte"><summary>Reprendre avec un code</summary><form id="reprise"><label>Code personnel<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
 <details class="carte" id="espace"><summary>Espace enseignant</summary><p>Créez une séance pour suivre une classe au fil du cours. Vous ouvrez les missions une à une, et une séance peut durer tout le semestre.</p>
@@ -304,6 +304,8 @@ function ouvrirDossier(id) {
   // Première ouverture : sur téléphone, l’énoncé passe avant la question.
   const neuf = m.courante && !m.finies.length && m.courante.essai === 1;
   afficher(m, { volet: "infos", ouvert: !!neuf });
+  // Départ du chronomètre : le jeu continue même si cet envoi échoue.
+  if (enCours(m) && !m.ferme) call({ ...auth, action: "chrono", i: id }).catch(() => {});
   $("#titre").focus({ preventScroll: true });
 }
 
@@ -353,7 +355,7 @@ function afficher(m, { page, volet = "infos", ouvert = false } = {}) {
   const { finies, bilan, score, maximum, total } = m;
   const e = enCours(m), d = bilan?.desaccord;
   $("#infos").hidden = false;
-  $("#infos").innerHTML = `<h2>Énoncé</h2><p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${dire(m.ouverture)}
+  $("#infos").innerHTML = `<h2>Énoncé</h2><p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${dire(m.ouverture)}${m.regleBonus ? `<p class="conseil">Bonus de ${m.regleBonus.points} points si vous finissez en moins de ${m.regleBonus.minutes} minutes, avec ${m.regleBonus.justes} étapes sur ${total} justes du premier coup.</p>` : ""}
 ${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" class="primary" data-aller-a="etape">Passer à la question</button></p>` : ""}`;
   $("#game").innerHTML = `${finies.map((x, k) => finie(x, k, m)).join("")}
 ${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), dire(e.replique), "replique") : ""}
@@ -361,6 +363,7 @@ ${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math
 ${formulaire(e)}</section>` : ""}
 ${m.ferme && !bilan ? `<section class="carte page" data-page="etape"><h2>Dossier fermé</h2><p>${data.status === "closed" ? "La séance est terminée." : "Votre enseignant peut le rouvrir."} Vos réponses sont conservées.</p></section>` : ""}
 ${bilan ? `<section class="carte page" id="etape" data-page="bilan"><h2 id="bilan">Mission accomplie · ${pts(score)} / ${maximum} points</h2>
+${m.bonus ? `<p class="gold"><b>Bonus de rapidité : + ${m.bonus} points</b></p>` : ""}
 ${dire({ qui: "La colonelle", texte: bilan.texte })}
 <div class="figures">${bilans[m.id](bilan)}</div>
 <p class="piece"><b>Pièce ajoutée au carnet</b> ${math(bilan.piece)}</p>

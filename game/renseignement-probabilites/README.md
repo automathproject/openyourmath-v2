@@ -14,6 +14,7 @@ Depuis `game/`, lancer `npm run proba`, puis ouvrir <http://127.0.0.1:3230>. Les
 | [engine/etapes.js](engine/etapes.js) | Deux types d’étape : choix et nombre |
 | [engine/game.js](engine/game.js) | Dossiers, ouverture des étapes une à une, essais, points, vues |
 | [engine/classe.js](engine/classe.js) | Séance de classe : missions ouvertes, suivi, erreurs fréquentes |
+| [engine/rythme.js](engine/rythme.js) | Temps réaliste de chaque étape, estimé d’après les corrigés ; fixe le bonus de rapidité |
 | [public/classe.js](public/classe.js) | Écran enseignant |
 | [public/ecran.js](public/ecran.js) | Écran unique, sans défilement : repères en haut, volet à gauche, une page à la fois, ajustement automatique. Contrôlé par `tests/browser-ecran.js` |
 | [tools/modeles](tools/modeles/README.md) | Modèles 3D produits par script Blender vers `public/modeles/convoi.glb` ; placés par `public/scene/modeles.js` |
@@ -33,4 +34,5 @@ Tests : `npm test` depuis `game/`, et `npm run test:browser` depuis ce dossier.
 | [Contenu des missions](conception/missions.md) | Onze missions, correspondance avec le cours, étapes, distracteurs et contrôles automatiques. Contient les solutions |
 | [Scénario](conception/scenario.md) | Histoire, personnages et déroulé mission par mission. Contient les solutions |
 | [Reprise du premier jeu](conception/reprise-premier-jeu.md) | Ce qui se reprend, s’adapte ou s’écrit à neuf |
+| [Essai avec quelques élèves](conception/essai-eleves.md) | Préparation, observation et lecture des durées |
 | [Journal de conception](conception/decisions.md) | Décisions, remarques de vérification, questions ouvertes et prochaine action |

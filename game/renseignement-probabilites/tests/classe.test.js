@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import missions from "../engine/missions/index.js";
 import debats from "../engine/debats.js";
-import { cours } from "../engine/classe.js";
+import { cours, regleBonus } from "../engine/classe.js";
 import { play } from "../engine/game.js";
 import { executeSession } from "../../commun/engine/index.js";
 import { openStore } from "../../commun/engine/server.js";
@@ -158,4 +158,76 @@ test("Classe complète · 35 élèves, une vue enseignant qui reste légère", (
   assert(taille < 90000, String(taille));
   assert(performance.now() - debut < 200);
   assert.equal(state.players.length, 35);
+});
+
+test("Le temps passé se mesure par mission, sans les pauses, et reste entre l’élève et l’enseignant", () => {
+  const min = 60000;
+  let { state: s, response: prof } = play(undefined, { action: "create" }, 0);
+  const agir = (cle, q, now) => play(s, { ...cle, ...q }, now).response;
+  const maitre = { token: prof.token };
+  for (const i of ["balises", "barrage"]) agir(maitre, { action: "mission", i, ouvrir: true }, 0);
+  const lou = { token: agir({}, { action: "join", code: prof.code, name: "Lou" }, 0).token };
+  let t = 0, v = agir(lou, { action: "chrono", i: "barrage" }, t);
+  const etapes = missions.find((m) => m.id === "barrage").etapes;
+  // Trois minutes par étape ; à la deuxième, une heure de pause non comptée.
+  etapes.forEach((e, k) => {
+    t += k === 1 ? 60 * min : 3 * min;
+    if (k === 2) agir(lou, { action: "chrono", i: "barrage" }, t - min);
+    v = agir(lou, { action: "answer", i: e.id, essai: 1, x: bonne(e, voir(v, "barrage").courante) }, t);
+  });
+  const attendu = 180 * (etapes.length - 1);
+  const vue = agir(maitre, { action: "state" }, t);
+  assert.equal(vue.players[0].suivi.barrage.temps, attendu);
+  const m = voir(vue, "barrage");
+  assert.equal(m.temps, attendu);
+  assert.equal(m.questions[0].temps, 180);
+  assert.equal(m.questions[1].temps, undefined);
+  assert.equal(voir(vue, "balises").temps, undefined);
+  assert(!JSON.stringify(v).includes('"temps"') && !JSON.stringify(v).includes('"chrono"'));
+  assert.throws(() => agir(lou, { action: "chrono", i: "cible" }, t), /fermée/);
+});
+
+test("Le bonus de rapidité demande vitesse et justesse, et l’enseignant peut le couper", () => {
+  const m = missions.find((m) => m.id === "barrage"), min = 60000;
+  // Joue la mission : durée totale en minutes, nombre d’étapes ratées au premier essai.
+  function partie({ duree, fautes = 0, actif = true, ouvre = true }) {
+    const { state: s, response: prof } = play(undefined, { action: "create" }, 0);
+    const agir = (cle, q, now) => play(s, { ...cle, ...q }, now).response;
+    const maitre = { token: prof.token };
+    agir(maitre, { action: "mission", i: m.id, ouvrir: true }, 0);
+    if (!actif) agir(maitre, { action: "bonus", actif: false }, 0);
+    let v = agir({}, { action: "join", code: prof.code, name: "Lou" }, 0);
+    const lou = { token: v.token };
+    assert.equal(!!voir(v, m.id).regleBonus, actif);
+    if (ouvre) agir(lou, { action: "chrono", i: m.id }, 0);
+    m.etapes.forEach((e, k) => {
+      const c = voir(v, m.id).courante, t = (duree * min * (k + 1)) / m.etapes.length;
+      const faux = k < fautes;
+      if (faux) v = agir(lou, { action: "answer", i: e.id, essai: 1, x: c.type === "choix" ? c.options.indexOf(e.propositions[1].texte) : 0.1 }, t);
+      // Rouvrir la mission ne relance pas le compte.
+      if (ouvre) agir(lou, { action: "chrono", i: m.id }, t);
+      v = agir(lou, { action: "answer", i: e.id, essai: faux ? 2 : 1, x: bonne(e, c) }, t);
+    });
+    const vue = agir(maitre, { action: "state" }, duree * min).players[0];
+    assert.equal(vue.score, voir(v, m.id).score + (voir(v, m.id).bonus ?? 0));
+    assert.equal(vue.suivi.barrage.bonus, voir(v, m.id).bonus);
+    return voir(v, m.id).bonus;
+  }
+  const { minutes } = regleBonus(m), duree = minutes - 1;
+  assert.equal(partie({ duree }), 6);
+  assert.equal(partie({ duree, fautes: 1 }), 6);
+  assert.equal(partie({ duree, fautes: 2 }), undefined);
+  assert.equal(partie({ duree: minutes + 1 }), undefined);
+  // Une longue pause compte dans le bonus, même si le suivi du temps l’ignore.
+  assert.equal(partie({ duree: 200 }), undefined);
+  assert.equal(partie({ duree, actif: false }), undefined);
+  assert.equal(partie({ duree, ouvre: false }), undefined);
+});
+
+test("Chaque mission a un temps réaliste, estimé étape par étape", () => {
+  for (const m of missions) {
+    const { minutes, justes, points } = regleBonus(m);
+    assert(minutes >= 10 && minutes <= 20, m.id + " : " + minutes);
+    assert(justes < m.etapes.length && points >= 6, m.id);
+  }
 });

@@ -37,6 +37,10 @@ await parcours("Classe · séance, QR code, ouverture en direct, suivi, erreurs,
   await sam.waitForSelector("#salle");
 
   await prof.locator("#eleves th button").nth(1).waitFor();
+  await prof.click("#bonus");
+  await prof.locator("#bonus", { hasText: "désactivé" }).waitFor();
+  await prof.click("#bonus");
+  await prof.locator("#bonus[aria-pressed=true]").waitFor();
   await prof.click("#ouvrir-balises");
   await prof.locator("#ouvrir-balises", { hasText: "Fermer" }).waitFor();
   await lou.waitForSelector("[data-mission=balises]");
@@ -89,6 +93,7 @@ await parcours("Classe · séance, QR code, ouverture en direct, suivi, erreurs,
   await prof.click("#ouvrir-barrage");
   await prof.locator("#ouvrir-barrage", { hasText: "Fermer" }).waitFor();
   v = await appel({ ...cle, action: "state" });
+  await appel({ ...cle, action: "chrono", i: "barrage" });
   for (const x of missions[1].etapes) {
     const c = v.missions[1].courante;
     v = await appel({ ...cle, action: "answer", i: x.id, essai: 1, x: x.attendu ?? c.options.indexOf(x.propositions[0].texte) });
@@ -97,6 +102,7 @@ await parcours("Classe · séance, QR code, ouverture en direct, suivi, erreurs,
   await controle(prof, "classe-6-tableau");
   await prof.locator("#eleves button", { hasText: "Lou" }).click();
   await prof.locator("#boite .marques i").first().waitFor();
+  await prof.locator("#boite").getByText("bonus de rapidité + 6").waitFor();
   await controle(prof, "classe-7-eleve");
   await prof.fill("#corriger [name=score]", "77");
   await prof.fill("#corriger [name=note]", "Énoncé ambigu");

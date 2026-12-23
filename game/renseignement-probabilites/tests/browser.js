@@ -121,12 +121,12 @@ await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, er
   await jusqua(b, b.getByText("Mission accomplie · 70 / 80 points"));
   await controle(b, "bureau-balises-bilan");
   await b.click("#etape [data-salle]");
-  await b.getByText("100 / 814 points").waitFor();
+  await b.getByText("108 / 814 points").waitFor();
   await b.click("#home");
   assert.equal(await b.locator("[data-ouvrir]").count(), 0, "partie non mémorisée");
   await a.reload();
   await a.click("[data-ouvrir]");
-  await a.getByText("100 / 814 points").waitFor();
+  await a.getByText("108 / 814 points").waitFor();
   // Ordre conseillé, sans rien fermer.
   assert.equal(await a.getByText("Conseillée maintenant").count(), 1);
   await a.locator("[data-mission=faisceau].primary", { hasText: "Conseillée maintenant" }).waitFor();

@@ -8,6 +8,7 @@ import { exportSession, sessionRows } from "./kit/platform/export.js";
 const $ = (s) => document.querySelector(s);
 const pts = (n) => String(n).replace("-", "−");
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+const duree = (s) => (s === undefined ? "" : s < 60 ? "moins d’une minute" : `${Math.round(s / 60)} min`);
 const adresse = () => location.origin + location.pathname;
 const marques = { 1: ["juste au premier essai", "v1", "✓"], 2: ["juste au second essai", "v2", "✓"], 0: ["manquée", "v0", "✗"], "~": ["un essai manqué", "vc", "…"], ".": ["pas de réponse", "", "·"] };
 
@@ -65,7 +66,7 @@ export function ecranEnseignant({ data, auth, commande, envoyer, call }) {
       const n = q.premier + q.second + q.manquee;
       const part = (x) => (n ? Math.round((100 * x) / n) : 0);
       return `<li><b>${k + 1}. ${math(q.question)}</b>${n || q.enCours ? `<span class="repartition" aria-hidden="true"><i class="v1" style="flex:${q.premier}"></i><i class="v2" style="flex:${q.second}"></i><i class="v0" style="flex:${q.manquee}"></i></span>
-<span class="conseil">${n ? (q.pari ? `${part(q.premier)} % ont gagné leur pari` : `${part(q.premier)} % au premier essai, ${part(q.second)} % au second, ${part(q.manquee)} % manquée`) + ` · ${pluriel(n, "réponse")}` : "Aucune réponse définitive"}${q.enCours ? ` · ${q.enCours} en cours` : ""}</span>` : `<span class="conseil">Pas encore de réponse</span>`}
+<span class="conseil">${n ? (q.pari ? `${part(q.premier)} % ont gagné leur pari` : `${part(q.premier)} % au premier essai, ${part(q.second)} % au second, ${part(q.manquee)} % manquée`) + ` · ${pluriel(n, "réponse")}` : "Aucune réponse définitive"}${q.enCours ? ` · ${q.enCours} en cours` : ""}${q.temps === undefined ? "" : ` · temps médian : ${duree(q.temps)}`}</span>` : `<span class="conseil">Pas encore de réponse</span>`}
 ${q.erreurs.length ? `<div>${q.pari ? "Paris perdus" : "Erreurs les plus fréquentes"}<ul>${q.erreurs.map((e) => `<li>${math(e.texte)} <span class="conseil">(${e.n} fois)</span></li>`).join("")}</ul></div>` : ""}<details><summary>${q.pari ? "Choix garanti" : "Réponse attendue"}</summary><p>${math(q.solution)}</p></details></li>`;
     }).join("");
     show(`Mission ${m.numero} · ${esc(m.titre)}`, `<p class="conseil">Cette page montre des réponses d’élèves, sans nom. Les solutions restent repliées.</p><ol class="questions">${total}</ol>`, true);
@@ -76,7 +77,7 @@ ${q.erreurs.length ? `<div>${q.pari ? "Paris perdus" : "Erreurs les plus fréque
     show(esc(p.name), `<p>${pts(p.score)} points · ${pluriel(p.errors, "erreur")}</p>
 ${jouees.length ? `<ul class="detail">${jouees.map((m) => {
       const s = p.suivi[m.id];
-      return `<li><b>${m.numero}. ${esc(m.titre)}</b> <span class="conseil">${pts(s.points)} / ${m.maximum} points</span><span class="marques">${[...s.codes, ...(s.debat ?? "")].map((c, k) => `<i class="${marques[c][1]}" role="img" aria-label="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}" title="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}">${marques[c][2]}</i>`).join("")}</span></li>`;
+      return `<li><b>${m.numero}. ${esc(m.titre)}</b> <span class="conseil">${pts(s.points)} / ${m.maximum} points${s.temps === undefined ? "" : ` · ${duree(s.temps)}`}${s.bonus ? ` · bonus de rapidité + ${s.bonus}` : ""}</span><span class="marques">${[...s.codes, ...(s.debat ?? "")].map((c, k) => `<i class="${marques[c][1]}" role="img" aria-label="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}" title="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}">${marques[c][2]}</i>`).join("")}</span></li>`;
     }).join("")}</ul><p class="conseil"><i class="v1">✓</i> premier essai · <i class="v2">✓</i> second essai · <i class="v0">✗</i> manquée · … un essai manqué. La dernière case est le désaccord, s’il y en a un.</p>` : "<p>Pas encore de réponse.</p>"}
 ${status === "closed" ? "" : `<h3>Accès et score</h3><p class="boutons"><button type="button" id="acces">Nouveau code de reprise</button><button type="button" id="exclure">Exclure de la séance</button></p><p class="code petit"><output></output></p>
 <form id="renommer"><label>Pseudonyme<input name="name" maxlength="32" value="${esc(p.name)}" required></label><button>Renommer</button></form>
@@ -104,7 +105,8 @@ ${status === "closed" ? "" : `<h3>Accès et score</h3><p class="boutons"><button
     exportSession(v, sessionRows({ ...v, timing: "none" }, v.missions.flatMap((m) => [
       [`Mission ${m.numero} · points`, (p) => p.suivi[m.id]?.points ?? ""],
       [`Mission ${m.numero} · étapes`, (p) => p.suivi[m.id] ? `${[...p.suivi[m.id].codes].filter((c) => /\d/.test(c)).length} sur ${p.suivi[m.id].codes.length}` : ""],
-    ]).concat([["Désaccords · points", (p) => Object.values(p.suivi).reduce((n, s) => n + (s.debatPoints ?? 0), 0)]])));
+      [`Mission ${m.numero} · minutes`, (p) => p.suivi[m.id]?.temps === undefined ? "" : Math.round(p.suivi[m.id].temps / 6) / 10],
+    ]).concat([["Bonus de rapidité · points", (p) => Object.values(p.suivi).reduce((n, s) => n + (s.bonus ?? 0), 0)], ["Désaccords · points", (p) => Object.values(p.suivi).reduce((n, s) => n + (s.debatPoints ?? 0), 0)]])));
   }
 
   // Une case par mission : avancement tant qu’elle est en cours, points ensuite.
@@ -125,13 +127,14 @@ ${status === "closed" ? "" : `<h3>Accès et score</h3><p class="boutons"><button
     $("#game").innerHTML = `<section class="carte"><div class="tete"><div><p class="kicker">Séance ${clos ? "close" : "ouverte"} · code des élèves</p><p class="code" id="classe" tabindex="-1">${esc(v.code)}</p></div>
 <p class="boutons">${clos ? "" : `<button type="button" class="primary" id="projeter">Projeter l’accès</button>`}<button type="button" id="code-prof">Code enseignant</button>${clos ? "" : `<button type="button" id="clore">Clore la séance</button>`}</p></div>
 ${clos ? "<p>Les élèves ne peuvent plus répondre. Les résultats restent lisibles 30 jours.</p>" : auth().temporary ? "<p class=\"retour\">Ce poste ne garde pas la séance en mémoire. Notez le code enseignant avant de quitter, sinon vous ne pourrez plus la rouvrir.</p>" : ""}</section>
-<section class="carte"><h2>Missions</h2><ul class="missions">${v.missions.map((m) => `<li class="${m.ouverte ? "ouverte" : ""}"><div><b>${m.numero}. ${esc(m.titre)}</b> <span class="conseil">Après ${esc(m.cours)}${m.apres.length ? ` · de préférence après ${m.apres.length > 1 ? `les missions ${m.apres.slice(0, -1).join(", ")} et ${m.apres.at(-1)}` : `la mission ${m.apres[0]}`}` : ""}</span>${m.commencee ? `<span class="conseil">${m.finie} sur ${n} ${m.finie > 1 ? "l’ont terminée" : "l’a terminée"} · ${m.commencee - m.finie} en cours</span>` : ""}</div>
+<section class="carte"><div class="tete"><h2>Missions</h2>${clos ? "" : `<p class="boutons"><button type="button" id="bonus" aria-pressed="${v.bonusActif}">Bonus de rapidité : ${v.bonusActif ? "activé" : "désactivé"}</button></p>`}</div><ul class="missions">${v.missions.map((m) => `<li class="${m.ouverte ? "ouverte" : ""}"><div><b>${m.numero}. ${esc(m.titre)}</b> <span class="conseil">Après ${esc(m.cours)}${m.apres.length ? ` · de préférence après ${m.apres.length > 1 ? `les missions ${m.apres.slice(0, -1).join(", ")} et ${m.apres.at(-1)}` : `la mission ${m.apres[0]}`}` : ""}</span>${m.commencee ? `<span class="conseil">${m.finie} sur ${n} ${m.finie > 1 ? "l’ont terminée" : "l’a terminée"} · ${m.commencee - m.finie} en cours${m.temps === undefined ? "" : ` · temps médian : ${duree(m.temps)}`}</span>` : ""}</div>
 <p class="boutons">${m.commencee ? `<button type="button" id="voir-${m.id}">Voir les réponses<span class="lecteur"> · ${esc(m.titre)}</span></button>` : ""}${clos ? "" : `<button type="button" id="ouvrir-${m.id}" >${m.ouverte ? "Fermer" : "Ouvrir"}<span class="lecteur"> ${esc(m.titre)}</span></button>`}</p></li>`).join("")}</ul></section>
 <section class="carte" id="eleves"><div class="tete"><h2>Élèves · ${n}</h2><p class="boutons"><button type="button" id="exporter">Exporter en CSV</button><button type="button" id="journal">Journal</button></p></div>
 ${n ? `<div class="defile" tabindex="0" role="region" aria-label="Résultats par mission"><table><thead><tr><th>Élève</th><th>Points</th>${v.missions.map((m) => `<th title="${esc(m.titre)}">M${m.numero}</th>`).join("")}</tr></thead><tbody>${v.players.map((p, k) => `<tr><th scope="row"><button type="button" class="plain" id="eleve-${k}">${esc(p.name)}</button></th><td>${pts(p.score)}</td>${v.missions.map((m) => cellule(p, m)).join("")}</tr>`).join("")}</tbody></table></div><p class="conseil">3/5 : étapes faites. Un nombre seul : points d’une mission terminée. Touchez un nom pour le détail.</p>` : "<p>Personne n’a encore rejoint la séance. Projetez l’accès pour montrer le code.</p>"}</section>`;
     const clic = (id, fn) => $("#" + id)?.addEventListener("click", fn);
     clic("projeter", projeter);
     clic("code-prof", codeEnseignant);
+    clic("bonus", () => commande(() => envoyer({ action: "bonus", actif: !v.bonusActif })));
     clic("journal", journal);
     clic("exporter", exporter);
     clic("clore", () => confirmer("Clore la séance", "Les élèves ne pourront plus répondre, et la séance ne se rouvre pas. Chacun découvrira sa nuit finale, avec les décisions qu’il a prises.", "Clore la séance", { action: "close" }));

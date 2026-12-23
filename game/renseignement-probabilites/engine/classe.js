@@ -3,6 +3,7 @@
 import { must } from "../../commun/engine/index.js";
 import missions from "./missions/index.js";
 import debats from "./debats.js";
+import { tempsRealiste } from "./rythme.js";
 
 // Partie du polycopié à avoir vue avant d’ouvrir chaque mission.
 export const cours = {
@@ -26,6 +27,12 @@ export const accessible = (s, m) =>
   s.status === "live" && (s.solo || (s.ouvertes ?? []).includes(m.id));
 
 export function ouvrir(s, q, joueur, audit) {
+  if (q.action === "bonus") {
+    must(typeof q.actif === "boolean");
+    if (q.actif === bonusActif(s)) return;
+    s.sansBonus = !q.actif;
+    return audit("Bonus de rapidité", q.actif ? "Désactivé" : "Activé", q.actif ? "Activé" : "Désactivé");
+  }
   must(q.action === "mission" && typeof q.ouvrir === "boolean");
   const m = missions.find((m) => m.id === q.i);
   must(m, "Mission inconnue.");
@@ -55,10 +62,61 @@ export const suivi = (p) =>
         return [m.id, {
           codes: m.etapes.map((e) => code(p.etapes[e.id])).join(""),
           points: somme(m.etapes, p),
+          temps: temps(p, m.etapes),
+          bonus: p.bonus?.[m.id]?.delta,
           ...(d && { debat: code(p.etapes[d.id]), debatPoints: somme([d], p) }),
         }];
       }),
   );
+
+// Temps passé, en secondes, par question. Le chronomètre part quand l’élève ouvre
+// la mission, puis repart à chaque réponse. Au-delà d’un quart d’heure sans
+// réponse, on suppose une pause : cet intervalle n’est pas compté.
+const PAUSE = 15 * 60;
+export function chronometrer(p, m, now, question) {
+  const avant = p.chrono;
+  const ecart = avant?.mission === m.id ? (now - avant.at) / 1000 : Infinity;
+  const suivi = ecart >= 0 && ecart <= PAUSE;
+  if (question && suivi) {
+    const temps = (p.temps ??= {});
+    temps[question.id] = Math.round((temps[question.id] ?? 0) + ecart);
+  }
+  // Rouvrir la même mission ne remet pas le chronomètre à zéro.
+  if (question || !suivi) p.chrono = { mission: m.id, at: now };
+}
+
+// Bonus de rapidité (D42) : par mission, jamais par étape, et seulement si les
+// réponses sont justes du premier coup. Le temps court de l’ouverture de la mission à
+// sa dernière réponse, pauses comprises : attendre ne fait pas paraître rapide.
+// La durée vient des corrigés : voir rythme.js.
+export const bonusActif = (s) => !s.sansBonus;
+export function regleBonus(m) {
+  return {
+    minutes: tempsRealiste(m),
+    justes: Math.ceil(0.75 * m.etapes.length),
+    points: Math.round(m.etapes.reduce((n, e) => n + e.points, 0) / 10),
+  };
+}
+// Une mission entamée avant cette règle n’a pas d’heure de départ, donc pas de bonus.
+export function partir(p, m, now) {
+  if (!m.etapes.some((e) => p.etapes[e.id])) (p.departs ??= {})[m.id] ??= now;
+}
+export function crediter(s, p, m, now) {
+  const depart = p.departs?.[m.id];
+  if (!bonusActif(s) || depart === undefined || p.bonus?.[m.id] || !finie(p, m)) return;
+  const { minutes, justes, points } = regleBonus(m);
+  const reussies = m.etapes.filter((e) => code(p.etapes[e.id]) === "1").length;
+  if (now - depart <= minutes * 60000 && reussies >= justes)
+    (p.bonus ??= {})[m.id] = { at: now, delta: points };
+}
+const temps = (p, etapes) => {
+  const t = etapes.map((e) => p.temps?.[e.id]).filter((x) => x !== undefined);
+  return t.length ? t.reduce((a, b) => a + b, 0) : undefined;
+};
+function mediane(valeurs) {
+  const v = valeurs.filter((x) => x !== undefined).sort((a, b) => a - b);
+  return v.length ? (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2 : undefined;
+}
 
 // Ce qui a posé problème : réussites par essai et erreurs les plus fréquentes.
 function bilanQuestion(s, e) {
@@ -81,9 +139,11 @@ function bilanQuestion(s, e) {
     second: compte[2],
     manquee: compte[0],
     enCours: compte["~"],
+    temps: mediane(s.players.filter((p) => p.etapes[e.id]?.fin).map((p) => temps(p, [e]))),
     erreurs: [...erreurs].map(([texte, n]) => ({ texte, n })).sort((a, b) => b.n - a.n).slice(0, 3),
   };
 }
+const finie = (p, m) => m.etapes.every((e) => p.etapes[e.id]?.fin);
 export const tableau = (s) =>
   missions.map((m) => ({
     id: m.id,
@@ -96,5 +156,6 @@ export const tableau = (s) =>
     maximum: m.etapes.reduce((n, e) => n + e.points, 0),
     questions: suivies(m).map((e) => bilanQuestion(s, e)),
     commencee: s.players.filter((p) => m.etapes.some((e) => p.etapes[e.id])).length,
-    finie: s.players.filter((p) => m.etapes.every((e) => p.etapes[e.id]?.fin)).length,
+    finie: s.players.filter((p) => finie(p, m)).length,
+    temps: mediane(s.players.filter((p) => finie(p, m)).map((p) => temps(p, m.etapes))),
   }));

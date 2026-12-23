@@ -9,7 +9,7 @@ import {
 import missions from "./missions/index.js";
 import debats from "./debats.js";
 import { rejouer } from "./nuit.js";
-import { accessible, ouvrir, suivi, tableau } from "./classe.js";
+import { accessible, bonusActif, chronometrer, crediter, ouvrir, partir, regleBonus, suivi, tableau } from "./classe.js";
 
 // Barème validé (D18) : tous les points au premier essai, la moitié au
 // second, puis la réponse est donnée et la partie continue. Un pari n’a qu’un
@@ -46,7 +46,7 @@ const gains = (p, etapes) =>
 // Sans plancher : la perte d’un pari compte même si la partie commence par lui.
 const total = (gains) => totalScore(gains, 0, -Infinity);
 const points = (_, p) =>
-  total([...gains(p, toutes), ...(p.adjustments ?? [])]);
+  total([...gains(p, toutes), ...Object.values(p.bonus ?? {}), ...(p.adjustments ?? [])]);
 const summary = (s, p) => ({
   id: p.id,
   name: p.name,
@@ -135,6 +135,9 @@ function dossier(s, p, m) {
     ouverture: m.repliques.ouverture,
     score,
     maximum: somme(m.etapes),
+    // La règle s’annonce avant de commencer ; ensuite, seul un bonus gagné se montre.
+    ...(e && !commencee(p, m) && bonusActif(s) && { regleBonus: regleBonus(m) }),
+    bonus: p.bonus?.[m.id]?.delta,
     total: m.etapes.length,
     finies: m.etapes
       .filter((x) => etat(p, x).fin)
@@ -189,6 +192,12 @@ export const scenario = {
     if (ouverte(s, p, i)) return ["x"];
   },
   act(s, p, q, now) {
+    if (q.action === "chrono") {
+      const m = missions.find((m) => m.id === q.i);
+      must(m && accessible(s, m), "Cette mission est fermée.");
+      partir(p, m, now);
+      return chronometrer(p, m, now);
+    }
     const e = q.action === "answer" && ouverte(s, p, q.i);
     must(e, "Cette étape est fermée.");
     const etape = (p.etapes[e.id] ??= etat(p, e));
@@ -200,12 +209,15 @@ export const scenario = {
       "Vous avez déjà proposé cette réponse.",
     );
     etape.essais.push({ x: q.x, juste });
+    chronometrer(p, missions.find((m) => m.id === e.mission || m.etapes.includes(e)), now, e);
     const n = etape.essais.length;
     if (juste || n === permis(e))
       etape.fin = {
         at: now,
         delta: e.gain ? e.gain(etape.data, q.x) : juste ? gain(e, n) : 0,
       };
+    const m = missions.find((m) => m.etapes.includes(e));
+    if (etape.fin && m) crediter(s, p, m, now);
     setDraft(p, e.id, {});
   },
   view(s, who) {
@@ -219,7 +231,7 @@ export const scenario = {
     };
     if (teacher) {
       const board = rank(s.players.map((p) => ({ ...summary(s, p), suivi: suivi(p) })));
-      return { ...base, board, players: board, log: s.log, missions: tableau(s) };
+      return { ...base, board, players: board, log: s.log, bonusActif: bonusActif(s), missions: tableau(s) };
     }
     const me = summary(s, who);
     const visibles = missions.filter((m) => accessible(s, m) || commencee(who, m));
