@@ -68,7 +68,7 @@
     },
     "questions": [
       {
-        "anchor": "P(T=0)",
+        "anchor": "\\mathrm{P}(T=0)",
         "fields": [
           "immediat"
         ]
@@ -280,7 +280,7 @@
         ]
       },
       {
-        "anchor": "Calculer $E(\\min(X,A))$",
+        "anchor": "Calculer $\\mathrm{E}(\\min(X,A))$",
         "fields": [
           "menteur-plafond"
         ]
@@ -331,7 +331,7 @@
         ]
       },
       {
-        "anchor": "P(|M_{64}-d|",
+        "anchor": "\\mathrm{P}(|M_{64}-d|",
         "fields": [
           "appareil-choix"
         ]

@@ -11,7 +11,7 @@ const ECRANS = { portable: [1366, 650], panneau: [933, 800], telephone: [390, 75
 const TOLERE = { portable: 0, panneau: 0, telephone: 60 };
 
 await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilans et désaccords mesurés sur trois écrans.", async ({ page }) => {
-  const trop = [], graves = [];
+  const trop = [], graves = [], coupures = new Set();
   await Promise.all(Object.entries(ECRANS).map(async ([nom, [width, height]]) => {
     const p = await page({ width, height }, nom === "telephone");
     const lire = async (ou) => {
@@ -24,12 +24,28 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
           // Dans une salle vide, le titre suffit : il n’y a qu’une page.
           reperes: (!!document.querySelector("#salle") || [...document.querySelectorAll("#reperes nav [aria-current]")].some((x) => vu(x) && cadre(x))) && cadre(document.querySelector("#reperes h1")) && [...document.querySelectorAll("#reperes nav button")].filter(vu).every((x) => x.getBoundingClientRect().right <= innerWidth && x.scrollWidth <= x.clientWidth + 1),
           boutons: [...document.querySelectorAll("[data-page] .pied .primary")].filter(vu).every(cadre),
+          // Une formule coupée revient à gauche ; entre parenthèses, c’est une faute.
+          coupees: [...document.querySelectorAll(".katex-html")].filter(vu).flatMap((x) => {
+            const bases = [...x.querySelectorAll(".katex-base")];
+            let p = 0, ou = bases.length ? [] : ["parenthèses"];
+            bases.forEach((b, i) => {
+              if (i && b.getBoundingClientRect().left < bases[i - 1].getBoundingClientRect().left) ou.push(p > 0 ? "parenthèses" : /[=≤≥<>≈]\s*$/.test(bases[i - 1].textContent) ? "relation" : "opération");
+              for (const c of b.textContent) p += "({".includes(c) ? 1 : ")}".includes(c) ? -1 : 0;
+            });
+            const boite = x.closest(".katex").parentElement.getBoundingClientRect();
+            if (boite.right > innerWidth) ou.push("déborde");
+            return ou.map((o) => [o, x.previousSibling?.querySelector("annotation")?.textContent]);
+          }),
           blocs: blocs.map((b) => [b.dataset.page ?? b.id, b.scrollHeight - b.clientHeight]).filter(([, d]) => d > 1),
         };
       });
       if (!(r.fenetre <= 0)) graves.push(`${nom} ${ou} : la fenêtre défile`);
       if (!(r.reperes)) graves.push(`${nom} ${ou} : repères invisibles`);
       if (!(r.boutons)) graves.push(`${nom} ${ou} : bouton hors de l’écran`);
+      for (const [o, tex] of r.coupees) {
+        coupures.add(`${nom} · ${o} · ${tex}`);
+        if (o === "parenthèses") graves.push(`${nom} ${ou} : formule coupée entre parenthèses, ${tex}`);
+      }
       for (const [b, d] of r.blocs) trop.push({ ecran: nom, ou, b, d });
     };
     const attendre = (sel) => p.waitForSelector(sel);
@@ -111,6 +127,7 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
         }
     }
   }));
+  if (process.env.MESURE) console.log([...coupures].sort().join("\n"));
   if (process.env.MESURE) for (const t of trop.sort((a, b) => b.d - a.d)) console.log(t.ecran.padEnd(10), String(t.d).padStart(4), t.b, "·", t.ou);
   assert.deepEqual(graves, []);
   const refus = trop.filter((t) => t.d > TOLERE[t.ecran]);

@@ -61,7 +61,7 @@ export default {
       id: "immediat",
       points: 10,
       question:
-        "Quelle est la probabilité que le convoi passe sans attendre, $P(T=0)$ ?",
+        "Quelle est la probabilité que le convoi passe sans attendre, $\\mathrm{P}(T=0)$ ?",
       champ: probability(0.001),
       attendu: libre,
       pieges: [
@@ -83,18 +83,18 @@ export default {
       id: "repartition",
       points: 10,
       question:
-        "Quelle est l’expression de $F(t)=P(T\\le t)$ pour $t\\ge 0$ ?",
+        "Quelle est l’expression de $F(t)=\\mathrm{P}(T\\le t)$ pour $t\\ge 0$ ?",
       propositions: [
         { texte: "$F(t)=1-0{,}6\\,e^{-t/10}$" },
         {
           texte: "$F(t)=1-e^{-t/10}$",
           erreur:
-            "Vous avez calculé une probabilité conditionnelle : $P(T\\le t\\mid\\text{voie fermée})$. La question porte sur $P(T\\le t)$, sans savoir si la voie est libre ou fermée.",
+            "Vous avez calculé une probabilité conditionnelle : $\\mathrm{P}(T\\le t\\mid\\text{voie fermée})$. La question porte sur $\\mathrm{P}(T\\le t)$, sans savoir si la voie est libre ou fermée.",
         },
         {
           texte: "$F(t)=0{,}6\\,(1-e^{-t/10})$",
           erreur:
-            "Vous avez calculé $P(T\\le t\\text{ et voie fermée})$. Votre formule tend vers $0{,}6$ en $+\\infty$, alors qu’une fonction de répartition tend vers $1$ : il manque un cas.",
+            "Vous avez calculé $\\mathrm{P}(T\\le t\\text{ et voie fermée})$. Votre formule tend vers $0{,}6$ en $+\\infty$, alors qu’une fonction de répartition tend vers $1$ : il manque un cas.",
         },
         {
           texte: "$F(t)=1-0{,}4\\,e^{-t/10}$",
@@ -146,13 +146,13 @@ export default {
       ],
       indice: "Pondérez l’attente moyenne de chaque cas par sa probabilité.",
       explication:
-        "$E(T)=0{,}4\\times 0+0{,}6\\times 10=6$. Le convoi attend en moyenne $6$ minutes, mais cette valeur ne dit rien du risque de retard.",
+        "$\\mathrm{E}(T)=0{,}4\\times 0+0{,}6\\times 10=6$. Le convoi attend en moyenne $6$ minutes, mais cette valeur ne dit rien du risque de retard.",
     }),
     nombre({
       id: "marge",
       points: 20,
       question:
-        "Quelle est la plus petite marge $m$, en minutes, telle que $P(T\\le m)\\ge 0{,}95$ ? Répondez au dixième.",
+        "Quelle est la plus petite marge $m$, en minutes, telle que $\\mathrm{P}(T\\le m)\\ge 0{,}95$ ? Répondez au dixième.",
       champ: { ...number(0.1), valid: (x) => Number.isFinite(x) && x >= 0 },
       unite: "minutes",
       attendu: marge,
@@ -160,7 +160,7 @@ export default {
         {
           valeur: moyenne * Math.log(1 / risque),
           erreur:
-            "Vous avez raisonné sachant que la voie est fermée : $P(T\\le m\\mid\\text{voie fermée})=0{,}95$. La marge demandée tient compte aussi de la voie libre : la vôtre est trop longue de cinq minutes.",
+            "Vous avez raisonné sachant que la voie est fermée : $\\mathrm{P}(T\\le m\\mid\\text{voie fermée})=0{,}95$. La marge demandée tient compte aussi de la voie libre : la vôtre est trop longue de cinq minutes.",
         },
         {
           valeur: moyenne * Math.log(libre / risque),

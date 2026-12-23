@@ -64,7 +64,7 @@ const lecture = choix({
       erreur: "Chaque point est bien classé : il est dans la zone ou non. Le risque porte sur la série entière, pas sur un point.",
     },
   ],
-  explication: "Tchebychev garantit $P(|M_n-p|\\ge 0{,}01)\\le 0{,}05$, quel que soit $p\\le 0{,}1$. C’est la méthode qui réussit au moins $95$ fois sur $100$ ; rien ne dit si notre série est l’une des rares qui échouent.",
+  explication: "Tchebychev garantit $\\mathrm{P}(|M_n-p|\\ge 0{,}01)\\le 0{,}05$, quel que soit $p\\le 0{,}1$. C’est la méthode qui réussit au moins $95$ fois sur $100$ ; rien ne dit si notre série est l’une des rares qui échouent.",
 });
 
 export default {
@@ -122,7 +122,7 @@ export default {
           erreur: "C’est la variance de la proportion $M_n$. On demande celle d’un seul $X_k$.",
         },
       ],
-      explication: "$X_1$ vaut $0$ ou $1$, donc $X_1^2=X_1$. Alors $V(X_1)=E(X_1^2)-E(X_1)^2=p-p^2=p(1-p)$. Par indépendance, $V(M_n)=\\dfrac{p(1-p)}{n}$.",
+      explication: "$X_1$ vaut $0$ ou $1$, donc $X_1^2=X_1$. Alors $\\mathrm{V}(X_1)=\\mathrm{E}(X_1^2)-\\mathrm{E}(X_1)^2=p-p^2=p(1-p)$. Par indépendance, $\\mathrm{V}(M_n)=\\dfrac{p(1-p)}{n}$.",
     }),
     choix({
       id: "croissant-borne",
@@ -149,7 +149,7 @@ export default {
     nombre({
       id: "croissant-tirages",
       points: 20,
-      question: "Avec l’inégalité de Tchebychev et cette majoration, quel est le plus petit nombre de tirages $n$ qui garantit $P(|M_n-p|\\ge 0{,}01)\\le 0{,}05$ ?",
+      question: "Avec l’inégalité de Tchebychev et cette majoration, quel est le plus petit nombre de tirages $n$ qui garantit $\\mathrm{P}(|M_n-p|\\ge 0{,}01)\\le 0{,}05$ ?",
       // n + 1 vient de l’inégalité stricte : la méthode est juste.
       champ: {
         ...integer(),
@@ -204,7 +204,7 @@ export default {
           : "La garantie est obtenue, mais avec des tirages en trop. Cherchez le plus petit nombre qui suffit.";
       },
       solution: "18 000 tirages",
-      explication: "$P(|M_n-p|\\ge 0{,}01)\\le\\dfrac{p(1-p)}{n\\times 0{,}01^2}\\le\\dfrac{0{,}09}{0{,}0001\\,n}=\\dfrac{900}{n}$. Il suffit que $\\dfrac{900}{n}\\le 0{,}05$, soit $n\\ge 18\\,000$. Le théorème central limite en demanderait environ $3\\,500$, sans garantie. Quand chaque mesure coûtait, l’écart comptait ; ici, l’ordinateur tire $18\\,000$ points en un instant.",
+      explication: "$\\mathrm{P}(|M_n-p|\\ge 0{,}01)\\le\\dfrac{p(1-p)}{n\\times 0{,}01^2}\\le\\dfrac{0{,}09}{0{,}0001\\,n}=\\dfrac{900}{n}$. Il suffit que $\\dfrac{900}{n}\\le 0{,}05$, soit $n\\ge 18\\,000$. Le théorème central limite en demanderait environ $3\\,500$, sans garantie. Quand chaque mesure coûtait, l’écart comptait ; ici, l’ordinateur tire $18\\,000$ points en un instant.",
     }),
     // Seule la graine est enregistrée : le comptage est refait à l’affichage.
     { ...lecture, tirer: (r) => ({ ...lecture.tirer(r), tir: Math.floor(1e9 * r()) }) },

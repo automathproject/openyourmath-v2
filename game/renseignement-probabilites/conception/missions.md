@@ -56,14 +56,14 @@ Le bloc est terminé et codé. Il part de la loi exponentielle, vue comme le tem
 
 | Étape | Réponse | Distracteurs et erreur typique |
 |---|---|---|
-| 1. Minimum, quantité | $P(U>t)$, par une intersection | $P(U\le t)$ par une intersection : événement du maximum · réunion au lieu d’intersection · $P(U=t)$, toujours nulle |
+| 1. Minimum, quantité | $\mathrm{P}(U>t)$, par une intersection | $\mathrm{P}(U\le t)$ par une intersection : événement du maximum · réunion au lieu d’intersection · $\mathrm{P}(U=t)$, toujours nulle |
 | 2. Minimum, hypothèse | Indépendance | Même loi · événements incompatibles · absence de mémoire |
 | 3. Minimum, expression | $1-e^{-t/6}$ | $1-e^{-t/25}$ : moyennes additionnées · $e^{-t/6}$ : complémentaire oublié · produit des fonctions de répartition : loi du maximum |
-| 4. Maximum, quantité | $P(V\le t)$, par une intersection | $P(V>t)$ par une intersection : méthode du minimum · réunion · loi de $T_A+T_B$, l’erreur du sergent |
+| 4. Maximum, quantité | $\mathrm{P}(V\le t)$, par une intersection | $\mathrm{P}(V>t)$ par une intersection : méthode du minimum · réunion · loi de $T_A+T_B$, l’erreur du sergent |
 | 5. Maximum, hypothèse | Une batterie commune rend le produit injustifié | Moyennes différentes · A souvent première · longue attente de B |
 | 6. Maximum, expression | $(1-e^{-t/10})(1-e^{-t/15})$ | $1-e^{-t/6}$ : loi du minimum · somme, de limite 2 · complémentaire |
 | 7. Densité du maximum | $\frac{1}{10}e^{-t/10}(1-e^{-t/15})+\frac{1}{15}e^{-t/15}(1-e^{-t/10})$ | Produit des dérivées (intégrale 0,04) · somme des densités (2) · intégration au lieu de la dérivation · dérivée intérieure oubliée (13) · densité du minimum (1, donc le contrôle seul ne suffit pas) |
-| 8. Identification | $P(T_A<T_B)=0{,}6$ | 0,5 : équiprobabilité · 0,4 : moyennes comparées au lieu des taux |
+| 8. Identification | $\mathrm{P}(T_A<T_B)=0{,}6$ | 0,5 : équiprobabilité · 0,4 : moyennes comparées au lieu des taux |
 
 <a id="mission-loi-mixte"></a>
 
@@ -82,7 +82,7 @@ $$
 
 | Étape | Réponse | Distracteurs et erreur typique |
 |---|---|---|
-| 1. $P(T = 0)$ | 0,4, le saut de $F$ en 0 | 0 : « une probabilité ponctuelle est toujours nulle » |
+| 1. $\mathrm{P}(T = 0)$ | 0,4, le saut de $F$ en 0 | 0 : « une probabilité ponctuelle est toujours nulle » |
 | 2. Expression de $F$ pour $t \ge 0$ | $1 - 0{,}6\,e^{-t/10}$ | $1 - e^{-t/10}$ : probabilité conditionnelle sachant la voie fermée · $0{,}6\,(1 - e^{-t/10})$ : le saut manque et la limite vaut 0,6 |
 | 3. Nature de la loi | Ni discrète ni absolument continue | À densité $0{,}06\,e^{-t/10}$ : son intégrale vaut 0,6 et non 1 |
 | 4. Attente moyenne | 6 minutes | 10 : espérance conditionnelle sachant la voie fermée · 4 : poids inversés |
@@ -104,8 +104,8 @@ Un émetteur tournant est placé à 1 km d’une route rectiligne. Une colline a
 |---|---:|---|---|
 | 1. Fonction de répartition | 10 | $\frac2\pi\arctan x$ | $\frac12+\frac1\pi\arctan x$ : Cauchy récitée · $\frac1\pi\arctan x$ : longueur de l’intervalle · $\frac2\pi\tan x$ : inverse oubliée |
 | 2. Densité | 10 | $\frac{2}{\pi(1+x^2)}$ | $\frac2\pi$ : l’erreur du sergent, intégrale infinie · $\frac2\pi(1+x^2)$ : dérivée de la tangente · $\frac{1}{\pi(1+x^2)}$ : Cauchy, intégrale $\frac12$ |
-| 3. $P(X\le 1)$ | 10 | 0,5 | 0,25 : ouest compté · 0,637 : densité constante · 0,318 : densité prise pour une probabilité · 0,785 : angle · 1 |
-| 4. Espérance de $X$ | 10 | $+\infty$ | 1 km : $\tan(E(\Theta))$ · 1 km : médiane · 0 par symétrie · finie, car la densité tend vers 0 |
+| 3. $\mathrm{P}(X\le 1)$ | 10 | 0,5 | 0,25 : ouest compté · 0,637 : densité constante · 0,318 : densité prise pour une probabilité · 0,785 : angle · 1 |
+| 4. Espérance de $X$ | 10 | $+\infty$ | 1 km : $\tan(\mathrm{E}(\Theta))$ · 1 km : médiane · 0 par symétrie · finie, car la densité tend vers 0 |
 | 5. Décision : longueur à surveiller pour voir 90 % des éclairs | 20 | $\tan(0{,}45\pi)\approx 6{,}3$ km | 3,08 : Cauchy · 1,8 : impacts réguliers · 1,41 : angle · 1,26 : facteur $\frac2\pi$ oublié · 0,9 : proportion · 0,025 : calculatrice en degrés |
 
 **Contrôle automatique.** L’intégrale de la densité redonne la fonction de répartition ; au bilan, un histogramme simulé est comparé à la densité.
@@ -123,7 +123,7 @@ Deux capteurs donnent chacun une coordonnée de la cible. La mission oppose une 
 
 **Pourquoi demander la marginale de $Y$.** Celle de $X$ est la même que dans le disque du TD. Celle de $Y$ change, et les deux variables n’ont plus la même loi.
 
-**Covariance avant indépendance.** Elle est posée d’abord pour piéger la confusion entre décorrélé et indépendant. Seule la symétrie ouest-est la rend nulle : $E(Y)=\frac{4}{3\pi}$ n’est pas nulle.
+**Covariance avant indépendance.** Elle est posée d’abord pour piéger la confusion entre décorrélé et indépendant. Seule la symétrie ouest-est la rend nulle : $\mathrm{E}(Y)=\frac{4}{3\pi}$ n’est pas nulle.
 
 **Étapes codées, validées le 22 décembre 2026 (D23).** Sept étapes de 10 points. Les commentaires complets sont dans [cible.js](../engine/missions/cible.js).
 
@@ -133,7 +133,7 @@ Deux capteurs donnent chacun une coordonnée de la cible. La mission oppose une 
 | 2. Carré, indépendance | Oui, le couple est partout le produit des marginales | Oui, car uniforme : bonne conclusion, mauvaise raison · même loi · même cible |
 | 3. Demi-disque, densité du couple | $\frac2\pi$ | $\frac1\pi$ : disque entier · $\frac\pi2$ : aire · $\frac14$ : carré · $\frac12$ : moitié du carré |
 | 4. Demi-disque, marginale de $Y$ | $\frac4\pi\sqrt{1-y^2}$ | 1 : supposée uniforme · $\frac2\pi\sqrt{1-y^2}$ : moitié ouest oubliée (intégrale $\frac12$) · $2\sqrt{1-y^2}$ : densité oubliée ($\frac\pi2$) · $\frac2\pi$ : pas d’intégration |
-| 5. Demi-disque, covariance | Nulle, par symétrie ouest-est | Nulle, car indépendantes : bonne valeur, mauvaise raison · positive, car $E(Y)>0$ · négative |
+| 5. Demi-disque, covariance | Nulle, par symétrie ouest-est | Nulle, car indépendantes : bonne valeur, mauvaise raison · positive, car $\mathrm{E}(Y)>0$ · négative |
 | 6. Demi-disque, question clé | Non : en $(0{,}8\,;0{,}8)$, produit 0,292 et densité nulle | Oui, covariance nulle : l’erreur du sergent · oui, car uniforme · non, car lois différentes : bonne conclusion, mauvaise raison |
 | 7. Décision : on mesure $X=0{,}8$, jusqu’où chercher $Y$ ? | 0,6 km | 1 : information ignorée · 0,2 : contrainte linéaire · 0,36 : racine oubliée |
 
@@ -151,7 +151,7 @@ Deux capteurs donnent chacun une coordonnée de la cible. La mission oppose une 
 |---|---:|---|---|
 | 1. Bornes de la convolution | 10 | De 0 à $t$ | de 0 à $+\infty$ · de $t$ à $+\infty$ · de $-t$ à $t$ : support oublié |
 | 2. Densité de $S$ | 10 | $\lambda^2 t\,e^{-\lambda t}$ | $\lambda^2 e^{-\lambda t}$ : intégration oubliée · $2\lambda e^{-2\lambda t}$ : minimum · $\frac{\lambda}{2} e^{-\lambda t/2}$ : même moyenne, l’erreur du sergent |
-| 3. $P(S > 20)$ | 10 | $3e^{-2} \approx 0{,}406$ | 0,018 : chaque attente dépasse 20 · 0,368 : exponentielle de moyenne 20 · 0,594 : contraire · 0,135 et 0,271 : terme oublié · 0,5 : moyenne prise pour médiane |
+| 3. $\mathrm{P}(S > 20)$ | 10 | $3e^{-2} \approx 0{,}406$ | 0,018 : chaque attente dépasse 20 · 0,368 : exponentielle de moyenne 20 · 0,594 : contraire · 0,135 et 0,271 : terme oublié · 0,5 : moyenne prise pour médiane |
 
 **Partie B, fonction caractéristique et décision.** Les deux étapes de route ont des durées normales indépendantes : espérance 40 et écart type 3, espérance 30 et écart type 4.
 
@@ -178,7 +178,7 @@ Le joueur dispose de variables $U$ et $V$ indépendantes, uniformes sur $]0, 1[$
 | 1. Attente au barrage | 20 | 0 si $U \le 0{,}4$, sinon $-10\ln\dfrac{1 - U}{0{,}6}$ | sans condition : attentes négatives · $-10\ln(1 - U)$ si $U > 0{,}4$ : toute attente dépasse 5 minutes · $1-0{,}6\,e^{-U/10}$ : $F$ au lieu de son inverse |
 | 2. Impact du faisceau | 10 | $\tan\left(\frac{\pi U}{2}\right)$ | $\frac2\pi\arctan U$ : $F$ au lieu de son inverse · $\tan U$ : angle limité à 1 radian · $\frac{\pi U}{2}$ : l’angle, pas l’impact |
 | 3. Cible à moins de 500 m du centre | 10 | 0,25 | 0,5 : moitié du rayon · 0,125 : disque entier · 0,393 : aire non divisée · 0,75 : contraire |
-| 4. Distance au centre, avec l’angle $\pi V$ | 10 | $\sqrt U$, car $P(R \le r) = r^2$ | $U$ : l’erreur du sergent · $U^2$ : $F$ au lieu de son inverse · $2U$ : densité prise pour une formule |
+| 4. Distance au centre, avec l’angle $\pi V$ | 10 | $\sqrt U$, car $\mathrm{P}(R \le r) = r^2$ | $U$ : l’erreur du sergent · $U^2$ : $F$ au lieu de son inverse · $2U$ : densité prise pour une formule |
 | 5. Même $U$ pour le rayon et l’angle | 10 | Points sur une même courbe | uniformes, car chacun a la bonne loi : marginales et couple confondus · entassés au centre · hors de la zone |
 
 $\sqrt{1-U}$ et $-10\ln\frac{U}{0{,}6}$ pour $U<0{,}6$ sont aussi justes : ne jamais les ajouter comme distracteurs.
@@ -250,7 +250,7 @@ Huit étapes, 90 points. Les commentaires complets sont dans [pont.js](../engine
 | 2. Variance de $M_n$ | 10 | $\frac{\sigma^2}{n}$ | les quatre validés ci-dessus |
 | 3. Condition pour que $M_n$ soit exactement normale | 10 | Bruits indépendants et normaux | décorrélés et normaux · indépendants de même loi · espérance nulle et variance connue |
 | 4. Nombre de mesures avec Tchebychev | 20 | 320 (321 accepté) | 160 et 80 : carrés oubliés · 16 : risque oublié · 0,8 ou 1 : inégalité inversée |
-| 5. Bosses, convergence en probabilité | 10 | Oui, $P(E_n=1)=\frac1k$ | oui, l’écho finit par éviter le pont · non, probabilité positive · non, somme divergente |
+| 5. Bosses, convergence en probabilité | 10 | Oui, $\mathrm{P}(E_n=1)=\frac1k$ | oui, l’écho finit par éviter le pont · non, probabilité positive · non, somme divergente |
 | 6. Bosses, trajectoire | 10 | Non, un passage par balayage | les trois validés ci-dessus |
 | 7. Écho $\frac{1}{n^2}$ | 10 | Oui, la somme converge | oui, le terme tend vers 0 · il faut l’indépendance · non |
 | 8. Écho $R<\frac1n$ | 10 | Il disparaît presque sûrement | il revient, la somme diverge · il disparaît, car $\frac1n\to0$ · on ne peut rien dire |
@@ -261,13 +261,13 @@ Huit étapes, 90 points. Les commentaires complets sont dans [pont.js](../engine
 
 ## 8. Le capteur menteur : loi des grands nombres
 
-**Codée, validée le 22 décembre 2026 (D26).** Cinq étapes, 60 points : 20 pour l’étape 2, 10 pour les autres. Les commentaires complets sont dans [menteur.js](../engine/missions/menteur.js), l’énoncé et le corrigé dans `Zk4n.tex`. L’équipe fait la moyenne $\bar X_n$ des impacts de la mission 3, indépendants et de même loi que $X=\tan\Theta$, pour savoir où poster une patrouille. Plus elle mesure, plus la moyenne s’éloigne. L’énoncé rappelle $P(X\le x)=\frac2\pi\arctan x$.
+**Codée, validée le 22 décembre 2026 (D26).** Cinq étapes, 60 points : 20 pour l’étape 2, 10 pour les autres. Les commentaires complets sont dans [menteur.js](../engine/missions/menteur.js), l’énoncé et le corrigé dans `Zk4n.tex`. L’équipe fait la moyenne $\bar X_n$ des impacts de la mission 3, indépendants et de même loi que $X=\tan\Theta$, pour savoir où poster une patrouille. Plus elle mesure, plus la moyenne s’éloigne. L’énoncé rappelle $\mathrm{P}(X\le x)=\frac2\pi\arctan x$.
 
 | Étape | Réponse | Distracteurs et erreur typique |
 |---|---|---|
 | 1. Hypothèse de la loi des grands nombres qui manque | Une espérance finie | L’indépendance · la même loi · un bruit gaussien, qui n’est jamais exigé |
-| 2. $E(\min(X,10))$ | $\frac1\pi\ln 101+10\left(1-\frac2\pi\arctan 10\right)\approx 2{,}10$ km | 1,47 : éclairs au-delà de 10 km oubliés · 0,63 : ceux en deçà oubliés · 3,57 et 2,94 : facteur 2 de trop dans la primitive · 1 : médiane · 10 : le plafond |
-| 3. Vers quoi tend $\bar X_n$ ? | $+\infty$ presque sûrement : elle dépasse à terme $E(\min(X,A))$, pour tout $A$ | 1 km, la médiane · 2,10 km : le plafond 10 pris pour la vérité · elle oscille sans dériver |
+| 2. $\mathrm{E}(\min(X,10))$ | $\frac1\pi\ln 101+10\left(1-\frac2\pi\arctan 10\right)\approx 2{,}10$ km | 1,47 : éclairs au-delà de 10 km oubliés · 0,63 : ceux en deçà oubliés · 3,57 et 2,94 : facteur 2 de trop dans la primitive · 1 : médiane · 10 : le plafond |
+| 3. Vers quoi tend $\bar X_n$ ? | $+\infty$ presque sûrement : elle dépasse à terme $\mathrm{E}(\min(X,A))$, pour tout $A$ | 1 km, la médiane · 2,10 km : le plafond 10 pris pour la vérité · elle oscille sans dériver |
 | 4. Probabilité qu’un éclair au moins sur cent tombe au-delà de 100 km | $1-\left(\frac2\pi\arctan 100\right)^{100}\approx 0{,}47$ | 0,006 : un seul éclair · 0,64 : probabilités additionnées · 0,53 : événement contraire |
 | 5. Décision | Renoncer à la moyenne, garder une proportion d’éclairs vus | Débrancher l’appareil, qui fonctionne · multiplier les mesures par cent, ce qui aggrave la dérive · écarter les éclairs au-delà de 10 km : résultat fixé par le seuil choisi |
 

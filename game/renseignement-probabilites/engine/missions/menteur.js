@@ -50,7 +50,7 @@ export default {
     "Une patrouille doit se poster là où tombent les éclairs de l’émetteur caché. L’équipe calcule la distance moyenne des impacts. Mais plus elle relève d’éclairs, plus cette moyenne s’éloigne, avec de brusques sauts.",
   modele: [
     "Les distances $X_1,X_2,\\dots$ des impacts, en kilomètres, sont indépendantes et de même loi que $X=\\tan\\Theta$, avec $\\Theta$ uniforme sur $\\left]0,\\frac{\\pi}{2}\\right[$.",
-    "Pour $x>0$, $P(X\\le x)=\\dfrac{2}{\\pi}\\arctan x$ et $X$ a pour densité $f(x)=\\dfrac{2}{\\pi(1+x^2)}$.",
+    "Pour $x>0$, $\\mathrm{P}(X\\le x)=\\dfrac{2}{\\pi}\\arctan x$ et $X$ a pour densité $f(x)=\\dfrac{2}{\\pi(1+x^2)}$.",
     "On note $\\overline X_n$ la moyenne des $n$ premières distances.",
   ],
   repliques: {
@@ -99,13 +99,13 @@ export default {
           erreur: "La loi des grands nombres ne le demande jamais : elle vaut aussi pour des lancers de dé.",
         },
       ],
-      explication: "$x\\,f(x)$ se comporte comme $\\dfrac{2}{\\pi x}$ à l’infini, d’intégrale divergente : $E(X)=+\\infty$. La loi des grands nombres promet que $\\overline X_n$ tend vers $E(X)$ quand cette espérance est finie. Ici, elle ne promet rien.",
+      explication: "$x\\,f(x)$ se comporte comme $\\dfrac{2}{\\pi x}$ à l’infini, d’intégrale divergente : $\\mathrm{E}(X)=+\\infty$. La loi des grands nombres promet que $\\overline X_n$ tend vers $\\mathrm{E}(X)$ quand cette espérance est finie. Ici, elle ne promet rien.",
     }),
     nombre({
       id: "menteur-plafond",
       points: 20,
       contexte: "On remplace par $10$ km toute distance supérieure à $10$ km. La distance plafonnée est donc $Y=\\min(X,10)$.",
-      question: "Que vaut $E(Y)$ ? Répondez au centième de kilomètre, ou par un calcul.",
+      question: "Que vaut $\\mathrm{E}(Y)$ ? Répondez au centième de kilomètre, ou par un calcul.",
       champ: { ...number(0.01), valid: (x) => Number.isFinite(x) && x >= 0 },
       unite: "km",
       attendu: plafonnee(plafond),
@@ -135,8 +135,8 @@ export default {
           erreur: "$10$ km est la plus grande valeur de $Y$, pas sa moyenne. La plupart des éclairs tombent bien plus près.",
         },
       ],
-      indice: "Séparez deux cas : $X\\le 10$, où $Y=X$, et $X>10$, où $Y=10$. Ajoutez une intégrale et $10\\,P(X>10)$.",
-      explication: "$E(Y)=\\displaystyle\\int_0^{10}\\dfrac{2x}{\\pi(1+x^2)}\\,dx+10\\,P(X>10)=\\dfrac{\\ln 101}{\\pi}+10\\left(1-\\dfrac{2}{\\pi}\\arctan 10\\right)$, soit environ $1{,}47+0{,}63=2{,}10$ km. $Y$ est bornée : son espérance est finie, et la loi des grands nombres s’applique à elle.",
+      indice: "Séparez deux cas : $X\\le 10$, où $Y=X$, et $X>10$, où $Y=10$. Ajoutez une intégrale et $10\\,\\mathrm{P}(X>10)$.",
+      explication: "$\\mathrm{E}(Y)=\\displaystyle\\int_0^{10}\\dfrac{2x}{\\pi(1+x^2)}\\,dx+10\\,\\mathrm{P}(X>10)=\\dfrac{\\ln 101}{\\pi}+10\\left(1-\\dfrac{2}{\\pi}\\arctan 10\\right)$, soit environ $1{,}47+0{,}63=2{,}10$ km. $Y$ est bornée : son espérance est finie, et la loi des grands nombres s’applique à elle.",
     }),
     choix({
       id: "menteur-limite",
@@ -158,7 +158,7 @@ export default {
           erreur: "Les sauts sont réels, mais la moyenne finit par rester au-dessus de $2{,}10$ km. Que se passe-t-il si l’on relève le plafond ?",
         },
       ],
-      explication: "Pour chaque plafond $A$, la moyenne plafonnée tend presque sûrement vers $E(\\min(X,A))\\ge\\dfrac{\\ln(1+A^2)}{\\pi}$. À terme, $\\overline X_n$ dépasse donc toute valeur inférieure à cette limite. Comme $\\ln(1+A^2)$ tend vers $+\\infty$ avec $A$, $\\overline X_n$ aussi. L’appareil ne dérive pas : c’est la moyenne.",
+      explication: "Pour chaque plafond $A$, la moyenne plafonnée tend presque sûrement vers $\\mathrm{E}(\\min(X,A))\\ge\\dfrac{\\ln(1+A^2)}{\\pi}$. À terme, $\\overline X_n$ dépasse donc toute valeur inférieure à cette limite. Comme $\\ln(1+A^2)$ tend vers $+\\infty$ avec $A$, $\\overline X_n$ aussi. L’appareil ne dérive pas : c’est la moyenne.",
     }),
     nombre({
       id: "menteur-saut",

@@ -99,9 +99,9 @@ await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, er
   await b.getByText("sont indépendantes").click();
   await valider(b);
   await etape(b, 3, 8);
-  await choisir("P(U\\le t)=1-e^{-t/25}");
+  await choisir("\\mathrm{P}(U\\le t)=1-e^{-t/25}");
   await b.getByText(/additionné les moyennes/).waitFor();
-  await choisir("P(U\\le t)=1-e^{-t/6}");
+  await choisir("\\mathrm{P}(U\\le t)=1-e^{-t/6}");
   await etape(b, 4, 8);
   await choisir("\\{V\\le t\\}=\\{T_A\\le t\\}\\cap");
   await etape(b, 5, 8);

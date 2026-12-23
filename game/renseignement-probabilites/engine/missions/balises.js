@@ -78,18 +78,18 @@ export default {
       points: 10,
       question: "Par quelle quantité commencer pour trouver la loi de $U$, l’instant de la première alerte ?",
       propositions: [
-        { texte: "$P(U>t)$, car $\\{U>t\\}=\\{T_A>t\\}\\cap\\{T_B>t\\}$" },
+        { texte: "$\\mathrm{P}(U>t)$, car $\\{U>t\\}=\\{T_A>t\\}\\cap\\{T_B>t\\}$" },
         {
-          texte: "$P(U\\le t)$, car $\\{U\\le t\\}=\\{T_A\\le t\\}\\cap\\{T_B\\le t\\}$",
+          texte: "$\\mathrm{P}(U\\le t)$, car $\\{U\\le t\\}=\\{T_A\\le t\\}\\cap\\{T_B\\le t\\}$",
           erreur: "Votre événement dit que les deux balises ont émis avant $t$. Pour une première alerte, combien de balises suffisent ?",
         },
         {
-          texte: "$P(U>t)$, car $\\{U>t\\}=\\{T_A>t\\}\\cup\\{T_B>t\\}$",
+          texte: "$\\mathrm{P}(U>t)$, car $\\{U>t\\}=\\{T_A>t\\}\\cup\\{T_B>t\\}$",
           erreur: "Avec une réunion, il suffirait qu’une seule balise soit encore muette. L’autre aurait pu donner l’alerte avant $t$.",
         },
         {
-          texte: "$P(U=t)$, puis on fait varier $t$",
-          erreur: "Les attentes ont une densité : $P(U=t)=0$ pour tout $t$. Cette quantité n’apprend rien sur la loi.",
+          texte: "$\\mathrm{P}(U=t)$, puis on fait varier $t$",
+          erreur: "Les attentes ont une densité : $\\mathrm{P}(U=t)=0$ pour tout $t$. Cette quantité n’apprend rien sur la loi.",
         },
       ],
       explication: "La première alerte vient après $t$ exactement quand les deux balises sont encore muettes à l’instant $t$. On obtient une intersection, plus commode qu’une réunion.",
@@ -97,7 +97,7 @@ export default {
     choix({
       id: "min-hypothese",
       points: 10,
-      question: "Que faut-il supposer pour écrire $P(T_A>t,\\,T_B>t)=P(T_A>t)\\times P(T_B>t)$ ?",
+      question: "Que faut-il supposer pour écrire $\\mathrm{P}(T_A>t,\\,T_B>t)=\\mathrm{P}(T_A>t)\\times \\mathrm{P}(T_B>t)$ ?",
       propositions: [
         { texte: "$T_A$ et $T_B$ sont indépendantes." },
         {
@@ -120,34 +120,34 @@ export default {
       points: 10,
       question: "Quelle est la fonction de répartition de $U$, pour $t\\ge 0$ ?",
       propositions: [
-        { texte: "$P(U\\le t)=1-e^{-t/6}$" },
+        { texte: "$\\mathrm{P}(U\\le t)=1-e^{-t/6}$" },
         {
-          texte: "$P(U\\le t)=1-e^{-t/25}$",
+          texte: "$\\mathrm{P}(U\\le t)=1-e^{-t/25}$",
           erreur: "Vous avez additionné les moyennes. La première alerte arriverait alors en moyenne après $25$ minutes, plus tard que chacune des balises. Ce sont les taux $1/10$ et $1/15$ qui s’additionnent.",
         },
         {
-          texte: "$P(U\\le t)=e^{-t/6}$",
-          erreur: "Votre fonction décroît et vaut $1$ en $t=0$ : c’est $P(U>t)$, et non $P(U\\le t)$.",
+          texte: "$\\mathrm{P}(U\\le t)=e^{-t/6}$",
+          erreur: "Votre fonction décroît et vaut $1$ en $t=0$ : c’est $\\mathrm{P}(U>t)$, et non $\\mathrm{P}(U\\le t)$.",
         },
         {
-          texte: "$P(U\\le t)=(1-e^{-t/10})(1-e^{-t/15})$",
-          erreur: "Vous avez multiplié $P(T_A\\le t)$ et $P(T_B\\le t)$. Ce produit exige que les deux balises aient émis, alors qu’une seule suffit.",
+          texte: "$\\mathrm{P}(U\\le t)=(1-e^{-t/10})(1-e^{-t/15})$",
+          erreur: "Vous avez multiplié $\\mathrm{P}(T_A\\le t)$ et $\\mathrm{P}(T_B\\le t)$. Ce produit exige que les deux balises aient émis, alors qu’une seule suffit.",
         },
       ],
-      explication: "$P(U>t)=e^{-t/10}\\times e^{-t/15}=e^{-t/6}$, car $\\dfrac{1}{10}+\\dfrac{1}{15}=\\dfrac{1}{6}$. Donc $P(U\\le t)=1-e^{-t/6}$ : $U$ suit une loi exponentielle. La première alerte arrive en moyenne après $6$ minutes, plus tôt que chaque balise seule.",
+      explication: "$\\mathrm{P}(U>t)=e^{-t/10}\\times e^{-t/15}=e^{-t/6}$, car $\\dfrac{1}{10}+\\dfrac{1}{15}=\\dfrac{1}{6}$. Donc $\\mathrm{P}(U\\le t)=1-e^{-t/6}$ : $U$ suit une loi exponentielle. La première alerte arrive en moyenne après $6$ minutes, plus tôt que chaque balise seule.",
     }),
     choix({
       id: "max-quantite",
       points: 10,
       question: "Et pour $V$, l’instant où les deux balises ont émis, par quelle quantité commencer ?",
       propositions: [
-        { texte: "$P(V\\le t)$, car $\\{V\\le t\\}=\\{T_A\\le t\\}\\cap\\{T_B\\le t\\}$" },
+        { texte: "$\\mathrm{P}(V\\le t)$, car $\\{V\\le t\\}=\\{T_A\\le t\\}\\cap\\{T_B\\le t\\}$" },
         {
-          texte: "$P(V>t)$, car $\\{V>t\\}=\\{T_A>t\\}\\cap\\{T_B>t\\}$",
+          texte: "$\\mathrm{P}(V>t)$, car $\\{V>t\\}=\\{T_A>t\\}\\cap\\{T_B>t\\}$",
           erreur: "Cette intersection décrit deux balises encore muettes : c’est la méthode du minimum. Pour que $V$ dépasse $t$, il suffit qu’une seule balise tarde.",
         },
         {
-          texte: "$P(V\\le t)$, car $\\{V\\le t\\}=\\{T_A\\le t\\}\\cup\\{T_B\\le t\\}$",
+          texte: "$\\mathrm{P}(V\\le t)$, car $\\{V\\le t\\}=\\{T_A\\le t\\}\\cup\\{T_B\\le t\\}$",
           erreur: "Avec une réunion, une seule balise suffirait. Or on veut que les deux aient émis avant $t$.",
         },
         {
@@ -160,7 +160,7 @@ export default {
     choix({
       id: "max-hypothese",
       points: 10,
-      question: "On écrit ensuite $P(V\\le t)=P(T_A\\le t)\\times P(T_B\\le t)$. Quelle découverte rendrait ce calcul injustifié ?",
+      question: "On écrit ensuite $\\mathrm{P}(V\\le t)=\\mathrm{P}(T_A\\le t)\\times \\mathrm{P}(T_B\\le t)$. Quelle découverte rendrait ce calcul injustifié ?",
       propositions: [
         { texte: "Les deux balises partagent une batterie : si elle faiblit, elles émettent toutes les deux plus tard." },
         {
@@ -194,10 +194,10 @@ export default {
         },
         {
           texte: "$F_V(t)=1-(1-e^{-t/10})(1-e^{-t/15})$",
-          erreur: "Votre formule vaut $1$ en $t=0$, puis décroît : c’est $P(V>t)$. Le passage au complémentaire était utile pour le minimum, pas ici.",
+          erreur: "Votre formule vaut $1$ en $t=0$, puis décroît : c’est $\\mathrm{P}(V>t)$. Le passage au complémentaire était utile pour le minimum, pas ici.",
         },
       ],
-      explication: "$F_V(t)=P(T_A\\le t)\\,P(T_B\\le t)=(1-e^{-t/10})(1-e^{-t/15})$. On vérifie que $F_V(0)=0$ et que $F_V$ tend vers $1$. Ce n’est pas une loi exponentielle.",
+      explication: "$F_V(t)=\\mathrm{P}(T_A\\le t)\\,\\mathrm{P}(T_B\\le t)=(1-e^{-t/10})(1-e^{-t/15})$. On vérifie que $F_V(0)=0$ et que $F_V$ tend vers $1$. Ce n’est pas une loi exponentielle.",
     }),
     choix({
       id: "max-densite",
@@ -231,7 +231,7 @@ export default {
     nombre({
       id: "identification",
       points: 10,
-      question: "Le premier signal arrive. Quelle est la probabilité qu’il vienne de la balise A, $P(T_A<T_B)$ ?",
+      question: "Le premier signal arrive. Quelle est la probabilité qu’il vienne de la balise A, $\\mathrm{P}(T_A<T_B)$ ?",
       champ: probability(0.001),
       attendu: moyenneB / (moyenneA + moyenneB),
       pieges: [
@@ -245,7 +245,7 @@ export default {
         },
       ],
       indice: "Supposez que A émet à l’instant $t$ : il faut que B soit encore muette. Pondérez par la densité de $T_A$, puis intégrez sur $t$.",
-      explication: "$P(T_A<T_B)=\\displaystyle\\int_0^{+\\infty}\\tfrac{1}{10}e^{-t/10}\\,e^{-t/15}\\,dt=\\tfrac{1}{10}\\times 6=0{,}6$. C’est la part du taux de A dans le taux total : $\\dfrac{1/10}{1/10+1/15}$. Le signal vient plutôt de A, mais quatre fois sur dix il vient de B.",
+      explication: "$\\mathrm{P}(T_A<T_B)=\\displaystyle\\int_0^{+\\infty}\\tfrac{1}{10}e^{-t/10}\\,e^{-t/15}\\,dt=\\tfrac{1}{10}\\times 6=0{,}6$. C’est la part du taux de A dans le taux total : $\\dfrac{1/10}{1/10+1/15}$. Le signal vient plutôt de A, mais quatre fois sur dix il vient de B.",
     }),
   ],
 };

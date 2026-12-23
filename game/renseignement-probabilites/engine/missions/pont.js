@@ -96,7 +96,7 @@ export default {
           erreur: "C’est la moyenne $M_n$ qui dépend des mesures. Son espérance est un nombre fixé, qui ne change pas d’une série à l’autre.",
         },
       ],
-      explication: "Par linéarité, $E(M_n)=\\dfrac{1}{n}\\left(E(X_1)+\\dots+E(X_n)\\right)=\\dfrac{nd}{n}=d$. En moyenne, le télémètre ne se trompe pas. Ce calcul ne demande pas l’indépendance.",
+      explication: "Par linéarité, $\\mathrm{E}(M_n)=\\dfrac{1}{n}\\left(\\mathrm{E}(X_1)+\\dots+\\mathrm{E}(X_n)\\right)=\\dfrac{nd}{n}=d$. En moyenne, le télémètre ne se trompe pas. Ce calcul ne demande pas l’indépendance.",
     }),
     choix({
       id: "pont-variance",
@@ -121,7 +121,7 @@ export default {
           erreur: "Vérifiez les unités : une variance s’exprime ici en mètres carrés, votre formule en mètres.",
         },
       ],
-      explication: "Les bruits sont indépendants, donc les variances s’ajoutent : la somme a pour variance $n\\sigma^2$. Puis $V(M_n)=\\dfrac{n\\sigma^2}{n^2}=\\dfrac{\\sigma^2}{n}$. Pour ce calcul, des bruits décorrélés suffiraient.",
+      explication: "Les bruits sont indépendants, donc les variances s’ajoutent : la somme a pour variance $n\\sigma^2$. Puis $\\mathrm{V}(M_n)=\\dfrac{n\\sigma^2}{n^2}=\\dfrac{\\sigma^2}{n}$. Pour ce calcul, des bruits décorrélés suffiraient.",
     }),
     choix({
       id: "pont-loi",
@@ -147,7 +147,7 @@ export default {
     nombre({
       id: "pont-nombre",
       points: 20,
-      question: "Avec l’inégalité de Tchebychev, quel est le plus petit nombre de mesures $n$ qui garantit $P(|M_n-d|\\ge 0{,}5)\\le 0{,}05$ ?",
+      question: "Avec l’inégalité de Tchebychev, quel est le plus petit nombre de mesures $n$ qui garantit $\\mathrm{P}(|M_n-d|\\ge 0{,}5)\\le 0{,}05$ ?",
       // 321 vient de l’inégalité stricte n > 320 : la méthode est juste.
       champ: {
         ...integer(),
@@ -186,7 +186,7 @@ export default {
           ? `Trop peu. Avec ${x} mesures, Tchebychev garantit seulement un risque d’au plus ${pourcent(b)}.`
           : `La garantie est obtenue, mais avec des mesures en trop. Cherchez le plus petit nombre qui suffit.`;
       },
-      explication: "Tchebychev donne $P(|M_n-d|\\ge\\varepsilon)\\le\\dfrac{\\sigma^2}{n\\,\\varepsilon^2}=\\dfrac{4}{0{,}25\\,n}=\\dfrac{16}{n}$. Il suffit que $\\dfrac{16}{n}\\le 0{,}05$, soit $n\\ge 320$. La borne tend vers $0$ pour tout $\\varepsilon>0$ : $M_n$ converge vers $d$ en probabilité.",
+      explication: "Tchebychev donne $\\mathrm{P}(|M_n-d|\\ge\\varepsilon)\\le\\dfrac{\\sigma^2}{n\\,\\varepsilon^2}=\\dfrac{4}{0{,}25\\,n}=\\dfrac{16}{n}$. Il suffit que $\\dfrac{16}{n}\\le 0{,}05$, soit $n\\ge 320$. La borne tend vers $0$ pour tout $\\varepsilon>0$ : $M_n$ converge vers $d$ en probabilité.",
     }),
     choix({
       id: "pont-probabilite",
@@ -194,21 +194,21 @@ export default {
       contexte: "L’écran est ramené à $[0,1[$ et le pont y occupe une position $U$, uniforme et fixée pour la nuit. Au balayage $k$, l’écran est découpé en $k$ cases égales, que l’écho visite une par une, une case par tour. On pose $E_n=1$ si l’écho recouvre le pont au tour $n$, et $E_n=0$ sinon.",
       question: "La suite $(E_n)$ converge-t-elle vers $0$ en probabilité ?",
       propositions: [
-        { texte: "Oui : pendant le balayage $k$, $P(E_n=1)=\\tfrac{1}{k}$, qui tend vers $0$." },
+        { texte: "Oui : pendant le balayage $k$, $\\mathrm{P}(E_n=1)=\\tfrac{1}{k}$, qui tend vers $0$." },
         {
           texte: "Oui : à partir d’un certain tour, l’écho ne touche plus le pont.",
-          erreur: "La conclusion est juste, mais pas la raison. La convergence en probabilité ne parle pas d’une nuit entière : elle regarde $P(E_n=1)$, tour par tour.",
+          erreur: "La conclusion est juste, mais pas la raison. La convergence en probabilité ne parle pas d’une nuit entière : elle regarde $\\mathrm{P}(E_n=1)$, tour par tour.",
         },
         {
-          texte: "Non : à chaque tour, $P(E_n=1)$ reste strictement positive.",
+          texte: "Non : à chaque tour, $\\mathrm{P}(E_n=1)$ reste strictement positive.",
           erreur: "Une suite de nombres strictement positifs peut tendre vers $0$. Que devient la largeur d’une case ?",
         },
         {
-          texte: "Non : la somme des probabilités $P(E_n=1)$ diverge.",
-          erreur: "La convergence en probabilité ne demande pas que la somme converge, seulement que $P(E_n=1)$ tende vers $0$.",
+          texte: "Non : la somme des probabilités $\\mathrm{P}(E_n=1)$ diverge.",
+          erreur: "La convergence en probabilité ne demande pas que la somme converge, seulement que $\\mathrm{P}(E_n=1)$ tende vers $0$.",
         },
       ],
-      explication: "Pendant le balayage $k$, chaque case a pour largeur $\\dfrac{1}{k}$, et $U$ est uniforme : $P(E_n=1)=\\dfrac{1}{k}$. Quand $n$ tend vers l’infini, $k$ aussi, donc cette probabilité tend vers $0$.",
+      explication: "Pendant le balayage $k$, chaque case a pour largeur $\\dfrac{1}{k}$, et $U$ est uniforme : $\\mathrm{P}(E_n=1)=\\dfrac{1}{k}$. Quand $n$ tend vers l’infini, $k$ aussi, donc cette probabilité tend vers $0$.",
     }),
     choix({
       id: "pont-trajectoire",
@@ -274,7 +274,7 @@ export default {
           erreur: "Le lemme ne conclut pas, en effet, mais on peut raisonner directement. Prenez $R=0{,}3$ : à quels tours l’écho apparaît-il ?",
         },
       ],
-      explication: "Si $R=0{,}3$, l’écho apparaît aux tours $1$, $2$ et $3$, puis plus jamais. Il en va de même pour tout $R>0$, et $P(R=0)=0$. Pourtant $\\sum\\dfrac{1}{n}$ diverge. Avec les mêmes probabilités et des tours indépendants, l’écho reviendrait une infinité de fois : seule l’indépendance fait la différence.",
+      explication: "Si $R=0{,}3$, l’écho apparaît aux tours $1$, $2$ et $3$, puis plus jamais. Il en va de même pour tout $R>0$, et $\\mathrm{P}(R=0)=0$. Pourtant $\\sum\\dfrac{1}{n}$ diverge. Avec les mêmes probabilités et des tours indépendants, l’écho reviendrait une infinité de fois : seule l’indépendance fait la différence.",
     }),
   ],
 };

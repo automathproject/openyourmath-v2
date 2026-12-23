@@ -147,7 +147,7 @@ export default {
         },
       ],
       indice: "Calculez $\\displaystyle\\int_{20}^{+\\infty}\\lambda^2t\\,e^{-\\lambda t}\\,dt$ par parties, avec $\\lambda=\\frac{1}{10}$.",
-      explication: "En intégrant par parties, $P(S>t)=(1+\\lambda t)\\,e^{-\\lambda t}$. Pour $t=20$, on obtient $3e^{-2}\\approx 0{,}41$. Le total dépasse sa moyenne moins d’une fois sur deux : de longues attentes, plus rares, compensent.",
+      explication: "En intégrant par parties, $\\mathrm{P}(S>t)=(1+\\lambda t)\\,e^{-\\lambda t}$. Pour $t=20$, on obtient $3e^{-2}\\approx 0{,}41$. Le total dépasse sa moyenne moins d’une fois sur deux : de longues attentes, plus rares, compensent.",
     }),
     choix({
       id: "depart-caracteristique",
@@ -169,7 +169,7 @@ export default {
           erreur: "C’est la fonction caractéristique de la moyenne des deux durées. On cherche celle de leur somme.",
         },
       ],
-      explication: "$E\\left(e^{it(T_1+T_2)}\\right)=E\\left(e^{itT_1}e^{itT_2}\\right)=\\varphi_1(t)\\,\\varphi_2(t)$ : l’espérance d’un produit de variables indépendantes est le produit des espérances. Aucune autre propriété des deux lois n’intervient.",
+      explication: "$\\mathrm{E}\\left(e^{it(T_1+T_2)}\\right)=\\mathrm{E}\\left(e^{itT_1}e^{itT_2}\\right)=\\varphi_1(t)\\,\\varphi_2(t)$ : l’espérance d’un produit de variables indépendantes est le produit des espérances. Aucune autre propriété des deux lois n’intervient.",
     }),
     choix({
       id: "depart-loi",
@@ -196,7 +196,7 @@ export default {
     nombre({
       id: "depart-annonce",
       points: 20,
-      contexte: "Pour $Z$ de loi normale centrée réduite, on lit dans la table : $P(Z\\le 1{,}282)=0{,}90$, $P(Z\\le 1{,}645)=0{,}95$ et $P(Z\\le 1{,}960)=0{,}975$.",
+      contexte: "Pour $Z$ de loi normale centrée réduite, on lit dans la table : $\\mathrm{P}(Z\\le 1{,}282)=0{,}90$, $\\mathrm{P}(Z\\le 1{,}645)=0{,}95$ et $\\mathrm{P}(Z\\le 1{,}960)=0{,}975$.",
       question: "Quelle durée de route annoncer pour que le risque de retard soit de $5$ % ? Répondez au dixième de minute, ou par un calcul.",
       champ: { ...number(0.1), valid: (x) => Number.isFinite(x) && x >= 0 },
       unite: "minutes",
@@ -238,7 +238,7 @@ export default {
           ? `Trop court : le risque de retard serait ${taux}.`
           : `Trop long : le risque de retard serait ${taux}, et le poste attendrait pour rien.`;
       },
-      explication: "On cherche $m$ tel que $P(T_1+T_2\\le m)=0{,}95$, soit $\\dfrac{m-70}{5}=1{,}645$. On trouve $m=70+1{,}645\\times 5\\approx 78{,}2$ minutes. Avec un écart type de $7$, on aurait annoncé trois minutes de trop.",
+      explication: "On cherche $m$ tel que $\\mathrm{P}(T_1+T_2\\le m)=0{,}95$, soit $\\dfrac{m-70}{5}=1{,}645$. On trouve $m=70+1{,}645\\times 5\\approx 78{,}2$ minutes. Avec un écart type de $7$, on aurait annoncé trois minutes de trop.",
     }),
   ],
 };

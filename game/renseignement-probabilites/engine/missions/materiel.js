@@ -108,11 +108,11 @@ export default {
         },
         {
           valeur: 0,
-          erreur: "Deux pannes en moyenne n’empêchent pas une nuit sans aucune panne. Calculez $P(N=0)$ avec la loi de Poisson.",
+          erreur: "Deux pannes en moyenne n’empêchent pas une nuit sans aucune panne. Calculez $\\mathrm{P}(N=0)$ avec la loi de Poisson.",
         },
       ],
-      indice: "Pour une loi de Poisson de paramètre $\\lambda$, $P(N=k)=e^{-\\lambda}\\,\\dfrac{\\lambda^k}{k!}$. Prenez $k=0$.",
-      explication: "$P(N=0)\\approx e^{-2}\\approx 0{,}135$. La valeur exacte, $0{,}996^{500}\\approx 0{,}135$, est la même au millième près.",
+      indice: "Pour une loi de Poisson de paramètre $\\lambda$, $\\mathrm{P}(N=k)=e^{-\\lambda}\\,\\dfrac{\\lambda^k}{k!}$. Prenez $k=0$.",
+      explication: "$\\mathrm{P}(N=0)\\approx e^{-2}\\approx 0{,}135$. La valeur exacte, $0{,}996^{500}\\approx 0{,}135$, est la même au millième près.",
     }),
     choix({
       id: "materiel-nombreux",
@@ -133,7 +133,7 @@ export default {
           erreur: "Vous avez pris la variance d’une loi de Poisson. Pour une loi binomiale, la variance est $np(1-p)$.",
         },
       ],
-      explication: "$E(C)=np=45$ et $V(C)=np(1-p)=36$, donc l’écart type vaut $6$. $np$ et $n(1-p)$ sont grands : d’après le théorème de Moivre-Laplace, $C$ est proche d’une loi normale de mêmes espérance et variance.",
+      explication: "$\\mathrm{E}(C)=np=45$ et $\\mathrm{V}(C)=np(1-p)=36$, donc l’écart type vaut $6$. $np$ et $n(1-p)$ sont grands : d’après le théorème de Moivre-Laplace, $C$ est proche d’une loi normale de mêmes espérance et variance.",
     }),
     nombre({
       id: "materiel-stock",
@@ -160,8 +160,8 @@ export default {
           erreur: "Vous avez corrigé dans l’autre sens. La valeur $50$ fait partie des cas favorables : il faut garder toute sa case.",
         },
       ],
-      indice: "Écrivez $P(C\\le 50)\\approx P(Z'\\le 50{,}5)$, où $Z'$ est la variable normale, puis centrez et réduisez.",
-      explication: "$P(C\\le 50)\\approx\\Phi\\left(\\dfrac{50{,}5-45}{6}\\right)\\approx\\Phi(0{,}92)\\approx 0{,}821$. La valeur exacte est $0{,}821$. Sans la correction, on trouvait $0{,}797$.",
+      indice: "Écrivez $\\mathrm{P}(C\\le 50)\\approx \\mathrm{P}(Z'\\le 50{,}5)$, où $Z'$ est la variable normale, puis centrez et réduisez.",
+      explication: "$\\mathrm{P}(C\\le 50)\\approx\\Phi\\left(\\dfrac{50{,}5-45}{6}\\right)\\approx\\Phi(0{,}92)\\approx 0{,}821$. La valeur exacte est $0{,}821$. Sans la correction, on trouvait $0{,}797$.",
     }),
     nombre({
       id: "materiel-decision",

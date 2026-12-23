@@ -53,14 +53,14 @@ export default {
   bilans: [
     { seuil: 45, texte: "Les guetteurs sont en place. Gardez cette loi en tête, elle n’a pas fini de nous occuper." },
     { seuil: 25, texte: "Les guetteurs sont en place. Reprenez le passage de l’angle à la distance : tout part de la fonction de répartition." },
-    { seuil: 0, texte: "Les guetteurs partent avec les valeurs corrigées. Refaites le dessin, puis écrivez $P(\\tan\\Theta\\le x)$ avant de dériver." },
+    { seuil: 0, texte: "Les guetteurs partent avec les valeurs corrigées. Refaites le dessin, puis écrivez $\\mathrm{P}(\\tan\\Theta\\le x)$ avant de dériver." },
   ],
   simuler,
   etapes: [
     choix({
       id: "faisceau-repartition",
       points: 10,
-      question: "Pour $x\\ge 0$, que vaut la fonction de répartition $F(x)=P(X\\le x)$ ?",
+      question: "Pour $x\\ge 0$, que vaut la fonction de répartition $F(x)=\\mathrm{P}(X\\le x)$ ?",
       propositions: [
         { texte: "$\\dfrac{2}{\\pi}\\arctan x$" },
         {
@@ -76,7 +76,7 @@ export default {
           erreur: "Une fonction de répartition reste entre $0$ et $1$, pas la tangente. Isolez $\\Theta$ dans l’inégalité $\\tan\\Theta\\le x$.",
         },
       ],
-      explication: "La tangente est croissante sur $\\left]0,\\frac{\\pi}{2}\\right[$, donc $P(\\tan\\Theta\\le x)=P(\\Theta\\le\\arctan x)$. L’angle est uniforme sur un intervalle de longueur $\\dfrac{\\pi}{2}$, d’où $F(x)=\\dfrac{2}{\\pi}\\arctan x$. Pour $x<0$, $F(x)=0$.",
+      explication: "La tangente est croissante sur $\\left]0,\\frac{\\pi}{2}\\right[$, donc $\\mathrm{P}(\\tan\\Theta\\le x)=\\mathrm{P}(\\Theta\\le\\arctan x)$. L’angle est uniforme sur un intervalle de longueur $\\dfrac{\\pi}{2}$, d’où $F(x)=\\dfrac{2}{\\pi}\\arctan x$. Pour $x<0$, $F(x)=0$.",
     }),
     choix({
       id: "faisceau-densite",
@@ -137,8 +137,8 @@ export default {
       propositions: [
         { texte: "$+\\infty$ : à l’infini, $x\\,f(x)$ se comporte comme $\\dfrac{2}{\\pi x}$, d’intégrale divergente." },
         {
-          texte: "$1$ km : $E(\\Theta)=\\dfrac{\\pi}{4}$ et $\\tan\\dfrac{\\pi}{4}=1$.",
-          erreur: "En général, $E(\\tan\\Theta)$ n’est pas $\\tan(E(\\Theta))$. Écrivez l’intégrale de $x\\,f(x)$.",
+          texte: "$1$ km : $\\mathrm{E}(\\Theta)=\\dfrac{\\pi}{4}$ et $\\tan\\dfrac{\\pi}{4}=1$.",
+          erreur: "En général, $\\mathrm{E}(\\tan\\Theta)$ n’est pas $\\tan(\\mathrm{E}(\\Theta))$. Écrivez l’intégrale de $x\\,f(x)$.",
         },
         {
           texte: "$1$ km : un éclair sur deux tombe avant, un sur deux après.",
@@ -153,7 +153,7 @@ export default {
           erreur: "Cela ne suffit pas : $x\\,f(x)$ doit décroître assez vite pour que son intégrale converge. Cherchez un équivalent à l’infini.",
         },
       ],
-      explication: "Pour $A>0$, $\\displaystyle\\int_0^A\\dfrac{2x}{\\pi(1+x^2)}\\,dx=\\dfrac{1}{\\pi}\\ln(1+A^2)$, qui tend vers $+\\infty$ avec $A$. Comme $X$ est positive, $E(X)=+\\infty$. Aucune distance moyenne ne peut guider les guetteurs.",
+      explication: "Pour $A>0$, $\\displaystyle\\int_0^A\\dfrac{2x}{\\pi(1+x^2)}\\,dx=\\dfrac{1}{\\pi}\\ln(1+A^2)$, qui tend vers $+\\infty$ avec $A$. Comme $X$ est positive, $\\mathrm{E}(X)=+\\infty$. Aucune distance moyenne ne peut guider les guetteurs.",
     }),
     nombre({
       id: "faisceau-longueur",

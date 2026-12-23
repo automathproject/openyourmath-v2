@@ -16,17 +16,17 @@
 \begin{question}
 \qtype{onlyone}
 \qkeeporder
-Une cible est placée selon la loi uniforme sur le demi-disque $\{x^2+y^2\leq 1,\ y\geq 0\}$. Ses coordonnées $X$ et $Y$ ont une covariance nulle, mais elles sont dépendantes. A-t-on $V(X+Y)=V(X)+V(Y)$ ?
+Une cible est placée selon la loi uniforme sur le demi-disque $\{x^2+y^2\leq 1,\ y\geq 0\}$. Ses coordonnées $X$ et $Y$ ont une covariance nulle, mais elles sont dépendantes. A-t-on $\mathrm{V}(X+Y)=\mathrm{V}(X)+\mathrm{V}(Y)$ ?
 
 Trois personnes donnent leur avis. Qui a raison ?
 \begin{answers}
   \good{Le sergent : « Oui. La covariance est nulle, cela suffit. »}
-  \bad{L'adjudante : « Non. Les deux coordonnées sont dépendantes, et cette formule demande l'indépendance. » \feedback{L'indépendance suffit pour cette formule. Est-elle nécessaire ? Développez $V(X+Y)$.}}
+  \bad{L'adjudante : « Non. Les deux coordonnées sont dépendantes, et cette formule demande l'indépendance. » \feedback{L'indépendance suffit pour cette formule. Est-elle nécessaire ? Développez $\mathrm{V}(X+Y)$.}}
   \bad{Le lieutenant : « Oui. Une covariance nulle signifie que $X$ et $Y$ sont indépendantes, donc les variances s'ajoutent. » \feedback{La formule est juste, mais pas la raison. L'énoncé précise que ces deux coordonnées sont dépendantes.}}
-  \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste, raison comprise. Développez $V(X+Y)$.}}
+  \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste, raison comprise. Développez $\mathrm{V}(X+Y)$.}}
 \end{answers}
 \begin{explanations}
-$V(X+Y)=V(X)+V(Y)+2\,\mathrm{Cov}(X,Y)$ : une covariance nulle suffit, même si les variables sont dépendantes. L'indépendance est une condition plus forte. Elle serait nécessaire pour multiplier les densités, pas pour ajouter les variances.
+$\mathrm{V}(X+Y)=\mathrm{V}(X)+\mathrm{V}(Y)+2\,\mathrm{Cov}(X,Y)$ : une covariance nulle suffit, même si les variables sont dépendantes. L'indépendance est une condition plus forte. Elle serait nécessaire pour multiplier les densités, pas pour ajouter les variances.
 \end{explanations}
 \end{question}
 }

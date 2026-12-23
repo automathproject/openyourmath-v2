@@ -180,15 +180,15 @@ export default {
           erreur: "La valeur est juste, mais vous utilisez une indépendance que personne n’a vérifiée. Cherchez un argument qui s’en passe.",
         },
         {
-          texte: "Elle est positive : $Y$ est toujours positive, donc $E(Y)>0$.",
-          erreur: "$E(Y)$ est bien positive, mais la covariance vaut $E(XY)-E(X)E(Y)$. Que vaut $E(X)$ ?",
+          texte: "Elle est positive : $Y$ est toujours positive, donc $\\mathrm{E}(Y)>0$.",
+          erreur: "$\\mathrm{E}(Y)$ est bien positive, mais la covariance vaut $\\mathrm{E}(XY)-\\mathrm{E}(X)\\mathrm{E}(Y)$. Que vaut $\\mathrm{E}(X)$ ?",
         },
         {
           texte: "Elle est négative : quand la cible est loin à l’est, $Y$ est petite.",
           erreur: "C’est vrai à l’est, mais aussi à l’ouest, où $X$ est négative. Comparez les produits $xy$ aux points $(x,y)$ et $(-x,y)$.",
         },
       ],
-      explication: "Les points $(x,y)$ et $(-x,y)$ ont la même densité et des produits $xy$ opposés : $E(XY)=0$. De même, $E(X)=0$. Donc $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)=0$, bien que $E(Y)=\\dfrac{4}{3\\pi}$ ne soit pas nulle. Une seule symétrie suffit : $X$ et $Y$ sont décorrélées.",
+      explication: "Les points $(x,y)$ et $(-x,y)$ ont la même densité et des produits $xy$ opposés : $\\mathrm{E}(XY)=0$. De même, $\\mathrm{E}(X)=0$. Donc $\\mathrm{Cov}(X,Y)=\\mathrm{E}(XY)-\\mathrm{E}(X)\\mathrm{E}(Y)=0$, bien que $\\mathrm{E}(Y)=\\dfrac{4}{3\\pi}$ ne soit pas nulle. Une seule symétrie suffit : $X$ et $Y$ sont décorrélées.",
     }),
     choix({
       id: "demi-independance",

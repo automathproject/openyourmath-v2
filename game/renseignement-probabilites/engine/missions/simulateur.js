@@ -147,7 +147,7 @@ export default {
         },
       ],
       indice: "La cible est uniforme : la probabilité d’une zone est son aire, divisée par celle du demi-disque.",
-      explication: "Les deux demi-disques ont pour aires $\\dfrac{\\pi}{2}\\times 0{,}5^2$ et $\\dfrac{\\pi}{2}$. Leur rapport est $0{,}5^2=0{,}25$. Plus généralement, $P(R\\le r)=r^2$ pour $0\\le r\\le 1$.",
+      explication: "Les deux demi-disques ont pour aires $\\dfrac{\\pi}{2}\\times 0{,}5^2$ et $\\dfrac{\\pi}{2}$. Leur rapport est $0{,}5^2=0{,}25$. Plus généralement, $\\mathrm{P}(R\\le r)=r^2$ pour $0\\le r\\le 1$.",
     }),
     choix({
       id: "simulateur-rayon",
@@ -173,7 +173,7 @@ export default {
           erreur: "$2r$ est la densité de $R$, pas une formule de tirage. La moitié des cibles sortirait du demi-disque.",
         },
       ],
-      explication: "$P(R\\le r)=r^2$ : on résout $r^2=U$, d’où $r=\\sqrt U$. La racine éloigne les points du centre, car une couronne lointaine a plus de surface qu’une couronne proche.",
+      explication: "$\\mathrm{P}(R\\le r)=r^2$ : on résout $r^2=U$, d’où $r=\\sqrt U$. La racine éloigne les points du centre, car une couronne lointaine a plus de surface qu’une couronne proche.",
     }),
     choix({
       id: "simulateur-couple",

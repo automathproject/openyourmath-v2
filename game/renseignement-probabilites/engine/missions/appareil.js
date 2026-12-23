@@ -95,10 +95,10 @@ export default {
         },
         {
           texte: "Vers rien : sa variance tend vers l’infini.",
-          erreur: "Calculez cette variance pour $n$ fixé, à partir de $V(M_n)=\\dfrac{\\sigma^2}{n}$. Dépend-elle de $n$ ?",
+          erreur: "Calculez cette variance pour $n$ fixé, à partir de $\\mathrm{V}(M_n)=\\dfrac{\\sigma^2}{n}$. Dépend-elle de $n$ ?",
         },
       ],
-      explication: "$V\\left(\\sqrt n\\,(M_n-d)\\right)=n\\times\\dfrac{\\sigma^2}{n}=\\sigma^2$ pour tout $n$. Les bruits sont indépendants, de même loi et de variance finie : d’après le théorème central limite, la loi limite est normale, centrée, de variance $\\sigma^2$.",
+      explication: "$\\mathrm{V}\\left(\\sqrt n\\,(M_n-d)\\right)=n\\times\\dfrac{\\sigma^2}{n}=\\sigma^2$ pour tout $n$. Les bruits sont indépendants, de même loi et de variance finie : d’après le théorème central limite, la loi limite est normale, centrée, de variance $\\sigma^2$.",
     }),
     nombre({
       id: "appareil-nombre",
