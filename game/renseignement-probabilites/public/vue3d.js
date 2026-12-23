@@ -30,7 +30,18 @@ export function surveiller(mesurer, alleger, horloge = () => performance.now()) 
 
 export function vue3d({ hote, ouvrir, echec, essais }) {
   const gestionnaire = createSceneManager(() => !hote.hidden);
-  let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true;
+  let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true, reaction;
+  // Au bilan, la réaction du lieu prend la place de l’essai libre.
+  const libre = () => (reaction ? undefined : essais.etat());
+  function reagir(rejouer) {
+    if (!pilote?.placer) return;
+    const k = reaction && missions.findIndex((m) => m.id === reaction.id);
+    // Lu par les tests : la mission dont le lieu réagit.
+    if (reaction && lieu === k) hote.dataset.reaction = reaction.id;
+    else delete hote.dataset.reaction;
+    pilote.reagir(reaction && lieu === k ? { k, bilan: reaction.bilan } : undefined, rejouer);
+    pilote.essayer(libre());
+  }
   const vierge = () => missions.every((m) => !m.bilan && !m.finies.length);
   const libelle = (m) => `${m.numero}. ${m.titre}${m.bilan ? " · terminée" : m.ferme ? " · pas encore ouverte" : ""}`;
   const parId = (id) => missions.find((m) => "m" + m.numero === id);
@@ -59,7 +70,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       premiere < 0 ? missions.length : premiere,
     );
     viser();
-    pilote.essayer(essais.etat());
+    reagir();
   }
   // Glisser sur le sol oriente l’émetteur ou déplace la coupe. Les curseurs du panneau
   // font la même chose au clavier.
@@ -68,7 +79,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       if (ev.target.tagName !== "CANVAS") return;
       ev.target.setPointerCapture(ev.pointerId);
     } else if (!ev.buttons) return;
-    const e = essais.etat(), p = e && pilote?.camera && pilote.pointer(ev, hote.getBoundingClientRect(), pilote.camera);
+    const e = libre(), p = e && pilote?.camera && pilote.pointer(ev, hote.getBoundingClientRect(), pilote.camera);
     if (!p) return;
     if (e.id === "faisceau") essais.regler("angle", (Math.atan(Math.max(0, p.km)) * 180) / Math.PI);
     if (e.id === "cible") essais.regler("coupe", e.fixe === "x" ? p.x : p.y);
@@ -105,14 +116,14 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
             depart: (oui) => (oui ? (hote.dataset.depart = "oui") : delete hote.dataset.depart),
           };
           const fermer = render3d(h, cadre, (c) => vallee({ ...c, sources }, cadre, pilote, h.clientWidth < 600), {
-            describe: (id) => (id === "m" + (lieu + 1) && essais.geste()) || libelle(parId(id)),
+            describe: (id) => (id === "m" + (lieu + 1) && (reaction ? "Rejouer" : essais.geste())) || libelle(parId(id)),
             project: (camera) => {
               pilote.camera = camera;
               if (visible && !hote.dataset.leger) veiller();
             },
             inspect: (id) => {
               if (hote.dataset.depart) return void pilote.passer();
-              if (lieu !== undefined) return void (id === "m" + (lieu + 1) && essais.lancer());
+              if (lieu !== undefined) return void (id === "m" + (lieu + 1) && (reaction ? reagir(true) : essais.lancer()));
               const m = id && parId(id);
               if (m && (!m.ferme || m.situation)) ouvrir(m.id);
             },
@@ -145,8 +156,14 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       finale = true;
       if (lieu === undefined && missions.every((m) => m.bilan)) pilote?.viser?.(undefined, true, true);
     },
+    // r : { id, bilan } quand le bilan est à l’écran, rien sinon.
+    reagir(r) {
+      reaction = r;
+      reagir();
+    },
+    rejouer: () => reagir(true),
     prete: () => !!pilote?.placer,
-    essayer: () => pilote?.essayer?.(essais.etat()),
+    essayer: () => pilote?.essayer?.(libre()),
     fermer() {
       hote.hidden = true;
       if (!monte) return;
@@ -155,6 +172,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       delete hote.dataset.pret;
       delete hote.dataset.leger;
       delete hote.dataset.depart;
+      delete hote.dataset.reaction;
       gestionnaire.close();
     },
   };

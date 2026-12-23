@@ -11,6 +11,25 @@ const rouge = 0xe0573f;
 const or = 0xffca61, bleu = 0x6fb7ff, vert = 0x7fd6a4;
 const expo = (m) => -m * Math.log(1 - Math.random());
 
+// Étiquette posée sur le sol, face à la caméra ; h : hauteur des lettres.
+export function plaques(g) {
+  const { geo, mesh } = g;
+  return (p, texte, x, z, l = 0.5, h = 0.36) => {
+    const fond = g.canvas(Math.round((128 * l) / h), 128, (c, W, H) => {
+      c.fillStyle = "#0b1a33";
+      c.fillRect(0, 0, W, H);
+      c.font = "700 96px Barlow, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillStyle = "#f7f6ef";
+      c.fillText(texte, W / 2, H / 2 + 6, W - 8);
+    });
+    const s = mesh(geo(T.PlaneGeometry, l, h), fond, x, 0.16, z, p);
+    s.rotation.x = -Math.PI / 4;
+    return s;
+  };
+}
+
 export function reperes(g, reduce) {
   const { geo, mesh, glow, clock } = g;
   const { placer, tache } = g.modeles;
@@ -56,21 +75,7 @@ export function reperes(g, reduce) {
       },
     };
   };
-  // Étiquette posée sur le sol, face à la caméra ; h : hauteur des lettres.
-  const plaque = (p, texte, x, z, l = 0.5, h = 0.36) => {
-    const fond = g.canvas(Math.round((128 * l) / h), 128, (c, W, H) => {
-      c.fillStyle = "#0b1a33";
-      c.fillRect(0, 0, W, H);
-      c.font = "700 96px Barlow, sans-serif";
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      c.fillStyle = "#f7f6ef";
-      c.fillText(texte, W / 2, H / 2 + 6, W - 8);
-    });
-    const s = mesh(geo(T.PlaneGeometry, l, h), fond, x, 0.16, z, p);
-    s.rotation.x = -Math.PI / 4;
-    return s;
-  };
+  const plaque = plaques(g);
   // Des points tirés au hasard dans un cadre, un à la fois.
   const tirs = (p, n, tirer, couleur) => {
     const points = Array.from({ length: n }, () => lampe(p, 0, 0.09, 0, couleur, 0.06));
@@ -170,6 +175,8 @@ export function reperes(g, reduce) {
       const rayon = mesh(geo(T.CylinderGeometry, 0.16, 0.03, 5, 8), glow(or, 0.4), 0, 0, 2.5, tete);
       rayon.rotation.x = Math.PI / 2;
       let libre = true;
+      const repos = g.group(0, 0, 0, tete);
+      repos.add(rayon);
       rythme(() => 0.9, () => libre && (tete.rotation.y = reduce ? 0.8 : Math.random() * 1.5));
       tete.rotation.order = "YXZ";
       tete.rotation.x = 0.18;
@@ -183,6 +190,7 @@ export function reperes(g, reduce) {
       for (let k = 1; k <= 4; k++) for (const z of [d + 0.75, -1.05]) plaque(h.groupe, k + " km", k * d, z, 0.75);
       vrai.visible = point.visible = false;
       return {
+        repos,
         essayer(e) {
           libre = !e;
           rayon.visible = !e;
@@ -203,7 +211,7 @@ export function reperes(g, reduce) {
     // 4. Le demi-disque, et un véhicule quelque part dedans.
     (p) => {
       const bord = arc(24, Math.PI, 2 * Math.PI, 1.9, 0, 0.7);
-      const demi = g.group(0, 0, 0, p), carre = g.group(0, 0, 0, p), engin = g.group(0, 0, 0, p);
+      const demi = g.group(0, 0, 0, p), carre = g.group(0, 0, 0, p), repos = g.group(0, 0, 0, p), engin = g.group(0, 0, 0, repos);
       zone(demi, bord, bleu, 0.28);
       for (const [x, z] of bord.filter((_, k) => k % 4 === 0)) placer("piquet", demi, x, 0, z);
       const k = KM_ZONE, o = CENTRE;
@@ -213,13 +221,14 @@ export function reperes(g, reduce) {
       const mur = mesh(geo(T.BoxGeometry, 1, 1, 0.09), glow(or, 0.8), 0, 0, 0, p);
       mur.visible = false;
       let ou = "demi";
-      tirs(p, 26, () => {
+      tirs(repos, 26, () => {
         if (ou === "carre") return [k * (2 * Math.random() - 1), o + k * (2 * Math.random() - 1)];
         const r = 1.85 * Math.sqrt(Math.random()), a = Math.PI * (1 + Math.random()); return [r * Math.cos(a), o + r * Math.sin(a)];
       }, bleu);
       placer("vehicule", engin, 0.45, 0.06, -0.25).rotation.y = -0.95;
       tache(engin, 0.45, 0.07, -0.25, 1.7, 1.5, 0, 0.7);
       return {
+        repos,
         essayer(e) {
           const zone = e?.zone ?? "demi";
           demi.visible = zone === "demi";
@@ -228,7 +237,7 @@ export function reperes(g, reduce) {
           mur.visible = !!e;
           if (zone !== ou) {
             ou = zone;
-            p.userData.retirer();
+            repos.userData.retirer();
           }
           if (!e) return;
           // Mur dressé sur la coupe : sa longueur fois sa hauteur ne change pas.
@@ -298,14 +307,16 @@ export function reperes(g, reduce) {
       let but = 0;
       rythme(() => 0.7, () => (but = 1.2 - 2.4 * Math.atan(Math.tan((Math.PI / 2) * Math.random()) / 3) / (Math.PI / 2)));
       clock.push(() => (a.rotation.z += (but - a.rotation.z) * 0.25));
-      const l = allumer(coffret.getObjectByName("voyant"), rouge), vif = new T.Color(rouge), eteint = new T.Color(0x4a1a18);
+      const l = allumer(coffret.getObjectByName("voyant"), rouge), vif = new T.Color(rouge), eteint = new T.Color(0x4a1a18), calme = new T.Color(vert);
+      let apaise = false;
       const halo = tache(p, 0, 2.06, 0.05, 1.3, 1.3, rouge, 0.7);
       halo.rotation.x = 1.2;
       clock.push((t) => {
         const oui = reduce || t % 1.6 < 1;
-        l.color.copy(oui ? vif : eteint);
-        halo.visible = oui;
+        l.color.copy(apaise ? calme : oui ? vif : eteint);
+        halo.visible = oui && !apaise;
       });
+      return { calmer: (oui) => (apaise = oui) };
     },
     // 9. Le télémètre de remplacement, qui mesure une cible.
     (p) => {
@@ -333,11 +344,13 @@ export function reperes(g, reduce) {
     (p) => {
       const dehors = arc(26, -1.25, 1.25, 1.35, -0.5, 0), dedans = arc(20, 0.95, -0.95, 1.45, -1.15, 0);
       const contour = [...dehors, ...dedans];
-      zone(p, contour, rouge, 0.55);
+      const repos = g.group(0, 0, 0, p);
+      zone(repos, contour, rouge, 0.55);
       for (const [x, z] of [[-1.7, -1.5], [1.7, -1.5], [1.7, 1.5], [-1.7, 1.5]]) {
         placer("fanion", p, x, 0, z);
       }
-      tirs(p, 40, () => [3.4 * Math.random() - 1.7, 3 * Math.random() - 1.5], or);
+      tirs(repos, 40, () => [3.4 * Math.random() - 1.7, 3 * Math.random() - 1.5], or);
+      return { repos };
     },
   ];
 }

@@ -1,5 +1,6 @@
 // La vallée du convoi : terrain, route, rivière, onze lieux et le poste isolé.
 // La scène ne reçoit que l’état public de chaque mission : terminée, ouverte, fermée.
+import { REACTIONS } from "./reactions.js";
 import * as T from "../kit/three.module.min.js";
 import { primitives } from "../kit/engine/graphics/primitives.js";
 import { ciel as creerCiel } from "./ciel.js";
@@ -462,13 +463,42 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     }
   }
   const garer = (t) => avancerCamion(essai, t);
+  // La réaction du lieu, quand le bilan de sa mission est affiché.
+  const faites = {};
+  let reaction, avance = 0;
+  function reagir(r, rejouer) {
+    if (r?.k !== reaction?.k || rejouer) {
+      if (reaction) {
+        reaction.jeu.groupe.visible = false;
+        reaction.jeu.finir?.();
+        if (gestes[reaction.k]?.repos) gestes[reaction.k].repos.visible = true;
+      }
+      reaction = undefined;
+      if (r) {
+        const jeu = (faites[r.k] ??= REACTIONS[r.k](g, groupes[r.k], gestes[r.k]));
+        reaction = { k: r.k, jeu };
+        jeu.preparer(r.bilan);
+        jeu.groupe.visible = true;
+        if (gestes[r.k]?.repos) gestes[r.k].repos.visible = false;
+        // Une courte attente : la caméra finit d’arriver.
+        avance = reduce ? 1 : -1 / jeu.duree;
+        jeu.avancer(Math.max(0, avance));
+      }
+      if (vise !== undefined && !rejouer) viser(vise);
+    }
+    voisins();
+  }
+  // Le lieu voisin gênerait la lecture : il s’efface pendant l’expérience ou la réaction.
+  function voisins() {
+    const cache = { 1: 2, 2: 3, 3: 2 }[reaction?.k ?? essaye];
+    groupes.forEach((p, j) => (p.visible = j !== cache));
+  }
   function essayer(e) {
     const k = { barrage: 1, faisceau: 2, cible: 3 }[e?.id];
     if (essaye !== undefined && essaye !== k) gestes[essaye].essayer();
     essaye = k;
     for (const c of camions) c.visible = k === undefined;
-    // Le lieu voisin gênerait la lecture : il s’efface pendant l’expérience.
-    groupes.forEach((p, j) => (p.visible = j !== { 1: 2, 2: 3, 3: 2 }[k]));
+    voisins();
     if (k !== 1) {
       passage = undefined;
       cacherFile();
@@ -535,6 +565,8 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   let auPoste = false, auDepart, duree = 1.5;
   let depart, arrivee, debut, jour = 0, lever = 0, dernier = 0, maintenant = 0;
   const CHAMP = pose.hfov;
+  // Une vue de réaction est donnée autour de son lieu.
+  const situer = (vue, x, z) => ({ position: [x + vue.position[0], vue.position[1], z + vue.position[2]], lookAt: [x + vue.lookAt[0], vue.lookAt[1], z + vue.lookAt[2]] });
   function cadrer(cible) {
     pose.position.splice(0, 3, ...cible.position);
     pose.lookAt.splice(0, 3, ...cible.lookAt);
@@ -566,7 +598,9 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     duree = 3;
     numeroter(false);
   }
+  let vise;
   const viser = (k, final = false, rejouer = false) => {
+    vise = k;
     if (final && (!auPoste || rejouer) && !reduce) {
       // Le convoi refait son dernier tronçon pendant que le jour se lève.
       ou = APPROCHE;
@@ -583,7 +617,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     const [x, z] = k === undefined ? [] : LIEUX[k];
     const cible = k === undefined
       ? final ? vuePoste : vueEnsemble
-      : {
+      : reaction?.k === k && reaction.jeu.vue ? situer(reaction.jeu.vue, x, z - 1.7) : {
           1: { position: [x + 1.7, 3.1, z + 6.1], lookAt: [x + 0.75, 1.15, z - 1.9] },
           2: { position: [x + 3.8, 5.6, z + 7], lookAt: [x + 3.1, 0.8, z - 1.3] },
           3: { position: [x + (etroit ? 3.5 : 4.9), etroit ? 4.6 : 6.2, z + (etroit ? 3.1 : 4.7)], lookAt: [x + 0.2, 0.5, z - 0.8] },
@@ -651,6 +685,10 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     const dt = Math.min(0.1, t - dernier);
     dernier = t;
     if (reduce || ou === undefined) return;
+    if (reaction && avance < 1 && scene.visible) {
+      avance = Math.min(1, avance + dt / reaction.jeu.duree);
+      reaction.jeu.avancer(Math.max(0, avance));
+    }
     // Sur téléphone, la scène peut être derrière un autre onglet : le départ et
     // l’arrivée attendent qu’on la regarde.
     if (!scene.visible && (auPoste || auDepart !== undefined)) return;
@@ -679,5 +717,5 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       }
     }
   });
-  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
+  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, reagir, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
 }

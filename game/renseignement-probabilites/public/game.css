@@ -216,3 +216,5 @@ body > header {align-items:center} body > header span {flex:1;text-align:right}
 @media (max-width:859px) {.jeu [data-serre="3"][data-page=bilan] .figures svg {max-height:12dvh} .jeu [data-serre="3"][data-page=bilan] figcaption {font-size:.8rem;line-height:1.2}}
 /* Sans animation demandée, il n’y a rien à rejouer. */
 #revoir {margin:8px 0} @media (prefers-reduced-motion:reduce) {#revoir {display:none}}
+#terrain {margin-bottom:.8rem} #terrain[hidden] {display:none} #enonce summary {cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:reduce) {#rejouer {display:none}}

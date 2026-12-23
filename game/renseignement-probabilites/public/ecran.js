@@ -34,12 +34,14 @@ export function ecran({ reperes, pages, retour, change = (_) => {} }) {
   new ResizeObserver(ajuster).observe(document.querySelector("#ecran"));
   document.fonts?.ready.then(ajuster);
   etroit.addEventListener("change", marquer);
+  // change(page) : prévenu à chaque changement de page ou de volet.
   // ouvert : sur téléphone, le volet passe devant la page.
   function montrerVolet(id, ouvert = true) {
     volet = corps.dataset.volet = id;
     corps.classList.toggle("volet-ouvert", ouvert);
     marquer();
     ajuster();
+    change(page);
   }
   function montrer(id) {
     page = id;

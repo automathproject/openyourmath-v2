@@ -5,6 +5,7 @@ import { brancherCalcul, calculer, clavierCalcul } from "./kit/calcul.js";
 import { library } from "./kit/platform/library.js";
 import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
+import { terrain } from "./terrain.js";
 import { bilans, essai, figures } from "./courbe.js";
 import { carte, nuit } from "./route.js";
 import { ecranEnseignant } from "./classe.js";
@@ -51,7 +52,10 @@ let relief = localStorage.getItem(PREFERENCE) !== "2d";
 const affichage = ecran({
   reperes: $("#reperes"),
   pages: $("#game"),
-  change: (id) => scene.page(id),
+  change(id) {
+    scene.page(id);
+    surLeTerrain(id);
+  },
   retour: () => commande(async () => { if ((await flush()) !== false) salle(); }),
 });
 const surPlace = essais({ hote: $("#essais"), change() {
@@ -69,7 +73,7 @@ const scene = vue3d({
     bouton();
     notify("La vue 3D n’est pas disponible sur cet appareil. Le jeu continue en 2D.");
     if (!data || data.teacher) return;
-    if (dossier) decor();
+    if (dossier) redessiner();
     else salle(true);
   },
 });
@@ -79,6 +83,18 @@ function bouton() {
   $("#relief").setAttribute("aria-label", relief ? "Passer en 2D" : "Passer en 3D");
   $("#relief").title = relief ? "Passer en 2D" : "Passer en 3D";
 }
+// Au bilan, le volet commente ce que montre le lieu ; l’énoncé se replie.
+function surLeTerrain(page) {
+  const bloc = $("#terrain"), oui = !!bloc && (page === "bilan" || page === "debat");
+  if (bloc && bloc.hidden === oui) {
+    bloc.hidden = !oui;
+    $("#enonce").open = !oui;
+    affichage.ajuster();
+  }
+  scene.reagir(oui && affichage.ou().volet === "infos" ? { id: dossier, bilan: mission().bilan } : undefined);
+}
+// Passage de la 3D à la 2D, ou l’inverse, dans un dossier.
+const redessiner = () => (mission().bilan ? afficher(mission(), affichage.ou()) : decor());
 function decor() {
   bouton();
   surPlace.afficher(dossier && data && !data.teacher ? mission() : undefined, relief);
@@ -90,7 +106,7 @@ $("#relief").onclick = () =>
     if ((await flush()) === false) return;
     relief = !relief;
     localStorage.setItem(PREFERENCE, relief ? "3d" : "2d");
-    if (dossier) decor();
+    if (dossier) redessiner();
     else salle(true);
   });
 
@@ -358,8 +374,10 @@ function afficher(m, { page, volet = "infos", ouvert = false } = {}) {
   const { finies, bilan, score, maximum, total } = m;
   const e = enCours(m), d = bilan?.desaccord;
   $("#infos").hidden = false;
-  $("#infos").innerHTML = `<h2>Énoncé</h2><p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${dire(m.ouverture)}${m.regleBonus ? `<p class="conseil">Bonus de ${m.regleBonus.points} points si vous finissez en moins de ${m.regleBonus.minutes} minutes, avec ${m.regleBonus.justes} étapes sur ${total} justes du premier coup.</p>` : ""}
-${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" class="primary" data-aller-a="etape">Passer à la question</button></p>` : ""}`;
+  const lieu = relief && bilan && terrain[m.id];
+  $("#infos").innerHTML = `${lieu ? `<div id="terrain" hidden><h2>Sur le terrain</h2><p>${math(lieu(bilan))}</p><button type="button" id="rejouer">Rejouer</button></div><details id="enonce" open><summary>Énoncé</summary>` : "<h2>Énoncé</h2>"}<p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${dire(m.ouverture)}${m.regleBonus ? `<p class="conseil">Bonus de ${m.regleBonus.points} points si vous finissez en moins de ${m.regleBonus.minutes} minutes, avec ${m.regleBonus.justes} étapes sur ${total} justes du premier coup.</p>` : ""}
+${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" class="primary" data-aller-a="etape">Passer à la question</button></p>` : ""}${lieu ? "</details>" : ""}`;
+  $("#infos").onclick = (ev) => ev.target.id === "rejouer" && scene.rejouer();
   $("#game").innerHTML = `${finies.map((x, k) => finie(x, k, m)).join("")}
 ${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), dire(e.replique), "replique") : ""}
 ${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math(e.question)}</h2>
@@ -380,7 +398,7 @@ ${d ? debat(d) : ""}`;
     score: `<b>${pts(score)}</b> / ${maximum} points`,
     sortie: true,
     nav: [
-      { volet: "infos", nom: "Énoncé", seul: !experience },
+      { volet: "infos", nom: relief && bilan ? "Terrain" : "Énoncé", seul: !experience },
       ...(experience ? [{ volet: "essais", nom: "Essayer" }] : []),
       ...Array.from({ length: total }, (_, k) => {
         const f = finies[k], ici = k === finies.length && m.courante;

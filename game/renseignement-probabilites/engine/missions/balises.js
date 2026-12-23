@@ -14,6 +14,8 @@ export const dernier = (t) =>
 export function simuler(graine, n = 400) {
   const r = random(graine);
   const premieres = [], dernieres = [];
+  // Les deux instants de chaque nuit, dans l’ordre des nuits.
+  const nuits = [];
   let deA = 0;
   for (let k = 0; k < n; k++) {
     const a = -moyenneA * Math.log(1 - r());
@@ -21,12 +23,14 @@ export function simuler(graine, n = 400) {
     premieres.push(Math.min(a, b));
     dernieres.push(Math.max(a, b));
     deA += a < b;
+    nuits.push([a, b].map((t) => Math.round(100 * t) / 100));
   }
   const croissant = (x, y) => x - y;
   return {
     premieres: premieres.sort(croissant),
     dernieres: dernieres.sort(croissant),
     deA,
+    nuits,
   };
 }
 
