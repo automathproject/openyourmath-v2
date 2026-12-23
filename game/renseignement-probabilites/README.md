@@ -23,6 +23,7 @@ Depuis `game/`, lancer `npm run proba`, puis ouvrir <http://127.0.0.1:3230>. Les
 | [public/scene/reactions.js](public/scene/reactions.js), [public/terrain.js](public/terrain.js) | Ce que montre chaque lieu au bilan de sa mission, et le texte qui l’accompagne |
 | [public/scene/nuits.js](public/scene/nuits.js), [public/nuits.js](public/nuits.js) | Les mille nuits rejouées dans la vallée, et le volet qui les compte |
 | [engine/fiches.js](engine/fiches.js), [public/carnet.js](public/carnet.js) | Les fiches du carnet, remises avec le bilan de chaque mission, et leur affichage |
+| [public/portrait.js](public/portrait.js), [public/parole.js](public/parole.js) | Portraits animés des personnages ; feuilles fabriquées par [tools/portraits](tools/portraits) |
 | [public/](public/) | Interface, courbes et styles |
 | [exercices/](exercices/) | Énoncés et corrigés TeX de référence, `Tj5w`, `bRg7` et `Hc8n` |
 

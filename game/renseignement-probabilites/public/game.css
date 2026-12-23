@@ -226,3 +226,11 @@ body > header {align-items:center} body > header span {flex:1;text-align:right}
 .carnet nav [aria-current] {background:var(--paper);border-color:var(--paper);color:var(--bg)}
 #fiche h3 {margin:0 0 .3rem} #fiche .phrase {font-style:italic;color:var(--gold)} #fiche h4 {margin:.7rem 0 .25rem;font-size:1rem} #fiche ul {padding-left:1.1rem} #fiche li {margin-bottom:.35rem} #fiche .verifier {border-left:4px solid var(--gold);padding-left:12px;margin-bottom:.8rem}
 @media (max-width:859px) {.carnet {grid-template-columns:minmax(0,1fr);gap:10px} .carnet nav {display:flex;flex-wrap:wrap} .carnet nav button {flex:0 0 38px;justify-content:center;padding:2px 0} .carnet nav b {min-width:0} .carnet nav span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* La colonelle parle : portrait à gauche, mots qui s’éclairent. */
+.parle {display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.portrait {display:block;width:120px;height:120px;border-radius:10px;cursor:pointer;background:#cdc6c1}
+.en-cours .portrait {box-shadow:0 0 0 2px var(--gold)}
+.paroles .mot {transition:opacity .15s} .en-cours .mot:not(.dit) {opacity:.5}
+.jeu .parle {padding:8px 12px 8px 8px} .jeu [data-serre="1"] .portrait {width:96px;height:96px} .jeu [data-serre="2"] .portrait {width:72px;height:72px} .jeu [data-serre="3"] .portrait {width:56px;height:56px}
+@media (max-width:859px) {.portrait {width:96px;height:96px}}
+@media (prefers-reduced-motion:reduce) {.portrait {cursor:default}}

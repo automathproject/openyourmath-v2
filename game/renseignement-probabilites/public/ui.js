@@ -7,6 +7,7 @@ import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
 import { carnet } from "./carnet.js";
 import { afficherNuits, volet as voletNuits } from "./nuits.js";
+import { animer, oublier, parler } from "./portrait.js";
 import { terrain } from "./terrain.js";
 import { bilans, essai, figures } from "./courbe.js";
 import { carte, nuit } from "./route.js";
@@ -136,6 +137,7 @@ function accueil() {
   if (auth?.temporary) book.remove(auth);
   auth = data = sync = cache = dossier = undefined;
   nuitVue = nuitVive = false;
+  oublier();
   $("footer").hidden = $("#secret").hidden = true;
   $("#secret output").textContent = "";
   document.body.classList.remove("prof");
@@ -306,13 +308,13 @@ function salle(garder = false) {
     const { nuits } = ev.target.dataset;
     if (nuits) mille(nuits === "poste" ? undefined : nuits);
   };
-  $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(data.missions, relief)}${epilogue ? "" : dire({ qui: "La colonelle", texte: "Vous n’aurez jamais la vérité, seulement des mesures. Dites-moi ce que vous supposez en les utilisant." })}</div>`;
+  $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(data.missions, relief)}${epilogue ? "" : parler({ qui: "La colonelle", texte: "Vous n’aurez jamais la vérité, seulement des mesures. Dites-moi ce que vous supposez en les utilisant." })}</div>`;
   $("#game").innerHTML = `<section class="carte page" data-page="dossiers" aria-label="Dossiers">
 ${data.status === "closed" ? "<p>La séance est terminée. Vous pouvez relire vos dossiers.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}
 <ul class="dossiers">${missions.map((m) => `<li><button type="button" class="${m === conseil ? "primary" : ""}" data-mission="${m.id}"><b class="numero n${m.bilan?.niveau ?? ""}">${m.numero}</b><span class="nom">${esc(m.titre)}</span><small>${etat(m)}</small><span class="points">${pts(m.score)} / ${m.maximum}</span>${progression(m)}</button></li>`).join("")}</ul>
 ${attente.length && missions.length && data.status !== "closed" ? `<p class="conseil attente">Pas encore ouverts : ${attente.map((m) => `${m.numero}. ${esc(m.titre)}`).join(" · ")}</p>` : ""}</section>
 ${finies.length ? `<section class="carte page" data-page="carnet"></section>` : ""}
-${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le convoi est arrivé" : "La nuit se termine"}</h2>${dire(epilogue)}${nuitee?.resultat ?? ""}${nuitee ? `<p class="commandes">${relief ? `<button type="button" class="primary" id="voir-nuits">Voir ces nuits dans la vallée</button>` : ""}<button type="button" class="${relief ? "" : "primary"}" data-aller-a="decisions">Voir vos décisions</button></p>` : ""}</section>${nuitee ? `<section class="carte page" data-page="decisions"><h2>Vos décisions</h2>${nuitee.decisions}</section>` : ""}` : ""}`;
+${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le convoi est arrivé" : "La nuit se termine"}</h2>${parler(epilogue)}${nuitee?.resultat ?? ""}${nuitee ? `<p class="commandes">${relief ? `<button type="button" class="primary" id="voir-nuits">Voir ces nuits dans la vallée</button>` : ""}<button type="button" class="${relief ? "" : "primary"}" data-aller-a="decisions">Voir vos décisions</button></p>` : ""}</section>${nuitee ? `<section class="carte page" data-page="decisions"><h2>Vos décisions</h2>${nuitee.decisions}</section>` : ""}` : ""}`;
   affichage.presenter({
     surtitre: `${solo ? "" : `Classe ${esc(data.code)} · ${esc(me.name)} · `}${finies.length} ${finies.length > 1 ? "missions finies" : "mission finie"} sur ${data.missions.length}`,
     titre: "Salle de veille",
@@ -344,6 +346,7 @@ ${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le conv
   if (epilogue) nuitVue = true;
   affichage.volet("infos", !!avant.ouvert);
   decor();
+  animer(document.body);
   // La page a été redessinée pendant les nuits : leur volet reste en place.
   if (nuitVive && $("#nuits")) {
     $("#nuits").hidden = false;
@@ -374,6 +377,7 @@ function ouvrirDossier(id) {
 const pts = (n) => String(n).replace("-", "−");
 const dire = ({ qui, texte }) =>
   `<blockquote><b>${esc(qui)}</b> ${math(`« ${texte} »`)}</blockquote>`;
+// Dans un désaccord, dire() garde les trois avis sans portrait : ils restent à égalité.
 
 // Ouvert tant qu’il y a la place : voir ajuster() dans ecran.js.
 const replier = (nom, contenu, classe = "") => `<details class="repli ${classe}" open><summary>${nom}</summary>${contenu}</details>`;
@@ -417,17 +421,17 @@ function afficher(m, { page, volet = "infos", ouvert = false } = {}) {
   const e = enCours(m), d = bilan?.desaccord;
   $("#infos").hidden = false;
   const lieu = relief && bilan && terrain[m.id];
-  $("#infos").innerHTML = `${lieu ? `<div id="terrain" hidden><h2>Sur le terrain</h2><p>${math(lieu(bilan))}</p><button type="button" id="rejouer">Rejouer</button></div><details id="enonce" open><summary>Énoncé</summary>` : "<h2>Énoncé</h2>"}<p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${dire(m.ouverture)}${m.regleBonus ? `<p class="conseil">Bonus de ${m.regleBonus.points} points si vous finissez en moins de ${m.regleBonus.minutes} minutes, avec ${m.regleBonus.justes} étapes sur ${total} justes du premier coup.</p>` : ""}
+  $("#infos").innerHTML = `${lieu ? `<div id="terrain" hidden><h2>Sur le terrain</h2><p>${math(lieu(bilan))}</p><button type="button" id="rejouer">Rejouer</button></div><details id="enonce" open><summary>Énoncé</summary>` : "<h2>Énoncé</h2>"}<p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${parler(m.ouverture)}${m.regleBonus ? `<p class="conseil">Bonus de ${m.regleBonus.points} points si vous finissez en moins de ${m.regleBonus.minutes} minutes, avec ${m.regleBonus.justes} étapes sur ${total} justes du premier coup.</p>` : ""}
 ${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" class="primary" data-aller-a="etape">Passer à la question</button></p>` : ""}${lieu ? "</details>" : ""}`;
   $("#infos").onclick = (ev) => ev.target.id === "rejouer" && scene.rejouer();
   $("#game").innerHTML = `${finies.map((x, k) => finie(x, k, m)).join("")}
-${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), dire(e.replique), "replique") : ""}
+${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), parler(e.replique), "replique") : ""}
 ${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math(e.question)}</h2>
 ${formulaire(e)}</section>` : ""}
 ${m.ferme && !bilan ? `<section class="carte page" data-page="etape"><h2>Dossier fermé</h2><p>${data.status === "closed" ? "La séance est terminée." : "Votre enseignant peut le rouvrir."} Vos réponses sont conservées.</p></section>` : ""}
 ${bilan ? `<section class="carte page" id="etape" data-page="bilan"><h2 id="bilan">Mission accomplie · ${pts(score)} / ${maximum} points</h2>
 ${m.bonus ? `<p class="gold"><b>Bonus de rapidité : + ${m.bonus} points</b></p>` : ""}
-${dire({ qui: "La colonelle", texte: bilan.texte })}
+${parler({ qui: "La colonelle", texte: bilan.texte })}
 <div class="figures">${bilans[m.id](bilan)}</div>
 <p class="piece"><b>Pièce ajoutée au carnet</b> ${math(bilan.piece)}</p>
 ${d?.courante ? "<p>Avant de partir : l’équipe n’est pas d’accord sur un point.</p>" : ""}<p class="pied">${d?.courante ? `<button type="button" class="primary" data-aller-a="debat">Trancher le désaccord</button> ` : ""}<button type="button" class="${d?.courante ? "" : "primary"}" data-salle>Retour à la salle de veille</button></p></section>` : ""}
@@ -460,6 +464,7 @@ ${d ? debat(d) : ""}`;
         if ((await flush()) !== false) salle();
       });
   decor();
+  animer(document.body);
   if (!e) return;
   const form = $("#reponse");
   const brouillon = cache.read(auth.token + "." + e.id)?.x ?? "";
