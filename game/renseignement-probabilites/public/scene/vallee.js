@@ -27,9 +27,9 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   const liberer = (r) => assets.textures.push(r);
   const g = { ...primitives(contexte), liberer, assets, modeles: modeles(contexte, contexte.sources) };
   const { mesh, geo, glow, group, target } = g;
-  const { placer: poser, semer, tache } = g.modeles;
+  const { placer: poser, semer, tache, bouffee } = g.modeles;
 
-  const nuit = new T.Color(0x173f78), aube = new T.Color(0xe0a184);
+  const nuit = new T.Color(0x173f78), aube = new T.Color(0xc98f8c);
   scene.background = nuit.clone();
   scene.fog = new T.Fog(scene.background, 30, 120);
   const fond = creerCiel(scene, liberer);
@@ -49,6 +49,17 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     p.y = 0.05 + 0.32 * Math.exp(-(((p.x - pont[0]) / 1.9) ** 4 + ((p.z - pont[1]) / 1.5) ** 2));
     return p;
   };
+  // Au bout de la route, la piste traverse la cour et tourne vers la vue finale.
+  const virage = new T.CatmullRomCurve3([[1.2, -8.93], [2.4, -9], [3.55, -8.55], [4, -7.45], [3.75, -6.2], [3.35, -5.1]].map(([x, z]) => new T.Vector3(x, 0.06, z)));
+  const allonge = virage.getPoints(40).slice(8), PAR_T = 119;
+  const longueurs = allonge.map((p, k) => (k ? p.distanceTo(allonge[k - 1]) : 0)).map(((s) => (l) => (s += l))(0));
+  const BOUT = 1 + longueurs.at(-1) / PAR_T;
+  // t : 0 au départ, 1 au poste ; au-delà, la distance parcourue dans la cour.
+  function piste(t) {
+    if (t <= 1) return route(t);
+    const d = Math.min(longueurs.at(-1), (t - 1) * PAR_T), k = Math.max(1, longueurs.findIndex((l) => l >= d));
+    return allonge[k - 1].clone().lerp(allonge[k], (d - longueurs[k - 1]) / (longueurs[k] - longueurs[k - 1]));
+  }
   const jalons = Array.from({ length: 241 }, (_, k) => route(k / 240));
   const trace = torrent(), { cours, etang } = trace;
   const distance = (liste, x, z) => Math.sqrt(Math.min(...liste.map((p) => (p.x - x) ** 2 + (p.z - z) ** 2)));
@@ -131,6 +142,9 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     n++;
     pierres[n % 2].push({ x, y: relief(x, z) - 0.03, z, taille: 0.25 + alea() * 0.55, tour: alea() * 6, teinte: 0.8 + alea() * 0.4 });
   }
+  // Le poste d’arrivée est vu de près à la fin : rien ne pousse devant ni dans ses murs.
+  const devantPoste = (e) => e.x > -7 && e.x < 9.5 && e.z > -14.5 && e.z < -3;
+  for (const l of [...arbres, ...pierres]) l.splice(0, l.length, ...l.filter((e) => !devantPoste(e)));
   const semis = [...arbres.map((l, k) => semer(k ? "sapin-b" : "sapin-a", l)), ...pierres.map((l, k) => semer(k ? "rocher-b" : "rocher-a", l))];
 
   // Étoiles, visibles la nuit seulement.
@@ -199,6 +213,31 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   tache(poste, -0.1, 0.02, -1, 5, 4.2, 0, 0.6);
   tache(poste, 2.75, 0.02, -0.5, 2.6, 2.6, 0, 0.6);
   tache(poste, -0.1, 0.09, 0.95, 3.6, 2.2, 0xff9d3c, 0.6);
+  // Autour : baraquement, pylône radio, guérite, caisses, rochers et herbes sèches.
+  poser("baraque", poste, -4.6, 0, -2.2).rotation.y = 0.12;
+  poser("antenne", poste, -2.5, 0, -3.4);
+  poser("guerite", poste, 5.1, 0, 0.4).rotation.y = -0.5;
+  for (const [x, y, z, a] of [[3.35, 0, 1.75, 0.2], [3.95, 0, 1.6, -0.1], [3.6, 0.5, 1.65, 0.5]]) poser("caisse", poste, x, y, z).rotation.y = a;
+  tache(poste, -4.6, 0.02, -2.2, 4.4, 2.6, 0, 0.6);
+  tache(poste, 3.6, 0.02, 1.7, 1.8, 1.3, 0, 0.6);
+  // Cour de terre battue : la route y débouche.
+  const cour = { x: POSTE[0] + 1.5, z: POSTE[1] + 0.05, l: 2.9, p: 1.25 }, bord = [];
+  for (let k = 0; k < 18; k++) {
+    const a = (k * Math.PI) / 9, q = 0.92 + 0.14 * alea();
+    bord.push(new T.Vector2(q * cour.l * Math.cos(a), q * cour.p * Math.sin(a)));
+  }
+  const terre = new T.ShapeGeometry(new T.Shape(bord));
+  terre.rotateX(-Math.PI / 2);
+  liberer(terre);
+  mesh(terre, new T.MeshStandardMaterial({ color: 0x6d6257, roughness: 1 }), cour.x, 0.052, cour.z);
+  const autour = [[], [], []];
+  for (let k = 0; k < 260; k++) {
+    const x = -7 + 15.5 * alea(), z = -14 + 9.5 * alea(), herbe = k % 13;
+    if (distance(jalons, x, z) < 1 || distance(allonge, x, z) < 1.05 || distance(cours, x, z) < 1.2 || (z < -9.9 && x > -3.4) || ((x - cour.x) / 3.4) ** 2 + ((z - cour.z) / 1.7) ** 2 < 1 || Math.hypot(x - LIEUX[10][0], z - LIEUX[10][1] + 1.7) < 2.2) continue;
+    autour[herbe ? 0 : 1 + (k % 2)].push({ x, y: -0.05, z, taille: herbe ? 0.45 + 0.5 * alea() : 0.2 + 0.35 * alea(), tour: 6 * alea(), teinte: 0.8 + 0.35 * alea() });
+  }
+  autour.forEach((l, k) => semer(["herbe", "rocher-a", "rocher-b"][k], l));
+  ruban(allonge.map((p) => p.clone().setY(0.048)), 1.35, 0x6d6257);
   const feu = new T.PointLight(0xffb74f, 14, 12);
   feu.position.set(0.5, 2.4, 2);
   poste.add(feu);
@@ -215,7 +254,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   };
   // Les roues tournent de la distance parcourue.
   function avancerCamion(c, t) {
-    const p = route(t), q = route(t + 0.004), d = c.userData.t === undefined ? 0 : Math.sign(t - c.userData.t) * p.distanceTo(c.position);
+    const p = piste(t), q = piste(t + 0.004), d = c.userData.t === undefined ? 0 : Math.sign(t - c.userData.t) * p.distanceTo(c.position);
     c.userData.t = t;
     c.position.copy(p);
     if (q.distanceTo(p) > 1e-4) c.lookAt(q);
@@ -227,6 +266,21 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   function ranger() {
     camions.forEach((c, k) => avancerCamion(c, Math.max(0, ou - k * espace)));
   }
+
+  // Poussière derrière les camions, quand ils arrivent au poste.
+  const poussiere = camions.flatMap((c) => [0, 1, 2, 3].map((k) => ({ c, k, s: bouffee(0xe7b98c) })));
+  function soulever(t, force) {
+    for (const { c, k, s } of poussiere) {
+      const u = (t * 0.75 + k / 4) % 1;
+      s.visible = force > 0.02 && c.visible;
+      if (!s.visible) continue;
+      s.position.set(0.22 * (k % 2 ? 1 : -1), 0.12 + 0.3 * u, -0.75 - 1.15 * u);
+      c.localToWorld(s.position);
+      s.scale.setScalar(0.45 + 1.1 * u);
+      s.material.opacity = 0.5 * force * (1 - u) * Math.min(1, 6 * u);
+    }
+  }
+  soulever(0, 0);
 
   // Au barrage, un camion d’essai rejoue le dernier convoi envoyé : il s’arrête devant
   // la barrière, attend (une seconde pour sept minutes, quatre secondes au plus), puis passe.
@@ -420,11 +474,21 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   }
 
   // Glissement de caméra entre la vue d’ensemble et un lieu.
+  // auPoste : la vue rapprochée de l’arrivée, une fois les onze missions finies.
+  const vuePoste = { position: [5.6, 1.95, -2.6], lookAt: [3, 2.05, -10.5] }, APPROCHE = 0.935;
+  let auPoste = false;
   let depart, arrivee, debut, jour = 0, lever = 0, dernier = 0, maintenant = 0;
-  const viser = (k) => {
+  const viser = (k, final = false, rejouer = false) => {
+    if (final && (!auPoste || rejouer) && !reduce) {
+      // Le convoi refait son dernier tronçon pendant que le jour se lève.
+      ou = APPROCHE;
+      jour = 0.2;
+      ranger();
+    }
+    auPoste = final;
     const [x, z] = k === undefined ? [] : LIEUX[k];
     const cible = k === undefined
-      ? vueEnsemble
+      ? final ? vuePoste : vueEnsemble
       : {
           1: { position: [x + 1.7, 3.1, z + 6.1], lookAt: [x + 0.75, 1.15, z - 1.9] },
           2: { position: [x + 3.8, 5.6, z + 7], lookAt: [x + 3.1, 0.8, z - 1.3] },
@@ -440,14 +504,14 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     }
     veilleuse.intensity = k === undefined || k === 1 ? 0 : 15;
     if (k !== undefined) veilleuse.position.set(x + 1.3, 3.2, z + 1.6);
-    pose.panWidth = k === undefined ? 1.1 : k > 0 && k < 4 ? 0 : 0.4;
-    pastilles.forEach((p) => (p.sprite.visible = k === undefined));
+    pose.panWidth = final ? 0.5 : k === undefined ? 1.1 : k > 0 && k < 4 ? 0 : 0.4;
+    pastilles.forEach((p) => (p.sprite.visible = k === undefined && !final));
     anneau.visible = k === undefined && anneau.userData.utile;
   };
   // etats : un mot par mission. ici : première mission non terminée, onze à la fin.
   function placer(etats, ici) {
     pastilles.forEach((p, k) => peindre(p, etats[k]));
-    but = ici === N ? 1 - 0.022 : (ici + 1 - 0.3) / FIN;
+    but = ici === N ? BOUT - 0.014 : (ici + 1 - 0.3) / FIN;
     if (ou === undefined || reduce) ou = but;
     ranger();
     const conseil = etats.indexOf("ici");
@@ -462,9 +526,11 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     scene.background.copy(nuit).lerp(aube, j);
     scene.fog.color.copy(scene.background);
     ciel.intensity = 1.15 + 0.9 * j;
-    ciel.color.set(0x7fa6ea).lerp(new T.Color(0xffdcc0), j);
-    lune.intensity = 2 + 1 * j;
-    lune.color.set(0xa9c8ff).lerp(new T.Color(0xffc48a), j);
+    ciel.color.set(0x7fa6ea).lerp(new T.Color(0xf3c9c2), j);
+    // La lumière principale passe de la lune au soleil, bas sur la gauche.
+    lune.position.set(14 - 28 * j, 18 - 10 * j, 4 + 6 * j);
+    lune.intensity = 2 + 1.6 * j;
+    lune.color.set(0xa9c8ff).lerp(new T.Color(0xffb274), j);
     lueurs.opacity = 1 - j;
   }
   // Mode allégé, pour un appareil trop lent : forêt moins dense, lumière plus simple,
@@ -494,12 +560,14 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (reduce || ou === undefined) return;
     if (passage) avancer(t);
     if (ou !== but) {
-      const pas = dt * 0.055;
+      // Au poste, le convoi arrive lentement et freine.
+      const pas = dt * (auPoste ? Math.min(0.022, 0.003 + 0.6 * Math.abs(but - ou)) : 0.055);
       ou = Math.abs(but - ou) <= pas ? but : ou + Math.sign(but - ou) * pas;
       ranger();
     }
     // Le jour se lève quand le convoi arrive au poste.
-    if (jour !== lever && (lever === 0 || ou === but)) eclairer((jour = Math.max(0, Math.min(1, jour + Math.sign(lever - jour) * dt * 0.25))));
+    if (jour !== lever && (lever === 0 || auPoste || ou === but)) eclairer((jour = Math.max(0, Math.min(1, jour + Math.sign(lever - jour) * dt * (auPoste ? 0.13 : 0.25)))));
+    soulever(t, auPoste ? Math.min(1, 25 * Math.abs(but - ou)) : 0);
     anneau.scale.setScalar(1 + 0.05 * Math.sin(t * 3));
     if (arrivee) {
       const u = Math.min(1, (t - debut) / 1.5), s = u * u * (3 - 2 * u);

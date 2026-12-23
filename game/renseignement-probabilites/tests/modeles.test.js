@@ -13,7 +13,7 @@ const MOBILES = {
   barriere: ["bras", "verre"], balise: ["verre"], emetteur: ["fourche", "canon", "lentille"], horloge: ["heures", "minutes"],
   simulateur: ["ecran", "dalle"], telemetre: ["tete", "lentille"], capteur: ["aiguille", "voyant"], drapeau: ["toile"],
 };
-const FIXES = ["borne", "caisse", "caisse-abimee", "camion", "fanion", "guerite", "hangar", "mire", "piquet", "pont", "rocher-a", "rocher-b", "sacs", "sapin-a", "sapin-b", "tente", "tour", "vehicule"];
+const FIXES = ["antenne", "baraque", "borne", "caisse", "caisse-abimee", "camion", "fanion", "guerite", "hangar", "herbe", "mire", "piquet", "pont", "rocher-a", "rocher-b", "sacs", "sapin-a", "sapin-b", "tente", "tour", "vehicule"];
 
 test("les modèles et leurs pièces mobiles sont présents", () => {
   assert.deepEqual(racines.map((r) => r.name).sort(), [...FIXES, ...Object.keys(MOBILES)].sort());

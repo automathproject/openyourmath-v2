@@ -80,6 +80,53 @@ await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2
   await reprendre("3d-4-milieu");
   await jouer(missions.slice(5));
   await reprendre("3d-5-aube");
+  // Le récit de la nuit montre le poste de près ; les dossiers, toute la vallée.
+  const detail = async () => Number(await a.locator("#scene").getAttribute("data-triangles"));
+  const poste = await detail();
+  await a.click("#reperes [data-aller=dossiers]");
+  await pause(a, 700);
+  assert((await detail()) > poste * 1.15, "la vallée entière compte plus d’objets que le poste");
+  await controle(a, "3d-13-vallee-aube");
+  await a.click("#reperes [data-aller=nuit]");
+  await pause(a, 700);
+  assert.equal(await detail(), poste);
+  await a.setViewportSize({ width: 375, height: 760 });
+  await a.click("#reperes [data-volet=infos]");
+  await pause(a, 700);
+  await controle(a, "3d-14-aube-mobile");
+  // Le bouton rejoue l’arrivée ; il disparaît si le joueur a demandé moins d’animations.
+  assert(!(await a.locator("#revoir").isVisible()));
+  const r = await page({ width: 1280, height: 860 });
+  await r.getByText("Reprendre avec un code").click();
+  await r.fill("#reprise input", code);
+  await r.click("#reprise button");
+  await prete(r);
+  // Rouge du ciel, à gauche : il monte avec le jour.
+  const ciel = () => r.evaluate(() => {
+    const c = document.querySelector("#scene").capture();
+    return c.getContext("2d").getImageData(Math.round(c.width * 0.1), Math.round(c.height * 0.27), 1, 1).data[0];
+  });
+  const leve = async () => {
+    let avant = -1, ici = await ciel();
+    for (let k = 0; k < 40 && (ici !== avant || ici < 180); k++) {
+      await pause(r, 700);
+      [avant, ici] = [ici, await ciel()];
+    }
+    assert.equal(ici, avant, "le jour finit de se lever");
+    return ici;
+  };
+  const jour = await leve();
+  await r.click("#revoir");
+  await pause(r, 300);
+  assert((await ciel()) < jour - 25, "le bouton ramène avant l’aube");
+  await controle(r, "3d-15-revoir");
+  assert.equal(await leve(), jour);
+  await r.click("#reperes [data-aller=dossiers]");
+  await pause(r, 600);
+  const vallee = Number(await r.locator("#scene").getAttribute("data-triangles"));
+  await r.click("#revoir");
+  await pause(r, 600);
+  assert(Number(await r.locator("#scene").getAttribute("data-triangles")) < vallee, "depuis les dossiers, le bouton ramène au poste");
 
   // Sans WebGL, le jeu reste entier.
   const c = await page({ width: 1024, height: 800 });

@@ -615,6 +615,66 @@ def drapeau():
     return [m, t]
 
 
+def baraque():
+    """Bâtiment long à toit plat, en mètres ; la façade regarde vers z positif."""
+    b, v = Piece("murs"), Piece("vitres", matiere="lumiere")
+    MUR, TOIT, BORD = "#7d6a5a", "#4b5262", "#a08672"
+    b.boite(0, 0.2, 0, 10.4, 0.4, 4.4, BETON, biseau=0.04)
+    b.boite(0, 1.7, 0, 10, 2.7, 4, MUR, biseau=0.03)
+    b.boite(0, 3.14, 0.15, 10.7, 0.22, 4.9, TOIT, biseau=0.04, eclat=BORD)
+    # Étage de commandement, en retrait.
+    b.boite(3, 3.95, -0.5, 3.4, 1.4, 2.6, MUR, biseau=0.03)
+    b.boite(3, 4.74, -0.4, 3.9, 0.18, 3.2, TOIT, biseau=0.03, eclat=BORD)
+    b.boite(-2.6, 3.5, -0.7, 0.9, 0.5, 0.9, BLEU_SOMBRE, biseau=0.03)
+    for x in (-3.9, -2.5, -1.1, 0.3):
+        b.boite(x, 2, 2.03, 1.24, 1.06, 0.08, FER_SOMBRE, biseau=0.02, eclat=LAITON)
+        for s in (-0.27, 0.27):
+            v.boite(x + s, 2, 2.08, 0.46, 0.86, 0.02, CHAUD, biseau=0)
+    b.boite(2, 1.45, 2.03, 1.1, 2.1, 0.1, BOIS, biseau=0.02)
+    b.boite(3.9, 2, 2.03, 1.24, 1.06, 0.08, FER_SOMBRE, biseau=0.02, eclat=LAITON)
+    v.boite(3.9, 2, 2.08, 1.0, 0.86, 0.02, CHAUD, biseau=0)
+    for x in (2.2, 3, 3.8):
+        v.boite(x, 4.05, 0.82, 0.56, 0.6, 0.03, CHAUD, biseau=0)
+    return [b, v]
+
+
+def antenne():
+    """Pylône radio, en mètres."""
+    p, H, a, h = Piece("pylone"), 9.0, 0.8, 0.2
+    r = lambda y: a + (h - a) * y / H
+    p.boite(0, 0.15, 0, 2.2, 0.3, 2.2, BETON, biseau=0.04)
+    for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        p.poutre((sx * a, 0.25, sz * a), (sx * h, H, sz * h), 0.13, 0.13, FER, eclat=LAITON)
+    for k in range(5):
+        y, z = k * H / 5 + 0.3, (k + 1) * H / 5
+        for c in COTES:
+            for s in (-1, 1):
+                q, w = tourner(s * r(y), r(y), c), tourner(-s * r(z), r(z), c)
+                p.poutre((q[0], y, q[1]), (w[0], z, w[1]), 0.07, 0.07, FER_CLAIR)
+    p.boite(0, H, 0, 0.8, 0.1, 0.8, FER, biseau=0.02)
+    p.boite(0, H + 0.7, 0, 0.08, 1.3, 0.08, FER, biseau=0)
+    f = Piece("feu", matiere="lumiere")
+    f.cylindre(0, H + 1.45, 0, 0.15, 0.24, "#ff5033", n=6)
+    return [p, f]
+
+
+def herbe():
+    """Touffe de brins secs, visible des deux côtés."""
+    p, alea = Piece("brins"), random.Random(12)
+    pts, faces, tons = [], [], []
+    for k in range(11):
+        a, d = alea.random() * 6.28, 0.18 * alea.random()
+        x, z, h, i = d * math.cos(a), d * math.sin(a), 0.45 + 0.5 * alea.random(), 0.12 + 0.3 * alea.random()
+        l = 0.045
+        e = len(pts)
+        pts += [(x - l * math.sin(a), 0, z + l * math.cos(a)), (x + l * math.sin(a), 0, z - l * math.cos(a)), (x + i * math.cos(a), h, z + i * math.sin(a))]
+        t = ("#c99a3f", "#a87c33", "#e0b558")[k % 3]
+        faces += [(e, e + 1, e + 2), (e, e + 2, e + 1)]
+        tons += [t, t]
+    p.triangles(pts, faces, lambda k: tons[k])
+    return [p]
+
+
 def modeles():
     """{nom: (pièces, échelle)}"""
     return {
@@ -623,4 +683,5 @@ def modeles():
         "simulateur": (simulateur(), 0.5), "pont": (pont(), 0.5), "telemetre": (telemetre(), 0.5),
         "capteur": (capteur(), 0.5), "mire": (mire(), 0.5), "piquet": (piquet(0.95), 0.5), "fanion": (piquet(1.8, True), 0.5),
         "tour": (tour(), 0.4), "hangar": (hangar(), 0.3), "sacs": (sacs(), 0.36), "drapeau": (drapeau(), 0.5),
+        "baraque": (baraque(), 0.3), "antenne": (antenne(), 0.3), "herbe": (herbe(), 0.5),
     }

@@ -23,7 +23,7 @@ export function carte(missions, relief) {
     : `Le convoi attend devant l’étape ${ici + 1}, ${missions[ici].titre}.${missions[ici].ferme ? " Elle n’est pas ouverte." : ""}`;
   const legende = `${resume}${traces.length ? ` Le trajet garde des traces : ${esc(traces.map((m) => m.bilan.trace).join(", "))}.` : ""}`;
   // En 3D, la vallée remplace le dessin ; le texte reste.
-  if (relief) return `<p class="conseil">${legende} Touchez un lieu de la vallée ou choisissez un dossier.</p>`;
+  if (relief) return `<p class="conseil">${legende} ${ici === n ? "Ouvrez « Dossiers » pour revoir toute la vallée." : "Touchez un lieu de la vallée ou choisissez un dossier."}</p>${ici === n ? `<button type="button" id="revoir">Revoir l’arrivée</button>` : ""}`;
   return `<figure class="carte-convoi"><svg class="route" viewBox="0 0 560 212" role="img" aria-label="${esc(`Carte du convoi. ${resume} ${finies.map((m) => `Étape ${m.numero} ${etats[m.bilan.niveau]}.`).join(" ")}`)}">
 <path class="piste" d="M${place(0).join(" ")}${chemin(0, n)}"/>${ici ? `<path class="parcouru" d="M${place(0).join(" ")}${chemin(0, ici)}"/>` : ""}
 ${missions.map((m, k) => {

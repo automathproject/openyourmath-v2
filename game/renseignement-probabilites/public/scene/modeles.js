@@ -59,9 +59,8 @@ export function modeles({ scene, assets }, sources) {
     scene.add(groupe);
     return groupe;
   }
-  // Tache de lumière ou d’ombre posée au sol.
   let degrade;
-  function tache(parent, x, y, z, l, p, couleur, force = 1) {
+  function flou() {
     if (!degrade) {
       const c = document.createElement("canvas");
       c.width = c.height = 128;
@@ -72,9 +71,22 @@ export function modeles({ scene, assets }, sources) {
       degrade = new T.CanvasTexture(c);
       assets.textures.push(degrade);
     }
+    return degrade;
+  }
+  // Bouffée de poussière, toujours face à la caméra ; son opacité se règle seule.
+  function bouffee(couleur) {
+    const m = new T.SpriteMaterial({ map: flou(), color: couleur, transparent: true, depthWrite: false, opacity: 0 });
+    assets.textures.push(m);
+    const s = new T.Sprite(m);
+    s.renderOrder = 3;
+    scene.add(s);
+    return s;
+  }
+  // Tache de lumière ou d’ombre posée au sol.
+  function tache(parent, x, y, z, l, p, couleur, force = 1) {
     const ombre = couleur === 0;
     const m = garder(`tache:${couleur}:${force}`, () => new T.MeshBasicMaterial({
-      map: degrade, color: couleur, opacity: force, transparent: true, depthWrite: false, fog: false,
+      map: flou(), color: couleur, opacity: force, transparent: true, depthWrite: false, fog: false,
       blending: ombre ? T.NormalBlending : T.AdditiveBlending,
     }));
     const cle = "tache";
@@ -86,5 +98,5 @@ export function modeles({ scene, assets }, sources) {
     parent.add(s);
     return s;
   }
-  return { placer, semer, tache };
+  return { placer, semer, tache, bouffee };
 }

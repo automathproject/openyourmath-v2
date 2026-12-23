@@ -30,7 +30,7 @@ export function surveiller(mesurer, alleger, horloge = () => performance.now()) 
 
 export function vue3d({ hote, ouvrir, echec, essais }) {
   const gestionnaire = createSceneManager(() => !hote.hidden);
-  let pilote, missions, lieu, monte = false, visible = true;
+  let pilote, missions, lieu, monte = false, visible = true, finale = false;
   const libelle = (m) => `${m.numero}. ${m.titre}${m.bilan ? " · terminée" : m.ferme ? " · pas encore ouverte" : ""}`;
   const parId = (id) => missions.find((m) => "m" + m.numero === id);
   // Lire un point de l’image oblige la carte graphique à finir son travail.
@@ -47,6 +47,8 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
     hote.dataset.leger = "oui";
     pilote?.alleger?.();
   }
+  // Le poste se montre de près avec le récit de la nuit, une fois le convoi arrivé.
+  const viser = () => pilote.viser(lieu, lieu === undefined && finale && missions.every((m) => m.bilan));
   function actualiser() {
     if (!pilote?.placer) return;
     const premiere = missions.findIndex((m) => !m.bilan);
@@ -55,7 +57,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       missions.map((m) => m.bilan ? "n" + m.bilan.niveau : m === conseil ? "ici" : m.ferme ? "fermee" : "ouverte"),
       premiere < 0 ? missions.length : premiere,
     );
-    pilote.viser(lieu);
+    viser();
     pilote.essayer(essais.etat());
   }
   // Glisser sur le sol oriente l’émetteur ou déplace la coupe. Les curseurs du panneau
@@ -119,6 +121,17 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
         this.fermer();
         echec(e);
       });
+    },
+    // page affichée à côté de la scène.
+    page(id) {
+      const avant = finale;
+      finale = id === "nuit" || id === "decisions";
+      if (finale !== avant && pilote?.placer) viser();
+    },
+    // L’arrivée au poste, rejouée depuis n’importe quelle page de la salle.
+    revoir() {
+      finale = true;
+      if (lieu === undefined && missions.every((m) => m.bilan)) pilote?.viser?.(undefined, true, true);
     },
     prete: () => !!pilote?.placer,
     essayer: () => pilote?.essayer?.(essais.etat()),

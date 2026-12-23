@@ -51,6 +51,7 @@ let relief = localStorage.getItem(PREFERENCE) !== "2d";
 const affichage = ecran({
   reperes: $("#reperes"),
   pages: $("#game"),
+  change: (id) => scene.page(id),
   retour: () => commande(async () => { if ((await flush()) !== false) salle(); }),
 });
 const surPlace = essais({ hote: $("#essais"), change() {
@@ -260,6 +261,7 @@ function salle(garder = false) {
   const fini = data.missions.every((m) => m.bilan);
   const nuitee = epilogue?.nuit && nuit(epilogue.nuit);
   $("#infos").hidden = false;
+  $("#infos").onclick = (ev) => ev.target.id === "revoir" && scene.revoir();
   $("#infos").innerHTML = `${carte(data.missions, relief)}${epilogue ? "" : dire({ qui: "La colonelle", texte: "Vous n’aurez jamais la vérité, seulement des mesures. Dites-moi ce que vous supposez en les utilisant." })}`;
   $("#game").innerHTML = `<section class="carte page" data-page="dossiers" aria-label="Dossiers">
 ${data.status === "closed" ? "<p>La séance est terminée. Vous pouvez relire vos dossiers.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}

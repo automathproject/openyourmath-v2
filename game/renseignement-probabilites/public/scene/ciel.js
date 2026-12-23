@@ -2,7 +2,12 @@
 import * as T from "../kit/three.module.min.js";
 
 const NUIT = { haut: 0x061236, milieu: 0x123a86, bas: 0x2a65a8 };
-const AUBE = { haut: 0x5b7fb4, milieu: 0xe0a184, bas: 0xf6c48e };
+const AUBE = { haut: 0x6f5f9e, milieu: 0xee8260, bas: 0xffc168 };
+// Teintes des montagnes au lever du jour, dans l’ordre de celles de la nuit.
+const ROCHE_AUBE = new Map([
+  [0x3f6cb4, 0xe79a6c], [0x2c5297, 0xa06f86], [0x1c3a78, 0x6a5583], [0x86a9e2, 0xc79db4], [0xe2ecff, 0xffe4b4],
+  [0x24508f, 0xa8687a], [0x1c4280, 0x74587f], [0x163568, 0x4d4470],
+]);
 
 export function ciel(scene, garder) {
   const voute = new T.SphereGeometry(150, 24, 24), n = voute.attributes.position.count;
@@ -39,14 +44,53 @@ export function ciel(scene, garder) {
   lune.renderOrder = -1;
   scene.add(lune);
 
+  // Soleil levant, à gauche : il sort de derrière la crête.
+  const disque = document.createElement("canvas");
+  disque.width = disque.height = 256;
+  const d2 = disque.getContext("2d"), halo = d2.createRadialGradient(128, 128, 36, 128, 128, 127);
+  halo.addColorStop(0, "rgba(255,214,120,.85)");
+  halo.addColorStop(0.4, "rgba(255,170,84,.3)");
+  halo.addColorStop(1, "rgba(255,140,70,0)");
+  d2.fillStyle = halo;
+  d2.fillRect(0, 0, 256, 256);
+  d2.fillStyle = "#fff0b4";
+  d2.beginPath();
+  d2.arc(128, 128, 40, 0, 7);
+  d2.fill();
+  const imageSoleil = new T.CanvasTexture(disque);
+  imageSoleil.colorSpace = T.SRGBColorSpace;
+  const matiereSoleil = new T.SpriteMaterial({ map: imageSoleil, fog: false, depthWrite: false, transparent: true, opacity: 0 });
+  const soleil = new T.Sprite(matiereSoleil);
+  soleil.scale.setScalar(52);
+  soleil.renderOrder = -1;
+  scene.add(soleil);
+
+  // Nuages en longues lames, éclairés par-dessous à l’aube.
+  let suite = 5;
+  const hasard = () => ((suite = (suite * 16807) % 2147483647) / 2147483647);
+  const lames = [];
+  for (let k = 0; k < 15; k++) {
+    const x = -115 + 230 * hasard(), y = 34 + 44 * hasard(), l = 16 + 26 * hasard(), h = 1.2 + 2.2 * hasard(), z = -112 - 4 * hasard();
+    const bord = [[-l, 0], [-l * 0.35, h * 0.5], [l * 0.05, h * 1.1], [l * 0.3, h * 0.6], [l, h * 0.8], [l * 0.45, -h * 0.1], [l * 0.1, -h * 0.5], [-l * 0.3, -h * 0.25]];
+    for (let i = 1; i < bord.length - 1; i++) for (const [u, v] of [bord[0], bord[i], bord[i + 1]]) lames.push(x + u, y + v, z);
+  }
+  const nuages = new T.BufferGeometry();
+  nuages.setAttribute("position", new T.Float32BufferAttribute(lames, 3));
+  const matiereNuages = new T.MeshBasicMaterial({ color: 0xff9c5c, fog: false, transparent: true, depthWrite: false, side: T.DoubleSide, opacity: 0 });
+  const voile = new T.Mesh(nuages, matiereNuages);
+  voile.renderOrder = -1;
+  scene.add(voile);
+
   // Deux plans de montagnes : larges facettes, versant éclairé côté lune, neige en haut.
   let graine = 23;
   const alea = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
-  const pos = [], teintes = [], t = new T.Color();
+  const pos = [], teintes = [], matin = [], t = new T.Color();
   const tri = (a, b, d, couleur) => {
     pos.push(...a, ...b, ...d);
     t.set(couleur);
     for (let k = 0; k < 3; k++) teintes.push(t.r, t.g, t.b);
+    t.set(ROCHE_AUBE.get(couleur));
+    for (let k = 0; k < 3; k++) matin.push(t.r, t.g, t.b);
   };
   const entre = (p, q, u, dz = 0) => p.map((v, i) => v + (q[i] - v) * u + (i === 2 ? dz : 0));
   for (const [z, base, haut, pas, neige, clair, moyen, sombre] of [
@@ -78,7 +122,7 @@ export function ciel(scene, garder) {
   crete.setAttribute("color", new T.Float32BufferAttribute(teintes, 3));
   const roche = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: false });
   scene.add(new T.Mesh(crete, roche));
-  for (const r of [voute, peinture, image, matiereLune, crete, roche]) garder(r);
+  for (const r of [voute, peinture, image, matiereLune, imageSoleil, matiereSoleil, nuages, matiereNuages, crete, roche]) garder(r);
 
   const a = new T.Color(), b = new T.Color(), v = voute.attributes;
   const melange = (cle, j, sortie) => sortie.set(NUIT[cle]).lerp(b.set(AUBE[cle]), j);
@@ -96,7 +140,13 @@ export function ciel(scene, garder) {
     }
     v.color.needsUpdate = true;
     matiereLune.opacity = 1 - 0.85 * j;
-    roche.color.setRGB(1 + 0.5 * j, 1 + 0.15 * j, 1);
+    const c = crete.attributes.color;
+    for (let k = 0; k < teintes.length; k++) c.array[k] = teintes[k] + (matin[k] - teintes[k]) * j;
+    c.needsUpdate = true;
+    matiereSoleil.opacity = Math.min(1, 1.6 * j);
+    soleil.position.set(-58, 8 + 19 * j, -122);
+    matiereNuages.opacity = 0.85 * j;
+    soleil.visible = voile.visible = j > 0;
   }
   eclairer(0);
   return { eclairer };

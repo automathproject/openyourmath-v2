@@ -3,7 +3,7 @@
 // À droite, une seule page à la fois. Sur téléphone, le volet et la page alternent.
 import { esc } from "./kit/forms.js";
 
-export function ecran({ reperes, pages, retour }) {
+export function ecran({ reperes, pages, retour, change = (_) => {} }) {
   const corps = document.body;
   const etroit = matchMedia("(max-width:859px)");
   let page, volet;
@@ -47,6 +47,7 @@ export function ecran({ reperes, pages, retour }) {
     for (const p of pages.querySelectorAll("[data-page]")) p.hidden = p.dataset.page !== id;
     marquer();
     ajuster();
+    change(id);
   }
   // nav : { aller | volet, nom, court, etat, inactif, seul }. seul : inutile sur grand
   // écran, où le volet reste visible.
