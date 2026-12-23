@@ -233,11 +233,15 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   const autour = [[], [], []];
   for (let k = 0; k < 260; k++) {
     const x = -7 + 15.5 * alea(), z = -14 + 9.5 * alea(), herbe = k % 13;
-    if (distance(jalons, x, z) < 1 || distance(allonge, x, z) < 1.05 || distance(cours, x, z) < 1.2 || (z < -9.9 && x > -3.4) || ((x - cour.x) / 3.4) ** 2 + ((z - cour.z) / 1.7) ** 2 < 1 || Math.hypot(x - LIEUX[10][0], z - LIEUX[10][1] + 1.7) < 2.2) continue;
+    if (distance(jalons, x, z) < 1 || distance([...allonge, new T.Vector3(2.75, 0, -4)], x, z) < 1.05 || distance(cours, x, z) < 1.2 || (z < -9.9 && x > -3.4) || ((x - cour.x) / 3.4) ** 2 + ((z - cour.z) / 1.7) ** 2 < 1 || Math.hypot(x - LIEUX[10][0], z - LIEUX[10][1] + 1.7) < 2.2) continue;
     autour[herbe ? 0 : 1 + (k % 2)].push({ x, y: -0.05, z, taille: herbe ? 0.45 + 0.5 * alea() : 0.2 + 0.35 * alea(), tour: 6 * alea(), teinte: 0.8 + 0.35 * alea() });
   }
   autour.forEach((l, k) => semer(["herbe", "rocher-a", "rocher-b"][k], l));
   ruban(allonge.map((p) => p.clone().setY(0.048)), 1.35, 0x6d6257);
+  // Dans la vue finale seulement, la piste continue jusqu’à sortir de l’image.
+  const suite = new T.CatmullRomCurve3([allonge.at(-4), allonge.at(-1), ...[[2.75, -4], [1.9, -3.2], [0.9, -2.7], [-0.4, -2.5]].map(([x, z]) => new T.Vector3(x, 0.06, z))]).getPoints(30);
+  const prolongement = ruban(suite.map((p) => p.clone().setY(0.049)), 1.35, 0x6d6257);
+  prolongement.visible = false;
   const feu = new T.PointLight(0xffb74f, 14, 12);
   feu.position.set(0.5, 2.4, 2);
   poste.add(feu);
@@ -264,7 +268,9 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   let ou, but;
   const espace = 0.03;
   function ranger() {
-    camions.forEach((c, k) => avancerCamion(c, Math.max(0, ou - k * espace)));
+    // En entrant dans la cour, les camions se rapprochent.
+    const e = espace - 0.007 * Math.min(1, Math.max(0, (ou - 0.94) / (BOUT - 0.954)));
+    camions.forEach((c, k) => avancerCamion(c, Math.max(0, ou - k * e)));
   }
 
   // Poussière derrière les camions, quand ils arrivent au poste.
@@ -281,6 +287,27 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     }
   }
   soulever(0, 0);
+
+  // Brume de l’aube : de longs bancs dans les creux, derrière le poste et sur la rivière.
+  // Elle monte avec le jour et glisse lentement.
+  const brume = [
+    [-17, -19, 17, 1.7], [-5, -22, 20, 1.9], [9, -20, 16, 1.6], [-26, -27, 26, 2.8], [-6, -30, 30, 3], [15, -29, 26, 2.8], [-14, -38, 36, 3.6], [10, -39, 36, 3.6],
+  ].map(([x, z, l, h], k) => {
+    const s = bouffee(k % 2 ? 0xe9b9c0 : 0xffd2ae);
+    s.scale.set(l, 1.5 * h, 1);
+    s.renderOrder = 1;
+    // Posée sur le point le plus bas de sa largeur, pour rester dans le creux.
+    const sol = Math.min(...[-0.3, -0.15, 0, 0.15, 0.3].map((e) => hauteur(x + e * l, z)));
+    return { s, x, y: sol + 0.75 * h, z, k };
+  });
+  function voiler(t, j) {
+    for (const { s, x, y, z, k } of brume) {
+      s.visible = j > 0.05;
+      s.position.set(x + 1.6 * Math.sin(t * 0.07 + k * 1.9), y, z);
+      s.material.opacity = 0.95 * j * (0.85 + 0.15 * Math.sin(t * 0.2 + k));
+    }
+  }
+  voiler(0, 0);
 
   // Au barrage, un camion d’essai rejoue le dernier convoi envoyé : il s’arrête devant
   // la barrière, attend (une seconde pour sept minutes, quatre secondes au plus), puis passe.
@@ -475,9 +502,12 @@ export function vallee(contexte, pose, pilote, etroit = false) {
 
   // Glissement de caméra entre la vue d’ensemble et un lieu.
   // auPoste : la vue rapprochée de l’arrivée, une fois les onze missions finies.
-  const vuePoste = { position: [5.6, 1.95, -2.6], lookAt: [3, 2.05, -10.5] }, APPROCHE = 0.935;
+  // Son champ est plus ouvert en hauteur : sur un écran étroit, la tour et les trois
+  // camions restent dans l’image.
+  const vuePoste = { position: [5.75, 2, -2.1], lookAt: [3, 2.15, -10.5], hfov: [60, 26, 86] }, APPROCHE = 0.935;
   let auPoste = false;
   let depart, arrivee, debut, jour = 0, lever = 0, dernier = 0, maintenant = 0;
+  const CHAMP = pose.hfov;
   const viser = (k, final = false, rejouer = false) => {
     if (final && (!auPoste || rejouer) && !reduce) {
       // Le convoi refait son dernier tronçon pendant que le jour se lève.
@@ -486,6 +516,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       ranger();
     }
     auPoste = final;
+    prolongement.visible = final;
     const [x, z] = k === undefined ? [] : LIEUX[k];
     const cible = k === undefined
       ? final ? vuePoste : vueEnsemble
@@ -497,9 +528,10 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (reduce) {
       pose.position.splice(0, 3, ...cible.position);
       pose.lookAt.splice(0, 3, ...cible.lookAt);
+      pose.hfov = cible.hfov ?? CHAMP;
     } else {
-      depart = { position: [...pose.position], lookAt: [...pose.lookAt] };
-      arrivee = cible;
+      depart = { position: [...pose.position], lookAt: [...pose.lookAt], hfov: pose.hfov };
+      arrivee = { hfov: CHAMP, ...cible };
       debut = maintenant;
     }
     veilleuse.intensity = k === undefined || k === 1 ? 0 : 15;
@@ -532,6 +564,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     lune.intensity = 2 + 1.6 * j;
     lune.color.set(0xa9c8ff).lerp(new T.Color(0xffb274), j);
     lueurs.opacity = 1 - j;
+    voiler(maintenant, j);
   }
   // Mode allégé, pour un appareil trop lent : forêt moins dense, lumière plus simple,
   // image un peu moins fine. Rien de ce que le joueur lit ou manipule ne change.
@@ -568,11 +601,13 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     // Le jour se lève quand le convoi arrive au poste.
     if (jour !== lever && (lever === 0 || auPoste || ou === but)) eclairer((jour = Math.max(0, Math.min(1, jour + Math.sign(lever - jour) * dt * (auPoste ? 0.13 : 0.25)))));
     soulever(t, auPoste ? Math.min(1, 25 * Math.abs(but - ou)) : 0);
+    if (jour) voiler(t, jour);
     anneau.scale.setScalar(1 + 0.05 * Math.sin(t * 3));
     if (arrivee) {
       const u = Math.min(1, (t - debut) / 1.5), s = u * u * (3 - 2 * u);
       for (const c of ["position", "lookAt"])
         for (let i = 0; i < 3; i++) pose[c][i] = depart[c][i] + (arrivee[c][i] - depart[c][i]) * s;
+      if (depart.hfov !== arrivee.hfov) pose.hfov = u === 1 ? arrivee.hfov : depart.hfov.map((a, i) => a + (arrivee.hfov[i] - a) * s);
       if (u === 1) arrivee = undefined;
     }
   });
