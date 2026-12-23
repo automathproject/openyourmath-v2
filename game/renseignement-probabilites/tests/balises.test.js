@@ -25,6 +25,23 @@ test("Le minimum et le maximum suivent les lois annoncées", () => {
   proche(integrer((t) => 0.1 * e(-t / 10) * e(-t / 15)), 0.6, 1e-5);
 });
 
+test("La lecture à 90 % et les pourcentages cités sont exacts", () => {
+  const e6 = etape["max-lecture"];
+  proche(dernier(e6.attendu), 0.9, 1e-9);
+  proche(e6.attendu, 38, 0.01);
+  // Valeurs citées dans les commentaires, dans l’ordre des pièges.
+  const cites = [0.87, 0.71, null, null, 0.61];
+  e6.pieges.forEach(({ valeur, erreur }, k) => {
+    assert.equal(e6.corriger({}, valeur), false);
+    assert.equal(e6.commenter({}, valeur), erreur);
+    if (cites[k]) {
+      proche(dernier(valeur), cites[k], 0.005);
+      assert(erreur.includes(`$${Math.round(100 * cites[k])}$ %`));
+    }
+  });
+  assert(e6.corriger({}, 37.5) && e6.corriger({}, 38.5) && !e6.corriger({}, 36));
+});
+
 // Même ordre que les propositions : la bonne, puis les cinq erreurs.
 const densites = [
   (t) => (e(-t / 10) / 10) * (1 - e(-t / 15)) + (e(-t / 15) / 15) * (1 - e(-t / 10)),

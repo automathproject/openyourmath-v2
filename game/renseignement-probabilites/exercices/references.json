@@ -31,15 +31,15 @@
         ]
       },
       {
-        "anchor": "partagent en fait une batterie",
-        "fields": [
-          "max-hypothese"
-        ]
-      },
-      {
         "anchor": "fonction de répartition $F_V$",
         "fields": [
           "max-repartition"
+        ]
+      },
+      {
+        "anchor": "Tracer $F_V$",
+        "fields": [
+          "max-lecture"
         ]
       },
       {
@@ -83,6 +83,18 @@
         "anchor": "discrète ? absolument continue",
         "fields": [
           "nature"
+        ]
+      },
+      {
+        "anchor": "Montrer que $T=",
+        "fields": [
+          "indicatrice"
+        ]
+      },
+      {
+        "anchor": "En déduire que $\\mathrm{E}(T)=",
+        "fields": [
+          "formule-esperance"
         ]
       },
       {

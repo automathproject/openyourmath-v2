@@ -15,7 +15,7 @@ export const fiches = {
     contexte: "Le convoi passe sans attendre quatre fois sur dix. Sinon, son attente est exponentielle, de moyenne $10$ minutes.",
     retenir: [
       "La fonction de répartition saute en $0$ de la probabilité $\\mathrm{P}(T=0)$ : $F(t)=1-0{,}6\\,e^{-t/10}$ pour $t\\ge 0$.",
-      "Espérance : on pondère chaque cas, $\\mathrm{E}(T)=0{,}4\\times 0+0{,}6\\times 10=6$ minutes.",
+      "Variable positive, même sans densité : $\\mathrm{E}(T)=\\int_0^{+\\infty}(1-F(t))\\,dt$, soit ici $6$ minutes.",
       "Marge suffisante dans $95$ % des cas : résoudre $F(m)=0{,}95$.",
     ],
     verifier: "Une valeur a-t-elle à elle seule une probabilité non nulle ? Si oui, la loi n’a pas de densité : on travaille avec $F$.",

@@ -13,9 +13,9 @@
 \contenu{
 \texte{Un terrain carré de $1$ km de côté contient une zone dangereuse, au bord irrégulier. On note $p$ la probabilité qu'un point de loi uniforme sur le terrain soit dans cette zone. On tire $n$ points indépendants, de loi uniforme sur le terrain. On pose $X_k=1$ si le point numéro $k$ est dans la zone, $X_k=0$ sinon, et $M_n=\dfrac{X_1+\dots+X_n}{n}$.}
 \question{Calculer la variance de $X_1$ en fonction de $p$.}
-\reponse{$X_1^2=X_1$, donc $\mathrm{V}(X_1)=\mathrm{E}(X_1^2)-\mathrm{E}(X_1)^2=p-p^2=p(1-p)$.}
+\reponse{$X_1$ suit la loi de Bernoulli de paramètre $p$, donc $\mathrm{E}(X_1)=p$. De plus $X_1^2=X_1$, donc $\mathrm{V}(X_1)=\mathrm{E}(X_1^2)-\mathrm{E}(X_1)^2=p-p^2=p(1-p)$.}
 \question{La zone est contenue dans un rectangle de $500$ m sur $200$ m. En déduire une majoration de $p(1-p)$.}
-\reponse{L'aire du rectangle est $0{,}1$ km$^2$, donc $p\leq 0{,}1$. La fonction $p\mapsto p(1-p)$ est croissante sur $\left[0,\frac12\right]$, donc $p(1-p)\leq 0{,}1\times 0{,}9=0{,}09$.}
+\reponse{Le terrain a une aire de $1$ km$^2$ et le point est uniforme, donc $p$ est l'aire de la zone en km$^2$. L'aire du rectangle est $0{,}1$ km$^2$, donc $p\leq 0{,}1$. La fonction $p\mapsto p(1-p)$ est croissante sur $\left[0,\frac12\right]$, donc $p(1-p)\leq 0{,}1\times 0{,}9=0{,}09$.}
 \question{À l'aide de l'inégalité de Tchebychev, déterminer un nombre de tirages $n$ qui garantit $\mathrm{P}(|M_n-p|\geq 0{,}01)\leq 0{,}05$.}
 \reponse{On a $\mathrm{E}(M_n)=p$ et, par indépendance, $\mathrm{V}(M_n)=\dfrac{p(1-p)}{n}$. Donc
 \[\mathrm{P}(|M_n-p|\geq 0{,}01)\leq\frac{p(1-p)}{n\times 0{,}01^2}\leq\frac{0{,}09}{0{,}0001\,n}=\frac{900}{n}.\]

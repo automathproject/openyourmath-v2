@@ -51,8 +51,8 @@ export default {
   piece: "Cette loi n’a pas de densité, mais elle a une fonction de répartition.",
   trace: "une attente imprévue au barrage",
   bilans: [
-    { seuil: 50, texte: "Votre marge tient, et vous savez pourquoi. Le convoi part." },
-    { seuil: 25, texte: "Le convoi passera. Relisez tout de même ce que devient la voie libre dans vos calculs." },
+    { seuil: 65, texte: "Votre marge tient, et vous savez pourquoi. Le convoi part." },
+    { seuil: 35, texte: "Le convoi passera. Relisez tout de même ce que devient la voie libre dans vos calculs." },
     { seuil: 0, texte: "Le convoi passera avec la marge corrigée. Reprenez la fonction de répartition : tout en découle." },
   ],
   simuler: (graine) => ({ attentes: simuler(graine), marge }),
@@ -127,26 +127,70 @@ export default {
       explication:
         "Le saut de $F$ en $0$ interdit une densité. Les attentes strictement positives, de probabilité totale $0{,}6$, se répartissent continûment : la loi n’est pas discrète non plus. On parle de loi mixte.",
     }),
+    choix({
+      id: "indicatrice",
+      points: 10,
+      contexte: "Sans densité, on ne peut pas écrire $\\mathrm{E}(T)=\\int t\\,f(t)\\,dt$. Démontrons une formule qui n’utilise que $F$. Pour $t\\ge 0$, on note $\\mathbf{1}_{\\{T>t\\}}$ la variable aléatoire qui vaut $1$ si $T>t$, et $0$ sinon.",
+      question: "On fixe une issue $\\omega$, c’est-à-dire une nuit. Que vaut $\\displaystyle\\int_0^{+\\infty}\\mathbf{1}_{\\{T>t\\}}(\\omega)\\,dt$ ?",
+      propositions: [
+        { texte: "$T(\\omega)$, car l’indicatrice vaut $1$ si $t<T(\\omega)$, et $0$ ensuite" },
+        {
+          texte: "$1$, car une indicatrice ne dépasse jamais $1$",
+          erreur: "$1$ est la hauteur de l’indicatrice, pas son intégrale. Sur quelle longueur garde-t-elle cette hauteur ?",
+        },
+        {
+          texte: "$\\mathrm{P}(T>t)$, car on intègre une indicatrice",
+          erreur: "$\\mathrm{P}(T>t)$ est l’espérance de l’indicatrice, une moyenne sur toutes les nuits. Ici $\\omega$ est fixée et on intègre sur $t$ : le résultat ne peut plus dépendre de $t$.",
+        },
+        {
+          texte: "$+\\infty$, car on intègre jusqu’à $+\\infty$",
+          erreur: "L’intervalle est infini, mais que vaut l’indicatrice quand $t$ dépasse $T(\\omega)$ ?",
+        },
+      ],
+      explication: "L’issue $\\omega$ est fixée, donc $T(\\omega)$ est un réel, positif car c’est une attente. Pour $t\\ge 0$, $\\mathbf{1}_{\\{T>t\\}}(\\omega)$ vaut $1$ si $t<T(\\omega)$ et $0$ si $t\\ge T(\\omega)$. Donc $\\displaystyle\\int_0^{+\\infty}\\mathbf{1}_{\\{T>t\\}}(\\omega)\\,dt=\\int_0^{T(\\omega)}1\\,dt=T(\\omega)$. C’est encore vrai si $T(\\omega)=0$ : l’intégrale est nulle. L’égalité vaut pour toute issue $\\omega$, donc $T=\\displaystyle\\int_0^{+\\infty}\\mathbf{1}_{\\{T>t\\}}\\,dt$ comme variables aléatoires.",
+    }),
+    choix({
+      id: "formule-esperance",
+      points: 10,
+      contexte: "On prend l’espérance dans $T=\\displaystyle\\int_0^{+\\infty}\\mathbf{1}_{\\{T>t\\}}\\,dt$. La fonction $(t,\\omega)\\mapsto\\mathbf{1}_{\\{T>t\\}}(\\omega)$ est mesurable et positive : le théorème de Fubini-Tonelli permet d’échanger l’espérance et l’intégrale.",
+      question: "Quelle formule obtient-on pour $\\mathrm{E}(T)$ ?",
+      propositions: [
+        { texte: "$\\displaystyle\\int_0^{+\\infty}\\left(1-F(t)\\right)dt$" },
+        {
+          texte: "$\\displaystyle\\int_0^{+\\infty}F(t)\\,dt$",
+          erreur: "L’espérance de $\\mathbf{1}_{\\{T>t\\}}$ est $\\mathrm{P}(T>t)$, et non $\\mathrm{P}(T\\le t)$. D’ailleurs $F$ tend vers $1$ : votre intégrale est infinie.",
+        },
+        {
+          texte: "$1-\\displaystyle\\int_0^{+\\infty}F(t)\\,dt$",
+          erreur: "Le complémentaire se prend pour chaque $t$, donc à l’intérieur de l’intégrale. La vôtre est infinie, car $F$ tend vers $1$.",
+        },
+        {
+          texte: "$\\displaystyle\\int_0^{+\\infty}t\\left(1-F(t)\\right)dt$",
+          erreur: "Le facteur $t$ vient de la formule avec une densité, $\\int t\\,f(t)\\,dt$. Ici, l’espérance de $\\mathbf{1}_{\\{T>t\\}}$ suffit. Votre formule donnerait $60$, en minutes au carré.",
+        },
+      ],
+      explication: "$\\mathrm{E}(T)=\\displaystyle\\int_0^{+\\infty}\\mathrm{E}\\left(\\mathbf{1}_{\\{T>t\\}}\\right)dt=\\int_0^{+\\infty}\\mathrm{P}(T>t)\\,dt=\\int_0^{+\\infty}\\left(1-F(t)\\right)dt$. La première égalité est Fubini-Tonelli. La deuxième utilise $\\mathrm{E}(\\mathbf{1}_A)=\\mathrm{P}(A)$, la troisième $\\mathrm{P}(T>t)=1-\\mathrm{P}(T\\le t)$. On n’a utilisé que $T\\ge 0$ : la formule vaut pour toute variable positive, qu’elle soit à densité, discrète ou mixte.",
+    }),
     nombre({
       id: "moyenne",
       points: 10,
-      question: "Combien de minutes le convoi attend-il en moyenne ?",
+      question: "Appliquez cette formule : combien de minutes le convoi attend-il en moyenne ?",
       champ: number(0.05),
       unite: "minutes",
       attendu: (1 - libre) * moyenne,
       pieges: [
         {
           valeur: moyenne,
-          erreur: "C’est l’espérance conditionnelle, sachant que la voie est fermée. Elle ne l’est pas toujours.",
+          erreur: "Vous avez intégré $e^{-t/10}$ : c’est l’espérance conditionnelle, sachant que la voie est fermée. Reprenez $1-F(t)$ avec votre fonction $F$.",
         },
         {
           valeur: libre * moyenne,
-          erreur: "Vous avez pondéré l’attente par la probabilité de la voie libre.",
+          erreur: "Vous avez intégré $0{,}4\\,e^{-t/10}$ : $0{,}4$ est la probabilité de la voie libre, où l’attente est nulle.",
         },
       ],
-      indice: "Pondérez l’attente moyenne de chaque cas par sa probabilité.",
+      indice: "Pour $t\\ge 0$, calculez d’abord $1-F(t)$ avec l’expression de l’étape 2, puis intégrez de $0$ à $+\\infty$.",
       explication:
-        "$\\mathrm{E}(T)=0{,}4\\times 0+0{,}6\\times 10=6$. Le convoi attend en moyenne $6$ minutes, mais cette valeur ne dit rien du risque de retard.",
+        "$\\mathrm{E}(T)=\\displaystyle\\int_0^{+\\infty}\\left(1-F(t)\\right)dt=\\int_0^{+\\infty}0{,}6\\,e^{-t/10}\\,dt=0{,}6\\times 10=6$ minutes. C’est l’aire entre la courbe de $F$ et la hauteur $1$. On retrouve la moyenne des deux cas : $0{,}4\\times 0$ pour la voie libre, plus $0{,}6\\times 10$ pour la voie fermée. Cette valeur ne dit rien du risque de retard.",
     }),
     nombre({
       id: "marge",

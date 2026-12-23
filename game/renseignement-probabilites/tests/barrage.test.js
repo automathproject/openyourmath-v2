@@ -22,6 +22,17 @@ test("F est une fonction de répartition et la simulation la retrouve", () => {
   assert(Math.abs(x.filter((t) => t > marge).length / n - 0.05) < 0.003);
 });
 
+test("L’espérance est l’aire au-dessus de F, et les valeurs citées sont exactes", () => {
+  const integrer = (f, n = 200000, fin = 400) => {
+    let s = 0;
+    for (let k = 0; k < n; k++) s += f(((k + 0.5) * fin) / n);
+    return (s * fin) / n;
+  };
+  assert(Math.abs(integrer((t) => 1 - repartition(t)) - etape.moyenne.attendu) < 1e-5);
+  assert(Math.abs(integrer((t) => t * (1 - repartition(t))) - 60) < 1e-3);
+  assert.match(etape["formule-esperance"].propositions[3].erreur, /\$60\$/);
+});
+
 test("La marge accepte le dixième et commente les autres valeurs", () => {
   assert.match(etape.marge.commenter({}, 10), /Trop court.*22,1 %/);
   assert.match(etape.marge.commenter({}, 40), /Trop long.*1,1 %/);

@@ -26,7 +26,7 @@ Trois personnes donnent leur avis. Qui a raison ?
   \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Que devient la loi de l'attente quand on sait que la voie est fermée ?}}
 \end{answers}
 \begin{explanations}
-Sachant la voie fermée, l'attente est exponentielle de moyenne $10$ minutes. La division par $0{,}6$ s'applique à la moyenne générale : $\mathrm{E}(T\mid T>0)=\dfrac{E(T)}{\mathrm{P}(T>0)}=\dfrac{6}{0{,}6}=10$. Une information change la loi, donc la moyenne.
+Sachant la voie fermée, l'attente est exponentielle de moyenne $10$ minutes. On peut le vérifier : $T$ est nulle quand la voie est libre, donc $\mathrm{E}(T)=\mathrm{E}(T\mid T>0)\times\mathrm{P}(T>0)$, d'où $\mathrm{E}(T\mid T>0)=\dfrac{6}{0{,}6}=10$. Une information change la loi, donc la moyenne.
 \end{explanations}
 \end{question}
 }

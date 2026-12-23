@@ -85,7 +85,7 @@ export default {
           erreur: "Une loi exponentielle mesure une durée. $N$ est un nombre entier de pannes.",
         },
       ],
-      explication: "$n=500$ est grand, $p=0{,}004$ est petit et $np=2$ : l’événement est rare. La loi binomiale est proche de la loi de Poisson de paramètre $np=2$.",
+      explication: "$N$ compte les pannes parmi $500$ balises indépendantes : il suit la loi binomiale de paramètres $n=500$ et $p=0{,}004$. $n$ est grand, $p$ est petit et $np=500\\times 0{,}004=2$ : la panne est un événement rare. La loi binomiale est alors proche de la loi de Poisson de même espérance, donc de paramètre $np=2$.",
     }),
     nombre({
       id: "materiel-aucune",
@@ -112,7 +112,7 @@ export default {
         },
       ],
       indice: "Pour une loi de Poisson de paramètre $\\lambda$, $\\mathrm{P}(N=k)=e^{-\\lambda}\\,\\dfrac{\\lambda^k}{k!}$. Prenez $k=0$.",
-      explication: "$\\mathrm{P}(N=0)\\approx e^{-2}\\approx 0{,}135$. La valeur exacte, $0{,}996^{500}\\approx 0{,}135$, est la même au millième près.",
+      explication: "Pour une loi de Poisson de paramètre $2$, $\\mathrm{P}(N=k)=e^{-2}\\,\\dfrac{2^k}{k!}$. Avec $k=0$, $2^0=0!=1$, donc $\\mathrm{P}(N=0)\\approx e^{-2}\\approx 0{,}135$. Vérification : les $500$ balises, indépendantes, fonctionnent toutes avec la probabilité $0{,}996^{500}\\approx 0{,}135$. Les deux valeurs sont les mêmes au millième près.",
     }),
     choix({
       id: "materiel-nombreux",
@@ -133,7 +133,7 @@ export default {
           erreur: "Vous avez pris la variance d’une loi de Poisson. Pour une loi binomiale, la variance est $np(1-p)$.",
         },
       ],
-      explication: "$\\mathrm{E}(C)=np=45$ et $\\mathrm{V}(C)=np(1-p)=36$, donc l’écart type vaut $6$. $np$ et $n(1-p)$ sont grands : d’après le théorème de Moivre-Laplace, $C$ est proche d’une loi normale de mêmes espérance et variance.",
+      explication: "$C$ suit la loi binomiale de paramètres $n=225$ et $p=0{,}2$. Donc $\\mathrm{E}(C)=np=45$ et $\\mathrm{V}(C)=np(1-p)=45\\times 0{,}8=36$, soit un écart type de $\\sqrt{36}=6$. $np=45$ et $n(1-p)=180$ sont grands : d’après le théorème de Moivre-Laplace, $C$ est proche d’une loi normale de mêmes espérance et variance.",
     }),
     nombre({
       id: "materiel-stock",
@@ -161,7 +161,7 @@ export default {
         },
       ],
       indice: "Écrivez $\\mathrm{P}(C\\le 50)\\approx \\mathrm{P}(Z'\\le 50{,}5)$, où $Z'$ est la variable normale, puis centrez et réduisez.",
-      explication: "$\\mathrm{P}(C\\le 50)\\approx\\Phi\\left(\\dfrac{50{,}5-45}{6}\\right)\\approx\\Phi(0{,}92)\\approx 0{,}821$. La valeur exacte est $0{,}821$. Sans la correction, on trouvait $0{,}797$.",
+      explication: "Le stock suffit si $C\\le 50$. $C$ est un entier, donc $C\\le 50$ équivaut à $C\\le 50{,}5$. On prend $50{,}5$, à mi-chemin entre $50$ et $51$ : c’est la correction de continuité. On centre et on réduit : $\\mathrm{P}(C\\le 50)\\approx\\Phi\\left(\\dfrac{50{,}5-45}{6}\\right)\\approx\\Phi(0{,}92)\\approx 0{,}821$. La valeur exacte est $0{,}821$. Sans la correction, on trouvait $0{,}797$.",
     }),
     nombre({
       id: "materiel-decision",
@@ -210,7 +210,7 @@ export default {
           ? `Trop peu : le stock suffirait ${taux}.`
           : `Le stock suffirait ${taux}, mais avec des caisses en trop. La place est comptée.`;
       },
-      explication: "On cherche $k$ tel que $\\dfrac{k+0{,}5-45}{6}\\ge 1{,}645$, soit $k\\ge 54{,}37$ : il faut $55$ caisses. Les valeurs exactes le confirment : le stock suffit dans $94{,}1$ % des cas avec $54$ caisses, et dans $95{,}7$ % avec $55$.",
+      explication: "Avec $k$ caisses, le stock suffit si $C\\le k$. On veut $\\mathrm{P}(C\\le k)\\ge 0{,}95$, soit, avec la correction de continuité, $\\Phi\\left(\\dfrac{k+0{,}5-45}{6}\\right)\\ge 0{,}95$. $\\Phi$ est croissante et $\\Phi(1{,}645)=0{,}95$ : il faut $\\dfrac{k+0{,}5-45}{6}\\ge 1{,}645$, soit $k\\ge 54{,}37$. $k$ est entier : $55$ caisses. Les valeurs exactes le confirment : le stock suffit dans $94{,}1$ % des cas avec $54$ caisses, et dans $95{,}7$ % avec $55$.",
     }),
   ],
 };

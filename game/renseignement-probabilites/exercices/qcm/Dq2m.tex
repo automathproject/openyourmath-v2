@@ -26,7 +26,7 @@ Trois personnes donnent leur avis. Qui a raison ?
   \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Comparez $\mathrm{P}(X>20+t)$ sachant $X>20$ avec $\mathrm{P}(X>t)$.}}
 \end{answers}
 \begin{explanations}
-$\mathrm{P}(X>20+t\mid X>20)=\dfrac{e^{-(20+t)/10}}{e^{-20/10}}=e^{-t/10}$ : l'attente restante suit la même loi que l'attente de départ, de moyenne $10$ minutes. La loi exponentielle est sans mémoire.
+Pour une attente exponentielle de moyenne $10$, $\mathrm{P}(X>x)=e^{-x/10}$. Dépasser $20+t$, c'est aussi dépasser $20$, donc $\mathrm{P}(X>20+t\mid X>20)=\dfrac{\mathrm{P}(X>20+t)}{\mathrm{P}(X>20)}=\dfrac{e^{-(20+t)/10}}{e^{-20/10}}=e^{-t/10}$ : l'attente restante suit la même loi que l'attente de départ, de moyenne $10$ minutes. La loi exponentielle est sans mémoire.
 \end{explanations}
 \end{question}
 }

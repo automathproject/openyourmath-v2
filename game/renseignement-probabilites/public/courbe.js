@@ -27,7 +27,7 @@ const figure = (svg, legende) =>
   `<figure>${svg}<figcaption>${math(legende)}</figcaption></figure>`;
 const part = (k, n) => fr((100 * k) / n, 1) + " %";
 
-const attente = (bilan) =>
+const attente = (bilan, aire) =>
   trace({
     debut: -5,
     fin: 50,
@@ -36,6 +36,7 @@ const attente = (bilan) =>
     simulees: bilan ? [bilan.attentes] : [],
     description: `Fonction de répartition de l’attente : nulle avant 0, elle saute à 0,4 en 0 puis croît vers 1.${bilan ? " La courbe simulée la suit de près." : ""}`,
     extra: (X, ligne) =>
+      (aire ? `<polygon class="zone pleine" points="${[[0, 1], ...Array.from({ length: 51 }, (_, t) => [t, 1 - 0.6 * Math.exp(-t / 10)]), [50, 1]].map(([t, p]) => X(t).toFixed(1) + "," + Y(p).toFixed(1)).join(" ")}"/><text class="or" x="${X(3)}" y="${Y(0.87)}">aire = 6</text>` : "") +
       ligne([[-5, 0], [0, 0]], "theorie") +
       `<path class="saut" d="M${X(0)} ${Y(0)}V${Y(0.4)}"/><circle class="ouvert" cx="${X(0)}" cy="${Y(0)}" r="4"/><circle class="plein" cx="${X(0)}" cy="${Y(0.4)}" r="4"/>` +
       (bilan
@@ -53,6 +54,72 @@ const alertes = (bilan) =>
     simulees: bilan ? [bilan.premieres, bilan.dernieres] : [],
     description: `Fonctions de répartition de la première alerte et de l’instant où les deux balises ont émis. La première est toujours au-dessus de la seconde.${bilan ? " Les courbes simulées les suivent de près." : ""}`,
   });
+// Lecture sur la courbe : les quatre fonctions de répartition, sans légende. Le curseur
+// montre où passe chaque courbe, sans écrire les probabilités : c’est au joueur de lire.
+const FIN = 50, lois = [
+  (t) => 1 - Math.exp(-t / 6),
+  (t) => 1 - Math.exp(-t / 10),
+  (t) => 1 - Math.exp(-t / 15),
+  (t) => (1 - Math.exp(-t / 10)) * (1 - Math.exp(-t / 15)),
+];
+const dixiemes = [0.1, 0.3, 0.5, 0.7, 0.9];
+const quatre = ({ solution } = {}) =>
+  trace({
+    fin: FIN,
+    niveaux: [0, 0.2, 0.4, 0.6, 0.8, 1],
+    courbes: lois.map((f, k) => ({ f, classe: solution && k === 3 ? "premiere" : "" })),
+    description: solution
+      ? "Les quatre fonctions de répartition. Celle de V est la plus basse ; elle atteint 0,9 vers 38 minutes."
+      : "Quatre fonctions de répartition croissantes, sans légende, de 0 à 50 minutes.",
+    extra: (X) =>
+      dixiemes.map((p) => `<path class="grille" d="M${X(0)} ${Y(p)}H${X(FIN)}"/>`).join("") +
+      (solution
+        ? `<path class="seuil" d="M${X(0)} ${Y(0.9)}H${X(38)}V${Y(0)}"/>`
+        : `<g class="curseur"><path class="seuil"/>${lois.map(() => `<circle class="lu" r="5"/>`).join("")}</g>`),
+  });
+// Étapes qui se lisent sur une figure : le curseur et le champ se suivent.
+export const lectures = {
+  "max-lecture": {
+    html: () => `<div class="lecture">${quatre()}<input type="range" min="0" max="${FIN}" step="0.5" value="0" aria-label="Durée en minutes, curseur du graphique"></div>`,
+    brancher(racine, champ) {
+      const svg = racine.querySelector("svg"), curseur = racine.querySelector("[type=range]");
+      const X = (t) => g + (t / FIN) * (L - g - d);
+      const placer = () => {
+        const t = Number(champ.value.replace(",", "."));
+        const visible = champ.value.trim() !== "" && t >= 0 && t <= FIN;
+        svg.querySelector(".curseur").toggleAttribute("hidden", !visible);
+        if (!visible) return;
+        curseur.value = t;
+        const hauteurs = lois.map((f) => f(t));
+        curseur.setAttribute("aria-valuetext", `${fr(t, 1)} minutes ; hauteurs des quatre courbes : ${hauteurs.map((p) => fr(p, 2)).join(" ; ")}`);
+        svg.querySelector(".curseur path").setAttribute("d", `M${X(t)} ${Y(0)}V${Y(1)}`);
+        svg.querySelectorAll(".lu").forEach((c, k) => {
+          c.setAttribute("cx", X(t));
+          c.setAttribute("cy", Y(hauteurs[k]));
+        });
+      };
+      const choisir = (t) => {
+        champ.value = String(Math.round(2 * Math.min(FIN, Math.max(0, t))) / 2).replace(".", ",");
+        champ.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      curseur.oninput = (ev) => {
+        ev.stopPropagation();
+        choisir(Number(curseur.value));
+      };
+      const viser = (ev) => {
+        const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+        choisir(((p.x - g) / (L - g - d)) * FIN);
+      };
+      svg.onpointerdown = (ev) => {
+        svg.setPointerCapture(ev.pointerId);
+        viser(ev);
+      };
+      svg.onpointermove = (ev) => svg.hasPointerCapture(ev.pointerId) && viser(ev);
+      champ.addEventListener("input", placer);
+      placer();
+    },
+  },
+};
 const deux = "En jaune, la première alerte. En clair, l’instant où les deux balises ont émis.";
 
 // Zones de la mission 4 : un carré de 240 de côté représente [-1, 1] × [-1, 1].
@@ -293,7 +360,9 @@ export const figures = {
     figure(temoin(), "Zones où chaque fonction est positive. Au point (0,8 ; 0,8), la densité du couple vaut 0 et le produit des marginales 0,292."),
   "pont-trajectoire": () =>
     figure(balayages(), "Un balayage par ligne, le trait vertical est le pont. L’écho le recouvre (en jaune) une fois par ligne : de plus en plus rarement, mais toujours."),
-  "max-repartition": () => figure(alertes(), deux + " Durées en minutes."),
+  moyenne: () => figure(attente(undefined, true), "L’aire colorée, entre $F$ et la hauteur $1$, vaut $\\mathrm{E}(T)=6$ minutes. Elle se prolonge au-delà de $50$ minutes."),
+  "max-lecture": () =>
+    figure(quatre({ solution: true }), "De gauche à droite : $U$, $T_A$, $T_B$, puis $V$ en jaune, qui atteint $0{,}9$ vers $38$ minutes."),
 };
 // Figure du bilan d’une mission.
 export const bilans = {

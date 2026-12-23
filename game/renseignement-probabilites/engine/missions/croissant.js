@@ -122,7 +122,7 @@ export default {
           erreur: "C’est la variance de la proportion $M_n$. On demande celle d’un seul $X_k$.",
         },
       ],
-      explication: "$X_1$ vaut $0$ ou $1$, donc $X_1^2=X_1$. Alors $\\mathrm{V}(X_1)=\\mathrm{E}(X_1^2)-\\mathrm{E}(X_1)^2=p-p^2=p(1-p)$. Par indépendance, $\\mathrm{V}(M_n)=\\dfrac{p(1-p)}{n}$.",
+      explication: "$X_1$ vaut $1$ avec la probabilité $p$, et $0$ sinon : $\\mathrm{E}(X_1)=p$. Comme $0^2=0$ et $1^2=1$, on a $X_1^2=X_1$, donc $\\mathrm{E}(X_1^2)=p$ aussi. Alors $\\mathrm{V}(X_1)=\\mathrm{E}(X_1^2)-\\mathrm{E}(X_1)^2=p-p^2=p(1-p)$. Les points sont indépendants, donc $\\mathrm{V}(M_n)=\\dfrac{p(1-p)}{n}$.",
     }),
     choix({
       id: "croissant-borne",
@@ -144,7 +144,7 @@ export default {
           erreur: "Il faudrait connaître $p$ pour calculer $p(1-p)$, pas pour le majorer. La zone est dans le rectangle : que peut-on dire de $p$ ?",
         },
       ],
-      explication: "Le rectangle couvre $0{,}5\\times 0{,}2=0{,}1$ du terrain, donc $p\\le 0{,}1$. La fonction $p\\mapsto p(1-p)$ est croissante sur $\\left[0,\\frac12\\right]$, donc $p(1-p)\\le 0{,}1\\times 0{,}9=0{,}09$.",
+      explication: "Le point est uniforme sur un terrain de $1$ km² : $p$ est l’aire de la zone, en km². La zone tient dans le rectangle, d’aire $0{,}5\\times 0{,}2=0{,}1$, donc $p\\le 0{,}1$. La fonction $p\\mapsto p(1-p)$ a pour dérivée $1-2p$ : elle est croissante sur $\\left[0,\\frac12\\right]$. Donc $p(1-p)\\le 0{,}1\\times 0{,}9=0{,}09$.",
     }),
     nombre({
       id: "croissant-tirages",
@@ -204,7 +204,7 @@ export default {
           : "La garantie est obtenue, mais avec des tirages en trop. Cherchez le plus petit nombre qui suffit.";
       },
       solution: "18 000 tirages",
-      explication: "$\\mathrm{P}(|M_n-p|\\ge 0{,}01)\\le\\dfrac{p(1-p)}{n\\times 0{,}01^2}\\le\\dfrac{0{,}09}{0{,}0001\\,n}=\\dfrac{900}{n}$. Il suffit que $\\dfrac{900}{n}\\le 0{,}05$, soit $n\\ge 18\\,000$. Le théorème central limite en demanderait environ $3\\,500$, sans garantie. Quand chaque mesure coûtait, l’écart comptait ; ici, l’ordinateur tire $18\\,000$ points en un instant.",
+      explication: "$M_n$ a pour espérance $p$ et pour variance $\\dfrac{p(1-p)}{n}$. Tchebychev donne $\\mathrm{P}(|M_n-p|\\ge 0{,}01)\\le\\dfrac{p(1-p)}{n\\times 0{,}01^2}\\le\\dfrac{0{,}09}{0{,}0001\\,n}=\\dfrac{900}{n}$. La garantie est acquise si $\\dfrac{900}{n}\\le 0{,}05$, soit $n\\ge 18\\,000$. Le théorème central limite demanderait $\\dfrac{1{,}96^2\\times 0{,}09}{0{,}01^2}\\approx 3\\,500$ tirages, sans garantie. Quand chaque mesure coûtait, l’écart comptait ; ici, l’ordinateur tire $18\\,000$ points en un instant.",
     }),
     // Seule la graine est enregistrée : le comptage est refait à l’affichage.
     { ...lecture, tirer: (r) => ({ ...lecture.tirer(r), tir: Math.floor(1e9 * r()) }) },
@@ -227,7 +227,7 @@ export default {
           erreur: "$M_n$ converge vers $p$ quand $n$ tend vers l’infini. À $n$ fixé, il reste une erreur, et sa taille dépend de $n$.",
         },
       ],
-      explication: "L’écart toléré est au carré dans $\\dfrac{p(1-p)}{n\\,\\varepsilon^2}$. Le diviser par $10$ impose de multiplier $n$ par $100$, soit $1\\,800\\,000$ tirages. C’est la lenteur de la méthode de Monte Carlo : une décimale de plus coûte cent fois plus de tirages.",
+      explication: "Tchebychev borne le risque par $\\dfrac{p(1-p)}{n\\,\\varepsilon^2}$. Pour garder la même borne, $n\\,\\varepsilon^2$ doit rester le même. Diviser $\\varepsilon$ par $10$ divise $\\varepsilon^2$ par $100$ : il faut multiplier $n$ par $100$, soit $1\\,800\\,000$ tirages. C’est la lenteur de la méthode de Monte Carlo : une décimale de plus coûte cent fois plus de tirages.",
     }),
   ],
 };

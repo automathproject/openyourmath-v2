@@ -24,5 +24,7 @@
 \[\int_0^A x f(x)\,dx=\int_0^A\frac{2x}{\pi(1+x^2)}\,dx=\frac{1}{\pi}\ln(1+A^2),\]
 qui tend vers $+\infty$ quand $A$ tend vers $+\infty$. Comme $X$ est positive, $\mathrm{E}(X)=+\infty$.}
 \question{Quelle longueur de route, à partir de $O$, faut-il surveiller pour voir $90\,\%$ des éclairs ?}
-\reponse{On cherche $x$ tel que $\dfrac{2}{\pi}\arctan x=0{,}9$, soit $x=\tan(0{,}45\,\pi)\approx 6{,}31$. Il faut surveiller environ $6{,}3$ km.}
+\reponse{Si l'on surveille la route de $O$ jusqu'à la distance $x>0$, on voit l'éclair exactement quand $X\leq x$. La probabilité de le voir est donc $\mathrm{P}(X\leq x)=F(x)$, et on cherche $x$ tel que $F(x)=0{,}9$. D'après la première question,
+\[\frac{2}{\pi}\arctan x=0{,}9\iff\arctan x=0{,}45\,\pi\iff x=\tan(0{,}45\,\pi)\approx 6{,}31.\]
+La deuxième équivalence est valable car $0{,}45\,\pi\in\left]0,\frac{\pi}{2}\right[$. Il faut surveiller environ $6{,}3$ km.}
 }

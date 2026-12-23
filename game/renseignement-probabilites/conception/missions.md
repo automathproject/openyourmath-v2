@@ -60,8 +60,8 @@ Le bloc est terminé et codé. Il part de la loi exponentielle, vue comme le tem
 | 2. Minimum, hypothèse | Indépendance | Même loi · événements incompatibles · absence de mémoire |
 | 3. Minimum, expression | $1-e^{-t/6}$ | $1-e^{-t/25}$ : moyennes additionnées · $e^{-t/6}$ : complémentaire oublié · produit des fonctions de répartition : loi du maximum |
 | 4. Maximum, quantité | $\mathrm{P}(V\le t)$, par une intersection | $\mathrm{P}(V>t)$ par une intersection : méthode du minimum · réunion · loi de $T_A+T_B$, l’erreur du sergent |
-| 5. Maximum, hypothèse | Une batterie commune rend le produit injustifié | Moyennes différentes · A souvent première · longue attente de B |
-| 6. Maximum, expression | $(1-e^{-t/10})(1-e^{-t/15})$ | $1-e^{-t/6}$ : loi du minimum · somme, de limite 2 · complémentaire |
+| 5. Maximum, expression | $(1-e^{-t/10})(1-e^{-t/15})$ | $1-e^{-t/6}$ : loi du minimum · somme, de limite 2 · complémentaire |
+| 6. Lecture sur le graphe | 38 minutes, à une minute près : $F_V(t)=0{,}9$ sur la plus basse de quatre courbes sans légende | 34,5 : courbe de B, 90 % pour chacune · 23 : courbe de A · 13,8 : courbe de $U$ · 25 : moyennes additionnées · 19 : moyenne de $V$ |
 | 7. Densité du maximum | $\frac{1}{10}e^{-t/10}(1-e^{-t/15})+\frac{1}{15}e^{-t/15}(1-e^{-t/10})$ | Produit des dérivées (intégrale 0,04) · somme des densités (2) · intégration au lieu de la dérivation · dérivée intérieure oubliée (13) · densité du minimum (1, donc le contrôle seul ne suffit pas) |
 | 8. Identification | $\mathrm{P}(T_A<T_B)=0{,}6$ | 0,5 : équiprobabilité · 0,4 : moyennes comparées au lieu des taux |
 
@@ -85,8 +85,10 @@ $$
 | 1. $\mathrm{P}(T = 0)$ | 0,4, le saut de $F$ en 0 | 0 : « une probabilité ponctuelle est toujours nulle » |
 | 2. Expression de $F$ pour $t \ge 0$ | $1 - 0{,}6\,e^{-t/10}$ | $1 - e^{-t/10}$ : probabilité conditionnelle sachant la voie fermée · $0{,}6\,(1 - e^{-t/10})$ : le saut manque et la limite vaut 0,6 |
 | 3. Nature de la loi | Ni discrète ni absolument continue | À densité $0{,}06\,e^{-t/10}$ : son intégrale vaut 0,6 et non 1 |
-| 4. Attente moyenne | 6 minutes | 10 : espérance conditionnelle sachant la voie fermée · 4 : poids inversés |
-| 5. Décision : marge suffisante dans 95 % des cas | $10\ln 12 \approx 24{,}85$, soit 24,9 minutes par excès (24,8 accepté) | $10\ln 20 \approx 30{,}0$ : calcul conditionnel sachant la voie fermée |
+| 4. $\int_0^{+\infty}\mathbf{1}_{\{T>t\}}\,dt$, une issue $\omega$ fixée | $T(\omega)$ | 1 : hauteur prise pour l’aire · $\mathrm{P}(T>t)$ : espérance et intégrale confondues · $+\infty$ |
+| 5. Formule de l’espérance, par Fubini-Tonelli | $\int_0^{+\infty}(1-F(t))\,dt$ | $\int F$ : complémentaire oublié · $1-\int F$ : complémentaire hors de l’intégrale · $\int t\,(1-F)$ : facteur de la formule à densité (60) |
+| 6. Attente moyenne, avec cette formule | 6 minutes | 10 : espérance conditionnelle sachant la voie fermée · 4 : poids inversés |
+| 7. Décision : marge suffisante dans 95 % des cas | $10\ln 12 \approx 24{,}85$, soit 24,9 minutes par excès (24,8 accepté) | $10\ln 20 \approx 30{,}0$ : calcul conditionnel sachant la voie fermée |
 
 **Contrôle automatique.** $F$ est croissante, nulle avant 0, vaut 0,4 en 0 et tend vers 1.
 
@@ -105,7 +107,7 @@ Un émetteur tournant est placé à 1 km d’une route rectiligne. Une colline a
 | 1. Fonction de répartition | 10 | $\frac2\pi\arctan x$ | $\frac12+\frac1\pi\arctan x$ : Cauchy récitée · $\frac1\pi\arctan x$ : longueur de l’intervalle · $\frac2\pi\tan x$ : inverse oubliée |
 | 2. Densité | 10 | $\frac{2}{\pi(1+x^2)}$ | $\frac2\pi$ : l’erreur du sergent, intégrale infinie · $\frac2\pi(1+x^2)$ : dérivée de la tangente · $\frac{1}{\pi(1+x^2)}$ : Cauchy, intégrale $\frac12$ |
 | 3. $\mathrm{P}(X\le 1)$ | 10 | 0,5 | 0,25 : ouest compté · 0,637 : densité constante · 0,318 : densité prise pour une probabilité · 0,785 : angle · 1 |
-| 4. Espérance de $X$ | 10 | $+\infty$ | 1 km : $\tan(\mathrm{E}(\Theta))$ · 1 km : médiane · 0 par symétrie · finie, car la densité tend vers 0 |
+| 4. Espérance de $X$ | 10 | $+\infty$ | 1 km : $\tan(\mathrm{E}(\Theta))$ · 1 km : médiane · $+\infty$ car $X$ n’est pas bornée : bonne valeur, mauvaise raison · finie : intégrale crue convergente |
 | 5. Décision : longueur à surveiller pour voir 90 % des éclairs | 20 | $\tan(0{,}45\pi)\approx 6{,}3$ km | 3,08 : Cauchy · 1,8 : impacts réguliers · 1,41 : angle · 1,26 : facteur $\frac2\pi$ oublié · 0,9 : proportion · 0,025 : calculatrice en degrés |
 
 **Contrôle automatique.** L’intégrale de la densité redonne la fonction de répartition ; au bilan, un histogramme simulé est comparé à la densité.
@@ -134,7 +136,7 @@ Deux capteurs donnent chacun une coordonnée de la cible. La mission oppose une 
 | 3. Demi-disque, densité du couple | $\frac2\pi$ | $\frac1\pi$ : disque entier · $\frac\pi2$ : aire · $\frac14$ : carré · $\frac12$ : moitié du carré |
 | 4. Demi-disque, marginale de $Y$ | $\frac4\pi\sqrt{1-y^2}$ | 1 : supposée uniforme · $\frac2\pi\sqrt{1-y^2}$ : moitié ouest oubliée (intégrale $\frac12$) · $2\sqrt{1-y^2}$ : densité oubliée ($\frac\pi2$) · $\frac2\pi$ : pas d’intégration |
 | 5. Demi-disque, covariance | Nulle, par symétrie ouest-est | Nulle, car indépendantes : bonne valeur, mauvaise raison · positive, car $\mathrm{E}(Y)>0$ · négative |
-| 6. Demi-disque, question clé | Non : en $(0{,}8\,;0{,}8)$, produit 0,292 et densité nulle | Oui, covariance nulle : l’erreur du sergent · oui, car uniforme · non, car lois différentes : bonne conclusion, mauvaise raison |
+| 6. Demi-disque, question clé | Non : le produit est positif là où la densité du couple est nulle (exemple en correction : $(0{,}8\,;0{,}8)$, 0,292) | Oui, covariance nulle : l’erreur du sergent · oui, car uniforme · non, car lois différentes : bonne conclusion, mauvaise raison |
 | 7. Décision : on mesure $X=0{,}8$, jusqu’où chercher $Y$ ? | 0,6 km | 1 : information ignorée · 0,2 : contrainte linéaire · 0,36 : racine oubliée |
 
 **Contrôle automatique.** Un point hors du support, et un point proche d’un coin nord du carré où le produit des marginales est positif alors que la densité du couple est nulle.

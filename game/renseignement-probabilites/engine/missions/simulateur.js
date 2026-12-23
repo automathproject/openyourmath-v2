@@ -94,7 +94,7 @@ export default {
           erreur: "Vous avez calculé $F(U)$. Toutes vos attentes durent entre $0{,}40$ et $0{,}46$ minute. Il faut chercher $t$ à partir de $U$.",
         },
       ],
-      explication: "$F$ saute de $0$ à $0{,}4$ en $t=0$ : tous les $U\\le 0{,}4$ donnent une attente nulle. Pour $U>0{,}4$, on résout $1-0{,}6\\,e^{-t/10}=U$, d’où $t=-10\\ln\\dfrac{1-U}{0{,}6}$.",
+      explication: "On cherche une formule $G(U)$ telle que $\\mathrm{P}(G(U)\\le t)=F(t)$. $U$ est uniforme, donc $\\mathrm{P}(U\\le F(t))=F(t)$ : il suffit que $G(U)\\le t$ équivaille à $U\\le F(t)$. $F$ saute de $0$ à $0{,}4$ en $t=0$ : tous les $U\\le 0{,}4$ donnent une attente nulle. Pour $U>0{,}4$, on résout $F(t)=U$ : $e^{-t/10}=\\dfrac{1-U}{0{,}6}$, d’où $t=-10\\ln\\dfrac{1-U}{0{,}6}$.",
     }),
     choix({
       id: "simulateur-impact",
@@ -119,7 +119,7 @@ export default {
           erreur: "Vous simulez l’angle du faisceau, pas l’endroit où il touche la route.",
         },
       ],
-      explication: "$\\dfrac{\\pi U}{2}$ est uniforme sur $\\left]0,\\frac{\\pi}{2}\\right[$, comme l’angle, et $X$ est sa tangente. L’inversion donne la même formule : $\\dfrac{2}{\\pi}\\arctan x=U$ équivaut à $x=\\tan\\left(\\dfrac{\\pi U}{2}\\right)$.",
+      explication: "$\\dfrac{\\pi U}{2}$ est uniforme sur $\\left]0,\\frac{\\pi}{2}\\right[$, comme l’angle $\\Theta$. Sa tangente a donc la même loi que $X=\\tan\\Theta$. La méthode de l’étape précédente donne la même formule : ici $F(x)=\\dfrac{2}{\\pi}\\arctan x$, et $F(x)=U$ équivaut à $x=\\tan\\left(\\dfrac{\\pi U}{2}\\right)$.",
     }),
     nombre({
       id: "simulateur-proche",
@@ -147,7 +147,7 @@ export default {
         },
       ],
       indice: "La cible est uniforme : la probabilité d’une zone est son aire, divisée par celle du demi-disque.",
-      explication: "Les deux demi-disques ont pour aires $\\dfrac{\\pi}{2}\\times 0{,}5^2$ et $\\dfrac{\\pi}{2}$. Leur rapport est $0{,}5^2=0{,}25$. Plus généralement, $\\mathrm{P}(R\\le r)=r^2$ pour $0\\le r\\le 1$.",
+      explication: "La cible est uniforme : la probabilité d’une zone est son aire, divisée par l’aire totale. À moins de $500$ m du centre, la zone est un demi-disque de rayon $0{,}5$, d’aire $\\dfrac{\\pi}{2}\\times 0{,}5^2$. L’aire totale est $\\dfrac{\\pi}{2}$. Leur rapport est $0{,}5^2=0{,}25$. Plus généralement, $\\mathrm{P}(R\\le r)=r^2$ pour $0\\le r\\le 1$.",
     }),
     choix({
       id: "simulateur-rayon",
@@ -173,7 +173,7 @@ export default {
           erreur: "$2r$ est la densité de $R$, pas une formule de tirage. La moitié des cibles sortirait du demi-disque.",
         },
       ],
-      explication: "$\\mathrm{P}(R\\le r)=r^2$ : on résout $r^2=U$, d’où $r=\\sqrt U$. La racine éloigne les points du centre, car une couronne lointaine a plus de surface qu’une couronne proche.",
+      explication: "Le rapport d’aires de l’étape précédente donne $\\mathrm{P}(R\\le r)=r^2$ pour $0\\le r\\le 1$. On cherche une formule qui a cette fonction de répartition. Or $\\mathrm{P}(\\sqrt U\\le r)=\\mathrm{P}(U\\le r^2)=r^2$, car $U$ est uniforme : $\\sqrt U$ a la même loi que $R$. La racine éloigne les points du centre, car une couronne lointaine a plus de surface qu’une couronne proche.",
     }),
     choix({
       id: "simulateur-couple",
@@ -199,7 +199,7 @@ export default {
           erreur: "Le rayon reste entre $0$ et $1$, et l’angle entre $0$ et $\\pi$. Aucun point ne sort.",
         },
       ],
-      explication: "L’angle détermine le rayon : $R=\\sqrt{\\text{angle}/\\pi}$. Les points dessinent une courbe, sans surface. Rayon et angle doivent être indépendants : il faut deux tirages pour la cible, donc quatre par nuit simulée avec l’attente et l’impact.",
+      explication: "L’angle vaut $\\pi U$, donc $U$ est l’angle divisé par $\\pi$, et $R=\\sqrt U$ s’en déduit : à chaque angle correspond un seul rayon. Les points sont tous sur une courbe, d’aire nulle, alors qu’un point uniforme n’y tombe qu’avec la probabilité $0$. Le rayon et l’angle ont pourtant chacun la bonne loi : c’est leur indépendance qui manque. Il faut deux tirages pour la cible, donc quatre par nuit simulée avec l’attente et l’impact.",
     }),
   ],
 };

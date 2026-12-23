@@ -13,14 +13,14 @@
 \contenu{
 \texte{Un télémètre mesure la distance $d$ d'un pont, en mètres. La mesure numéro $i$ vaut $X_i=d+B_i$, où les bruits $B_i$ sont indépendants, de même loi, d'espérance $0$ et d'écart type $\sigma=2$. On note $M_n=\dfrac{X_1+\dots+X_n}{n}$.}
 \question{Calculer l'espérance de $M_n$.}
-\reponse{Par linéarité, $\mathrm{E}(M_n)=\dfrac{1}{n}\left(\mathrm{E}(X_1)+\dots+\mathrm{E}(X_n)\right)=d$.}
+\reponse{Pour tout $i$, $\mathrm{E}(X_i)=d+\mathrm{E}(B_i)=d$. Par linéarité, $\mathrm{E}(M_n)=\dfrac{1}{n}\left(\mathrm{E}(X_1)+\dots+\mathrm{E}(X_n)\right)=d$.}
 \question{Calculer la variance de $M_n$.}
-\reponse{Les bruits sont indépendants, donc $\mathrm{V}(X_1+\dots+X_n)=n\sigma^2$ et $\mathrm{V}(M_n)=\dfrac{n\sigma^2}{n^2}=\dfrac{\sigma^2}{n}=\dfrac{4}{n}$.}
+\reponse{Comme $d$ est une constante, $\mathrm{V}(X_i)=\mathrm{V}(B_i)=\sigma^2$. Les bruits sont indépendants, donc $\mathrm{V}(X_1+\dots+X_n)=n\sigma^2$ et $\mathrm{V}(M_n)=\dfrac{n\sigma^2}{n^2}=\dfrac{\sigma^2}{n}=\dfrac{4}{n}$.}
 \question{Donner une hypothèse sur les bruits qui garantit que $M_n$ suit une loi normale pour tout $n\geq 1$.}
 \reponse{Il suffit que les bruits soient indépendants et de loi normale : une somme de variables normales indépendantes est normale. Des bruits normaux seulement décorrélés ne suffisent pas, car leur somme peut ne pas être normale.}
 \question{La loi du bruit n'est pas connue. À l'aide de l'inégalité de Bienaymé-Tchebychev, déterminer le plus petit entier $n$ pour lequel on peut garantir $\mathrm{P}(|M_n-d|\geq 0{,}5)\leq 0{,}05$.}
-\reponse{L'inégalité donne
-\[\mathrm{P}(|M_n-d|\geq 0{,}5)\leq\frac{V(M_n)}{0{,}5^2}=\frac{4}{0{,}25\,n}=\frac{16}{n}.\]
+\reponse{On applique l'inégalité à $M_n$, d'espérance $d$ et de variance $\dfrac{4}{n}$ :
+\[\mathrm{P}(|M_n-d|\geq 0{,}5)\leq\frac{\mathrm{V}(M_n)}{0{,}5^2}=\frac{4}{0{,}25\,n}=\frac{16}{n}.\]
 La garantie est obtenue si $\dfrac{16}{n}\leq 0{,}05$, c'est-à-dire si $n\geq 320$. Il faut donc $320$ mesures.}
 \question{Un écho balaie l'écran, ramené à l'intervalle $[0,1[$. Au balayage numéro $k\geq 1$, l'écran est découpé en $k$ intervalles $\left[\frac{j}{k},\frac{j+1}{k}\right[$, que l'écho visite successivement, un par tour. Le pont occupe une position $U$ de loi uniforme sur $[0,1[$. On pose $E_n=1$ si l'écho recouvre $U$ au tour $n$, et $E_n=0$ sinon. Montrer que $(E_n)$ converge en probabilité vers $0$.}
 \reponse{Si le tour $n$ appartient au balayage $k$, alors $\mathrm{P}(E_n=1)=\dfrac{1}{k}$. Quand $n$ tend vers $+\infty$, le numéro $k$ du balayage tend aussi vers $+\infty$. Pour tout $\varepsilon\in]0,1[$, on a donc $\mathrm{P}(|E_n|>\varepsilon)=\mathrm{P}(E_n=1)\to 0$. Pour $\varepsilon\geq 1$, cette probabilité est nulle.}

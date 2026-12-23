@@ -15,7 +15,7 @@
 \question{Quelle hypothèse de la loi des grands nombres n'est pas vérifiée par la suite $(X_n)$ ?}
 \reponse{Les variables sont indépendantes et de même loi, mais $\mathrm{E}(X)=+\infty$, car $x f(x)$ est équivalent à $\dfrac{2}{\pi x}$ en $+\infty$, dont l'intégrale diverge. L'hypothèse d'espérance finie n'est donc pas vérifiée.}
 \question{Soit $A>0$. Calculer $\mathrm{E}(\min(X,A))$, puis sa valeur approchée pour $A=10$.}
-\reponse{On sépare les cas $X\leq A$ et $X>A$ :
+\reponse{On intègre $\min(x,A)f(x)$ en séparant les cas $x\leq A$ et $x>A$. Une primitive de $\dfrac{2x}{1+x^2}$ est $\ln(1+x^2)$, donc
 \[\mathrm{E}(\min(X,A))=\int_0^A\frac{2x}{\pi(1+x^2)}\,dx+A\,\mathrm{P}(X>A)=\frac{\ln(1+A^2)}{\pi}+A\left(1-\frac{2}{\pi}\arctan A\right).\]
 Pour $A=10$, on obtient environ $1{,}47+0{,}63=2{,}10$ km.}
 \question{En déduire que $\overline{X}_n$ tend presque sûrement vers $+\infty$.}

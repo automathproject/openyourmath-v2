@@ -1,6 +1,6 @@
 // Mission 1, les balises : minimum, maximum et identification.
 // Référence mathématique : exercice Tj5w.
-import { probability, random } from "../../../commun/engine/index.js";
+import { number, probability, random } from "../../../commun/engine/index.js";
 import { choix, nombre } from "../etapes.js";
 
 export const parametres = { moyenneA: 10, moyenneB: 15 };
@@ -9,6 +9,13 @@ export const moyenneMin = 1 / (1 / moyenneA + 1 / moyenneB);
 export const premier = (t) => 1 - Math.exp(-t / moyenneMin);
 export const dernier = (t) =>
   (1 - Math.exp(-t / moyenneA)) * (1 - Math.exp(-t / moyenneB));
+
+// Durée au bout de laquelle les deux balises ont émis neuf fois sur dix, par dichotomie.
+export const delai = (() => {
+  let a = 0, b = 100;
+  while (b - a > 1e-9) dernier((a + b) / 2) < 0.9 ? (a = (a + b) / 2) : (b = (a + b) / 2);
+  return a;
+})();
 
 // Nuits simulées par inversion, montrées après la dernière étape.
 export function simuler(graine, n = 400) {
@@ -58,6 +65,10 @@ export default {
     "max-quantite": {
       qui: "Le sergent",
       texte: "Pour avoir les deux balises, on additionne les attentes.",
+    },
+    "max-lecture": {
+      qui: "La colonelle",
+      texte: "Donnez-moi une durée. Je veux les deux signaux, avec neuf chances sur dix.",
     },
     identification: {
       qui: "Le sergent",
@@ -158,27 +169,6 @@ export default {
       explication: "Les deux balises ont émis avant $t$ exactement quand chacune a émis avant $t$. Pour le maximum, c’est donc $\\{V\\le t\\}$ qui est une intersection.",
     }),
     choix({
-      id: "max-hypothese",
-      points: 10,
-      question: "On écrit ensuite $\\mathrm{P}(V\\le t)=\\mathrm{P}(T_A\\le t)\\times \\mathrm{P}(T_B\\le t)$. Quelle découverte rendrait ce calcul injustifié ?",
-      propositions: [
-        { texte: "Les deux balises partagent une batterie : si elle faiblit, elles émettent toutes les deux plus tard." },
-        {
-          texte: "Les deux balises n’ont pas la même attente moyenne.",
-          erreur: "C’est déjà le cas ici, avec $10$ et $15$ minutes. Le produit n’exige pas que les lois soient identiques.",
-        },
-        {
-          texte: "La balise A émet le plus souvent avant la balise B.",
-          erreur: "A est plus rapide en moyenne, mais l’instant où elle émet ne renseigne pas pour autant sur l’attente de B.",
-        },
-        {
-          texte: "La balise B n’a toujours pas émis après $30$ minutes.",
-          erreur: "Une longue attente est possible avec une loi exponentielle. Elle ne crée aucun lien entre les deux balises.",
-        },
-      ],
-      explication: "Une batterie commune lie les deux attentes : une balise en retard annonce que l’autre le sera aussi. L’indépendance tombe, et le produit avec elle.",
-    }),
-    choix({
       id: "max-repartition",
       points: 10,
       question: "Quelle est la fonction de répartition de $V$, pour $t\\ge 0$ ?",
@@ -197,7 +187,41 @@ export default {
           erreur: "Votre formule vaut $1$ en $t=0$, puis décroît : c’est $\\mathrm{P}(V>t)$. Le passage au complémentaire était utile pour le minimum, pas ici.",
         },
       ],
-      explication: "$F_V(t)=\\mathrm{P}(T_A\\le t)\\,\\mathrm{P}(T_B\\le t)=(1-e^{-t/10})(1-e^{-t/15})$. On vérifie que $F_V(0)=0$ et que $F_V$ tend vers $1$. Ce n’est pas une loi exponentielle.",
+      explication: "$F_V(t)=\\mathrm{P}(T_A\\le t)\\,\\mathrm{P}(T_B\\le t)=(1-e^{-t/10})(1-e^{-t/15})$. On vérifie que $F_V(0)=0$ et que $F_V$ tend vers $1$. Ce produit suppose toujours l’indépendance : si les balises partageaient une batterie, il serait faux.",
+    }),
+    nombre({
+      id: "max-lecture",
+      points: 10,
+      contexte: "Voici les fonctions de répartition de $T_A$, $T_B$, $U$ et $V$, sans légende. Reconnaissez celle de $V$, puis lisez-la.",
+      question: "Au bout de combien de minutes les deux balises auront-elles émis avec une probabilité de $0{,}9$ ?",
+      unite: "minutes",
+      champ: { ...number(1), valid: (x) => Number.isFinite(x) && x >= 0 },
+      attendu: delai,
+      pieges: [
+        {
+          valeur: -moyenneB * Math.log(0.1),
+          erreur: "Vous avez lu la courbe de la balise B. À cet instant, chaque balise a au moins $90$ % de chances d’avoir émis, mais il faut les deux : le produit ne donne que $87$ %.",
+        },
+        {
+          valeur: -moyenneA * Math.log(0.1),
+          erreur: "Vous avez lu la courbe de la balise A seule. La balise B, plus lente, est encore souvent muette : les deux n’ont émis que dans $71$ % des cas.",
+        },
+        {
+          valeur: -moyenneMin * Math.log(0.1),
+          erreur: "Vous avez lu la courbe de $U$, la première alerte. La colonelle attend les deux signaux, pas un seul.",
+        },
+        {
+          valeur: moyenneA + moyenneB,
+          erreur: "Vous avez additionné les attentes moyennes, comme le sergent. Les balises attendent en même temps, et une moyenne ne garantit pas $90$ %.",
+        },
+        {
+          valeur: moyenneA + moyenneB - moyenneMin,
+          erreur: "C’est l’attente moyenne des deux signaux. Elle ne suffit que dans $61$ % des cas : lisez la courbe à la hauteur $0{,}9$.",
+        },
+      ],
+      autre: (x) =>
+        `Au bout de $${x.toLocaleString("fr-FR", { maximumFractionDigits: 1, useGrouping: false }).replace(",", "{,}")}$ minutes, les deux balises ont émis dans environ $${Math.round(100 * dernier(x))}$ % des cas. Attendre les deux est toujours plus long qu’attendre l’une d’elles : quelle courbe est donc la plus basse ?`,
+      explication: "La courbe de $V$ est la plus basse, car attendre les deux balises prend plus de temps qu’en attendre une. Elle atteint $0{,}9$ vers $38$ minutes. Aucune formule simple ne résout $(1-e^{-t/10})(1-e^{-t/15})=0{,}9$ : on lit le graphe. La courbe part à plat en $0$, alors qu’une loi exponentielle monte tout de suite : $V$ n’est pas exponentielle.",
     }),
     choix({
       id: "max-densite",
@@ -244,8 +268,8 @@ export default {
           erreur: "Vous avez comparé les moyennes : la balise la plus lente serait la plus souvent première. Comparez plutôt les taux d’émission, $1/10$ et $1/15$.",
         },
       ],
-      indice: "Supposez que A émet à l’instant $t$ : il faut que B soit encore muette. Pondérez par la densité de $T_A$, puis intégrez sur $t$.",
-      explication: "$\\mathrm{P}(T_A<T_B)=\\displaystyle\\int_0^{+\\infty}\\tfrac{1}{10}e^{-t/10}\\,e^{-t/15}\\,dt=\\tfrac{1}{10}\\times 6=0{,}6$. C’est la part du taux de A dans le taux total : $\\dfrac{1/10}{1/10+1/15}$. Le signal vient plutôt de A, mais quatre fois sur dix il vient de B.",
+      indice: "Écrivez la densité du couple $(T_A,T_B)$, puis intégrez-la sur la zone où $T_A<T_B$.",
+      explication: "Par indépendance, le couple $(T_A,T_B)$ a pour densité le produit $f(s,t)=\\tfrac{1}{10}e^{-s/10}\\times\\tfrac{1}{15}e^{-t/15}$, pour $s\\ge 0$ et $t\\ge 0$. L’événement $\\{T_A<T_B\\}$ est la zone $s<t$ : on y intègre $f$. À $s$ fixé, $t$ va de $s$ à $+\\infty$ et $\\displaystyle\\int_s^{+\\infty}\\tfrac{1}{15}e^{-t/15}\\,dt=e^{-s/15}$ : c’est la probabilité que B soit encore muette à l’instant $s$. Il reste $\\mathrm{P}(T_A<T_B)=\\displaystyle\\int_0^{+\\infty}\\tfrac{1}{10}e^{-s/10}\\,e^{-s/15}\\,ds=\\tfrac{1}{10}\\int_0^{+\\infty}e^{-s/6}\\,ds=\\tfrac{6}{10}$. C’est la part du taux de A dans le taux total : $\\dfrac{1/10}{1/10+1/15}$. Le signal vient plutôt de A, mais quatre fois sur dix il vient de B.",
     }),
   ],
 };

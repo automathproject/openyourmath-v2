@@ -93,7 +93,7 @@ export default {
         },
       ],
       indice: "La densité est constante sur le carré et son intégrale vaut $1$.",
-      explication: "Le carré a pour aire $2\\times 2=4$. Une densité constante d’intégrale $1$ y vaut donc $\\dfrac{1}{4}$, et $0$ en dehors.",
+      explication: "La cible est uniforme : la densité est une constante $c$ dans le carré, et $0$ en dehors. Son intégrale, $c$ fois l’aire du carré, doit valoir $1$. L’aire est $2\\times 2=4$, donc $c=\\dfrac14$.",
     }),
     choix({
       id: "carre-independance",
@@ -114,7 +114,7 @@ export default {
           erreur: "Mesurer le même objet ne crée pas forcément un lien. Si $X$ est connu, la loi de $Y$ change-t-elle dans le carré ?",
         },
       ],
-      explication: "Chaque marginale vaut $\\dfrac{1}{2}$ sur $[-1,1]$, et $0$ ailleurs. Dans le carré, $\\dfrac{1}{2}\\times\\dfrac{1}{2}=\\dfrac{1}{4}$. En dehors, une marginale au moins est nulle, donc le produit aussi. L’égalité est vraie partout : une coordonnée n’apprend rien sur l’autre.",
+      explication: "Pour $x\\in[-1,1]$, on intègre la densité du couple sur toutes les valeurs de $y$ : $f_X(x)=\\displaystyle\\int_{-1}^{1}\\dfrac14\\,dy=\\dfrac12$, et $f_X(x)=0$ ailleurs. De même pour $f_Y$. Dans le carré, $\\dfrac12\\times\\dfrac12=\\dfrac14$. En dehors, une marginale au moins est nulle, donc le produit aussi. La densité du couple est partout le produit des marginales : $X$ et $Y$ sont indépendantes.",
     }),
     nombre({
       id: "demi-densite",
@@ -142,7 +142,7 @@ export default {
       ],
       indice: "Procédez comme pour le carré, avec l’aire du demi-disque de rayon $1$.",
       solution: "$\\dfrac{2}{\\pi}\\approx 0{,}637$",
-      explication: "Le demi-disque a pour aire $\\dfrac{\\pi}{2}$. La densité vaut $\\dfrac{2}{\\pi}$ si $x^2+y^2\\le 1$ et $y\\ge 0$, et $0$ en dehors.",
+      explication: "Comme pour le carré, la densité est une constante $c$ dans la zone, et $c$ fois l’aire vaut $1$. Un disque de rayon $1$ a pour aire $\\pi$, donc le demi-disque a pour aire $\\dfrac{\\pi}{2}$ et $c=\\dfrac{2}{\\pi}$. En dehors, la densité est nulle.",
     }),
     choix({
       id: "demi-marginale",
@@ -167,7 +167,7 @@ export default {
           erreur: "C’est la densité du couple. Pour obtenir celle de $Y$, il faut l’intégrer sur toutes les valeurs possibles de $x$.",
         },
       ],
-      explication: "À $y$ fixé, $x$ va de $-\\sqrt{1-y^2}$ à $\\sqrt{1-y^2}$. On intègre $\\dfrac{2}{\\pi}$ sur cette longueur : $f_Y(y)=\\dfrac{4}{\\pi}\\sqrt{1-y^2}$. Contrôle : $\\sqrt{1-y^2}$ a pour intégrale $\\dfrac{\\pi}{4}$ sur $[0,1]$, l’aire d’un quart de disque, donc $f_Y$ a bien pour intégrale $1$. À $x$ fixé, $y$ va de $0$ à $\\sqrt{1-x^2}$ : $f_X(x)=\\dfrac{2}{\\pi}\\sqrt{1-x^2}$ sur $[-1,1]$. Les deux lois sont différentes.",
+      explication: "La densité de $Y$ s’obtient en intégrant celle du couple sur toutes les valeurs de $x$. À $y$ fixé dans $[0,1]$, le point est dans la zone si $x^2\\le 1-y^2$. Donc $f_Y(y)=\\displaystyle\\int_{-\\sqrt{1-y^2}}^{\\sqrt{1-y^2}}\\dfrac{2}{\\pi}\\,dx=\\dfrac{4}{\\pi}\\sqrt{1-y^2}$. De même, à $x$ fixé, $y$ va de $0$ à $\\sqrt{1-x^2}$ : $f_X(x)=\\dfrac{2}{\\pi}\\sqrt{1-x^2}$ sur $[-1,1]$. Les deux lois sont différentes.",
     }),
     choix({
       id: "demi-covariance",
@@ -188,14 +188,14 @@ export default {
           erreur: "C’est vrai à l’est, mais aussi à l’ouest, où $X$ est négative. Comparez les produits $xy$ aux points $(x,y)$ et $(-x,y)$.",
         },
       ],
-      explication: "Les points $(x,y)$ et $(-x,y)$ ont la même densité et des produits $xy$ opposés : $\\mathrm{E}(XY)=0$. De même, $\\mathrm{E}(X)=0$. Donc $\\mathrm{Cov}(X,Y)=\\mathrm{E}(XY)-\\mathrm{E}(X)\\mathrm{E}(Y)=0$, bien que $\\mathrm{E}(Y)=\\dfrac{4}{3\\pi}$ ne soit pas nulle. Une seule symétrie suffit : $X$ et $Y$ sont décorrélées.",
+      explication: "$X$ et $Y$ sont bornées : toutes ces espérances existent. La densité ne change pas quand on remplace $x$ par $-x$, donc $(-X,Y)$ a la même loi que $(X,Y)$. Ainsi $\\mathrm{E}(XY)=\\mathrm{E}(-XY)=-\\mathrm{E}(XY)$, d’où $\\mathrm{E}(XY)=0$. De même, $\\mathrm{E}(X)=0$. Donc $\\mathrm{Cov}(X,Y)=\\mathrm{E}(XY)-\\mathrm{E}(X)\\mathrm{E}(Y)=0$, sans même calculer $\\mathrm{E}(Y)$. $X$ et $Y$ sont décorrélées.",
     }),
     choix({
       id: "demi-independance",
       points: 10,
       question: "Dans le demi-disque, la densité du couple est-elle le produit des marginales ?",
       propositions: [
-        { texte: "Non : en $(0{,}8\\,;\\,0{,}8)$, le produit est positif alors que la densité du couple est nulle." },
+        { texte: "Non : le produit est positif en des points où la densité du couple est nulle." },
         {
           texte: "Oui : la covariance est nulle.",
           erreur: "L’indépendance entraîne une covariance nulle, mais la réciproque est fausse. Comparez les deux fonctions en un point proche d’un coin du carré.",
@@ -209,7 +209,7 @@ export default {
           erreur: "La conclusion est juste, mais pas la raison : deux variables de lois différentes peuvent être indépendantes, comme les attentes de deux balises. Cherchez un point où les deux fonctions diffèrent.",
         },
       ],
-      explication: "Comme $0{,}8^2+0{,}8^2=1{,}28>1$, le point est hors de la zone et la densité du couple y est nulle. Pourtant $f_X(0{,}8)\\,f_Y(0{,}8)=\\left(\\dfrac{2}{\\pi}\\times 0{,}6\\right)\\times\\left(\\dfrac{4}{\\pi}\\times 0{,}6\\right)\\approx 0{,}292$. La même chose se produit dans les deux coins nord du carré : $X$ et $Y$ ne sont pas indépendantes, bien que leur covariance soit nulle.",
+      explication: "Prenons le point $(0{,}8\\,;\\,0{,}8)$. Comme $0{,}8^2+0{,}8^2=1{,}28>1$, il est hors de la zone : la densité du couple y est nulle. Pourtant $f_X(0{,}8)\\,f_Y(0{,}8)\\approx 0{,}292$. Un seul point ne suffirait pas à conclure, mais c’est vrai dans tout le coin : $\\mathrm{P}(X>0{,}8\\text{ et }Y>0{,}8)=0$, alors que $\\mathrm{P}(X>0{,}8)$ et $\\mathrm{P}(Y>0{,}8)$ sont strictement positives. $X$ et $Y$ ne sont donc pas indépendantes, bien que leur covariance soit nulle.",
     }),
     nombre({
       id: "demi-decision",
@@ -233,7 +233,7 @@ export default {
         },
       ],
       indice: "La cible est dans le demi-disque : $X^2+Y^2\\le 1$. Remplacez $X$ par sa valeur.",
-      explication: "$Y^2\\le 1-0{,}8^2=0{,}36$, donc $0\\le Y\\le 0{,}6$. Connaître $X$ réduit la recherche de $1$ km à $0{,}6$ km. Dans le carré, la même information n’aurait rien réduit. Une covariance nulle ne suffisait donc pas à dire que $X$ n’apprend rien sur $Y$.",
+      explication: "La cible est dans le demi-disque : $X^2+Y^2\\le 1$ et $Y\\ge 0$. Avec $X=0{,}8$, on a $Y^2\\le 1-0{,}8^2=0{,}36$, donc $0\\le Y\\le 0{,}6$. Connaître $X$ réduit la recherche de $1$ km à $0{,}6$ km. Dans le carré, la même information n’aurait rien réduit. Une covariance nulle ne suffisait donc pas à dire que $X$ n’apprend rien sur $Y$.",
     }),
   ],
 };

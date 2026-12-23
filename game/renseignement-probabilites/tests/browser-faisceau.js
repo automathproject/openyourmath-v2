@@ -22,7 +22,7 @@ await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan e
   await valider(a);
   await etape(a, 4);
   await controle(a, "faisceau-mobile-4");
-  await a.locator(".option", { hasText: "divergente" }).click();
+  await a.locator(".option", { hasText: "diverge." }).click();
   await valider(a);
   await etape(a, 5);
   await a.fill("[name=x]", "1,8");

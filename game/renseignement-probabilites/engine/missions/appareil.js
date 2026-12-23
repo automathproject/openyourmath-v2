@@ -98,7 +98,7 @@ export default {
           erreur: "Calculez cette variance pour $n$ fixé, à partir de $\\mathrm{V}(M_n)=\\dfrac{\\sigma^2}{n}$. Dépend-elle de $n$ ?",
         },
       ],
-      explication: "$\\mathrm{V}\\left(\\sqrt n\\,(M_n-d)\\right)=n\\times\\dfrac{\\sigma^2}{n}=\\sigma^2$ pour tout $n$. Les bruits sont indépendants, de même loi et de variance finie : d’après le théorème central limite, la loi limite est normale, centrée, de variance $\\sigma^2$.",
+      explication: "Les mesures $X_i$ sont indépendantes, de même loi, d’espérance $d$ et de variance finie $\\sigma^2$ : les hypothèses du théorème central limite sont vérifiées. Il affirme que $\\sqrt n\\,(M_n-d)$ converge en loi vers une loi normale centrée, de variance $\\sigma^2$. Le facteur $\\sqrt n$ compense exactement la baisse de la variance : $\\mathrm{V}\\left(\\sqrt n\\,(M_n-d)\\right)=n\\times\\dfrac{\\sigma^2}{n}=\\sigma^2$ pour tout $n$.",
     }),
     nombre({
       id: "appareil-nombre",
@@ -138,7 +138,7 @@ export default {
           ? `Trop peu : avec ${x} mesures, deux écarts types valent ${deux} m.`
           : `Cela suffit, mais avec des mesures en trop : deux écarts types valent ${deux} m.`;
       },
-      explication: "$\\dfrac{2\\sigma}{\\sqrt n}\\le 0{,}5$ donne $\\sqrt n\\ge 8$, soit $n\\ge 64$. Tchebychev en demandait $320$, cinq fois plus. Avec le quantile $1{,}96$, on trouverait $62$.",
+      explication: "On veut que $M_n$ soit à moins de $0{,}5$ m de $d$ avec une probabilité d’environ $95$ %. C’est le cas si $2$ écarts types de $M_n$ ne dépassent pas $0{,}5$ : $\\dfrac{2\\sigma}{\\sqrt n}\\le 0{,}5$. Avec $\\sigma=2$, cela donne $\\sqrt n\\ge\\dfrac{4}{0{,}5}=8$, soit $n\\ge 64$. Tchebychev en demandait $320$, cinq fois plus. Avec $1{,}96$ écart type au lieu de $2$, on trouverait $62$.",
     }),
     pari({
       id: "appareil-choix",
@@ -160,8 +160,8 @@ export default {
       explication: ({ pics, mesures }, x) => {
         const s = fr(ecartType(mesures));
         const appareil = pics
-          ? `Cet appareil est très précis, sauf une mesure sur $500$ en moyenne, fausse de plus de $40$ m. ${ecartType(mesures) < 5 ? `Les essais le laissaient soupçonner : un écart type de ${s} m, bien loin des $2$ m annoncés.` : "Un de ces pics est visible dans les essais."} Avec $64$ mesures, son risque réel est de $11$ %.`
-          : `Le bruit de cet appareil est normal, et son risque réel avec $64$ mesures est de $4{,}6$ %. Les essais donnaient un écart type de ${s} m, pour $2$ m annoncés.`;
+          ? `Cet appareil est très précis, sauf une mesure sur $500$ en moyenne, fausse de plus de $40$ m. ${ecartType(mesures) < 5 ? `Les essais le laissaient soupçonner : un écart type de ${s} m, bien loin des $2$ m annoncés.` : "Un de ces pics est visible dans les essais."} Une telle mesure décale à elle seule la moyenne de $64$ mesures d’environ $0{,}6$ m, et il y en a au moins une avec la probabilité $1-\\left(\\frac{499}{500}\\right)^{64}\\approx 0{,}12$. Le risque réel est de $11$ %.`
+          : `Le bruit de cet appareil est normal, donc $M_{64}$ aussi, avec un écart type de $\\frac{2}{8}=0{,}25$ m. Une erreur de $0{,}5$ m représente $2$ écarts types : le risque réel est de $4{,}6$ %. Les essais donnaient un écart type de ${s} m, pour $2$ m annoncés.`;
         const verdict = x === 0
           ? pics
             ? "Tchebychev, valable pour toutes les lois, vous a protégé."

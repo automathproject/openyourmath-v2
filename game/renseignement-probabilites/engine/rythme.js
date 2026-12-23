@@ -4,10 +4,10 @@
 // Une étape comprend la lecture de la question, le raisonnement et la saisie.
 const LIRE_CORRECTION = 0.5;
 const estimations = {
-  // Exponentielles à multiplier, produit à dériver, puis une intégrale.
+  // Exponentielles à multiplier, une lecture de courbe, produit à dériver, puis une intégrale.
   balises: { enonce: 1, etapes: [1, 0.5, 1.5, 0.5, 1, 1, 2, 3] },
-  // Probabilités totales, puis un quantile avec un logarithme.
-  barrage: { enonce: 1, essais: 1.5, etapes: [0.5, 2, 1.5, 1, 3] },
+  // Probabilités totales, une formule à démontrer, puis un quantile avec un logarithme.
+  barrage: { enonce: 1, essais: 1.5, etapes: [0.5, 2, 1.5, 1.5, 1.5, 1.5, 3] },
   // Changement de variable, puis une intégrale divergente.
   faisceau: { enonce: 1.5, essais: 1.5, etapes: [2, 1.5, 1, 2.5, 1.5] },
   // Une marginale à intégrer, un contre-exemple à trouver.

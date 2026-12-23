@@ -21,8 +21,19 @@
 On vérifie que $F$ est croissante, que $F(0)=0{,}4$ et que $F$ tend vers $1$ en $+\infty$.}
 \question{La loi de $T$ est-elle discrète ? absolument continue ?}
 \reponse{La fonction $F$ admet un saut de $0{,}4$ en $0$. Elle n'est pas continue, donc $T$ n'est pas absolument continue. La fonction $t\mapsto 0{,}06\,e^{-t/10}$, dérivée de $F$ sur $]0,+\infty[$, a d'ailleurs pour intégrale $0{,}6$ et non $1$. Par ailleurs, $F$ est continue sur $]0,+\infty[$, donc chaque valeur strictement positive a une probabilité nulle, alors que $\mathrm{P}(T>0)=0{,}6$. La loi de $T$ n'est donc pas discrète. C'est une loi mixte.}
+\question{Pour $t\geq 0$, on note $\mathbf{1}_{\{T>t\}}$ la variable aléatoire qui vaut $1$ si $T>t$ et $0$ sinon. Montrer que $T=\displaystyle\int_0^{+\infty}\mathbf{1}_{\{T>t\}}\,dt$.}
+\reponse{Fixons une issue $\omega$. Alors $T(\omega)$ est un réel, positif car $T$ est une attente. Pour $t\geq 0$, $\mathbf{1}_{\{T>t\}}(\omega)$ vaut $1$ si $t<T(\omega)$ et $0$ si $t\geq T(\omega)$. Donc
+\[\int_0^{+\infty}\mathbf{1}_{\{T>t\}}(\omega)\,dt=\int_0^{T(\omega)}1\,dt=T(\omega).\]
+C'est encore vrai si $T(\omega)=0$, car l'intégrale est alors nulle. L'égalité vaut pour toute issue $\omega$ : c'est une égalité entre variables aléatoires.}
+\question{En déduire que $\mathrm{E}(T)=\displaystyle\int_0^{+\infty}\left(1-F(t)\right)dt$.}
+\indication{Tout est positif : appliquer le théorème de Fubini-Tonelli.}
+\reponse{La fonction $(t,\omega)\mapsto\mathbf{1}_{\{T>t\}}(\omega)$ est positive et mesurable, car $\{(t,\omega) : t<T(\omega)\}$ est une partie mesurable de $[0,+\infty[\times\Omega$. Le théorème de Fubini-Tonelli permet donc d'échanger l'espérance et l'intégrale :
+\[\mathrm{E}(T)=\int_0^{+\infty}\mathrm{E}\left(\mathbf{1}_{\{T>t\}}\right)dt=\int_0^{+\infty}\mathrm{P}(T>t)\,dt=\int_0^{+\infty}\left(1-F(t)\right)dt.\]
+La deuxième égalité vient de $\mathrm{E}(\mathbf{1}_A)=\mathrm{P}(A)$. On n'a utilisé que la positivité de $T$ : la formule vaut pour toute variable positive, à densité, discrète ou mixte.}
 \question{Calculer l'attente moyenne du convoi.}
-\reponse{En conditionnant par l'état de la voie, on obtient $\mathrm{E}(T)=0{,}4\times 0+0{,}6\times 10=6$ minutes.}
+\reponse{Pour $t\geq 0$, on a $1-F(t)=0{,}6\,e^{-t/10}$, donc
+\[\mathrm{E}(T)=\int_0^{+\infty}0{,}6\,e^{-t/10}\,dt=0{,}6\times 10=6\text{ minutes}.\]
+On retrouve la moyenne des deux cas, pondérée par leur probabilité : $0{,}4\times 0+0{,}6\times 10=6$.}
 \question{Quelle est la plus petite marge $m$ telle que $\mathrm{P}(T\leq m)\geq 0{,}95$ ? Donner une valeur approchée au dixième de minute, par excès.}
 \reponse{Comme $F(0)<0{,}95$ et que $F$ est continue et strictement croissante sur $[0,+\infty[$, la marge cherchée est la solution de $F(m)=0{,}95$, c'est-à-dire de $e^{-m/10}=\dfrac{0{,}05}{0{,}6}=\dfrac{1}{12}$. Ainsi $m=10\ln 12\approx 24{,}85$. On arrondit par excès pour garantir la probabilité demandée : une marge de $24{,}9$ minutes convient, alors que $24{,}8$ donne une probabilité d'environ $0{,}9498$.}
 }

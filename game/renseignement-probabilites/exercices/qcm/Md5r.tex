@@ -26,7 +26,7 @@ Trois personnes donnent leur avis. Qui a raison ?
   \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Calculez $\mathrm{P}(X\le d)$.}}
 \end{answers}
 \begin{explanations}
-$\mathrm{P}(X\le d)=\mathrm{P}\left(\Theta\le\frac{\pi}{4}\right)=\dfrac12$ : $d$ est la médiane de $X$. La proportion d'éclairs sous une distance donnée vérifie la loi des grands nombres, donc la médiane observée converge vers $d$. Une espérance infinie n'interdit pas d'estimer : elle interdit d'utiliser la moyenne.
+$X\le d$ équivaut à $\tan\Theta\le 1$, soit $\Theta\le\frac{\pi}{4}$. L'angle est uniforme sur $\left]0,\frac{\pi}{2}\right[$, donc $\mathrm{P}(X\le d)=\dfrac12$ : $d$ est la médiane de $X$. D'après la loi des grands nombres, la proportion d'éclairs avant une distance fixée tend vers sa probabilité : moins de $\frac12$ avant $d$, plus de $\frac12$ après. La médiane observée se rapproche donc de $d$. Une espérance infinie n'interdit pas d'estimer : elle interdit d'utiliser la moyenne.
 \end{explanations}
 \end{question}
 }

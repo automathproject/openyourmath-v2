@@ -96,7 +96,7 @@ export default {
           erreur: "C’est la moyenne $M_n$ qui dépend des mesures. Son espérance est un nombre fixé, qui ne change pas d’une série à l’autre.",
         },
       ],
-      explication: "Par linéarité, $\\mathrm{E}(M_n)=\\dfrac{1}{n}\\left(\\mathrm{E}(X_1)+\\dots+\\mathrm{E}(X_n)\\right)=\\dfrac{nd}{n}=d$. En moyenne, le télémètre ne se trompe pas. Ce calcul ne demande pas l’indépendance.",
+      explication: "Chaque mesure vaut $X_i=d+B_i$ avec $\\mathrm{E}(B_i)=0$, donc $\\mathrm{E}(X_i)=d$. Par linéarité, $\\mathrm{E}(M_n)=\\dfrac{1}{n}\\left(\\mathrm{E}(X_1)+\\dots+\\mathrm{E}(X_n)\\right)=\\dfrac{nd}{n}=d$. En moyenne, le télémètre ne se trompe pas. Ce calcul ne demande pas l’indépendance.",
     }),
     choix({
       id: "pont-variance",
@@ -121,7 +121,7 @@ export default {
           erreur: "Vérifiez les unités : une variance s’exprime ici en mètres carrés, votre formule en mètres.",
         },
       ],
-      explication: "Les bruits sont indépendants, donc les variances s’ajoutent : la somme a pour variance $n\\sigma^2$. Puis $\\mathrm{V}(M_n)=\\dfrac{n\\sigma^2}{n^2}=\\dfrac{\\sigma^2}{n}$. Pour ce calcul, des bruits décorrélés suffiraient.",
+      explication: "$d$ est une constante, donc $\\mathrm{V}(X_i)=\\mathrm{V}(B_i)=\\sigma^2$. Les bruits sont indépendants : les variances s’ajoutent, et la somme $X_1+\\dots+X_n$ a pour variance $n\\sigma^2$. Enfin, $\\mathrm{V}(aX)=a^2\\,\\mathrm{V}(X)$ : diviser la somme par $n$ divise sa variance par $n^2$. Donc $\\mathrm{V}(M_n)=\\dfrac{n\\sigma^2}{n^2}=\\dfrac{\\sigma^2}{n}$. Pour ce calcul, des bruits décorrélés suffiraient.",
     }),
     choix({
       id: "pont-loi",
@@ -142,7 +142,7 @@ export default {
           erreur: "L’espérance et la variance ne déterminent pas la loi : une loi uniforme peut avoir les mêmes.",
         },
       ],
-      explication: "Une somme de variables normales indépendantes est normale : $M_n$ suivrait la loi normale d’espérance $d$ et de variance $\\dfrac{\\sigma^2}{n}$. Ici, la loi du bruit n’est pas connue : on ne peut pas s’appuyer sur ce résultat.",
+      explication: "Une somme de variables normales indépendantes est normale, et le reste quand on la divise par $n$ : $M_n$ suivrait la loi normale d’espérance $d$ et de variance $\\dfrac{\\sigma^2}{n}$. Des bruits normaux seulement décorrélés ne suffisent pas : leur somme peut ne pas être normale. Ici, la loi du bruit n’est pas connue : on ne peut pas s’appuyer sur ce résultat.",
     }),
     nombre({
       id: "pont-nombre",
@@ -186,7 +186,7 @@ export default {
           ? `Trop peu. Avec ${x} mesures, Tchebychev garantit seulement un risque d’au plus ${pourcent(b)}.`
           : `La garantie est obtenue, mais avec des mesures en trop. Cherchez le plus petit nombre qui suffit.`;
       },
-      explication: "Tchebychev donne $\\mathrm{P}(|M_n-d|\\ge\\varepsilon)\\le\\dfrac{\\sigma^2}{n\\,\\varepsilon^2}=\\dfrac{4}{0{,}25\\,n}=\\dfrac{16}{n}$. Il suffit que $\\dfrac{16}{n}\\le 0{,}05$, soit $n\\ge 320$. La borne tend vers $0$ pour tout $\\varepsilon>0$ : $M_n$ converge vers $d$ en probabilité.",
+      explication: "Pour une variable $Z$ de variance finie, Tchebychev donne $\\mathrm{P}(|Z-\\mathrm{E}(Z)|\\ge\\varepsilon)\\le\\dfrac{\\mathrm{V}(Z)}{\\varepsilon^2}$. On l’applique à $M_n$, d’espérance $d$ et de variance $\\dfrac{\\sigma^2}{n}$ : $\\mathrm{P}(|M_n-d|\\ge 0{,}5)\\le\\dfrac{\\sigma^2}{n\\,\\varepsilon^2}=\\dfrac{4}{0{,}25\\,n}=\\dfrac{16}{n}$. La garantie est acquise si $\\dfrac{16}{n}\\le 0{,}05$, soit $n\\ge 320$. La borne tend vers $0$ pour tout $\\varepsilon>0$ : $M_n$ converge vers $d$ en probabilité.",
     }),
     choix({
       id: "pont-probabilite",
@@ -194,7 +194,7 @@ export default {
       contexte: "L’écran est ramené à $[0,1[$ et le pont y occupe une position $U$, uniforme et fixée pour la nuit. Au balayage $k$, l’écran est découpé en $k$ cases égales, que l’écho visite une par une, une case par tour. On pose $E_n=1$ si l’écho recouvre le pont au tour $n$, et $E_n=0$ sinon.",
       question: "La suite $(E_n)$ converge-t-elle vers $0$ en probabilité ?",
       propositions: [
-        { texte: "Oui : pendant le balayage $k$, $\\mathrm{P}(E_n=1)=\\tfrac{1}{k}$, qui tend vers $0$." },
+        { texte: "Oui : $\\mathrm{P}(E_n=1)$ tend vers $0$ quand $n$ tend vers l’infini." },
         {
           texte: "Oui : à partir d’un certain tour, l’écho ne touche plus le pont.",
           erreur: "La conclusion est juste, mais pas la raison. La convergence en probabilité ne parle pas d’une nuit entière : elle regarde $\\mathrm{P}(E_n=1)$, tour par tour.",
@@ -208,7 +208,7 @@ export default {
           erreur: "La convergence en probabilité ne demande pas que la somme converge, seulement que $\\mathrm{P}(E_n=1)$ tende vers $0$.",
         },
       ],
-      explication: "Pendant le balayage $k$, chaque case a pour largeur $\\dfrac{1}{k}$, et $U$ est uniforme : $\\mathrm{P}(E_n=1)=\\dfrac{1}{k}$. Quand $n$ tend vers l’infini, $k$ aussi, donc cette probabilité tend vers $0$.",
+      explication: "Il faut montrer que $\\mathrm{P}(|E_n|\\ge\\varepsilon)$ tend vers $0$ pour tout $\\varepsilon>0$. Or $E_n$ vaut $0$ ou $1$ : cette probabilité est au plus $\\mathrm{P}(E_n=1)$. Pendant le balayage $k$, l’écho occupe une case de largeur $\\dfrac{1}{k}$, et $U$ est uniforme : $\\mathrm{P}(E_n=1)=\\dfrac{1}{k}$. Quand $n$ tend vers l’infini, $k$ aussi, donc cette probabilité tend vers $0$.",
     }),
     choix({
       id: "pont-trajectoire",
@@ -216,7 +216,7 @@ export default {
       contexte: "Fixons maintenant la position du pont et suivons l’écho toute la nuit.",
       question: "La suite des valeurs $E_n$ tend-elle vers $0$ ?",
       propositions: [
-        { texte: "Non : chaque balayage recouvre le pont exactement une fois, donc $E_n=1$ une infinité de fois." },
+        { texte: "Non : l’écho revient sur le pont une infinité de fois." },
         {
           texte: "Oui : la probabilité de l’écho tend vers $0$, donc chaque trajectoire converge.",
           erreur: "C’est passer de « rare à chaque tour » à « terminé un jour ». Suivez un balayage complet : combien de fois l’écho passe-t-il sur le pont ?",
@@ -230,7 +230,7 @@ export default {
           erreur: "C’est la définition de la convergence presque sûre, mais elle n’est pas vérifiée ici. Trouvez une position du pont que l’écho finirait par éviter.",
         },
       ],
-      explication: "Les $k$ cases d’un balayage recouvrent tout l’écran sans se chevaucher : l’écho passe sur le pont une fois par balayage, quelle que soit sa position. Aucune trajectoire ne tend vers $0$. La suite converge en probabilité, mais pas presque sûrement.",
+      explication: "Fixons la position du pont. Les $k$ cases d’un balayage recouvrent tout l’écran sans se chevaucher : une seule contient le pont, donc $E_n=1$ exactement une fois par balayage. Il y a une infinité de balayages, donc $E_n=1$ une infinité de fois. Or une suite de $0$ et de $1$ ne tend vers $0$ que si elle est nulle à partir d’un certain rang. C’est vrai pour toute position : aucune trajectoire ne tend vers $0$. La suite converge en probabilité, mais pas presque sûrement.",
     }),
     choix({
       id: "echo-carre",
@@ -252,7 +252,7 @@ export default {
           erreur: "Une chance à chaque tour ne suffit pas pour revenir une infinité de fois. Combien d’apparitions peut-on espérer au total ?",
         },
       ],
-      explication: "La série $\\sum\\dfrac{1}{n^2}$ converge. D’après la première partie du lemme de Borel-Cantelli, l’écho n’apparaît presque sûrement qu’un nombre fini de fois. Cette partie ne demande aucune indépendance.",
+      explication: "Soit $A_n$ l’événement où l’écho apparaît au tour $n$. La première partie du lemme de Borel-Cantelli dit que si $\\sum\\mathrm{P}(A_n)$ converge, alors presque sûrement seul un nombre fini des $A_n$ se produit. Ici, $\\sum\\dfrac{1}{n^2}$ converge : l’écho finit par disparaître. Cette partie du lemme ne demande aucune indépendance.",
     }),
     choix({
       id: "echo-unique",
@@ -260,7 +260,7 @@ export default {
       contexte: "Un troisième écho dépend d’un réglage $R$ de l’appareil, uniforme sur $[0,1]$ et tiré une seule fois, au démarrage. Il apparaît au tour $n$ quand $R<\\tfrac{1}{n}$.",
       question: "Que devient cet écho ?",
       propositions: [
-        { texte: "Il disparaît presque sûrement : si $R>0$, il ne revient plus dès que $\\tfrac{1}{n}\\le R$." },
+        { texte: "Il disparaît presque sûrement : dès que $R>0$, il ne revient qu’un nombre fini de fois." },
         {
           texte: "Il revient une infinité de fois : la somme des $\\tfrac{1}{n}$ diverge.",
           erreur: "Cette partie du lemme de Borel-Cantelli demande des tours indépendants. Ici, tous les tours dépendent du même $R$.",
@@ -274,7 +274,7 @@ export default {
           erreur: "Le lemme ne conclut pas, en effet, mais on peut raisonner directement. Prenez $R=0{,}3$ : à quels tours l’écho apparaît-il ?",
         },
       ],
-      explication: "Si $R=0{,}3$, l’écho apparaît aux tours $1$, $2$ et $3$, puis plus jamais. Il en va de même pour tout $R>0$, et $\\mathrm{P}(R=0)=0$. Pourtant $\\sum\\dfrac{1}{n}$ diverge. Avec les mêmes probabilités et des tours indépendants, l’écho reviendrait une infinité de fois : seule l’indépendance fait la différence.",
+      explication: "Si $R>0$, l’écho n’apparaît que tant que $n<\\dfrac{1}{R}$, donc un nombre fini de fois. Par exemple, si $R=0{,}3$, il apparaît aux tours $1$, $2$ et $3$, puis plus jamais. Comme $\\mathrm{P}(R=0)=0$, il disparaît presque sûrement. Pourtant $\\mathrm{P}\\left(R<\\frac{1}{n}\\right)=\\dfrac{1}{n}$ et $\\sum\\dfrac{1}{n}$ diverge. La seconde partie du lemme de Borel-Cantelli ne s’applique pas : elle demande des tours indépendants, alors qu’ici un seul réglage décide de tous les tours.",
     }),
   ],
 };

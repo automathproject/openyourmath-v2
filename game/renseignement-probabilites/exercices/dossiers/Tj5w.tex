@@ -20,18 +20,22 @@
 \reponse{Pour $t\geq 0$, on a $\mathrm{P}(U>t)=e^{-t/10}\,e^{-t/15}=e^{-t/6}$, car $\dfrac{1}{10}+\dfrac{1}{15}=\dfrac{1}{6}$. Donc $\mathrm{P}(U\leq t)=1-e^{-t/6}$ : $U$ suit la loi exponentielle de moyenne $6$ minutes.}
 \question{Pour $t\geq 0$, exprimer l'événement $\{V\leq t\}$ à l'aide de $T_A$ et de $T_B$.}
 \reponse{Les deux balises ont émis à l'instant $t$ si et seulement si chacune a émis avant $t$. Donc $\{V\leq t\}=\{T_A\leq t\}\cap\{T_B\leq t\}$.}
-\question{Les deux balises partagent en fait une batterie : si elle faiblit, elles émettent toutes les deux plus tard. Peut-on encore écrire $\mathrm{P}(V\leq t)=\mathrm{P}(T_A\leq t)\,\mathrm{P}(T_B\leq t)$ ?}
-\reponse{Ce calcul n'est plus justifié. Une batterie commune lie les deux attentes, qui ne sont alors plus indépendantes. Dans la suite, on revient à des balises indépendantes.}
 \question{Déterminer la fonction de répartition $F_V$ de $V$.}
 \reponse{Par indépendance, pour $t\geq 0$,
 \[F_V(t)=\left(1-e^{-t/10}\right)\left(1-e^{-t/15}\right),\]
-et $F_V(t)=0$ si $t<0$.}
+et $F_V(t)=0$ si $t<0$. Si les deux balises partageaient une batterie, elles ne seraient plus indépendantes et ce produit ne serait plus justifié.}
+\question{Tracer $F_V$ et lire, à une minute près, la durée au bout de laquelle les deux balises ont émis avec une probabilité de $0{,}9$. La comparer à la durée au bout de laquelle la balise B seule a émis avec cette même probabilité.}
+\reponse{On lit environ $38$ minutes : $F_V(38)\approx 0{,}900$. Pour la balise B seule, $1-e^{-t/15}=0{,}9$ donne $t=15\ln 10\approx 34{,}5$ minutes. À cet instant, $F_V$ ne vaut qu'environ $0{,}87$ : même si chaque balise a au moins $90\,\%$ de chances d'avoir émis, les deux n'ont pas émis avec cette probabilité.}
 \question{En déduire une densité de $V$ et vérifier que son intégrale vaut $1$.}
 \reponse{La fonction $F_V$ est continue sur $\mathbb{R}$ et dérivable sauf éventuellement en $0$. En dérivant le produit, on obtient pour $t\geq 0$
 \[f_V(t)=\frac{1}{10}e^{-t/10}\left(1-e^{-t/15}\right)+\frac{1}{15}e^{-t/15}\left(1-e^{-t/10}\right),\]
 et $f_V(t)=0$ si $t<0$. En développant, $f_V(t)=\frac{1}{10}e^{-t/10}+\frac{1}{15}e^{-t/15}-\frac{1}{6}e^{-t/6}$, dont l'intégrale sur $[0,+\infty[$ vaut $1+1-1=1$.}
 \question{Un premier signal est reçu. Quelle est la probabilité qu'il vienne de la balise A ?}
-\reponse{Les variables étant indépendantes,
-\[\mathrm{P}(T_A<T_B)=\int_0^{+\infty}\frac{1}{10}e^{-t/10}\,\mathrm{P}(T_B>t)\,dt=\int_0^{+\infty}\frac{1}{10}e^{-t/6}\,dt=\frac{6}{10}.\]
+\reponse{Les variables $T_A$ et $T_B$ étant indépendantes, le couple $(T_A,T_B)$ a pour densité le produit
+\[f(s,t)=\frac{1}{10}e^{-s/10}\times\frac{1}{15}e^{-t/15}\quad\text{si }s\geq 0\text{ et }t\geq 0,\]
+et $f(s,t)=0$ sinon. L'événement $\{T_A<T_B\}$ correspond à la zone $s<t$. On y intègre $f$, d'abord en $t$ à $s$ fixé :
+\[\mathrm{P}(T_A<T_B)=\int_0^{+\infty}\frac{1}{10}e^{-s/10}\left(\int_s^{+\infty}\frac{1}{15}e^{-t/15}\,dt\right)ds.\]
+L'intégrale intérieure vaut $e^{-s/15}$ : c'est $\mathrm{P}(T_B>s)$, la probabilité que B n'ait pas encore émis à l'instant $s$. Donc
+\[\mathrm{P}(T_A<T_B)=\int_0^{+\infty}\frac{1}{10}e^{-s/10}\,e^{-s/15}\,ds=\frac{1}{10}\int_0^{+\infty}e^{-s/6}\,ds=\frac{6}{10}.\]
 Le premier signal vient de la balise A avec la probabilité $0{,}6$.}
 }

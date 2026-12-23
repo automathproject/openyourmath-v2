@@ -133,9 +133,17 @@ export default {
     choix({
       id: "faisceau-esperance",
       points: 10,
-      question: "Que vaut l’espérance de $X$ ?",
+      question: "Que vaut l’espérance de $X$, et pour quelle raison ?",
       propositions: [
-        { texte: "$+\\infty$ : à l’infini, $x\\,f(x)$ se comporte comme $\\dfrac{2}{\\pi x}$, d’intégrale divergente." },
+        { texte: "$+\\infty$ : l’intégrale de $x\\,f(x)$ diverge." },
+        {
+          texte: "$+\\infty$ : $X$ peut dépasser n’importe quelle distance.",
+          erreur: "Cette raison ne suffit pas : une attente exponentielle n’est pas bornée non plus, et sa moyenne est finie. Revenez à la définition de l’espérance.",
+        },
+        {
+          texte: "Une valeur finie : l’intégrale de $x\\,f(x)$ converge.",
+          erreur: "Sur quoi vous appuyez-vous ? Que $f$ tende vers $0$ ne suffit pas. Calculez l’intégrale de $x\\,f(x)$ entre $0$ et $A$, puis faites tendre $A$ vers $+\\infty$.",
+        },
         {
           texte: "$1$ km : $\\mathrm{E}(\\Theta)=\\dfrac{\\pi}{4}$ et $\\tan\\dfrac{\\pi}{4}=1$.",
           erreur: "En général, $\\mathrm{E}(\\tan\\Theta)$ n’est pas $\\tan(\\mathrm{E}(\\Theta))$. Écrivez l’intégrale de $x\\,f(x)$.",
@@ -144,16 +152,8 @@ export default {
           texte: "$1$ km : un éclair sur deux tombe avant, un sur deux après.",
           erreur: "Vous décrivez la médiane. L’espérance tient aussi compte de la distance à laquelle tombent les éclairs lointains.",
         },
-        {
-          texte: "$0$, par symétrie.",
-          erreur: "Quelle symétrie ? Tous les éclairs tombent à l’est, donc $X>0$.",
-        },
-        {
-          texte: "Une valeur finie, car la densité tend vers $0$.",
-          erreur: "Cela ne suffit pas : $x\\,f(x)$ doit décroître assez vite pour que son intégrale converge. Cherchez un équivalent à l’infini.",
-        },
       ],
-      explication: "Pour $A>0$, $\\displaystyle\\int_0^A\\dfrac{2x}{\\pi(1+x^2)}\\,dx=\\dfrac{1}{\\pi}\\ln(1+A^2)$, qui tend vers $+\\infty$ avec $A$. Comme $X$ est positive, $\\mathrm{E}(X)=+\\infty$. Aucune distance moyenne ne peut guider les guetteurs.",
+      explication: "Pour $A>0$, $\\displaystyle\\int_0^A\\dfrac{2x}{\\pi(1+x^2)}\\,dx=\\dfrac{1}{\\pi}\\ln(1+A^2)$, qui tend vers $+\\infty$ avec $A$ : l’intégrale diverge. On le voit aussi par équivalent : $x\\,f(x)\\sim\\dfrac{2}{\\pi x}$ en $+\\infty$. Comme $X$ est positive, $\\mathrm{E}(X)=+\\infty$. Aucune distance moyenne ne peut guider les guetteurs.",
     }),
     nombre({
       id: "faisceau-longueur",
@@ -192,7 +192,7 @@ export default {
         x < longueur
           ? `Trop court : on verrait seulement ${(100 * repartition(x)).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} % des éclairs.`
           : "Trop long : on verrait plus de $90$ % des éclairs. Cherchez la longueur qui en donne exactement $90$ %.",
-      explication: "On résout $\\dfrac{2}{\\pi}\\arctan x=0{,}9$, soit $x=\\tan(0{,}45\\,\\pi)\\approx 6{,}3$ km. La moitié des éclairs tient sur $1$ km, mais il en faut plus de $6$ pour en voir neuf sur dix. Cette longueur existe, même si l’espérance est infinie.",
+      explication: "En surveillant la route de $O$ jusqu’à la distance $x$, on voit un éclair s’il tombe avant $x$, c’est-à-dire si $X\\le x$. La probabilité de le voir est donc $\\mathrm{P}(X\\le x)=F(x)$. En voir $90$ %, c’est $F(x)=0{,}9$. Avec la formule de la première étape, $\\dfrac{2}{\\pi}\\arctan x=0{,}9$. On multiplie par $\\dfrac{\\pi}{2}$ : $\\arctan x=0{,}45\\,\\pi$, un angle de $81$°. On prend la tangente : $x=\\tan(0{,}45\\,\\pi)\\approx 6{,}3$ km. Cette longueur existe, même si l’espérance est infinie.",
     }),
   ],
 };

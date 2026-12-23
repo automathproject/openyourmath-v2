@@ -91,7 +91,7 @@ export default {
           erreur: "Une attente ne peut pas être négative. Que vaut $f(x)$ quand $x<0$ ?",
         },
       ],
-      explication: "$f(x)$ est nulle pour $x<0$, et $f(t-x)$ est nulle pour $x>t$. Il reste $0\\le x\\le t$ : la première attente prend une partie du total, la seconde le reste.",
+      explication: "Une attente n’est jamais négative, donc $f$ est nulle sur les négatifs. $f(x)$ est nulle si $x<0$, et $f(t-x)$ est nulle si $t-x<0$, c’est-à-dire si $x>t$. Le produit n’est donc non nul que pour $0\\le x\\le t$ : la première attente prend une partie du total, la seconde le reste.",
     }),
     choix({
       id: "depart-densite",
@@ -112,7 +112,7 @@ export default {
           erreur: "C’est une exponentielle de moyenne $20$ : la bonne moyenne, mais pas la bonne loi. Elle rend les totaux proches de $0$ les plus probables, alors qu’il faudrait deux attentes très courtes à la fois.",
         },
       ],
-      explication: "$\\displaystyle\\int_0^t\\lambda e^{-\\lambda x}\\,\\lambda e^{-\\lambda(t-x)}\\,dx=\\lambda^2e^{-\\lambda t}\\int_0^t dx=\\lambda^2\\,t\\,e^{-\\lambda t}$. La somme de deux exponentielles n’est pas une exponentielle.",
+      explication: "On intègre entre les bornes trouvées, avec $f(x)=\\lambda e^{-\\lambda x}$. Les exponentielles se regroupent : $e^{-\\lambda x}\\,e^{-\\lambda(t-x)}=e^{-\\lambda t}$ ne dépend plus de $x$. Donc $\\displaystyle\\int_0^t\\lambda e^{-\\lambda x}\\,\\lambda e^{-\\lambda(t-x)}\\,dx=\\lambda^2e^{-\\lambda t}\\int_0^t dx=\\lambda^2\\,t\\,e^{-\\lambda t}$. La somme de deux exponentielles n’est pas une exponentielle.",
     }),
     nombre({
       id: "depart-retard",
@@ -147,7 +147,7 @@ export default {
         },
       ],
       indice: "Calculez $\\displaystyle\\int_{20}^{+\\infty}\\lambda^2t\\,e^{-\\lambda t}\\,dt$ par parties, avec $\\lambda=\\frac{1}{10}$.",
-      explication: "En intégrant par parties, $\\mathrm{P}(S>t)=(1+\\lambda t)\\,e^{-\\lambda t}$. Pour $t=20$, on obtient $3e^{-2}\\approx 0{,}41$. Le total dépasse sa moyenne moins d’une fois sur deux : de longues attentes, plus rares, compensent.",
+      explication: "$\\mathrm{P}(S>t)=\\displaystyle\\int_t^{+\\infty}\\lambda u\\times\\lambda e^{-\\lambda u}\\,du$. On intègre par parties, en dérivant $\\lambda u$ : $\\left[-\\lambda u\\,e^{-\\lambda u}\\right]_t^{+\\infty}+\\displaystyle\\int_t^{+\\infty}\\lambda e^{-\\lambda u}\\,du=\\lambda t\\,e^{-\\lambda t}+e^{-\\lambda t}$. Pour $t=20$, $\\lambda t=2$ : on obtient $3e^{-2}\\approx 0{,}41$. Le total dépasse sa moyenne, $10+10=20$ minutes, moins d’une fois sur deux : de longues attentes, plus rares, compensent.",
     }),
     choix({
       id: "depart-caracteristique",
@@ -169,7 +169,7 @@ export default {
           erreur: "C’est la fonction caractéristique de la moyenne des deux durées. On cherche celle de leur somme.",
         },
       ],
-      explication: "$\\mathrm{E}\\left(e^{it(T_1+T_2)}\\right)=\\mathrm{E}\\left(e^{itT_1}e^{itT_2}\\right)=\\varphi_1(t)\\,\\varphi_2(t)$ : l’espérance d’un produit de variables indépendantes est le produit des espérances. Aucune autre propriété des deux lois n’intervient.",
+      explication: "Par définition, la fonction caractéristique de $T_1+T_2$ est $\\mathrm{E}\\left(e^{it(T_1+T_2)}\\right)=\\mathrm{E}\\left(e^{itT_1}e^{itT_2}\\right)$. $T_1$ et $T_2$ sont indépendantes, donc $e^{itT_1}$ et $e^{itT_2}$ aussi. L’espérance du produit est alors le produit des espérances : $\\varphi_1(t)\\,\\varphi_2(t)$. Aucune autre propriété des deux lois n’intervient.",
     }),
     choix({
       id: "depart-loi",
@@ -191,7 +191,7 @@ export default {
           erreur: "C’est vrai en général, mais ici les variables sont indépendantes. Multipliez les deux fonctions caractéristiques.",
         },
       ],
-      explication: "$e^{40it-9t^2/2}\\times e^{30it-16t^2/2}=e^{70it-25t^2/2}$. C’est la fonction caractéristique d’une loi normale d’espérance $70$ et de variance $9+16=25$, donc d’écart type $5$. Elle détermine la loi.",
+      explication: "$T_1$ a pour espérance $40$ et pour variance $3^2=9$ : $\\varphi_1(t)=e^{40it-9t^2/2}$. De même, $\\varphi_2(t)=e^{30it-16t^2/2}$. D’après l’étape précédente, on les multiplie : $\\varphi_1(t)\\,\\varphi_2(t)=e^{70it-25t^2/2}$. C’est la fonction caractéristique d’une loi normale d’espérance $70$ et de variance $25$, donc d’écart type $5$. Comme la fonction caractéristique détermine la loi, $T_1+T_2$ suit cette loi.",
     }),
     nombre({
       id: "depart-annonce",
@@ -238,7 +238,7 @@ export default {
           ? `Trop court : le risque de retard serait ${taux}.`
           : `Trop long : le risque de retard serait ${taux}, et le poste attendrait pour rien.`;
       },
-      explication: "On cherche $m$ tel que $\\mathrm{P}(T_1+T_2\\le m)=0{,}95$, soit $\\dfrac{m-70}{5}=1{,}645$. On trouve $m=70+1{,}645\\times 5\\approx 78{,}2$ minutes. Avec un écart type de $7$, on aurait annoncé trois minutes de trop.",
+      explication: "Si l’on annonce $m$ minutes, le convoi est en retard quand $T_1+T_2>m$. Un risque de $5$ % s’écrit donc $\\mathrm{P}(T_1+T_2\\le m)=0{,}95$. On centre et on réduit : $Z=\\dfrac{T_1+T_2-70}{5}$ suit la loi normale centrée réduite, et $\\mathrm{P}\\left(Z\\le\\dfrac{m-70}{5}\\right)=0{,}95$. D’après la table, $\\dfrac{m-70}{5}=1{,}645$, d’où $m=70+1{,}645\\times 5\\approx 78{,}2$ minutes. Avec un écart type de $7$, on aurait annoncé trois minutes de trop.",
     }),
   ],
 };

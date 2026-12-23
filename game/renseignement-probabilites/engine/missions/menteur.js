@@ -99,7 +99,7 @@ export default {
           erreur: "La loi des grands nombres ne le demande jamais : elle vaut aussi pour des lancers de dé.",
         },
       ],
-      explication: "$x\\,f(x)$ se comporte comme $\\dfrac{2}{\\pi x}$ à l’infini, d’intégrale divergente : $\\mathrm{E}(X)=+\\infty$. La loi des grands nombres promet que $\\overline X_n$ tend vers $\\mathrm{E}(X)$ quand cette espérance est finie. Ici, elle ne promet rien.",
+      explication: "$\\mathrm{E}(X)=\\displaystyle\\int_0^{+\\infty}x\\,f(x)\\,dx$, avec $x\\,f(x)=\\dfrac{2x}{\\pi(1+x^2)}$. En $+\\infty$, cette fonction est équivalente à $\\dfrac{2}{\\pi x}$, dont l’intégrale diverge : $\\mathrm{E}(X)=+\\infty$. L’indépendance et la même loi, elles, sont dans l’énoncé, et la loi normale n’est pas une hypothèse du théorème. La loi des grands nombres promet que $\\overline X_n$ tend vers $\\mathrm{E}(X)$ quand cette espérance est finie. Ici, elle ne promet rien.",
     }),
     nombre({
       id: "menteur-plafond",
@@ -136,7 +136,7 @@ export default {
         },
       ],
       indice: "Séparez deux cas : $X\\le 10$, où $Y=X$, et $X>10$, où $Y=10$. Ajoutez une intégrale et $10\\,\\mathrm{P}(X>10)$.",
-      explication: "$\\mathrm{E}(Y)=\\displaystyle\\int_0^{10}\\dfrac{2x}{\\pi(1+x^2)}\\,dx+10\\,\\mathrm{P}(X>10)=\\dfrac{\\ln 101}{\\pi}+10\\left(1-\\dfrac{2}{\\pi}\\arctan 10\\right)$, soit environ $1{,}47+0{,}63=2{,}10$ km. $Y$ est bornée : son espérance est finie, et la loi des grands nombres s’applique à elle.",
+      explication: "On intègre $\\min(x,10)\\,f(x)$ : $x\\,f(x)$ jusqu’à $10$, puis $10\\,f(x)$ au-delà. Donc $\\mathrm{E}(Y)=\\displaystyle\\int_0^{10}\\dfrac{2x}{\\pi(1+x^2)}\\,dx+10\\,\\mathrm{P}(X>10)$. Une primitive de $\\dfrac{2x}{1+x^2}$ est $\\ln(1+x^2)$, et $\\mathrm{P}(X>10)=1-\\dfrac{2}{\\pi}\\arctan 10$. On obtient $\\dfrac{\\ln 101}{\\pi}+10\\left(1-\\dfrac{2}{\\pi}\\arctan 10\\right)\\approx 1{,}47+0{,}63=2{,}10$ km. $Y$ est bornée : son espérance est finie, et la loi des grands nombres s’applique à elle.",
     }),
     choix({
       id: "menteur-limite",
@@ -158,7 +158,7 @@ export default {
           erreur: "Les sauts sont réels, mais la moyenne finit par rester au-dessus de $2{,}10$ km. Que se passe-t-il si l’on relève le plafond ?",
         },
       ],
-      explication: "Pour chaque plafond $A$, la moyenne plafonnée tend presque sûrement vers $\\mathrm{E}(\\min(X,A))\\ge\\dfrac{\\ln(1+A^2)}{\\pi}$. À terme, $\\overline X_n$ dépasse donc toute valeur inférieure à cette limite. Comme $\\ln(1+A^2)$ tend vers $+\\infty$ avec $A$, $\\overline X_n$ aussi. L’appareil ne dérive pas : c’est la moyenne.",
+      explication: "Soit $A$ un entier. Les distances plafonnées à $A$ sont bornées, indépendantes et de même loi : leur moyenne tend presque sûrement vers $\\mathrm{E}(\\min(X,A))$. L’étape précédente, avec $A$ au lieu de $10$, montre que cette espérance est au moins $\\dfrac{\\ln(1+A^2)}{\\pi}$. $\\overline X_n$ est au moins égale à la moyenne plafonnée : à terme, elle dépasse toute valeur inférieure à $\\dfrac{\\ln(1+A^2)}{\\pi}$. C’est vrai presque sûrement pour tous les entiers $A$ à la fois, et ce minorant tend vers $+\\infty$ avec $A$ : $\\overline X_n$ aussi. L’appareil ne dérive pas : c’est la moyenne.",
     }),
     nombre({
       id: "menteur-saut",
@@ -186,7 +186,7 @@ export default {
         },
       ],
       indice: "Calculez d’abord la probabilité que les cent éclairs tombent tous avant $100$ km.",
-      explication: "Un éclair tombe avant $100$ km avec la probabilité $\\dfrac{2}{\\pi}\\arctan 100\\approx 0{,}9936$. Les éclairs sont indépendants, donc la probabilité cherchée vaut $1-0{,}9936^{100}\\approx 0{,}47$. De tels sauts sont normaux : ils ne prouvent aucun sabotage.",
+      explication: "Le contraire de « au moins un éclair au-delà de $100$ km » est « tous avant $100$ km ». Un éclair tombe avant $100$ km avec la probabilité $\\dfrac{2}{\\pi}\\arctan 100\\approx 0{,}9936$. Les cent éclairs sont indépendants, donc ils y tombent tous avec la probabilité $0{,}9936^{100}\\approx 0{,}53$. La probabilité cherchée est $1-0{,}53\\approx 0{,}47$. De tels sauts sont normaux : ils ne prouvent aucun sabotage.",
     }),
     choix({
       id: "menteur-decision",

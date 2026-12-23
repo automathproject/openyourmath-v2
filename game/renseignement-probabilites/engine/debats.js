@@ -35,7 +35,7 @@ export default [
       ["Encore dix minutes en moyenne, comme si elle venait de démarrer."],
     ],
     aucun: "L’un des trois avis est juste. Comparez $\\mathrm{P}(X>20+t)$ sachant $X>20$ avec $\\mathrm{P}(X>t)$.",
-    explication: "$\\mathrm{P}(X>20+t\\mid X>20)=\\dfrac{e^{-(20+t)/10}}{e^{-20/10}}=e^{-t/10}$ : l’attente restante suit la même loi que l’attente de départ, de moyenne $10$ minutes. La loi exponentielle est sans mémoire.",
+    explication: "Pour une attente exponentielle de moyenne $10$, $\\mathrm{P}(X>x)=e^{-x/10}$. Dépasser $20+t$, c’est aussi dépasser $20$, donc $\\mathrm{P}(X>20+t\\mid X>20)=\\dfrac{\\mathrm{P}(X>20+t)}{\\mathrm{P}(X>20)}=\\dfrac{e^{-(20+t)/10}}{e^{-20/10}}=e^{-t/10}$ : l’attente restante suit la même loi que l’attente de départ, de moyenne $10$ minutes. La loi exponentielle est sans mémoire.",
   }),
   debat({
     id: "debat-arret",
@@ -48,7 +48,7 @@ export default [
       ["Il faut conditionner par un événement de probabilité $0{,}6$. On divise donc par $0{,}6$ : dix divisé par $0{,}6$, presque dix-sept minutes.", "L’idée de conditionner est bonne, mais quelle moyenne faut-il diviser par $0{,}6$ ? Dix minutes est déjà une moyenne sachant la voie fermée."],
     ],
     aucun: "L’un des trois avis est juste. Que devient la loi de l’attente quand on sait que la voie est fermée ?",
-    explication: "Sachant la voie fermée, l’attente est exponentielle de moyenne $10$ minutes. La division par $0{,}6$ s’applique à la moyenne générale : $\\mathrm{E}(T\\mid T>0)=\\dfrac{E(T)}{\\mathrm{P}(T>0)}=\\dfrac{6}{0{,}6}=10$. Une information change la loi, donc la moyenne.",
+    explication: "Sachant la voie fermée, l’attente est exponentielle de moyenne $10$ minutes. On peut le vérifier : $T$ est nulle quand la voie est libre, donc $\\mathrm{E}(T)=\\mathrm{E}(T\\mid T>0)\\times\\mathrm{P}(T>0)$, d’où $\\mathrm{E}(T\\mid T>0)=\\dfrac{6}{0{,}6}=10$. Une information change la loi, donc la moyenne.",
   }),
   debat({
     id: "debat-variance",
@@ -61,7 +61,7 @@ export default [
       ["Oui. Une covariance nulle signifie que $X$ et $Y$ sont indépendantes, donc les variances s’ajoutent.", "La formule est juste, mais pas la raison. La mission vient de montrer que ces deux coordonnées sont dépendantes."],
     ],
     aucun: "L’un des trois avis est juste, raison comprise. Développez $\\mathrm{V}(X+Y)$.",
-    explication: "$\\mathrm{V}(X+Y)=\\mathrm{V}(X)+\\mathrm{V}(Y)+2\\,\\mathrm{Cov}(X,Y)$ : une covariance nulle suffit, même si les variables sont dépendantes. L’indépendance est une condition plus forte. Elle serait nécessaire pour multiplier les densités, pas pour ajouter les variances.",
+    explication: "$\\mathrm{V}(X+Y)$ est l’espérance du carré de $(X-\\mathrm{E}(X))+(Y-\\mathrm{E}(Y))$. En développant, $\\mathrm{V}(X+Y)=\\mathrm{V}(X)+\\mathrm{V}(Y)+2\\,\\mathrm{Cov}(X,Y)$ : une covariance nulle suffit, même si les variables sont dépendantes. L’indépendance est une condition plus forte. Elle serait nécessaire pour multiplier les densités, pas pour ajouter les variances.",
   }),
   debat({
     id: "debat-pluie",
@@ -74,7 +74,7 @@ export default [
       ["Il passe sous $5$ minutes : les deux étapes varient ensemble, donc leurs écarts se compensent.", "Des écarts se compensent quand l’un est positif et l’autre négatif. Ici, vont-ils dans le même sens ?"],
     ],
     aucun: "L’un des trois avis est juste. Écrivez $\\mathrm{V}(T_1+T_2)$ avec la covariance, puis cherchez son signe.",
-    explication: "$\\mathrm{V}(T_1+T_2)=25+2\\,\\mathrm{Cov}(T_1,T_2)$, et la covariance est positive : les retards s’accumulent. Elle ne dépasse jamais $3\\times 4=12$, donc la variance est d’au plus $49$ et l’écart type d’au plus $7$ minutes. La durée annoncée de $78{,}2$ minutes ne tient plus ses $5$ %.",
+    explication: "$\\mathrm{V}(T_1+T_2)=9+16+2\\,\\mathrm{Cov}(T_1,T_2)$, et la covariance est positive, car les deux étapes ralentissent en général ensemble. D’après l’inégalité de Cauchy-Schwarz, elle ne dépasse pas le produit des écarts types, $3\\times 4=12$. La variance est donc d’au plus $25+24=49$, et l’écart type d’au plus $7$ minutes. La durée annoncée de $78{,}2$ minutes ne tient plus ses $5$ %.",
   }),
   debat({
     id: "debat-borne",
@@ -86,7 +86,7 @@ export default [
       ["Le risque est d’au moins $16$ %. Il faut reprendre des mesures.", "Relisez le sens de l’inégalité : la borne est-elle au-dessus ou au-dessous du risque ?"],
       ["Tchebychev est toujours très pessimiste. Le vrai risque est forcément sous $5$ %.", "C’est vrai pour un bruit normal. Mais on ne sait rien de la loi du bruit : pensez à de très rares erreurs énormes."],
     ],
-    explication: "On sait seulement que le risque est d’au plus $16$ %. Avec un bruit normal, il vaut $1{,}2$ %. Mais avec un bruit presque toujours nul et de rares pics de $50$ m, dans un sens ou dans l’autre, il approche $15$ %, pour le même écart type. Sans autre information, aucun des trois ne peut conclure.",
+    explication: "On sait seulement que le risque est d’au plus $16$ %. Avec un bruit normal, $0{,}5$ m représente $2{,}5$ écarts types de $M_n$ : le risque vaut $1{,}2$ %. Mais imaginons un bruit presque toujours nul, avec des pics de $50$ m, dans un sens ou dans l’autre, une fois sur $625$ : sa variance est $\\dfrac{50^2}{625}=4$. Un seul pic décale la moyenne de $100$ mesures de $0{,}5$ m, et la probabilité d’en avoir au moins un approche $15$ %. Sans autre information, aucun des trois ne peut conclure.",
   }),
   debat({
     id: "debat-mediane",
@@ -99,7 +99,7 @@ export default [
       ["Prenons la distance que la moitié des éclairs ne dépasse pas. Elle se rapproche de $d$."],
     ],
     aucun: "L’un des trois avis est juste. Calculez $\\mathrm{P}(X\\le d)$.",
-    explication: "$\\mathrm{P}(X\\le d)=\\mathrm{P}\\left(\\Theta\\le\\frac{\\pi}{4}\\right)=\\dfrac12$ : $d$ est la médiane de $X$. La proportion d’éclairs sous une distance donnée vérifie la loi des grands nombres, donc la médiane observée converge vers $d$. Une espérance infinie n’interdit pas d’estimer : elle interdit d’utiliser la moyenne.",
+    explication: "$X\\le d$ équivaut à $\\tan\\Theta\\le 1$, soit $\\Theta\\le\\frac{\\pi}{4}$. L’angle est uniforme sur $\\left]0,\\frac{\\pi}{2}\\right[$, donc $\\mathrm{P}(X\\le d)=\\dfrac12$ : $d$ est la médiane de $X$. D’après la loi des grands nombres, la proportion d’éclairs avant une distance fixée tend vers sa probabilité : moins de $\\frac12$ avant $d$, plus de $\\frac12$ après. La médiane observée se rapproche donc de $d$. Une espérance infinie n’interdit pas d’estimer : elle interdit d’utiliser la moyenne.",
   }),
   debat({
     id: "debat-cloche",
