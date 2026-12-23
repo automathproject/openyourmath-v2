@@ -10,8 +10,10 @@ export function ecran({ reperes, pages, retour, change = (_) => {} }) {
   const boutons = () => reperes.querySelectorAll("[data-aller],[data-volet]");
   function marquer() {
     const couvert = etroit.matches && corps.classList.contains("volet-ouvert");
+    // La radio n’a pas de bouton dans les repères : l’étape reste marquée.
+    const horsRepere = volet === "radio";
     for (const b of boutons()) {
-      const ici = b.dataset.volet ? (couvert || !etroit.matches) && b.dataset.volet === volet : !couvert && b.dataset.aller === page;
+      const ici = b.dataset.volet ? (couvert || !etroit.matches) && b.dataset.volet === volet : (!couvert || horsRepere) && b.dataset.aller === page;
       if (ici) b.setAttribute("aria-current", b.dataset.aller ? "step" : "true");
       else b.removeAttribute("aria-current");
     }
@@ -20,7 +22,7 @@ export function ecran({ reperes, pages, retour, change = (_) => {} }) {
   // réduites, puis répliques et contexte repliés, qu’un clic rouvre.
   function ajuster() {
     if (!corps.classList.contains("jeu")) return;
-    for (const p of document.querySelectorAll("#ecran [data-page]:not([hidden]),#infos,#essais")) {
+    for (const p of document.querySelectorAll("#ecran [data-page]:not([hidden]),#infos,#essais,#radio")) {
       delete p.dataset.serre;
       const replis = p.querySelectorAll("details.repli");
       for (const d of replis) d.open = true;

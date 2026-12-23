@@ -66,7 +66,7 @@ export function ecranEnseignant({ data, auth, commande, envoyer, call }) {
       const n = q.premier + q.second + q.manquee;
       const part = (x) => (n ? Math.round((100 * x) / n) : 0);
       return `<li><b>${k + 1}. ${math(q.question)}</b>${n || q.enCours ? `<span class="repartition" aria-hidden="true"><i class="v1" style="flex:${q.premier}"></i><i class="v2" style="flex:${q.second}"></i><i class="v0" style="flex:${q.manquee}"></i></span>
-<span class="conseil">${n ? (q.pari ? `${part(q.premier)} % ont gagné leur pari` : `${part(q.premier)} % au premier essai, ${part(q.second)} % au second, ${part(q.manquee)} % manquée`) + ` · ${pluriel(n, "réponse")}` : "Aucune réponse définitive"}${q.enCours ? ` · ${q.enCours} en cours` : ""}${q.temps === undefined ? "" : ` · temps médian : ${duree(q.temps)}`}</span>` : `<span class="conseil">Pas encore de réponse</span>`}
+<span class="conseil">${n ? (q.pari ? `${part(q.premier)} % ont gagné leur pari` : `${part(q.premier)} % au premier essai, ${part(q.second)} % au second, ${part(q.manquee)} % manquée`) + ` · ${pluriel(n, "réponse")}` : "Aucune réponse définitive"}${q.enCours ? ` · ${q.enCours} en cours` : ""}${q.temps === undefined ? "" : ` · temps médian : ${duree(q.temps)}`}</span>` : `<span class="conseil">Pas encore de réponse</span>`}${q.pistes ? `<span class="conseil">Appels radio : ${pluriel(q.pistes, "élève")} pour la piste${q.methodes ? `, ${q.methodes} pour la méthode` : ""}</span>` : ""}
 ${q.erreurs.length ? `<div>${q.pari ? "Paris perdus" : "Erreurs les plus fréquentes"}<ul>${q.erreurs.map((e) => `<li>${math(e.texte)} <span class="conseil">(${e.n} fois)</span></li>`).join("")}</ul></div>` : ""}<details><summary>${q.pari ? "Choix garanti" : "Réponse attendue"}</summary><p>${math(q.solution)}</p></details></li>`;
     }).join("");
     show(`Mission ${m.numero} · ${esc(m.titre)}`, `<p class="conseil">Cette page montre des réponses d’élèves, sans nom. Les solutions restent repliées.</p><ol class="questions">${total}</ol>`, true);
@@ -77,7 +77,7 @@ ${q.erreurs.length ? `<div>${q.pari ? "Paris perdus" : "Erreurs les plus fréque
     show(esc(p.name), `<p>${pts(p.score)} points · ${pluriel(p.errors, "erreur")}</p>
 ${jouees.length ? `<ul class="detail">${jouees.map((m) => {
       const s = p.suivi[m.id];
-      return `<li><b>${m.numero}. ${esc(m.titre)}</b> <span class="conseil">${pts(s.points)} / ${m.maximum} points${s.temps === undefined ? "" : ` · ${duree(s.temps)}`}${s.bonus ? ` · bonus de rapidité + ${s.bonus}` : ""}</span><span class="marques">${[...s.codes, ...(s.debat ?? "")].map((c, k) => `<i class="${marques[c][1]}" role="img" aria-label="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}" title="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}">${marques[c][2]}</i>`).join("")}</span></li>`;
+      return `<li><b>${m.numero}. ${esc(m.titre)}</b> <span class="conseil">${pts(s.points)} / ${m.maximum} points${s.temps === undefined ? "" : ` · ${duree(s.temps)}`}${s.bonus ? ` · bonus de rapidité + ${s.bonus}` : ""}${s.appels ? ` · ${pluriel(s.appels, "appel")} radio` : ""}</span><span class="marques">${[...s.codes, ...(s.debat ?? "")].map((c, k) => `<i class="${marques[c][1]}" role="img" aria-label="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}" title="${k < s.codes.length ? "Étape " + (k + 1) : "Désaccord"} : ${marques[c][0]}">${marques[c][2]}</i>`).join("")}</span></li>`;
     }).join("")}</ul><p class="conseil"><i class="v1">✓</i> premier essai · <i class="v2">✓</i> second essai · <i class="v0">✗</i> manquée · … un essai manqué. La dernière case est le désaccord, s’il y en a un.</p>` : "<p>Pas encore de réponse.</p>"}
 ${status === "closed" ? "" : `<h3>Accès et score</h3><p class="boutons"><button type="button" id="acces">Nouveau code de reprise</button><button type="button" id="exclure">Exclure de la séance</button></p><p class="code petit"><output></output></p>
 <form id="renommer"><label>Pseudonyme<input name="name" maxlength="32" value="${esc(p.name)}" required></label><button>Renommer</button></form>
@@ -106,6 +106,7 @@ ${status === "closed" ? "" : `<h3>Accès et score</h3><p class="boutons"><button
       [`Mission ${m.numero} · points`, (p) => p.suivi[m.id]?.points ?? ""],
       [`Mission ${m.numero} · étapes`, (p) => p.suivi[m.id] ? `${[...p.suivi[m.id].codes].filter((c) => /\d/.test(c)).length} sur ${p.suivi[m.id].codes.length}` : ""],
       [`Mission ${m.numero} · minutes`, (p) => p.suivi[m.id]?.temps === undefined ? "" : Math.round(p.suivi[m.id].temps / 6) / 10],
+      [`Mission ${m.numero} · appels radio`, (p) => p.suivi[m.id] ? (p.suivi[m.id].appels ?? 0) : ""],
     ]).concat([["Bonus de rapidité · points", (p) => Object.values(p.suivi).reduce((n, s) => n + (s.bonus ?? 0), 0)], ["Désaccords · points", (p) => Object.values(p.suivi).reduce((n, s) => n + (s.debatPoints ?? 0), 0)]])));
   }
 

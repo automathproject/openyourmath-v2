@@ -82,6 +82,7 @@ export function createVoices(player, url) {
     }
     current = null;
   }
+  // Rend la durée de la réplique, en secondes, quand elle commence ; rien si elle est muette.
   async function say(key, { radio: onAir = false, echo = 0 } = {}) {
     stop();
     if (!key || !player.enabled()) return;
@@ -109,6 +110,7 @@ export function createVoices(player, url) {
       if (mine === turn) current = null;
     };
     source.start();
+    return buffer.duration;
   }
   return { say, stop, list };
 }

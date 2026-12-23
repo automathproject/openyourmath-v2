@@ -9,8 +9,9 @@ import {
 import missions from "./missions/index.js";
 import debats from "./debats.js";
 import { fiches } from "./fiches.js";
+import { appeler, radio } from "./indices.js";
 import { rejouer } from "./nuit.js";
-import { accessible, bonusActif, chronometrer, crediter, ouvrir, partir, regleBonus, suivi, tableau } from "./classe.js";
+import { accessible, bonusActif, bonusEnJeu, chronometrer, crediter, ouvrir, partir, regleBonus, suivi, tableau } from "./classe.js";
 
 // Barème validé (D18) : tous les points au premier essai, la moitié au
 // second, puis la réponse est donnée et la partie continue. Un pari n’a qu’un
@@ -78,7 +79,7 @@ function etapeFinie(e, { data, essais, fin }) {
 }
 // Le joueur ne reçoit de l’étape en cours que l’énoncé, ses propositions et le
 // commentaire de son dernier essai. Rien des étapes suivantes.
-function etapeOuverte(mission, e, { data, essais: faits }) {
+function etapeOuverte(mission, e, { data, essais: faits }, appels) {
   const dernier = faits.at(-1);
   return {
     id: e.id,
@@ -87,6 +88,7 @@ function etapeOuverte(mission, e, { data, essais: faits }) {
     question: e.question,
     ...e.publier(data),
     replique: mission.repliques[e.id],
+    radio: appels,
     essai: faits.length + 1,
     essais: permis(e),
     enJeu: gain(e, faits.length + 1),
@@ -110,7 +112,7 @@ function desaccord(p, m, ferme) {
     avis: d.avis,
     ...(e.fin
       ? { finie: etapeFinie(d, e) }
-      : { courante: etapeOuverte({ etapes: [d], repliques: {} }, d, e) }),
+      : { courante: etapeOuverte({ etapes: [d], repliques: {} }, d, e, radio(p, d)) }),
   };
 }
 
@@ -144,7 +146,7 @@ function dossier(s, p, m) {
       .filter((x) => etat(p, x).fin)
       .map((x) => etapeFinie(x, etat(p, x))),
     ...(e
-      ? !ferme && { courante: etapeOuverte(m, e, etat(p, e)) }
+      ? !ferme && { courante: etapeOuverte(m, e, etat(p, e), radio(p, e, { parle: m.repliques[e.id]?.qui, bonusEnJeu: bonusEnJeu(s, p, m) })) }
       : {
           bilan: {
             texte: m.bilans[niveau].texte,
@@ -163,7 +165,7 @@ function dossier(s, p, m) {
   };
 }
 
-const epilogue = {
+export const epilogue = {
   qui: "La colonelle",
   texte: "Vous m’avez donné des nombres. Ce sont vos hypothèses qui ont fait passer le convoi.",
 };
@@ -200,8 +202,9 @@ export const scenario = {
       partir(p, m, now);
       return chronometrer(p, m, now);
     }
-    const e = q.action === "answer" && ouverte(s, p, q.i);
+    const e = ["answer", "appel"].includes(q.action) && ouverte(s, p, q.i);
     must(e, "Cette étape est fermée.");
+    if (q.action === "appel") return appeler(p, e, q.niveau);
     const etape = (p.etapes[e.id] ??= etat(p, e));
     // Un double envoi du même essai ne doit pas consommer le suivant.
     must(q.essai === etape.essais.length + 1, "Réponse déjà enregistrée.");

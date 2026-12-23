@@ -214,8 +214,8 @@ test("Le bonus de rapidité demande vitesse et justesse, et l’enseignant peut 
     return voir(v, m.id).bonus;
   }
   const { minutes } = regleBonus(m), duree = minutes - 1;
-  assert.equal(partie({ duree }), 6);
-  assert.equal(partie({ duree, fautes: 1 }), 6);
+  assert.equal(partie({ duree }), 8);
+  assert.equal(partie({ duree, fautes: 1 }), 8);
   assert.equal(partie({ duree, fautes: 2 }), undefined);
   assert.equal(partie({ duree: minutes + 1 }), undefined);
   // Une longue pause compte dans le bonus, même si le suivi du temps l’ignore.

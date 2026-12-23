@@ -49,9 +49,9 @@ export const math = (text) => {
     }
     const formule = souder(katex.renderToString(parts[i], { throwOnError: false }));
     const nombre = /^[\d{},\\ ]+$/.test(parts[i]);
-    const suite = parts[i + 1]?.match(nombre ? /^( ?[?!:;».,)]+| (?!(?:à|et|ou|car|si) )[\p{L}%]+[.,)]*)/u : /^ ?[?!:;».,)]+/u)?.[0] ?? "";
+    const suite = parts[i + 1]?.match(nombre ? /^((?: ?[?!:;».,)]+)+| (?!(?:à|et|ou|car|si) )[\p{L}%]+[.,)]*)/u : /^(?: ?[?!:;».,)]+)+/u)?.[0] ?? "";
     if (suite) parts[i + 1] = parts[i + 1].slice(suite.length);
-    html += bloc(formule + esc(suite.replace(" ", "\u00a0")));
+    html += bloc(formule + esc(suite.replaceAll(" ", "\u00a0")));
   }
   return html;
 };

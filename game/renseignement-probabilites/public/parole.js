@@ -40,3 +40,5 @@ export function partition(mots, rythme = 1) {
   suite.push({ t, forme: FORMES.fermee, regard: REGARDS.droit });
   return { suite, duree: t };
 }
+// Dite en salle de veille, tant que la nuit n’est pas jouée.
+export const ACCUEIL = { qui: "La colonelle", texte: "Vous n’aurez jamais la vérité, seulement des mesures. Dites-moi ce que vous supposez en les utilisant." };

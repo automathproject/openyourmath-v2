@@ -7,17 +7,19 @@
 import { esc } from "./kit/forms.js";
 import { math } from "./kit/math.js";
 import { FORMES, partition, REGARDS } from "./parole.js";
+import * as son from "./son.js";
 
 const COTE = 460, BOUCHE = [146, 212, 172, 116], YEUX = [148, 114, 168, 66];
 
-// Le sergent est pressé, l’adjudante pèse ses mots.
+// Le sergent est pressé, l’adjudante pèse ses mots. Le central n’a pas de visage.
 const EQUIPE = {
   "La colonelle": { feuille: "colonelle", rythme: 1 },
   "Le sergent": { feuille: "sergent", rythme: 1.18 },
   "L’adjudante": { feuille: "adjudante", rythme: 0.92 },
+  "Le central radio": { rythme: 1 },
 };
 export const parler = ({ qui, texte }) =>
-  `<blockquote class="parle" data-qui="${esc(qui)}"><canvas class="portrait" width="240" height="240" aria-hidden="true"></canvas><div><b>${esc(qui)}</b> <span class="paroles">${math(`« ${texte} »`)}</span></div></blockquote>`;
+  `<blockquote class="parle${EQUIPE[qui].feuille ? "" : " sans-visage"}" data-qui="${esc(qui)}" data-texte="${esc(texte)}">${EQUIPE[qui].feuille ? `<canvas class="portrait" width="240" height="240" aria-hidden="true"></canvas>` : ""}<div><b>${esc(qui)}</b> <span class="paroles">${math(`« ${texte} »`)}</span></div></blockquote>`;
 
 const feuilles = {};
 const charger = (nom) => (feuilles[nom] ??= new Promise((bon, mauvais) => {
@@ -30,6 +32,7 @@ const charger = (nom) => (feuilles[nom] ??= new Promise((bon, mauvais) => {
 // Composé en taille réelle, puis réduit d’un coup : le trait reste doux et sans raccord.
 let atelier;
 function dessiner(toile, image, pose) {
+  if (!toile) return;
   atelier ??= Object.assign(document.createElement("canvas"), { width: COTE, height: COTE });
   composer(atelier, image, pose);
   const c = toile.getContext("2d");
@@ -89,11 +92,27 @@ function suivante() {
     if (visible(r.bloc)) dire(r);
   }
 }
-function dire(r) {
+async function dire(r) {
   const { bloc, toile, image, liste } = r;
-  const { suite, duree } = partition(liste.map((m) => m.texte), r.rythme);
+  const mots = liste.map((m) => m.texte);
+  let { suite, duree } = partition(mots, r.rythme);
   enCours = r;
   dites.add(r.cle);
+  // Avec le son, la bouche et les mots prennent la durée de l’enregistrement.
+  const secondes = son.actif() ? await son.dire(bloc.dataset.qui, bloc.dataset.texte, !!bloc.closest("#radio")) : undefined;
+  if (secondes) ({ suite, duree } = partition(mots, (r.rythme * (duree - 150)) / Math.max(300, secondes * 1000 - 150)));
+  // Sans animation, seule la voix se fait entendre.
+  if (calme()) {
+    const fin = performance.now() + (secondes ?? 0) * 1000;
+    const veille = setInterval(() => {
+      if (performance.now() < fin && visible(bloc)) return;
+      clearInterval(veille);
+      if (!visible(bloc)) son.taire();
+      enCours = undefined;
+      suivante();
+    }, 100);
+    return;
+  }
   for (const m of liste) m.el.classList.remove("dit");
   bloc.classList.add("en-cours");
   const debut = performance.now();
@@ -107,6 +126,7 @@ function dire(r) {
       regard = e.regard ?? regard;
     }
     if (fini) {
+      if (secondes && t < duree) son.taire();
       bloc.classList.remove("en-cours");
       dessiner(toile, image);
       enCours = undefined;
@@ -131,16 +151,17 @@ export function animer(racine) {
     const toile = bloc.querySelector("canvas"), paroles = bloc.querySelector(".paroles");
     const cle = paroles.textContent;
     const { feuille, rythme } = EQUIPE[bloc.dataset.qui];
-    charger(feuille).then((image) => {
+    Promise.resolve(feuille && charger(feuille)).then((image) => {
       dessiner(toile, image);
-      if (calme()) return;
+      if (calme() && !son.actif()) return void (bloc.rejouer = () => dire({ bloc, toile, image, cle, rythme, liste: morceaux(paroles) }));
       const r = { bloc, toile, image, cle, rythme, liste: morceaux(paroles) };
       const demander = () => {
         if (enCours === r || attente.includes(r)) return;
         attente.push(r);
         suivante();
       };
-      toile.onclick = demander;
+      if (toile) toile.onclick = demander;
+      bloc.rejouer = demander;
       if (dites.has(cle)) return;
       // Sur téléphone, le volet peut être caché : elle attend d’être vue pour parler.
       const guet = new IntersectionObserver((vues) => {
@@ -149,8 +170,13 @@ export function animer(racine) {
         if (!dites.has(cle)) demander();
       }, { threshold: 0.5 });
       guet.observe(bloc);
-    }, () => toile.remove());
+    }, () => toile?.remove());
   }
+}
+// Le son vient d’être activé : on entend d’abord la réplique que l’on a sous les yeux.
+export function reprendre() {
+  if (enCours) return;
+  [...document.querySelectorAll(".parle")].find((b) => b.rejouer && visible(b))?.rejouer();
 }
 // Une nouvelle partie réentend tout.
 export const oublier = () => dites.clear();

@@ -15,6 +15,7 @@ Depuis `game/`, lancer `npm run proba`, puis ouvrir <http://127.0.0.1:3230>. Les
 | [engine/game.js](engine/game.js) | Dossiers, ouverture des étapes une à une, essais, points, vues |
 | [engine/classe.js](engine/classe.js) | Séance de classe : missions ouvertes, suivi, erreurs fréquentes |
 | [engine/rythme.js](engine/rythme.js) | Temps réaliste de chaque étape, estimé d’après les corrigés ; fixe le bonus de rapidité |
+| [engine/indices.js](engine/indices.js), [public/radio.js](public/radio.js), [public/indices.js](public/indices.js) | Appel radio : pistes et méthodes, leur volet, et les dessins à manipuler |
 | [public/classe.js](public/classe.js) | Écran enseignant |
 | [public/ecran.js](public/ecran.js) | Écran unique, sans défilement : repères en haut, volet à gauche, une page à la fois, ajustement automatique. Contrôlé par `tests/browser-ecran.js` |
 | [tools/modeles](tools/modeles/README.md) | Modèles 3D produits par script Blender vers `public/modeles/convoi.glb` ; placés par `public/scene/modeles.js` |
@@ -27,9 +28,19 @@ Depuis `game/`, lancer `npm run proba`, puis ouvrir <http://127.0.0.1:3230>. Les
 | [public/](public/) | Interface, courbes et styles |
 | [exercices/](exercices/) | Énoncés et corrigés TeX de référence, `Tj5w`, `bRg7` et `Hc8n` |
 
-**Ajouter une mission.** Écrire son fichier et son exercice, l’inscrire dans `engine/missions/index.js` et `exercices/references.json`, puis donner sa figure de bilan dans `public/courbe.js`. Ne jamais changer l’identifiant d’une étape : il sert de clé aux parties enregistrées.
+**Ajouter une mission.** Écrire son fichier et son exercice, l’inscrire dans `engine/missions/index.js` et `exercices/references.json`, puis donner sa figure de bilan dans `public/courbe.js` et ses indices dans `engine/indices.js` et `conception/indices.md`. Ne jamais changer l’identifiant d’une étape : il sert de clé aux parties enregistrées.
 
 Tests : `npm test` depuis `game/`, et `npm run test:browser` depuis ce dossier.
+
+## Voix
+
+Les voix de `public/voix/` sont fabriquées sur l’ordinateur du développeur par Piper et versionnées : le serveur n’a besoin ni de Piper ni de ffmpeg. Après la modification d’une réplique sonorisée, `npm test` signale la voix à refaire :
+
+```bash
+node tools/voix/generer.js
+```
+
+Les répliques et la voix de chaque personnage sont dans `tools/voix/repliques.js`, la façon de dire chaque formule dans `tools/voix/lecture.js`, les licences dans `public/voix/CREDITS.md`.
 
 ## Conception
 

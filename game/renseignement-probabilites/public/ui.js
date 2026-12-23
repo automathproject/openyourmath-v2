@@ -7,9 +7,12 @@ import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
 import { carnet } from "./carnet.js";
 import { afficherNuits, volet as voletNuits } from "./nuits.js";
-import { animer, oublier, parler } from "./portrait.js";
-import { terrain } from "./terrain.js";
-import { bilans, essai, figures } from "./courbe.js";
+import { animer, oublier, parler, reprendre } from "./portrait.js";
+import { ACCUEIL } from "./parole.js";
+import * as son from "./son.js";
+import { afficherRadio, boutonRadio } from "./radio.js";
+import { lois, terrain } from "./terrain.js";
+import { bilans, essai, figures, lectures } from "./courbe.js";
 import { carte, nuit } from "./route.js";
 import { ecranEnseignant } from "./classe.js";
 import { vue3d } from "./vue3d.js";
@@ -62,6 +65,18 @@ const affichage = ecran({
   },
   retour: () => commande(async () => { if ((await flush()) !== false) salle(); }),
 });
+// Le son est coupé à chaque ouverture : en classe, il ne démarre jamais tout seul.
+function boutonSon() {
+  const oui = son.actif();
+  $("#son").hidden = !data || data.teacher;
+  $("#son").setAttribute("aria-pressed", String(oui));
+  $("#son").setAttribute("aria-label", oui ? "Couper le son" : "Activer le son");
+  $("#son").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="${oui ? "M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" : "M16 9.5l5 5M21 9.5l-5 5"}"/></svg><span>${oui ? "Son activé" : "Activer le son"}</span>`;
+}
+$("#son").onclick = async () => {
+  if (await son.basculer()) reprendre();
+  boutonSon();
+};
 const surPlace = essais({ hote: $("#essais"), change() {
     // Un geste dans la scène ouvre le panneau qui l’explique.
     if (affichage.ou().volet !== "essais") affichage.volet("essais", affichage.ou().ouvert);
@@ -70,7 +85,10 @@ const surPlace = essais({ hote: $("#essais"), change() {
   }, scenePrete: () => scene.prete() });
 const scene = vue3d({
   essais: surPlace,
+  math,
+  detail: { lois: (id) => lois[id], change: commenter },
   nuitee: (e) => compterNuits(e),
+  bruit: son.bruit,
   hote: $("#scene"),
   ouvrir: (id) => !dossier && ouvrirDossier(id),
   echec() {
@@ -115,11 +133,24 @@ function surLeTerrain(page) {
     affichage.ajuster();
   }
   scene.reagir(oui && affichage.ou().volet === "infos" ? { id: dossier, bilan: mission().bilan } : undefined);
+  if (oui && vuDeFace !== undefined) commenter(vuDeFace);
+}
+// Un histogramme vu de face a son propre commentaire.
+let vuDeFace;
+function commenter(i) {
+  vuDeFace = i;
+  const p = $("#terrain p");
+  if (!p) return;
+  const m = mission();
+  p.innerHTML = math(i === undefined ? terrain[m.id](m.bilan) : lois[m.id][i].texte);
+  for (const b of document.querySelectorAll("#terrain [data-loi]")) b.setAttribute("aria-pressed", String(+b.dataset.loi === i));
+  affichage.ajuster();
 }
 // Passage de la 3D à la 2D, ou l’inverse, dans un dossier.
 const redessiner = () => (mission().bilan ? afficher(mission(), affichage.ou()) : decor());
 function decor() {
   bouton();
+  boutonSon();
   surPlace.afficher(dossier && data && !data.teacher ? mission() : undefined, relief);
   if (relief && data && !data.teacher) scene.afficher(data.missions, dossier && mission().numero);
   else scene.fermer();
@@ -138,6 +169,7 @@ function accueil() {
   auth = data = sync = cache = dossier = undefined;
   nuitVue = nuitVive = false;
   oublier();
+  son.quitter();
   $("footer").hidden = $("#secret").hidden = true;
   $("#secret output").textContent = "";
   document.body.classList.remove("prof");
@@ -241,7 +273,12 @@ function apply(vue) {
   const m = mission();
   const deja = avant.missions.find((x) => x.id === dossier).bilan;
   // Étape réussie : d’abord sa correction, puis le joueur passe à la suite.
-  afficher(m, { page: deja ? "debat" : m.courante?.retour ? "etape" : "fini-" + m.finies.at(-1).id });
+  // Une étape jugée s’entend aussi ; un pari perdu compte comme une erreur.
+  const jugee = m.bilan?.desaccord?.finie ?? m.finies.at(-1);
+  son.bruit(!enCours(m)?.retour && jugee.points > 0 ? "juste" : "faux");
+  // Après une erreur, la piste déjà ouverte reste sous les yeux.
+  const garde = enCours(m)?.retour && affichage.ou().volet === "radio";
+  afficher(m, { ...(garde && { volet: "radio" }), page: deja ? "debat" : m.courante?.retour ? "etape" : "fini-" + m.finies.at(-1).id });
   viser(enCours(m)?.retour ? "#retour" : "[data-page]:not([hidden]) h2");
 }
 // Le sondage d’une classe, toutes les trois secondes : l’écran ne bouge que si
@@ -267,6 +304,21 @@ function rafraichir(vue) {
   afficher(mission(), ferme ? {} : ouEtait);
   if (ferme) notify(vue.status === "closed" ? "La séance est terminée. Votre nuit finale vous attend en salle de veille." : "Votre enseignant a fermé ce dossier. Vos réponses sont conservées.");
 }
+// Appel radio : le brouillon est gardé, la page ne change pas, la réponse arrive dans le volet.
+let voletAvant = "infos";
+const appeler = (niveau) =>
+  commande(async () => {
+    const { page } = affichage.ou();
+    if ((await flush()) === false) return;
+    const vue = await call({ ...auth, action: "appel", i: enCours(mission()).id, niveau });
+    data = vue;
+    sync.update(vue);
+    book.remember(auth, vue);
+    son.bruit("radio");
+    afficher(mission(), { page, volet: "radio", ouvert: true });
+    $("#radio h2").focus({ preventScroll: true });
+    $("#radio").scrollTop = niveau === 2 ? $("#radio").scrollHeight : 0;
+  });
 function viser(selecteur) {
   const cible = $(selecteur);
   cible.tabIndex = -1;
@@ -308,7 +360,7 @@ function salle(garder = false) {
     const { nuits } = ev.target.dataset;
     if (nuits) mille(nuits === "poste" ? undefined : nuits);
   };
-  $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(data.missions, relief)}${epilogue ? "" : parler({ qui: "La colonelle", texte: "Vous n’aurez jamais la vérité, seulement des mesures. Dites-moi ce que vous supposez en les utilisant." })}</div>`;
+  $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(data.missions, relief)}${epilogue ? "" : parler(ACCUEIL)}</div>`;
   $("#game").innerHTML = `<section class="carte page" data-page="dossiers" aria-label="Dossiers">
 ${data.status === "closed" ? "<p>La séance est terminée. Vous pouvez relire vos dossiers.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}
 <ul class="dossiers">${missions.map((m) => `<li><button type="button" class="${m === conseil ? "primary" : ""}" data-mission="${m.id}"><b class="numero n${m.bilan?.niveau ?? ""}">${m.numero}</b><span class="nom">${esc(m.titre)}</span><small>${etat(m)}</small><span class="points">${pts(m.score)} / ${m.maximum}</span>${progression(m)}</button></li>`).join("")}</ul>
@@ -398,11 +450,12 @@ function saisie(e, texte = math) {
       const essayee = e.retour?.x === k;
       return `<label class="option ${essayee ? "essayee" : ""}"><input type="radio" name="x" value="${k}" required ${essayee ? "disabled" : ""}><span>${texte(o)}</span></label>`;
     }).join("")}</fieldset>`;
-  return `<div class="nombre"><label for="valeur">Votre réponse, un nombre ou un calcul</label><span><input id="valeur" name="x" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required> ${esc(e.unite ?? "")}</span>${clavierCalcul()}</div>`;
+  const lecture = lectures[e.id];
+  return `${lecture ? lecture.html() : ""}<div class="nombre"><label for="valeur">${lecture ? "Votre lecture, au curseur ou au clavier" : "Votre réponse, un nombre ou un calcul"}</label><span><input id="valeur" name="x" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required> ${esc(e.unite ?? "")}</span>${lecture ? "" : clavierCalcul()}</div>`;
 }
 
 const formulaire = (e, texte) => `${e.retour ? `<div class="${e.retour.apercu ? "avec-figure" : ""}"><p id="retour" class="retour"><b>Pas encore.</b> ${math(e.retour.texte)}</p>${e.retour.apercu ? `<div class="figures">${essai(e.retour.apercu)}</div>` : ""}</div>` : ""}
-<form id="reponse">${saisie(e, texte)}<p class="pied"><button class="primary">Valider ma réponse</button>
+<form id="reponse">${saisie(e, texte)}<p class="pied"><button class="primary">Valider ma réponse</button>${boutonRadio(e.radio)}
 <small>${e.essais === 1 ? "Un seul essai, choix définitif" : `${e.essai === 1 ? "Deux essais" : "Dernier essai"} · ${e.enJeu} points en jeu`}</small></p></form>`;
 // Trois avis plausibles sur une même situation : chaque avis est une proposition.
 function debat({ titre, avis, courante: e, finie: f }) {
@@ -421,9 +474,13 @@ function afficher(m, { page, volet = "infos", ouvert = false } = {}) {
   const e = enCours(m), d = bilan?.desaccord;
   $("#infos").hidden = false;
   const lieu = relief && bilan && terrain[m.id];
-  $("#infos").innerHTML = `${lieu ? `<div id="terrain" hidden><h2>Sur le terrain</h2><p>${math(lieu(bilan))}</p><button type="button" id="rejouer">Rejouer</button></div><details id="enonce" open><summary>Énoncé</summary>` : "<h2>Énoncé</h2>"}<p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${parler(m.ouverture)}${m.regleBonus ? `<p class="conseil">Bonus de ${m.regleBonus.points} points si vous finissez en moins de ${m.regleBonus.minutes} minutes, avec ${m.regleBonus.justes} étapes sur ${total} justes du premier coup.</p>` : ""}
+  $("#infos").innerHTML = `${lieu ? `<div id="terrain" hidden><h2>Sur le terrain</h2><p>${math(lieu(bilan))}</p><div class="lois"><button type="button" id="rejouer">Rejouer</button>${(lois[m.id] ?? []).map((l, i) => `<button type="button" data-loi="${i}" aria-pressed="false">${math(l.nom)}</button>`).join("")}</div></div><details id="enonce" open><summary>Énoncé</summary>` : "<h2>Énoncé</h2>"}<p>${math(m.situation)}</p><ul>${m.modele.map((x) => `<li>${math(x)}</li>`).join("")}</ul>${parler(m.ouverture)}${m.regleBonus ? `<p class="conseil">Bonus de ${m.regleBonus.points} points si vous finissez en moins de ${m.regleBonus.minutes} minutes, avec ${m.regleBonus.justes} étapes sur ${total} justes du premier coup et sans demander de méthode par radio.</p>` : ""}
 ${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" class="primary" data-aller-a="etape">Passer à la question</button></p>` : ""}${lieu ? "</details>" : ""}`;
-  $("#infos").onclick = (ev) => ev.target.id === "rejouer" && scene.rejouer();
+  $("#infos").onclick = (ev) => {
+    if (ev.target.id === "rejouer") return scene.rejouer();
+    const b = ev.target.closest("[data-loi]");
+    if (b) scene.detailler(b.getAttribute("aria-pressed") === "true" ? undefined : +b.dataset.loi);
+  };
   $("#game").innerHTML = `${finies.map((x, k) => finie(x, k, m)).join("")}
 ${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), parler(e.replique), "replique") : ""}
 ${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math(e.question)}</h2>
@@ -456,7 +513,8 @@ ${d ? debat(d) : ""}`;
   });
   const existe = page && $(`#game [data-page="${page}"]`);
   affichage.montrer(existe ? page : d?.courante ? "debat" : bilan ? "bilan" : "etape");
-  affichage.volet(volet === "essais" && !experience ? "infos" : volet, ouvert);
+  afficherRadio($("#radio"), e, { appeler, fermer: () => { affichage.volet(voletAvant, false); viser(enCours(mission())?.retour ? "#retour" : "[data-page]:not([hidden]) h2"); } });
+  affichage.volet((volet === "essais" && !experience) || (volet === "radio" && !e) ? "infos" : volet, ouvert);
   allerA();
   for (const el of document.querySelectorAll("[data-salle]"))
     el.onclick = () =>
@@ -473,7 +531,15 @@ ${d ? debat(d) : ""}`;
     const radio = form.querySelector(`[value="${CSS.escape(brouillon)}"]:not(:disabled)`);
     if (radio) radio.checked = true;
   }
-  if (e.type !== "choix") brancherCalcul(form.elements.x, form);
+  if (lectures[e.id]) lectures[e.id].brancher(form.querySelector(".lecture"), form.elements.x);
+  else if (e.type !== "choix") brancherCalcul(form.elements.x, form);
+  form.querySelector("[data-radio]").onclick = () => {
+    voletAvant = affichage.ou().volet === "radio" ? voletAvant : affichage.ou().volet;
+    if (!e.radio.recus.length) return appeler(1);
+    affichage.volet("radio");
+    animer($("#radio"));
+    $("#radio h2").focus({ preventScroll: true });
+  };
   const valeur = () => new FormData(form).get("x") ?? "";
   form.oninput = () => sync.draft(e.id, { x: valeur() });
   form.onsubmit = (ev) => {

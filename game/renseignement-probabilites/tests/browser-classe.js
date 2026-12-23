@@ -102,7 +102,7 @@ await parcours("Classe · séance, QR code, ouverture en direct, suivi, erreurs,
   await controle(prof, "classe-6-tableau");
   await prof.locator("#eleves button", { hasText: "Lou" }).click();
   await prof.locator("#boite .marques i").first().waitFor();
-  await prof.locator("#boite").getByText("bonus de rapidité + 6").waitFor();
+  await prof.locator("#boite").getByText("bonus de rapidité + 8").waitFor();
   await controle(prof, "classe-7-eleve");
   await prof.fill("#corriger [name=score]", "77");
   await prof.fill("#corriger [name=note]", "Énoncé ambigu");

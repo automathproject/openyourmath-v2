@@ -18,7 +18,7 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
       const r = await p.evaluate(() => {
         const vu = (x) => x && x.getClientRects().length > 0;
         const cadre = (x) => { const b = x.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight + 1; };
-        const blocs = [...document.querySelectorAll("[data-page],#infos,#essais")].filter(vu);
+        const blocs = [...document.querySelectorAll("[data-page],#infos,#essais,#radio")].filter(vu);
         return {
           fenetre: document.documentElement.scrollHeight - innerHeight,
           // Dans une salle vide, le titre suffit : il n’y a qu’une page.
@@ -49,6 +49,18 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
       for (const [b, d] of r.blocs) trop.push({ ecran: nom, ou, b, d });
     };
     const attendre = (sel) => p.waitForSelector(sel);
+    // La piste, puis la méthode : le pire cas pour le volet, avec les deux textes.
+    const ecouter = async (id) => {
+      await p.click("[data-page]:not([hidden]) [data-radio]");
+      await attendre("#radio blockquote");
+      await lire(id + " piste");
+      if (await p.locator("#methode").count()) {
+        await p.click("#methode");
+        await p.waitForFunction(() => document.querySelectorAll("#radio blockquote").length === 2);
+        await lire(id + " méthode");
+      }
+      await p.click("#raccrocher");
+    };
     await p.click("#solo");
     await attendre("#salle");
     await lire("salle");
@@ -82,12 +94,18 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
         // Au barrage, le texte complet n’arrive qu’une fois la file passée.
         await p.waitForFunction(() => !/passent au barrage/.test(document.querySelector("#essais [role=status]").textContent), null, { timeout: 20000 });
         await lire(m.id + " essais");
+        const cumul = p.getByRole("button", { name: "Cumuler les colonnes" });
+        if (await cumul.count()) {
+          await cumul.click();
+          await lire(m.id + " essais cumulés");
+        }
         await p.click("#reperes [data-volet=infos]");
       }
       if (nom === "telephone") await p.click("#infos .primary");
       for (const e of m.etapes) {
         v = await api({ ...cle, action: "state" });
         await lire(e.id + " question");
+        await ecouter(e.id);
         if (!e.gain && (e.propositions || e.pieges?.length)) {
           await repondre(e, true);
           await attendre("#retour");
@@ -106,6 +124,7 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
         await p.click("[data-aller-a=debat]");
         v = await api({ ...cle, action: "state" });
         await lire(d.id + " question");
+        await ecouter(d.id);
         await repondre(d, true);
         await attendre("#debat #retour");
         await lire(d.id + " erreur");
@@ -130,6 +149,7 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
   if (process.env.MESURE) console.log([...coupures].sort().join("\n"));
   if (process.env.MESURE) for (const t of trop.sort((a, b) => b.d - a.d)) console.log(t.ecran.padEnd(10), String(t.d).padStart(4), t.b, "·", t.ou);
   assert.deepEqual(graves, []);
-  const refus = trop.filter((t) => t.d > TOLERE[t.ecran]);
+  // Un dessin à manipuler peut défiler un peu dans son volet ; ses boutons restent visibles.
+  const refus = trop.filter((t) => t.d > (t.b === "radio" ? 40 : TOLERE[t.ecran]));
   assert.deepEqual(refus, []);
 });

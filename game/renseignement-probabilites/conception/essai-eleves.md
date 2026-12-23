@@ -40,6 +40,7 @@ Regarder sans aider, et noter :
 | « Essayer sur place » | L’ouvrent-ils ? Que disent-ils y voir ? |
 | Après une erreur | Lisent-ils le commentaire ? Changent-ils de raisonnement ou de case ? |
 | Réponse numérique | Le champ de calcul est-il compris ? |
+| Blocage | Appellent-ils le sergent ? La piste suffit-elle, ou faut-il l’adjudante ? |
 | Téléphone | Gestes dans la scène, lisibilité des formules, saccades, chauffe |
 
 ## Après
@@ -50,7 +51,7 @@ Trois questions, à l’oral :
 2. À quel moment avez-vous failli abandonner ?
 3. Qu’est-ce que vous enlèveriez ?
 
-Dans l’écran enseignant, « Voir les réponses » donne les erreurs fréquentes et le temps médian par étape. « Exporter en CSV » donne les minutes par élève et par mission.
+Dans l’écran enseignant, « Voir les réponses » donne les erreurs fréquentes, le temps médian et les appels radio par étape. « Exporter en CSV » donne les minutes par élève et par mission.
 
 **Lire les durées.** Le chronomètre part à l’ouverture de la mission et s’arrête à la dernière étape : le bilan et le désaccord ne sont pas compris. Un intervalle de plus d’un quart d’heure sans réponse passe pour une pause et n’est pas compté. Le temps de lecture d’une correction compte dans l’étape suivante.
 
@@ -60,7 +61,7 @@ Dans l’écran enseignant, « Voir les réponses » donne les erreurs fréquent
 |---|---|
 | Mission finie en 10 à 20 minutes | Garder le découpage |
 | Plus de 25 minutes | Repérer l’étape la plus longue, l’alléger ou couper la mission en deux |
-| Durées connues pour une mission | Caler son bonus de rapidité sur le temps médian (aujourd’hui : une estimation tirée du corrigé, 13 minutes pour la mission 2 et 15 pour la 1, dans `engine/rythme.js`) |
+| Durées connues pour une mission | Caler son bonus de rapidité sur le temps médian (aujourd’hui : une estimation tirée du corrigé, 17 minutes pour la mission 2 et 15 pour la 1, dans `engine/rythme.js`) |
 | Moins de la moitié réussit une étape au second essai | Revoir l’énoncé ou le commentaire d’erreur avant la difficulté |
 | La même question d’interface posée deux fois | Corriger l’écran |
 | Saccades sur téléphone | Baisser le seuil du mode allégé, ou ouvrir en 2D sur téléphone |

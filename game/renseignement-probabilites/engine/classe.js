@@ -3,6 +3,7 @@
 import { must } from "../../commun/engine/index.js";
 import missions from "./missions/index.js";
 import debats from "./debats.js";
+import { METHODE, PISTE, recus } from "./indices.js";
 import { tempsRealiste } from "./rythme.js";
 
 // Partie du polycopié à avoir vue avant d’ouvrir chaque mission.
@@ -56,7 +57,7 @@ const somme = (etapes, p) => etapes.reduce((n, e) => n + (p.etapes[e.id]?.fin?.d
 export const suivi = (p) =>
   Object.fromEntries(
     missions
-      .filter((m) => suivies(m).some((e) => p.etapes[e.id]))
+      .filter((m) => suivies(m).some((e) => p.etapes[e.id] || recus(p, e)))
       .map((m) => {
         const d = debatDe(m);
         return [m.id, {
@@ -64,6 +65,7 @@ export const suivi = (p) =>
           points: somme(m.etapes, p),
           temps: temps(p, m.etapes),
           bonus: p.bonus?.[m.id]?.delta,
+          appels: suivies(m).reduce((n, e) => n + recus(p, e), 0) || undefined,
           ...(d && { debat: code(p.etapes[d.id]), debatPoints: somme([d], p) }),
         }];
       }),
@@ -101,9 +103,18 @@ export function regleBonus(m) {
 export function partir(p, m, now) {
   if (!m.etapes.some((e) => p.etapes[e.id])) (p.departs ??= {})[m.id] ??= now;
 }
+// La méthode de l’adjudante coûte le bonus, jamais les points de la mission.
+const aide = (p, m) => m.etapes.some((e) => recus(p, e) === METHODE);
+// Le bonus se perd aussi par des erreurs : on n’annonce pas un coût qui n’existe plus.
+export function bonusEnJeu(s, p, m) {
+  const codes = m.etapes.map((e) => code(p.etapes[e.id]));
+  const ouvrable = p.departs?.[m.id] !== undefined || codes.every((c) => c === ".");
+  const manquees = codes.filter((c) => c !== "1" && c !== ".").length;
+  return bonusActif(s) && ouvrable && !aide(p, m) && m.etapes.length - manquees >= regleBonus(m).justes;
+}
 export function crediter(s, p, m, now) {
   const depart = p.departs?.[m.id];
-  if (!bonusActif(s) || depart === undefined || p.bonus?.[m.id] || !finie(p, m)) return;
+  if (!bonusActif(s) || depart === undefined || p.bonus?.[m.id] || aide(p, m) || !finie(p, m)) return;
   const { minutes, justes, points } = regleBonus(m);
   const reussies = m.etapes.filter((e) => code(p.etapes[e.id]) === "1").length;
   if (now - depart <= minutes * 60000 && reussies >= justes)
@@ -139,6 +150,9 @@ function bilanQuestion(s, e) {
     second: compte[2],
     manquee: compte[0],
     enCours: compte["~"],
+    // Combien d’élèves ont appelé : la piste, puis la méthode.
+    pistes: s.players.filter((p) => recus(p, e) >= PISTE).length || undefined,
+    methodes: s.players.filter((p) => recus(p, e) >= METHODE).length || undefined,
     temps: mediane(s.players.filter((p) => p.etapes[e.id]?.fin).map((p) => temps(p, [e]))),
     erreurs: [...erreurs].map(([texte, n]) => ({ texte, n })).sort((a, b) => b.n - a.n).slice(0, 3),
   };
@@ -155,7 +169,7 @@ export const tableau = (s) =>
     ouverte: (s.ouvertes ?? []).includes(m.id),
     maximum: m.etapes.reduce((n, e) => n + e.points, 0),
     questions: suivies(m).map((e) => bilanQuestion(s, e)),
-    commencee: s.players.filter((p) => m.etapes.some((e) => p.etapes[e.id])).length,
+    commencee: s.players.filter((p) => m.etapes.some((e) => p.etapes[e.id] || recus(p, e))).length,
     finie: s.players.filter((p) => finie(p, m)).length,
     temps: mediane(s.players.filter((p) => finie(p, m)).map((p) => temps(p, m.etapes))),
   }));
