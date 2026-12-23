@@ -5,6 +5,7 @@ import { brancherCalcul, calculer, clavierCalcul } from "./kit/calcul.js";
 import { library } from "./kit/platform/library.js";
 import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
+import { carnet } from "./carnet.js";
 import { afficherNuits, volet as voletNuits } from "./nuits.js";
 import { terrain } from "./terrain.js";
 import { bilans, essai, figures } from "./courbe.js";
@@ -310,7 +311,7 @@ function salle(garder = false) {
 ${data.status === "closed" ? "<p>La séance est terminée. Vous pouvez relire vos dossiers.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}
 <ul class="dossiers">${missions.map((m) => `<li><button type="button" class="${m === conseil ? "primary" : ""}" data-mission="${m.id}"><b class="numero n${m.bilan?.niveau ?? ""}">${m.numero}</b><span class="nom">${esc(m.titre)}</span><small>${etat(m)}</small><span class="points">${pts(m.score)} / ${m.maximum}</span>${progression(m)}</button></li>`).join("")}</ul>
 ${attente.length && missions.length && data.status !== "closed" ? `<p class="conseil attente">Pas encore ouverts : ${attente.map((m) => `${m.numero}. ${esc(m.titre)}`).join(" · ")}</p>` : ""}</section>
-${finies.length ? `<section class="carte page" data-page="carnet"><h2>Carnet</h2><ul>${finies.map((m) => `<li>${math(m.bilan.piece)}</li>`).join("")}</ul></section>` : ""}
+${finies.length ? `<section class="carte page" data-page="carnet"></section>` : ""}
 ${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le convoi est arrivé" : "La nuit se termine"}</h2>${dire(epilogue)}${nuitee?.resultat ?? ""}${nuitee ? `<p class="commandes">${relief ? `<button type="button" class="primary" id="voir-nuits">Voir ces nuits dans la vallée</button>` : ""}<button type="button" class="${relief ? "" : "primary"}" data-aller-a="decisions">Voir vos décisions</button></p>` : ""}</section>${nuitee ? `<section class="carte page" data-page="decisions"><h2>Vos décisions</h2>${nuitee.decisions}</section>` : ""}` : ""}`;
   affichage.presenter({
     surtitre: `${solo ? "" : `Classe ${esc(data.code)} · ${esc(me.name)} · `}${finies.length} ${finies.length > 1 ? "missions finies" : "mission finie"} sur ${data.missions.length}`,
@@ -327,6 +328,14 @@ ${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le conv
   });
   for (const el of document.querySelectorAll("[data-mission]"))
     el.onclick = () => ouvrirDossier(el.dataset.mission);
+  if (finies.length)
+    carnet($("[data-page=carnet]"), finies, {
+      revoir: ouvrirDossier,
+      change() {
+        affichage.ajuster();
+        $("[data-fiche][aria-current]").focus({ preventScroll: true });
+      },
+    });
   allerA();
   if ($("#voir-nuits")) $("#voir-nuits").onclick = () => mille("voir");
   const existe = avant.page && $(`#game [data-page="${avant.page}"]`);

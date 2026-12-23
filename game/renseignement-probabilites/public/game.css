@@ -220,3 +220,9 @@ body > header {align-items:center} body > header span {flex:1;text-align:right}
 @media (prefers-reduced-motion:reduce) {#rejouer {display:none}}
 #nuits[hidden],#route[hidden],#nuits button[hidden] {display:none} #nuits canvas {display:block;width:100%;max-width:26rem;margin:0 0 .6rem} #nuits-dit {min-height:3em} p.commandes {display:flex;flex-wrap:wrap;gap:8px}
 @media (min-width:860px) and (min-height:800px) {#nuits-dit {min-height:6em}}
+/* Carnet : la liste des missions finies, et une seule fiche ouverte. */
+.carnet {display:grid;grid-template-columns:minmax(9.5rem,11rem) minmax(0,1fr);gap:18px;align-items:start} .carnet nav {display:grid;gap:4px}
+.carnet nav button {display:flex;gap:8px;min-height:34px;padding:3px 10px;font-size:.92rem;text-align:left;align-items:center} .carnet nav b {min-width:1.3em;text-align:right}
+.carnet nav [aria-current] {background:var(--paper);border-color:var(--paper);color:var(--bg)}
+#fiche h3 {margin:0 0 .3rem} #fiche .phrase {font-style:italic;color:var(--gold)} #fiche h4 {margin:.7rem 0 .25rem;font-size:1rem} #fiche ul {padding-left:1.1rem} #fiche li {margin-bottom:.35rem} #fiche .verifier {border-left:4px solid var(--gold);padding-left:12px;margin-bottom:.8rem}
+@media (max-width:859px) {.carnet {grid-template-columns:minmax(0,1fr);gap:10px} .carnet nav {display:flex;flex-wrap:wrap} .carnet nav button {flex:0 0 38px;justify-content:center;padding:2px 0} .carnet nav b {min-width:0} .carnet nav span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

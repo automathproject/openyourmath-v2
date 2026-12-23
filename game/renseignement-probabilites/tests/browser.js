@@ -77,6 +77,13 @@ await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, er
   await b.click("#etape [data-salle]");
   await b.click("#reperes [data-aller=carnet]");
   await b.getByRole("heading", { name: "Carnet" }).waitFor();
+  // Une seule mission finie : une seule fiche, qui ramène au dossier.
+  assert.equal(await b.locator("[data-fiche]").count(), 1);
+  await b.getByRole("heading", { name: "2. Le barrage" }).waitFor();
+  await controle(b, "bureau-carnet");
+  await b.click("[data-revoir]");
+  await b.getByRole("heading", { name: "Le barrage", exact: true }).waitFor();
+  await b.click(".retour-salle");
   await b.click("#reperes [data-aller=dossiers]");
 
   // Mission 1 dans la même partie : erreurs typiques, puis bilan.

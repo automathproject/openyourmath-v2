@@ -8,6 +8,7 @@ import {
 } from "../../commun/engine/index.js";
 import missions from "./missions/index.js";
 import debats from "./debats.js";
+import { fiches } from "./fiches.js";
 import { rejouer } from "./nuit.js";
 import { accessible, bonusActif, chronometrer, crediter, ouvrir, partir, regleBonus, suivi, tableau } from "./classe.js";
 
@@ -151,6 +152,7 @@ function dossier(s, p, m) {
             niveau,
             trace: niveau ? m.trace : undefined,
             piece: m.piece,
+            fiche: fiches[m.id],
             desaccord: desaccord(p, m, ferme),
             // Le barrage garde la graine des premières parties.
             ...m.simuler(

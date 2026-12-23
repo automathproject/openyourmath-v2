@@ -103,6 +103,12 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
     for (const x of ["nuit", "decisions", "carnet", "dossiers"]) {
       await p.click(`#reperes [data-aller=${x}]`);
       await lire(x);
+      if (x === "carnet")
+        for (const m of missions) {
+          await p.click(`[data-fiche=${m.id}]`);
+          await lire("fiche " + m.id);
+          if (process.env.CAPTURES) await p.screenshot({ path: `${process.env.CAPTURES}/fiche-${p.viewportSize().width}-${m.numero}.png` });
+        }
     }
   }));
   if (process.env.MESURE) for (const t of trop.sort((a, b) => b.d - a.d)) console.log(t.ecran.padEnd(10), String(t.d).padStart(4), t.b, "·", t.ou);

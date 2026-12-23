@@ -13,7 +13,7 @@ La vérité apparaît à la mission 8 : **aucun appareil ne ment**. On a calcul�
 | Fil | Rôle | Ce que voit le joueur |
 |---|---|---|
 | Le convoi | Donne un enjeu à chaque décision | Une carte où le convoi avance d’une étape par mission finie dans l’ordre. Une étape mal jugée change de couleur et laisse une trace |
-| Le capteur menteur | Relie les missions par une énigme | Un carnet où chaque mission dépose une pièce |
+| Le capteur menteur | Relie les missions par une énigme | Un carnet où chaque mission dépose une pièce, avec sa fiche de cours |
 | La salle de veille | Permet de jouer mission par mission | Un dossier par mission, avec un résumé autonome |
 
 ## Les personnages
