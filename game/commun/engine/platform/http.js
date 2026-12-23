@@ -27,6 +27,7 @@ export function startGameServer({
     ".woff2": "font/woff2",
     ".webp": "image/webp",
     ".gltf": "model/gltf+json",
+    ".glb": "model/gltf-binary",
     ".bin": "application/octet-stream",
     ".txt": "text/plain; charset=utf-8",
     ".json": "application/json; charset=utf-8",

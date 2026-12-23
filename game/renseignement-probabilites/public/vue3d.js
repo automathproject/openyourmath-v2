@@ -2,11 +2,51 @@
 // ouverture. Sans WebGL, ou si le chargement échoue, le jeu continue en 2D.
 import { createSceneManager } from "./kit/engine/scenes/manager.js";
 
+// Un appareil trop lent passe en mode allégé, gardé jusqu’à la fermeture de l’onglet.
+const LEGER = "oym.proba.leger";
+const memoire = {
+  lire: () => { try { return sessionStorage.getItem(LEGER) === "oui"; } catch { return false; } },
+  noter: () => { try { sessionStorage.setItem(LEGER, "oui"); } catch { /* stockage refusé */ } },
+};
+// Images espacées de plus de 65 ms (40 visés) : la scène est peut-être trop lourde, ou
+// l’onglet ralenti par le navigateur. Le temps de dessin, mesuré alors, tranche.
+export function surveiller(mesurer, alleger, horloge = () => performance.now()) {
+  let avant, ecarts = [], essais = 0, fini = false;
+  return () => {
+    if (fini) return;
+    const t = horloge(), d = t - avant;
+    avant = t;
+    if (!(d < 600)) return void (ecarts = []);
+    if (ecarts.push(d) < 25) return;
+    const median = ecarts.sort((a, b) => a - b)[12];
+    ecarts = [];
+    if (median <= 65) return;
+    const lent = mesurer() > 32;
+    avant = undefined;
+    fini = lent || ++essais === 4;
+    if (lent) alleger();
+  };
+}
+
 export function vue3d({ hote, ouvrir, echec, essais }) {
   const gestionnaire = createSceneManager(() => !hote.hidden);
   let pilote, missions, lieu, monte = false, visible = true;
   const libelle = (m) => `${m.numero}. ${m.titre}${m.bilan ? " · terminée" : m.ferme ? " · pas encore ouverte" : ""}`;
   const parId = (id) => missions.find((m) => "m" + m.numero === id);
+  // Lire un point de l’image oblige la carte graphique à finir son travail.
+  function mesurer() {
+    const durees = [0, 1, 2].map(() => {
+      const t = performance.now();
+      hote.capture?.()?.getContext("2d").getImageData(0, 0, 1, 1);
+      return performance.now() - t;
+    });
+    return durees.sort((a, b) => a - b)[1];
+  }
+  function alleger() {
+    memoire.noter();
+    hote.dataset.leger = "oui";
+    pilote?.alleger?.();
+  }
   function actualiser() {
     if (!pilote?.placer) return;
     const premiere = missions.findIndex((m) => !m.bilan);
@@ -49,23 +89,28 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       if (monte) return actualiser();
       monte = true;
       gestionnaire.open(hote, async () => {
-        const [{ render3d }, { pose, vallee }] = await Promise.all([
+        const [{ render3d }, { pose, vallee }, sources] = await Promise.all([
           import("./kit/engine/rendering/renderer3d.js"),
           import("./scene/vallee.js"),
+          import("./scene/modeles.js").then((m) => m.charger()),
           document.fonts?.load("700 60px Barlow"),
         ]);
         return (h) => {
-          const cadre = pose();
+          const cadre = pose(), veiller = surveiller(mesurer, alleger);
           pilote = { passe: () => essais.passe() };
-          const fermer = render3d(h, cadre, (c) => vallee(c, cadre, pilote, h.clientWidth < 600), {
+          const fermer = render3d(h, cadre, (c) => vallee({ ...c, sources }, cadre, pilote, h.clientWidth < 600), {
             describe: (id) => (id === "m" + (lieu + 1) && essais.geste()) || libelle(parId(id)),
-            project: (camera) => (pilote.camera = camera),
+            project: (camera) => {
+              pilote.camera = camera;
+              if (visible && !hote.dataset.leger) veiller();
+            },
             inspect: (id) => {
               if (lieu !== undefined) return void (id === "m" + (lieu + 1) && essais.lancer());
               const m = id && parId(id);
               if (m && (!m.ferme || m.situation)) ouvrir(m.id);
             },
           });
+          if (memoire.lire()) alleger();
           actualiser();
           hote.dataset.pret = "oui";
           return fermer;
@@ -83,6 +128,7 @@ export function vue3d({ hote, ouvrir, echec, essais }) {
       monte = false;
       pilote = undefined;
       delete hote.dataset.pret;
+      delete hote.dataset.leger;
       gestionnaire.close();
     },
   };

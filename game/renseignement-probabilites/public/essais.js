@@ -22,11 +22,12 @@ export function classes(valeurs, pas, n) {
 export const CLASSES = { barrage: { pas: 5, n: 10 }, faisceau: { pas: 0.5, n: 8 } };
 
 const compter = (noms, n) => noms.map((nom, k) => [nom, [1, 20, 200][k]]).map(([nom, k]) => ({ nom, faire: (e, alea) => n(e, k, alea) }));
-const recommencer = { nom: "Recommencer", faire: (e) => { e.valeurs = []; e.serie++; } };
+const recommencer = { nom: "Recommencer", faire: (e) => { e.valeurs = []; e.lot = 0; e.serie++; } };
 const ajouter = (tirer) => (e, k, alea) => {
   k = Math.min(k, MAX - e.valeurs.length);
   for (let i = 0; i < k; i++) e.valeurs.push(tirer(alea));
   e.dernier = k === 1;
+  e.lot = k; // convois du dernier envoi
   e.serie++;
 };
 
@@ -162,8 +163,8 @@ export function essais({ hote, change, scenePrete = () => false, alea = Math.ran
   const $ = (s) => hote.querySelector(s);
   function rafraichir() {
     const x = jeu(), complet = etat();
-    // Tant que le camion est au barrage, le résultat n’est pas dévoilé.
-    const e = attendu ? { ...complet, valeurs: complet.valeurs.slice(0, -1), dernier: false } : complet;
+    // Tant que les camions passent au barrage, le résultat n’est pas dévoilé.
+    const e = attendu ? { ...complet, valeurs: complet.valeurs.slice(0, -complet.lot), dernier: false } : complet;
     // Boutons et curseurs ne sont refaits que s’ils changent : le focus est conservé.
     const boutons = x.boutons(e, fait), reglages = x.reglages?.(e) ?? [];
     const s = JSON.stringify([m.id, boutons.map((b) => b.nom), reglages]);
@@ -184,13 +185,13 @@ export function essais({ hote, change, scenePrete = () => false, alea = Math.ran
     });
     $(".guide").textContent = x.guide(e);
     $(".legende").textContent = e.valeurs && !e.valeurs.length ? "" : x.legende;
-    $("[role=status]").textContent = attendu ? "Le convoi arrive au barrage…" : x.texte(e, fait);
+    $("[role=status]").textContent = attendu ? (complet.lot > 1 ? `Les ${complet.lot} convois passent au barrage…` : "Le convoi arrive au barrage…") : x.texte(e, fait);
     $(".dessin").innerHTML = relief || (m.id === "barrage" && !e.valeurs.length) ? "" : DESSINS[m.id](e);
   }
   function agir(fn) {
     const avant = etat().serie;
     fn(etat());
-    attendu = !!relief && !reduit && m.id === "barrage" && etat().serie !== avant && etat().dernier && etat().valeurs.length > 0 && scenePrete();
+    attendu = !!relief && !reduit && m.id === "barrage" && etat().serie !== avant && etat().lot > 0 && scenePrete();
     rafraichir();
     change();
   }
@@ -211,8 +212,9 @@ export function essais({ hote, change, scenePrete = () => false, alea = Math.ran
       rafraichir();
     },
     connait: (x) => !!EXPERIENCES[x.id] && !!x.situation,
-    etat: () => m && { id: m.id, attendu, ...etat() },
-    // Le camion est passé : le résultat s’affiche.
+    // attendu : nombre de convois tirés mais pas encore passés.
+    etat: () => m && { id: m.id, attendu: attendu ? etat().lot : 0, ...etat() },
+    // Les camions sont passés : le résultat s’affiche.
     passe() {
       if (!attendu) return;
       attendu = false;

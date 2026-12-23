@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import missions from "../engine/missions/index.js";
 import { parcours } from "./navigateur.js";
 
-await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2D, convoi et repli sans WebGL vérifiés.", async ({ page, mobile, controle }) => {
+await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2D, convoi, mode allégé et repli sans WebGL vérifiés.", async ({ page, mobile, controle }) => {
   const prete = (p) => p.waitForSelector("#scene[data-pret] canvas", { state: "attached", timeout: 25000 });
   const pause = (p, ms) => p.waitForTimeout(ms);
   const a = await page({ width: 1280, height: 860 });
@@ -11,7 +11,7 @@ await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2
   await pause(a, 1500);
   await controle(a, "3d-1-ensemble");
   const triangles = Number(await a.locator("#scene").getAttribute("data-triangles"));
-  assert(triangles > 5000 && triangles < 80000, "triangles : " + triangles);
+  assert(triangles > 5000 && triangles < 160000, "triangles : " + triangles);
   // Le survol nomme le lieu ; le clic ouvre son dossier.
   const boite = await a.locator("#scene canvas").boundingBox();
   let trouve;
@@ -93,4 +93,14 @@ await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2
   await c.click("#solo");
   await c.getByText("Le jeu continue en 2D.").waitFor();
   await c.waitForSelector(".carte-convoi");
+  // Appareil trop lent, simulé : la scène s’allège seule et le jeu continue.
+  const lent = await page({ width: 1366, height: 900 });
+  await (await lent.context().newCDPSession(lent)).send("Emulation.setCPUThrottlingRate", { rate: 6 });
+  await lent.click("#solo");
+  await lent.waitForSelector("#scene[data-leger]", { state: "attached", timeout: 40000 });
+  await lent.waitForTimeout(1500);
+  assert(Number(await lent.locator("#scene").getAttribute("data-triangles")) > 5000);
+  await lent.click("[data-mission=barrage]");
+  await lent.waitForSelector("#reperes [data-volet=essais]");
+  await controle(lent, "3d-12-allege");
 }, { relief: true });

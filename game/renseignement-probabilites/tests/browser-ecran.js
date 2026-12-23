@@ -63,6 +63,8 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
         await p.click("#reperes [data-volet=essais]");
         const plus = p.locator("#essais button", { hasText: / 200$/ });
         if (await plus.count()) await plus.click();
+        // Au barrage, le texte complet n’arrive qu’une fois la file passée.
+        await p.waitForFunction(() => !/passent au barrage/.test(document.querySelector("#essais [role=status]").textContent), null, { timeout: 20000 });
         await lire(m.id + " essais");
         await p.click("#reperes [data-volet=infos]");
       }

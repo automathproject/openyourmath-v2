@@ -146,7 +146,7 @@ body > header {align-items:center} body > header span {flex:1;text-align:right}
 #essais input {display:block;width:100%;height:36px;padding:0;accent-color:var(--gold)} #essais [role=status] {min-height:3em;margin:.8rem 0 0}
 #essais svg rect {fill:var(--sim)} #essais svg .nul {fill:var(--gold)} #essais svg .zone {fill:var(--sim);fill-opacity:.3} #essais svg .trait-essai {stroke:var(--gold);stroke-width:4;fill:none}
 @media (max-width:560px) {#essais svg text {font-size:18px}}
-#essais[hidden] {display:none}
+#infos[hidden],#essais[hidden] {display:none}
 #essais .guide {font-size:1.1rem;font-weight:600;margin:.6rem 0} #essais [role=status] {min-height:1.5em} #essais .legende {margin:.4rem 0 0}
 /* ── Écran de jeu : tout tient dans la fenêtre ─────────────────────────── */
 #cote:not(.jeu #cote) {display:contents}

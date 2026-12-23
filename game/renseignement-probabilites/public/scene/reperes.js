@@ -7,12 +7,13 @@ import { CLASSES, classes, segment } from "../essais.js";
 // Échelles au sol, partagées avec la lecture des gestes : 1 km de route, 1 km de zone.
 export const KM_ROUTE = 1.7, KM_ZONE = 1.9, CENTRE = 0.7;
 
-const acier = 0x6b7a88, sombre = 0x24303f, bois = 0x7a5636, toile = 0x53664a, clair = 0xe9e2cc, rouge = 0xe0573f;
+const rouge = 0xe0573f;
 const or = 0xffca61, bleu = 0x6fb7ff, vert = 0x7fd6a4;
 const expo = (m) => -m * Math.log(1 - Math.random());
 
 export function reperes(g, reduce) {
-  const { geo, mesh, box, cyl, glow, clock } = g;
+  const { geo, mesh, glow, clock } = g;
+  const { placer, tache } = g.modeles;
   // Une action répétée à des instants tirés au sort ; rien ne bouge en mode réduit.
   const rythme = (delai, fn) => {
     let suivant = 0;
@@ -24,24 +25,11 @@ export function reperes(g, reduce) {
     });
   };
   const lampe = (p, x, y, z, couleur, r = 0.14) => mesh(geo(T.SphereGeometry, r, 10, 8), glow(couleur), x, y, z, p);
-  const trepied = (p, x, z, h) => {
-    for (const a of [0, 2.1, 4.2]) {
-      const pied = cyl(x + 0.24 * Math.cos(a), h / 2, z + 0.24 * Math.sin(a), 0.035, 0.035, h * 1.05, acier, p, 6);
-      pied.rotation.set(-0.42 * Math.sin(a) / h, 0, 0.42 * Math.cos(a) / h);
-    }
-  };
-  const caisse = (p, x, y, z, c = bois, a = 0, s = 0.62) => {
-    const b = g.group(x, y + s / 2, z, p);
-    b.rotation.y = a;
-    box(0, 0, 0, s, s, s, c, b);
-    box(0, 0, 0, s * 1.03, s * 0.14, s * 1.03, sombre, b);
-    return b;
-  };
-  const tente = (p, x, z, l, c = toile) => {
-    const t = mesh(geo(T.CylinderGeometry, 0.01, l * 0.62, l * 0.62, 4), c, x, l * 0.31, z, p);
-    t.rotation.y = Math.PI / 4;
-    t.scale.x = 1.35;
-    return t;
+  // Matière propre à une pièce que le jeu allume, éteint ou colore.
+  const allumer = (piece, couleur) => {
+    piece.material = new T.MeshBasicMaterial({ color: couleur });
+    g.liberer(piece.material);
+    return piece.material;
   };
   // Zone au sol : un contour de points [x, z] rempli d’une lueur.
   const zone = (p, contour, couleur, opacite) => {
@@ -98,37 +86,56 @@ export function reperes(g, reduce) {
   return [
     // 1. Deux balises, de moyennes différentes.
     (p) => {
-      for (const [x, m, c, h] of [[-0.9, 2, or, 2.2], [0.9, 3, bleu, 1.8]]) {
-        box(x, 0.12, 0, 0.7, 0.24, 0.7, sombre, p);
-        cyl(x, h / 2, 0, 0.05, 0.09, h, acier, p, 6);
-        const l = lampe(p, x, h + 0.1, 0, c, 0.2);
-        const halo = mesh(geo(T.SphereGeometry, 0.5, 12, 8), glow(c, 0.25), x, h + 0.1, 0, p);
+      const eteint = new T.Color(0x2a3340);
+      for (const [x, m, c, taille] of [[-0.9, 2, or, 1], [0.9, 3, bleu, 0.82]]) {
+        const b = placer("balise", p, x), h = 2.3 * taille, vif = new T.Color(c);
+        b.scale.setScalar(taille);
+        tache(p, x, 0.02, 0, 1.9, 1.9, 0, 0.6);
+        const verre = allumer(b.getObjectByName("verre"), c);
+        const halo = tache(p, x, h, 0.1, 1, 1, c, 0.8);
+        halo.rotation.x = 1.15;
+        const sol = tache(p, x, 0.04, 0.3, 1, 1, c, 0.4);
         let eclat = -9;
         rythme(() => expo(m), (t) => (eclat = t));
         clock.push((t) => {
           const f = reduce ? 0.6 : Math.max(0, 1 - (t - eclat) / 0.8);
-          l.scale.setScalar(0.7 + 0.5 * f);
-          halo.scale.setScalar(0.01 + 1.5 * f);
+          verre.color.copy(eteint).lerp(vif, 0.25 + 0.75 * f);
+          halo.scale.set(0.01 + 2.6 * f, 1, 0.01 + 2.6 * f);
+          sol.scale.set(0.01 + 3.4 * f, 1, 0.01 + 3 * f);
         });
       }
     },
     // 2. La barrière, levée quatre fois sur dix.
     (p) => {
-      box(-1.2, 0.55, -0.1, 0.9, 1.1, 0.9, 0x8a8f86, p);
-      box(-1.2, 1.17, -0.1, 1.15, 0.12, 1.15, sombre, p);
-      box(-1.2, 0.72, 0.36, 0.45, 0.35, 0.04, glow(0xffda87), p);
-      box(-0.45, 0.45, 0.9, 0.22, 0.9, 0.22, sombre, p);
+      const cabine = placer("guerite", p, -1.3, 0, -0.15);
+      cabine.rotation.y = 0.12;
+      tache(p, -1.3, 0.02, -0.1, 2.3, 2.2, 0, 0.55);
+      tache(p, -1.15, 0.09, 0.95, 2.6, 1.9, 0xff9d3c, 0.5);
+      const lampadaire = new T.PointLight(0xffa94d, 3.2, 4.5);
+      lampadaire.position.set(-1.2, 0.95, 0.95);
+      p.add(lampadaire);
       // Le bras coupe la route, qui passe devant le poste.
-      const socle = g.group(-0.45, 0.82, 0.9, p);
-      socle.rotation.y = -Math.PI / 2;
-      const bras = g.group(0, 0, 0, socle);
-      for (let j = 0; j < 5; j++) box(0.2 + j * 0.38, 0, 0, 0.38, 0.11, 0.11, j % 2 ? clair : rouge, bras);
+      const barriere = placer("barriere", p, -0.45, 0, 0.85);
+      barriere.rotation.y = -Math.PI / 2;
+      tache(p, -0.45, 0.02, 0.85, 0.7, 0.7, 0, 0.6);
+      const bras = barriere.getObjectByName("bras");
       let but = 0, libre = true;
       rythme(() => 3.5, () => libre && (but = Math.random() < 0.4 ? 1.25 : 0));
       clock.push(() => (bras.rotation.z += (but - bras.rotation.z) * (reduce ? 1 : 0.12)));
       // Feu du poste : rouge barrière baissée, vert barrière levée.
-      const feux = [rouge, vert].map((c) => lampe(p, -0.45, 1.12, 0.9, c, 0.17));
-      clock.push(() => feux.forEach((f, k) => (f.visible = (but > 0) === (k === 1))));
+      const verre = barriere.getObjectByName("verre"), feux = [glow(0xff4a33), glow(0x5dffa0)];
+      const lueurs = [0xff3a22, 0x38ff8a].map((c) => tache(p, -0.45, 0.1, 1.15, 1.9, 1.7, c, 0.45));
+      const halos = [0xff3a22, 0x38ff8a].map((c) => {
+        const h = tache(p, -0.42, 0.62, 0.85, 0.75, 0.75, c, 0.7);
+        h.rotation.x = 1.2;
+        return h;
+      });
+      feux.forEach((f, k) => g.assets.mats.set("feu" + k, f));
+      clock.push(() => {
+        const k = but > 0 ? 1 : 0;
+        verre.material = feux[k];
+        for (const l of [lueurs, halos]) l.forEach((o, i) => (o.visible = i === k));
+      });
       // Une colonne pour les attentes nulles, à l’écart, puis une par tranche.
       const { pas, n } = CLASSES.barrage;
       const debut = 0.85, l = 0.4;
@@ -141,7 +148,7 @@ export function reperes(g, reduce) {
         ouvrir: (oui) => (but = oui ? 1.25 : 0),
         essayer(e) {
           libre = !e;
-          const v = e?.attendu ? e.valeurs.slice(0, -1) : (e?.valeurs ?? []);
+          const v = e?.attendu ? e.valeurs.slice(0, e.valeurs.length - e.attendu) : (e?.valeurs ?? []);
           h.groupe.visible = v.length > 0;
           if (!e) return;
           const { c, dela } = classes(v.filter((t) => t > 0), pas, n);
@@ -151,16 +158,22 @@ export function reperes(g, reduce) {
     },
     // 3. L’émetteur et son faisceau, dans une direction uniforme.
     (p) => {
-      cyl(0, 0.7, 0, 0.3, 0.55, 1.4, sombre, p, 8);
+      const engin = placer("emetteur", p), fourche = engin.getObjectByName("fourche");
+      tache(p, 0, 0.02, 0, 2.2, 2.2, 0, 0.65);
+      // La fourche ne fait que tourner ; le canon et sa lentille s’inclinent aussi.
       const tete = g.group(0, 1.55, 0, p);
-      box(0, 0, 0, 0.5, 0.36, 0.5, acier, tete);
+      for (const nom of ["canon", "lentille"]) {
+        const o = engin.getObjectByName(nom);
+        tete.add(o);
+        o.position.set(0, 0, 0);
+      }
       const rayon = mesh(geo(T.CylinderGeometry, 0.16, 0.03, 5, 8), glow(or, 0.4), 0, 0, 2.5, tete);
       rayon.rotation.x = Math.PI / 2;
-      lampe(tete, 0, 0, 0.27, or, 0.13);
       let libre = true;
       rythme(() => 0.9, () => libre && (tete.rotation.y = reduce ? 0.8 : Math.random() * 1.5));
       tete.rotation.order = "YXZ";
       tete.rotation.x = 0.18;
+      clock.push(() => (fourche.rotation.y = tete.rotation.y));
       // Sur place : le rayon touche la route au vrai point d’impact.
       const { pas, n } = CLASSES.faisceau, y = 1.55, d = KM_ROUTE;
       const vrai = mesh(geo(T.CylinderGeometry, 0.05, 0.05, 1, 8), glow(or, 0.75), 0, 0, 0, p);
@@ -192,10 +205,10 @@ export function reperes(g, reduce) {
       const bord = arc(24, Math.PI, 2 * Math.PI, 1.9, 0, 0.7);
       const demi = g.group(0, 0, 0, p), carre = g.group(0, 0, 0, p), engin = g.group(0, 0, 0, p);
       zone(demi, bord, bleu, 0.28);
-      for (const [x, z] of bord.filter((_, k) => k % 4 === 0)) cyl(x, 0.22, z, 0.03, 0.03, 0.44, clair, demi, 5);
+      for (const [x, z] of bord.filter((_, k) => k % 4 === 0)) placer("piquet", demi, x, 0, z);
       const k = KM_ZONE, o = CENTRE;
       zone(carre, [[-k, o - k], [k, o - k], [k, o + k], [-k, o + k]], bleu, 0.28).position.y = 0.1;
-      for (const [x, z] of [[-k, o - k], [k, o - k], [k, o + k], [-k, o + k]]) cyl(x, 0.22, z, 0.03, 0.03, 0.44, clair, carre, 5);
+      for (const [x, z] of [[-k, o - k], [k, o - k], [k, o + k], [-k, o + k]]) placer("piquet", carre, x, 0, z);
       carre.visible = false;
       const mur = mesh(geo(T.BoxGeometry, 1, 1, 0.09), glow(or, 0.8), 0, 0, 0, p);
       mur.visible = false;
@@ -204,8 +217,8 @@ export function reperes(g, reduce) {
         if (ou === "carre") return [k * (2 * Math.random() - 1), o + k * (2 * Math.random() - 1)];
         const r = 1.85 * Math.sqrt(Math.random()), a = Math.PI * (1 + Math.random()); return [r * Math.cos(a), o + r * Math.sin(a)];
       }, bleu);
-      box(0.5, 0.28, -0.3, 0.9, 0.3, 0.5, 0x8a4a3c, engin);
-      box(0.4, 0.52, -0.3, 0.45, 0.24, 0.44, sombre, engin);
+      placer("vehicule", engin, 0.45, 0.06, -0.25).rotation.y = -0.95;
+      tache(engin, 0.45, 0.07, -0.25, 1.7, 1.5, 0, 0.7);
       return {
         essayer(e) {
           const zone = e?.zone ?? "demi";
@@ -229,28 +242,38 @@ export function reperes(g, reduce) {
     },
     // 5. Le poste de départ et son horloge.
     (p) => {
-      tente(p, -1.1, -0.1, 1.7);
-      cyl(0.8, 0.9, 0, 0.06, 0.09, 1.8, acier, p, 6);
-      const cadran = g.group(0.8, 2.05, 0.05, p);
-      cyl(0, 0, 0, 0.56, 0.56, 0.14, clair, cadran, 24).rotation.x = Math.PI / 2;
-      for (const [l, v] of [[0.44, 1], [0.3, 1 / 12]]) {
-        const a = g.group(0, 0, 0.1, cadran);
-        box(0, l / 2, 0, 0.06, l, 0.03, sombre, a);
-        clock.push((t) => (a.rotation.z = -t * v * 0.6));
+      placer("tente", p, -1.05, 0, -0.25).rotation.y = 0.3;
+      tache(p, -1.05, 0.02, -0.25, 3, 3, 0, 0.55);
+      tache(p, -0.75, 0.05, 0.75, 1.7, 1.5, 0xff9d3c, 0.6);
+      const horloge = placer("horloge", p, 0.95, 0, 0.1);
+      tache(p, 0.95, 0.02, 0.1, 1.2, 1.2, 0, 0.6);
+      for (const [nom, v] of [["minutes", 1], ["heures", 1 / 12]]) {
+        const a = horloge.getObjectByName(nom);
+        clock.push((t) => (a.rotation.z = (nom === "heures" ? 1 : -1) - t * v * 0.6));
       }
-      caisse(p, 1.6, 0, 0.3, bois, 0.4, 0.5);
+      placer("caisse", p, 1.7, 0, -0.45).rotation.y = 0.4;
+      tache(p, 1.7, 0.02, -0.45, 1.2, 1.2, 0, 0.6);
     },
     // 6. Le simulateur : un histogramme qui se remplit.
     (p) => {
-      box(0, 0.28, -0.1, 2.9, 0.2, 1.1, sombre, p);
-      for (const x of [-1, 1]) cyl(x, 0.2, 0.4, 0.2, 0.2, 0.16, 0x11161d, p, 12).rotation.x = Math.PI / 2;
-      box(0, 1.25, -0.3, 2.7, 1.7, 0.1, 0x0d1b2e, p);
+      const engin = placer("simulateur", p, 0, 0, -0.55);
+      tache(p, 0, 0.02, -0.55, 4.2, 2.6, 0, 0.7);
+      tache(p, 1.1, 0.05, 0.5, 1.8, 1.4, 0xffb45c, 0.45);
+      tache(p, 0, 0.05, 1.1, 2.6, 1.3, bleu, 0.25);
+      // L’écran penche en arrière ; les colonnes sont posées sur sa dalle.
+      const ecran = g.group(0, 0.75, -0.275, engin);
+      for (const nom of ["ecran", "dalle"]) {
+        const o = engin.getObjectByName(nom);
+        ecran.add(o);
+        o.position.set(0, 0, 0);
+      }
+      ecran.rotation.x = -0.14;
       const n = 8, compte = Array(n).fill(0);
-      const barres = compte.map((_, k) => mesh(geo(T.BoxGeometry, 0.24, 1, 0.05), glow(bleu), -1.05 + k * 0.3, 0.5, -0.2, p));
+      const barres = compte.map((_, k) => mesh(geo(T.BoxGeometry, 0.21, 1, 0.02), glow(bleu), -0.91 + k * 0.26, 0, 0.12, ecran));
       const dessiner = () => barres.forEach((b, k) => {
-        const h = 0.03 + 1.4 * compte[k] / Math.max(12, ...compte);
+        const h = 0.03 + 1.1 * compte[k] / Math.max(12, ...compte);
         b.scale.y = h;
-        b.position.y = 0.5 + h / 2;
+        b.position.y = 0.2 + h / 2;
       });
       const tirer = () => {
         if (Math.max(...compte) > 60) compte.fill(0);
@@ -262,40 +285,49 @@ export function reperes(g, reduce) {
     },
     // 7. Le pont : la route le franchit, le télémètre le vise.
     (p) => {
-      for (const z of [-0.62, 0.62]) {
-        box(0, 0.75, 1.7 + z, 3.4, 0.09, 0.09, clair, p);
-        for (let x = -1.6; x <= 1.7; x += 0.8) box(x, 0.55, 1.7 + z, 0.08, 0.5, 0.08, clair, p);
-      }
-      box(0, 0.24, 1.7, 3.2, 0.16, 1.3, 0x6d6457, p);
-      for (const x of [-1.3, 1.3]) box(x, 0.02, 1.7, 0.3, 0.5, 1.3, 0x565047, p);
+      placer("pont", p, 0, 0, 1.7);
+      const t = placer("telemetre", p, -2.5, 0, 0.35);
+      t.getObjectByName("tete").rotation.y = t.getObjectByName("lentille").rotation.y = 1.15;
+      tache(p, -2.5, 0.02, 0.35, 1.2, 1.2, 0, 0.55);
     },
     // 8. Le capteur : son aiguille saute au lieu de se stabiliser.
     (p) => {
-      box(0, 0.7, 0, 1.3, 1.4, 0.7, 0x3b4d5e, p);
-      const cadran = cyl(0, 0.85, 0.38, 0.5, 0.5, 0.06, clair, p, 24);
-      cadran.rotation.x = Math.PI / 2;
-      const a = g.group(0, 0.7, 0.44, p);
-      box(0, 0.2, 0, 0.05, 0.42, 0.03, rouge, a);
+      const coffret = placer("capteur", p);
+      tache(p, 0, 0.02, 0, 2.4, 1.9, 0, 0.7);
+      const a = coffret.getObjectByName("aiguille");
       let but = 0;
       rythme(() => 0.7, () => (but = 1.2 - 2.4 * Math.atan(Math.tan((Math.PI / 2) * Math.random()) / 3) / (Math.PI / 2)));
       clock.push(() => (a.rotation.z += (but - a.rotation.z) * 0.25));
-      cyl(0.4, 1.9, 0, 0.03, 0.04, 1, acier, p, 6);
-      const l = lampe(p, 0.4, 2.45, 0, rouge, 0.13);
-      clock.push((t) => (l.visible = reduce || t % 1.6 < 1));
+      const l = allumer(coffret.getObjectByName("voyant"), rouge), vif = new T.Color(rouge), eteint = new T.Color(0x4a1a18);
+      const halo = tache(p, 0, 2.06, 0.05, 1.3, 1.3, rouge, 0.7);
+      halo.rotation.x = 1.2;
+      clock.push((t) => {
+        const oui = reduce || t % 1.6 < 1;
+        l.color.copy(oui ? vif : eteint);
+        halo.visible = oui;
+      });
     },
     // 9. Le télémètre de remplacement, qui mesure une cible.
     (p) => {
-      trepied(p, -1, 0.1, 1.2);
-      box(-1, 1.36, 0.1, 0.62, 0.34, 0.4, 0x3d5a45, p);
-      lampe(p, -0.66, 1.36, 0.1, vert, 0.08);
-      box(1.3, 0.8, 0.1, 0.08, 1.6, 0.9, clair, p);
-      const r = mesh(geo(T.BoxGeometry, 1.9, 0.03, 0.03), glow(vert, 0.75), 0.3, 1.36, 0.1, p);
-      rythme(() => 0.5, () => (r.position.y = 1.36 + (reduce ? 0 : 0.12 * (Math.random() + Math.random() - 1))));
+      // L’axe de visée est en biais, pour que la croix de la mire se voie du poste.
+      const axe = g.group(0, 0, -0.25, p), y = 1.41;
+      axe.rotation.y = 0.62;
+      const appareil = placer("telemetre", axe, -1.35);
+      appareil.rotation.y = Math.PI / 2;
+      placer("mire", axe, 1.35).rotation.y = -Math.PI / 2;
+      for (const x of [-1.35, 1.35]) tache(axe, x, 0.02, 0, 1.3, 1.5, 0, 0.55);
+      const r = mesh(geo(T.BoxGeometry, 2.2, 0.025, 0.025), glow(vert, 0.75), 0.2, y, 0, axe);
+      rythme(() => 0.5, () => (r.position.y = y + (reduce ? 0 : 0.12 * (Math.random() + Math.random() - 1))));
     },
     // 10. Les caisses, dont quelques-unes abîmées.
     (p) => {
-      for (const [x, y, z, c, a] of [[-0.9, 0, 0, bois, 0.1], [-0.2, 0, 0.1, bois, -0.1], [0.55, 0, 0, 0x6a3a2c, 0.2], [-0.55, 0.62, 0, bois, 0.3], [0.2, 0.62, 0.05, bois, 0], [-0.2, 1.24, 0, 0x8a6a45, 0.5]]) caisse(p, x, y, z, c, a);
-      caisse(p, 1.45, 0.05, 0.4, 0x6a3a2c, 0.7).rotation.z = 0.35;
+      // La pile est à l’intérieur du virage, dégagée de la chaussée.
+      const c = 0.64, D = 2;
+      for (const [x, k, z, a] of [[-1.05, 0, 0, 0.06], [-0.35, 0, 0.05, -0.05], [0.35, 0, 0, 0.09], [-0.7, 1, 0, 0.14], [0, 1, 0.03, -0.08], [-0.36, 2, 0, 0.3]])
+        placer("caisse", p, x + D, k * c, z).rotation.y = a;
+      tache(p, D - 0.35, 0.02, 0.05, 3, 1.6, 0, 0.7);
+      placer("caisse-abimee", p, D + 1.2, 0.1, 0.55).rotation.set(0, -0.35, 0.22);
+      tache(p, D + 1.2, 0.03, 0.55, 1.3, 1.2, 0, 0.7);
     },
     // 11. La zone en croissant, estimée par des tirages dans son cadre.
     (p) => {
@@ -303,8 +335,7 @@ export function reperes(g, reduce) {
       const contour = [...dehors, ...dedans];
       zone(p, contour, rouge, 0.55);
       for (const [x, z] of [[-1.7, -1.5], [1.7, -1.5], [1.7, 1.5], [-1.7, 1.5]]) {
-        cyl(x, 0.35, z, 0.04, 0.04, 0.7, clair, p, 5);
-        box(x + 0.14, 0.6, z, 0.28, 0.18, 0.02, rouge, p);
+        placer("fanion", p, x, 0, z);
       }
       tirs(p, 40, () => [3.4 * Math.random() - 1.7, 3 * Math.random() - 1.5], or);
     },

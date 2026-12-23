@@ -27,7 +27,15 @@ export function render3d(host, pose, build, interactions) {
   try {
     renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
     host.replaceChildren(renderer.domElement);
-    const release = build({ scene, clock, reduce, assets });
+    const release = build({
+      scene,
+      clock,
+      reduce,
+      assets,
+      // Finesse de l'image, à changer depuis clock : l'image est redessinée ensuite.
+      sharpness: (ratio) =>
+        renderer.setPixelRatio(Math.min(1.5, devicePixelRatio, ratio)),
+    });
     if (release) cleanup.push(release);
     const motion = createCamera(host, renderer, pose, reduce, (camera) =>
       renderer.render(scene, camera),

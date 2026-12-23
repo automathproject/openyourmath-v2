@@ -2,7 +2,9 @@
 // La scène ne reçoit que l’état public de chaque mission : terminée, ouverte, fermée.
 import * as T from "../kit/three.module.min.js";
 import { primitives } from "../kit/engine/graphics/primitives.js";
-import { mergeStatic } from "../kit/engine/graphics/merge.js";
+import { ciel as creerCiel } from "./ciel.js";
+import { eau, torrent } from "./eau.js";
+import { modeles } from "./modeles.js";
 import { CENTRE, KM_ROUTE, KM_ZONE, reperes } from "./reperes.js";
 
 const LIEUX = [[-13, 6.4], [-7.6, 7.4], [-1.8, 6.2], [4.2, 7], [10.4, 6], [13.6, 0.8], [7.6, -0.8], [1.6, 0.2], [-4.6, -0.9], [-10.8, -1.4], [-7.4, -7.6]];
@@ -23,16 +25,21 @@ export const pose = () => ({
 export function vallee(contexte, pose, pilote, etroit = false) {
   const { scene, clock, reduce, assets } = contexte;
   const liberer = (r) => assets.textures.push(r);
-  const g = { ...primitives(contexte), liberer };
-  const { box, cyl, mesh, geo, glow, group, target } = g;
+  const g = { ...primitives(contexte), liberer, assets, modeles: modeles(contexte, contexte.sources) };
+  const { mesh, geo, glow, group, target } = g;
+  const { placer: poser, semer, tache } = g.modeles;
 
-  const nuit = new T.Color(0x0b1a33), aube = new T.Color(0xd98f6a);
+  const nuit = new T.Color(0x173f78), aube = new T.Color(0xe0a184);
   scene.background = nuit.clone();
-  scene.fog = new T.Fog(scene.background, 38, 105);
-  const ciel = new T.HemisphereLight(0x8fb2ea, 0x1c2836, 0.95);
-  const lune = new T.DirectionalLight(0xa9c8ff, 1.25);
-  lune.position.set(-14, 20, 8);
-  scene.add(ciel, lune);
+  scene.fog = new T.Fog(scene.background, 30, 120);
+  const fond = creerCiel(scene, liberer);
+  const ciel = new T.HemisphereLight(0x7fa6ea, 0x1a2c48, 1.15);
+  const lune = new T.DirectionalLight(0xa9c8ff, 2);
+  lune.position.set(14, 18, 4);
+  // Une lumière chaude suit la caméra d’un lieu à l’autre : sans elle, les objets
+  // sombres se perdent dans la nuit. Le barrage a déjà ses propres lampes.
+  const veilleuse = new T.PointLight(0xffd3a1, 0, 11, 1.6);
+  scene.add(ciel, lune, veilleuse);
 
   // La route : une courbe douce qui passe par chaque lieu.
   const courbe = new T.CatmullRomCurve3([DEPART, ...LIEUX, POSTE].map(([x, z]) => new T.Vector3(x, 0, z)));
@@ -43,8 +50,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     return p;
   };
   const jalons = Array.from({ length: 241 }, (_, k) => route(k / 240));
-  const riviere = new T.CatmullRomCurve3([[12, -24], [8.6, -14], [8.4, -7], [7.6, -0.8], [7.8, 2.6]].map(([x, z]) => new T.Vector3(x, 0.03, z)));
-  const cours = Array.from({ length: 61 }, (_, k) => riviere.getPoint(k / 60));
+  const trace = torrent(), { cours, etang } = trace;
   const distance = (liste, x, z) => Math.sqrt(Math.min(...liste.map((p) => (p.x - x) ** 2 + (p.z - z) ** 2)));
 
   function ruban(points, largeur, couleur, extra = {}) {
@@ -68,7 +74,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   const bruit = (x, z) => Math.sin(x * 0.7 + 1.3) * Math.cos(z * 0.9) + 0.5 * Math.sin(x * 1.9 + z * 1.4);
   const relief = (x, z) => {
     const bord = Math.max(0, Math.abs(x) - 18, -z - 13, z - 11);
-    return -0.06 + Math.min(11, 0.055 * bord ** 1.9) * (0.75 + 0.35 * bruit(x * 0.6, z * 0.6));
+    return -0.06 + Math.min(7.5, 0.045 * bord ** 1.75) * (0.75 + 0.35 * bruit(x * 0.6, z * 0.6));
   };
   const sol = new T.PlaneGeometry(110, 90, 88, 72);
   sol.rotateX(-Math.PI / 2);
@@ -77,36 +83,55 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   for (let k = 0; k < pos.count; k++) {
     const x = pos.getX(k), z = pos.getZ(k), y = relief(x, z);
     pos.setY(k, y);
-    base.setHSL(0.36 - Math.min(0.06, y * 0.008), 0.2, 0.2 + 0.018 * bruit(x, z) + Math.min(0.12, y * 0.012));
+    base.setHSL(0.39 + Math.min(0.17, y * 0.03), 0.42, 0.125 + 0.022 * bruit(x, z) + Math.min(0.04, y * 0.006));
     teintes.push(base.r, base.g, base.b);
   }
   sol.setAttribute("color", new T.Float32BufferAttribute(teintes, 3));
   sol.computeVertexNormals();
   liberer(sol);
   mesh(sol, new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 }), 0, 0, 0);
-  ruban(cours, 2, 0x2d5f8c, { roughness: 0.25, emissive: 0x0d2b48 });
-  const lac = mesh(geo(T.CircleGeometry, 1, 28), 0x2d5f8c, 7.9, 0.031, 3.1);
-  lac.rotation.x = -Math.PI / 2;
-  lac.scale.set(2.3, 1.35, 1);
-  ruban(jalons.map((p) => p.clone().setY(p.y - 0.012)), 1.5, 0x3f4a4c);
-  ruban(jalons, 1.12, 0x7c7565);
+  // Hauteur du terrain tel qu’il est dessiné, triangle par triangle.
+  const hauteur = (x, z) => {
+    const u = Math.min(87.99, Math.max(0, (x + 55) / 1.25)), v = Math.min(71.99, Math.max(0, (z + 57) / 1.25)), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
+    const y = (k, l) => pos.getY(l * 89 + k);
+    return a + b <= 1 ? y(i, j) * (1 - a - b) + y(i + 1, j) * a + y(i, j + 1) * b : y(i + 1, j + 1) * (a + b - 1) + y(i, j + 1) * (1 - a) + y(i + 1, j) * (1 - b);
+  };
+  eau({ scene, clock, reduce, liberer, semer, tache, hauteur, pont }, trace);
+  ruban(jalons.map((p) => p.clone().setY(p.y - 0.012)), 1.62, 0x2b3a44);
+  ruban(jalons, 1.36, 0x565b6e);
+  // Lignes de rive, claires, de part et d’autre de la chaussée.
+  const decaler = (e) => jalons.map((p, k) => {
+    const a = jalons[Math.max(0, k - 1)], b = jalons[Math.min(240, k + 1)], n = Math.hypot(b.x - a.x, b.z - a.z);
+    return new T.Vector3(p.x - ((b.z - a.z) / n) * e, p.y + 0.006, p.z + ((b.x - a.x) / n) * e);
+  });
+  for (const e of [-0.6, 0.6]) ruban(decaler(e), 0.05, 0xb9b3a6);
+  const bornes = [-1, 1].flatMap((s) => decaler(s * 0.98).filter((_, k) => k % 7 === (s > 0 ? 2 : 5)))
+    .filter((p) => LIEUX.every(([x, z]) => Math.hypot(p.x - x, p.z - z) > 1.9));
+  semer("borne", bornes.map((p, k) => ({ x: p.x, y: 0, z: p.z, tour: k })));
 
-  // Forêt, loin de la route, de l’eau et des lieux ; tirage fixe d’une visite à l’autre.
-  const foret = group(0, 0, 0);
+  // Forêt et rochers, loin de la route, de l’eau et des lieux ; tirage fixe d’une visite à l’autre.
   let graine = 7;
   const alea = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
   const lieux3 = LIEUX.map(([x, z]) => new T.Vector3(x, 0, z - 1.7));
-  for (let k = 0, n = 0; k < 900 && n < 210; k++) {
-    const x = alea() * 60 - 30, z = alea() * 44 - 30;
-    if (distance(jalons, x, z) < 1.7 || distance(cours, x, z) < 1.7 || distance(lieux3, x, z) < 2.9 || Math.hypot(x - POSTE[0], z - POSTE[1]) < 4 || Math.hypot(x - 7.9, z - 3.1) < 3) continue;
+  const libre = (x, z, marge) =>
+    distance(jalons, x, z) > marge && distance(cours, x, z) > marge && distance(lieux3, x, z) > marge + 1.2 &&
+    Math.hypot(x - POSTE[0] - 2.4, z - POSTE[1]) > 5 && Math.hypot(x - etang.x, z - etang.z) > 2.6 &&
     // Rien de haut entre la caméra et un lieu : la vue rapprochée doit rester libre.
-    if (z < 11 && lieux3.some((p) => Math.abs(p.x - x) < 3 && z > p.z && z < p.z + 5)) continue;
+    !(z < 11 && lieux3.some((p) => Math.abs(p.x - x) < 3 && z > p.z && z < p.z + 5));
+  const arbres = [[], []], pierres = [[], []];
+  for (let k = 0, n = 0; k < 1500 && n < 250; k++) {
+    const x = alea() * 70 - 35, z = alea() * 48 - 36;
+    if (!libre(x, z, 1.7)) continue;
     n++;
-    const h = 0.9 + alea() * 1.1, y = relief(x, z);
-    cyl(x, y + 0.15, z, 0.07, 0.09, 0.4, 0x3d3027, foret, 5);
-    cyl(x, y + 0.3 + h * 0.5, z, 0, 0.32 + h * 0.2, h, alea() < 0.5 ? 0x23473a : 0x2c5443, foret, 6);
+    arbres[n % 2].push({ x, y: relief(x, z) - 0.05, z, taille: 0.75 + alea() * 0.65, etire: 1 + alea() * 0.35, tour: alea() * 6, teinte: 0.75 + alea() * 0.45 });
   }
-  mergeStatic(foret, assets);
+  for (let k = 0, n = 0; k < 400 && n < 46; k++) {
+    const x = alea() * 46 - 23, z = alea() * 30 - 18;
+    if (!libre(x, z, 1.35)) continue;
+    n++;
+    pierres[n % 2].push({ x, y: relief(x, z) - 0.03, z, taille: 0.25 + alea() * 0.55, tour: alea() * 6, teinte: 0.8 + alea() * 0.4 });
+  }
+  const semis = [...arbres.map((l, k) => semer(k ? "sapin-b" : "sapin-a", l)), ...pierres.map((l, k) => semer(k ? "rocher-b" : "rocher-a", l))];
 
   // Étoiles, visibles la nuit seulement.
   const etoiles = new T.BufferGeometry();
@@ -164,50 +189,102 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   const anneau = mesh(geo(T.RingGeometry, 1.95, 2.15, 40), glow(0xffca61, 0.8), 0, 0.07, 0);
   anneau.rotation.x = -Math.PI / 2;
 
-  // Le poste isolé : une tour, des sacs de sable et une lumière chaude.
+  // Le poste isolé : hangar, tour de veille, sacs de protection et drapeau.
   const poste = group(POSTE[0] + 1.6, 0, POSTE[1] - 1.6);
-  box(0, 0.7, 0, 2.6, 1.4, 1.8, 0x6d6a5a, poste);
-  box(0, 1.47, 0, 2.9, 0.14, 2.1, 0x2f3a45, poste);
-  for (const x of [-0.7, 0.7]) box(x, 0.8, 0.92, 0.5, 0.45, 0.04, glow(0xffda87), poste);
-  for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) cyl(2.4 + a * 0.45, 1.5, b * 0.45, 0.06, 0.08, 3, 0x7a5636, poste, 6);
-  box(2.4, 3, 0, 1.4, 0.12, 1.4, 0x7a5636, poste);
-  box(2.4, 3.9, 0, 1.5, 0.1, 1.5, 0x2f3a45, poste);
-  mesh(geo(T.SphereGeometry, 0.2, 10, 8), glow(0xffda87), 2.4, 3.45, 0, poste);
-  for (let j = 0; j < 7; j++) box(-1.9 + j * 0.55, 0.16, 1.7, 0.52, 0.32, 0.36, 0x9a8a66, poste);
+  poser("hangar", poste, -0.1, 0, -1);
+  poser("tour", poste, 2.75, 0, -0.5).rotation.y = -0.25;
+  const drapeau = poser("drapeau", poste, -2.6, 0, 0).getObjectByName("toile");
+  clock.push((t) => (drapeau.rotation.y = reduce ? 0 : 0.18 * Math.sin(t * 1.3) + 0.07 * Math.sin(t * 3.1)));
+  for (const [x, z, a] of [[2.5, 1.35, 0.1], [4.1, 0.75, 0.75]]) poser("sacs", poste, x, 0, z).rotation.y = a;
+  tache(poste, -0.1, 0.02, -1, 5, 4.2, 0, 0.6);
+  tache(poste, 2.75, 0.02, -0.5, 2.6, 2.6, 0, 0.6);
+  tache(poste, -0.1, 0.09, 0.95, 3.6, 2.2, 0xff9d3c, 0.6);
   const feu = new T.PointLight(0xffb74f, 14, 12);
   feu.position.set(0.5, 2.4, 2);
   poste.add(feu);
 
   // Le convoi : trois camions qui suivent vraiment la courbe de la route.
+  const RAYON_ROUE = 0.1425;
   const camion = () => {
-    const c = group(0, 0, 0);
-    box(0, 0.42, -0.28, 0.62, 0.5, 1, 0x5d7050, c);
-    box(0, 0.72, -0.28, 0.66, 0.12, 1.04, 0x44543c, c);
-    box(0, 0.38, 0.46, 0.58, 0.42, 0.42, 0x6b7f5c, c);
-    box(0, 0.5, 0.68, 0.5, 0.18, 0.03, 0x9cc4e8, c);
-    for (const x of [-0.3, 0.3]) for (const z of [-0.55, 0, 0.45]) cyl(x, 0.14, z, 0.14, 0.14, 0.1, 0x141a20, c, 10).rotation.z = Math.PI / 2;
-    for (const x of [-0.18, 0.18]) {
-      mesh(geo(T.SphereGeometry, 0.06, 8, 6), glow(0xfff0b8), x, 0.32, 0.69, c);
-      const f = mesh(geo(T.ConeGeometry, 0.32, 1.5, 10), glow(0xffe9a8, 0.13), x, 0.25, 1.45, c);
-      f.rotation.x = -Math.PI / 2;
-    }
+    const c = group(0, 0, 0), m = poser("camion", c);
+    tache(c, 0, 0.02, 0, 1.15, 2.1, 0, 0.75);
+    tache(c, 0, 0.04, 1.75, 1.5, 2.6, 0xffb45c, 0.55);
+    tache(c, 0, 0.03, -1.05, 0.9, 0.7, 0xff3a22, 0.35);
+    c.userData.roues = m.children.filter((o) => o.name.startsWith("roue"));
     return c;
   };
+  // Les roues tournent de la distance parcourue.
+  function avancerCamion(c, t) {
+    const p = route(t), q = route(t + 0.004), d = c.userData.t === undefined ? 0 : Math.sign(t - c.userData.t) * p.distanceTo(c.position);
+    c.userData.t = t;
+    c.position.copy(p);
+    if (q.distanceTo(p) > 1e-4) c.lookAt(q);
+    for (const r of c.userData.roues) r.rotation.x += d / RAYON_ROUE;
+  }
   const camions = [0, 1, 2].map(camion);
   let ou, but;
-  const espace = 0.0185;
+  const espace = 0.03;
   function ranger() {
-    camions.forEach((c, k) => {
-      const t = ou - k * espace, p = route(t), q = route(t + 0.004);
-      c.position.copy(p);
-      if (q.distanceTo(p) > 1e-4) c.lookAt(q);
-    });
+    camions.forEach((c, k) => avancerCamion(c, Math.max(0, ou - k * espace)));
   }
 
   // Au barrage, un camion d’essai rejoue le dernier convoi envoyé : il s’arrête devant
   // la barrière, attend (une seconde pour sept minutes, quatre secondes au plus), puis passe.
-  const essai = camion(), ARRET = 0.1415, SORTIE = 0.215;
+  const essai = camion(), DEPART_ESSAI = 0.105, SORTIE = 0.215;
+  // Le pare-chocs s’arrête à une courte distance du bras.
+  let ARRET = DEPART_ESSAI;
+  while (route(ARRET).x < LIEUX[1][0] - 1.55) ARRET += 0.0005;
   essai.visible = false;
+  // Envoi groupé : une file de camions avance d’un cran à la fois et marque un temps
+  // d’autant plus long que l’attente du convoi est longue. Au-delà de 32 convois, un
+  // camion en représente plusieurs ; le compteur et l’histogramme, eux, les comptent tous.
+  const file = Array.from({ length: 8 }, camion);
+  const cacherFile = () => file.forEach((c) => (c.visible = false));
+  cacherFile();
+  function preparerFile(e) {
+    const lot = e.valeurs.slice(-e.lot), n = Math.min(32, lot.length);
+    const rang = (k) => Math.round(((k + 1) * lot.length) / n);
+    const attentes = Array.from({ length: n }, (_, k) => lot[rang(k) - 1]);
+    const total = attentes.reduce((s, x) => s + x, 0), cran = n > 20 ? 0.11 : 0.14;
+    let t = 0.35;
+    const departs = attentes.map((x) => {
+      const d = t + (total ? (1.3 * x) / total : 0);
+      t = d + cran;
+      return d;
+    });
+    return { debut: maintenant, e, lot: lot.length, n, rang, departs, cran, fin: t, vus: 0 };
+  }
+  function avancerFile(t) {
+    const f = passage, s = t - f.debut;
+    // Nombre de camions partis, et avancée du suivant entre deux crans.
+    let k = 0;
+    while (k < f.n && s >= f.departs[k] + f.cran) k++;
+    const p = k + (k < f.n ? Math.max(0, (s - f.departs[k]) / f.cran) : 0);
+    // Les suivants arrivent au début ; à la fin, les derniers partis s’éloignent.
+    const entree = 0.09 * (1 - Math.min(1, s / 0.35)) ** 2, sortie = Math.max(0, s - f.fin) * (espace / f.cran);
+    cacherFile();
+    for (let j = Math.max(0, k - 4); j <= Math.min(f.n, k + 3); j++) {
+      const c = file[j % file.length], ici = ARRET + (p - j) * espace - (j > 0 ? entree : 0) + (j < f.n ? sortie : 0);
+      c.visible = ici > 0.02;
+      avancerCamion(c, Math.max(0, ici));
+    }
+    if (k !== f.vus) {
+      f.vus = k;
+      const passes = f.rang(k - 1);
+      afficherNombre(passes, f.lot);
+      gestes[1].essayer({ ...f.e, attendu: f.lot - passes });
+    }
+    if (k === f.n && !f.fini) {
+      f.fini = true;
+      gestes[1].ouvrir(false);
+      pilote.passe?.();
+    }
+    if (s > f.fin + 0.6) {
+      passage = undefined;
+      cacherFile();
+      essai.visible = true;
+    }
+  }
   let passage, serie, essaye;
   // Chronomètre au-dessus du poste : les minutes d’attente défilent, puis restent.
   const ecran = document.createElement("canvas");
@@ -225,33 +302,60 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   chrono.visible = false;
   groupes[1].add(chrono);
   let affiche;
+  // Une case par chiffre, comptées depuis l’unité : rien ne se décale quand le compteur
+  // défile, ni l’unité ni les chiffres déjà affichés.
+  function compteur(c, texte, unite, bord) {
+    const large = c.measureText("0").width;
+    let x = bord;
+    c.textAlign = "center";
+    for (const signe of [...texte].reverse()) {
+      const l = /\d/.test(signe) ? large : c.measureText(signe).width;
+      c.fillText(signe, x - l / 2, 50);
+      x -= l;
+    }
+    c.textAlign = "left";
+    c.fillText(unite, bord + 14, 50);
+  }
+  function cadranVide(couleur) {
+    const c = ecran.getContext("2d");
+    c.fillStyle = "#0b1a33";
+    c.fillRect(0, 0, 384, 128);
+    c.fillStyle = couleur;
+    c.font = "700 58px Barlow, sans-serif";
+    c.textBaseline = "middle";
+    cadran.needsUpdate = true;
+    return c;
+  }
+  function jauge(c, part) {
+    c.fillStyle = "#34465f";
+    c.fillRect(24, 96, 336, 14);
+    c.fillStyle = part < 1 ? "#e0573f" : "#7fd6a4";
+    c.fillRect(24, 96, 336 * part, 14);
+  }
+  function afficherNombre(k, total) {
+    chrono.visible = true;
+    affiche = undefined;
+    const c = cadranVide("#f5f1e4");
+    compteur(c, String(k), k > 1 ? "convois" : "convoi", 138);
+    jauge(c, k / total);
+  }
   // part : avancement de l’attente, de 0 à 1 ; le compteur se fige une fois à 1.
   function afficherAttente(minutes, part = 1) {
-    const texte = minutes === 0 ? "sans attendre" : minutes.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " min";
+    const texte = minutes === 0 ? "sans attendre" : minutes.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     chrono.visible = true;
     const cle = texte + (part < 1 ? Math.floor(part * 40) : "fin");
     if (cle === affiche) return;
     affiche = cle;
-    const c = ecran.getContext("2d");
-    c.fillStyle = "#0b1a33";
-    c.fillRect(0, 0, 384, 128);
-    c.fillStyle = minutes === 0 ? "#ffca61" : "#6fb7ff";
-    c.font = "700 58px Barlow, sans-serif";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillText(texte, 192, 50);
-    if (minutes > 0) {
-      c.fillStyle = "#34465f";
-      c.fillRect(24, 96, 336, 14);
-      c.fillStyle = part < 1 ? "#e0573f" : "#7fd6a4";
-      c.fillRect(24, 96, 336 * part, 14);
+    const c = cadranVide(minutes === 0 ? "#ffca61" : "#6fb7ff");
+    if (minutes === 0) {
+      c.textAlign = "center";
+      c.fillText(texte, 192, 50);
+    } else {
+      compteur(c, texte, "min", 205);
+      jauge(c, part);
     }
-    cadran.needsUpdate = true;
   }
-  const garer = (t) => {
-    essai.position.copy(route(t));
-    essai.lookAt(route(t + 0.004));
-  };
+  const garer = (t) => avancerCamion(essai, t);
   function essayer(e) {
     const k = { barrage: 1, faisceau: 2, cible: 3 }[e?.id];
     if (essaye !== undefined && essaye !== k) gestes[essaye].essayer();
@@ -259,21 +363,33 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     for (const c of camions) c.visible = k === undefined;
     // Le lieu voisin gênerait la lecture : il s’efface pendant l’expérience.
     groupes.forEach((p, j) => (p.visible = j !== { 1: 2, 2: 3, 3: 2 }[k]));
-    essai.visible = k === 1;
-    if (k !== 1) chrono.visible = false;
+    if (k !== 1) {
+      passage = undefined;
+      cacherFile();
+      essai.visible = chrono.visible = false;
+    }
     if (k === undefined) return;
     gestes[k].essayer(e);
     if (k !== 1) return;
     if (serie === e.serie) return;
     const premier = serie === undefined;
     serie = e.serie;
+    cacherFile();
+    essai.visible = true;
     garer(ARRET);
     gestes[1].ouvrir(false);
     chrono.visible = false;
     if (reduce && e.dernier && e.valeurs.length) afficherAttente(e.valeurs.at(-1));
+    if (!premier && e.attendu > 1) {
+      passage = preparerFile(e);
+      essai.visible = false;
+      gestes[1].ouvrir(true);
+      return;
+    }
     passage = !premier && e.dernier && e.valeurs.length && !reduce ? { debut: maintenant, minutes: e.valeurs.at(-1), attente: Math.min(4, e.valeurs.at(-1) / 7) } : undefined;
   }
   function avancer(t) {
+    if (passage.departs) return avancerFile(t);
     const s = t - passage.debut, arrivee = 0.7, u = s - arrivee - passage.attente;
     if (s >= arrivee) {
       const part = u < 0 ? (s - arrivee) / passage.attente : 1;
@@ -285,7 +401,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     }
     // Voie libre : le camion ne marque aucun arrêt.
     if (passage.attente === 0 || u > 0) gestes[1].ouvrir(true);
-    if (s < arrivee) garer(0.112 + ((ARRET - 0.112) * s) / arrivee);
+    if (s < arrivee) garer(DEPART_ESSAI + ((ARRET - DEPART_ESSAI) * s) / arrivee);
     else if (u < 0) garer(ARRET);
     else if (u < 1.8) garer(ARRET + ((SORTIE - ARRET) * u) / 1.8);
     else {
@@ -310,7 +426,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     const cible = k === undefined
       ? vueEnsemble
       : {
-          1: { position: [x + 1.8, 4.8, z + 6.2], lookAt: [x + 1.4, 0.9, z - 1.9] },
+          1: { position: [x + 1.7, 3.1, z + 6.1], lookAt: [x + 0.75, 1.15, z - 1.9] },
           2: { position: [x + 3.8, 5.6, z + 7], lookAt: [x + 3.1, 0.8, z - 1.3] },
           3: { position: [x + (etroit ? 3.5 : 4.9), etroit ? 4.6 : 6.2, z + (etroit ? 3.1 : 4.7)], lookAt: [x + 0.2, 0.5, z - 0.8] },
         }[k] ?? { position: [x + 1.6, 4.4, z + 6.4], lookAt: [x, 1.15, z - 1.2] };
@@ -322,6 +438,8 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       arrivee = cible;
       debut = maintenant;
     }
+    veilleuse.intensity = k === undefined || k === 1 ? 0 : 15;
+    if (k !== undefined) veilleuse.position.set(x + 1.3, 3.2, z + 1.6);
     pose.panWidth = k === undefined ? 1.1 : k > 0 && k < 4 ? 0 : 0.4;
     pastilles.forEach((p) => (p.sprite.visible = k === undefined));
     anneau.visible = k === undefined && anneau.userData.utile;
@@ -340,15 +458,36 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (reduce) eclairer((jour = lever));
   }
   function eclairer(j) {
+    fond.eclairer(j);
     scene.background.copy(nuit).lerp(aube, j);
     scene.fog.color.copy(scene.background);
-    ciel.intensity = 0.95 + 0.95 * j;
-    ciel.color.set(0x8fb2ea).lerp(new T.Color(0xffdcc0), j);
-    lune.intensity = 1.25 + 1.5 * j;
+    ciel.intensity = 1.15 + 0.9 * j;
+    ciel.color.set(0x7fa6ea).lerp(new T.Color(0xffdcc0), j);
+    lune.intensity = 2 + 1 * j;
     lune.color.set(0xa9c8ff).lerp(new T.Color(0xffc48a), j);
     lueurs.opacity = 1 - j;
   }
+  // Mode allégé, pour un appareil trop lent : forêt moins dense, lumière plus simple,
+  // image un peu moins fine. Rien de ce que le joueur lit ou manipule ne change.
+  let leger = false, aAlleger = false;
+  function alleger() {
+    leger = true;
+    contexte.sharpness(0.8);
+    for (const s of semis) s.count = Math.ceil(s.count * 0.4);
+    const simples = new Map();
+    scene.traverse((o) => {
+      const m = o.material;
+      if (!m?.isMeshStandardMaterial) return;
+      if (!simples.has(m)) {
+        const s = new T.MeshLambertMaterial({ color: m.color, emissive: m.emissive, vertexColors: m.vertexColors, flatShading: m.flatShading, side: m.side, transparent: m.transparent, opacity: m.opacity });
+        liberer(s);
+        simples.set(m, s);
+      }
+      o.material = simples.get(m);
+    });
+  }
   clock.push((t) => {
+    if (aAlleger && !leger) alleger();
     maintenant = t;
     const dt = Math.min(0.1, t - dernier);
     dernier = t;
@@ -369,5 +508,5 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       if (u === 1) arrivee = undefined;
     }
   });
-  Object.assign(pilote, { placer, viser, essayer, pointer, montrer: (oui) => (scene.visible = oui) });
+  Object.assign(pilote, { placer, viser, essayer, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
 }

@@ -27,8 +27,13 @@ await parcours("Essayer sur place · clic, glissement, clavier, 2D, résumés r�
   assert.match(await etatDe(), /Le dernier a attendu 12 minutes/);
   await pause(d, 500);
   await controle(d, "3d-5-passage");
+  // Envoi groupé : la file défile, et le résultat n’est annoncé qu’à la fin.
   await d.getByRole("button", { name: / 200$/ }).click();
-  assert.match(await etatDe(), /^201 convois/);
+  assert.match(await etatDe(), /^Les 200 convois passent/);
+  await pause(d, 2200);
+  assert.match(await etatDe(), /^Les 200 convois passent/);
+  await controle(d, "3d-6-file");
+  await d.waitForFunction(() => /^201 convois/.test(document.querySelector("#essais [role=status]").textContent), null, { timeout: 15000 });
   assert.match(await d.innerText("#essais .guide"), /colonne jaune/);
   assert.doesNotMatch(await etatDe(), /moyenne|95 %/);
   await pause(d, 700);
