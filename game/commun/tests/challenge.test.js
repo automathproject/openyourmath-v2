@@ -1,0 +1,216 @@
+// Le défi, joué avec un petit jeu de test : deux étapes par élément.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createGame, executeSession, must } from "../engine/index.js";
+import { openStore } from "../engine/server.js";
+import { linkName } from "../engine/platform/challenge.js";
+
+const steps = ["a1", "a2", "b1", "b2"];
+const open = (s) => steps.filter((i) => s.challenge?.content.includes(i[0]));
+const summary = (_, p) => ({
+  id: p.id, name: p.name, done: p.ok.length, errors: p.errors, time: 0,
+  score: 10 * p.ok.length + (p.adjustments ?? []).reduce((n, a) => n + a.delta, 0),
+});
+const scenario = {
+  format: { gameId: "essai", schemaVersion: 1, scenarioVersion: 1 },
+  soloName: "Solo",
+  setup() {},
+  initialize: (_, p) => Object.assign(p, { ok: [], errors: 0, helped: [] }),
+  points: (s, p) => summary(s, p).score,
+  complete: () => false,
+  act(s, p, q) {
+    must(q.action === "answer" && open(s).includes(q.i) && !p.ok.includes(q.i));
+    if (q.right) p.ok.push(q.i);
+    else p.errors++;
+  },
+  view: (s, who) => ({ code: s.code, solo: s.solo, status: s.status, teacher: who === s, board: s.players.map((p) => summary(s, p)), helped: who.helped }),
+  challenge: {
+    contents: [{ id: "a", title: "Partie A" }, { id: "b", title: "Partie B" }],
+    reactions: { signal: "Message A", salut: "Message B" },
+    summary,
+    total: (s) => open(s).length,
+    finished: (_, p) => ["a", "b"].filter((c) => p.ok.includes(c + 1) && p.ok.includes(c + 2)),
+    givable: (_, p) => p.ok,
+    receivable: (s, p) => open(s).filter((i) => !p.ok.includes(i) && !p.helped.includes(i)).map((i) => ({ i, label: "Étape " + i })),
+    receive: (_, p, i) => p.helped.push(i),
+  },
+};
+const play = createGame(scenario);
+const base = { action: "createChallenge", title: "Finale", minutes: 30, content: ["a", "b"], name: "Zoé" };
+
+// Une partie en mémoire, à l’heure voulue.
+function table(q = {}, t = 1e12) {
+  const made = play(undefined, { ...base, ...q }, t);
+  const game = {
+    state: made.state, first: made.response, now: t,
+    do(token, action, more) {
+      const copy = structuredClone(game.state);
+      const r = play(copy, { action, token, ...more }, game.now);
+      if (r.write) game.state = r.state;
+      return r.response;
+    },
+    join: (name, team) => game.do(undefined, "join", { name, team }).token,
+    id: (name) => game.state.players.find((p) => p.name === name).id,
+  };
+  return game;
+}
+
+test("L’organisateur lance le défi, le temps écoulé le clôt à l’heure prévue", () => {
+  const g = table(), zoe = g.first.token, lou = g.join("Lou");
+  assert.throws(() => g.do(lou, "answer", { i: "a1", right: true }), /pas commencé/);
+  assert.throws(() => g.do(lou, "launch"), /organisateur/);
+  assert.equal(g.do(zoe, "state").challenge.remaining, null);
+  const start = (g.now += 60000);
+  assert.equal(g.do(zoe, "launch").challenge.remaining, 30 * 60000);
+  g.now += 60000;
+  assert.equal(g.do(lou, "answer", { i: "a1", right: true }).challenge.board[0].name, "Lou");
+  g.do(zoe, "extend", { minutes: 5 });
+  const end = start + 35 * 60000;
+  g.now = end - 1;
+  g.do(lou, "answer", { i: "a2", right: true });
+  g.now = end;
+  assert.throws(() => g.do(lou, "answer", { i: "b1", right: true }), /terminé/);
+  g.now = end + 500000;
+  const view = g.do(lou, "state");
+  assert.equal(view.status, "closed");
+  assert.equal(view.challenge.remaining, 0);
+  assert.equal(view.challenge.board[0].score, 20);
+  assert.equal(g.state.closed, end);
+  assert.throws(() => g.join("Tard"), /terminée/);
+});
+
+test("Classement : tous visibles, ex æquo au même rang, organisateur absent s’il ne joue pas", () => {
+  const g = table({ plays: false }), zoe = g.first.token;
+  assert.throws(() => g.do(zoe, "launch"), /au moins un joueur/);
+  const [a, b, c] = ["Ana", "Ben", "Cam"].map((n) => g.join(n));
+  g.do(zoe, "launch");
+  assert.throws(() => g.do(zoe, "answer", { i: "a1", right: true }), /sans y jouer/);
+  g.do(a, "answer", { i: "a1", right: true });
+  g.do(b, "answer", { i: "a1", right: true });
+  g.do(c, "answer", { i: "a1", right: false });
+  const v = g.do(c, "state");
+  assert.deepEqual(v.challenge.board.map((p) => [p.rank, p.name, p.score]), [[1, "Ana", 10], [1, "Ben", 10], [3, "Cam", 0]]);
+  assert(!v.board.some((p) => p.name === "Zoé"));
+  // Aucun jeton, aucune clé de reprise ne sort avec le classement.
+  const out = JSON.stringify(v);
+  for (const p of g.state.players) assert(!out.includes(p.token));
+});
+
+test("Équipes : répartition équilibrée, moyenne par joueur, choix figé au départ", () => {
+  const g = table({ teams: 2, team: "Alpha" }), zoe = g.first.token;
+  const ana = g.join("Ana"), ben = g.join("Ben", "Alpha");
+  assert.equal(g.do(ana, "state").challenge.me.team, "Bravo");
+  assert.throws(() => g.join("Cam", "Zoulou"), /inconnue/);
+  g.do(ben, "team", { team: "Bravo" });
+  g.do(ben, "team", { team: "Alpha" });
+  g.do(zoe, "launch");
+  assert.throws(() => g.do(ben, "team", { team: "Bravo" }), /fixées/);
+  g.do(ana, "answer", { i: "a1", right: true });
+  g.do(ben, "answer", { i: "a1", right: true });
+  assert.deepEqual(g.do(ana, "state").challenge.teams, [
+    { rank: 1, name: "Bravo", players: 1, score: 10 },
+    { rank: 2, name: "Alpha", players: 2, score: 5 },
+  ]);
+});
+
+test("Réactions prédéfinies et fil d’activité", () => {
+  const g = table(), zoe = g.first.token, lou = g.join("Lou");
+  g.do(zoe, "launch");
+  assert.throws(() => g.do(lou, "react", { key: "insulte" }), /inconnue/);
+  assert.throws(() => g.do(lou, "react", { key: "toString" }), /inconnue/);
+  g.do(lou, "react", { key: "signal", to: g.id("Zoé") });
+  assert.throws(() => g.do(lou, "react", { key: "salut" }), /trois secondes/);
+  g.now += 3000;
+  g.do(lou, "react", { key: "salut" });
+  g.do(lou, "answer", { i: "a1", right: true });
+  g.do(lou, "answer", { i: "a2", right: true });
+  const { feed } = g.do(zoe, "state").challenge;
+  assert.deepEqual(feed.map((e) => e.type), ["done", "react", "react", "start", "join"]);
+  assert.equal(feed[0].text, "Partie A");
+  assert.deepEqual([feed[2].who, feed[2].to, feed[2].forMe, feed[2].text], ["Lou", "Zoé", true, "Message A"]);
+  g.do(zoe, "exclude", { id: g.id("Lou") });
+  assert.deepEqual(g.do(zoe, "state").challenge.feed.map((e) => e.type), ["start"]);
+  assert.throws(() => g.do(lou, "state"), /Accès expiré/);
+});
+
+test("Les messages viennent du jeu ; sans eux, le défi se joue sans réactions", () => {
+  const { reactions, ...rest } = scenario.challenge;
+  const silent = createGame({ ...scenario, challenge: rest });
+  const { state, response } = silent(undefined, base, 1);
+  assert.deepEqual(response.challenge.reactions, {});
+  assert.throws(() => silent(state, { action: "react", key: "signal", token: response.token }, 1), /inconnue/);
+  // Un message retiré entre deux versions ne laisse pas de ligne vide.
+  const before = play(undefined, base, 1), { token } = before.response;
+  const sent = play(before.state, { action: "react", key: "signal", token }, 1);
+  assert.equal(sent.response.challenge.feed.length, 1);
+  assert.deepEqual(silent(sent.state, { action: "state", token }, 2).response.challenge.feed, []);
+});
+
+test("Indications : on offre ce qu’on a réussi, trois fois, et l’autre décide", () => {
+  const g = table(), zoe = g.first.token, lou = g.join("Lou");
+  g.do(zoe, "launch");
+  const to = g.id("Lou");
+  assert.deepEqual(g.do(zoe, "helpable", { to }).options, []);
+  assert.throws(() => g.do(zoe, "offer", { to, i: "a1" }), /plus utile/);
+  for (const i of steps) g.do(zoe, "answer", { i, right: true });
+  assert.equal(g.do(zoe, "helpable", { to }).options.length, 4);
+  for (const i of ["a1", "a2", "b1"]) g.do(zoe, "offer", { to, i });
+  assert.throws(() => g.do(zoe, "offer", { to, i: "a1" }), /plus utile/);
+  assert.throws(() => g.do(zoe, "offer", { to, i: "b2" }), /toutes vos indications/);
+  let { inbox } = g.do(lou, "state").challenge.me;
+  assert.deepEqual(inbox.map((x) => x.label), ["Étape a1", "Étape a2", "Étape b1"]);
+  assert.throws(() => g.do(zoe, "openGift", { gift: inbox[0].id }), /plus disponible/);
+  assert.deepEqual(g.do(lou, "openGift", { gift: inbox[0].id }).helped, ["a1"]);
+  g.do(lou, "declineGift", { gift: inbox[1].id });
+  assert.equal(g.do(zoe, "state").challenge.me.left, 1);
+  // Devenue inutile, une indication revient à celui qui l’a offerte.
+  g.do(lou, "answer", { i: "b1", right: true });
+  assert.equal(g.do(zoe, "state").challenge.me.left, 2);
+  assert.throws(() => g.do(lou, "openGift", { gift: inbox[2].id }), /plus disponible/);
+  assert.equal(g.do(lou, "state").challenge.board.find((p) => p.name === "Zoé").offered, 1);
+});
+
+test("Réglages refusés", () => {
+  for (const [q, why] of [
+    [{ title: " " }, /titre/], [{ minutes: 4 }, /durée/], [{ minutes: 10081 }, /durée/], [{ minutes: "30" }, /durée/],
+    [{ teams: 1 }, /équipes/], [{ teams: 7 }, /équipes/], [{ content: [] }, /élément/], [{ content: ["a", "z"] }, /élément/],
+    [{ link: "abc" }, /entre 4 et 32/], [{ link: "cohort" }, /confondu/], [{ name: "" }, /Nom/],
+  ]) assert.throws(() => table(q), why, JSON.stringify(q));
+  const { challenge, ...without } = scenario;
+  assert.throws(() => createGame(without)(undefined, base), /ne propose pas/);
+});
+
+test("Lien au nom choisi : unique, tolérant à la saisie, libéré après expiration", async () => {
+  const store = openStore(":memory:");
+  try {
+    const run = (q) => executeSession(store, q, play);
+    const made = await run({ ...base, link: "Promo Été" });
+    assert.equal(linkName("Promo Été"), "promo-ete");
+    assert.equal(made.challenge.link, "promo-ete");
+    await assert.rejects(run({ ...base, link: "promo-ete" }), /déjà pris/);
+    const seen = await run({ action: "invitation", code: " PROMO été " });
+    assert.equal(seen.code, made.code);
+    assert.equal(seen.challenge.title, "Finale");
+    assert.doesNotMatch(JSON.stringify(seen), /Zoé|token/);
+    await run({ action: "join", code: "promo-ete", name: "Lou" });
+    await run({ action: "join", code: made.code.toLowerCase(), name: "Max" });
+    await assert.rejects(run({ action: "invitation", code: "inconnu-ici" }), /Aucune partie/);
+    // Personne ne peut prendre la place d’un enseignant.
+    await assert.rejects(run({ action: "resumeTeacher", code: made.code, secret: "A".repeat(12) }), /incorrect/);
+    // La reprise par code personnel rend ses droits à l’organisateur.
+    const { secret } = await run({ action: "playerCode", code: made.code, token: made.token });
+    assert.equal((await run({ action: "resumePlayer", secret })).challenge.me.host, true);
+    store.clean(Date.now() + 8 * 86400000);
+    await run({ ...base, link: "promo-ete" });
+  } finally {
+    store.close();
+  }
+});
+
+test("Les séances de classe et le solo n’ont pas de défi", () => {
+  const { state, response } = play(undefined, { action: "create" }, 1);
+  assert.equal(response.challenge, undefined);
+  assert.throws(() => play(state, { action: "react", key: "bravo", token: response.token }, 1));
+  assert.equal(play(undefined, { action: "solo" }, 1).response.challenge, undefined);
+  assert.deepEqual(play(state, { action: "invitation" }, 1).response, { code: state.code, status: "waiting" });
+});

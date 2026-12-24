@@ -250,6 +250,8 @@ Contrôler aussi les deux exports PDF. La feuille élève doit préserver les ch
 
 Un élève peut commencer en classe et poursuivre sur un autre ordinateur. Le serveur doit retrouver le même joueur et ses tirages, même après un changement de pseudonyme. Le jeu reste maître des étapes accessibles et des conséquences d’une réponse. Un élève qui reprend une séance clôturée peut relire ses résultats.
 
+Un joueur peut aussi créer un **défi à durée limitée**, de 5 minutes à 7 jours, avec un classement en direct, des équipes et des indications à offrir. On le rejoint avec un code ou un lien au nom choisi. Voir les [règles et le branchement](docs/architecture.md#proposer-des-défis-à-durée-limitée).
+
 ### Répartir les responsabilités
 
 Le [socle commun](commun/README.md) fournit [la plateforme serveur](commun/engine/platform/) et [les composants du navigateur](commun/public/platform/). Un jeu les utilise par deux points d’entrée, [le moteur](commun/engine/index.js) et [le serveur](commun/engine/server.js). Il n’importe jamais les fichiers d’un autre jeu.

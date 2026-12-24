@@ -1,0 +1,37 @@
+/* Défis à durée limitée. À charger après la feuille du jeu : les boutons, champs et
+   tableaux gardent son style, cette feuille ne règle que la mise en page. */
+button.defi-barre[data-defi] {display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 12px;border:1px solid var(--gold);border-radius:18px;background:var(--panel);color:var(--paper);font-size:.95rem;white-space:nowrap}
+button.defi-barre[data-defi][hidden],.defi [hidden],.defi-avis[hidden] {display:none}
+.defi-barre b {color:var(--gold);font-variant-numeric:tabular-nums}
+.defi-barre i {padding:0 8px;border-radius:10px;background:var(--gold);color:#1b1403;font-style:normal;font-weight:700;font-size:.85rem}
+.defi-avis {position:fixed;z-index:60;left:50%;top:10px;pointer-events:none;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:10px 18px;border:1px solid var(--gold);border-radius:8px;background:var(--panel);color:var(--paper)}
+dialog.defi {width:min(38rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--paper)}
+.defi-page {width:min(46rem,100%);margin-inline:auto;padding:20px;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.defi h1,.defi h2 {margin:0;line-height:1.15;overflow-wrap:anywhere} .defi h1:focus,.defi h2:focus {outline:none}
+.defi h3 {margin:1.3rem 0 .5rem;font-size:1.1rem}
+.defi p {margin:0 0 .8rem} .defi small {display:block;margin:0;color:var(--muted);font-size:.85rem;font-weight:400}
+.defi-tete {display:flex;align-items:center;gap:8px;margin-bottom:.8rem} .defi-tete h1,.defi-tete h2 {flex:1}
+.defi form {display:grid;gap:14px;margin:0} .defi label:not(.check) {display:grid;gap:5px}
+.defi input:not([type=checkbox]),.defi select {box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+.defi .check {display:flex;flex-direction:row;gap:10px;align-items:center;min-height:40px;margin:0;font-weight:inherit} .defi .check input {flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--gold)}
+.defi fieldset {min-width:0;margin:0;padding:8px 14px 10px;border:1px solid var(--line);border-radius:8px}
+.defi-paire {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.defi-choix {display:flex;gap:6px;margin:0 !important}
+.defi-liste {display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 14px}
+.defi-actions,.defi-reactions {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 .8rem}
+.defi-etat {font-size:1.1rem} .defi-temps {font:700 2.2rem/1 Cond,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;margin-left:8px}
+.defi-gagnant,.defi-cadeau {padding:12px 14px;border:1px solid var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.defi-cadeau {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;margin-bottom:.8rem} .defi-cadeau p {margin:0}
+.defi-invite {padding:12px 14px;border-radius:8px;background:#ffffff0d;margin-bottom:.8rem} .defi-invite p:last-of-type {margin:0}
+.defi-code {font:700 2rem/1 Cond,sans-serif;letter-spacing:.12em;color:var(--gold);margin-left:8px} .defi-lien {overflow-wrap:anywhere;color:var(--muted)}
+.defi canvas {display:block;margin-top:12px;border-radius:6px}
+.defi-equipes,.defi-fil,.defi-aides {list-style:none;margin:0 0 .6rem;padding:0} .defi-equipes li,.defi-aides li {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.defi-fil li {display:flex;justify-content:space-between;gap:12px;padding:5px 8px;border-bottom:1px solid var(--line)} .defi-fil small {flex:none;align-self:center}
+.defi .moi {background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.defi-note {color:var(--muted);font-size:.92rem} .defi-erreur {color:#ff9d8a} .defi-erreur:empty {display:none}
+.defi-defile {overflow-x:auto} .defi table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.defi td,.defi thead th {padding:6px 8px;text-align:right;white-space:nowrap} .defi tbody th {padding:5px 8px;text-align:left;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.defi thead th:nth-child(2) {text-align:left} .defi td:first-child,.defi thead th:first-child {text-align:center;width:3.2em} .defi tr {border-bottom:1px solid var(--line)}
+.defi tbody th button {padding:4px 0;min-height:36px;color:var(--paper);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.defi output {font-weight:700;letter-spacing:.05em}
+@media (max-width:560px) {.defi-paire {grid-template-columns:1fr} dialog.defi,.defi-page {padding:14px} .defi-fil li {flex-direction:column;gap:0} .defi-fil small {align-self:start}}

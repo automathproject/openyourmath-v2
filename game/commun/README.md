@@ -4,7 +4,7 @@ Ce dossier contient ce que les jeux partagent : [L’Enquête de la base](../enq
 
 | Dossier | Contenu | Comment l’importer |
 |---|---|---|
-| [engine/](engine/index.js) | Séances, joueurs, reprise, scores, brouillons, activités, types de réponse, tirages, lois | `../../commun/engine/index.js`, utilisable aussi dans le navigateur |
+| [engine/](engine/index.js) | Séances, joueurs, [défis à durée limitée](../docs/architecture.md#proposer-des-défis-à-durée-limitée), reprise, scores, brouillons, activités, types de réponse, tirages, lois | `../../commun/engine/index.js`, utilisable aussi dans le navigateur |
 | [engine/server.js](engine/server.js) | Serveur HTTP et SQLite | `../commun/engine/server.js`, réservé à Node |
 | [public/](public/) | Formulaires, commandes, parties, tableau de bord, export, son, moteur 3D, [formules](public/math.js), [calculs dans une réponse](public/calcul.js), polices, [styles de base](public/base.css) | `./kit/…` depuis le `public/` du jeu |
 

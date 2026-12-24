@@ -1,0 +1,435 @@
+// L’interface des défis à durée limitée, la même pour tous les jeux. Le jeu place
+// le bouton `bar` dans son en-tête, appelle `update` à chaque nouvelle vue et fournit
+// de quoi entrer dans une partie. Tout le reste se passe dans une fenêtre à part.
+import { esc } from "../forms.js";
+
+const durations = [
+  [15, "15 minutes"], [30, "30 minutes"], [45, "45 minutes"], [60, "1 heure"],
+  [90, "1 heure 30"], [120, "2 heures"], [1440, "1 jour"], [4320, "3 jours"], [10080, "7 jours"],
+];
+const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
+const points = (n) => n.toLocaleString("fr-FR").replace("-", "−");
+const ordinal = (n) => n + (n === 1 ? "er" : "e");
+const length = (minutes) => {
+  const d = Math.floor(minutes / 1440), h = Math.floor((minutes % 1440) / 60), m = minutes % 60;
+  return [d && plural(d, "jour"), h && plural(h, "heure"), m && plural(m, "minute")].filter(Boolean).join(" ");
+};
+export function clock(ms) {
+  const s = Math.ceil(Math.max(0, ms) / 1000), two = (n) => String(n).padStart(2, "0");
+  if (s >= 86400) return `${Math.floor(s / 86400)} j ${Math.floor((s % 86400) / 3600)} h`;
+  if (s >= 3600) return `${Math.floor(s / 3600)} h ${two(Math.floor((s % 3600) / 60))}`;
+  return `${Math.floor(s / 60)}:${two(s % 60)}`;
+}
+const ago = (ms) => {
+  const m = Math.floor(ms / 60000);
+  return m < 1 ? "à l’instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.floor(m / 60)} h` : `il y a ${Math.floor(m / 1440)} j`;
+};
+const button = (act, label, cls = "", attrs = "") =>
+  `<button type="button" class="${cls}" data-defi="${esc(act)}" ${attrs}>${label}</button>`;
+
+/**
+ * @param {object} o
+ * @param {(q:object)=>Promise<any>} o.call
+ * @param {()=>{auth?:any,data?:any}} o.state
+ * @param {(q:object,temporary:boolean)=>Promise<void>} o.enter Entre dans une partie ; lève une erreur en cas d’échec.
+ * @param {(q:object)=>Promise<void>} o.send Envoie une action et applique la vue reçue.
+ * @param {{id:string|number,title:string}[]} o.contents
+ * @param {(code:string)=>{code:string,token:string}|undefined} o.known Accès déjà mémorisé sur cet appareil.
+ * @param {{contents:string,progress:string,tie:string,gift:string}} o.words
+ */
+export function challenges({ call, state, enter: join, send, known, contents, words }) {
+  // Recharger la page par erreur ne doit pas coûter le défi : l’accès reste dans
+  // cet onglet, et disparaît avec lui.
+  const place = "oym.defi" + location.pathname;
+  async function enter(q, temporary) {
+    await join(q, temporary);
+    const { code, token } = state().auth;
+    if (current()) sessionStorage.setItem(place, JSON.stringify({ code, token, temporary }));
+  }
+  const kept = () => JSON.parse(sessionStorage.getItem(place) ?? "null");
+  async function resume(code) {
+    const mine = kept();
+    const saved = mine && (!code || mine.code === code) ? mine : code && known(code);
+    if (!saved) return false;
+    try {
+      await enter({ action: "state", code: saved.code, token: saved.token }, !!saved.temporary);
+      return true;
+    } catch (e) {
+      if (!/expiré|introuvable/i.test(e.message)) throw e;
+      if (saved === mine) sessionStorage.removeItem(place);
+      return false;
+    }
+  }
+  const dialog = document.createElement("dialog");
+  dialog.className = "defi";
+  dialog.setAttribute("aria-labelledby", "defi-titre");
+  const notice = document.createElement("p");
+  notice.className = "defi-avis";
+  notice.setAttribute("role", "status");
+  notice.hidden = true;
+  document.body.append(notice);
+  const bar = document.createElement("button");
+  bar.type = "button";
+  bar.className = "defi-barre";
+  bar.hidden = true;
+  bar.dataset.defi = "main";
+
+  let view = "", page, deadline, before, busy = false, noticeTimer, secret, asked;
+  const current = () => state().data?.challenge;
+  const status = () => state().data?.status;
+  const address = (c) => location.origin + location.pathname + "#rejoindre=" + (c.link ?? state().data.code);
+
+  function say(text) {
+    notice.hidden = false;
+    notice.textContent = text;
+    // Une fenêtre modale recouvre la page : l’avis s’affiche alors dedans.
+    (dialog.open ? dialog : document.body).append(notice);
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => (notice.hidden = true), 5000);
+  }
+  function tick() {
+    if (deadline === undefined) return;
+    const text = clock(deadline - Date.now());
+    for (const el of document.querySelectorAll("[data-defi-temps]"))
+      if (el.textContent !== text) el.textContent = text;
+  }
+  setInterval(tick, 500);
+
+  // Ne redessine que si le contenu change, sans perdre le focus ni le défilement.
+  const drawn = new WeakMap();
+  function draw(root, html) {
+    if (drawn.get(root) === html) return;
+    drawn.set(root, html);
+    const active = root.contains(document.activeElement) && document.activeElement.dataset.defi;
+    const top = root.scrollTop;
+    const kept = notice.parentElement === root;
+    root.innerHTML = html;
+    if (kept) root.append(notice);
+    root.scrollTop = top;
+    if (active) root.querySelector(`[data-defi="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
+    tick();
+  }
+  const heading = (title, back = "") =>
+    `<div class="defi-tete"><h2 id="defi-titre" tabindex="-1">${esc(title)}</h2>${back}${button("close", "Fermer", "plain")}</div>`;
+  const failure = '<p class="defi-erreur" role="alert"></p>';
+
+  function show(next, html) {
+    view = next;
+    secret = undefined;
+    drawn.delete(dialog);
+    draw(dialog, html);
+    // La fenêtre ne reste dans la page que le temps de servir.
+    if (!dialog.isConnected) document.body.append(dialog);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    tick();
+  }
+  const fail = (e) => {
+    const error = dialog.open && dialog.querySelector(".defi-erreur");
+    if (error) error.textContent = e.message;
+    else say(e.message);
+  };
+
+  // --- Écrans
+  const remember = '<label class="check"><input type="checkbox" name="remember"><span>Mémoriser ma partie sur cet appareil personnel</span></label>';
+  const select = (name, label, options, chosen) =>
+    `<label>${label}<select name="${name}">${options.map(([v, t]) => `<option value="${esc(v)}" ${v === chosen ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  function create() {
+    show("create", `${heading("Créer un défi")}
+<p>Tout le monde joue pendant la même durée, avec un classement en direct. Vous donnez le départ quand les joueurs sont là.</p>
+<form data-defi-form="create"><label>Titre<input name="title" maxlength="60" required value="Défi"></label>
+<div class="defi-paire">${select("minutes", "Durée", durations, 30)}
+${select("teams", "Équipes", [[0, "Chacun pour soi"], ...[2, 3, 4, 5, 6].map((n) => [n, n + " équipes"])], 0)}</div>
+<fieldset><legend>${esc(words.contents)}</legend><p class="defi-choix">${button("all", "Tout cocher", "plain")}${button("none", "Tout décocher", "plain")}</p>
+<div class="defi-liste">${contents.map((c) => `<label class="check"><input type="checkbox" name="content" value="${esc(c.id)}" checked><span>${esc(c.title)}</span></label>`).join("")}</div></fieldset>
+<label>Nom du lien, facultatif<input name="link" maxlength="32" autocomplete="off" placeholder="promo-alpha"><small>Un code est créé dans tous les cas. Un nom facile à deviner laisse entrer n’importe qui.</small></label>
+<label>Votre pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label>
+<label class="check"><input type="checkbox" name="plays" checked><span>Je joue aussi. Sinon, j’organise et je projette le classement.</span></label>${remember}
+${failure}<p class="defi-actions"><button type="submit" class="primary">Créer le défi</button></p></form>`);
+  }
+  // Retourne false si le code désigne une séance ordinaire : le jeu s’en occupe.
+  async function invite(code, name = "") {
+    const { challenge: c, ...session } = await call({ action: "invitation", code });
+    if (!c) return false;
+    if (await resume(session.code)) return true;
+    if (session.status === "closed") throw Error("Ce défi est terminé.");
+    asked = session.code;
+    const wait = session.status === "waiting";
+    show("invite", `${heading(c.title)}
+<p class="defi-resume">${wait ? `Durée : ${length(c.minutes)}. Le départ n’est pas encore donné.` : `Le défi est commencé. Il reste ${clock(c.remaining)}.`} ${c.players ? plural(c.players, "joueur") + " déjà là." : ""}</p>
+<details><summary>${esc(words.contents)} : ${c.content.length}</summary><ul>${c.content.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>
+<form data-defi-form="join"><label>Votre pseudonyme<input name="name" maxlength="32" autocomplete="off" required value="${esc(name)}"></label>
+${c.teams.length ? select("team", "Équipe", [["", "Au choix du jeu, pour équilibrer"], ...c.teams.map((t) => [t.name, `${t.name} · ${plural(t.players, "joueur")}`])], "") : ""}${remember}
+<p class="defi-note">Votre pseudonyme, votre score et votre avancement seront visibles de tous les participants. Évitez votre nom complet.</p>
+${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindre le défi</button></p></form>`);
+    dialog.querySelector("[name=name]").focus();
+    return true;
+  }
+
+  const sentence = (e) => {
+    const who = `<b>${esc(e.who)}</b>`, to = e.to && `<b>${e.forMe ? "vous" : esc(e.to)}</b>`;
+    if (e.type === "start") return "Le défi commence.";
+    if (e.type === "extend") return `Le défi est prolongé de ${length(e.minutes)}.`;
+    if (e.type === "join") return `${who} rejoint le défi.`;
+    if (e.type === "done") return `${who} a terminé « ${esc(e.text)} ».`;
+    if (e.type === "gift") return `${who} ${e.forMe ? `<b>vous</b> offre` : "offre"} une indication${e.forMe ? "" : ` à ${to}`}.`;
+    return `${who}${to ? ` à ${to}` : ""} : ${esc(e.text)}`;
+  };
+  function invitation(c) {
+    return `<div class="defi-invite"><p>Code <b class="defi-code">${esc(state().data.code)}</b></p><p class="defi-lien">${esc(address(c))}</p><p class="defi-actions">${button("copy", "Copier le lien")}${button("qr", "QR code")}</p><canvas hidden></canvas></div>`;
+  }
+  // Les messages viennent du jeu, avec la vue. Un jeu peut n’en proposer aucun.
+  const reactions = (c, label, to = "") => {
+    const list = Object.entries(c.reactions).map(([k, t]) => button(`react:${k}${to}`, esc(t)));
+    return list.length ? `<p class="defi-reactions" role="group" aria-label="${label}">${list.join("")}</p>` : "";
+  };
+  function details(p) {
+    const list = [p.team && `Équipe ${esc(p.team)}`, p.offered && `${plural(p.offered, "indication")} offerte${p.offered > 1 ? "s" : ""}`].filter(Boolean);
+    return list.length ? `<small>${list.join(" · ")}</small>` : "";
+  }
+  function main(inPage = false) {
+    const c = current(), { me } = c, now = status();
+    const waiting = now === "waiting", closed = now === "closed";
+    const winners = closed && c.board.filter((p) => p.rank === 1);
+    const title = inPage ? `<div class="defi-tete"><h1 id="defi-page" tabindex="-1">${esc(c.title)}</h1></div>` : heading(c.title);
+    const ranking = c.board.length
+      ? `<div class="defi-defile" tabindex="0" role="region" aria-label="Classement"><table><thead><tr><th>Rang</th><th>Joueur</th><th>Points</th><th>${esc(words.progress)}</th></tr></thead><tbody>${c.board.map((p) => `<tr class="${p.id === me.id ? "moi" : ""}"><td>${p.rank}</td><th scope="row">${p.id === me.id || closed ? `${esc(p.name)}${p.id === me.id ? " (vous)" : ""}` : button("person:" + p.id, esc(p.name), "plain")}${details(p)}</th><td>${points(p.score)}</td><td>${p.done} / ${c.total}</td></tr>`).join("")}</tbody></table></div>`
+      : "<p>Aucun joueur pour l’instant.</p>";
+    return `${title}
+<p class="defi-etat">${waiting ? `En attente du départ. Durée prévue : <b>${length(c.minutes)}</b>.` : closed ? "Le défi est terminé." : `Temps restant <b class="defi-temps" data-defi-temps></b>`}</p>
+${closed && winners.length && winners[0].score > 0 ? `<p class="defi-gagnant">${winners.length > 1 ? "Premiers ex æquo" : "Premier"} : <b>${winners.map((p) => esc(p.name)).join(", ")}</b>, ${points(winners[0].score)} points${c.teams[0]?.players ? `. Équipe en tête : <b>${c.teams.filter((t) => t.rank === 1 && t.players).map((t) => esc(t.name)).join(", ")}</b>` : ""}.</p>` : ""}
+${closed ? "" : me.inbox.map((g) => `<div class="defi-cadeau"><p><b>${esc(g.from)}</b> vous offre une indication.<br>${esc(g.label)}</p><p class="defi-actions">${button("openGift:" + g.id, "Ouvrir", "primary")}${button("declineGift:" + g.id, "Décliner")}</p></div>`).join("")}
+${waiting && me.team ? `<label>Votre équipe<select data-defi="team">${c.teams.map((t) => t.name).sort().map((t) => `<option ${t === me.team ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
+${me.host && !closed ? `<div class="defi-actions">${waiting ? button("launch", "Donner le départ", "primary", c.board.length ? "" : "disabled") : asked === "finish" ? `<span>Arrêter tout de suite, pour tout le monde ?</span>${button("finish", "Arrêter le défi", "primary")}${button("keep", "Continuer")}` : button("extend", "Ajouter 5 minutes") + button("askFinish", "Arrêter maintenant")}</div>` : waiting ? "<p>L’organisateur donnera le départ.</p>" : ""}
+${waiting ? invitation(c) : ""}
+${c.teams.length ? `<h3>Équipes</h3><ol class="defi-equipes">${c.teams.map((t) => `<li class="${t.name === me.team ? "moi" : ""}"><span>${t.players ? t.rank + ". " : ""}<b>${esc(t.name)}</b> · ${plural(t.players, "joueur")}</span><b>${t.players ? points(t.score) + " pts" : "–"}</b></li>`).join("")}</ol><p class="defi-note">Score d’équipe : moyenne des points de ses joueurs.</p>` : ""}
+<h3>Classement</h3>${ranking}<p class="defi-note">${esc(words.tie)}${closed || c.board.length < 2 ? "" : ` Touchez un nom pour ${Object.keys(c.reactions).length ? "réagir ou " : ""}offrir une indication.`}</p>
+${closed ? "" : `<h3>Activité</h3>${reactions(c, "Réagir pour tous")}`}
+${c.feed.length ? `<ul class="defi-fil">${c.feed.slice(0, 20).map((e) => `<li class="${e.forMe ? "moi" : ""}"><span>${sentence(e)}</span> <small>${ago(c.now - e.at)}</small></li>`).join("")}</ul>` : ""}
+${waiting || closed ? "" : `<details class="defi-inviter"><summary>Inviter d’autres joueurs</summary>${invitation(c)}</details>`}
+<details class="defi-reprise"><summary>Reprendre sur un autre appareil</summary><p>Ce code personnel est confidentiel : il ouvre votre partie${me.host ? " et vos droits d’organisateur" : ""}.</p><p class="defi-actions">${button("secret", "Afficher mon code")}<output></output></p></details>${failure}`;
+  }
+  async function person(id) {
+    const c = current(), p = c.board.find((x) => x.id === id);
+    if (!p) return open();
+    const can = !c.me.spectator && status() === "live";
+    const { options, left } = can ? await call({ ...key(), action: "helpable", to: id }) : { options: [], left: 0 };
+    show("person:" + id, `${heading(p.name, button("main", "Classement", "plain"))}
+<p class="defi-resume">${ordinal(p.rank)} · ${points(p.score)} points${p.team ? ` · équipe ${esc(p.team)}` : ""}</p>
+${Object.keys(c.reactions).length ? "<h3>Réagir</h3>" : ""}${reactions(c, "Réagir pour ce joueur", ":" + id)}
+${can ? `<h3>Offrir une indication</h3><p class="defi-note">${esc(words.gift)} Il vous en reste <b>${left}</b> à offrir.</p>${options.length ? (left ? `<ul class="defi-aides">${options.map((o, k) => `<li><span>${esc(o.label)}</span>${button("offer:" + k, "Offrir")}</li>`).join("")}</ul>` : "") : "<p>Rien à lui offrir pour l’instant : il faut avoir réussi une étape sur laquelle ce joueur se trouve encore.</p>"}` : ""}
+${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude", "Exclure du défi")}</p>` : ""}${failure}`);
+    dialog.offers = options;
+  }
+
+  const key = () => {
+    const { code, token } = state().auth;
+    return { code, token };
+  };
+  const open = () => {
+    asked = undefined;
+    show("main", main());
+  };
+
+  // --- Actions
+  async function act(name) {
+    const [a, k, to] = name.split(":");
+    if (a === "main") return open();
+    if (a === "close") return dialog.close();
+    if (a === "all" || a === "none") {
+      for (const box of dialog.querySelectorAll("[name=content]")) box.checked = a === "all";
+      return;
+    }
+    if (a === "person") return person(k);
+    if (a === "askFinish" || a === "keep") {
+      asked = a === "keep" ? undefined : "finish";
+      return refresh();
+    }
+    if (a === "askExclude") {
+      const el = dialog.querySelector('[data-defi="askExclude"]').parentElement;
+      el.innerHTML = `<span>Sa partie sera supprimée du défi.</span>${button("exclude", "Exclure", "primary")}${button("main", "Annuler")}`;
+      return el.querySelector("button").focus();
+    }
+    if (a === "exclude") {
+      await send({ action: "exclude", id: view.slice(7) });
+      return open();
+    }
+    if (a === "react") {
+      await send({ action: "react", key: k, ...(to && { to }) });
+      return say("Réaction envoyée.");
+    }
+    if (a === "offer") {
+      const id = view.slice(7);
+      await send({ action: "offer", to: id, i: dialog.offers[k].i });
+      say("Indication offerte.");
+      return person(id);
+    }
+    if (a === "extend") return send({ action: "extend", minutes: 5 });
+    if (a === "openGift") {
+      await send({ action: a, gift: k });
+      return say("Indication ajoutée à votre partie.");
+    }
+    if (a === "declineGift") return send({ action: a, gift: k });
+    if (a === "launch" || a === "finish") {
+      asked = undefined;
+      return send({ action: a });
+    }
+    const root = page?.isConnected && !dialog.open ? page : dialog;
+    if (a === "secret") {
+      ({ secret } = await call({ ...key(), action: "playerCode" }));
+      root.querySelector(".defi-reprise output").textContent = secret;
+      return;
+    }
+    const url = address(current());
+    if (a === "copy")
+      try {
+        await navigator.clipboard.writeText(url);
+        return say("Lien copié.");
+      } catch {
+        getSelection().selectAllChildren(root.querySelector(".defi-lien"));
+        throw Error("Copie refusée par le navigateur. Le lien est sélectionné : utilisez Ctrl+C ou ⌘C.");
+      }
+    if (a === "qr") {
+      const { default: qr } = await import("./qrcode.min.js");
+      const canvas = root.querySelector(".defi-invite canvas");
+      await qr.toCanvas(canvas, url, { width: 240 });
+      canvas.hidden = false;
+    }
+  }
+  async function submit(form) {
+    const f = new FormData(form), temporary = !f.get("remember");
+    if (form.dataset.defiForm === "create") {
+      const picked = f.getAll("content");
+      await enter({
+        action: "createChallenge",
+        title: f.get("title"),
+        minutes: Number(f.get("minutes")),
+        teams: Number(f.get("teams")),
+        // Un formulaire ne rend que du texte : retrouver l’identifiant d’origine.
+        content: contents.filter((c) => picked.includes(String(c.id))).map((c) => c.id),
+        link: f.get("link"),
+        name: f.get("name"),
+        plays: !!f.get("plays"),
+      }, temporary);
+    } else
+      await enter({ action: "join", code: asked, name: f.get("name"), team: f.get("team") ?? undefined }, temporary);
+    asked = undefined;
+    // La salle d’attente s’ouvre avec la vue reçue ; un défi en cours se joue tout de suite.
+    if (current() && !current().me.spectator && status() === "waiting") open();
+    else dialog.close();
+  }
+  async function guarded(fn) {
+    if (busy) return;
+    busy = true;
+    try {
+      const error = dialog.querySelector(".defi-erreur");
+      if (error) error.textContent = "";
+      await fn();
+    } catch (e) {
+      fail(e);
+    } finally {
+      busy = false;
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-defi]");
+    if (el && el.tagName === "BUTTON") void guarded(() => act(el.dataset.defi));
+    else if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.dataset?.defi === "team")
+      void guarded(() => send({ action: "team", team: e.target.value }));
+  });
+  dialog.addEventListener("submit", (e) => {
+    e.preventDefault();
+    void guarded(() => submit(e.target));
+  });
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    document.body.append(notice);
+    dialog.replaceChildren();
+    dialog.remove();
+    drawn.delete(dialog);
+    view = "";
+  });
+
+  // Une invitation dépliée ou un code affiché ne se referme pas au sondage suivant.
+  function refresh() {
+    for (const [root, html] of [
+      [page?.isConnected && page, () => main(true)],
+      [dialog.open && view === "main" && dialog, () => main()],
+    ]) {
+      if (!root) continue;
+      const unfolded = [...root.querySelectorAll("details[open]")].map((d) => d.className);
+      const code = root.querySelector(".defi-invite canvas:not([hidden])");
+      const next = html();
+      if (drawn.get(root) === next) continue;
+      draw(root, next);
+      for (const name of unfolded) root.querySelector("details." + name)?.setAttribute("open", "");
+      if (code) root.querySelector(".defi-invite canvas")?.replaceWith(code);
+      if (secret && root.querySelector(".defi-reprise output")) root.querySelector(".defi-reprise output").textContent = secret;
+    }
+  }
+  function update() {
+    const c = current();
+    if (!c) {
+      bar.hidden = true;
+      if (before) sessionStorage.removeItem(place);
+      page?.classList.remove("defi", "defi-page");
+      before = deadline = page = undefined;
+      if (dialog.open && !["create", "invite"].includes(view)) dialog.close();
+      return;
+    }
+    const now = status(), { me } = c;
+    deadline = now === "live" ? Date.now() + c.remaining : undefined;
+    const rank = c.board.find((p) => p.id === me.id)?.rank;
+    bar.hidden = me.spectator;
+    const html = `${now === "live" ? "<b data-defi-temps></b>" : `<b>${now === "waiting" ? "Défi en attente" : "Défi terminé"}</b>`}${rank && now !== "waiting" ? `<span>${ordinal(rank)} sur ${c.board.length}</span>` : ""}${me.inbox.length && now !== "closed" ? `<i>${plural(me.inbox.length, "indication")}</i>` : ""}`;
+    if (drawn.get(bar) !== html) {
+      drawn.set(bar, html);
+      bar.innerHTML = html;
+      bar.title = "Classement et activité du défi";
+    }
+    tick();
+    const last = before;
+    before = { code: state().data.code, status: now, feed: c.feed[0]?.id ?? 0 };
+    if (last?.code === before.code) {
+      if (last.status === "waiting" && now === "live") {
+        if (!me.spectator && view === "main") dialog.close();
+        say("C’est parti !");
+      } else if (last.status === "live" && now === "closed") {
+        if (!me.spectator) open();
+        say("Le défi est terminé. Voici le classement final.");
+      } else {
+        const news = c.feed.find((e) => e.id > last.feed && e.forMe);
+        if (news) say(`${news.who} ${news.type === "gift" ? "vous offre une indication. Ouvrez le défi pour la lire." : `vous dit : ${news.text}`}`);
+      }
+    }
+    refresh();
+  }
+  // L’organisateur qui ne joue pas voit le classement à la place du jeu.
+  function mount(host) {
+    if (page !== host) {
+      page = host;
+      host.classList.add("defi", "defi-page");
+    }
+    drawn.delete(host);
+    refresh();
+  }
+  return { bar, create, invite, resume, update, mount, close: () => dialog.close() };
+}
+// Le nom ou le code reçu dans l’adresse. Il y reste jusqu’à l’entrée dans la partie :
+// recharger la page redonne l’invitation.
+export function linked() {
+  if (!location.hash.startsWith("#rejoindre=")) return;
+  try {
+    return decodeURIComponent(location.hash.slice(11)).slice(0, 64) || undefined;
+  } catch {}
+}
+export function unlink() {
+  if (location.hash.startsWith("#rejoindre="))
+    history.replaceState(null, "", location.pathname);
+}

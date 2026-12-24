@@ -38,7 +38,7 @@ export function parties({
         items
           .map(
             (a, i) => `<section class="access-box saved-game">
-        <b>${a.solo ? "Solo" : "Classe · " + esc(a.name)} · ${esc(a.code)}</b>
+        <b>${a.solo ? "Solo" : esc(a.title ? "Défi " + a.title : "Classe") + " · " + esc(a.name)} · ${esc(a.code)}</b>
         ${a.updated ? `<p>${a.status === "closed" ? "Clôturée · " : ""}Progression ${a.done} / ${a.total} · ${a.score} pts<br>Dernière visite le ${date(a.updated)}</p>` : ""}
         <div class="actions compact">${b("loadGame:" + i, "Reprendre", "Play", "primary")}${b("savedCode:" + i, "Code de reprise", "LockKeyhole")}${b("forgetGame:" + i, "Oublier", "LogOut", "plain")}</div>
       </section>`,

@@ -21,6 +21,19 @@ export function liveSession({
       busy = false;
     }
   }
+  // Même exclusion, pour un appelant qui affiche lui-même l’erreur.
+  async function attempt(fn) {
+    let failure = Error("Une action est déjà en cours. Réessayez.");
+    await run(async () => {
+      failure = undefined;
+      try {
+        await fn();
+      } catch (e) {
+        failure = e;
+      }
+    });
+    if (failure) throw failure;
+  }
   let polling = false,
     revision = 0;
   async function refresh() {
@@ -72,5 +85,5 @@ export function liveSession({
   window.addEventListener("pagehide", () => signalTime(true));
   setInterval(refresh, 3000);
 
-  return { signalTime, run };
+  return { signalTime, run, attempt };
 }

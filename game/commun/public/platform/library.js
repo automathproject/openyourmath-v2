@@ -30,6 +30,7 @@ export function library(prefix) {
         done: data.me.done,
         total: data.route.length,
         status: data.status,
+        title: data.challenge?.title,
       });
     const keep = (a) =>
       a.token !== auth.token &&

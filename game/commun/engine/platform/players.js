@@ -30,7 +30,7 @@ export function addPlayer(s, name, now, initialize) {
 }
 
 export function join(s, { name, token }, now, initialize) {
-  must(!s.solo && s.status !== "closed", "Séance inaccessible.");
+  must(!s.solo && s.status !== "closed", "Cette partie est terminée.");
   must(typeof name === "string", "Nom requis.");
   const player = s.players.find((p) => norm(p.name) === norm(name));
   if (!player) return addPlayer(s, name, now, initialize);

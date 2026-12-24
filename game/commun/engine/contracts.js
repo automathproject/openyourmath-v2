@@ -6,7 +6,7 @@
  * @typedef {{version:number, values:Record<string,string>}} Draft
  * @typedef {{drafts?:Record<StepId,Draft>, clues?:Record<StepId,string[]>}} Progress
  * @typedef {{id:string,name:string,token:string,seen:number,started:number|null,progress?:Progress}} Player
- * @typedef {{code:string, solo:boolean, status:string, players:Player[], log:object[], timing?:string, teachers?:string[], gameId?:string, schemaVersion?:number, scenarioVersion?:number}} GameState
+ * @typedef {{code:string, solo:boolean, status:string, players:Player[], log:object[], timing?:string, teachers?:string[], challenge?:any, gameId?:string, schemaVersion?:number, scenarioVersion?:number}} GameState
  * @typedef {{id:string,name:string,score:number,done:number,errors:number,time:number}} Summary
  * @typedef {{code:string,solo:boolean,status:string,route:StepId[],board:Summary[],teacher:boolean,token?:string}} PublicView
  * @typedef {PublicView & {me:Summary,progress?:Progress}} PlayerView
@@ -27,5 +27,18 @@
  * @property {(state:GameState,q:Command,player:Player|undefined,audit:Audit)=>void} [onAction]
  * @property {(state:GameState,player:Player,id:StepId)=>boolean} [canCollect]
  * @property {(state:GameState,player:Player,id:StepId)=>string[]|undefined} [draftFields]
+ * @property {ChallengeRules} [challenge] Présent si le jeu accepte des défis à durée limitée.
+ *
+ * Un défi est une séance dont state.challenge est défini avant setup. content liste les
+ * éléments choisis par l’organisateur, que le scénario ouvre au départ.
+ * @typedef {object} ChallengeRules
+ * @property {{id:StepId,title:string}[]} contents
+ * @property {Record<string,string>} [reactions] Messages prédéfinis du jeu : une clé en lettres, puis le texte affiché.
+ * @property {(state:GameState,player:Player,now:number)=>Summary} summary
+ * @property {(state:GameState)=>number} total
+ * @property {(state:GameState,player:Player)=>StepId[]} finished Éléments terminés, annoncés à tous.
+ * @property {(state:GameState,player:Player)=>StepId[]} givable Étapes réussies sans aide, donc explicables.
+ * @property {(state:GameState,player:Player)=>{i:StepId,label:string}[]} receivable Étapes où une indication sert encore.
+ * @property {(state:GameState,player:Player,i:StepId)=>void} receive Livre l’indication, sans pénalité.
  */
 export {};

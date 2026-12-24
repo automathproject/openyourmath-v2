@@ -50,5 +50,10 @@ export function close(session, now) {
 const retention = 30 * 86400000;
 export function expiresAt(session, now) {
   if (session.status === "closed") return session.closed + retention;
+  // Un défi abandonné ne reste pas dans la base : chacun peut en créer un.
+  if (session.challenge)
+    return session.challenge.endsAt
+      ? session.challenge.endsAt + retention
+      : now + 7 * 86400000;
   return session.solo ? now + retention : null;
 }

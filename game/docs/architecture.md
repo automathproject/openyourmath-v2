@@ -26,6 +26,26 @@ Le jeu fournit le scénario. La plateforme appelle ses fonctions après avoir id
 
 Les identifiants sont des entiers naturels ou des noms de 1 à 64 caractères commençant par une lettre latine non accentuée, suivie de lettres, chiffres, tirets ou traits de soulignement. Éviter les noms de propriétés héritées des objets. Conserver les clés historiques. L’[adaptateur de l’enquête](../enquete-statistique/public/game/progress.js) traduit les dossiers et le bureau numéro zéro sans les imposer aux autres scénarios.
 
+## Proposer des défis à durée limitée
+
+Un défi est une séance que n’importe quel joueur peut créer. Tous jouent pendant le même temps et voient le classement. Le [module commun](../commun/engine/platform/challenge.js) gère la durée, le code, le lien, les équipes, les réactions et les indications offertes. Le scénario ajoute seulement une propriété `challenge` ([contrat](../commun/engine/contracts.js)). Sans elle, le jeu refuse les défis.
+
+| Champ | Rôle |
+|---|---|
+| `contents` | Éléments que l’organisateur peut choisir, avec leur titre |
+| `reactions` | Messages prédéfinis du jeu, `{clé: "texte"}`. Facultatif : sans eux, le défi n’a pas de réactions |
+| `summary`, `total` | Résumé d’un joueur pour le classement, nombre d’étapes à faire |
+| `finished` | Éléments terminés, annoncés dans le fil d’activité |
+| `givable`, `receivable`, `receive` | Étapes qu’un joueur sait expliquer, étapes où un autre a encore besoin d’aide, remise de l’indication |
+
+- **L’organisateur est un participant.** Il donne le départ, prolonge, arrête et exclut. Il ne reçoit jamais la vue enseignant, qui contient les solutions. S’il ne joue pas, il n’apparaît pas au classement.
+- **Le serveur décide de la fin.** Le premier accès après l’échéance clôt la partie à l’heure prévue. Le compte à rebours du navigateur est indicatif.
+- **Aucun texte libre entre joueurs.** Les réactions viennent de la liste écrite par le jeu ; le socle ne gère que l’envoi, le délai de trois secondes et le fil d’activité. Une indication est un texte du jeu, sans la réponse. On n’offre que ce qu’on a réussi sans aide, trois fois par défi. Le destinataire peut décliner. Une indication devenue inutile revient à celui qui l’a offerte.
+- **Le lien** est `<jeu>/#rejoindre=<code>`. L’organisateur peut choisir un nom de 4 à 32 caractères, unique tant que la partie existe. La table SQLite `links` garde la correspondance.
+- **Conservation.** Un défi terminé reste lisible 30 jours. Un défi jamais lancé est supprimé après 7 jours sans activité.
+
+Dans la page, charger `kit/platform/challenge.css` après la feuille du jeu, appeler [challenges](../commun/public/platform/challenge.js), placer son bouton `bar` dans une zone toujours visible et appeler `update` à chaque nouvelle vue.
+
 ## Faire évoluer une sauvegarde
 
 | Champ | Quand le modifier |

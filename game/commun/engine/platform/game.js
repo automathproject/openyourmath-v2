@@ -5,6 +5,7 @@ import { join, addPlayer, findPlayer } from "./players.js";
 import { pulse } from "./timing.js";
 import { collect, saveDraft } from "./progress.js";
 import { isTeacher } from "../teacher.js";
+import * as challenge from "./challenge.js";
 
 // Le scénario fournit les règles. Seule sa vue sort du moteur.
 /** @param {import("../contracts.js").Scenario} scenario */
@@ -23,22 +24,53 @@ export function createGame(scenario) {
     let who,
       issued,
       write = true;
+    const expired = !!state && challenge.expire(state, now);
+    if (action === "invitation") {
+      must(state, "Séance introuvable ou expirée.");
+      return {
+        state,
+        write: expired,
+        response: challenge.invitation(state, now, scenario),
+      };
+    }
     if (!state) {
       must(
-        action === "create" || action === "solo",
+        ["create", "solo", "createChallenge"].includes(action),
         "Séance introuvable ou expirée.",
       );
       const solo = action === "solo";
       state = createSession(solo);
       stamp(state, format);
+      const contest = action === "createChallenge";
+      if (contest) challenge.openChallenge(state, q, scenario);
       scenario.setup(state);
-      who = solo
-        ? addPlayer(state, scenario.soloName, now, scenario.initialize)
-        : state;
+      who =
+        solo || contest
+          ? addPlayer(
+              state,
+              solo ? scenario.soloName : q.name,
+              now,
+              scenario.initialize,
+            )
+          : state;
+      if (contest) {
+        challenge.appoint(who, q.plays);
+        challenge.enroll(state, who, q.team);
+      }
       if (solo && state.timing === "active") pulse(who, now);
-      issued = solo ? who.token : state.teachers[0];
+      issued = who === state ? state.teachers[0] : who.token;
     } else if (action === "join") {
+      const { challenge: contest } = state;
+      must(
+        !contest || findPlayer(state, token) || challenge.hasRoom(state),
+        "Ce défi est complet.",
+      );
+      const known = findPlayer(state, token);
       who = join(state, q, now, scenario.initialize);
+      if (contest && known !== who) {
+        challenge.enroll(state, who, q.team);
+        challenge.tell(state, now, "join", { who: who.id });
+      }
       issued = findPlayer(state, token) === who ? token : who.token;
     } else {
       const teacher = isTeacher(state, token);
@@ -47,9 +79,17 @@ export function createGame(scenario) {
       if (action === "state") {
         write = !teacher && state.status !== "closed" && now - who.seen > 12000;
         if (write) who.seen = now;
+        write ||= expired;
       } else {
-        must(state.status !== "closed", "La séance est terminée.");
-        if (teacher) administer(state, q, now, scenario);
+        must(
+          state.status !== "closed",
+          state.challenge ? "Le défi est terminé." : "La séance est terminée.",
+        );
+        if (state.challenge && challenge.challengeActions.has(action)) {
+          const response = challenge.challengeAct(state, who, q, now, scenario);
+          if (response) return { state, write: false, response };
+          who.seen = now;
+        } else if (teacher) administer(state, q, now, scenario);
         else {
           if (state.timing === "active" && state.status === "live") {
             const complete = scenario.complete(state, who);
@@ -57,23 +97,36 @@ export function createGame(scenario) {
             if (action === "pulse" || action === "pause")
               return { state, write: !complete, response: { ok: true } };
           }
+          must(!who.spectator, "Vous organisez ce défi sans y jouer.");
           if (action === "collect") {
             must(scenario.canCollect?.(state, who, i));
             return { state, write: true, response: collect(who, i, q.ids) };
           }
-          must(state.status === "live", "La séance n’a pas démarré.");
+          must(
+            state.status === "live",
+            state.challenge
+              ? "Le défi n’a pas commencé."
+              : "La séance n’a pas démarré.",
+          );
           if (action === "saveDraft") {
             const fields = scenario.draftFields?.(state, who, i);
             must(fields, "Activité inaccessible.");
             const response = saveDraft(who, i, q, fields);
             return { state, write: !("conflict" in response), response };
           }
-          scenario.act(state, who, q, now);
+          challenge.announced(state, who, now, scenario, () =>
+            scenario.act(state, who, q, now),
+          );
           who.seen = now;
         }
       }
     }
     const response = scenario.view(state, who, now);
+    if (state.challenge) {
+      const absent = state.players.filter((p) => p.spectator).map((p) => p.id);
+      response.board = response.board.filter((p) => !absent.includes(p.id));
+      response.challenge = challenge.challengeView(state, who, now, scenario);
+    }
     if (issued) response.token = issued;
     return { state, response, write };
   }
