@@ -118,7 +118,7 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await prof.fill(".defi [name=name]", "Prof");
   await prof.click(".defi [type=submit]");
   await prof.locator("#game.defi-page").waitFor();
-  assert.equal(await defi(prof).count(), 0);
+  await defi(prof).waitFor({ state: "detached" });
   const code = await prof.locator(".defi-code").innerText();
   const max = await page({ width: 1024, height: 800 });
   await max.fill("#rejoindre [name=code]", code.toLowerCase());
@@ -129,6 +129,29 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await prof.locator('#game [data-defi="launch"]').click();
   await prof.locator("#game .defi-temps", { hasText: ":" }).waitFor();
   await controle(prof, "defi-13-projection");
+
+  // À 200 joueurs, le classement montre les premiers, puis le joueur et ses voisins.
+  await prof.evaluate(async (code) => {
+    for (let k = 2; k < 200; k++)
+      await fetch("api", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "join", code, name: "Joueur " + k }) });
+  }, code);
+  const nina = await mobile();
+  await nina.goto(adresse + "#rejoindre=" + code);
+  await nina.fill("dialog.defi [name=name]", "Nina");
+  await nina.click(".defi [type=submit]");
+  await nina.click(".defi-barre");
+  assert.equal(await nina.locator(".defi tbody tr:not(.defi-saut)").count(), 18);
+  assert.equal(await nina.locator(".defi .defi-saut").count(), 1);
+  assert.match(await nina.locator(".defi tbody .moi").innerText(), /Nina/);
+  await sansDebord(nina, "defi-14-long-mobile");
+  await prof.getByRole("button", { name: "Voir les 200 joueurs" }).waitFor();
+  await controle(prof, "defi-15-long");
+  await prof.click('#game [data-defi="whole"]');
+  assert.equal(await prof.locator("#game tbody tr").count(), 200);
+  await prof.waitForTimeout(3300);
+  assert.equal(await prof.locator("#game tbody tr").count(), 200, "La liste complète survit au sondage");
+  await prof.click('#game [data-defi="whole"]');
+  assert.equal(await prof.locator("#game tbody tr").count(), 15);
   await prof.click("#home");
   await prof.locator("#creer-defi").waitFor();
   assert.equal(await prof.locator("#game.defi-page").count(), 0);

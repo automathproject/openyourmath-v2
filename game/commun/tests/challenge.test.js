@@ -146,6 +146,17 @@ test("Les messages viennent du jeu ; sans eux, le défi se joue sans réactions"
   assert.deepEqual(silent(sent.state, { action: "state", token }, 2).response.challenge.feed, []);
 });
 
+test("Un défi accepte 200 joueurs, puis refuse les suivants sans bloquer les inscrits", () => {
+  const g = table({ plays: false });
+  const first = g.join("J1");
+  for (let k = 2; k <= 200; k++) g.join("J" + k);
+  assert.equal(g.do(first, "state").challenge.board.length, 200);
+  assert.throws(() => g.join("J201"), /complet/);
+  assert.equal(g.do(first, "join", { name: "J1" }).challenge.board.length, 200);
+  g.do(g.first.token, "exclude", { id: g.id("J7") });
+  assert.ok(g.join("J201"));
+});
+
 test("Indications : on offre ce qu’on a réussi, trois fois, et l’autre décide", () => {
   const g = table(), zoe = g.first.token, lou = g.join("Lou");
   g.do(zoe, "launch");

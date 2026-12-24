@@ -33,5 +33,7 @@ dialog.defi {width:min(38rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);
 .defi td,.defi thead th {padding:6px 8px;text-align:right;white-space:nowrap} .defi tbody th {padding:5px 8px;text-align:left;font-weight:600;white-space:normal;overflow-wrap:anywhere}
 .defi thead th:nth-child(2) {text-align:left} .defi td:first-child,.defi thead th:first-child {text-align:center;width:3.2em} .defi tr {border-bottom:1px solid var(--line)}
 .defi tbody th button {padding:4px 0;min-height:36px;color:var(--paper);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.defi-defile + .defi-actions {margin-top:.8rem}
+.defi .defi-saut td {text-align:center;color:var(--muted)}
 .defi output {font-weight:700;letter-spacing:.05em}
 @media (max-width:560px) {.defi-paire {grid-template-columns:1fr} dialog.defi,.defi-page {padding:14px} .defi-fil li {flex-direction:column;gap:0} .defi-fil small {align-self:start}}

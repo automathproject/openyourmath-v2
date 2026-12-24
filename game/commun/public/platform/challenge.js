@@ -74,7 +74,7 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
   bar.hidden = true;
   bar.dataset.defi = "main";
 
-  let view = "", page, deadline, before, busy = false, noticeTimer, secret, asked;
+  let view = "", page, deadline, before, busy = false, noticeTimer, secret, asked, whole = false;
   const current = () => state().data?.challenge;
   const status = () => state().data?.status;
   const address = (c) => location.origin + location.pathname + "#rejoindre=" + (c.link ?? state().data.code);
@@ -187,13 +187,20 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindr
     const list = [p.team && `Équipe ${esc(p.team)}`, p.offered && `${plural(p.offered, "indication")} offerte${p.offered > 1 ? "s" : ""}`].filter(Boolean);
     return list.length ? `<small>${list.join(" · ")}</small>` : "";
   }
+  // Un long classement repousserait le reste de l’écran : on montre les premiers,
+  // puis le joueur et ses voisins. La liste complète reste à un bouton.
+  function shown(c) {
+    if (whole || c.board.length <= 30) return c.board;
+    const mine = c.board.findIndex((p) => p.id === c.me.id);
+    return c.board.filter((_, k) => k < 15 || (mine >= 0 && Math.abs(k - mine) <= 2));
+  }
   function main(inPage = false) {
     const c = current(), { me } = c, now = status();
     const waiting = now === "waiting", closed = now === "closed";
     const winners = closed && c.board.filter((p) => p.rank === 1);
     const title = inPage ? `<div class="defi-tete"><h1 id="defi-page" tabindex="-1">${esc(c.title)}</h1></div>` : heading(c.title);
     const ranking = c.board.length
-      ? `<div class="defi-defile" tabindex="0" role="region" aria-label="Classement"><table><thead><tr><th>Rang</th><th>Joueur</th><th>Points</th><th>${esc(words.progress)}</th></tr></thead><tbody>${c.board.map((p) => `<tr class="${p.id === me.id ? "moi" : ""}"><td>${p.rank}</td><th scope="row">${p.id === me.id || closed ? `${esc(p.name)}${p.id === me.id ? " (vous)" : ""}` : button("person:" + p.id, esc(p.name), "plain")}${details(p)}</th><td>${points(p.score)}</td><td>${p.done} / ${c.total}</td></tr>`).join("")}</tbody></table></div>`
+      ? `<div class="defi-defile" tabindex="0" role="region" aria-label="Classement"><table><thead><tr><th>Rang</th><th>Joueur</th><th>Points</th><th>${esc(words.progress)}</th></tr></thead><tbody>${shown(c).map((p, k, list) => `${k && c.board[c.board.indexOf(p) - 1] !== list[k - 1] ? '<tr class="defi-saut"><td colspan="4">…</td></tr>' : ""}<tr class="${p.id === me.id ? "moi" : ""}"><td>${p.rank}</td><th scope="row">${p.id === me.id || closed ? `${esc(p.name)}${p.id === me.id ? " (vous)" : ""}` : button("person:" + p.id, esc(p.name), "plain")}${details(p)}</th><td>${points(p.score)}</td><td>${p.done} / ${c.total}</td></tr>`).join("")}</tbody></table></div>${c.board.length > 30 ? `<p class="defi-actions">${button("whole", whole ? "Réduire le classement" : `Voir les ${c.board.length} joueurs`)}</p>` : ""}`
       : "<p>Aucun joueur pour l’instant.</p>";
     return `${title}
 <p class="defi-etat">${waiting ? `En attente du départ. Durée prévue : <b>${length(c.minutes)}</b>.` : closed ? "Le défi est terminé." : `Temps restant <b class="defi-temps" data-defi-temps></b>`}</p>
@@ -241,6 +248,10 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
       return;
     }
     if (a === "person") return person(k);
+    if (a === "whole") {
+      whole = !whole;
+      return refresh();
+    }
     if (a === "askFinish" || a === "keep") {
       asked = a === "keep" ? undefined : "finish";
       return refresh();

@@ -7,7 +7,9 @@ import { rank } from "./scores.js";
 
 export const limits = {
   minutes: [5, 7 * 24 * 60],
-  players: 60,
+  // Chaque joueur reçoit tout le classement à chaque sondage : le débit croît
+  // avec le carré de leur nombre. À 300, le serveur commence à ralentir.
+  players: 200,
   teams: 6,
   gifts: 3,
   feed: 60,
