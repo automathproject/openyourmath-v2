@@ -17,4 +17,5 @@ export const MOTS = {
   progress: "Étapes",
   tie: "À égalité de points, le moins d’erreurs l’emporte.",
   gift: "L’indication est la méthode de l’adjudante, jamais la réponse. Elle ne coûte pas le bonus de rapidité à ce joueur.",
+  open: { note: "Le bonus de rapidité compte les pauses : finissez en une fois une mission commencée." },
 };

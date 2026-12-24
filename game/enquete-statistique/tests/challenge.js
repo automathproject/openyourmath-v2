@@ -41,6 +41,9 @@ try {
   await lou.fill(".defi [name=name]", "Lou");
   await lou.click(".defi [type=submit]");
   await lou.getByText("L’organisateur donnera le départ.").waitFor();
+  await lou.click(".defi-aide summary");
+  await lou.getByText("le nom du test à utiliser").waitFor();
+  await check(lou, "enquete-defi-aide-mobile");
   await zoe.locator(".defi tbody tr").nth(1).waitFor();
   await click(zoe, "launch");
   for (const p of [zoe, lou]) await p.locator("header .defi-barre", { hasText: /^(30:00|29:)/ }).waitFor();
@@ -78,6 +81,20 @@ try {
   await prof.click(".defi [type=submit]");
   await prof.locator("#defi .defi-code").waitFor();
   await check(prof, "enquete-defi-5-projection");
+  // Une semaine, chacun à son heure : l’organisateur a le lien, le joueur entre et joue.
+  const eva = await page();
+  await eva.locator('[data-act="contest"]').click();
+  await eva.selectOption(".defi [name=open]", "1");
+  await eva.fill(".defi [name=name]", "Eva");
+  await eva.click(".defi [type=submit]");
+  await eva.getByText(/^Fin le /).waitFor();
+  assert.doesNotMatch(await eva.locator("dialog.defi").innerText(), /temps le plus court/);
+  const tom = await page(await eva.locator("dialog.defi .defi-lien").innerText(), 375);
+  await tom.fill(".defi [name=name]", "Tom");
+  await tom.click(".defi [type=submit]");
+  await tom.locator("header .defi-barre", { hasText: /^(7 j 0 h|6 j 23 h)/ }).waitFor();
+  await tom.getByText("Sur le terrain").first().waitFor();
+  await check(tom, "enquete-defi-6-differe-mobile");
   // Une séance de classe se rejoint toujours avec le même formulaire.
   const klass = await post({ action: "create" });
   const max = await page(url + "#rejoindre=" + klass.code);

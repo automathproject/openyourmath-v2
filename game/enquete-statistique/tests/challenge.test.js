@@ -7,6 +7,14 @@ test("L’interface et le moteur proposent les mêmes dossiers", () => {
   assert.deepEqual(scenario.challenge.contents, ids.map((id) => ({ id, title: title[id] })));
 });
 
+test("Joué chacun à son heure, un défi ne se départage pas au temps", () => {
+  const create = (open) => play(undefined, { action: "createChallenge", title: "Semaine", minutes: 10080, content: [2], name: "Zoé", open }, 1e12).state;
+  const together = create(false), free = create(true);
+  assert.deepEqual([together.timing, free.timing, free.open], ["session", "none", [2]]);
+  const { response } = play(free, { action: "join", name: "Lou" }, 1e12 + 86400000);
+  assert.deepEqual([response.current ?? 2, response.board.map((p) => p.time)], [2, [0, 0]]);
+});
+
 test("Défi : dossiers choisis ouverts au départ, méthode offerte sans pénalité", () => {
   let now = 1e12;
   let { state, response } = play(undefined, { action: "createChallenge", title: "Finale", minutes: 30, content: [1, 3], name: "Zoé" }, now);

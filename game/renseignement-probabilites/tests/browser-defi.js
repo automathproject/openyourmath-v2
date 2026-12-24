@@ -47,6 +47,11 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   assert.equal(await sam.locator(".defi [name=name]").inputValue(), "Sam");
   await sam.click(".defi [type=submit]");
   await sam.getByText("L’organisateur donnera le départ.").waitFor();
+  await lou.click(".defi-aide summary");
+  await lou.getByText("la méthode de l’adjudante").waitFor();
+  assert.equal(await lou.locator(".defi-aide", { hasText: "exclure" }).count(), 0, "Un joueur n’exclut personne");
+  await lou.waitForTimeout(3300);
+  assert(await lou.locator(".defi-aide li").first().isVisible(), "L’aide survit au sondage");
   await sansDebord(lou, "defi-3-attente-mobile");
 
   await zoe.locator(".defi tbody tr").nth(2).waitFor();
@@ -78,7 +83,7 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await zoe.getByText("Il vous en reste 2 à offrir").waitFor();
   await sansDebord(zoe, "defi-7-joueur");
   await zoe.locator('.defi [data-defi^="react:courage:"]').click();
-  await lou.locator(".defi-avis", { hasText: /Zoé vous/ }).waitFor();
+  await lou.locator(".defi-avis", { hasText: /Zoé vous|2 nouveaux messages/ }).waitFor();
   await lou.locator(".defi-barre i", { hasText: "1 indication" }).waitFor();
   await controle(lou, "defi-8-dossier-mobile");
   await lou.click(".defi-barre");
@@ -128,7 +133,12 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await prof.locator("#game tbody tr", { hasText: "Max" }).waitFor();
   await prof.locator('#game [data-defi="launch"]').click();
   await prof.locator("#game .defi-temps", { hasText: ":" }).waitFor();
+  await prof.click("#game .defi-aide summary");
+  const aide = await prof.locator("#game .defi-aide").innerText();
+  assert.match(aide, /droits d’organisateur/);
+  assert.doesNotMatch(aide, /offrir/, "Qui ne joue pas n’offre rien");
   await controle(prof, "defi-13-projection");
+  await prof.click("#game .defi-aide summary");
 
   // À 200 joueurs, le classement montre les premiers, puis le joueur et ses voisins.
   await prof.evaluate(async (code) => {
@@ -154,5 +164,44 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   assert.equal(await prof.locator("#game tbody tr").count(), 15);
   await prof.click("#home");
   await prof.locator("#creer-defi").waitFor();
+
+  // Une semaine, chacun à son heure : pas de départ à donner, le lien d’abord.
+  const eva = await page({ width: 1024, height: 800 });
+  await eva.click("#creer-defi");
+  await eva.selectOption(".defi [name=open]", "1");
+  assert.equal(await eva.locator(".defi [name=minutes]").inputValue(), "10080");
+  await eva.selectOption(".defi [name=minutes]", "4320");
+  await eva.fill(".defi [name=name]", "Eva");
+  await sansDebord(eva, "defi-16-differe-creation");
+  await eva.click(".defi [type=submit]");
+  const lien = await eva.locator("dialog.defi .defi-lien").innerText();
+  await eva.getByText(/^Fin le /).waitFor();
+  assert.equal(await eva.locator('.defi [data-defi="launch"]').count(), 0);
+  await clic(eva, "extend");
+  await eva.locator(".defi-temps", { hasText: "4 j 0 h" }).or(eva.locator(".defi-temps", { hasText: "3 j 23 h" })).waitFor();
+  await sansDebord(eva, "defi-17-differe");
+  const tom = await mobile();
+  await tom.goto(lien);
+  await tom.getByText("Jouez quand vous voulez, en une ou plusieurs fois.").waitFor();
+  await tom.fill("dialog.defi [name=name]", "Tom");
+  await tom.check("dialog.defi [name=remember]");
+  await sansDebord(tom, "defi-18-differe-invitation-mobile");
+  await tom.click(".defi [type=submit]");
+  await tom.locator("[data-mission]").first().waitFor();
+  // Tom part. Deux messages l’attendent à son retour par le même lien.
+  await tom.goto(adresse + "game.css");
+  await eva.locator(".defi tbody button", { hasText: "Tom" }).click();
+  for (const k of ["bravo", "courage"]) {
+    await eva.locator(`.defi [data-defi^="react:${k}:"]`).click();
+    await eva.getByText("Réaction envoyée.").waitFor();
+    await eva.waitForTimeout(3200);
+  }
+  await tom.goto(lien);
+  await tom.locator(".defi-avis", { hasText: "2 nouveaux messages" }).waitFor();
+  await tom.click(".defi-barre");
+  assert.equal(await tom.locator(".defi-fil .moi").count(), 2);
+  await tom.click(".defi-aide summary");
+  await tom.getByText("finissez en une fois une mission commencée").waitFor();
+  await sansDebord(tom, "defi-19-differe-retour-mobile");
   assert.equal(await prof.locator("#game.defi-page").count(), 0);
 });

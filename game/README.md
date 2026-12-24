@@ -250,7 +250,7 @@ Contrôler aussi les deux exports PDF. La feuille élève doit préserver les ch
 
 Un élève peut commencer en classe et poursuivre sur un autre ordinateur. Le serveur doit retrouver le même joueur et ses tirages, même après un changement de pseudonyme. Le jeu reste maître des étapes accessibles et des conséquences d’une réponse. Un élève qui reprend une séance clôturée peut relire ses résultats.
 
-Un joueur peut aussi créer un **défi à durée limitée**, de 5 minutes à 7 jours, avec un classement en direct, des équipes et des indications à offrir. On le rejoint avec un code ou un lien au nom choisi. Voir les [règles et le branchement](docs/architecture.md#proposer-des-défis-à-durée-limitée).
+Un joueur peut aussi créer un **défi à durée limitée**, de 5 minutes à 7 jours, avec un classement en direct, des équipes et des indications à offrir. On le rejoint avec un code ou un lien au nom choisi. Voir le [mode d’emploi pour l’organisateur et les joueurs](docs/defis.md), ou les [règles et le branchement](docs/architecture.md#proposer-des-défis-à-durée-limitée).
 
 ### Répartir les responsabilités
 

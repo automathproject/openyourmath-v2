@@ -28,7 +28,7 @@ Les identifiants sont des entiers naturels ou des noms de 1 à 64 caractères co
 
 ## Proposer des défis à durée limitée
 
-Un défi est une séance que n’importe quel joueur peut créer. Tous jouent pendant le même temps et voient le classement. Le [module commun](../commun/engine/platform/challenge.js) gère la durée, le code, le lien, les équipes, les réactions et les indications offertes. Le scénario ajoute seulement une propriété `challenge` ([contrat](../commun/engine/contracts.js)). Sans elle, le jeu refuse les défis.
+Un défi est une séance que n’importe quel joueur peut créer. Tous jouent pendant le même temps et voient le classement. Le [mode d’emploi](defis.md) s’adresse à l’organisateur et aux joueurs. Le [module commun](../commun/engine/platform/challenge.js) gère la durée, le code, le lien, les équipes, les réactions et les indications offertes. Le scénario ajoute seulement une propriété `challenge` ([contrat](../commun/engine/contracts.js)). Sans elle, le jeu refuse les défis.
 
 | Champ | Rôle |
 |---|---|
@@ -42,6 +42,8 @@ Un défi est une séance que n’importe quel joueur peut créer. Tous jouent pe
 - **Le serveur décide de la fin.** Le premier accès après l’échéance clôt la partie à l’heure prévue. Le compte à rebours du navigateur est indicatif.
 - **Aucun texte libre entre joueurs.** Les réactions viennent de la liste écrite par le jeu ; le socle ne gère que l’envoi, le délai de trois secondes et le fil d’activité. Une indication est un texte du jeu, sans la réponse. On n’offre que ce qu’on a réussi sans aide, trois fois par défi. Le destinataire peut décliner. Une indication devenue inutile revient à celui qui l’a offerte.
 - **Le lien** est `<jeu>/#rejoindre=<code>`. L’organisateur peut choisir un nom de 4 à 32 caractères, unique tant que la partie existe. La table SQLite `links` garde la correspondance.
+- **Ensemble ou chacun à son heure.** Avec `open: true` à la création, le défi démarre aussitôt, même sans joueur. `s.challenge.open` permet au scénario d’adapter ses règles : l’enquête n’y départage pas au temps. Côté page, `words.open` donne le départage et le conseil propres à ce mode.
+- **Fil d’activité.** Il garde 60 événements, et les cinq derniers messages adressés à chaque joueur, envoyés à lui seul. Le navigateur retient le dernier message vu pour signaler les nouveaux au retour.
 - **Taille.** Un défi accepte 200 joueurs, sans compter un organisateur qui ne joue pas. Chaque joueur reçoit tout le classement à chaque actualisation : le débit croît avec le carré de leur nombre. Au-delà de 30 joueurs, l’écran montre les 15 premiers, le joueur et ses voisins, puis la liste complète à la demande.
 - **Conservation.** Un défi terminé reste lisible 30 jours. Un défi jamais lancé est supprimé après 7 jours sans activité.
 

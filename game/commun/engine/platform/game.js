@@ -56,6 +56,7 @@ export function createGame(scenario) {
       if (contest) {
         challenge.appoint(who, q.plays);
         challenge.enroll(state, who, q.team);
+        if (state.challenge.open) challenge.launch(state, now, scenario);
       }
       if (solo && state.timing === "active") pulse(who, now);
       issued = who === state ? state.teachers[0] : who.token;

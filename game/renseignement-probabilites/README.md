@@ -8,6 +8,8 @@ Jeu de renseignement et de décision pour le cours de probabilités ALEA des él
 
 Depuis `game/`, lancer `npm run proba`, puis ouvrir <http://127.0.0.1:3230>. Les parties sont enregistrées dans `var/`, hors du dépôt.
 
+Pour une partie minutée à plusieurs, avec un classement visible de tous, voir le [mode d’emploi des défis](../docs/defis.md).
+
 | Fichier | Rôle |
 |---|---|
 | [engine/missions/](engine/missions/index.js) | Un fichier par mission : textes, réponses, erreurs typiques et explications |

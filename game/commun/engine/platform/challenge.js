@@ -13,6 +13,8 @@ export const limits = {
   teams: 6,
   gifts: 3,
   feed: 60,
+  // Messages adressés à un joueur, gardés même s’il s’absente longtemps.
+  kept: 5,
 };
 const teamNames = ["Alpha", "Bravo", "Charlie", "Delta", "Écho", "Foxtrot"];
 // Aucun texte libre entre joueurs : il n’y a rien à modérer, et aucune réponse
@@ -71,6 +73,7 @@ export function openChallenge(s, q, scenario) {
     content.length > 0 && content.length === q.content.length,
     "Choisissez au moins un élément à jouer.",
   );
+  must(q.open === undefined || typeof q.open === "boolean", "Déroulement invalide.");
   const link = checkLink(q.link);
   // Personne ne tient le rôle d’enseignant dans un défi.
   s.teachers = [];
@@ -81,6 +84,8 @@ export function openChallenge(s, q, scenario) {
     content,
     teams: teamNames.slice(0, teams),
     ...(link && { link }),
+    // Chacun joue à son heure : pas de signal de départ, le défi s’ouvre dès sa création.
+    ...(q.open && { open: true }),
     feed: [],
     gifts: [],
   };
@@ -106,7 +111,19 @@ export const hasRoom = (s) => playing(s).length < limits.players;
 export function tell(s, now, type, details) {
   const { feed } = s.challenge;
   feed.push({ id: (feed.at(-1)?.id ?? 0) + 1, at: now, type, ...details });
-  if (feed.length > limits.feed) feed.splice(0, feed.length - limits.feed);
+  if (feed.length <= limits.feed) return;
+  const received = new Map();
+  s.challenge.feed = feed.toReversed().filter((e, k) => {
+    const n = received.get(e.to) ?? 0;
+    if (e.to) received.set(e.to, n + 1);
+    return k < limits.feed || (e.to && n < limits.kept);
+  }).reverse();
+}
+export function launch(s, now, scenario) {
+  start(s, now);
+  s.challenge.endsAt = now + s.challenge.minutes * 60000;
+  scenario.onStart?.(s);
+  tell(s, now, "start");
 }
 
 // La fin dépend de l’horloge du serveur seule. Le premier accès qui suit
@@ -128,6 +145,8 @@ export function invitation(s, now, scenario) {
       challenge: {
         title: c.title,
         minutes: c.minutes,
+        open: !!c.open,
+        endsAt: c.endsAt,
         remaining: c.endsAt === undefined ? null : Math.max(0, c.endsAt - now),
         players: playing(s).length,
         teams: c.teams.map((name) => ({ name, players: size(s, name) })),
@@ -187,10 +206,7 @@ export function challengeAct(s, who, q, now, scenario) {
     if (action === "launch") {
       must(s.status === "waiting", "Le défi a déjà commencé.");
       must(playing(s).length, "Attendez au moins un joueur.");
-      start(s, now);
-      c.endsAt = now + c.minutes * 60000;
-      scenario.onStart?.(s);
-      return void tell(s, now, "start");
+      return launch(s, now, scenario);
     }
     if (action === "exclude") {
       const player = s.players.find((p) => p.id === q.id);
@@ -327,6 +343,8 @@ export function challengeView(s, who, now, scenario) {
     title: c.title,
     link: c.link,
     minutes: c.minutes,
+    open: !!c.open,
+    endsAt: c.endsAt,
     now,
     remaining: c.endsAt === undefined ? null : Math.max(0, c.endsAt - now),
     content: titles(c, scenario),
@@ -337,7 +355,10 @@ export function challengeView(s, who, now, scenario) {
       (a, b) => a.score === b.score && !!a.players === !!b.players,
     ).map(({ item, rank }) => ({ rank, ...item })),
     // Un message retiré du jeu disparaît aussi des parties en cours.
-    feed: c.feed.filter((e) => e.type !== "react" || Object.hasOwn(reactions, e.key)).toReversed().map((e) => ({
+    feed: c.feed.filter((e, k) =>
+      (k >= c.feed.length - limits.feed || e.to === who.id) &&
+      (e.type !== "react" || Object.hasOwn(reactions, e.key)),
+    ).toReversed().map((e) => ({
       id: e.id,
       at: e.at,
       type: e.type,

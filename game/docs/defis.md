@@ -1,0 +1,116 @@
+# Mode d’emploi des défis
+
+Un défi réunit jusqu’à 200 joueurs dans un jeu, pendant une durée fixée, avec un classement visible de tous. On peut y jouer tous ensemble, ou chacun à son heure pendant plusieurs jours. N’importe qui peut en créer un, sans compte. Les défis existent dans [L’Enquête de la base](../enquete-statistique/README.md) et dans [Le convoi](../renseignement-probabilites/README.md).
+
+- [Choisir entre un défi et une séance de classe](#défi-ou-séance-de-classe)
+- [Organiser un défi](#organiser-un-défi)
+- [Laisser chacun jouer à son heure](#chacun-à-son-heure)
+- [Jouer un défi](#jouer-un-défi)
+- [Résoudre un problème](#en-cas-de-problème)
+
+## Défi ou séance de classe
+
+| | Défi | Séance de classe |
+|---|---|---|
+| Pour | Une compétition, une révision, un temps fort | Un cours, un suivi sur plusieurs jours |
+| Créé par | N’importe quel joueur | L’enseignant, depuis « Espace enseignant » |
+| Durée | Fixée à l’avance, de 15 minutes à 7 jours | Jusqu’à la clôture par l’enseignant |
+| Activités | Choisies à la création, toutes ouvertes au départ | Ouvertes une à une par l’enseignant |
+| Solutions et suivi détaillé des réponses | Non, même pour l’organisateur | Oui, sur l’écran enseignant |
+
+**Pour voir les erreurs des élèves, créer une séance de classe.** L’organisateur d’un défi ne voit que le classement et l’avancement.
+
+## Organiser un défi
+
+### 1. Créer
+
+À l’accueil du jeu, choisir **Créer un défi** (Le convoi) ou **Créer un défi à durée limitée** (L’Enquête), puis régler :
+
+- **Le déroulement.** « Tous ensemble » : vous donnez le départ. « Chacun à son heure » : le défi s’ouvre tout de suite, et on joue quand on veut jusqu’à la fin. Voir [ce que cela change](#chacun-à-son-heure).
+- **La durée.** Pour Le convoi, compter environ 15 minutes par mission, de 11 à 19 selon la mission. C’est une estimation pour un joueur à l’aise, pas une mesure. Pour L’Enquête, faire un essai avant. On peut ajouter du temps pendant la partie, mais pas en retirer.
+- **Les missions ou les dossiers.** Tous sont cochés au départ. Ce choix ne change plus ensuite.
+- **Les équipes**, de 2 à 6, ou « Chacun pour soi ».
+- **Le nom du lien**, facultatif, par exemple `promo-alpha`. Un nom facile à deviner laisse entrer n’importe qui.
+- **Je joue aussi.** Décocher cette case pour organiser sans jouer : la page affiche alors le classement, prêt à projeter.
+
+Sur un appareil personnel, cocher **Mémoriser ma partie**. Sinon, noter tout de suite son code personnel : dans la fenêtre du défi, ouvrir **Reprendre sur un autre appareil**, puis **Afficher mon code**. Lui seul rend les droits d’organisateur si l’onglet est fermé. Ne pas l’afficher pendant une projection.
+
+### 2. Inviter
+
+La salle d’attente donne un code à six caractères, un lien et un QR code. Message à adapter :
+
+> Rejoignez le défi avec ce lien : [lien]. Vous pouvez aussi ouvrir le jeu et saisir le code [code]. Choisissez un pseudonyme, pas votre nom : tous les participants verront ce pseudonyme et votre score. Départ à [heure].
+
+### 3. Donner le départ
+
+Cette étape n’existe que pour un défi joué tous ensemble. Quand les joueurs sont là, choisir **Donner le départ**. Le compte à rebours commence pour tous. Les retardataires peuvent encore entrer, sans temps supplémentaire.
+
+### 4. Pendant la partie
+
+| Besoin | Action |
+|---|---|
+| Donner du temps | **Ajouter 5 minutes**, ou **Ajouter 1 jour** si le défi dure au moins un jour. Le total ne peut pas dépasser 7 jours |
+| Finir plus tôt | **Arrêter maintenant**, puis confirmer |
+| Écarter un joueur | Toucher son nom dans le classement, puis **Exclure du défi** |
+| Faire entrer un retardataire | **Inviter d’autres joueurs** |
+
+L’exclusion supprime la partie du joueur, mais ne l’empêche pas de revenir avec le code ou le lien. Il repart alors de zéro.
+
+Le défi s’arrête seul à l’heure prévue, même si l’organisateur est parti.
+
+### 5. Après la fin
+
+Le classement final s’affiche et chacun peut relire sa partie pendant 30 jours. Ensuite, le défi est supprimé. Un défi jamais lancé est supprimé après 7 jours sans activité.
+
+## Chacun à son heure
+
+Pour un défi d’une semaine, par exemple, les joueurs se connectent quand ils veulent et n’ont pas besoin d’être là en même temps.
+
+1. À la création, choisir le déroulement **Chacun à son heure : le défi s’ouvre tout de suite**. La durée passe à 7 jours ; la réduire si besoin.
+2. Envoyer le lien. La fenêtre du défi le garde affiché pour l’organisateur, avec la date de fin.
+3. Laisser jouer. On peut arriver n’importe quel jour, faire plusieurs passages et reprendre là où l’on s’est arrêté.
+
+> Le défi est ouvert jusqu’au [date et heure] : [lien]. Jouez quand vous voulez, en une ou plusieurs fois. Choisissez un pseudonyme, pas votre nom. En entrant, cochez « Mémoriser ma partie » sur votre appareil personnel, ou notez votre code personnel pour revenir.
+
+- **Le défi commence à sa création.** On ne peut pas programmer une ouverture future : le créer le jour voulu.
+- **Un défi de 7 jours ne peut pas être prolongé.** Choisir 3 jours et ajouter des journées pour garder une marge.
+- **Le temps ne départage pas les joueurs**, même dans L’Enquête.
+- **Dans Le convoi, le bonus de rapidité compte les pauses.** Finir en une fois une mission commencée.
+- **Messages et indications.** Un joueur absent retrouve à son retour les cinq derniers messages qui lui sont adressés. Une indication l’attend tant qu’elle lui est utile. Le jeu n’envoie ni courriel ni notification.
+
+## Jouer un défi
+
+1. **Rejoindre.** Ouvrir le lien, scanner le QR code, ou saisir à l’accueil le code ou le nom du lien, sous **Rejoindre une classe ou un défi** (Le convoi) ou **Rejoindre une séance** (L’Enquête).
+2. **Choisir un pseudonyme**, et une équipe s’il y en a. Tous les participants verront ce pseudonyme, le score et l’avancement : **éviter son vrai nom**. On peut changer d’équipe jusqu’au départ.
+3. **Garder sa partie.** Recharger la page ne fait rien perdre. Avant de fermer l’onglet, cocher **Mémoriser ma partie** à l’entrée ou noter son code personnel.
+4. **Suivre le défi.** Le bouton qui montre le temps restant et le rang ouvre le classement et l’activité. La même fenêtre contient une aide courte, **Comment ça marche ?**
+
+### Classement
+
+- **À égalité de points**, le joueur qui a fait le moins d’erreurs passe devant. Dans L’Enquête, seules comptent les erreurs de décision, puis le temps le plus court départage si le défi se joue tous ensemble. Si tout est égal, les joueurs ont le même rang.
+- **Score d’une équipe** : la moyenne des points de ses joueurs. Une équipe plus nombreuse n’est pas avantagée, mais un joueur inactif fait baisser la moyenne.
+- **Dans L’Enquête**, les examens passés après un verdict rapportent aussi des points.
+
+### Réagir et aider
+
+Toucher le nom d’un joueur dans le classement pour lui envoyer un message prédéfini ou lui offrir une indication. Il n’y a pas de texte libre.
+
+| | L’Enquête | Le convoi |
+|---|---|---|
+| Indication offerte | Le nom du test à utiliser | La méthode de l’adjudante |
+| On peut l’offrir si | on a trouvé ce test soi-même | on a réussi l’étape sans avoir reçu sa méthode |
+| Pour celui qui la reçoit | Aucune pénalité | Le bonus de rapidité est conservé |
+
+Une indication ne donne jamais la réponse finale. Chaque joueur peut en offrir trois par défi. L’autre joueur choisit de l’ouvrir ou de la décliner. Une indication déclinée ou devenue inutile est rendue à celui qui l’a offerte.
+
+## En cas de problème
+
+| Problème | Solution |
+|---|---|
+| « Aucune partie ne porte ce code ou ce nom de lien » | Vérifier la saisie, et que l’on est dans le bon jeu : un code de L’Enquête ne marche pas dans Le convoi |
+| « Ce pseudonyme est déjà utilisé » | Choisir un autre pseudonyme. Pour retrouver sa propre partie, saisir son code personnel à l’accueil : **Reprendre avec un code** (Le convoi) ou **Mes parties · Reprendre avec un code** (L’Enquête) |
+| Partie perdue, sans code personnel | L’organisateur ne peut pas la rendre. Rejoindre avec un autre pseudonyme, à partir de zéro. L’organisateur peut exclure l’ancien |
+| « Ce défi est complet » | Les 200 places sont prises. Une exclusion en libère une |
+| « Cette partie est terminée » ou « Ce défi est terminé » | On ne peut plus rejoindre un défi terminé |
+
+Pour comprendre le fonctionnement ou ajouter les défis à un autre jeu, voir [l’architecture](architecture.md#proposer-des-défis-à-durée-limitée).

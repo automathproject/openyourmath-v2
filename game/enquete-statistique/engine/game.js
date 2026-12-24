@@ -52,7 +52,8 @@ export const scenario = {
   },
   soloName: "Enquêteur",
   setup(s) {
-    s.timing = s.solo ? "active" : "session";
+    // Un défi joué chacun à son heure ne se départage pas au temps écoulé.
+    s.timing = s.solo ? "active" : s.challenge?.open ? "none" : "session";
     s.rules = { ...defaults };
     s.questions = drawExam(examGroups);
     s.open = s.solo ? [ids[0]] : [];

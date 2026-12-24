@@ -187,6 +187,8 @@ const contest = challenges({
     progress: "Dossiers",
     tie: "À égalité de points, le moins d’erreurs de décision l’emporte, puis le temps le plus court.",
     gift: "L’indication est le nom du test à utiliser, sans pénalité pour ce joueur. Vous l’offrez si vous l’avez trouvé vous-même.",
+    // Le temps écoulé compterait les nuits : il ne départage que les défis joués ensemble.
+    open: { tie: "À égalité de points, le moins d’erreurs de décision l’emporte." },
   },
   known: (code) => games.credentials().find((a) => a.code === code && !a.teacher),
   enter: (q, temporary) => enter(q, null, temporary),

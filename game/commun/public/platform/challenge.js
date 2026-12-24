@@ -20,6 +20,8 @@ export function clock(ms) {
   if (s >= 3600) return `${Math.floor(s / 3600)} h ${two(Math.floor((s % 3600) / 60))}`;
   return `${Math.floor(s / 60)}:${two(s % 60)}`;
 }
+const until = (at) => new Date(at).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const day = 1440;
 const ago = (ms) => {
   const m = Math.floor(ms / 60000);
   return m < 1 ? "à l’instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.floor(m / 60)} h` : `il y a ${Math.floor(m / 1440)} j`;
@@ -35,7 +37,8 @@ const button = (act, label, cls = "", attrs = "") =>
  * @param {(q:object)=>Promise<void>} o.send Envoie une action et applique la vue reçue.
  * @param {{id:string|number,title:string}[]} o.contents
  * @param {(code:string)=>{code:string,token:string}|undefined} o.known Accès déjà mémorisé sur cet appareil.
- * @param {{contents:string,progress:string,tie:string,gift:string}} o.words
+ * @param {{contents:string,progress:string,tie:string,gift:string,open?:{tie?:string,note?:string}}} o.words
+ *   `open` : départage et conseil propres aux défis joués chacun à son heure.
  */
 export function challenges({ call, state, enter: join, send, known, contents, words }) {
   // Recharger la page par erreur ne doit pas coûter le défi : l’accès reste dans
@@ -45,6 +48,15 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
     await join(q, temporary);
     const { code, token } = state().auth;
     if (current()) sessionStorage.setItem(place, JSON.stringify({ code, token, temporary }));
+  }
+  // Le dernier message vu, pour signaler au retour ceux reçus entre-temps.
+  const seenAt = "oym.defi.lu" + location.pathname;
+  function lastSeen(code, id) {
+    const all = JSON.parse(localStorage.getItem(seenAt) ?? "{}");
+    if (id !== undefined && all[code] !== id)
+      // Seuls les derniers défis suivis sur cet appareil sont retenus.
+      localStorage.setItem(seenAt, JSON.stringify(Object.fromEntries([...Object.entries(all).filter(([c]) => c !== code), [code, id]].slice(-10))));
+    return all[code];
   }
   const kept = () => JSON.parse(sessionStorage.getItem(place) ?? "null");
   async function resume(code) {
@@ -136,8 +148,9 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
     `<label>${label}<select name="${name}">${options.map(([v, t]) => `<option value="${esc(v)}" ${v === chosen ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
   function create() {
     show("create", `${heading("Créer un défi")}
-<p>Tout le monde joue pendant la même durée, avec un classement en direct. Vous donnez le départ quand les joueurs sont là.</p>
+<p>Tout le monde joue sur la même période, avec un classement en direct.</p>
 <form data-defi-form="create"><label>Titre<input name="title" maxlength="60" required value="Défi"></label>
+${select("open", "Déroulement", [["", "Tous ensemble : je donne le départ"], ["1", "Chacun à son heure : le défi s’ouvre tout de suite"]], "")}
 <div class="defi-paire">${select("minutes", "Durée", durations, 30)}
 ${select("teams", "Équipes", [[0, "Chacun pour soi"], ...[2, 3, 4, 5, 6].map((n) => [n, n + " équipes"])], 0)}</div>
 <fieldset><legend>${esc(words.contents)}</legend><p class="defi-choix">${button("all", "Tout cocher", "plain")}${button("none", "Tout décocher", "plain")}</p>
@@ -156,10 +169,11 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Créer l
     asked = session.code;
     const wait = session.status === "waiting";
     show("invite", `${heading(c.title)}
-<p class="defi-resume">${wait ? `Durée : ${length(c.minutes)}. Le départ n’est pas encore donné.` : `Le défi est commencé. Il reste ${clock(c.remaining)}.`} ${c.players ? plural(c.players, "joueur") + " déjà là." : ""}</p>
+<p class="defi-resume">${wait ? `Durée : ${length(c.minutes)}. Le départ n’est pas encore donné.` : c.open ? `Ouvert jusqu’au ${until(c.endsAt)}. Jouez quand vous voulez, en une ou plusieurs fois.` : `Le défi est commencé. Il reste ${clock(c.remaining)}.`} ${c.players ? plural(c.players, "joueur") + " déjà là." : ""}</p>
 <details><summary>${esc(words.contents)} : ${c.content.length}</summary><ul>${c.content.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>
 <form data-defi-form="join"><label>Votre pseudonyme<input name="name" maxlength="32" autocomplete="off" required value="${esc(name)}"></label>
 ${c.teams.length ? select("team", "Équipe", [["", "Au choix du jeu, pour équilibrer"], ...c.teams.map((t) => [t.name, `${t.name} · ${plural(t.players, "joueur")}`])], "") : ""}${remember}
+${c.open ? '<p class="defi-note">Pour revenir plus tard, mémorisez votre partie ou notez votre code personnel, dans la fenêtre du défi.</p>' : ""}
 <p class="defi-note">Votre pseudonyme, votre score et votre avancement seront visibles de tous les participants. Évitez votre nom complet.</p>
 ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindre le défi</button></p></form>`);
     dialog.querySelector("[name=name]").focus();
@@ -187,6 +201,21 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindr
     const list = [p.team && `Équipe ${esc(p.team)}`, p.offered && `${plural(p.offered, "indication")} offerte${p.offered > 1 ? "s" : ""}`].filter(Boolean);
     return list.length ? `<small>${list.join(" · ")}</small>` : "";
   }
+  // L’essentiel du mode d’emploi (docs/defis.md), selon le rôle de chacun.
+  function help(c, inPage) {
+    const { me } = c, reacts = Object.keys(c.reactions).length > 0;
+    const lines = [
+      c.open && `Jouez quand vous voulez jusqu’à la fin du défi, en une ou plusieurs fois. ${esc(words.open?.note ?? "")}`,
+      me.host && !c.open && "Donnez le départ quand les joueurs sont là. Les retardataires peuvent encore entrer, sans temps supplémentaire.",
+      !inPage && "Pendant le jeu, le bouton qui montre le temps restant ouvre cette fenêtre.",
+      reacts && "Touchez un nom dans le classement pour envoyer un message prédéfini à ce joueur.",
+      !me.spectator && `${c.open ? "Touchez" : "Après le départ, touchez"} un nom pour offrir une indication. ${esc(words.gift)} Vous pouvez encore en offrir ${me.left}.`,
+      me.host && "Touchez un nom pour exclure un joueur. Il peut revenir avec le lien, à partir de zéro.",
+      `Recharger la page ne fait rien perdre. Avant de fermer l’onglet, notez votre code personnel, sauf si votre partie est mémorisée sur cet appareil.${me.host ? " Ce code rend aussi vos droits d’organisateur : ne l’affichez pas pendant une projection." : ""}`,
+      "Le défi s’arrête seul à l’heure prévue. Vous pourrez le relire pendant 30 jours.",
+    ];
+    return `<details class="defi-aide"><summary>Comment ça marche ?</summary><ul>${lines.filter(Boolean).map((t) => `<li>${t}</li>`).join("")}</ul></details>`;
+  }
   // Un long classement repousserait le reste de l’écran : on montre les premiers,
   // puis le joueur et ses voisins. La liste complète reste à un bouton.
   function shown(c) {
@@ -203,17 +232,17 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindr
       ? `<div class="defi-defile" tabindex="0" role="region" aria-label="Classement"><table><thead><tr><th>Rang</th><th>Joueur</th><th>Points</th><th>${esc(words.progress)}</th></tr></thead><tbody>${shown(c).map((p, k, list) => `${k && c.board[c.board.indexOf(p) - 1] !== list[k - 1] ? '<tr class="defi-saut"><td colspan="4">…</td></tr>' : ""}<tr class="${p.id === me.id ? "moi" : ""}"><td>${p.rank}</td><th scope="row">${p.id === me.id || closed ? `${esc(p.name)}${p.id === me.id ? " (vous)" : ""}` : button("person:" + p.id, esc(p.name), "plain")}${details(p)}</th><td>${points(p.score)}</td><td>${p.done} / ${c.total}</td></tr>`).join("")}</tbody></table></div>${c.board.length > 30 ? `<p class="defi-actions">${button("whole", whole ? "Réduire le classement" : `Voir les ${c.board.length} joueurs`)}</p>` : ""}`
       : "<p>Aucun joueur pour l’instant.</p>";
     return `${title}
-<p class="defi-etat">${waiting ? `En attente du départ. Durée prévue : <b>${length(c.minutes)}</b>.` : closed ? "Le défi est terminé." : `Temps restant <b class="defi-temps" data-defi-temps></b>`}</p>
+<p class="defi-etat">${waiting ? `En attente du départ. Durée prévue : <b>${length(c.minutes)}</b>.` : closed ? "Le défi est terminé." : `Temps restant <b class="defi-temps" data-defi-temps></b>${c.minutes >= day || c.open ? `<small>Fin le ${until(c.endsAt)}</small>` : ""}`}</p>
 ${closed && winners.length && winners[0].score > 0 ? `<p class="defi-gagnant">${winners.length > 1 ? "Premiers ex æquo" : "Premier"} : <b>${winners.map((p) => esc(p.name)).join(", ")}</b>, ${points(winners[0].score)} points${c.teams[0]?.players ? `. Équipe en tête : <b>${c.teams.filter((t) => t.rank === 1 && t.players).map((t) => esc(t.name)).join(", ")}</b>` : ""}.</p>` : ""}
 ${closed ? "" : me.inbox.map((g) => `<div class="defi-cadeau"><p><b>${esc(g.from)}</b> vous offre une indication.<br>${esc(g.label)}</p><p class="defi-actions">${button("openGift:" + g.id, "Ouvrir", "primary")}${button("declineGift:" + g.id, "Décliner")}</p></div>`).join("")}
 ${waiting && me.team ? `<label>Votre équipe<select data-defi="team">${c.teams.map((t) => t.name).sort().map((t) => `<option ${t === me.team ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
-${me.host && !closed ? `<div class="defi-actions">${waiting ? button("launch", "Donner le départ", "primary", c.board.length ? "" : "disabled") : asked === "finish" ? `<span>Arrêter tout de suite, pour tout le monde ?</span>${button("finish", "Arrêter le défi", "primary")}${button("keep", "Continuer")}` : button("extend", "Ajouter 5 minutes") + button("askFinish", "Arrêter maintenant")}</div>` : waiting ? "<p>L’organisateur donnera le départ.</p>" : ""}
-${waiting ? invitation(c) : ""}
+${me.host && !closed ? `<div class="defi-actions">${waiting ? button("launch", "Donner le départ", "primary", c.board.length ? "" : "disabled") : asked === "finish" ? `<span>Arrêter tout de suite, pour tout le monde ?</span>${button("finish", "Arrêter le défi", "primary")}${button("keep", "Continuer")}` : (c.minutes + step(c) <= 7 * day ? button("extend", c.minutes >= day ? "Ajouter 1 jour" : "Ajouter 5 minutes") : "") + button("askFinish", "Arrêter maintenant")}</div>` : waiting ? "<p>L’organisateur donnera le départ.</p>" : ""}
+${waiting || (c.open && me.host && !closed) ? invitation(c) : ""}${waiting ? help(c, inPage) : ""}
 ${c.teams.length ? `<h3>Équipes</h3><ol class="defi-equipes">${c.teams.map((t) => `<li class="${t.name === me.team ? "moi" : ""}"><span>${t.players ? t.rank + ". " : ""}<b>${esc(t.name)}</b> · ${plural(t.players, "joueur")}</span><b>${t.players ? points(t.score) + " pts" : "–"}</b></li>`).join("")}</ol><p class="defi-note">Score d’équipe : moyenne des points de ses joueurs.</p>` : ""}
-<h3>Classement</h3>${ranking}<p class="defi-note">${esc(words.tie)}${closed || c.board.length < 2 ? "" : ` Touchez un nom pour ${Object.keys(c.reactions).length ? "réagir ou " : ""}offrir une indication.`}</p>
+<h3>Classement</h3>${ranking}<p class="defi-note">${esc((c.open && words.open?.tie) || words.tie)}${closed || c.board.length < 2 ? "" : ` Touchez un nom pour ${[Object.keys(c.reactions).length && "réagir", me.spectator ? "exclure un joueur" : "offrir une indication"].filter(Boolean).join(" ou ")}.`}</p>
 ${closed ? "" : `<h3>Activité</h3>${reactions(c, "Réagir pour tous")}`}
-${c.feed.length ? `<ul class="defi-fil">${c.feed.slice(0, 20).map((e) => `<li class="${e.forMe ? "moi" : ""}"><span>${sentence(e)}</span> <small>${ago(c.now - e.at)}</small></li>`).join("")}</ul>` : ""}
-${waiting || closed ? "" : `<details class="defi-inviter"><summary>Inviter d’autres joueurs</summary>${invitation(c)}</details>`}
+${c.feed.length ? `<ul class="defi-fil">${c.feed.filter((e, k) => k < 20 || e.forMe).map((e) => `<li class="${e.forMe ? "moi" : ""}"><span>${sentence(e)}</span> <small>${ago(c.now - e.at)}</small></li>`).join("")}</ul>` : ""}
+${waiting || closed ? "" : `${help(c, inPage)}${c.open && me.host ? "" : `<details class="defi-inviter"><summary>Inviter d’autres joueurs</summary>${invitation(c)}</details>`}`}
 <details class="defi-reprise"><summary>Reprendre sur un autre appareil</summary><p>Ce code personnel est confidentiel : il ouvre votre partie${me.host ? " et vos droits d’organisateur" : ""}.</p><p class="defi-actions">${button("secret", "Afficher mon code")}<output></output></p></details>${failure}`;
   }
   async function person(id) {
@@ -229,6 +258,8 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
     dialog.offers = options;
   }
 
+  // On prolonge un défi de plusieurs jours par journée.
+  const step = (c) => (c.minutes >= day ? day : 5);
   const key = () => {
     const { code, token } = state().auth;
     return { code, token };
@@ -275,7 +306,7 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
       say("Indication offerte.");
       return person(id);
     }
-    if (a === "extend") return send({ action: "extend", minutes: 5 });
+    if (a === "extend") return send({ action: "extend", minutes: step(current()) });
     if (a === "openGift") {
       await send({ action: a, gift: k });
       return say("Indication ajoutée à votre partie.");
@@ -315,6 +346,7 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
         action: "createChallenge",
         title: f.get("title"),
         minutes: Number(f.get("minutes")),
+        open: !!f.get("open"),
         teams: Number(f.get("teams")),
         // Un formulaire ne rend que du texte : retrouver l’identifiant d’origine.
         content: contents.filter((c) => picked.includes(String(c.id))).map((c) => c.id),
@@ -326,7 +358,8 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
       await enter({ action: "join", code: asked, name: f.get("name"), team: f.get("team") ?? undefined }, temporary);
     asked = undefined;
     // La salle d’attente s’ouvre avec la vue reçue ; un défi en cours se joue tout de suite.
-    if (current() && !current().me.spectator && status() === "waiting") open();
+    // Qui ouvre un défi libre y trouve d’abord le lien à envoyer.
+    if (current() && !current().me.spectator && (status() === "waiting" || (current().open && current().me.host))) open();
     else dialog.close();
   }
   async function guarded(fn) {
@@ -351,6 +384,9 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
     }
   });
   document.addEventListener("change", (e) => {
+    // Jouer chacun à son heure demande du temps : proposer la semaine.
+    if (e.target.name === "open" && dialog.contains(e.target))
+      dialog.querySelector("[name=minutes]").value = e.target.value ? 7 * day : 30;
     if (e.target.dataset?.defi === "team")
       void guarded(() => send({ action: "team", team: e.target.value }));
   });
@@ -406,18 +442,22 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
     }
     tick();
     const last = before;
-    before = { code: state().data.code, status: now, feed: c.feed[0]?.id ?? 0 };
-    if (last?.code === before.code) {
-      if (last.status === "waiting" && now === "live") {
-        if (!me.spectator && view === "main") dialog.close();
-        say("C’est parti !");
-      } else if (last.status === "live" && now === "closed") {
-        if (!me.spectator) open();
-        say("Le défi est terminé. Voici le classement final.");
-      } else {
-        const news = c.feed.find((e) => e.id > last.feed && e.forMe);
-        if (news) say(`${news.who} ${news.type === "gift" ? "vous offre une indication. Ouvrez le défi pour la lire." : `vous dit : ${news.text}`}`);
-      }
+    const { code } = state().data, same = last?.code === code;
+    // Un message arrivé onglet masqué reste à signaler au retour du joueur.
+    const seen = same ? last.feed : lastSeen(code) ?? c.feed[0]?.id ?? 0;
+    before = { code, status: now, feed: document.hidden ? seen : c.feed[0]?.id ?? 0 };
+    lastSeen(code, before.feed);
+    const news = document.hidden || now === "closed" ? [] : c.feed.filter((e) => e.id > seen && e.forMe);
+    if (same && last.status === "waiting" && now === "live") {
+      if (!me.spectator && view === "main") dialog.close();
+      say("C’est parti !");
+    } else if (same && last.status === "live" && now === "closed") {
+      if (!me.spectator) open();
+      say("Le défi est terminé. Voici le classement final.");
+    } else if (news.length > 1) say(`Vous avez ${news.length} nouveaux messages. Ouvrez le défi pour les lire.`);
+    else if (news.length) {
+      const [e] = news;
+      say(`${e.who} ${e.type === "gift" ? "vous offre une indication. Ouvrez le défi pour la lire." : `vous dit : ${e.text}`}`);
     }
     refresh();
   }

@@ -157,6 +157,38 @@ test("Un défi accepte 200 joueurs, puis refuse les suivants sans bloquer les in
   assert.ok(g.join("J201"));
 });
 
+test("Chacun à son heure : ouvert dès la création, même sans joueur, prolongé par journée", () => {
+  assert.throws(() => table({ open: "oui" }), /Déroulement/);
+  const g = table({ open: true, plays: false, minutes: 3 * 1440 }), host = g.first.token;
+  assert.equal(g.first.status, "live");
+  const { open, endsAt } = g.first.challenge;
+  assert.deepEqual([open, endsAt], [true, g.now + 3 * 86400000]);
+  assert.throws(() => g.do(host, "launch"), /déjà commencé/);
+  g.now += 86400000;
+  const lou = g.join("Lou");
+  g.do(lou, "answer", { i: "a1", right: true });
+  assert.equal(g.do(host, "extend", { minutes: 1440 }).challenge.endsAt, endsAt + 86400000);
+  g.now = endsAt + 86400000;
+  assert.equal(g.do(lou, "state").status, "closed");
+});
+
+test("Un joueur absent retrouve les derniers messages qui lui sont adressés", () => {
+  const g = table({ open: true, minutes: 1440 }), zoe = g.first.token, lou = g.join("Lou"), sam = g.join("Sam");
+  for (let k = 0; k < 7; k++) {
+    g.now += 4000;
+    g.do(zoe, "react", { key: "signal", to: g.id("Lou") });
+  }
+  for (let k = 0; k < 80; k++) {
+    g.now += 4000;
+    g.do(zoe, "react", { key: "salut" });
+  }
+  const feed = (t) => g.do(t, "state").challenge.feed;
+  assert.equal(feed(lou).filter((e) => e.forMe).length, 5);
+  assert.equal(feed(lou).length, 65);
+  // Les messages anciens ne partent que vers leur destinataire.
+  assert.equal(feed(sam).length, 60);
+});
+
 test("Indications : on offre ce qu’on a réussi, trois fois, et l’autre décide", () => {
   const g = table(), zoe = g.first.token, lou = g.join("Lou");
   g.do(zoe, "launch");
