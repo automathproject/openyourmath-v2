@@ -16,6 +16,8 @@ import { afficherMesures } from "./mesures.js";
 import { bilans, essai, figures, lectures } from "./courbe.js";
 import { carte, nuit } from "./route.js";
 import { ecranEnseignant } from "./classe.js";
+import { challenges, linked, unlink } from "./kit/platform/challenge.js";
+import { MISSIONS, MOTS } from "./defi.js";
 import { vue3d } from "./vue3d.js";
 import { essais } from "./essais.js";
 import { ecran } from "./ecran.js";
@@ -51,6 +53,19 @@ const enseignant = ecranEnseignant({
   call,
   envoyer: async (q) => apply(await call({ ...auth, ...q })),
 });
+
+// Le défi à durée limitée : son bouton vit dans le pied de page, toujours visible.
+const defi = challenges({
+  call,
+  state: () => ({ auth, data }),
+  contents: MISSIONS,
+  words: MOTS,
+  known: (code) => book.list().find((a) => a.code === code),
+  enter: (q, temporaire) => entree(q, !temporaire),
+  send: (q) => live.attempt(async () => rafraichir(await call({ ...auth, ...q }))),
+});
+$("footer").prepend(defi.bar);
+const organise = () => data?.challenge?.me.spectator;
 
 // Deux présentations du même jeu : la vallée en relief ou la carte dessinée.
 // Le choix est propre à l’appareil. Les questions restent identiques.
@@ -173,6 +188,7 @@ function accueil() {
   nuitVue = nuitVive = false;
   oublier();
   son.quitter();
+  defi.update();
   $("footer").hidden = $("#secret").hidden = true;
   $("#secret output").textContent = "";
   document.body.classList.remove("prof");
@@ -187,8 +203,9 @@ function accueil() {
 <p>Vous êtes officier de quart en salle de veille. Chaque dossier demande une décision. Prévoyez de quoi écrire. Les réponses numériques acceptent un calcul, comme 3×(2+5).</p>
 <p><button type="button" class="primary" id="solo">Prendre le quart</button></p>
 <label class="check"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label></section>
-<form class="carte" id="rejoindre"><h2>Rejoindre ma classe</h2><div class="champs"><label>Code de séance<input name="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label><button>Rejoindre</button></div><label class="check"><input id="garder-classe" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><p class="conseil">Votre enseignant voit ce pseudonyme, vos réponses et le temps passé. Les autres élèves ne les voient pas.</p></form>
-${parties.length ? `<section class="carte"><h2>Mes parties</h2><ul class="parties">${parties.map((a, k) => `<li><button type="button" data-ouvrir="${k}">${a.solo ? "Solo" : `Classe ${esc(a.code)} · ${esc(a.name)}`} · ${a.done} étapes sur ${a.total} · ${pts(a.score)} points</button><button type="button" class="plain" data-oublier="${k}">Oublier</button></li>`).join("")}</ul></section>` : ""}
+<form class="carte" id="rejoindre"><h2>Rejoindre une classe ou un défi</h2><div class="champs"><label>Code ou nom du lien<input name="code" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label><button>Rejoindre</button></div><label class="check"><input id="garder-classe" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><p class="conseil">En classe, votre enseignant voit ce pseudonyme, vos réponses et le temps passé. Les autres élèves ne les voient pas. Dans un défi, le classement est visible de tous.</p></form>
+<section class="carte"><h2>Défi à durée limitée</h2><p>Jouez à plusieurs pendant un temps choisi, seuls ou en équipes, avec un classement en direct.</p><p><button type="button" id="creer-defi">Créer un défi</button></p></section>
+${parties.length ? `<section class="carte"><h2>Mes parties</h2><ul class="parties">${parties.map((a, k) => `<li><button type="button" data-ouvrir="${k}">${a.solo ? "Solo" : `${a.title ? `Défi ${esc(a.title)}` : `Classe ${esc(a.code)}`} · ${esc(a.name)}`} · ${a.done} étapes sur ${a.total} · ${pts(a.score)} points</button><button type="button" class="plain" data-oublier="${k}">Oublier</button></li>`).join("")}</ul></section>` : ""}
 <details class="carte"><summary>Reprendre avec un code</summary><form id="reprise"><label>Code personnel<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
 <details class="carte" id="espace"><summary>Espace enseignant</summary><p>Créez une séance pour suivre une classe au fil du cours. Vous ouvrez les missions une à une, et une séance peut durer tout le semestre.</p>
 <label class="check"><input id="garder-prof" type="checkbox"> Mémoriser la séance sur ce poste, s’il n’est pas partagé</label><p class="boutons"><button type="button" id="creer">Créer une séance</button>${classes.map((a, k) => `<button type="button" data-classe="${k}">Séance ${esc(a.code)}</button>`).join("")}</p>
@@ -196,8 +213,12 @@ ${parties.length ? `<section class="carte"><h2>Mes parties</h2><ul class="partie
   const code = (f) => f.elements.code.value.trim().toUpperCase();
   $("#rejoindre").onsubmit = (e) => {
     e.preventDefault();
-    entrer({ action: "join", code: code(e.target), name: e.target.elements.name.value }, "#garder-classe");
+    const q = { action: "join", code: code(e.target), name: e.target.elements.name.value };
+    commande(async () => {
+      if (!(await defi.invite(q.code, q.name))) await entree(q, $("#garder-classe").checked);
+    });
   };
+  $("#creer-defi").onclick = defi.create;
   $("#prof").onsubmit = (e) => {
     e.preventDefault();
     entrer({ action: "resumeTeacher", code: code(e.target), secret: e.target.elements.secret.value }, "#garder-prof");
@@ -225,13 +246,16 @@ ${parties.length ? `<section class="carte"><h2>Mes parties</h2><ul class="partie
     };
 }
 
-function entrer(q, garder = "#remember") {
-  commande(async () => {
+const entrer = (q, garder = "#remember") =>
+  commande(() => entree(q, !!q.token || $(garder).checked));
+async function entree(q, garde) {
     const vue = await call(q);
+    unlink();
+    notify("");
     auth = {
       code: vue.code,
       token: vue.token ?? q.token,
-      temporary: !q.token && !$(garder).checked,
+      temporary: !garde,
       ...(vue.teacher && { teacher: true }),
     };
     $("footer").hidden = false;
@@ -260,7 +284,13 @@ function entrer(q, garder = "#remember") {
         })),
     });
     apply(vue);
-  });
+}
+// Qui organise sans jouer voit le classement à la place du jeu.
+function organiser() {
+  scene.fermer();
+  document.body.classList.add("prof");
+  $("#infos").hidden = $("#relief").hidden = $("#son").hidden = true;
+  defi.mount($("#game"));
 }
 
 function apply(vue) {
@@ -272,6 +302,8 @@ function apply(vue) {
   }
   if (avant) sync.update(vue);
   book.remember(auth, vue);
+  defi.update();
+  if (organise()) return organiser();
   if (!avant || !dossier) return salle();
   const m = mission();
   const deja = avant.missions.find((x) => x.id === dossier).bilan;
@@ -296,16 +328,17 @@ function rafraichir(vue) {
   data = vue;
   sync.update(vue);
   book.remember(auth, vue);
-  if (!change) return;
+  defi.update();
+  if (!change || organise()) return;
   if (!dossier) {
     salle(true);
-    if (vue.status === "closed") notify("La séance est terminée.");
+    if (vue.status === "closed") notify(vue.challenge ? "Le défi est terminé." : "La séance est terminée.");
     return;
   }
   const ouEtait = affichage.ou();
   const ferme = !avant.missions.find((m) => m.id === dossier).ferme && mission().ferme;
   afficher(mission(), ferme ? {} : ouEtait);
-  if (ferme) notify(vue.status === "closed" ? "La séance est terminée. Votre nuit finale vous attend en salle de veille." : "Votre enseignant a fermé ce dossier. Vos réponses sont conservées.");
+  if (ferme) notify(vue.status === "closed" ? (vue.challenge ? "Le défi" : "La séance") + " est terminé" + (vue.challenge ? "" : "e") + ". Votre nuit finale vous attend en salle de veille." : "Votre enseignant a fermé ce dossier. Vos réponses sont conservées.");
 }
 // Appel radio : le brouillon est gardé, la page ne change pas, la réponse arrive dans le volet.
 let voletAvant = "infos";
@@ -354,10 +387,15 @@ function salle(garder = false) {
   nuitVive &&= relief;
   const { me, maximum, epilogue, solo } = data;
   const missions = data.missions.filter((m) => !m.ferme || m.situation);
-  const attente = data.missions.filter((m) => m.ferme && !m.situation);
+  // Un défi ne montre que les missions choisies par son organisateur.
+  const attente = data.challenge ? [] : data.missions.filter((m) => m.ferme && !m.situation);
+  const nombre = data.challenge?.content.length ?? data.missions.length;
   const finies = missions.filter((m) => m.bilan);
   const conseil = missions.find((m) => !m.bilan && !m.ferme);
-  const manque = (m) => m.bilan ? [] : m.apres.filter((n) => !data.missions.find((x) => x.numero === n).bilan);
+  const manque = (m) => m.bilan ? [] : m.apres.filter((n) => {
+    const x = data.missions.find((x) => x.numero === n);
+    return !x.bilan && !(data.challenge && x.ferme);
+  });
   const liste = (n) => n.length > 1 ? `les missions ${n.slice(0, -1).join(", ")} et ${n.at(-1)}` : `la mission ${n[0]}`;
   const etat = (m) => {
     const d = m.bilan?.desaccord;
@@ -378,13 +416,13 @@ function salle(garder = false) {
   };
   $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(data.missions, relief)}${epilogue ? "" : parler(ACCUEIL)}</div>`;
   $("#game").innerHTML = `<section class="carte page" data-page="dossiers" aria-label="Dossiers">
-${data.status === "closed" ? "<p>La séance est terminée. Vous pouvez relire vos dossiers.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}
+${data.status === "closed" ? `<p>${data.challenge ? "Le défi est terminé" : "La séance est terminée"}. Vous pouvez relire vos dossiers.</p>` : data.status === "waiting" ? "<p>Le défi n’a pas commencé. Les dossiers s’ouvriront au départ.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}
 <ul class="dossiers">${missions.map((m) => `<li><button type="button" class="${m === conseil ? "primary" : ""}" data-mission="${m.id}"><b class="numero n${m.bilan?.niveau ?? ""}">${m.numero}</b><span class="nom">${esc(m.titre)}</span><small>${etat(m)}</small><span class="points">${pts(m.score)} / ${m.maximum}</span>${progression(m)}</button></li>`).join("")}</ul>
 ${attente.length && missions.length && data.status !== "closed" ? `<p class="conseil attente">Pas encore ouverts : ${attente.map((m) => `${m.numero}. ${esc(m.titre)}`).join(" · ")}</p>` : ""}</section>
 ${finies.length ? `<section class="carte page" data-page="carnet"></section>` : ""}
 ${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le convoi est arrivé" : "La nuit se termine"}</h2>${parler(epilogue)}${nuitee?.resultat ?? ""}${nuitee ? `<p class="commandes">${relief ? `<button type="button" class="primary" id="voir-nuits">Voir ces nuits dans la vallée</button>` : ""}<button type="button" class="${relief ? "" : "primary"}" data-aller-a="decisions">Voir vos décisions</button></p>` : ""}</section>${nuitee ? `<section class="carte page" data-page="decisions"><h2>Vos décisions</h2>${nuitee.decisions}</section>` : ""}` : ""}`;
   affichage.presenter({
-    surtitre: `${solo ? "" : `Classe ${esc(data.code)} · ${esc(me.name)} · `}${finies.length} ${finies.length > 1 ? "missions finies" : "mission finie"} sur ${data.missions.length}`,
+    surtitre: `${solo ? "" : `${data.challenge ? "Défi" : `Classe ${esc(data.code)}`} · ${esc(me.name)} · `}${finies.length} ${finies.length > 1 ? "missions finies" : "mission finie"} sur ${nombre}`,
     titre: "Salle de veille",
     id: "salle",
     score: `<b>${pts(me.score)}</b> / ${maximum} points`,
@@ -502,7 +540,7 @@ ${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" c
 ${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), parler(e.replique), "replique") : ""}
 ${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math(e.question)}</h2>
 ${e.mesures ? `<p class="etroit"><button type="button" data-essayer>Essayer l’appareil</button></p>` : ""}${formulaire(e)}</section>` : ""}
-${m.ferme && !bilan ? `<section class="carte page" data-page="etape"><h2>Dossier fermé</h2><p>${data.status === "closed" ? "La séance est terminée." : "Votre enseignant peut le rouvrir."} Vos réponses sont conservées.</p></section>` : ""}
+${m.ferme && !bilan ? `<section class="carte page" data-page="etape"><h2>Dossier fermé</h2><p>${data.status === "closed" ? (data.challenge ? "Le défi est terminé." : "La séance est terminée.") : "Votre enseignant peut le rouvrir."} Vos réponses sont conservées.</p></section>` : ""}
 ${bilan ? `<section class="carte page" id="etape" data-page="bilan"><h2 id="bilan">Mission accomplie · ${pts(score)} / ${maximum} points</h2>
 ${m.bonus ? `<p class="gold"><b>Bonus de rapidité : + ${m.bonus} points</b></p>` : ""}
 ${parler({ qui: "La colonelle", texte: bilan.texte })}
@@ -589,8 +627,13 @@ $("#personal").onclick = () =>
   });
 accueil();
 // Lien ou QR code projeté par l’enseignant : le code est déjà saisi.
-if (location.hash.startsWith("#rejoindre=")) {
-  $("#rejoindre").elements.code.value = decodeURIComponent(location.hash.slice(11)).slice(0, 6);
-  history.replaceState(null, "", location.pathname);
-  $("#rejoindre").elements.name.focus();
+function suivreLien(debut) {
+  const code = linked();
+  if (!code) return debut && defi.resume().catch((e) => notify(e.message));
+  if (data) return unlink(), notify("Quittez d’abord votre partie, puis ouvrez de nouveau le lien.");
+  const champs = $("#rejoindre").elements;
+  champs.code.value = code;
+  return defi.invite(code).then((oui) => oui || champs.name.focus(), (e) => notify(e.message));
 }
+addEventListener("hashchange", () => suivreLien(false));
+suivreLien(true);

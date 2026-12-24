@@ -104,7 +104,7 @@ export function partir(p, m, now) {
   if (!m.etapes.some((e) => p.etapes[e.id])) (p.departs ??= {})[m.id] ??= now;
 }
 // La méthode de l’adjudante coûte le bonus, jamais les points de la mission.
-const aide = (p, m) => m.etapes.some((e) => recus(p, e) === METHODE);
+const aide = (p, m) => m.etapes.some((e) => recus(p, e) === METHODE && !p.offertes?.[e.id]);
 // Le bonus se perd aussi par des erreurs : on n’annonce pas un coût qui n’existe plus.
 export function bonusEnJeu(s, p, m) {
   const codes = m.etapes.map((e) => code(p.etapes[e.id]));

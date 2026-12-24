@@ -312,3 +312,10 @@ export function appeler(p, e, niveau) {
   if (niveau !== recus(p, e) + 1 || !indices[e.id][niveau - 1]) throw Error("Cet appel est déjà passé.");
   (p.appels ??= {})[e.id] = niveau;
 }
+// Dans un défi, un autre joueur peut offrir la méthode d’une étape. Elle ne coûte alors
+// pas le bonus. Une étape sans méthode (pari, désaccord) ne se prête à aucune aide.
+export const offrable = (p, e) => indices[e.id].length >= METHODE && recus(p, e) < METHODE;
+export function offrir(p, e) {
+  (p.appels ??= {})[e.id] = METHODE;
+  (p.offertes ??= {})[e.id] = true;
+}

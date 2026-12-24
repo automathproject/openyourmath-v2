@@ -11,6 +11,7 @@ import debats from "./debats.js";
 import { fiches } from "./fiches.js";
 import { appeler, radio } from "./indices.js";
 import { rejouer } from "./nuit.js";
+import { regles } from "./defi.js";
 import { accessible, bonusActif, bonusEnJeu, chronometrer, crediter, ouvrir, partir, regleBonus, suivi, tableau } from "./classe.js";
 
 // Barème validé (D18) : tous les points au premier essai, la moitié au
@@ -46,8 +47,9 @@ const ouverte = (s, p, id) => {
   const e = courante(p, m);
   return e?.id === id ? e : undefined;
 };
+// Une étape finie est toujours enregistrée : inutile de recalculer un tirage.
 const gains = (p, etapes) =>
-  etapes.map((e) => etat(p, e).fin).filter(Boolean);
+  etapes.map((e) => p.etapes[e.id]?.fin).filter(Boolean);
 // Sans plancher : la perte d’un pari compte même si la partie commence par lui.
 const total = (gains) => totalScore(gains, 0, -Infinity);
 const points = (_, p) =>
@@ -58,7 +60,7 @@ const summary = (s, p) => ({
   score: points(s, p),
   done: gains(p, toutes).length,
   errors: toutes.reduce(
-    (n, e) => n + etat(p, e).essais.filter((x) => !x.juste).length,
+    (n, e) => n + (p.etapes[e.id]?.essais.filter((x) => !x.juste).length ?? 0),
     0,
   ),
   time: 0,
@@ -185,6 +187,8 @@ export const scenario = {
   setup(s) {
     s.timing = "none";
     if (s.solo) return;
+    // Un défi attend le signal de départ, puis ouvre toutes les missions choisies.
+    if (s.challenge) return void (s.ouvertes = [...s.challenge.content]);
     // Une classe joue au fil du cours : pas de départ commun, on rejoint quand
     // on veut. Aucune mission n’est ouverte tant que l’enseignant ne le décide.
     s.status = "live";
@@ -197,6 +201,7 @@ export const scenario = {
   points,
   complete: (_, p) => toutes.every((e) => etat(p, e).fin),
   onAction: ouvrir,
+  challenge: regles({ accessible, courante, summary }),
   draftFields(s, p, i) {
     if (ouverte(s, p, i)) return ["x"];
   },

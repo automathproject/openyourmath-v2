@@ -1,0 +1,135 @@
+import assert from "node:assert/strict";
+import missions from "../engine/missions/index.js";
+import { parcours } from "./navigateur.js";
+
+await parcours("Défi · création, lien, équipes, départ, réactions, indication offerte, rechargement, projection, exclusion et fin vérifiés sur ordinateur et mobile.", async ({ page, mobile, controle, jusqua }) => {
+  const barrage = missions.find((m) => m.id === "barrage"), [premiere] = barrage.etapes;
+  const defi = (p) => p.locator("dialog.defi");
+  const clic = (p, a) => p.locator(`dialog.defi [data-defi="${a}"]`).first().click();
+  const sansDebord = async (p, nom) => {
+    assert(await defi(p).evaluate((d) => d.scrollWidth <= d.clientWidth), nom + " · la fenêtre déborde");
+    await controle(p, nom);
+  };
+
+  // Zoé crée le défi et y joue.
+  const zoe = await page({ width: 1280, height: 860 });
+  const adresse = zoe.url();
+  await zoe.click("#creer-defi");
+  await zoe.fill(".defi [name=title]", "Finale <i>ALEA");
+  await zoe.selectOption(".defi [name=teams]", "2");
+  await clic(zoe, "none");
+  await zoe.check(".defi [name=content][value=barrage]");
+  await zoe.fill(".defi [name=link]", "Promo Été");
+  await zoe.fill(".defi [name=name]", "Zoé");
+  await sansDebord(zoe, "defi-0-creation");
+  await zoe.click(".defi [type=submit]");
+  await zoe.getByText("En attente du départ").waitFor();
+  assert.match(await zoe.locator(".defi-lien").innerText(), /#rejoindre=promo-ete$/);
+  await clic(zoe, "qr");
+  await zoe.waitForFunction(() => document.querySelector(".defi canvas:not([hidden])")?.width >= 200);
+  await zoe.waitForTimeout(3300);
+  assert.equal(await zoe.locator(".defi canvas:not([hidden])").count(), 1, "Le QR code survit au sondage");
+  await sansDebord(zoe, "defi-1-attente");
+
+  // Lou arrive par le lien, sur téléphone ; Sam tape le nom du lien.
+  const lou = await mobile();
+  await lou.goto(adresse + "#rejoindre=promo-ete");
+  await lou.getByText("visibles de tous les participants").waitFor();
+  await lou.fill("dialog.defi [name=name]", "Lou");
+  await lou.selectOption(".defi [name=team]", "Bravo");
+  await sansDebord(lou, "defi-2-invitation");
+  await lou.click(".defi [type=submit]");
+  await lou.getByText("L’organisateur donnera le départ.").waitFor();
+  const sam = await page({ width: 1024, height: 800 });
+  await sam.fill("#rejoindre [name=code]", "PROMO ete");
+  await sam.fill("#rejoindre [name=name]", "Sam");
+  await sam.click("#rejoindre button");
+  assert.equal(await sam.locator(".defi [name=name]").inputValue(), "Sam");
+  await sam.click(".defi [type=submit]");
+  await sam.getByText("L’organisateur donnera le départ.").waitFor();
+  await sansDebord(lou, "defi-3-attente-mobile");
+
+  await zoe.locator(".defi tbody tr").nth(2).waitFor();
+  await clic(zoe, "launch");
+  for (const p of [zoe, lou, sam]) {
+    await p.locator("[data-mission]").waitFor();
+    assert.equal(await p.locator("[data-mission]").count(), 1);
+    assert.match(await p.locator(".defi-barre").innerText(), /^(30:00|29:\d\d)/);
+  }
+  await controle(zoe, "defi-4-salle");
+  await controle(lou, "defi-5-salle-mobile");
+
+  // Zoé réussit la première étape, puis offre la méthode à Lou, qui y est encore.
+  await lou.click("[data-mission=barrage]");
+  await zoe.click("[data-mission=barrage]");
+  await jusqua(zoe, zoe.locator("#reponse"));
+  await controle(zoe, "defi-6-dossier");
+  if (premiere.attendu !== undefined) await zoe.fill("#reponse [name=x]", String(premiere.attendu));
+  else {
+    const attendu = premiere.propositions[0].texte;
+    const rang = await zoe.locator(".option").evaluateAll((l, t) => l.findIndex((o) => t.includes(o.querySelector("annotation")?.textContent ?? o.textContent.trim())), attendu);
+    await zoe.locator(".option input").nth(rang).check();
+  }
+  await zoe.click("#reponse .primary");
+  await zoe.locator("#reperes .pas.ok").waitFor();
+  await zoe.click(".defi-barre");
+  await zoe.locator(".defi tbody button", { hasText: "Lou" }).click();
+  await clic(zoe, "offer:0");
+  await zoe.getByText("Il vous en reste 2 à offrir").waitFor();
+  await sansDebord(zoe, "defi-7-joueur");
+  await zoe.locator('.defi [data-defi^="react:courage:"]').click();
+  await lou.locator(".defi-avis", { hasText: /Zoé vous/ }).waitFor();
+  await lou.locator(".defi-barre i", { hasText: "1 indication" }).waitFor();
+  await controle(lou, "defi-8-dossier-mobile");
+  await lou.click(".defi-barre");
+  await lou.getByText("Zoé vous offre une indication.").first().waitFor();
+  assert.match(await lou.locator(".defi .defi-temps").innerText(), /^29:\d\d$/);
+  await sansDebord(lou, "defi-9-cadeau-mobile");
+  await lou.locator('.defi [data-defi^="openGift:"]').click();
+  await lou.locator(".defi-cadeau").waitFor({ state: "detached" });
+  await clic(lou, "close");
+  await lou.locator("#radio blockquote, #radio .replique").nth(1).waitFor({ state: "attached" });
+
+  // Un rechargement ne perd pas la partie, même sans mémorisation.
+  await lou.reload();
+  await lou.locator(".defi-barre").waitFor();
+  assert.match(await lou.locator("#reperes .kicker").innerText(), /Lou/i);
+
+  await clic(zoe, "main");
+  await zoe.locator('.defi [data-defi^="person:"]', { hasText: "Sam" }).click();
+  // Le serveur refuse le prochain sondage de Sam : cette erreur est attendue.
+  for (const evenement of ["console", "response"]) sam.removeAllListeners(evenement);
+  await clic(zoe, "askExclude");
+  await clic(zoe, "exclude");
+  await sam.locator("#creer-defi").waitFor();
+  await zoe.locator(".defi tbody tr").nth(2).waitFor({ state: "detached" });
+  await sansDebord(zoe, "defi-10-classement");
+  await clic(zoe, "askFinish");
+  await clic(zoe, "finish");
+  for (const p of [zoe, lou]) await p.locator(".defi-gagnant", { hasText: "Zoé" }).waitFor();
+  assert(await lou.locator(".defi-defile").evaluate((d) => d.scrollWidth <= d.clientWidth + 1), "Classement coupé sur téléphone");
+  await sansDebord(lou, "defi-11-fin-mobile");
+  await sansDebord(zoe, "defi-12-fin");
+
+  // Un organisateur qui ne joue pas projette le classement, sans fenêtre.
+  const prof = await page({ width: 1024, height: 800 });
+  await prof.click("#creer-defi");
+  await prof.uncheck(".defi [name=plays]");
+  await prof.fill(".defi [name=name]", "Prof");
+  await prof.click(".defi [type=submit]");
+  await prof.locator("#game.defi-page").waitFor();
+  assert.equal(await defi(prof).count(), 0);
+  const code = await prof.locator(".defi-code").innerText();
+  const max = await page({ width: 1024, height: 800 });
+  await max.fill("#rejoindre [name=code]", code.toLowerCase());
+  await max.fill("#rejoindre [name=name]", "Max");
+  await max.click("#rejoindre button");
+  await max.click(".defi [type=submit]");
+  await prof.locator("#game tbody tr", { hasText: "Max" }).waitFor();
+  await prof.locator('#game [data-defi="launch"]').click();
+  await prof.locator("#game .defi-temps", { hasText: ":" }).waitFor();
+  await controle(prof, "defi-13-projection");
+  await prof.click("#home");
+  await prof.locator("#creer-defi").waitFor();
+  assert.equal(await prof.locator("#game.defi-page").count(), 0);
+});
