@@ -1,6 +1,6 @@
 # Indices pour les joueurs
 
-Textes rédigés par l’IA, à relire par le concepteur en jouant. Le jeu les lit dans `engine/indices.js` ; un test vérifie que les deux fichiers disent la même chose.
+Textes rédigés par l’IA, validés par le concepteur le 24 décembre 2026 (D61). Le jeu les lit dans `engine/indices.js` ; un test vérifie que les deux fichiers disent la même chose.
 
 ## Accès dans le jeu : l’appel radio
 
