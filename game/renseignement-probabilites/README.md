@@ -22,6 +22,8 @@ Pour une partie minutée à plusieurs, avec un classement visible de tous, voir 
 | [public/ecran.js](public/ecran.js) | Écran unique, sans défilement : repères en haut, volet à gauche, une page à la fois, ajustement automatique. Contrôlé par `tests/browser-ecran.js` |
 | [tools/modeles](tools/modeles/README.md) | Modèles 3D produits par script Blender vers `public/modeles/convoi.glb` ; placés par `public/scene/modeles.js` |
 | [public/essais.js](public/essais.js) | « Essayer sur place » : trois expériences libres (barrage, faisceau, cible), communes à la 2D et à la 3D |
+| [engine/defi.js](engine/defi.js), [public/defi.js](public/defi.js), [public/course.js](public/course.js) | Le convoi en défi : missions choisies, indications à offrir, et la course de camions des joueurs |
+| [engine/personnage.js](engine/personnage.js), [public/personnage.js](public/personnage.js), [public/composer.js](public/composer.js) | Le personnage du joueur : tirage et contrôle, dessins en calques, boîte de choix. Sans effet sur la partie |
 | [public/vue3d.js](public/vue3d.js), [public/scene/](public/scene/vallee.js) | Vue 3D facultative : vallée, onze lieux, convoi. Elle ne reçoit que l’état public des missions |
 | [public/scene/reactions.js](public/scene/reactions.js), [public/terrain.js](public/terrain.js) | Ce que montre chaque lieu au bilan de sa mission, et le texte qui l’accompagne |
 | [public/scene/nuits.js](public/scene/nuits.js), [public/nuits.js](public/nuits.js) | Les mille nuits rejouées dans la vallée, et le volet qui les compte |

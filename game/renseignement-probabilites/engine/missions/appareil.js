@@ -163,6 +163,8 @@ export default {
         return { pics, releve: Array.from({ length: PLACES }, () => Math.round(10 * (cible.distance + bruit(r, pics))) / 10) };
       },
       mesures: cible,
+      // Dans un défi, le même appareil pour tous.
+      commun: "Dans ce défi, tous les joueurs reçoivent le même appareil.",
       contexte: "Il existe deux sortes d’appareils, en nombre égal, tous d’écart type $2$ m. Les uns se trompent un peu à chaque mesure. Les autres sont presque toujours très précis, mais font de rares erreurs énormes. Avant de choisir, vous pouvez essayer le vôtre sur une cible placée à $100$ m exactement, pour deviner sa sorte. Chaque mesure d’essai coûte $1$ point.",
       question: "Quel nombre de mesures choisissez-vous pour cet appareil ?",
       options: [

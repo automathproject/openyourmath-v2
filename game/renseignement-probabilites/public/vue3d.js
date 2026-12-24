@@ -94,8 +94,10 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
     pilote.essayer(libre());
     legender();
   }
+  // Une mission hors du défi ne retient pas le convoi.
+  const passee = (m) => !!m.bilan || m.hors;
   const vierge = () => missions.every((m) => !m.bilan && !m.finies.length);
-  const libelle = (m) => `${m.numero}. ${m.titre}${m.bilan ? " · terminée" : m.ferme ? " · pas encore ouverte" : ""}`;
+  const libelle = (m) => `${m.numero}. ${m.titre}${m.bilan ? " · terminée" : m.hors ? " · hors du défi" : m.ferme ? " · pas encore ouverte" : ""}`;
   const parId = (id) => missions.find((m) => "m" + m.numero === id);
   // Lire un point de l’image oblige la carte graphique à finir son travail.
   function mesurer() {
@@ -112,10 +114,10 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
     pilote?.alleger?.();
   }
   // Le poste se montre de près avec le récit de la nuit, une fois le convoi arrivé.
-  const viser = () => pilote.viser(lieu, lieu === undefined && finale && !nuits && missions.every((m) => m.bilan));
+  const viser = () => pilote.viser(lieu, lieu === undefined && finale && !nuits && missions.every(passee));
   function actualiser() {
     if (!pilote?.placer) return;
-    const premiere = missions.findIndex((m) => !m.bilan);
+    const premiere = missions.findIndex((m) => !passee(m));
     const conseil = missions.find((m) => !m.bilan && !m.ferme);
     pilote.placer(
       missions.map((m) => m.bilan ? "n" + m.bilan.niveau : m === conseil ? "ici" : m.ferme ? "fermee" : "ouverte"),
@@ -210,14 +212,15 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
       finale = id === "nuit" || id === "decisions";
       if (finale !== avant && pilote?.placer) viser();
     },
-    nouvelle() {
-      ouverture = true;
+    // oui : la prochaine scène s’ouvrira sur le départ du convoi.
+    nouvelle(oui = true) {
+      ouverture = oui;
     },
     // Le départ ou l’arrivée, rejoués depuis n’importe quelle page de la salle.
     revoir() {
-      if (lieu === undefined && !missions[0].bilan) return void pilote?.partir?.();
+      if (lieu === undefined && !missions.find((m) => !m.hors).bilan) return void pilote?.partir?.();
       finale = true;
-      if (lieu === undefined && missions.every((m) => m.bilan)) pilote?.viser?.(undefined, true, true);
+      if (lieu === undefined && missions.every(passee)) pilote?.viser?.(undefined, true, true);
     },
     // r : { id, bilan } quand le bilan est à l’écran, rien sinon.
     reagir(r) {

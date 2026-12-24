@@ -6,7 +6,7 @@ Ce scénario combine les trois fils retenus par le concepteur : une opération c
 
 ## L’histoire en une page
 
-Un convoi de ravitaillement doit rejoindre un poste isolé. Le joueur est officier de quart en salle de veille : les dossiers sont sur son bureau, dans un ordre conseillé, et chacun appelle une décision. Dans le même temps, les relevés du réseau se contredisent. Le sergent est sûr qu’un appareil a été saboté.
+Un convoi de ravitaillement doit rejoindre un poste isolé. Le joueur est de quart en salle de veille : les dossiers sont sur son bureau, dans un ordre conseillé, et chacun appelle une décision. Dans le même temps, les relevés du réseau se contredisent. Le sergent est sûr qu’un appareil a été saboté.
 
 La vérité apparaît à la mission 8 : **aucun appareil ne ment**. On a calculé une moyenne là où l’espérance est infinie. L’outil était bon, l’hypothèse était fausse. C’est l’idée du jeu : avant d’appliquer un théorème, vérifier ce qu’il demande.
 

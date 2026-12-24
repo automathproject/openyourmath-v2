@@ -55,9 +55,9 @@ export function ecran({ reperes, pages, retour, change = (_) => {} }) {
   }
   // nav : { aller | volet, nom, court, etat, inactif, seul }. seul : inutile sur grand
   // écran, où le volet reste visible.
-  function presenter({ surtitre, titre, id, score, nav, sortie }) {
+  function presenter({ surtitre, titre, id, score, nav, sortie, avatar = "" }) {
     corps.classList.add("jeu");
-    reperes.innerHTML = `${sortie ? `<button type="button" class="plain retour-salle" aria-label="Salle de veille">←<span> Salle de veille</span></button>` : ""}
+    reperes.innerHTML = `${sortie ? `<button type="button" class="plain retour-salle" aria-label="Salle de veille">←<span> Salle de veille</span></button>` : avatar}
 <div class="lieu"><p class="kicker">${surtitre}</p><h1 id="${id}" tabindex="-1">${esc(titre)}</h1></div>
 <nav aria-label="Progression">${nav.map((n) => `<button type="button" class="${[n.etat, n.seul && "seul", n.volet && "volet"].filter(Boolean).join(" ")}" ${n.inactif ? "disabled" : n.volet ? `data-volet="${n.volet}"` : `data-aller="${n.aller}"`} ${n.dit ? `aria-label="${esc(n.dit)}"` : ""}>${esc(n.nom)}</button>`).join("")}</nav>
 <p class="score">${score}</p>`;

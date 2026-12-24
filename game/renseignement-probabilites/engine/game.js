@@ -12,6 +12,7 @@ import { fiches } from "./fiches.js";
 import { appeler, radio } from "./indices.js";
 import { rejouer } from "./nuit.js";
 import { regles } from "./defi.js";
+import { choisir, personnage } from "./personnage.js";
 import { accessible, bonusActif, bonusEnJeu, chronometrer, crediter, ouvrir, partir, regleBonus, suivi, tableau } from "./classe.js";
 
 // Barème validé (D18) : tous les points au premier essai, la moitié au
@@ -25,12 +26,17 @@ const gain = (etape, n) => (n === 1 ? etape.points : etape.points / 2);
 const somme = (etapes) => etapes.reduce((s, e) => s + e.points, 0);
 const toutes = [...missions.flatMap((m) => m.etapes), ...debats];
 
+// Les missions en jeu : toutes, sauf dans un défi, où son organisateur choisit.
+const enJeu = (s) => missions.filter((m) => s.challenge?.content.includes(m.id) ?? true);
+// Un tirage commun vaut pour tous les joueurs d’un défi : la chance ne départage personne.
+const commun = (p, e) => !!e.commun && !!p.tirage;
+
 // Une étape jamais tentée n’est pas enregistrée : son tirage se déduit de la
 // graine du joueur. Une partie ancienne accueille ainsi les missions ajoutées.
 const etat = (p, e) =>
   p.etapes[e.id] ?? {
     data: {
-      ...e.tirer(random(p.graine + "/" + e.id)),
+      ...e.tirer(random((commun(p, e) ? p.tirage : p.graine) + "/" + e.id)),
       ...(e.mesures && { prises: p.mesures?.[e.id] ?? 0 }),
     },
     essais: [],
@@ -57,6 +63,7 @@ const points = (_, p) =>
 const summary = (s, p) => ({
   id: p.id,
   name: p.name,
+  avatar: personnage(p),
   score: points(s, p),
   done: gains(p, toutes).length,
   errors: toutes.reduce(
@@ -84,13 +91,14 @@ function etapeFinie(e, { data, essais, fin }) {
 }
 // Le joueur ne reçoit de l’étape en cours que l’énoncé, ses propositions et le
 // commentaire de son dernier essai. Rien des étapes suivantes.
-function etapeOuverte(mission, e, { data, essais: faits }, appels) {
+function etapeOuverte(mission, e, { data, essais: faits }, appels, partage) {
   const dernier = faits.at(-1);
   return {
     id: e.id,
     rang: mission.etapes.indexOf(e) + 1,
     contexte: texte(e.contexte, data),
     question: e.question,
+    ...(partage && { partage }),
     ...e.publier(data),
     replique: mission.repliques[e.id],
     radio: appels,
@@ -126,7 +134,7 @@ function dossier(s, p, m) {
   const ferme = !accessible(s, m);
   // D’une mission pas encore ouverte, l’élève ne connaît que le titre.
   if (ferme && !commencee(p, m))
-    return { id: m.id, numero: m.numero, titre: m.titre, apres: [], total: m.etapes.length, finies: [], ferme };
+    return { id: m.id, numero: m.numero, titre: m.titre, apres: [], total: m.etapes.length, finies: [], ferme, hors: !enJeu(s).includes(m) || undefined };
   const e = courante(p, m);
   const score = total(gains(p, m.etapes));
   // Le bilan juge les réponses, pas le prix des mesures d’essai.
@@ -153,7 +161,7 @@ function dossier(s, p, m) {
       .filter((x) => etat(p, x).fin)
       .map((x) => etapeFinie(x, etat(p, x))),
     ...(e
-      ? !ferme && { courante: etapeOuverte(m, e, etat(p, e), radio(p, e, { parle: m.repliques[e.id]?.qui, bonusEnJeu: bonusEnJeu(s, p, m) })) }
+      ? !ferme && { courante: etapeOuverte(m, e, etat(p, e), radio(p, e, { parle: m.repliques[e.id]?.qui, bonusEnJeu: bonusEnJeu(s, p, m) }), commun(p, e) && e.commun) }
       : {
           bilan: {
             texte: m.bilans[niveau].texte,
@@ -183,12 +191,16 @@ export const scenario = {
     schemaVersion: 1,
     scenarioVersion: 1,
   },
-  soloName: "Officier de quart",
+  soloName: "De quart",
   setup(s) {
     s.timing = "none";
     if (s.solo) return;
     // Un défi attend le signal de départ, puis ouvre toutes les missions choisies.
-    if (s.challenge) return void (s.ouvertes = [...s.challenge.content]);
+    if (s.challenge) {
+      s.ouvertes = [...s.challenge.content];
+      s.tirage = crypto.randomUUID();
+      return;
+    }
     // Une classe joue au fil du cours : pas de départ commun, on rejoint quand
     // on veut. Aucune mission n’est ouverte tant que l’enseignant ne le décide.
     s.status = "live";
@@ -197,10 +209,12 @@ export const scenario = {
   initialize(s, p) {
     p.graine = [s.code, p.id, crypto.randomUUID()].join("/");
     p.etapes = {};
+    if (s.tirage) p.tirage = s.tirage;
   },
   points,
   complete: (_, p) => toutes.every((e) => etat(p, e).fin),
   onAction: ouvrir,
+  setAvatar: (_, p, q) => choisir(p, q.avatar),
   challenge: regles({ accessible, courante, summary }),
   draftFields(s, p, i) {
     if (ouverte(s, p, i)) return ["x"];
@@ -254,9 +268,9 @@ export const scenario = {
       return { ...base, board, players: board, log: s.log, bonusActif: bonusActif(s), missions: tableau(s) };
     }
     const me = summary(s, who);
-    const visibles = missions.filter((m) => accessible(s, m) || commencee(who, m));
+    const visibles = s.challenge ? enJeu(s) : missions.filter((m) => accessible(s, m) || commencee(who, m));
     // En classe, la nuit se joue à la clôture, avec les seules décisions prises.
-    const fini = missions.every((m) => !courante(who, m)) ||
+    const fini = enJeu(s).every((m) => !courante(who, m)) ||
       (s.status === "closed" && visibles.length > 0);
     return {
       ...base,

@@ -30,7 +30,7 @@ Le jeu est alors visible de tout le réseau, sans chiffrement. Demander un **pse
 
 ## Pendant
 
-Dire seulement : « Vous êtes officier de quart. Jouez la mission 2, papier autorisé. Si vous bloquez, dites-le à voix haute. » Ne pas expliquer l’écran : ce qu’il faut expliquer est ce qu’il faut corriger.
+Dire seulement : « Vous êtes de quart en salle de veille. Jouez la mission 2, papier autorisé. Si vous bloquez, dites-le à voix haute. » Ne pas expliquer l’écran : ce qu’il faut expliquer est ce qu’il faut corriger.
 
 Regarder sans aider, et noter :
 

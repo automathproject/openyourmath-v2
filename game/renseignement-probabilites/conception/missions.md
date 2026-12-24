@@ -324,7 +324,7 @@ Distracteurs : variance $\sigma^2/n$ ; variance qui tend vers l’infini ; Dirac
 **Question 2, intervalle de confiance.** Avec $\sigma = 2$ et un écart de 0,5, la condition $\dfrac{2\sigma}{\sqrt n} < 0{,}5$ donne 64 mesures.
 Distracteur : oublier le facteur deux, ce qui donne 16 mesures.
 
-**Deux capteurs, une chance sur deux chacun.** Tous deux ont un bruit centré d’écart type 2 m, annoncé au joueur.
+**Deux capteurs, une chance sur deux chacun.** Tous deux ont un bruit centré d’écart type 2 m, annoncé au joueur. Dans un défi, tous les joueurs reçoivent le même capteur (D67) : la chance ne les départage pas.
 
 | Capteur | Loi du bruit | Risque réel d’un écart supérieur à 0,5 m avec 64 mesures |
 |---|---|---:|

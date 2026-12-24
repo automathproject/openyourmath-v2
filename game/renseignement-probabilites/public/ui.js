@@ -18,6 +18,9 @@ import { carte, nuit } from "./route.js";
 import { ecranEnseignant } from "./classe.js";
 import { challenges, linked, unlink } from "./kit/platform/challenge.js";
 import { MISSIONS, MOTS } from "./defi.js";
+import { creerCourse } from "./course.js";
+import { composer } from "./composer.js";
+import { camion, grade, indicatif, tete, valide } from "./personnage.js";
 import { vue3d } from "./vue3d.js";
 import { essais } from "./essais.js";
 import { ecran } from "./ecran.js";
@@ -67,6 +70,33 @@ const defi = challenges({
 });
 $("footer").prepend(defi.bar);
 const organise = () => data?.challenge?.me.spectator;
+// Les autres joueurs du défi, en camions : dans la salle de veille ou au-dessus du classement.
+const course = creerCourse();
+const enJeu = () => data.missions.filter((m) => !m.hors);
+// Le personnage du joueur, sans effet sur la partie. L’appareil se souvient du dernier
+// choix et le propose à la partie suivante.
+const PERSONNAGE = "oym.proba.personnage";
+const composerPersonnage = composer({
+  boite: $("#composer"),
+  async garder(code) {
+    const vue = await call({ ...auth, action: "avatar", avatar: code });
+    localStorage.setItem(PERSONNAGE, code);
+    data = vue;
+    sync.update(vue);
+    salle(true);
+    $("#reperes [data-perso]").focus({ preventScroll: true });
+  },
+});
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest?.("[data-perso]") && data?.me) composerPersonnage(data.me.avatar, data.solo ? "" : data.me.name);
+});
+async function retrouver(vue) {
+  const garde = localStorage.getItem(PERSONNAGE);
+  if (!vue.token || vue.teacher || vue.challenge?.me.spectator || vue.status === "closed" || !valide(garde) || garde === vue.me.avatar) return vue;
+  // Une apparence : la partie s’ouvre même si cet envoi échoue.
+  return { ...(await call({ code: vue.code, token: vue.token, action: "avatar", avatar: garde }).catch(() => vue)), token: vue.token };
+}
+const fiche = ({ avatar, name }) => `<div class="fiche-perso"><p><b>${data.solo ? `${grade(avatar).nom} ${indicatif(avatar).nom}` : `${grade(avatar).abrege} ${esc(name)}`}</b><small>${data.solo ? "" : `${indicatif(avatar).nom}, `}${indicatif(avatar).metier}</small></p>${camion(avatar)}<button type="button" data-perso>Changer</button></div>`;
 
 // Deux présentations du même jeu : la vallée en relief ou la carte dessinée.
 // Le choix est propre à l’appareil. Les questions restent identiques.
@@ -187,6 +217,8 @@ function decor() {
   bouton();
   boutonSon();
   surPlace.afficher(dossier && data && !data.teacher ? mission() : undefined, relief);
+  // Dans la salle d’attente d’un défi, le convoi attend le signal.
+  if (data?.status === "waiting" && !scene.prete()) scene.nouvelle(false);
   if (relief && data && !data.teacher) scene.afficher(data.missions, dossier && mission().numero);
   else scene.fermer();
 }
@@ -203,6 +235,7 @@ function accueil() {
   if (auth?.temporary) book.remove(auth);
   auth = data = sync = cache = dossier = undefined;
   nuitVue = nuitVive = false;
+  course.element.remove();
   oublier();
   son.quitter();
   defi.update();
@@ -217,7 +250,7 @@ function accueil() {
   const classes = book.credentials().filter((a) => a.teacher);
   $("#game").innerHTML = `<section class="carte">
 <h1>Le convoi part cette nuit</h1>
-<p>Vous êtes officier de quart en salle de veille. Chaque dossier demande une décision. Prévoyez de quoi écrire. Les réponses numériques acceptent un calcul, comme 3×(2+5).</p>
+<p>Vous êtes de quart en salle de veille. Chaque dossier demande une décision. Prévoyez de quoi écrire. Les réponses numériques acceptent un calcul, comme 3×(2+5).</p>
 <p><button type="button" class="primary" id="solo">Prendre le quart</button></p>
 <label class="check"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label></section>
 <form class="carte" id="rejoindre"><h2>Rejoindre une classe ou un défi</h2><div class="champs"><label>Code ou nom du lien<input name="code" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label><button>Rejoindre</button></div><label class="check"><input id="garder-classe" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><p class="conseil">En classe, votre enseignant voit ce pseudonyme, vos réponses et le temps passé. Les autres élèves ne les voient pas. Dans un défi, le classement est visible de tous.</p></form>
@@ -266,7 +299,7 @@ ${parties.length ? `<section class="carte"><h2>Mes parties</h2><ul class="partie
 const entrer = (q, garder = "#remember") =>
   commande(() => entree(q, !!q.token || $(garder).checked));
 async function entree(q, garde) {
-    const vue = await call(q);
+    const vue = await retrouver(await call(q));
     unlink();
     notify("");
     auth = {
@@ -307,6 +340,8 @@ function organiser() {
   scene.fermer();
   document.body.classList.add("prof");
   $("#infos").hidden = $("#relief").hidden = $("#son").hidden = true;
+  $("#game").before(course.element);
+  course.suivre(data);
   defi.mount($("#game"));
 }
 
@@ -346,9 +381,14 @@ function rafraichir(vue) {
   sync.update(vue);
   book.remember(auth, vue);
   defi.update();
+  course.suivre(vue);
   if (!change || organise()) return;
+  // Le signal de l’organisateur fait sortir les camions du dépôt.
+  const signal = relief && avant.status === "waiting" && vue.status === "live";
+  if (signal && !scene.prete()) scene.nouvelle();
   if (!dossier) {
     salle(true);
+    if (signal) scene.revoir();
     if (vue.status === "closed") notify(vue.challenge ? "Le défi est terminé." : "La séance est terminée.");
     return;
   }
@@ -423,7 +463,7 @@ function salle(garder = false) {
     if (m === conseil) return "Conseillée maintenant";
     return manque(m).length ? `De préférence après ${liste(manque(m))}` : "À ouvrir";
   };
-  const fini = data.missions.every((m) => m.bilan);
+  const fini = enJeu().every((m) => m.bilan);
   const nuitee = epilogue?.nuit && nuit(epilogue.nuit);
   $("#infos").hidden = false;
   $("#infos").onclick = (ev) => {
@@ -431,7 +471,11 @@ function salle(garder = false) {
     const { nuits } = ev.target.dataset;
     if (nuits) mille(nuits === "poste" ? undefined : nuits);
   };
-  $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(data.missions, relief)}${epilogue ? "" : parler(ACCUEIL)}</div>`;
+  $("#infos").innerHTML = `${relief && nuitee ? voletNuits(epilogue.nuit.total) : ""}<div id="route">${carte(enJeu(), relief)}${epilogue ? "" : fiche(me)}${epilogue || data.challenge ? "" : parler(ACCUEIL)}</div>`;
+  if (data.challenge) {
+    $("#route").append(course.element);
+    course.suivre(data);
+  }
   $("#game").innerHTML = `<section class="carte page" data-page="dossiers" aria-label="Dossiers">
 ${data.status === "closed" ? `<p>${data.challenge ? "Le défi est terminé" : "La séance est terminée"}. Vous pouvez relire vos dossiers.</p>` : data.status === "waiting" ? "<p>Le défi n’a pas commencé. Les dossiers s’ouvriront au départ.</p>" : !missions.length ? "<p>Aucun dossier n’est encore ouvert. Cette page se met à jour dès que votre enseignant en ouvre un.</p>" : ""}
 <ul class="dossiers">${missions.map((m) => `<li><button type="button" class="${m === conseil ? "primary" : ""}" data-mission="${m.id}"><b class="numero n${m.bilan?.niveau ?? ""}">${m.numero}</b><span class="nom">${esc(m.titre)}</span><small>${etat(m)}</small><span class="points">${pts(m.score)} / ${m.maximum}</span>${progression(m)}</button></li>`).join("")}</ul>
@@ -439,8 +483,9 @@ ${attente.length && missions.length && data.status !== "closed" ? `<p class="con
 ${finies.length ? `<section class="carte page" data-page="carnet"></section>` : ""}
 ${epilogue ? `<section class="carte page" data-page="nuit"><h2>${fini ? "Le convoi est arrivé" : "La nuit se termine"}</h2>${parler(epilogue)}${nuitee?.resultat ?? ""}${nuitee ? `<p class="commandes">${relief ? `<button type="button" class="primary" id="voir-nuits">Voir ces nuits dans la vallée</button>` : ""}<button type="button" class="${relief ? "" : "primary"}" data-aller-a="decisions">Voir vos décisions</button></p>` : ""}</section>${nuitee ? `<section class="carte page" data-page="decisions"><h2>Vos décisions</h2>${nuitee.decisions}</section>` : ""}` : ""}`;
   affichage.presenter({
-    surtitre: `${solo ? "" : `${data.challenge ? "Défi" : `Classe ${esc(data.code)}`} · ${esc(me.name)} · `}${finies.length} ${finies.length > 1 ? "missions finies" : "mission finie"} sur ${nombre}`,
+    surtitre: `${solo ? "" : `${data.challenge ? "Défi" : `Classe ${esc(data.code)}`} · ${grade(me.avatar).abrege} ${esc(me.name)} · `}${finies.length} ${finies.length > 1 ? "missions finies" : "mission finie"} sur ${nombre}`,
     titre: "Salle de veille",
+    avatar: `<button type="button" class="avatar" data-perso aria-label="Changer de personnage" title="Changer de personnage">${tete(me.avatar)}</button>`,
     id: "salle",
     score: `<b>${pts(me.score)}</b> / ${maximum} points`,
     nav: [
@@ -555,7 +600,7 @@ ${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" c
   };
   $("#game").innerHTML = `${finies.map((x, k) => finie(x, k, m)).join("")}
 ${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), parler(e.replique), "replique") : ""}
-${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math(e.question)}</h2>
+${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math(e.question)}</h2>${e.partage ? `<p class="conseil">${esc(e.partage)}</p>` : ""}
 ${e.mesures ? `<p class="etroit"><button type="button" data-essayer>Essayer l’appareil</button></p>` : ""}${formulaire(e)}</section>` : ""}
 ${m.ferme && !bilan ? `<section class="carte page" data-page="etape"><h2>Dossier fermé</h2><p>${data.status === "closed" ? (data.challenge ? "Le défi est terminé." : "La séance est terminée.") : "Votre enseignant peut le rouvrir."} Vos réponses sont conservées.</p></section>` : ""}
 ${bilan ? `<section class="carte page" id="etape" data-page="bilan"><h2 id="bilan">Mission accomplie · ${pts(score)} / ${maximum} points</h2>
@@ -567,7 +612,7 @@ ${d?.courante ? "<p>Avant de partir : l’équipe n’est pas d’accord sur un 
 ${d ? debat(d) : ""}`;
   const experience = surPlace.connait(m);
   affichage.presenter({
-    surtitre: `Mission ${m.numero} sur ${data.missions.length}`,
+    surtitre: `Mission ${m.numero}${data.challenge ? "" : ` sur ${data.missions.length}`}`,
     titre: m.titre,
     id: "titre",
     score: `<b>${pts(score)}</b> / ${maximum} points`,
