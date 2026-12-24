@@ -215,7 +215,7 @@ export const indices = {
     "Écrivez que $2$ écarts types de $M_n$ ne dépassent pas $0{,}5$, isolez $\\sqrt n$, puis élevez au carré.",
   ],
   "appareil-choix": [
-    "Comparez l’écart type des dix mesures aux $2$ m annoncés.",
+    "Avant de choisir, mesurez. Les erreurs que vous voyez ressemblent-elles aux $2$ m annoncés ?",
   ],
   "appareil-portee": [
     "« Garantir », c’est être vrai pour tous les appareils d’écart type $2$ m.",

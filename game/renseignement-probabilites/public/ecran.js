@@ -22,7 +22,7 @@ export function ecran({ reperes, pages, retour, change = (_) => {} }) {
   // réduites, puis répliques et contexte repliés, qu’un clic rouvre.
   function ajuster() {
     if (!corps.classList.contains("jeu")) return;
-    for (const p of document.querySelectorAll("#ecran [data-page]:not([hidden]),#infos,#essais,#radio")) {
+    for (const p of document.querySelectorAll("#ecran [data-page]:not([hidden]),#infos,#essais,#mesures,#radio")) {
       delete p.dataset.serre;
       const replis = p.querySelectorAll("details.repli");
       for (const d of replis) d.open = true;

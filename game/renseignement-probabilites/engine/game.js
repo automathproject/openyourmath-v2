@@ -28,7 +28,10 @@ const toutes = [...missions.flatMap((m) => m.etapes), ...debats];
 // graine du joueur. Une partie ancienne accueille ainsi les missions ajoutées.
 const etat = (p, e) =>
   p.etapes[e.id] ?? {
-    data: e.tirer(random(p.graine + "/" + e.id)),
+    data: {
+      ...e.tirer(random(p.graine + "/" + e.id)),
+      ...(e.mesures && { prises: p.mesures?.[e.id] ?? 0 }),
+    },
     essais: [],
   };
 const courante = (p, m) => m.etapes.find((e) => !etat(p, e).fin);
@@ -124,7 +127,9 @@ function dossier(s, p, m) {
     return { id: m.id, numero: m.numero, titre: m.titre, apres: [], total: m.etapes.length, finies: [], ferme };
   const e = courante(p, m);
   const score = total(gains(p, m.etapes));
-  const niveau = m.bilans.findIndex((b) => score >= b.seuil);
+  // Le bilan juge les réponses, pas le prix des mesures d’essai.
+  const essais = m.etapes.reduce((n, x) => n + (x.mesures?.cout(etat(p, x).data) ?? 0), 0);
+  const niveau = m.bilans.findIndex((b) => score + essais >= b.seuil);
   return {
     id: m.id,
     ferme: ferme || undefined,
@@ -202,9 +207,14 @@ export const scenario = {
       partir(p, m, now);
       return chronometrer(p, m, now);
     }
-    const e = ["answer", "appel"].includes(q.action) && ouverte(s, p, q.i);
+    const e = ["answer", "appel", "mesurer"].includes(q.action) && ouverte(s, p, q.i);
     must(e, "Cette étape est fermée.");
     if (q.action === "appel") return appeler(p, e, q.niveau);
+    if (q.action === "mesurer") {
+      must(e.mesures, "Rien à mesurer à cette étape.");
+      (p.mesures ??= {})[e.id] = e.mesures.prendre(etat(p, e).data, q.rang);
+      return;
+    }
     const etape = (p.etapes[e.id] ??= etat(p, e));
     // Un double envoi du même essai ne doit pas consommer le suivant.
     must(q.essai === etape.essais.length + 1, "Réponse déjà enregistrée.");

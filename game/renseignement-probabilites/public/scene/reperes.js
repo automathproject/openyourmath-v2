@@ -2,6 +2,7 @@
 // les lois du jeu : barrière libre quatre fois sur dix, balises exponentielles,
 // direction du faisceau uniforme. Ils illustrent l’énoncé et ne donnent aucune réponse.
 import * as T from "../kit/three.module.min.js";
+import { creerMesures } from "./mesures.js";
 import { CLASSES, classes, colonnesBarrage, etapeCumul, proportions, segment } from "../essais.js";
 
 // Échelles au sol, partagées avec la lecture des gestes : 1 km de route, 1 km de zone.
@@ -476,6 +477,7 @@ export function reperes(g, reduce) {
       for (const x of [-1.35, 1.35]) tache(axe, x, 0.02, 0, 1.3, 1.5, 0, 0.55);
       const r = mesh(geo(T.BoxGeometry, 2.2, 0.025, 0.025), glow(vert, 0.75), 0.2, y, 0, axe);
       rythme(() => 0.5, () => (r.position.y = y + (reduce ? 0 : 0.12 * (Math.random() + Math.random() - 1))));
+      return creerMesures(g, { axe, faisceau: r, x: 1.35, y: 2.75, reduce });
     },
     // 10. Les caisses, dont quelques-unes abîmées.
     (p) => {

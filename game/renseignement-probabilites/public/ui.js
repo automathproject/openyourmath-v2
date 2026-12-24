@@ -12,6 +12,7 @@ import { ACCUEIL } from "./parole.js";
 import * as son from "./son.js";
 import { afficherRadio, boutonRadio } from "./radio.js";
 import { lois, terrain } from "./terrain.js";
+import { afficherMesures } from "./mesures.js";
 import { bilans, essai, figures, lectures } from "./courbe.js";
 import { carte, nuit } from "./route.js";
 import { ecranEnseignant } from "./classe.js";
@@ -89,6 +90,7 @@ const scene = vue3d({
   detail: { lois: (id) => lois[id], change: commenter },
   nuitee: (e) => compterNuits(e),
   bruit: son.bruit,
+  essayer: (rang) => mesurer(rang),
   hote: $("#scene"),
   ouvrir: (id) => !dossier && ouvrirDossier(id),
   echec() {
@@ -132,6 +134,7 @@ function surLeTerrain(page) {
     $("#enonce").open = !oui;
     affichage.ajuster();
   }
+  scene.mesurer((affichage.ou().volet === "mesures" && dossier && enCours(mission())?.mesures) || undefined);
   scene.reagir(oui && affichage.ou().volet === "infos" ? { id: dossier, bilan: mission().bilan } : undefined);
   if (oui && vuDeFace !== undefined) commenter(vuDeFace);
 }
@@ -319,6 +322,19 @@ const appeler = (niveau) =>
     $("#radio h2").focus({ preventScroll: true });
     $("#radio").scrollTop = niveau === 2 ? $("#radio").scrollHeight : 0;
   });
+// Une mesure d’essai. rang : un double clic ne compte qu’une fois.
+const mesurer = (rang) =>
+  commande(async () => {
+    const { page, ouvert } = affichage.ou();
+    if ((await flush()) === false) return;
+    const vue = await call({ ...auth, action: "mesurer", i: enCours(mission()).id, rang });
+    data = vue;
+    sync.update(vue);
+    book.remember(auth, vue);
+    son.bruit("mesure");
+    afficher(mission(), { page, volet: "mesures", ouvert });
+    ($("[data-mesurer]:not(:disabled)") ?? $("#mesures h2")).focus({ preventScroll: true });
+  });
 function viser(selecteur) {
   const cible = $(selecteur);
   cible.tabIndex = -1;
@@ -410,6 +426,7 @@ const allerA = () => {
   for (const el of document.querySelectorAll("[data-aller-a]"))
     el.onclick = () => {
       affichage.montrer(el.dataset.allerA);
+      if (el.dataset.allerA === "etape" && enCours(mission())?.mesures) affichage.volet("mesures", false);
       viser("[data-page]:not([hidden]) h2");
     };
 };
@@ -448,7 +465,7 @@ function saisie(e, texte = math) {
   if (e.type === "choix")
     return `<fieldset><legend class="lecteur">Propositions</legend>${e.options.map((o, k) => {
       const essayee = e.retour?.x === k;
-      return `<label class="option ${essayee ? "essayee" : ""}"><input type="radio" name="x" value="${k}" required ${essayee ? "disabled" : ""}><span>${texte(o)}</span></label>`;
+      return `<label class="option ${essayee ? "essayee" : ""}"><input type="radio" name="x" value="${k}" required ${essayee ? "disabled" : ""}><span>${texte(o)}${e.notes ? `<small>${math(e.notes[k])}</small>` : ""}</span></label>`;
     }).join("")}</fieldset>`;
   const lecture = lectures[e.id];
   return `${lecture ? lecture.html() : ""}<div class="nombre"><label for="valeur">${lecture ? "Votre lecture, au curseur ou au clavier" : "Votre réponse, un nombre ou un calcul"}</label><span><input id="valeur" name="x" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required> ${esc(e.unite ?? "")}</span>${lecture ? "" : clavierCalcul()}</div>`;
@@ -456,7 +473,7 @@ function saisie(e, texte = math) {
 
 const formulaire = (e, texte) => `${e.retour ? `<div class="${e.retour.apercu ? "avec-figure" : ""}"><p id="retour" class="retour"><b>Pas encore.</b> ${math(e.retour.texte)}</p>${e.retour.apercu ? `<div class="figures">${essai(e.retour.apercu)}</div>` : ""}</div>` : ""}
 <form id="reponse">${saisie(e, texte)}<p class="pied"><button class="primary">Valider ma réponse</button>${boutonRadio(e.radio)}
-<small>${e.essais === 1 ? "Un seul essai, choix définitif" : `${e.essai === 1 ? "Deux essais" : "Dernier essai"} · ${e.enJeu} points en jeu`}</small></p></form>`;
+<small>${e.essais === 1 ? "Une seule réponse, choix définitif" : `${e.essai === 1 ? "Deux essais" : "Dernier essai"} · ${e.enJeu} points en jeu`}</small></p></form>`;
 // Trois avis plausibles sur une même situation : chaque avis est une proposition.
 function debat({ titre, avis, courante: e, finie: f }) {
   const parole = (nom) => {
@@ -484,7 +501,7 @@ ${m.courante && !finies.length ? `<p class="pied etroit"><button type="button" c
   $("#game").innerHTML = `${finies.map((x, k) => finie(x, k, m)).join("")}
 ${m.courante ? `<section class="carte page" id="etape" data-page="etape"><p class="kicker">Étape ${e.rang} sur ${total}</p>${e.replique && !e.retour ? replier(esc(e.replique.qui), parler(e.replique), "replique") : ""}
 ${e.contexte ? replier("Contexte", `<p>${math(e.contexte)}</p>`) : ""}<h2>${math(e.question)}</h2>
-${formulaire(e)}</section>` : ""}
+${e.mesures ? `<p class="etroit"><button type="button" data-essayer>Essayer l’appareil</button></p>` : ""}${formulaire(e)}</section>` : ""}
 ${m.ferme && !bilan ? `<section class="carte page" data-page="etape"><h2>Dossier fermé</h2><p>${data.status === "closed" ? "La séance est terminée." : "Votre enseignant peut le rouvrir."} Vos réponses sont conservées.</p></section>` : ""}
 ${bilan ? `<section class="carte page" id="etape" data-page="bilan"><h2 id="bilan">Mission accomplie · ${pts(score)} / ${maximum} points</h2>
 ${m.bonus ? `<p class="gold"><b>Bonus de rapidité : + ${m.bonus} points</b></p>` : ""}
@@ -501,8 +518,9 @@ ${d ? debat(d) : ""}`;
     score: `<b>${pts(score)}</b> / ${maximum} points`,
     sortie: true,
     nav: [
-      { volet: "infos", nom: relief && bilan ? "Terrain" : "Énoncé", seul: !experience },
+      { volet: "infos", nom: relief && bilan ? "Terrain" : "Énoncé", seul: !experience && !e?.mesures },
       ...(experience ? [{ volet: "essais", nom: "Essayer" }] : []),
+      ...(e?.mesures ? [{ volet: "mesures", nom: "Essayer" }] : []),
       ...Array.from({ length: total }, (_, k) => {
         const f = finies[k], ici = k === finies.length && m.courante;
         return { aller: f ? "fini-" + f.id : "etape", nom: String(k + 1), etat: "pas " + (f ? (f.points > 0 ? "ok" : "ko") : ici ? "ici" : ""), inactif: !f && !ici, dit: `Étape ${k + 1}, ${f ? "finie" : ici ? "en cours" : "à venir"}` };
@@ -514,6 +532,10 @@ ${d ? debat(d) : ""}`;
   const existe = page && $(`#game [data-page="${page}"]`);
   affichage.montrer(existe ? page : d?.courante ? "debat" : bilan ? "bilan" : "etape");
   afficherRadio($("#radio"), e, { appeler, fermer: () => { affichage.volet(voletAvant, false); viser(enCours(mission())?.retour ? "#retour" : "[data-page]:not([hidden]) h2"); } });
+  afficherMesures($("#mesures"), e?.mesures, { mesurer, fermer: () => { affichage.volet("mesures", false); viser("[data-page]:not([hidden]) h2"); } });
+  if ($("[data-essayer]")) $("[data-essayer]").onclick = () => affichage.volet("mesures");
+  if (volet === "infos" && !ouvert && e?.mesures && (page ?? "etape") === "etape") volet = "mesures";
+  if (volet === "mesures" && !e?.mesures) volet = "infos";
   affichage.volet((volet === "essais" && !experience) || (volet === "radio" && !e) ? "infos" : volet, ouvert);
   allerA();
   for (const el of document.querySelectorAll("[data-salle]"))

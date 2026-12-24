@@ -2,6 +2,7 @@
 // théorème central limite. Référence mathématique : exercice Rw8d.
 import { integer, random } from "../../../commun/engine/index.js";
 import { choix, nombre, pari } from "../etapes.js";
+import { ecartType, essais } from "../mesures.js";
 
 export const parametres = { sigma: 2, epsilon: 0.5, rarete: 1 / 500, fond: 0.5 };
 const { sigma, epsilon, rarete, fond } = parametres;
@@ -17,9 +18,22 @@ export const bruit = (r, pics) =>
   pics ? pic * ((r() < rarete ? 1 : 0) - rarete) + fond * normale(r) : sigma * normale(r);
 const fr = (x, d = 1) =>
   x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
-export function ecartType(v) {
-  const m = v.reduce((a, b) => a + b, 0) / v.length;
-  return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1));
+
+// Les essais (D64). La cible est à une distance connue : chaque mesure montre une erreur, et
+// coûte un point. Le gain moyen culmine vers trois mesures ; au-delà, elles coûtent plus
+// qu’elles n’apprennent.
+export const cible = essais({ distance: 100, prix: 1 });
+const PLACES = 10;
+// Ce que les essais du joueur permettaient de conclure.
+function lireEssais(data) {
+  // Partie commencée avant les essais payants.
+  if (!data.releve) return "";
+  const v = cible.lire(data), n = v.length;
+  if (!n) return "Vous avez choisi sans essayer l’appareil.";
+  const ecart = fr(ecartType(v, cible.distance)), prix = `, pour ${n * cible.prix} point${n > 1 ? "s" : ""}`;
+  return n === 1
+    ? `Votre seule mesure d’essai${prix}, se trompait de ${ecart} m : c’est peu pour reconnaître l’appareil.`
+    : `Vos ${n} mesures d’essai${prix}, avaient un écart type de ${ecart} m autour de la vraie distance, pour $2$ m annoncés.`;
 }
 
 // Erreur moyenne de séries de 64 mesures, pour les deux sortes d’appareil,
@@ -67,7 +81,7 @@ export default {
     },
     "appareil-choix": {
       qui: "L’adjudante",
-      texte: "Un écart type de deux mètres peut venir d’un bruit régulier, ou de très rares erreurs énormes. Regardez les essais avant de choisir.",
+      texte: "Un écart type de deux mètres peut venir d’un bruit régulier, ou de très rares erreurs énormes. Essayez-le avant de choisir.",
     },
   },
   piece: "Le théorème central limite est vrai à la limite. À 64 mesures, cela dépend de l’appareil.",
@@ -75,7 +89,7 @@ export default {
   bilans: [
     { seuil: 38, texte: "La distance est fixée, et vous savez ce que vaut votre garantie. Le convoi repart." },
     { seuil: 8, texte: "La distance est fixée. Relisez ce que le théorème central limite promet, et ce qu’il ne promet pas." },
-    { seuil: points.perdu, texte: "La promesse n’était pas tenue, et il a fallu tout recommencer. Regardez ce que l’appareil laissait voir dans ses dix mesures d’essai." },
+    { seuil: points.perdu, texte: "La promesse n’était pas tenue, et il a fallu tout recommencer. Quelques mesures d’essai laissaient voir le défaut de l’appareil." },
   ],
   simuler,
   etapes: [
@@ -146,22 +160,25 @@ export default {
       // Une chance sur deux de recevoir l’appareil à pics rares.
       tirer(r) {
         const pics = r() < 0.5;
-        const d = 80 + Math.floor(80 * r());
-        return { pics, mesures: Array.from({ length: 10 }, () => Math.round(10 * (d + bruit(r, pics))) / 10) };
+        return { pics, releve: Array.from({ length: PLACES }, () => Math.round(10 * (cible.distance + bruit(r, pics))) / 10) };
       },
-      contexte: ({ mesures }) =>
-        `Dix mesures d’essai, en mètres : ${mesures.map((x) => fr(x)).join(" ; ")}. Leur écart type est de ${fr(ecartType(mesures))} m, pour $2$ m annoncés. Avec $320$ mesures, vous gagnez ${points.sur} points à coup sûr. Avec $64$, vous gagnez ${points.gagne} points si le risque réel de cet appareil ne dépasse pas $5$ %, et vous en perdez ${-points.perdu} sinon.`,
+      mesures: cible,
+      contexte: "Il existe deux sortes d’appareils, en nombre égal, tous d’écart type $2$ m. Les uns se trompent un peu à chaque mesure. Les autres sont presque toujours très précis, mais font de rares erreurs énormes. Avant de choisir, vous pouvez essayer le vôtre sur une cible placée à $100$ m exactement, pour deviner sa sorte. Chaque mesure d’essai coûte $1$ point.",
       question: "Quel nombre de mesures choisissez-vous pour cet appareil ?",
       options: [
         "$320$ mesures, avec la garantie de Tchebychev.",
         "$64$ mesures, avec l’approximation du théorème central limite.",
       ],
+      notes: [
+        `${points.sur} points à coup sûr.`,
+        `${points.gagne} points si le risque réel de votre appareil ne dépasse pas $5$ %, $${points.perdu}$ points sinon.`,
+      ],
       gain: ({ pics }, x) => (x === 0 ? points.sur : pics ? points.perdu : points.gagne),
-      explication: ({ pics, mesures }, x) => {
-        const s = fr(ecartType(mesures));
+      explication: (data, x) => {
+        const { pics } = data;
         const appareil = pics
-          ? `Cet appareil est très précis, sauf une mesure sur $500$ en moyenne, fausse de plus de $40$ m. ${ecartType(mesures) < 5 ? `Les essais le laissaient soupçonner : un écart type de ${s} m, bien loin des $2$ m annoncés.` : "Un de ces pics est visible dans les essais."} Une telle mesure décale à elle seule la moyenne de $64$ mesures d’environ $0{,}6$ m, et il y en a au moins une avec la probabilité $1-\\left(\\frac{499}{500}\\right)^{64}\\approx 0{,}12$. Le risque réel est de $11$ %.`
-          : `Le bruit de cet appareil est normal, donc $M_{64}$ aussi, avec un écart type de $\\frac{2}{8}=0{,}25$ m. Une erreur de $0{,}5$ m représente $2$ écarts types : le risque réel est de $4{,}6$ %. Les essais donnaient un écart type de ${s} m, pour $2$ m annoncés.`;
+          ? `Cet appareil est très précis, sauf une mesure sur $500$ en moyenne, fausse de plus de $40$ m. Une telle mesure décale à elle seule la moyenne de $64$ mesures d’environ $0{,}6$ m, et il y en a au moins une avec la probabilité $1-\\left(\\frac{499}{500}\\right)^{64}\\approx 0{,}12$. Le risque réel est de $11$ %.`
+          : `Le bruit de cet appareil est normal, donc $M_{64}$ aussi, avec un écart type de $\\frac{2}{8}=0{,}25$ m. Une erreur de $0{,}5$ m représente $2$ écarts types : le risque réel est de $4{,}6$ %.`;
         const verdict = x === 0
           ? pics
             ? "Tchebychev, valable pour toutes les lois, vous a protégé."
@@ -169,7 +186,7 @@ export default {
           : pics
             ? "La promesse des $5$ % n’est pas tenue."
             : "La promesse des $5$ % est tenue.";
-        return appareil + " " + verdict;
+        return [lireEssais(data), appareil, verdict].filter(Boolean).join(" ");
       },
     }),
     choix({

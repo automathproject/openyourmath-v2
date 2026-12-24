@@ -124,7 +124,7 @@ Textes rédigés par l’IA, à relire par le concepteur en jouant. Le jeu les l
 |---|---|---|
 | 1 `appareil-loi` | $M_n-d$ devient très petit, et $\sqrt n$ devient très grand. Lequel l’emporte ? | Calculez la variance de $\sqrt n\,(M_n-d)$. Dépend-elle de $n$ ? Quel théorème donne alors la loi limite ? |
 | 2 `appareil-nombre` | L’écart type à utiliser est celui de la moyenne, pas celui d’une mesure. | Écrivez que $2$ écarts types de $M_n$ ne dépassent pas $0{,}5$, isolez $\sqrt n$, puis élevez au carré. |
-| 3 `appareil-choix` | Comparez l’écart type des dix mesures aux $2$ m annoncés. | Deux appareils peuvent avoir le même écart type : l’un se trompe un peu à chaque fois, l’autre rarement mais beaucoup. Auquel ressemblent vos dix mesures ? Pesez ensuite ce que vous gagnez et ce que vous risquez. |
+| 3 `appareil-choix` | Avant de choisir, mesurez. Les erreurs que vous voyez ressemblent-elles aux $2$ m annoncés ? | Deux appareils peuvent avoir le même écart type : l’un se trompe un peu à chaque fois, l’autre rarement mais beaucoup. Auquel ressemblent vos dix mesures ? Pesez ensuite ce que vous gagnez et ce que vous risquez. |
 | 4 `appareil-portee` | « Garantir », c’est être vrai pour *tous* les appareils d’écart type $2$ m. | Relisez l’énoncé du théorème : parle-t-il d’un nombre de mesures précis ? Comparez avec ce que dit Tchebychev. |
 
 ## 10. L’état du matériel

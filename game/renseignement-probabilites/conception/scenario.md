@@ -123,10 +123,10 @@ L’affaire doit être close ici : si le soupçon durait, il soufflerait la rép
 
 ### 9. L’appareil de remplacement — Tchebychev ou TCL
 
-- **Situation.** Un nouveau télémètre arrive, avec dix mesures de test. Le budget de mesures est limité.
+- **Situation.** Un nouveau télémètre arrive, à essayer sur une cible connue. Chaque essai coûte un point.
 - **Le sergent.** « Soixante-quatre mesures, et on avance. »
 - **L’adjudante.** « Trois cent vingt, et on est couverts. »
-- **Décision.** Choisir l’outil après avoir lu les dix mesures.
+- **Décision.** Décider combien d’essais prendre (D64), puis choisir l’outil.
 - **Pièce du carnet.** *Le TCL est vrai à la limite. À 64 mesures, cela dépend du capteur.*
 
 Les deux voix sont volontairement équilibrées, car la bonne réponse dépend du capteur tiré pour ce joueur.

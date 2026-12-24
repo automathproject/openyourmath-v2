@@ -465,6 +465,13 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     }
   }
   const garer = (t) => avancerCamion(essai, t);
+  // Mission 9 : les mesures d’essai, tant que leur volet est ouvert.
+  let mesure;
+  function mesurer(e) {
+    mesure = e;
+    gestes[8].montrer(e, maintenant);
+    voisins();
+  }
   // La réaction du lieu, quand le bilan de sa mission est affiché.
   const faites = {};
   let reaction, avance = 0, loi, profil = 0;
@@ -525,7 +532,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   // Le lieu voisin et le convoi gêneraient la lecture : ils s’effacent pendant l’expérience
   // ou la réaction.
   function voisins() {
-    for (const c of camions) c.visible = essaye === undefined && !reaction;
+    for (const c of camions) c.visible = essaye === undefined && !reaction && !mesure;
     const cache = { 1: 2, 2: 3, 3: 2 }[reaction?.k ?? essaye];
     groupes.forEach((p, j) => (p.visible = j !== cache));
   }
@@ -802,6 +809,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (!scene.visible && (auPoste || auDepart !== undefined)) return;
     if (auDepart !== undefined && (auDepart += dt) > 5.2) lever0();
     if (passage) avancer(t);
+    if (mesure) gestes[8].avancer(t);
     if (nuits && passe < DUREE) {
       if (scene.visible) passe += dt;
       return void (glisserVue(t), montrerNuits(dt));
@@ -836,5 +844,5 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       }
     }
   }
-  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, reagir, detailler, viseLoi, nuits: rejouerNuits, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
+  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, mesurer, reagir, detailler, viseLoi, nuits: rejouerNuits, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
 }

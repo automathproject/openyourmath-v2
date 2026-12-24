@@ -28,7 +28,7 @@ export function surveiller(mesurer, alleger, horloge = () => performance.now()) 
   };
 }
 
-export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit = (_) => {} }) {
+export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit = (_) => {}, essayer = (_) => {} }) {
   const gestionnaire = createSceneManager(() => !hote.hidden);
   let pilote, missions, lieu, monte = false, visible = true, finale = false, ouverture = true, reaction, nuits, loi, bandeau;
   // Au bilan, la réaction du lieu prend la place de l’essai libre.
@@ -77,7 +77,7 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
   hote.addEventListener("pointermove", choisir, true);
   document.addEventListener("keydown", (ev) => ev.key === "Escape" && loi !== undefined && detailler());
   // La vue de face remplit la scène : elle est recadrée quand la scène change de forme.
-  let forme;
+  let forme, mesures;
   new ResizeObserver(() => {
     const f = hote.clientWidth / hote.clientHeight;
     if (loi !== undefined && pilote?.viser && Math.abs(f / forme - 1) > 0.02) viser();
@@ -121,6 +121,7 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
       missions.map((m) => m.bilan ? "n" + m.bilan.niveau : m === conseil ? "ici" : m.ferme ? "fermee" : "ouverte"),
       premiere < 0 ? missions.length : premiere,
     );
+    pilote.mesurer(mesures);
     viser();
     reagir();
   }
@@ -151,7 +152,7 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
       lieu = numero && numero - 1;
       hote.hidden = false;
       hote.classList.toggle("proche", !!numero);
-      hote.classList.toggle("actif", !!essais.etat());
+      hote.classList.toggle("actif", !!mesures || !!essais.etat());
       if (monte) return actualiser();
       monte = true;
       gestionnaire.open(hote, async () => {
@@ -174,13 +175,14 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
             depart: (oui) => (oui ? (hote.dataset.depart = "oui") : delete hote.dataset.depart),
           };
           const fermer = render3d(h, cadre, (c) => vallee({ ...c, sources }, cadre, pilote, h.clientWidth < 600), {
-            describe: (id) => (id === "m" + (lieu + 1) && (reaction ? "Rejouer" : essais.geste())) || libelle(parId(id)),
+            describe: (id) => (id === "m" + (lieu + 1) && (mesures ? (mesures.reste ? "Mesurer" : "Plus de mesure d’essai") : reaction ? "Rejouer" : essais.geste())) || libelle(parId(id)),
             project: (camera) => {
               pilote.camera = camera;
               if (visible && !hote.dataset.leger) veiller();
             },
             inspect: (id) => {
               if (hote.dataset.depart) return void pilote.passer();
+              if (mesures) return void (id === "m" + (lieu + 1) && mesures.reste && essayer(mesures.rang));
               if (lieu !== undefined) return void (id === "m" + (lieu + 1) && (reaction ? reagir(true) : essais.lancer()));
               const m = id && parId(id);
               if (m && (!m.ferme || m.situation)) ouvrir(m.id);
@@ -231,6 +233,13 @@ export function vue3d({ hote, ouvrir, echec, essais, nuitee, detail, math, bruit
     rejouer: () => reagir(true),
     prete: () => !!pilote?.placer,
     detailler,
+    // s : les mesures d’essai de la mission 9, tant que leur volet est ouvert.
+    mesurer(s) {
+      if (s === mesures) return;
+      mesures = s;
+      hote.classList.toggle("actif", !!s || !!essais.etat());
+      if (pilote?.placer) pilote.mesurer(s);
+    },
     essayer() {
       pilote?.essayer?.(libre());
       if (pilote?.placer) legender();

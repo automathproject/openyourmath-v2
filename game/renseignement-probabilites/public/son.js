@@ -38,6 +38,8 @@ const BRUITS = {
     for (let k = 0; k < 6; k++) n(900, 0.05, 0.06, 0.07 * k, true);
     n(180, 0.25, 0.12, 0.45, true);
   },
+  // Le télémètre : un bip aigu.
+  mesure: (n) => n(1760, 0.12, 0.05),
   // Un camion de la file rapide : un souffle court.
   file: (n) => n(420, 0.12, 0.09, 0, true),
 };

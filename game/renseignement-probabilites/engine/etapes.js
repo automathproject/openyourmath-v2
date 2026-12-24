@@ -87,12 +87,21 @@ export function nombre({ id, champ, attendu, pieges = [], ...reste }) {
 
 // Un pari : un seul essai, pas de bonne réponse absolue. Le gain dépend du choix
 // et d’un tirage que le joueur ne connaît pas ; il peut être négatif.
-export function pari({ options, gain, ...reste }) {
+// mesures : facultatif, des essais payants à prendre avant de choisir (mesures.js) ; leur
+// coût se retire du gain, sans changer le verdict du pari.
+// notes : ce que rapporte chaque choix, écrit sous lui.
+export function pari({ options, notes, gain, mesures, ...reste }) {
   return {
     ...reste,
     essais: 1,
-    gain,
-    publier: () => ({ type: "choix", options }),
+    gain: (data, x) => gain(data, x) - (mesures?.cout(data) ?? 0),
+    mesures,
+    publier: (data) => ({
+      type: "choix",
+      options,
+      notes,
+      ...(mesures && { mesures: mesures.publier(data) }),
+    }),
     corriger(data, x) {
       if (!Number.isInteger(x) || !options[x])
         throw Error("Sélectionnez une réponse.");

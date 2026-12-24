@@ -298,18 +298,18 @@ Distracteur : oublier le facteur deux, ce qui donne 16 mesures.
 | Gaussien | $\mathcal N(0, 4)$ | 4,6 % : la promesse des 5 % est tenue |
 | À pics rares, franchement asymétrique | $c\,(B - p) + G$, avec $B$ de Bernoulli de paramètre $p = \frac{1}{500}$, $G$ gaussien d’écart type 0,5 m indépendant de $B$, et $c \approx 43{,}3$ m | 11,2 % : la promesse n’est pas tenue |
 
-**Indice avant de choisir.** Dix mesures de test, gratuites. Le joueur compare leur dispersion à l’écart type annoncé de 2 m. Des mesures très resserrées (écart type empirique proche de 0,5 m) signalent que la variance vient d’ailleurs, de pics rares encore invisibles. Une mesure à plus de 40 m des autres révèle un pic. L’indice laisse un doute : environ 1,3 % des capteurs gaussiens donnent un écart type empirique inférieur à 1 m.
+**Essayer avant de choisir (D64).** Le joueur mesure une cible placée à 100 m exactement, autant de fois qu’il veut jusqu’à dix, pour 1 point par mesure. Il compare les erreurs à l’écart type annoncé de 2 m. Des mesures très resserrées signalent que la variance vient d’ailleurs, de pics rares encore invisibles. L’écran montre l’allure des deux sortes d’appareils ; relier chaque sorte au bon choix reste au joueur.
 
 **Quand le pari rate.** Le pari rate si le risque réel du capteur dépasse 5 % avec 64 mesures, donc avec le capteur à pics rares. La sanction porte sur le choix de l’outil et non sur la chance du tirage. Au verdict, une simulation de nombreuses séries de 64 mesures montre ce risque au joueur.
 
 **Barème, divisé par dix le 22 décembre 2026 (D27).** Un point pour dix mesures économisées sur 400, moins 60 points si le pari rate, arrondi à l’entier. L’équilibre de D12 est conservé.
 
-| Choix | Mesures | Capteur gaussien | Capteur à pics rares | Moyenne sans lire l’indice |
+| Choix | Mesures | Capteur gaussien | Capteur à pics rares | Moyenne sans essai |
 |---|---:|---:|---:|---:|
 | Tchebychev | 320 | 8 | 8 | **8** |
 | Théorème central limite | 64 | 34 | **−26** | **4** |
 
-Un joueur qui choisit le théorème central limite seulement si l’écart type empirique est compris entre 1 et 4 m obtient environ 21 points en moyenne. Le score peut être négatif, y compris le cumul : sinon la pénalité disparaîtrait pour qui commence par cette mission.
+Le score peut être négatif, y compris le cumul : sinon la pénalité disparaîtrait pour qui commence par cette mission.
 
 ### Étapes codées, validées le 22 décembre 2026 (D27)
 
@@ -319,10 +319,18 @@ Quatre étapes. Les commentaires complets sont dans [appareil.js](../engine/miss
 |---|---:|---|---|
 | 1. Limite en loi de $\sqrt n\,(M_n-d)$ | 10 | Loi normale centrée, de variance $\sigma^2$ | variance $\frac{\sigma^2}{n}$ · constante 0 · variance infinie |
 | 2. Nombre de mesures, deux écarts types | 10 | 64 (65 et 62 acceptés) | 16 : facteur 2 oublié · 32 : facteur 2 non élevé au carré · 8 : $\sqrt n$ · 320 : Tchebychev |
-| 3. Pari après dix mesures d’essai | 8, 34 ou −26 | Dépend du capteur ; un seul essai | — |
+| 3. Pari, après des essais payants | 8, 34 ou −26, moins 1 par essai | Dépend du capteur ; un seul essai | — |
 | 4. Le TCL garantit-il 5 % à 64 mesures ? | 10 | Non, il ne dit pas à partir de quel $n$ l’approximation est bonne | oui, car $64>30$ · oui, hypothèses vérifiées · non, réservé aux bruits normaux : mauvaise raison |
 
-Le maximum affiché est 64, mais un joueur qui reçoit le capteur à pics rares ne peut dépasser 38.
+**Combien d’essais prendre.** Gain moyen de l’étape 3, essais payés, pour un joueur qui prend 64 mesures quand l’écart type observé est compris entre 1 et 4 m, et 320 sinon (20 000 parties simulées, vérifié par `tests/appareil.test.js`) :
+
+| Essais | 0 | 1 | 2 | 3 | 4 | 5 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gain moyen | 8 | 13,5 | 15,6 | **16,1** | 15,8 | 15,2 | 10,9 |
+
+Le prix des essais se retire du gain, mais pas du jugement : le bilan de la mission dépend des réponses seules.
+
+Le maximum affiché est 64, mais un joueur qui reçoit le capteur à pics rares ne peut dépasser 38. Un essai retire 1 point à ces maximums.
 
 <a id="mission-approximations"></a>
 

@@ -22,7 +22,7 @@ const estimations = {
   // Espérance d’une variable plafonnée : une intégrale et un complémentaire.
   menteur: { enonce: 1.5, etapes: [1.5, 5, 2.5, 2, 2] },
   // Peu de calcul, mais un relevé de bruit à examiner avant de parier.
-  appareil: { enonce: 1.5, etapes: [1.5, 1.5, 2.5, 1.5] },
+  appareil: { enonce: 1.5, etapes: [1.5, 1.5, 3, 1.5] },
   materiel: { enonce: 1, etapes: [1, 1, 2, 2.5, 2.5] },
   croissant: { enonce: 1.5, etapes: [1, 1.5, 2.5, 2, 1] },
 };

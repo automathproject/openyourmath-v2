@@ -18,7 +18,7 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
       const r = await p.evaluate(() => {
         const vu = (x) => x && x.getClientRects().length > 0;
         const cadre = (x) => { const b = x.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight + 1; };
-        const blocs = [...document.querySelectorAll("[data-page],#infos,#essais,#radio")].filter(vu);
+        const blocs = [...document.querySelectorAll("[data-page],#infos,#essais,#mesures,#radio")].filter(vu);
         return {
           fenetre: document.documentElement.scrollHeight - innerHeight,
           // Dans une salle vide, le titre suffit : il n’y a qu’une page.
@@ -106,6 +106,18 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
         v = await api({ ...cle, action: "state" });
         await lire(e.id + " question");
         await ecouter(e.id);
+        if (e.mesures) {
+          if (nom === "telephone") await p.click("[data-essayer]");
+          else await p.click("#reperes [data-volet=mesures]");
+          await lire(e.id + " essai");
+          for (let k = 1; k <= 10; k++) {
+            await p.click("[data-mesurer]");
+            await p.waitForFunction((n) => document.querySelector("#mesures").dataset.rang === String(n), k + 1);
+          }
+          await lire(e.id + " dix essais");
+          if (process.env.CAPTURES) await p.screenshot({ path: `${process.env.CAPTURES}/essais-${nom}.png` });
+          if (nom === "telephone") await p.click("[data-choisir]");
+        }
         if (!e.gain && (e.propositions || e.pieges?.length)) {
           await repondre(e, true);
           await attendre("#retour");
