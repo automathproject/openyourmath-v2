@@ -315,3 +315,34 @@ test("Les séances de classe et le solo n’ont pas de défi", () => {
   assert.equal(play(undefined, { action: "solo" }, 1).response.challenge, undefined);
   assert.deepEqual(play(state, { action: "invitation" }, 1).response, { code: state.code, status: "waiting" });
 });
+
+test("Une apparence se choisit dès l’attente, contrôlée par le jeu et vue de tous", () => {
+  const jeu = createGame({
+    ...scenario,
+    setAvatar(_, p, q) {
+      must(["rouge", "bleu"].includes(q.avatar), "Apparence inconnue.");
+      p.avatar = q.avatar;
+    },
+    challenge: { ...scenario.challenge, summary: (s, p) => ({ ...summary(s, p), avatar: p.avatar }) },
+  });
+  let { state, response: zoe } = jeu(undefined, { ...base, plays: false }, 1e12);
+  const faire = (token, action, plus) => {
+    const r = jeu(structuredClone(state), { action, token, ...plus }, 1e12);
+    if (r.write) state = r.state;
+    return r.response;
+  };
+  const lou = faire(undefined, "join", { name: "Lou" });
+  assert.equal("avatar" in faire(zoe.token, "state").challenge.board[0], false);
+  faire(lou.token, "avatar", { avatar: "bleu" });
+  assert.equal(state.status, "waiting");
+  assert.equal(faire(zoe.token, "state").challenge.board[0].avatar, "bleu");
+  assert.throws(() => faire(lou.token, "avatar", { avatar: "vert" }), /inconnue/);
+  assert.throws(() => faire(zoe.token, "avatar", { avatar: "rouge" }), /sans y jouer/);
+  faire(zoe.token, "launch");
+  assert.equal(faire(lou.token, "avatar", { avatar: "rouge" }).challenge.board[0].avatar, "rouge");
+  faire(zoe.token, "finish");
+  assert.throws(() => faire(lou.token, "avatar", { avatar: "bleu" }), /terminé/);
+  // Un jeu sans personnages refuse l’action.
+  const g = table(), max = g.do(undefined, "join", { name: "Max" });
+  assert.throws(() => g.do(max.token, "avatar", { avatar: "bleu" }), /pas de personnages/);
+});

@@ -315,6 +315,8 @@ export function challengeView(s, who, now, scenario) {
     id: item.id,
     name: item.name,
     team: item.team,
+    // Une apparence choisie parmi celles du jeu, qui la contrôle.
+    ...(item.avatar && { avatar: item.avatar }),
     score: item.score,
     done: item.done,
     offered: c.gifts.filter((g) => g.from === item.id && g.status === "opened")

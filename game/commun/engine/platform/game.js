@@ -107,21 +107,27 @@ export function createGame(scenario) {
             must(scenario.canCollect?.(state, who, i));
             return { state, write: true, response: collect(who, i, q.ids) };
           }
-          must(
-            state.status === "live",
-            state.challenge
-              ? "Le défi n’a pas commencé."
-              : "La séance n’a pas démarré.",
-          );
-          if (action === "saveDraft") {
-            const fields = scenario.draftFields?.(state, who, i);
-            must(fields, "Activité inaccessible.");
-            const response = saveDraft(who, i, q, fields);
-            return { state, write: !("conflict" in response), response };
+          // Sans effet sur la partie : le choix est permis dès la salle d’attente.
+          if (action === "avatar") {
+            must(scenario.setAvatar, "Ce jeu n’a pas de personnages.");
+            scenario.setAvatar(state, who, q);
+          } else {
+            must(
+              state.status === "live",
+              state.challenge
+                ? "Le défi n’a pas commencé."
+                : "La séance n’a pas démarré.",
+            );
+            if (action === "saveDraft") {
+              const fields = scenario.draftFields?.(state, who, i);
+              must(fields, "Activité inaccessible.");
+              const response = saveDraft(who, i, q, fields);
+              return { state, write: !("conflict" in response), response };
+            }
+            challenge.announced(state, who, now, scenario, () =>
+              scenario.act(state, who, q, now),
+            );
           }
-          challenge.announced(state, who, now, scenario, () =>
-            scenario.act(state, who, q, now),
-          );
           who.seen = now;
         }
       }
