@@ -15,7 +15,7 @@ let browser;
 // La 2D est imposée, sauf au parcours de la 3D : le rendu logiciel y est lent.
 export async function parcours(message, jouer, { relief = false } = {}) {
 try {
-  const url = String((await once(server.stdout, "data"))[0]).trim() + "/renseignement-probabilites/";
+  const url = String((await once(server.stdout, "data"))[0]).trim() + "/convoi-probabilites/";
   for (const path of ["engine/game.js", "engine/missions/barrage.js", "engine/missions/balises.js", "exercices/references.json", "conception/missions.md", "kit/engine/index.js"])
     assert.equal((await fetch(url + path)).status, 404, path);
   browser = await chromium.launch(relief ? { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } : {});

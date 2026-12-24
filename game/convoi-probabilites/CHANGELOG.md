@@ -1,0 +1,9 @@
+# Historique des versions du Convoi
+
+Chaque version correspond à une image `convoi-probabilites:<version>` installée sur le serveur, de la plus récente à la plus ancienne. Pour une nouvelle version, ajouter une entrée en tête et mettre à jour la date de l’accueil dans [public/ui.js](public/ui.js). Suivre le [guide de livraison](../docs/livraison.md#mettre-à-jour-un-jeu).
+
+## 2026.12.25-1, 25 décembre 2026
+
+**Première mise en ligne.** Onze missions, huit désaccords, nuit finale et carnet. En solo, en classe avec un écran enseignant, ou en défi. Vue 3D et vue 2D, voix des personnages, appels radio, personnage à composer.
+
+**Retour arrière.** Aucune version antérieure. Pour retirer le jeu, enlever sa fiche du catalogue, puis son routage, et arrêter son conteneur sans supprimer son volume.

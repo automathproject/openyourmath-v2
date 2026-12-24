@@ -187,7 +187,7 @@ export const epilogue = {
 
 export const scenario = {
   format: {
-    gameId: "renseignement-probabilites",
+    gameId: "convoi-probabilites",
     schemaVersion: 1,
     scenarioVersion: 1,
   },

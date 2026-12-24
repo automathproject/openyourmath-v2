@@ -255,11 +255,12 @@ function accueil() {
 <label class="check"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label></section>
 <form class="carte" id="rejoindre"><h2>Rejoindre une classe ou un défi</h2><div class="champs"><label>Code ou nom du lien<input name="code" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label><button>Rejoindre</button></div><label class="check"><input id="garder-classe" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><p class="conseil">En classe, votre enseignant voit ce pseudonyme, vos réponses et le temps passé. Les autres élèves ne les voient pas. Dans un défi, le classement est visible de tous.</p></form>
 <section class="carte"><h2>Défi à durée limitée</h2><p>Jouez à plusieurs pendant un temps choisi, seuls ou en équipes, avec un classement en direct.</p><p><button type="button" id="creer-defi">Créer un défi</button></p></section>
-${parties.length ? `<section class="carte"><h2>Mes parties</h2><ul class="parties">${parties.map((a, k) => `<li><button type="button" data-ouvrir="${k}">${a.solo ? "Solo" : `${a.title ? `Défi ${esc(a.title)}` : `Classe ${esc(a.code)}`} · ${esc(a.name)}`} · ${a.done} étapes sur ${a.total} · ${pts(a.score)} points</button><button type="button" class="plain" data-oublier="${k}">Oublier</button></li>`).join("")}</ul></section>` : ""}
-<details class="carte"><summary>Reprendre avec un code</summary><form id="reprise"><label>Code personnel<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
+${parties.length ? `<section class="carte" id="parties"><h2>Mes parties</h2><ul class="parties">${parties.map((a, k) => `<li><button type="button" data-ouvrir="${k}">${a.solo ? "Solo" : `${a.title ? `Défi ${esc(a.title)}` : `Classe ${esc(a.code)}`} · ${esc(a.name)}`} · ${a.done} étapes sur ${a.total} · ${pts(a.score)} points</button><button type="button" class="plain" data-oublier="${k}">Oublier</button></li>`).join("")}</ul></section>` : ""}
+<details class="carte" id="reprendre"><summary>Reprendre avec un code</summary><form id="reprise"><label>Code personnel<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
 <details class="carte" id="espace"><summary>Espace enseignant</summary><p>Créez une séance pour suivre une classe au fil du cours. Vous ouvrez les missions une à une, et une séance peut durer tout le semestre.</p>
 <label class="check"><input id="garder-prof" type="checkbox"> Mémoriser la séance sur ce poste, s’il n’est pas partagé</label><p class="boutons"><button type="button" id="creer">Créer une séance</button>${classes.map((a, k) => `<button type="button" data-classe="${k}">Séance ${esc(a.code)}</button>`).join("")}</p>
-<h3>Reprendre une séance</h3><form id="prof" class="champs"><label>Code de séance<input name="code" maxlength="6" autocomplete="off" spellcheck="false" required></label><label>Code enseignant<input name="secret" type="password" autocomplete="off" required></label><button>Ouvrir</button></form></details>`;
+<h3>Reprendre une séance</h3><form id="prof" class="champs"><label>Code de séance<input name="code" maxlength="6" autocomplete="off" spellcheck="false" required></label><label>Code enseignant<input name="secret" type="password" autocomplete="off" required></label><button>Ouvrir</button></form></details>
+<p class="pied-accueil"><a href="/">Catalogue des jeux</a> · <a href="https://openyourmath.org/">openyourmath.org</a> · <a href="voix/credits.txt">Crédits des voix</a> · Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time></p>`;
   const code = (f) => f.elements.code.value.trim().toUpperCase();
   $("#rejoindre").onsubmit = (e) => {
     e.preventDefault();
@@ -703,3 +704,8 @@ function suivreLien(debut) {
 }
 addEventListener("hashchange", () => suivreLien(false));
 suivreLien(true);
+// Lien « Mes parties » du catalogue. Sans partie mémorisée, la reprise par code s’ouvre.
+if (location.hash === "#parties") {
+  if (!$("#parties")) $("#reprendre").open = true;
+  ($("#parties") ?? $("#reprendre")).scrollIntoView();
+}

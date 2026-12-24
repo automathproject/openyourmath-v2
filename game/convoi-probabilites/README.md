@@ -1,10 +1,12 @@
-# Jeu de probabilités (titre à choisir)
+# Le convoi
 
 Jeu de renseignement et de décision pour le cours de probabilités ALEA des élèves officiers. Des capteurs donnent des mesures bruitées ; le joueur décide selon la précision de son estimation. Il est construit sur le modèle de [L’Enquête de la base](../enquete-statistique/README.md).
 
-**État au 22 décembre 2026.** Prototype jouable en solo et en classe : onze missions, huit désaccords, épilogue et écran enseignant. Le jeu n’est déclaré ni dans `dev.js` ni dans le catalogue : il ne se déploie pas. Le nom du dossier est provisoire.
+[Ouvrir le jeu](https://jeu.openyourmath.org/convoi-probabilites/) · [Fiche pédagogique](pedagogie/README.md) · [Historique des versions](CHANGELOG.md)
 
-## Essayer le prototype
+Onze missions, huit désaccords et une nuit finale, en solo, en classe avec un écran enseignant, ou en défi. Pour livrer une version, suivre le [guide](../docs/livraison.md).
+
+## Lancer le jeu en local
 
 Depuis `game/`, lancer `npm run proba`, puis ouvrir <http://127.0.0.1:3230>. Les parties sont enregistrées dans `var/`, hors du dépôt.
 
@@ -44,7 +46,7 @@ Les voix de `public/voix/` sont fabriquées sur l’ordinateur du développeur p
 node tools/voix/generer.js
 ```
 
-Les répliques et la voix de chaque personnage sont dans `tools/voix/repliques.js`, la façon de dire chaque formule dans `tools/voix/lecture.js`, les licences dans `public/voix/CREDITS.md`.
+Les répliques et la voix de chaque personnage sont dans `tools/voix/repliques.js`, la façon de dire chaque formule dans `tools/voix/lecture.js`, les licences dans `public/voix/credits.txt`.
 
 ## Conception
 

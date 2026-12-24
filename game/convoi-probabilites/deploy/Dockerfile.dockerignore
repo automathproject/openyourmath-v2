@@ -1,0 +1,10 @@
+*
+!commun/
+!commun/**
+commun/tests
+!convoi-probabilites/
+convoi-probabilites/*
+!convoi-probabilites/engine/
+!convoi-probabilites/public/
+!convoi-probabilites/server.js
+!convoi-probabilites/package.json

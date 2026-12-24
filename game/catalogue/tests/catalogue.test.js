@@ -23,7 +23,10 @@ test("Chaque ressource du catalogue est servie par le catalogue lui-même", () =
 
 test("Chaque fiche ouvre un jeu du dépôt sous son propre préfixe", () => {
   const prefixes = links.filter((l) => /^\/[a-z0-9-]+\/$/.test(l));
-  assert.deepEqual(prefixes, ["/enquete-statistique/"]);
+  assert.deepEqual(prefixes, [
+    "/enquete-statistique/",
+    "/convoi-probabilites/",
+  ]);
   for (const prefix of prefixes) {
     assert(links.includes(prefix + "#parties"), "Accès à Mes parties");
     const dir = join(games, prefix.slice(1, -1));
@@ -43,7 +46,8 @@ test("La page respecte la politique de sécurité du conteneur", () => {
   assert.doesNotMatch(html, /<script|\son[a-z]+=|style="/i);
 });
 
-test("La fiche de l’enquête présente les prérequis sans révéler les tests", () => {
+test("Les fiches présentent les prérequis sans révéler les méthodes", () => {
+  assert.match(html, /Solo, en classe ou en défi/);
   assert.match(html, /Solo ou en classe/);
   assert.match(html, /Prérequis mathématiques/);
   assert.doesNotMatch(html, /student|(?:khi|chi)[ -]?(?:deux|carré|2|²)|χ²/i);

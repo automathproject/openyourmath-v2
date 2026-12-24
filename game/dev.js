@@ -8,7 +8,10 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 
 // Préfixe → serveur du jeu. Ajouter ici chaque nouveau jeu du catalogue.
-const games = { "enquete-statistique": "enquete-statistique/server.js" };
+const games = {
+  "enquete-statistique": "enquete-statistique/server.js",
+  "convoi-probabilites": "convoi-probabilites/server.js",
+};
 // Anciens préfixes, transmis au jeu qui les redirige vers le nouveau.
 const aliases = { enquete: "enquete-statistique" };
 

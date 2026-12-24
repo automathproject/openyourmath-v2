@@ -12,7 +12,7 @@ Feuille pour l’enseignant. But : savoir combien de temps prend une mission, o�
 Lancer le jeu depuis `game/`, avec une base réservée à l’essai :
 
 ```bash
-HOST=0.0.0.0 PROBA_DB=renseignement-probabilites/var/essai.sqlite npm run proba
+HOST=0.0.0.0 PROBA_DB=convoi-probabilites/var/essai.sqlite npm run proba
 ```
 
 Trouver l’adresse de l’ordinateur (la première affichée) :

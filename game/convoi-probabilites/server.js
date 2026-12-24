@@ -3,10 +3,10 @@ import { startGameServer } from "../commun/engine/server.js";
 import { executeSession } from "../commun/engine/index.js";
 import { play } from "./engine/game.js";
 
-// Prototype local : le préfixe suit le nom provisoire du dossier (D11).
+// Le préfixe est l’adresse publique du jeu : le changer casserait les liens et les parties (D70).
 startGameServer({
   root: import.meta.dirname,
-  prefix: "/renseignement-probabilites/",
+  prefix: "/convoi-probabilites/",
   database:
     process.env.PROBA_DB || join(import.meta.dirname, "var", "sessions.sqlite"),
   host: process.env.HOST || "127.0.0.1",

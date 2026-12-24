@@ -1,6 +1,6 @@
 # Mode d’emploi des défis
 
-Un défi réunit jusqu’à 200 joueurs dans un jeu, pendant une durée fixée, avec un classement visible de tous. On peut y jouer tous ensemble, ou chacun à son heure pendant plusieurs jours. N’importe qui peut en créer un, sans compte. Les défis existent dans [L’Enquête de la base](../enquete-statistique/README.md) et dans [Le convoi](../renseignement-probabilites/README.md).
+Un défi réunit jusqu’à 200 joueurs dans un jeu, pendant une durée fixée, avec un classement visible de tous. On peut y jouer tous ensemble, ou chacun à son heure pendant plusieurs jours. N’importe qui peut en créer un, sans compte. Les défis existent dans [L’Enquête de la base](../enquete-statistique/README.md) et dans [Le convoi](../convoi-probabilites/README.md).
 
 - [Choisir entre un défi et une séance de classe](#défi-ou-séance-de-classe)
 - [Organiser un défi](#organiser-un-défi)

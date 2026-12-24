@@ -2,7 +2,7 @@
 
 **Document de travail enseignant · 18 décembre 2026, versé au dépôt le 22 décembre 2026 · Contient les solutions**
 
-Ce document part du récapitulatif du 18 décembre 2026. Il a été complété le 22 décembre pour couvrir le programme du cours ALEA, « Modélisation et simulation de l’aléatoire » (ESM3/ISD). L’histoire est dans le [scénario](scenario.md) ; les arbitrages, les questions ouvertes et les remarques de vérification sont dans le [journal de conception](decisions.md). Le nom du dossier `renseignement-probabilites` est provisoire.
+Ce document part du récapitulatif du 18 décembre 2026. Il a été complété le 22 décembre pour couvrir le programme du cours ALEA, « Modélisation et simulation de l’aléatoire » (ESM3/ISD). L’histoire est dans le [scénario](scenario.md) ; les arbitrages, les questions ouvertes et les remarques de vérification sont dans le [journal de conception](decisions.md).
 
 **Numérotation.** Le passage à onze missions décale les anciennes : 3 → 4, 4 → 7, 5 → 9 et 6 → 11.
 

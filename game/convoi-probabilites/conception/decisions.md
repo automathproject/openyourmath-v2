@@ -1,4 +1,4 @@
-# Journal de conception — Jeu de probabilités (titre à choisir)
+# Journal de conception — Le convoi
 
 Le [contenu des missions](missions.md) décrit ce qui est écrit. Ce journal conserve le pourquoi des choix et le point de reprise. Le [scénario](scenario.md) relie les missions. Les numéros de mission sont ceux de la liste à onze missions, y compris dans les décisions antérieures (D14). Il ne contient aucune donnée personnelle d’élève ni aucun secret de reprise.
 
@@ -6,11 +6,11 @@ Le [contenu des missions](missions.md) décrit ce qui est écrit. Ce journal con
 
 | Repère | État actuel |
 |---|---|
-| Jeu, dossier et dernière mise à jour | Jeu de probabilités, titre à choisir · `game/renseignement-probabilites/` (nom provisoire) · 22 décembre 2026 |
+| Jeu, dossier et dernière mise à jour | Le convoi · `game/convoi-probabilites/` (D70) · 25 décembre 2026 |
 | Intention pédagogique et preuve attendue | Gamifier le cours de probabilités : variables absolument continues, couples, puis convergences. Preuve : des réponses découpées en étapes vérifiables, sans texte libre, dont chaque distracteur trahit une erreur typique |
 | Public, durée et contexte | Élèves officiers, cours ALEA (ESM3/ISD, 22 heures). Le jeu se joue mission par mission, au fil du cours. Durée d’une mission à préciser |
 | Phase de l’entretien et dernier point validé | Phase 4, règles et progression. Principe du scénario combiné validé le 22 décembre 2026 (D14). Les onze missions sont validées (D15, D31). Scénario et salle de veille validés (D16, D32) |
-| Périmètre du prototype et éléments exclus | Jeu complet en solo et en classe : onze missions, huit désaccords, épilogue et écran enseignant. Version 2D complète ; version 3D commencée (D36). Le jeu n’est déclaré ni dans `dev.js` ni dans le catalogue |
+| Périmètre du prototype et éléments exclus | Jeu complet en solo et en classe : onze missions, huit désaccords, épilogue et écran enseignant. Version 2D complète ; version 3D commencée (D36). Le jeu est au catalogue public depuis le 25 décembre 2026 (D70) |
 | Ce qui est déjà réalisé et vérifié | Onze missions jouables, testées et parcourues au navigateur. Calculs numériques revérifiés le 22 décembre 2026 (voir [Remarques de vérification](#remarques-de-vérification)) |
 | Ce qui reste à décider et ce qui en dépend | Voir [Questions ouvertes](#questions-ouvertes). |
 | Prochaine action concrète ou question à poser | Faire essayer les missions 2 et 1 à quelques élèves, dont un sur téléphone, avec la [feuille d’essai](essai-eleves.md) ; puis reporter ici les durées et les blocages |
@@ -29,7 +29,7 @@ Le [contenu des missions](missions.md) décrit ce qui est écrit. Ce journal con
 | D08 | 18 déc. · 3 | Bosses glissantes dans la même mission que Tchebychev, avec trois distracteurs validés | Concepteur, 18 déc. | Validé | Mission 7 |
 | D09 | 18 déc. · 4 | Choix d’outil Tchebychev / TCL, budget de 400 points, une mesure coûte un point, pénalité de 200 points si le pari rate | Concepteur, 18 déc. | Remplacé par D12 pour la pénalité | Mission 9 |
 | D10 | 18 déc. · 3 | Monte Carlo : estimateur donné, difficulté sur le nombre de tirages sans connaître p (50 000) | Concepteur, 18 déc. | Validé | Mission 11 |
-| D11 | 22 déc. · 1 | Dossier `game/renseignement-probabilites/`, sur le modèle de `enquete-statistique` | Proposition de l’IA | Hypothèse | Renommer avant toute déclaration dans `dev.js` ou le catalogue, l’identifiant devenant alors stable |
+| D11 | 22 déc. · 1 | Dossier `game/renseignement-probabilites/`, sur le modèle de `enquete-statistique` | Proposition de l’IA | Remplacé par D70 | Renommer avant toute déclaration dans `dev.js` ou le catalogue, l’identifiant devenant alors stable |
 | D12 | 22 déc. · 4 | Pénalité portée de 200 à 600 points, pour que Tchebychev soit préférable face au mauvais capteur (seuil 256) et à l’aveugle (seuil 512). Budget et coût des mesures inchangés | Correction demandée par le concepteur, valeur proposée par l’IA, validée le 22 déc. | Validé, divisé par dix par D27 | Score de mission négatif possible, à déduire du cumul |
 | D13 | 22 déc. · 3 | Capteur asymétrique précisé : bruit à pics rares (p = 1/500, risque réel 11,2 % à 64 mesures). Le pari rate si le risque réel dépasse 5 %, quel que soit le tirage | Proposition de l’IA, validée par le concepteur le 22 déc. | Validé | Générateur de la mission 9, simulation affichée au verdict |
 | D14 | 22 déc. · 4 | Combiner les trois fils (convoi, capteur menteur, salle de veille) et jouer mission par mission | Demande du concepteur du 22 déc., telle que comprise par l’IA | Validé | [Scénario](scenario.md), résumé autonome par mission, ouverture par l’enseignant |
@@ -88,6 +88,7 @@ Le [contenu des missions](missions.md) décrit ce qui est écrit. Ce journal con
 | D67 | 24 déc. · défis | Le convoi en défi. Carte, vallée, total et nuit finale ne comptent que les missions choisies. Le convoi quitte le dépôt au signal de l’organisateur. Une course montre un camion par équipe, ou les six premiers joueurs et soi-même, en salle de veille et sur l’écran projeté ; le camion avance avec les points, comme le classement. À la mission 9, tous les joueurs d’un défi reçoivent le même appareil, et l’énoncé le dit | Demande du concepteur (« adapte le jeu au mode session défi ») ; choix de l’IA | Validé | Un appareil tiré par joueur faisait varier le même pari de 60 points. `public/course.js`, tirage commun dans `engine/game.js`. Solo et classe inchangés |
 | D68 | 24 déc. · joueurs | Personnages à choisir et à personnaliser, avec leur grade : douze indicatifs, un par spécialité, sans effet sur le jeu. Liste dans [personnages.md](personnages.md) | Demande du concepteur, qui retient tous les grades, de soldat à commandant ; liste rédigée par l’IA | Validé | Personnages, quinze grades, deux tenues et camions dessinés en calques, `conception/personnages/essai.html`. Mis au jeu par D69 ; « élève officier » retiré : c’est le statut des élèves du concepteur, pas un grade de personnage |
 | D69 | 24 déc. · joueurs | **Personnages mis au jeu.** Tiré au sort au départ, modifiable à tout moment en trois onglets, retenu par l’appareil. Visible en salle de veille ; en défi, tête, grade abrégé et camion dans la course, dès la salle d’attente. « De quart » remplace « officier de quart » | Demande du concepteur ; le choix ne coûte aucun geste à qui veut jouer tout de suite | Validé | `engine/personnage.js`, `public/personnage.js`, `public/composer.js`. Ajout au socle, accepté par la session des défis : une apparence contrôlée par le jeu et transmise avec le classement |
+| D70 | 25 déc. · publication | Mise en ligne à `jeu.openyourmath.org/convoi-probabilites/`, avec une fiche au catalogue public. Titre : « Le convoi ». Le dossier et l’identifiant des parties prennent ce nom | Demande du concepteur, qui choisit l’adresse et le catalogue | Validé | Adresse et identifiant définitifs : les changer casserait les liens et les parties. Mise en ligne faite avant l’essai avec des élèves |
 
 ## Remarques de vérification
 
@@ -117,7 +118,6 @@ Relecture du 22 décembre 2026. Les valeurs suivantes ont été recalculées : 3
 |---|---|---|---|
 | Durée d’une mission et place dans la séance | En classe, en autonomie ou les deux | Barème et grades non calibrables | Concepteur |
 | Seuils du bonus de rapidité (D42) | Reprendre le temps médian mesuré à l’essai | Seuils estimés d’après les corrigés, peut-être trop faciles ou trop durs | Concepteur, après l’essai |
-| Titre et identifiant du jeu (D11) | Nom du dossier à confirmer | Aucun, tant que le jeu n’est pas déclaré | Concepteur |
 
 ## Validations du concepteur
 
@@ -128,7 +128,7 @@ Relecture du 22 décembre 2026. Les valeurs suivantes ont été recalculées : 3
 | Référence mathématique et règles | Contenu des onze missions validé, le 22 déc. 2026 pour les dernières (D15, D31) | Barème et capteur de la mission 9 validés le 22 déc. 2026 (D12, D13) |
 | Maquette, usages et périmètre du prototype | Prototype de la mission 2 demandé le 22 déc. 2026 | Règles validées le 22 déc. 2026 (D18). Essai avec des élèves à prévoir |
 | Essai du prototype et extension | En attente | — |
-| Publication, destination et version | Sans objet | — |
+| Publication, destination et version | 25 déc. 2026 : mise en ligne demandée, adresse et catalogue choisis (D70) | Essai avec des élèves toujours à faire |
 
 ## Documents et essais
 
@@ -137,4 +137,4 @@ Relecture du 22 décembre 2026. Les valeurs suivantes ont été recalculées : 3
 - Éléments repris du premier jeu — [reprise-premier-jeu.md](reprise-premier-jeu.md)
 - Jeu modèle — [L’Enquête de la base](../../enquete-statistique/conception/scenario-et-bareme.md)
 - Exercices TeX — mission 1 : [Tj5w](../exercices/dossiers/Tj5w.tex), mission 2 : [bRg7](../exercices/dossiers/bRg7.tex), mission 3 : [Qm3f](../exercices/dossiers/Qm3f.tex), mission 4 : [Hc8n](../exercices/dossiers/Hc8n.tex), mission 5 : [Lx7s](../exercices/dossiers/Lx7s.tex), mission 6 : [Nw2k](../exercices/dossiers/Nw2k.tex), mission 7 : [Vt6p](../exercices/dossiers/Vt6p.tex), mission 8 : [Zk4n](../exercices/dossiers/Zk4n.tex), mission 9 : [Rw8d](../exercices/dossiers/Rw8d.tex), mission 10 : [Bq5t](../exercices/dossiers/Bq5t.tex), mission 11 : [Mc9d](../exercices/dossiers/Mc9d.tex), pas encore publiés dans exobase
-- Prototype — [mode d’emploi](../README.md#essayer-le-prototype). Aucun essai avec des élèves
+- Prototype — [mode d’emploi](../README.md#lancer-le-jeu-en-local). Aucun essai avec des élèves

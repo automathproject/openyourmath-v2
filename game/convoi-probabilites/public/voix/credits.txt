@@ -1,0 +1,28 @@
+Voix des personnages du Convoi
+
+Voix de synthèse fabriquées avec Piper (https://github.com/OHF-Voice/piper1-gpl)
+par tools/voix/generer.js, puis réglées en niveau sonore.
+Elles n’imitent aucune personne liée au jeu.
+
+La colonelle
+  Voix : fr_FR-siwis-medium
+  Données : SIWIS French Speech Synthesis Database, https://datashare.is.ed.ac.uk/handle/10283/2353
+  Licence : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Le sergent
+  Voix : fr_FR-upmc-medium, locuteur Pierre
+  Données : upmc-pierre-data, https://github.com/marytts/upmc-pierre-data
+  Licence : CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+L’adjudante
+  Voix : fr_FR-upmc-medium, locutrice Jessica
+  Données : upmc-jessica-data, https://github.com/marytts/upmc-jessica-data
+  Licence : CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+Le central radio
+  Voix : fr_FR-mls-medium, locuteur 2284
+  Données : Multilingual LibriSpeech, français, http://openslr.org/94/
+  Licence : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Les fichiers audio du sergent et de l’adjudante sont diffusés sous licence CC BY-SA 4.0,
+les autres sous licence CC BY 4.0.

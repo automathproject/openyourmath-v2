@@ -33,14 +33,18 @@ atelier.openyourmath.org {
 }
 
 # Jeux OpenYourMath (dossier game/ de ce dépôt), déployés à part dans
-# ~/jeu-catalogue et ~/enquete-base. Chaque jeu a son préfixe et son conteneur ;
-# tout le reste du domaine revient au catalogue. game/dev.js reproduit ce routage.
+# ~/jeu-catalogue, ~/enquete-base et ~/convoi-probabilites. Chaque jeu a son
+# préfixe et son conteneur ; tout le reste du domaine revient au catalogue. game/dev.js reproduit ce routage.
 jeu.openyourmath.org {
     encode zstd gzip
     # /enquete et /enquete/* : ancienne adresse, redirigée par le jeu (308).
     @enquete_statistique path /enquete-statistique /enquete-statistique/* /enquete /enquete/*
     handle @enquete_statistique {
         reverse_proxy enquete-base:3200
+    }
+    @convoi_probabilites path /convoi-probabilites /convoi-probabilites/*
+    handle @convoi_probabilites {
+        reverse_proxy convoi-probabilites:3230
     }
     handle {
         reverse_proxy jeu-catalogue:3300

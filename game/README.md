@@ -1,6 +1,6 @@
 # Jeux OpenYourMath
 
-[Catalogue des jeux](https://jeu.openyourmath.org/) · [Fiche pédagogique de L’Enquête de la base](enquete-statistique/pedagogie/README.md)
+[Catalogue des jeux](https://jeu.openyourmath.org/) · Fiches pédagogiques : [L’Enquête de la base](enquete-statistique/pedagogie/README.md) et [Le convoi](convoi-probabilites/pedagogie/README.md)
 
 **Pour créer un jeu avec une IA**, ouvrir le [message de démarrage ou de reprise](docs/prompt-nouveau-jeu.md). L’[entretien de conception](docs/protocole-conception-ia.md) guide les choix pédagogiques et les premiers essais. Pour préparer un cours, consulter les [documents pédagogiques](#documents-pédagogiques-dun-jeu).
 
@@ -46,6 +46,7 @@ Aux [points de validation](docs/protocole-conception-ia.md#points-de-validation)
 | Jeu | Pour les élèves | Pour préparer le cours | Pour faire évoluer le jeu |
 |---|---|---|---|
 | L’Enquête de la base | [Trois exercices au format openyourmath](enquete-statistique/exercices/README.md#imprimer-une-feuille), à imprimer sans solutions | [Corrigés raisonnés et vérifiés](enquete-statistique/exercices/README.md) | [Scénario, points et QCM](enquete-statistique/conception/scenario-et-bareme.md) · [Exploitation technique](enquete-statistique/README.md) · [Historique des versions](enquete-statistique/CHANGELOG.md) |
+| Le convoi | [Onze exercices au format openyourmath](convoi-probabilites/exercices/dossiers/), à imprimer sans solutions | [Fiche pédagogique](convoi-probabilites/pedagogie/README.md) · [Contenu des missions](convoi-probabilites/conception/missions.md) | [Scénario](convoi-probabilites/conception/scenario.md) · [Exploitation technique](convoi-probabilites/README.md) · [Historique des versions](convoi-probabilites/CHANGELOG.md) |
 
 ## Concevoir un jeu modulaire
 

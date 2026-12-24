@@ -10,14 +10,15 @@ Les jeux ne passent ni par `pnpm release:content` ni par `scripts/deploy-server.
 
 ## Repères
 
-| | Enquête | Catalogue |
-|---|---|---|
-| Source | `game/enquete-statistique/` | `game/catalogue/` |
-| Image | `enquete-base` | `jeu-catalogue` |
-| Répertoire sur le serveur | `~/enquete-base/deploy/` | `~/jeu-catalogue/deploy/` |
-| Conteneur | `enquete-base-jeu-1` | `jeu-catalogue-catalogue-1` |
-| Port dans le conteneur | 3200 | 3300 |
-| Données | volume `enquete-base_donnees` | aucune |
+| | Enquête | Convoi | Catalogue |
+|---|---|---|---|
+| Source | `game/enquete-statistique/` | `game/convoi-probabilites/` | `game/catalogue/` |
+| Image | `enquete-base` | `convoi-probabilites` | `jeu-catalogue` |
+| Répertoire sur le serveur | `~/enquete-base/deploy/` | `~/convoi-probabilites/deploy/` | `~/jeu-catalogue/deploy/` |
+| Conteneur | `enquete-base-jeu-1` | `convoi-probabilites-jeu-1` | `jeu-catalogue-catalogue-1` |
+| Port dans le conteneur | 3200 | 3230 | 3300 |
+| Utilisateur dans le conteneur | 11220 | 11222 | 11221 |
+| Données | volume `enquete-base_donnees` | volume `convoi-probabilites_donnees` | aucune |
 
 Dans le répertoire `deploy/` du serveur, `.version` contient la version en service et `.previous` celle que `rollback` remettra. Le dépôt openyourmath se trouve dans `~/automathproject/openyourmath-v2`.
 
@@ -189,7 +190,7 @@ ssh oym-vps './jeu-catalogue/deploy/release.sh rollback'
 1. **Adapter `deploy/`** à partir de [celui de l’enquête](../enquete-statistique/deploy/). Points à changer :
    - `compose.yaml` : `name`, `image` et l’alias réseau, qui est le nom que Caddy appellera ;
    - `release.sh` : le nom de l’image dans `docker image inspect` ;
-   - `Dockerfile` : l’utilisateur, le port, le chemin de santé et les fichiers copiés. Les UID 11220 et 11221 sont pris ;
+   - `Dockerfile` : l’utilisateur, le port, le chemin de santé et les fichiers copiés. Les UID 11220 à 11222 sont pris ;
    - `backup.sh` et `activite.cjs` : le service Compose et le chemin de la base. Sans données, retirer les deux, l’appel à `backup.sh` dans `release.sh` et le volume ;
    - `Dockerfile.dockerignore` : n’autoriser que le socle `commun/` et les fichiers du jeu utiles à l’exécution.
 2. **Ajouter le routage** dans le bloc jeu.openyourmath.org du [Caddyfile racine](../../Caddyfile), avant le `handle` final du catalogue :
