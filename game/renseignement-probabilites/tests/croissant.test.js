@@ -53,7 +53,7 @@ test("Lecture · même comptage à chaque affichage, puis épilogue du jeu", () 
         ({ state, response: v } = play(state, { action: "state", token }));
         contextes.add(v.missions.find((x) => x.id === m.id).courante.contexte);
       }
-      const x = e.gain ? 0 : (e.attendu ?? c.options.indexOf(e.propositions[0].texte));
+      const x = e.gain ? (e.attendu ?? 0) : (e.attendu ?? c.options.indexOf(e.propositions[0].texte));
       ({ state, response: v } = play(state, { action: "answer", token, i: c.id, essai: 1, x }));
     }
   assert.equal(contextes.size, 1);

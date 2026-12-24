@@ -85,6 +85,28 @@ export function nombre({ id, champ, attendu, pieges = [], ...reste }) {
   };
 }
 
+// Un emplacement à choisir sur un axe gradué : un seul essai, comme un pari, mais sans
+// hasard. Le gain est une fonction connue de la place choisie ; attendu : la meilleure.
+// Un choix est juste s’il perd au plus un point sur la meilleure place.
+export function emplacement({ min, max, pas, gain, attendu, temoin, ...reste }) {
+  return {
+    ...reste,
+    essais: 1,
+    attendu,
+    gain: (_, x) => gain(x),
+    tirer: (r) => ({ serie: String(r()) }),
+    publier: () => ({ type: "number", unite: reste.unite }),
+    corriger(_, x) {
+      if (!Number.isFinite(x) || x < min || x > max || !Number.isInteger((x - min) / pas))
+        throw Error(reste.refus);
+      return gain(x) >= gain(attendu) - 1;
+    },
+    commenter: () => undefined,
+    ecrire: (_, x) => x.toLocaleString("fr-FR") + " " + reste.unite,
+    temoin: ({ serie }, x) => temoin(serie, x),
+  };
+}
+
 // Un pari : un seul essai, pas de bonne réponse absolue. Le gain dépend du choix
 // et d’un tirage que le joueur ne connaît pas ; il peut être négatif.
 // mesures : facultatif, des essais payants à prendre avant de choisir (mesures.js) ; leur

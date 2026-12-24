@@ -61,6 +61,7 @@ Textes rédigés par l’IA, à relire par le concepteur en jouant. Le jeu les l
 | 3 `faisceau-proche` | À quel angle correspond une distance de $1$ km ? | Calculez $F(1)$, ou comparez cet angle à l’intervalle $\left]0,\frac{\pi}{2}\right[$ tout entier. |
 | 4 `faisceau-esperance` | Avant de calculer une espérance, il faut vérifier qu’elle existe. | Écrivez la fonction à intégrer, puis simplifiez-la pour $x$ très grand. Comparez-la à une fonction dont vous connaissez l’intégrale. |
 | 5 `faisceau-longueur` | Traduisez : la probabilité que l’éclair tombe avant la longueur $\ell$ vaut $0{,}9$. | Résolvez $F(\ell)=0{,}9$. Isolez d’abord l’arctangente. Si vous calculez une tangente, l’angle est en radians. |
+| 6 `faisceau-halte` | Deux choses coûtent des points : la route et le risque. Que devient chacune quand on s’éloigne de $O$ ? | Le convoi est repéré si $g-0{,}5\le X\le g+0{,}5$. Écrivez cette probabilité avec $F$, calculez-la pour quelques distances, puis comparez les points. |
 
 ## 4. La cible
 

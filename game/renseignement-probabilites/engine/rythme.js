@@ -8,8 +8,8 @@ const estimations = {
   balises: { enonce: 1, etapes: [1, 0.5, 1.5, 0.5, 1, 1, 2, 3] },
   // Probabilités totales, une formule à démontrer, puis un quantile avec un logarithme.
   barrage: { enonce: 1, essais: 1.5, etapes: [0.5, 2, 1.5, 1.5, 1.5, 1.5, 3] },
-  // Changement de variable, puis une intégrale divergente.
-  faisceau: { enonce: 1.5, essais: 1.5, etapes: [2, 1.5, 1, 2.5, 1.5] },
+  // Changement de variable, une intégrale divergente, puis un compromis à chiffrer.
+  faisceau: { enonce: 1.5, essais: 1.5, etapes: [2, 1.5, 1, 2.5, 1.5, 3] },
   // Une marginale à intégrer, un contre-exemple à trouver.
   cible: { enonce: 1.5, essais: 1.5, etapes: [0.5, 1.5, 1, 3, 2, 2, 1] },
   // Convolution, puis intégration par parties : l’étape de calcul la plus longue du jeu

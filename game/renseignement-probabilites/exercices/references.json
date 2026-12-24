@@ -270,11 +270,18 @@
         "fields": [
           "faisceau-longueur"
         ]
+      },
+      {
+        "anchor": "laquelle donne la meilleure note",
+        "fields": [
+          "faisceau-halte"
+        ]
       }
     ],
     "numbers": {
       "faisceau-proche": 0.5,
-      "faisceau-longueur": 6.313751514675041
+      "faisceau-longueur": 6.313751514675041,
+      "faisceau-halte": 3
     }
   },
   "menteur": {

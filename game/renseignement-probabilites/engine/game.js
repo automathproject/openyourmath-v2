@@ -78,7 +78,7 @@ function etapeFinie(e, { data, essais, fin }) {
     points: fin.delta,
     maximum: e.points,
     // La bonne formule simulée et, si l’étape est perdue, la dernière essayée.
-    temoin: e.temoin?.(),
+    temoin: e.temoin?.(data, essais.at(-1).x),
     rate: essais.at(-1).juste ? undefined : e.apercu?.(data, essais.at(-1).x),
   };
 }

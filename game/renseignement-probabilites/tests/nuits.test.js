@@ -8,7 +8,7 @@ import { direBilan, direNuit } from "../public/nuits.js";
 // change : premières décisions différentes de la bonne.
 const partie = (change = {}, seules = decisions) =>
   Object.fromEntries(seules.map(({ e }) => {
-    const x = change[e.id] ?? (e.gain ? 0 : e.attendu);
+    const x = change[e.id] ?? (e.gain ? (e.attendu ?? 0) : e.attendu);
     return [e.id, { data: { pics: true }, essais: [{ x, juste: e.gain ? true : x === e.attendu }] }];
   }));
 

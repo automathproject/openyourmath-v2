@@ -100,7 +100,7 @@ Un émetteur tournant est placé à 1 km d’une route rectiligne. Une colline a
 
 **Pourquoi un seul côté.** Avec les deux côtés, $X$ suit la loi de Cauchy, déjà traitée dans le cours, le TD (z2ZN) et le TP1 (Q07). Ici, réciter ses formules est une erreur repérable.
 
-**Étapes codées, validées le 22 décembre 2026 (D25).** Cinq étapes, 60 points. Les commentaires complets sont dans [faisceau.js](../engine/missions/faisceau.js), l’énoncé et le corrigé dans `Qm3f.tex`.
+**Étapes codées, validées le 22 décembre 2026 (D25).** Cinq étapes, puis une sixième ajoutée le 24 décembre (D65) : 70 points. Les commentaires complets sont dans [faisceau.js](../engine/missions/faisceau.js), l’énoncé et le corrigé dans `Qm3f.tex`.
 
 | Étape | Points | Réponse | Distracteurs et erreur typique |
 |---|---:|---|---|
@@ -109,8 +109,41 @@ Un émetteur tournant est placé à 1 km d’une route rectiligne. Une colline a
 | 3. $\mathrm{P}(X\le 1)$ | 10 | 0,5 | 0,25 : ouest compté · 0,637 : densité constante · 0,318 : densité prise pour une probabilité · 0,785 : angle · 1 |
 | 4. Espérance de $X$ | 10 | $+\infty$ | 1 km : $\tan(\mathrm{E}(\Theta))$ · 1 km : médiane · $+\infty$ car $X$ n’est pas bornée : bonne valeur, mauvaise raison · finie : intégrale crue convergente |
 | 5. Décision : longueur à surveiller pour voir 90 % des éclairs | 20 | $\tan(0{,}45\pi)\approx 6{,}3$ km | 3,08 : Cauchy · 1,8 : impacts réguliers · 1,41 : angle · 1,26 : facteur $\frac2\pi$ oublié · 0,9 : proportion · 0,025 : calculatrice en degrés |
+| 6. Halte : où garer le convoi (D65) | −11 à 10 | de 2,5 à 4 km | « le plus loin possible » : 3 points · 1 km, la médiane : −2 |
 
 **Contrôle automatique.** L’intégrale de la densité redonne la fonction de répartition ; au bilan, un histogramme simulé est comparé à la densité.
+
+### Où faire halte (D65, codée et validée le 24 décembre 2026)
+
+**L’idée de départ ne tient pas.** Le joueur devait placer un guetteur, qui voit la route à 1 km de chaque côté. Les éclairs sont de plus en plus rares en s’éloignant : le meilleur poste est toujours à 1 km de $O$, où il voit 70 % des éclairs, contre 30 % à 2 km et 14 % à 3 km. Un second guetteur se place juste après le premier, à 3 km. Une fois la densité connue, il n’y a plus rien à décider. C’est le défaut des lieux retirés de la mission 9.
+
+**Ce qui tient : placer le convoi.** Il doit éviter les éclairs, et deux raisons s’opposent. Près de $O$, il risque d’être éclairé ; loin de $O$, il perd du temps.
+
+**Ce que lit le joueur.** « Le convoi doit s’arrêter sur la route, à l’est de $O$. Pendant la halte, l’émetteur envoie un seul éclair. S’il tombe à moins de 500 m du convoi, le convoi est repéré. À quelle distance de $O$ garez-vous le convoi ? » La règle des points est écrite juste au-dessus de la route. Le sergent se trompe : « Garons-nous le plus loin possible. Là-bas, on ne risque rien. »
+
+**Ce que fait le joueur.** Il fait glisser le convoi le long de la route, dans la vallée en 3D ou sur le dessin, ou il tape la distance : de 0 à 8 km, par pas de 500 m. Il valide une seule fois. L’écran affiche la distance et les points perdus en route, mais pas le risque : c’est à lui de le calculer. Il peut aussi l’estimer avec les éclairs de « Essayer sur place ».
+
+**Points.** On part de 20. Chaque kilomètre coûte 2 points. Chaque tranche de 10 % de risque en coûte 6. On arrondit à l’entier.
+
+| Distance de $O$, en km | 0 | 0,5 | 1 | 2 | 3 | 4 | 6 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Risque d’être repéré | 30 % | 50 % | 33 % | 13 % | 7 % | 4 % | 2 % | 1 % |
+| Points | 2 | −11 | −2 | 8 | **10** | **10** | 7 | 3 |
+
+- Le meilleur choix rapporte 10 points, de 2,5 à 4 km : le joueur n’a pas à viser un point exact.
+- « Le plus loin possible » rapporte 3 points, et la médiane, 1 km, en coûte 2.
+- Un choix compte comme juste, pour le bonus et l’écran enseignant, s’il rapporte au moins 9 points : de 2,5 à 5 km.
+- Les points dépendent du risque choisi, pas du tirage : on ne perd rien par malchance, comme à la mission 9 (D27).
+
+**Le calcul.** À la distance $g$, le risque vaut $\mathrm{P}(g-0{,}5\le X\le g+0{,}5)=F(g+0{,}5)-F(g-0{,}5)$. À 3 km : $F(3{,}5)-F(2{,}5)\approx 0{,}823-0{,}758=0{,}065$, donc $20-6-3{,}9\approx 10$ points. Piège : en $O$, la moitié ouest de la zone est derrière la colline, donc $F(-0{,}5)=0$ et le risque est de 30 %, moins qu’à 500 m, où il atteint 50 %.
+
+**Ce que cela apporte.** Les cinq étapes actuelles ne font calculer que des $F(x)$. Celle-ci fait utiliser la probabilité d’un intervalle, puis comparer deux coûts.
+
+**Correction.** Le convoi reste à la place choisie, 200 éclairs tombent, ceux qui l’auraient repéré s’allument. Une courbe montre les points selon la distance, avec le choix du joueur et le sommet.
+
+**Place dans la mission.** Sixième étape, après les cinq autres, inchangées. La mission passe de 60 à 70 points et demande environ 3 minutes de plus. Une partie où la mission était finie la retrouve ouverte sur cette étape.
+
+**En 3D.** La caméra recule pour montrer 8 km de la vraie route, avec ses bornes ; les lieux 4 et 5 s’effacent. L’échelle suit la distance ouest-est, donc le virage après 7 km paraît un peu long. L’énoncé et le corrigé sont la dernière question de `Qm3f.tex`.
 
 <a id="mission-cible"></a>
 

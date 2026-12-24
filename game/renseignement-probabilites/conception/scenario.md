@@ -78,7 +78,7 @@ Les textes complets sont dans [debats.js](../engine/debats.js), qui fait foi. Ap
 
 - **Situation.** Un émetteur tournant, caché à 1 km de la route, envoie des éclairs dans des directions uniformes. Une colline arrête ceux qui partent vers l’ouest. Des capteurs relèvent leur point d’impact sur la route.
 - **Le sergent.** « Angle uniforme, donc impacts uniformes. »
-- **Décision.** Donner la loi des impacts, puis la longueur de route à surveiller pour voir neuf éclairs sur dix.
+- **Décision.** Donner la loi des impacts, puis la longueur de route à surveiller pour voir neuf éclairs sur dix. Choisir enfin où le convoi fait halte : près, il risque d’être repéré ; loin, il perd du temps.
 - **Pièce du carnet.** *Des impacts bien réels, mais une espérance infinie. À garder.*
 
 ### 4. La cible — couples

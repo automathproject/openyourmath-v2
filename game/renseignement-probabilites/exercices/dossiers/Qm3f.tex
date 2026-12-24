@@ -27,4 +27,14 @@ qui tend vers $+\infty$ quand $A$ tend vers $+\infty$. Comme $X$ est positive, $
 \reponse{Si l'on surveille la route de $O$ jusqu'à la distance $x>0$, on voit l'éclair exactement quand $X\leq x$. La probabilité de le voir est donc $\mathrm{P}(X\leq x)=F(x)$, et on cherche $x$ tel que $F(x)=0{,}9$. D'après la première question,
 \[\frac{2}{\pi}\arctan x=0{,}9\iff\arctan x=0{,}45\,\pi\iff x=\tan(0{,}45\,\pi)\approx 6{,}31.\]
 La deuxième équivalence est valable car $0{,}45\,\pi\in\left]0,\frac{\pi}{2}\right[$. Il faut surveiller environ $6{,}3$ km.}
+\question{Un convoi s'arrête sur la route, à l'est de $O$ et à la distance $g\geq 0$ de $O$, en kilomètres. Pendant son arrêt, l'émetteur envoie un seul éclair. Le convoi est repéré si cet éclair tombe à moins de $500$ m de lui. On note $r(g)$ la probabilité qu'il soit repéré. S'éloigner fait perdre du temps : on attribue à cet arrêt la note $S(g)=20-2g-60\,r(g)$. Exprimer $r(g)$ à l'aide de $F$. Parmi les distances $0$ ; $0{,}5$ ; $1$ ; \dots{} ; $8$ km, laquelle donne la meilleure note ?}
+\reponse{Le convoi est repéré si $g-0{,}5\leq X\leq g+0{,}5$. Comme $X$ admet une densité, $\mathrm{P}(X=a)=0$ pour tout réel $a$, donc inclure ou non les bornes ne change rien :
+\[r(g)=F(g+0{,}5)-F(g-0{,}5).\]
+Si $g<0{,}5$, alors $F(g-0{,}5)=0$. Comme $r(g)\geq 0$, on a $S(g)\leq 20-2g\leq 10$ dès que $g\geq 5$. Il reste à calculer les valeurs pour $g<5$ :
+\[\begin{array}{c|cccccccccc}
+g & 0 & 0{,}5 & 1 & 1{,}5 & 2 & 2{,}5 & 3 & 3{,}5 & 4 & 4{,}5 \\ \hline
+r(g) & 0{,}295 & 0{,}500 & 0{,}330 & 0{,}205 & 0{,}132 & 0{,}090 & 0{,}065 & 0{,}049 & 0{,}038 & 0{,}030 \\
+S(g) & 2{,}29 & -11{,}00 & -1{,}83 & 4{,}71 & 8{,}07 & 9{,}58 & 10{,}10 & 10{,}07 & 9{,}72 & 9{,}18
+\end{array}\]
+La meilleure note est $S(3)\approx 10{,}10>10$ : le convoi doit s'arrêter à $3$ km de $O$. La note varie peu entre $2{,}5$ et $4$ km. Plus près de $O$, le risque d'être repéré domine ; plus loin, ce risque ne baisse presque plus et le temps perdu l'emporte.}
 }

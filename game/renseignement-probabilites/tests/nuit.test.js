@@ -7,7 +7,7 @@ import missions from "../engine/missions/index.js";
 
 const parfaites = (autres = {}, data = { pics: false }) =>
   Object.fromEntries(decisions.map(({ e }) => {
-    const x = autres[e.id] ?? (e.gain ? 0 : e.attendu);
+    const x = autres[e.id] ?? (e.gain ? (e.attendu ?? 0) : e.attendu);
     return [e.id, { data, essais: [{ x, juste: e.gain ? e.gain(data, x) > 0 : e.corriger(data, x) }] }];
   }));
 const ligne = (n, titre) => n.lignes.find((l) => l.titre === titre);

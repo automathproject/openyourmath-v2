@@ -77,8 +77,53 @@ const quatre = ({ solution } = {}) =>
         ? `<path class="seuil" d="M${X(0)} ${Y(0.9)}H${X(38)}V${Y(0)}"/>`
         : `<g class="curseur"><path class="seuil"/>${lois.map(() => `<circle class="lu" r="5"/>`).join("")}</g>`),
   });
+// Glisser sur la figure ou déplacer le curseur remplit le champ, de demi en demi.
+// lire : de l’abscisse du dessin à la valeur.
+function suivre({ svg, curseur, champ, max, lire }) {
+  const choisir = (t) => {
+    champ.value = String(Math.round(2 * Math.min(max, Math.max(0, t))) / 2).replace(".", ",");
+    champ.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  curseur.oninput = (ev) => {
+    ev.stopPropagation();
+    choisir(Number(curseur.value));
+  };
+  const viser = (ev) => choisir(lire(new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse()).x));
+  svg.onpointerdown = (ev) => {
+    svg.setPointerCapture(ev.pointerId);
+    viser(ev);
+  };
+  svg.onpointermove = (ev) => svg.hasPointerCapture(ev.pointerId) && viser(ev);
+}
+// La halte du convoi, mission 3 : la route de 0 à 8 km, le convoi et la zone où un éclair
+// le révèle. Le risque n’est jamais écrit : c’est au joueur de le calculer.
+const GLISSER = "Faites glisser le convoi le long de la route.";
+const HALTE = { max: 8, portee: 0.5, route: 2 };
+const enX = (km) => 44 + 61 * km;
+const camion = `<rect x="-17" y="-17" width="21" height="13" rx="2"/><path d="M6 -14h6l5 6v4H6z"/><circle cx="-10" cy="-3" r="4"/><circle cx="10" cy="-3" r="4"/>`;
+const route = (y, contenu, nom) => `<svg viewBox="0 0 560 ${y + 36}" role="img" aria-label="${nom}">${contenu}<path class="pont" d="M${enX(0)} ${y}H556"/><path class="colline" d="M0 ${y}Q14 ${y - 34} 30 ${y - 14}T${enX(0)} ${y}Z"/>${Array.from({ length: HALTE.max + 1 }, (_, k) => `<path class="pont" d="M${enX(k)} ${y - 4}v8"/><text text-anchor="middle" x="${enX(k)}" y="${y + 28}">${k === HALTE.max ? k + " km" : k || "O"}</text>`).join("")}</svg>`;
 // Étapes qui se lisent sur une figure : le curseur et le champ se suivent.
 export const lectures = {
+  "faisceau-halte": {
+    nom: "Votre choix, au curseur ou au clavier",
+    html: () => `<div class="lecture halte"><p class="regle"><b>20 points</b> au départ · <b>− 2</b> par kilomètre · <b>− 6</b> par tranche de 10 % de risque</p>${route(46, `<g class="convoi"><rect class="alerte" x="${-61 * HALTE.portee}" y="-34" width="${122 * HALTE.portee}" height="40"/><g class="camion">${camion}</g></g>`, "La route à l’est de O, de 0 à 8 km, et le convoi. Un éclair dans la bande colorée le révèle.")}<input type="range" min="0" max="${HALTE.max}" step="0.5" value="0" aria-label="Distance du convoi à O, en kilomètres"><p class="cout">${GLISSER}</p></div>`,
+    brancher(racine, champ) {
+      const svg = racine.querySelector("svg"), curseur = racine.querySelector("[type=range]");
+      const placer = () => {
+        const x = Number(champ.value.replace(",", ".")), choisi = champ.value.trim() !== "" && x >= 0 && x <= HALTE.max;
+        svg.querySelector(".convoi").setAttribute("transform", `translate(${enX(choisi ? x : 0)} 46)`);
+        svg.querySelector(".convoi").classList.toggle("attente", !choisi);
+        curseur.value = choisi ? x : 0;
+        const perdus = HALTE.route * x, texte = !choisi ? GLISSER
+          : `${x ? `À ${fr(x, 1)} km de O : ${fr(perdus, 0)} point${perdus > 1 ? "s" : ""} perdu${perdus > 1 ? "s" : ""} en route` : "En O : rien de perdu en route"}. À vous de calculer le risque.`;
+        curseur.setAttribute("aria-valuetext", texte);
+        racine.querySelector(".cout").textContent = texte;
+      };
+      suivre({ svg, curseur, champ, max: HALTE.max, lire: (x) => (x - enX(0)) / 61 });
+      champ.addEventListener("input", placer);
+      placer();
+    },
+  },
   "max-lecture": {
     html: () => `<div class="lecture">${quatre()}<input type="range" min="0" max="${FIN}" step="0.5" value="0" aria-label="Durée en minutes, curseur du graphique"></div>`,
     brancher(racine, champ) {
@@ -98,23 +143,7 @@ export const lectures = {
           c.setAttribute("cy", Y(hauteurs[k]));
         });
       };
-      const choisir = (t) => {
-        champ.value = String(Math.round(2 * Math.min(FIN, Math.max(0, t))) / 2).replace(".", ",");
-        champ.dispatchEvent(new Event("input", { bubbles: true }));
-      };
-      curseur.oninput = (ev) => {
-        ev.stopPropagation();
-        choisir(Number(curseur.value));
-      };
-      const viser = (ev) => {
-        const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
-        choisir(((p.x - g) / (L - g - d)) * FIN);
-      };
-      svg.onpointerdown = (ev) => {
-        svg.setPointerCapture(ev.pointerId);
-        viser(ev);
-      };
-      svg.onpointermove = (ev) => svg.hasPointerCapture(ev.pointerId) && viser(ev);
+      suivre({ svg, curseur, champ, max: FIN, lire: (x) => ((x - g) / (L - g - d)) * FIN });
       champ.addEventListener("input", placer);
       placer();
     },
@@ -342,9 +371,20 @@ const erreurs = (b) => {
   return `<svg viewBox="0 0 560 262" role="img" aria-label="Erreurs moyennes de séries de 64 mesures. Avec un bruit normal, presque toutes restent entre moins 0,5 et 0,5 mètre. Avec des pics rares, un second groupe apparaît au-delà de 0,5 mètre.">${bande(4, "Bruit normal", b.regulier)}${bande(126, "Pics rares", b.rares)}${[-1, -0.5, 0, 0.5, 1, 1.5, 2].map((v) => `<text text-anchor="middle" x="${x(v)}" y="248">${v.toLocaleString("fr-FR").replace("-", "−")}</text>`).join("")}</svg>`;
 };
 
+// Correction de la halte : les points selon la distance, puis 200 éclairs sur la route.
+const compromis = ({ x, portee, notes, impacts }) => {
+  const y = (s) => 118 - 9 * s, note = notes.find(([g]) => g === x)[1], base = 268;
+  const vus = impacts.filter((v) => Math.abs(v - x) <= portee).length, loin = impacts.filter((v) => v > 8.2).length;
+  const svg = route(base, `<rect class="bonne" x="${enX(2.5)}" y="14" width="${enX(4) - enX(2.5)}" height="${y(-11) - 8}"/>${[-10, 0, 10].map((s) => `<path class="grille" d="M${enX(0)} ${y(s)}H${enX(8)}"/><text text-anchor="end" x="${enX(0) - 6}" y="${y(s) + 5}">${String(s).replace("-", "−")}</text>`).join("")}
+<polyline class="theorie" points="${notes.map(([g, s]) => enX(g) + "," + y(s).toFixed(1)).join(" ")}"/>${notes.map(([g, s]) => `<circle class="note" cx="${enX(g)}" cy="${y(s).toFixed(1)}" r="3"/>`).join("")}<path class="seuil" d="M${enX(x)} ${y(note).toFixed(1)}V${base}"/><circle class="choix" cx="${enX(x)}" cy="${y(note).toFixed(1)}" r="7"/>
+${impacts.filter((v) => v <= 8.2).map((v) => `<path class="eclair ${Math.abs(v - x) <= portee ? "vu" : ""}" d="M${enX(v).toFixed(1)} ${base - 34}V${base - 2}"/>`).join("")}`, `Points selon la distance de la halte : ${notes.map(([g, s]) => `${fr(g, 1)} km, ${fr(s, 1)}`).join(" ; ")}.`);
+  return figure(svg, `En haut, les points selon la distance ; le point jaune est votre choix, la bande claire les meilleures places. Sur la route, $200$ éclairs simulés : $${vus}$ auraient révélé le convoi (en jaune), ${loin ? `$${loin}$ sont tombés trop loin pour figurer ici` : "aucun n’est tombé au-delà du dessin"}.`);
+};
+
 // Figure jointe à l’explication d’une étape terminée.
 export const figures = {
   repartition: () => figure(attente(), "La fonction de répartition de l’attente, en minutes."),
+  "faisceau-halte": compromis,
   "faisceau-densite": () =>
     figure(rayons(), "Huit éclairs séparés de 10° chacun. Les angles sont réguliers, pas les impacts."),
   "depart-densite": () =>

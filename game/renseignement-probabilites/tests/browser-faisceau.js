@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parcours } from "./navigateur.js";
 
-await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option, jusqua }) => {
+await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan, halte du convoi et bilan vérifiés sur mobile et ordinateur.", async ({ page, mobile, controle, valider, etape, option, jusqua }) => {
   const a = await mobile();
   await a.click("#solo");
   await a.click("[data-mission=faisceau]");
@@ -9,22 +9,22 @@ await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan e
     await option(a, tex).click();
     await valider(a);
   };
-  await etape(a, 1);
+  await etape(a, 1, 6);
   await controle(a, "faisceau-mobile-1");
   await formule(/dfrac12\+/);
   await a.getByText(/derrière la colline/).waitFor();
   await formule(/^\\dfrac\{2\}\{\\pi\}\\arctan x$/);
-  await etape(a, 2);
+  await etape(a, 2, 6);
   await formule(/^\\dfrac\{2\}\{\\pi\(1\+x\^2\)\}$/);
-  await etape(a, 3);
+  await etape(a, 3, 6);
   await a.fill("[name=x]", "2/π×arctan(1)");
   await a.getByText("= 0,5", { exact: true }).waitFor();
   await valider(a);
-  await etape(a, 4);
+  await etape(a, 4, 6);
   await controle(a, "faisceau-mobile-4");
   await a.locator(".option", { hasText: "diverge." }).click();
   await valider(a);
-  await etape(a, 5);
+  await etape(a, 5, 6);
   await a.fill("[name=x]", "1,8");
   await valider(a);
   await a.getByText(/de plus en plus rares/).waitFor();
@@ -33,7 +33,23 @@ await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan e
   await a.locator("[name=x]").pressSequentially("0,45π)");
   await a.getByText("≈ 6,31375", { exact: true }).waitFor();
   await valider(a);
-  await jusqua(a, a.getByText("Mission accomplie · 45 / 60 points"));
+  await etape(a, 6, 6);
+  // Le curseur, le champ et le dessin se suivent ; le risque n’est écrit nulle part.
+  await a.getByText("Faites glisser le convoi le long de la route.").waitFor();
+  const route = await a.locator(".halte svg").boundingBox();
+  await a.mouse.click(route.x + route.width * 0.95, route.y + route.height * 0.5);
+  assert.equal(await a.inputValue("[name=x]"), "8");
+  await a.getByText(/À 8 km de O : 16 points perdus/).waitFor();
+  await a.press(".halte [type=range]", "ArrowLeft");
+  assert.equal(await a.inputValue("[name=x]"), "7,5");
+  await a.fill("[name=x]", "3");
+  assert.doesNotMatch(await a.innerText("#etape"), /6,5|0,065/);
+  await controle(a, "faisceau-mobile-6");
+  await valider(a);
+  await a.getByText(/C’est un bon compromis/).waitFor();
+  assert((await a.locator(".eclair").count()) > 150);
+  await controle(a, "faisceau-mobile-6-correction");
+  await jusqua(a, a.getByText("Mission accomplie · 55 / 70 points"));
   await controle(a, "faisceau-mobile-bilan");
   await a.click("#personal");
   await a.waitForSelector("#secret:not([hidden])");
@@ -43,7 +59,7 @@ await parcours("Le faisceau · loi des impacts, espérance infinie, touche tan e
   await b.fill("#reprise input", code);
   await b.click("#reprise button");
   await b.click("[data-mission=faisceau]");
-  await jusqua(b, b.getByText("Mission accomplie · 45 / 60 points"));
+  await jusqua(b, b.getByText("Mission accomplie · 55 / 70 points"));
   await b.evaluate(() => document.querySelectorAll(".finie").forEach((d) => (d.open = true)));
   assert.equal(await b.locator(".rayon").count(), 8);
   await controle(b, "faisceau-bureau");

@@ -106,6 +106,13 @@ const scene = vue3d({
   nuitee: (e) => compterNuits(e),
   bruit: son.bruit,
   essayer: (rang) => mesurer(rang),
+  garer(km) {
+    // Le curseur de la question borne et arrondit lui-même.
+    const curseur = $(".halte [type=range]");
+    if (!curseur) return;
+    curseur.value = km;
+    curseur.dispatchEvent(new Event("input"));
+  },
   hote: $("#scene"),
   ouvrir: (id) => !dossier && ouvrirDossier(id),
   echec() {
@@ -152,6 +159,15 @@ function surLeTerrain(page) {
   scene.mesurer((affichage.ou().volet === "mesures" && dossier && enCours(mission())?.mesures) || undefined);
   scene.reagir(oui && affichage.ou().volet === "infos" ? { id: dossier, bilan: mission().bilan } : undefined);
   if (oui && vuDeFace !== undefined) commenter(vuDeFace);
+  halter(page);
+}
+// La halte de la mission 3 : la scène suit la question, puis sa correction.
+function halter(page = affichage.ou().page) {
+  const id = "faisceau-halte", m = dossier && data && mission();
+  if (m && page === "etape" && enCours(m)?.id === id) {
+    const x = Number($("#valeur")?.value.replace(",", ".") || 0);
+    if (x >= 0 && x <= 8) scene.halter({ x });
+  } else scene.halter(m && page === "fini-" + id ? m.finies.find((e) => e.id === id).temoin : undefined);
 }
 // Un histogramme vu de face a son propre commentaire.
 let vuDeFace;
@@ -506,7 +522,7 @@ function saisie(e, texte = math) {
       return `<label class="option ${essayee ? "essayee" : ""}"><input type="radio" name="x" value="${k}" required ${essayee ? "disabled" : ""}><span>${texte(o)}${e.notes ? `<small>${math(e.notes[k])}</small>` : ""}</span></label>`;
     }).join("")}</fieldset>`;
   const lecture = lectures[e.id];
-  return `${lecture ? lecture.html() : ""}<div class="nombre"><label for="valeur">${lecture ? "Votre lecture, au curseur ou au clavier" : "Votre réponse, un nombre ou un calcul"}</label><span><input id="valeur" name="x" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required> ${esc(e.unite ?? "")}</span>${lecture ? "" : clavierCalcul()}</div>`;
+  return `${lecture ? lecture.html() : ""}<div class="nombre"><label for="valeur">${lecture ? (lecture.nom ?? "Votre lecture, au curseur ou au clavier") : "Votre réponse, un nombre ou un calcul"}</label><span><input id="valeur" name="x" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required> ${esc(e.unite ?? "")}</span>${lecture ? "" : clavierCalcul()}</div>`;
 }
 
 const formulaire = (e, texte) => `${e.retour ? `<div class="${e.retour.apercu ? "avec-figure" : ""}"><p id="retour" class="retour"><b>Pas encore.</b> ${math(e.retour.texte)}</p>${e.retour.apercu ? `<div class="figures">${essai(e.retour.apercu)}</div>` : ""}</div>` : ""}
@@ -601,7 +617,11 @@ ${d ? debat(d) : ""}`;
     $("#radio h2").focus({ preventScroll: true });
   };
   const valeur = () => new FormData(form).get("x") ?? "";
-  form.oninput = () => sync.draft(e.id, { x: valeur() });
+  form.oninput = () => {
+    sync.draft(e.id, { x: valeur() });
+    halter();
+  };
+  halter();
   form.onsubmit = (ev) => {
     ev.preventDefault();
     commande(async () => {

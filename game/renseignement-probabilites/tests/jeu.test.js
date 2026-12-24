@@ -57,8 +57,8 @@ function partie(t) {
 }
 const voir = (v, id) => v.missions.find((m) => m.id === id);
 // Le premier choix d’un pari est le choix sûr, quel que soit le tirage.
-const juste = (e) => (etape[e.id].gain ? 0 : etape[e.id].attendu ?? position(etape[e.id], e.options));
-const gagne = (e) => (e.gain ? e.gain({}, 0) : e.points);
+const juste = (e) => (etape[e.id].gain ? (etape[e.id].attendu ?? 0) : etape[e.id].attendu ?? position(etape[e.id], e.options));
+const gagne = (e) => (e.gain ? e.gain({}, e.attendu ?? 0) : e.points);
 
 for (const m of missions)
   test(m.titre + " · parcours parfait, étapes suivantes cachées, bilan", async (t) => {

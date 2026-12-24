@@ -82,6 +82,10 @@ export const indices = {
     "Traduisez : la probabilité que l’éclair tombe avant la longueur $\\ell$ vaut $0{,}9$.",
     "Résolvez $F(\\ell)=0{,}9$. Isolez d’abord l’arctangente. Si vous calculez une tangente, l’angle est en radians.",
   ],
+  "faisceau-halte": [
+    "Deux choses coûtent des points : la route et le risque. Que devient chacune quand on s’éloigne de $O$ ?",
+    "Le convoi est repéré si $g-0{,}5\\le X\\le g+0{,}5$. Écrivez cette probabilité avec $F$, calculez-la pour quelques distances, puis comparez les points.",
+  ],
   "carre-densite": [
     "« Uniforme » veut dire que la densité est constante dans la zone.",
     "L’intégrale de la densité vaut $1$ : constante × aire $=1$. Attention à la longueur du côté.",
@@ -287,7 +291,7 @@ export const indices = {
   ],
 };
 
-// Le pari de la mission 9 n’offre qu’un essai : une piste, pas de méthode.
+// Le pari de la mission 9 n’a pas de bonne réponse à calculer : une piste, pas de méthode.
 export const PISTE = 1, METHODE = 2;
 const VOIX = ["Le sergent", "L’adjudante"];
 // Qui défend un avis dans une question n’y donne pas d’indice : le central répond à sa

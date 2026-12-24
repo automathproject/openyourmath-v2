@@ -25,7 +25,7 @@ await parcours("Épilogue · partie complète, carte du convoi et nuit finale v�
     for (const m of liste)
       for (const e of m.etapes) {
         const c = v.missions.find((x) => x.id === m.id).courante;
-        const juste = e.gain ? 0 : (e.attendu ?? c.options.indexOf(e.propositions[0].texte));
+        const juste = e.gain ? (e.attendu ?? 0) : (e.attendu ?? c.options.indexOf(e.propositions[0].texte));
         // La première mission est jouée au second essai : le convoi en garde une trace.
         const premier = ecarts[e.id] ?? (m.id === "balises" && c.options ? (juste + 1) % c.options.length : undefined);
         for (const [k, x] of [premier, juste].filter((x) => x !== undefined).entries())

@@ -18,7 +18,7 @@ await parcours("Réactions des lieux · bilan, énoncé replié, rejouer, essai 
     for (const m of liste)
       for (const e of m.etapes) {
         const { options } = v.missions.find((x) => x.id === m.id).courante;
-        v = await appel({ ...cle, action: "answer", i: e.id, essai: 1, x: e.gain ? 0 : e.attendu ?? options.indexOf(e.propositions[0].texte) });
+        v = await appel({ ...cle, action: "answer", i: e.id, essai: 1, x: e.gain ? (e.attendu ?? 0) : e.attendu ?? options.indexOf(e.propositions[0].texte) });
       }
     await p.goto(p.url());
     await p.reload();

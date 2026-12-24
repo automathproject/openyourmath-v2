@@ -24,7 +24,7 @@ await parcours("Mille nuits · déroulé, compte, retour au poste, 2D et télép
   for (const m of missions)
     for (const e of m.etapes) {
       const { options } = v.missions.find((x) => x.id === m.id).courante;
-      const juste = e.gain ? 0 : e.attendu ?? options.indexOf(e.propositions[0].texte);
+      const juste = e.gain ? (e.attendu ?? 0) : e.attendu ?? options.indexOf(e.propositions[0].texte);
       for (const [k, x] of (e.id === "marge" ? [12, juste] : [juste]).entries())
         v = await appel({ ...cle, action: "answer", i: e.id, essai: k + 1, x });
     }

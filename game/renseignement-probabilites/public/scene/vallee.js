@@ -5,6 +5,7 @@ import * as T from "../kit/three.module.min.js";
 import { primitives } from "../kit/engine/graphics/primitives.js";
 import { ciel as creerCiel } from "./ciel.js";
 import { eau, torrent } from "./eau.js";
+import { creerHalte } from "./halte.js";
 import { calendrier, DUREE, marques } from "./nuits.js";
 import { modeles } from "./modeles.js";
 import { CENTRE, KM_ROUTE, KM_ZONE, reperes } from "./reperes.js";
@@ -472,6 +473,27 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     gestes[8].montrer(e, maintenant);
     voisins();
   }
+  // Mission 3 : la halte. Le camion d’essai du barrage sert ici de convoi.
+  const kmRoute = (k) => {
+    let a = 0.2, b = 0.5;
+    for (let i = 0; i < 18; i++) {
+      const c = (a + b) / 2;
+      if (route(c).x < LIEUX[2][0] + KM_ROUTE * k) a = c;
+      else b = c;
+    }
+    return a;
+  };
+  const arret = creerHalte(g, { ou: (k) => route(kmRoute(k)), garer: (k) => avancerCamion(essai, kmRoute(k)), camion: essai, reduce });
+  let halte;
+  function halter(e) {
+    const change = !e !== !halte;
+    halte = e;
+    arret.montrer(e, maintenant);
+    if (!change) return;
+    gestes[2].borner(!e);
+    voisins();
+    if (vise === 2) viser(2);
+  }
   // La réaction du lieu, quand le bilan de sa mission est affiché.
   const faites = {};
   let reaction, avance = 0, loi, profil = 0;
@@ -534,7 +556,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
   function voisins() {
     for (const c of camions) c.visible = essaye === undefined && !reaction && !mesure;
     const cache = { 1: 2, 2: 3, 3: 2 }[reaction?.k ?? essaye];
-    groupes.forEach((p, j) => (p.visible = j !== cache));
+    groupes.forEach((p, j) => (p.visible = j !== cache && !(halte && j === 4)));
   }
   function essayer(e) {
     const k = { barrage: 1, faisceau: 2, cible: 3 }[e?.id];
@@ -544,7 +566,8 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (k !== 1) {
       passage = undefined;
       cacherFile();
-      essai.visible = chrono.visible = false;
+      essai.visible = !!halte;
+      chrono.visible = false;
     }
     if (k === undefined) return;
     gestes[k].essayer(e);
@@ -733,7 +756,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       : reaction?.k === k && loi !== undefined ? deFace(reaction.jeu.lois[loi].vue, x, z - 1.7)
       : reaction?.k === k && reaction.jeu.vue ? situer(reaction.jeu.vue, x, z - 1.7) : {
           1: { position: [x + 1.7, 3.1, z + 6.1], lookAt: [x + 0.75, 1.15, z - 1.9] },
-          2: { position: [x + 3.8, 5.6, z + 7], lookAt: [x + 3.1, 0.8, z - 1.3] },
+          2: halte ? { position: [x + 6.5, etroit ? 8.5 : 6.2, z + (etroit ? 13 : 11)], lookAt: [x + 6.5, 0.9, z - 0.2] } : { position: [x + 3.8, 5.6, z + 7], lookAt: [x + 3.1, 0.8, z - 1.3] },
           3: { position: [x + (etroit ? 3.5 : 4.9), etroit ? 4.6 : 6.2, z + (etroit ? 3.1 : 4.7)], lookAt: [x + 0.2, 0.5, z - 0.8] },
         }[k] ?? { position: [x + 1.6, 4.4, z + 6.4], lookAt: [x, 1.15, z - 1.2] };
     if (reduce) {
@@ -810,6 +833,7 @@ export function vallee(contexte, pose, pilote, etroit = false) {
     if (auDepart !== undefined && (auDepart += dt) > 5.2) lever0();
     if (passage) avancer(t);
     if (mesure) gestes[8].avancer(t);
+    if (halte) arret.avancer(t);
     if (nuits && passe < DUREE) {
       if (scene.visible) passe += dt;
       return void (glisserVue(t), montrerNuits(dt));
@@ -844,5 +868,5 @@ export function vallee(contexte, pose, pilote, etroit = false) {
       }
     }
   }
-  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, mesurer, reagir, detailler, viseLoi, nuits: rejouerNuits, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
+  Object.assign(pilote, { placer, viser, partir, passer: lever0, essayer, mesurer, halter, reagir, detailler, viseLoi, nuits: rejouerNuits, pointer, alleger: () => (aAlleger = true), montrer: (oui) => (scene.visible = oui) });
 }

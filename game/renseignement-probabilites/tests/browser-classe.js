@@ -25,7 +25,7 @@ await parcours("Classe · séance, QR code, ouverture en direct, suivi, erreurs,
   const lou = await mobile();
   await lou.goto(lou.url() + "#rejoindre=" + code);
   await lou.reload();
-  assert.equal(await lou.locator("#rejoindre [name=code]").inputValue(), code);
+  await lou.waitForFunction((c) => document.querySelector("#rejoindre [name=code]")?.value === c, code);
   await lou.fill("#rejoindre [name=name]", "Lou");
   await lou.click("#rejoindre button");
   await lou.getByText("Aucun dossier n’est encore ouvert").waitFor();

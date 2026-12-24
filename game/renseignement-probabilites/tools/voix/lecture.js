@@ -18,6 +18,7 @@ const FORMULES = {
   "10\\,\\mathrm{P}(X>10)": "10 fois la probabilité que X dépasse 10",
   "\\mathrm{P}(\\lvert Z-\\mathrm{E}(Z)\\rvert\\ge\\varepsilon)\\le\\dfrac{\\mathrm{V}(Z)}{\\varepsilon^2}": "La probabilité que l’écart entre Z et son espérance atteigne epsilon est au plus la variance de Z, divisée par epsilon au carré",
   "T_A": "T A", "T_B": "T B", "(T_A,T_B)": "T A, T B", "T_A<T_B": "T A est inférieur à T B", "T_A=t": "T A égal à t",
+  "g-0{,}5\\le X\\le g+0{,}5": "X est entre g moins 0,5 et g plus 0,5",
   "X\\le x": "X inférieur ou égal à x", "C\\le 50": "C inférieur ou égal à 50", "R<\\frac1n": "R inférieur à 1 sur n",
   "R=0{,}3": "R égal à 0,3", "7>t": "7 est supérieur à t", "t=0": "t égal 0", "t\\ge 0": "t positif", "n=1": "n égal 1",
   "t\\to+\\infty": "t tend vers plus l’infini", "+\\infty": "plus l’infini", "T(\\omega)": "T de oméga",

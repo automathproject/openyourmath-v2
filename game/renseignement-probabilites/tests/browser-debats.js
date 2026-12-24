@@ -20,7 +20,7 @@ await parcours("Désaccords · huit situations, trois avis, commentaire, points 
   for (const m of missions)
     for (const e of m.etapes) {
       const c = v.missions.find((x) => x.id === m.id).courante;
-      const x = e.gain ? 0 : (e.attendu ?? c.options.indexOf(e.propositions[0].texte));
+      const x = e.gain ? (e.attendu ?? 0) : (e.attendu ?? c.options.indexOf(e.propositions[0].texte));
       v = await appel({ ...cle, action: "answer", i: e.id, essai: 1, x });
     }
   const b = await page({ width: 1280, height: 900 });

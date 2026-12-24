@@ -321,15 +321,25 @@ export function reperes(g, reduce) {
       const vrai = mesh(geo(T.CylinderGeometry, 0.05, 0.05, 1, 8), glow(or, 0.75), 0, 0, 0, p);
       const point = lampe(p, 0, 0.12, d, or, 0.17);
       const h = colonnes(p, Array.from({ length: n }, (_, k) => (k + 0.5) * pas * d), -1.5, pas * d - 0.12, () => bleu);
-      plaque(h.groupe, "O", 0, d + 0.75, 0.45);
-      for (let k = 1; k <= 4; k++) for (const z of [d + 0.75, -1.05]) plaque(h.groupe, k + " km", k * d, z, 0.75);
+      let halte = false, pleine = false;
+      const origineO = plaque(h.groupe, "O", 0, d + 0.75, 0.45);
+      const bornes = [1, 2, 3, 4].flatMap((k) => [d + 0.75, -1.05].map((z) => plaque(h.groupe, k + " km", k * d, z, 0.75)));
       vrai.visible = point.visible = false;
       return {
         repos,
+        // Pendant la halte, la route a ses propres bornes, jusqu’à 8 km.
+        borner(oui) {
+          halte = !oui;
+          h.groupe.visible = !halte || pleine;
+          origineO.visible = oui;
+          bornes.forEach((b, k) => (b.visible = oui || k % 2 === 1));
+        },
         essayer(e) {
           libre = !e;
           rayon.visible = !e;
-          vrai.visible = point.visible = h.groupe.visible = !!e;
+          vrai.visible = point.visible = !!e;
+          pleine = !!e?.valeurs.length;
+          h.groupe.visible = !!e && (!halte || pleine);
           if (!e) return;
           const a = (e.angle * Math.PI) / 180;
           tete.rotation.y = a;

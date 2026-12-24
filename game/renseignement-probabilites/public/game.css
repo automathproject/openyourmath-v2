@@ -288,3 +288,7 @@ button.radio {display:inline-flex;align-items:center;gap:8px;border-color:var(--
 .modeles {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px} .modeles figure {margin:0 !important} .modeles figcaption {font-size:.85rem;line-height:1.2;color:var(--muted)} .modeles figcaption b {color:var(--paper)} .modeles svg {max-height:40px} #mesures .rate {fill:var(--ko)}
 .releve svg {max-height:64px} .releve .bande {fill:var(--line)} #mesures .dernier {fill:var(--gold);fill-opacity:1} .releve .loin {color:var(--ko)}
 .option small {display:block;margin:0;color:var(--muted);line-height:1.25} #mesures button:disabled {opacity:.45}
+/* La halte du convoi, mission 3 : le placer, puis lire ce que valait sa place. */
+.halte .regle {margin:0 0 .3rem} .halte svg {display:block;margin:0} .jeu [data-serre] .halte .cout {margin:0;font-size:.95em} .jeu [data-serre] .halte [type=range] {min-height:30px;height:30px;margin-bottom:2px} .halte .regle b {white-space:nowrap} .jeu .halte [type=range] {width:calc(87.1% + 16px);margin-left:calc(7.86% - 8px)}
+.halte .cout {margin:0 0 .4rem;color:var(--gold);line-height:1.3} .halte .alerte {fill:var(--gold);fill-opacity:.22} .halte .camion {fill:var(--paper)} .halte .attente {opacity:.45} .colline {fill:var(--line)}
+.bonne {fill:var(--sim);fill-opacity:.14} .note {fill:var(--paper)} .choix {fill:var(--gold)} .eclair {stroke:var(--sim);stroke-width:1.5;stroke-opacity:.6} .eclair.vu {stroke:var(--gold);stroke-width:2;stroke-opacity:1}

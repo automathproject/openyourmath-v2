@@ -25,7 +25,7 @@ function seance(t) {
   })();
 }
 const voir = (v, id) => v.missions.find((m) => m.id === id);
-const bonne = (e, c) => (e.gain ? 0 : (e.attendu ?? c.options.indexOf(e.propositions[0].texte)));
+const bonne = (e, c) => (e.gain ? (e.attendu ?? 0) : (e.attendu ?? c.options.indexOf(e.propositions[0].texte)));
 async function jouer(send, cle, id, faux = () => undefined) {
   let v = await send("state", cle);
   for (const e of missions.find((m) => m.id === id).etapes) {

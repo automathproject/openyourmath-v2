@@ -1,7 +1,8 @@
 // Mission 3, le faisceau : changement de variable par la fonction de répartition,
-// loi d’espérance infinie. Référence mathématique : exercice Qm3f.
+// loi d’espérance infinie, puis halte du convoi : probabilité d’un intervalle.
+// Référence mathématique : exercice Qm3f.
 import { number, probability, random } from "../../../commun/engine/index.js";
-import { choix, nombre } from "../etapes.js";
+import { choix, emplacement, nombre } from "../etapes.js";
 
 export const parametres = { distance: 1, part: 0.9 };
 const { distance, part } = parametres;
@@ -9,6 +10,34 @@ export const repartition = (x) =>
   x <= 0 ? 0 : (2 / Math.PI) * Math.atan(x / distance);
 export const quantile = (p) => distance * Math.tan((Math.PI / 2) * p);
 const longueur = quantile(part);
+
+// La halte du convoi (D65) : près de O il risque d’être éclairé, loin il perd du temps.
+// Il est repéré si l’unique éclair tombe à moins de « portee » km de lui.
+export const halte = { depart: 20, route: 2, risque: 60, portee: 0.5, max: 8, pas: 0.5 };
+export const risque = (g) => repartition(g + halte.portee) - repartition(g - halte.portee);
+export const note = (g) => halte.depart - halte.route * g - halte.risque * risque(g);
+const places = Array.from({ length: halte.max / halte.pas + 1 }, (_, k) => k * halte.pas);
+export const meilleure = places.reduce((a, b) => (note(b) > note(a) ? b : a));
+const tex = (x, n) => x.toLocaleString("fr-FR", { maximumFractionDigits: n, useGrouping: false }).replace("-", "−").replace(",", "{,}");
+function expliquerHalte(_, g) {
+  const a = g - halte.portee, b = g + halte.portee, gauche = Math.max(0, a), points = Math.round(note(g));
+  const calcul = `$\\mathrm{P}(${tex(a, 1)}\\le X\\le ${tex(b, 1)})=F(${tex(b, 1)})-F(${tex(a, 1)})\\approx ${tex(repartition(b), 3)}-${tex(repartition(gauche), 3)}$`;
+  const suite = `Il vous reste $20-${tex(halte.route * g, 1)}-${tex(halte.risque * risque(g), 1)}$, soit $${tex(points, 0)}$ points.`;
+  const mot = note(g) >= note(meilleure) - 1
+    ? "C’est un bon compromis"
+    : g < meilleure ? "C’est trop près : le risque coûte plus cher que la route" : "C’est trop loin : le risque ne baisse presque plus, mais la route coûte toujours autant";
+  return `À $${tex(g, 1)}$ km, le convoi est repéré si l’éclair tombe entre $${tex(a, 1)}$ et $${tex(b, 1)}$ km. Comme $X$ a une densité, ${calcul} : le risque est d’environ $${tex(100 * risque(g), 1)}$ %.${a < 0 ? " À l’ouest de $O$, la colline arrête tout : $F$ y est nulle." : ""} ${suite} ${mot}. Le maximum, $10$ points, est atteint de $2{,}5$ à $4$ km.`;
+}
+// 200 éclairs simulés pour la correction : ce que le choix aurait donné, nuit après nuit.
+function eclairsHalte(serie, x) {
+  const r = random(serie);
+  return {
+    x,
+    portee: halte.portee,
+    notes: places.map((g) => [g, Math.round(10 * note(g)) / 10]),
+    impacts: Array.from({ length: 200 }, () => Math.round(1000 * quantile(r())) / 1000),
+  };
+}
 const positive = { valid: (x) => Number.isFinite(x) && x >= 0 };
 
 export function simuler(graine, n = 400) {
@@ -47,12 +76,16 @@ export default {
       qui: "La colonelle",
       texte: "Laissez la moyenne. Je veux voir neuf éclairs sur dix.",
     },
+    "faisceau-halte": {
+      qui: "Le sergent",
+      texte: "Garons-nous le plus loin possible. Là-bas, on ne risque rien.",
+    },
   },
   piece: "Des impacts bien réels, mais une espérance infinie. À garder.",
   trace: "un guetteur mal placé",
   bilans: [
-    { seuil: 45, texte: "Les guetteurs sont en place. Gardez cette loi en tête, elle n’a pas fini de nous occuper." },
-    { seuil: 25, texte: "Les guetteurs sont en place. Reprenez le passage de l’angle à la distance : tout part de la fonction de répartition." },
+    { seuil: 52, texte: "Les guetteurs sont en place. Gardez cette loi en tête, elle n’a pas fini de nous occuper." },
+    { seuil: 29, texte: "Les guetteurs sont en place. Reprenez le passage de l’angle à la distance : tout part de la fonction de répartition." },
     { seuil: 0, texte: "Les guetteurs partent avec les valeurs corrigées. Refaites le dessin, puis écrivez $\\mathrm{P}(\\tan\\Theta\\le x)$ avant de dériver." },
   ],
   simuler,
@@ -193,6 +226,22 @@ export default {
           ? `Trop court : on verrait seulement ${(100 * repartition(x)).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} % des éclairs.`
           : "Trop long : on verrait plus de $90$ % des éclairs. Cherchez la longueur qui en donne exactement $90$ %.",
       explication: "En surveillant la route de $O$ jusqu’à la distance $x$, on voit un éclair s’il tombe avant $x$, c’est-à-dire si $X\\le x$. La probabilité de le voir est donc $\\mathrm{P}(X\\le x)=F(x)$. En voir $90$ %, c’est $F(x)=0{,}9$. Avec la formule de la première étape, $\\dfrac{2}{\\pi}\\arctan x=0{,}9$. On multiplie par $\\dfrac{\\pi}{2}$ : $\\arctan x=0{,}45\\,\\pi$, un angle de $81$°. On prend la tangente : $x=\\tan(0{,}45\\,\\pi)\\approx 6{,}3$ km. Cette longueur existe, même si l’espérance est infinie.",
+    }),
+    emplacement({
+      id: "faisceau-halte",
+      points: 10,
+      contexte: "Le convoi doit s’arrêter sur la route, à l’est de $O$. Pendant la halte, l’émetteur envoie un seul éclair. S’il tombe à moins de $500$ m du convoi, le convoi est repéré.",
+      question: "À quelle distance de $O$ garez-vous le convoi ?",
+      min: 0,
+      max: halte.max,
+      pas: halte.pas,
+      unite: "km",
+      refus: "Choisissez une distance entre 0 et 8 km, de 500 m en 500 m.",
+      gain: (x) => Math.round(note(x)),
+      attendu: meilleure,
+      solution: "de $2{,}5$ à $4$ km",
+      explication: expliquerHalte,
+      temoin: eclairsHalte,
     }),
   ],
 };

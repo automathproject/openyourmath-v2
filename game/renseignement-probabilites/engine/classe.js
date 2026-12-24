@@ -50,7 +50,7 @@ export function ouvrir(s, q, joueur, audit) {
 const code = (etape) =>
   !etape?.essais.length ? "."
   : !etape.fin ? "~"
-  : etape.fin.delta > 0 ? String(etape.essais.length)
+  : etape.fin.delta > 0 && etape.essais.at(-1).juste ? String(etape.essais.length)
   : "0";
 const somme = (etapes, p) => etapes.reduce((n, e) => n + (p.etapes[e.id]?.fin?.delta ?? 0), 0);
 
@@ -145,6 +145,8 @@ function bilanQuestion(s, e) {
   return {
     question: e.mission ? `Désaccord · ${e.titre}. Qui a raison ?` : e.question,
     pari: !!e.gain,
+    // Un emplacement a une meilleure place ; un pari, non.
+    place: (!!e.gain && e.attendu !== undefined) || undefined,
     solution: e.solution,
     premier: compte[1],
     second: compte[2],

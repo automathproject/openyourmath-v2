@@ -123,7 +123,7 @@ await parcours("Écran unique · toutes les étapes, erreurs, corrections, bilan
           await attendre("#retour");
           await lire(e.id + " erreur");
         }
-        if (e.gain) { await p.locator(".option input").first().check(); await p.click("[data-page]:not([hidden]) .pied .primary"); }
+        if (e.gain && e.attendu === undefined) { await p.locator(".option input").first().check(); await p.click("[data-page]:not([hidden]) .pied .primary"); }
         else await repondre(e, false);
         await attendre(`[data-page="fini-${e.id}"]:not([hidden])`);
         await lire(e.id + " correction");

@@ -74,7 +74,7 @@ await parcours("Vue 3D · vallée, clic sur un lieu, dossier de près, bascule 2
   const jouer = async (liste) => {
     for (const m of liste) for (const e of m.etapes) {
       const c = v.missions.find((x) => x.id === m.id).courante;
-      v = await appel({ ...cle, action: "answer", i: e.id, essai: 1, x: e.gain ? 0 : (e.attendu ?? c.options.indexOf(e.propositions[0].texte)) });
+      v = await appel({ ...cle, action: "answer", i: e.id, essai: 1, x: e.gain ? (e.attendu ?? 0) : (e.attendu ?? c.options.indexOf(e.propositions[0].texte)) });
     }
   };
   const reprendre = async (nom) => {

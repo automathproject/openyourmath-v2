@@ -8,7 +8,7 @@ import { regleBonus } from "../engine/classe.js";
 import { play } from "../engine/game.js";
 
 const voir = (v, id) => v.missions.find((m) => m.id === id);
-const bonne = (e, c) => (e.gain ? 0 : (e.attendu ?? c.options.indexOf(e.propositions[0].texte)));
+const bonne = (e, c) => (e.gain ? (e.attendu ?? 0) : (e.attendu ?? c.options.indexOf(e.propositions[0].texte)));
 const min = 60000;
 function solo() {
   const { state: s, response: v } = play(undefined, { action: "solo" }, 0);
@@ -18,7 +18,7 @@ function solo() {
 test("Chaque étape a sa piste et sa méthode, chaque désaccord sa piste", () => {
   const etapes = missions.flatMap((m) => m.etapes);
   assert.deepEqual(Object.keys(indices).sort(), [...etapes, ...debats].map((e) => e.id).sort());
-  for (const e of etapes) assert.equal(indices[e.id].length, e.gain ? 1 : 2, e.id);
+  for (const e of etapes) assert.equal(indices[e.id].length, e.gain && e.attendu === undefined ? 1 : 2, e.id);
   for (const d of debats) assert.equal(indices[d.id].length, 1, d.id);
 });
 

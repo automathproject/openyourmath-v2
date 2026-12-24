@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import refs from "../exercices/references.json" with { type: "json" };
-import mission, { parametres, quantile, repartition, simuler } from "../engine/missions/faisceau.js";
+import mission, { halte, meilleure, note, parametres, risque, quantile, repartition, simuler } from "../engine/missions/faisceau.js";
 
 const etape = Object.fromEntries(mission.etapes.map((e) => [e.id, e]));
 const f = (x) => 2 / (Math.PI * (1 + x * x));
@@ -34,6 +34,28 @@ test("Longueur à surveiller · arrondi accepté, erreurs reconnues", () => {
   assert.match(e.commenter({}, 2), /70 %/);
   assert.match(e.commenter({}, 12), /Trop long/);
   assert.match(etape["faisceau-proche"].commenter({}, 0.785), /radians/);
+});
+test("Halte · un vrai compromis, une seule meilleure place, choix juste à un point près", () => {
+  const e = etape["faisceau-halte"], places = Array.from({ length: 17 }, (_, k) => k / 2);
+  assert.equal(meilleure, 3);
+  assert.deepEqual(places.map((g) => e.gain({}, g)), [2, -11, -2, 5, 8, 10, 10, 10, 10, 9, 9, 8, 7, 6, 5, 4, 3]);
+  assert.deepEqual(places.filter((g) => e.corriger({}, g)), [2.5, 3, 3.5, 4, 4.5, 5]);
+  for (const x of [-0.5, 8.5, 3.2, NaN, "3"]) assert.throws(() => e.corriger({}, x), /500 m en 500 m/);
+  // Le risque est bien l’intégrale de la densité, nulle à l’ouest de O.
+  for (const g of [0, 0.5, 3, 8]) assert(Math.abs(integrale(f, Math.max(0, g - halte.portee), g + halte.portee) - risque(g)) < 1e-6);
+  for (let g = 0; g <= 8; g += 0.01) assert(note(g) < 10.2);
+});
+test("Halte · l’explication refait le calcul du joueur, et les éclairs suivent la loi", () => {
+  const e = etape["faisceau-halte"];
+  assert.match(e.explication({}, 3), /F\(3\{,\}5\)-F\(2\{,\}5\).*0\{,\}823-0\{,\}758.*bon compromis/);
+  assert.match(e.explication({}, 0), /colline arrête tout.*trop près/);
+  assert.match(e.explication({}, 8), /trop loin/);
+  let vus = 0;
+  for (let k = 0; k < 100; k++) {
+    const { impacts, portee } = e.temoin({ serie: "s" + k }, 1);
+    vus += impacts.filter((x) => Math.abs(x - 1) <= portee).length / 20000;
+  }
+  assert(Math.abs(vus - risque(1)) < 0.015);
 });
 test("Les impacts simulés suivent la loi", () => {
   const { impacts } = simuler("controle", 40000);
