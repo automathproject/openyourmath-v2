@@ -40,5 +40,11 @@
  * @property {(state:GameState,player:Player)=>StepId[]} givable Étapes réussies sans aide, donc explicables.
  * @property {(state:GameState,player:Player)=>{i:StepId,label:string}[]} receivable Étapes où une indication sert encore.
  * @property {(state:GameState,player:Player,i:StepId)=>void} receive Livre l’indication, sans pénalité.
+ * @property {(state:GameState)=>ReportQuestion[]} [report] Questions du bilan de l’organisateur. Sans elle, pas de bilan.
+ *
+ * mark : juste du premier coup, juste ensuite, manquée, en cours, ou reçue d’un autre joueur.
+ * solution : celle de ce joueur. Le moteur décide quand elle peut être montrée.
+ * @typedef {{mark:"first"|"later"|"missed"|"pending"|"given", tries:{text:string,ok:boolean}[], solution?:string}} ReportAnswer
+ * @typedef {{id:string,group:string,title:string,note?:string,answer:(player:Player)=>ReportAnswer|undefined}} ReportQuestion
  */
 export {};

@@ -73,6 +73,14 @@ try {
   await click(zoe, "finish");
   for (const p of [zoe, lou]) await p.locator("dialog.defi", { hasText: "Le défi est terminé." }).waitFor();
   await check(lou, "enquete-defi-4-fin-mobile");
+  await click(zoe, "report");
+  await zoe.click(".defi-groupe-0 summary");
+  await zoe.getByText("1 avec la méthode reçue").waitFor();
+  await zoe.locator('.defi [data-defi="reportPlayer"]').selectOption({ label: "1. Zoé" });
+  await zoe.locator(".defi-reponses .ok", { hasText: "khi deux indépendance" }).waitFor();
+  await check(zoe, "enquete-defi-7-bilan");
+  const [file] = await Promise.all([zoe.waitForEvent("download"), click(zoe, "csvAnswers")]);
+  assert.match(file.suggestedFilename(), /^defi-.*-reponses\.csv$/);
 
   const prof = await page();
   await prof.locator('[data-act="contest"]').click();

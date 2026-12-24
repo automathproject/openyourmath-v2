@@ -2,6 +2,7 @@
 // le bouton `bar` dans son en-tête, appelle `update` à chaque nouvelle vue et fournit
 // de quoi entrer dans une partie. Tout le reste se passe dans une fenêtre à part.
 import { esc } from "../forms.js";
+import { reportView, download } from "./report.js";
 
 const durations = [
   [15, "15 minutes"], [30, "30 minutes"], [45, "45 minutes"], [60, "1 heure"],
@@ -39,8 +40,9 @@ const button = (act, label, cls = "", attrs = "") =>
  * @param {(code:string)=>{code:string,token:string}|undefined} o.known Accès déjà mémorisé sur cet appareil.
  * @param {{contents:string,progress:string,tie:string,gift:string,open?:{tie?:string,note?:string}}} o.words
  *   `open` : départage et conseil propres aux défis joués chacun à son heure.
+ * @param {(text:string)=>string} [o.format] Met en forme les textes du bilan, par exemple leurs formules.
  */
-export function challenges({ call, state, enter: join, send, known, contents, words }) {
+export function challenges({ call, state, enter: join, send, known, contents, words, format = esc }) {
   // Recharger la page par erreur ne doit pas coûter le défi : l’accès reste dans
   // cet onglet, et disparaît avec lui.
   const place = "oym.defi" + location.pathname;
@@ -86,7 +88,7 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
   bar.hidden = true;
   bar.dataset.defi = "main";
 
-  let view = "", page, deadline, before, busy = false, noticeTimer, secret, asked, whole = false;
+  let view = "", page, deadline, before, busy = false, noticeTimer, secret, asked, whole = false, summary;
   const current = () => state().data?.challenge;
   const status = () => state().data?.status;
   const address = (c) => location.origin + location.pathname + "#rejoindre=" + (c.link ?? state().data.code);
@@ -174,7 +176,7 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Créer l
 <form data-defi-form="join"><label>Votre pseudonyme<input name="name" maxlength="32" autocomplete="off" required value="${esc(name)}"></label>
 ${c.teams.length ? select("team", "Équipe", [["", "Au choix du jeu, pour équilibrer"], ...c.teams.map((t) => [t.name, `${t.name} · ${plural(t.players, "joueur")}`])], "") : ""}${remember}
 ${c.open ? '<p class="defi-note">Pour revenir plus tard, mémorisez votre partie ou notez votre code personnel, dans la fenêtre du défi.</p>' : ""}
-<p class="defi-note">Votre pseudonyme, votre score et votre avancement seront visibles de tous les participants. Évitez votre nom complet.</p>
+<p class="defi-note">Votre pseudonyme, votre score et votre avancement seront visibles de tous les participants. L’organisateur pourra lire vos réponses. Évitez votre nom complet.</p>
 ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindre le défi</button></p></form>`);
     dialog.querySelector("[name=name]").focus();
     return true;
@@ -212,6 +214,10 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindr
       !me.spectator && `${c.open ? "Touchez" : "Après le départ, touchez"} un nom pour offrir une indication. ${esc(words.gift)} Vous pouvez encore en offrir ${me.left}.`,
       me.host && "Touchez un nom pour exclure un joueur. Il peut revenir avec le lien, à partir de zéro.",
       `Recharger la page ne fait rien perdre. Avant de fermer l’onglet, notez votre code personnel, sauf si votre partie est mémorisée sur cet appareil.${me.host ? " Ce code rend aussi vos droits d’organisateur : ne l’affichez pas pendant une projection." : ""}`,
+      me.host && (me.spectator
+        ? "Le bilan provisoire montre les réussites par question. Les solutions, les réponses des joueurs et l’export CSV s’ouvrent à la fin."
+        : "À la fin, vous aurez le bilan des réponses de tous les joueurs et son export CSV."),
+      !me.host && "À la fin, l’organisateur pourra lire les réponses de chaque joueur.",
       "Le défi s’arrête seul à l’heure prévue. Vous pourrez le relire pendant 30 jours.",
     ];
     return `<details class="defi-aide"><summary>Comment ça marche ?</summary><ul>${lines.filter(Boolean).map((t) => `<li>${t}</li>`).join("")}</ul></details>`;
@@ -237,6 +243,7 @@ ${closed && winners.length && winners[0].score > 0 ? `<p class="defi-gagnant">${
 ${closed ? "" : me.inbox.map((g) => `<div class="defi-cadeau"><p><b>${esc(g.from)}</b> vous offre une indication.<br>${esc(g.label)}</p><p class="defi-actions">${button("openGift:" + g.id, "Ouvrir", "primary")}${button("declineGift:" + g.id, "Décliner")}</p></div>`).join("")}
 ${waiting && me.team ? `<label>Votre équipe<select data-defi="team">${c.teams.map((t) => t.name).sort().map((t) => `<option ${t === me.team ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
 ${me.host && !closed ? `<div class="defi-actions">${waiting ? button("launch", "Donner le départ", "primary", c.board.length ? "" : "disabled") : asked === "finish" ? `<span>Arrêter tout de suite, pour tout le monde ?</span>${button("finish", "Arrêter le défi", "primary")}${button("keep", "Continuer")}` : (c.minutes + step(c) <= 7 * day ? button("extend", c.minutes >= day ? "Ajouter 1 jour" : "Ajouter 5 minutes") : "") + button("askFinish", "Arrêter maintenant")}</div>` : waiting ? "<p>L’organisateur donnera le départ.</p>" : ""}
+${c.report ? `<p class="defi-actions">${button("report", c.report === "full" ? "Bilan des réponses" : "Bilan provisoire", closed ? "primary" : "")}</p>` : ""}
 ${waiting || (c.open && me.host && !closed) ? invitation(c) : ""}${waiting ? help(c, inPage) : ""}
 ${c.teams.length ? `<h3>Équipes</h3><ol class="defi-equipes">${c.teams.map((t) => `<li class="${t.name === me.team ? "moi" : ""}"><span>${t.players ? t.rank + ". " : ""}<b>${esc(t.name)}</b> · ${plural(t.players, "joueur")}</span><b>${t.players ? points(t.score) + " pts" : "–"}</b></li>`).join("")}</ol><p class="defi-note">Score d’équipe : moyenne des points de ses joueurs.</p>` : ""}
 <h3>Classement</h3>${ranking}<p class="defi-note">${esc((c.open && words.open?.tie) || words.tie)}${closed || c.board.length < 2 ? "" : ` Touchez un nom pour ${[Object.keys(c.reactions).length && "réagir", me.spectator ? "exclure un joueur" : "offrir une indication"].filter(Boolean).join(" ou ")}.`}</p>
@@ -264,6 +271,17 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
     const { code, token } = state().auth;
     return { code, token };
   };
+  async function openReport() {
+    summary = await call({ ...key(), action: "report" });
+    showReport("");
+  }
+  function showReport(selected) {
+    const c = current(), unfolded = view === "report" ? [...dialog.querySelectorAll("details[open][class]")].map((d) => d.className) : [];
+    const top = view === "report" ? dialog.scrollTop : 0;
+    show("report", `${heading("Bilan des réponses", button("main", "Classement", "plain"))}${reportView(summary, c.board, selected, format)}${failure}`);
+    for (const name of unfolded) dialog.querySelector("details." + name)?.setAttribute("open", "");
+    dialog.scrollTop = top;
+  }
   const open = () => {
     asked = undefined;
     show("main", main());
@@ -279,6 +297,8 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
       return;
     }
     if (a === "person") return person(k);
+    if (a === "report") return openReport();
+    if (a === "csvAnswers" || a === "csvResults") return download(summary, current().board, state().data.code, a);
     if (a === "whole") {
       whole = !whole;
       return refresh();
@@ -384,6 +404,10 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
     }
   });
   document.addEventListener("change", (e) => {
+    if (e.target.dataset?.defi === "reportPlayer") {
+      showReport(e.target.value);
+      dialog.querySelector("[data-defi=reportPlayer]").focus({ preventScroll: true });
+    }
     // Jouer chacun à son heure demande du temps : proposer la semaine.
     if (e.target.name === "open" && dialog.contains(e.target))
       dialog.querySelector("[name=minutes]").value = e.target.value ? 7 * day : 30;

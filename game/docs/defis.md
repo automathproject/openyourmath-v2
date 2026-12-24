@@ -5,6 +5,7 @@ Un défi réunit jusqu’à 200 joueurs dans un jeu, pendant une durée fixée, 
 - [Choisir entre un défi et une séance de classe](#défi-ou-séance-de-classe)
 - [Organiser un défi](#organiser-un-défi)
 - [Laisser chacun jouer à son heure](#chacun-à-son-heure)
+- [Lire et exporter le bilan](#bilan-des-réponses)
 - [Jouer un défi](#jouer-un-défi)
 - [Résoudre un problème](#en-cas-de-problème)
 
@@ -16,9 +17,9 @@ Un défi réunit jusqu’à 200 joueurs dans un jeu, pendant une durée fixée, 
 | Créé par | N’importe quel joueur | L’enseignant, depuis « Espace enseignant » |
 | Durée | Fixée à l’avance, de 15 minutes à 7 jours | Jusqu’à la clôture par l’enseignant |
 | Activités | Choisies à la création, toutes ouvertes au départ | Ouvertes une à une par l’enseignant |
-| Solutions et suivi détaillé des réponses | Non, même pour l’organisateur | Oui, sur l’écran enseignant |
+| Réponses des joueurs et solutions | [Bilan de l’organisateur](#bilan-des-réponses), complet à la fin | Pendant toute la séance, sur l’écran enseignant |
 
-**Pour voir les erreurs des élèves, créer une séance de classe.** L’organisateur d’un défi ne voit que le classement et l’avancement.
+**Pour suivre chaque élève pendant qu’il travaille, créer une séance de classe.** Dans un défi, le détail des réponses n’arrive qu’à la fin.
 
 ## Organiser un défi
 
@@ -60,7 +61,33 @@ Le défi s’arrête seul à l’heure prévue, même si l’organisateur est pa
 
 ### 5. Après la fin
 
-Le classement final s’affiche et chacun peut relire sa partie pendant 30 jours. Ensuite, le défi est supprimé. Un défi jamais lancé est supprimé après 7 jours sans activité.
+L’organisateur ouvre le [bilan des réponses](#bilan-des-réponses). Le classement final s’affiche et chacun peut relire sa partie pendant 30 jours. Ensuite, le défi est supprimé. Un défi jamais lancé est supprimé après 7 jours sans activité.
+
+## Bilan des réponses
+
+Seul l’organisateur y accède, depuis la fenêtre du défi ou la page de classement.
+
+| Moment | L’organisateur ne joue pas | L’organisateur joue |
+|---|---|---|
+| Pendant le défi | **Bilan provisoire** : réussites et échecs par question, sans solution ni réponse | Rien, pour rester à égalité avec les autres |
+| Après la fin | **Bilan des réponses** complet | **Bilan des réponses** complet |
+
+Le bilan complet montre, pour chaque question, la part de réponses justes du premier coup, justes ensuite et manquées, les erreurs les plus fréquentes et la réponse attendue. La liste **Par joueur** donne toutes les réponses d’un participant. Ne pas la projeter.
+
+- **Une question sans réponse définitive garde sa solution secrète.** Sinon, il suffirait de créer un défi vide pour lire les solutions.
+- **Dans L’Enquête**, chaque joueur a ses propres données. Les erreurs de calcul se lisent donc joueur par joueur.
+- **Les joueurs sont prévenus** avant de rejoindre que l’organisateur pourra lire leurs réponses.
+
+### Exporter en CSV
+
+Deux fichiers sont proposés après la fin. Ils s’ouvrent directement dans un tableur en français.
+
+| Bouton | Contenu | Usage |
+|---|---|---|
+| **Exporter les réponses (CSV)** | Une ligne par joueur et par question : résultat, chaque réponse donnée, réponse attendue | Filtrer, relire les erreurs |
+| **Exporter les résultats (CSV)** | Une ligne par joueur, une colonne par question : 1 juste du premier coup, 2 juste ensuite, 0 manquée, vide sans réponse définitive | Comparer, calculer des moyennes |
+
+Dans Le convoi, les formules y sont écrites en LaTeX. **Exporter dans les 30 jours** : le défi est ensuite supprimé. Ces fichiers contiennent les pseudonymes et les réponses, à garder pour soi.
 
 ## Chacun à son heure
 
@@ -81,7 +108,7 @@ Pour un défi d’une semaine, par exemple, les joueurs se connectent quand ils 
 ## Jouer un défi
 
 1. **Rejoindre.** Ouvrir le lien, scanner le QR code, ou saisir à l’accueil le code ou le nom du lien, sous **Rejoindre une classe ou un défi** (Le convoi) ou **Rejoindre une séance** (L’Enquête).
-2. **Choisir un pseudonyme**, et une équipe s’il y en a. Tous les participants verront ce pseudonyme, le score et l’avancement : **éviter son vrai nom**. On peut changer d’équipe jusqu’au départ.
+2. **Choisir un pseudonyme**, et une équipe s’il y en a. Tous les participants verront ce pseudonyme, le score et l’avancement, et l’organisateur pourra lire les réponses : **éviter son vrai nom**. On peut changer d’équipe jusqu’au départ.
 3. **Garder sa partie.** Recharger la page ne fait rien perdre. Avant de fermer l’onglet, cocher **Mémoriser ma partie** à l’entrée ou noter son code personnel.
 4. **Suivre le défi.** Le bouton qui montre le temps restant et le rang ouvre le classement et l’activité. La même fenêtre contient une aide courte, **Comment ça marche ?**
 

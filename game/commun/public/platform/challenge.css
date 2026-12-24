@@ -36,5 +36,11 @@ dialog.defi {width:min(38rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);
 .defi-defile + .defi-actions {margin-top:.8rem}
 .defi .defi-saut td {text-align:center;color:var(--muted)}
 .defi-aide {margin-bottom:.8rem} .defi-aide ul {margin:.5rem 0 0;padding-left:1.2rem} .defi-aide li {margin-bottom:.4rem}
+.defi-questions,.defi-reponses {display:grid;gap:14px;margin:.8rem 0;padding-left:0;list-style:none} .defi-questions li p,.defi-reponses p {margin:0 0 .3rem;overflow-x:auto;overflow-y:hidden}
+.defi-questions > li {padding-bottom:12px;border-bottom:1px solid var(--line)} .defi-questions ul {margin:0 0 .4rem;padding-left:1.2rem} .defi-questions li li {margin-bottom:8px} .defi-questions li li small {display:inline}
+.defi summary small {display:inline;margin-left:6px} [class^=defi-groupe-] {padding:8px 0;border-bottom:1px solid var(--line)}
+.defi-part {display:flex;gap:2px;height:10px;margin:.3rem 0} .defi-part i {border-radius:2px} .defi-part .first {background:#63c68a} .defi-part .later {background:var(--gold)} .defi-part .missed {background:#ff8f7a}
+.defi-reponses li {display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px} .defi-marque {width:1.5em;font-style:normal;font-weight:700;text-align:center} .defi-marque.first,.defi-reponses .ok {color:#63c68a} .defi-marque.later {color:var(--gold)} .defi-marque.missed,.defi-reponses .ko {color:#ff9d8a}
+.defi h4 {margin:1rem 0 .3rem}
 .defi output {font-weight:700;letter-spacing:.05em}
 @media (max-width:560px) {.defi-paire {grid-template-columns:1fr} dialog.defi,.defi-page {padding:14px} .defi-fil li {flex-direction:column;gap:0} .defi-fil small {align-self:start}}

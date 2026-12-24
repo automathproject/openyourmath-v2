@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { createGame, executeSession, must } from "../engine/index.js";
 import { openStore } from "../engine/server.js";
 import { linkName } from "../engine/platform/challenge.js";
+import { answerRows, resultRows } from "../public/platform/report.js";
 
 const steps = ["a1", "a2", "b1", "b2"];
 const open = (s) => steps.filter((i) => s.challenge?.content.includes(i[0]));
@@ -20,6 +21,7 @@ const scenario = {
   complete: () => false,
   act(s, p, q) {
     must(q.action === "answer" && open(s).includes(q.i) && !p.ok.includes(q.i));
+    ((p.said ??= {})[q.i] ??= []).push(!!q.right);
     if (q.right) p.ok.push(q.i);
     else p.errors++;
   },
@@ -33,6 +35,16 @@ const scenario = {
     givable: (_, p) => p.ok,
     receivable: (s, p) => open(s).filter((i) => !p.ok.includes(i) && !p.helped.includes(i)).map((i) => ({ i, label: "Étape " + i })),
     receive: (_, p, i) => p.helped.push(i),
+    report: (s) => open(s).map((id) => ({
+      id, group: "Partie " + id[0], title: "Étape " + id,
+      answer(p) {
+        const said = p.said?.[id];
+        return said && {
+          mark: !said.at(-1) ? (said.length < 2 ? "pending" : "missed") : said.length === 1 ? "first" : "later",
+          tries: said.map((ok) => ({ text: ok ? "0,5" : "-1", ok })), solution: "0,5",
+        };
+      },
+    })),
   },
 };
 const play = createGame(scenario);
@@ -187,6 +199,52 @@ test("Un joueur absent retrouve les derniers messages qui lui sont adressés", (
   assert.equal(feed(lou).length, 65);
   // Les messages anciens ne partent que vers leur destinataire.
   assert.equal(feed(sam).length, 60);
+});
+
+test("Bilan : réservé à l’organisateur, complet à la fin seulement", () => {
+  const g = table(), zoe = g.first.token, lou = g.join("Lou"), sam = g.join("Sam");
+  assert.throws(() => g.do(zoe, "report"), /fin du défi/);
+  g.do(zoe, "launch");
+  g.do(lou, "answer", { i: "a1", right: false });
+  g.do(lou, "answer", { i: "a1", right: true });
+  g.do(sam, "answer", { i: "a1", right: true });
+  g.do(sam, "answer", { i: "a2", right: false });
+  // Qui organise en jouant ne lit rien avant la fin.
+  assert.equal(g.do(zoe, "state").challenge.report, undefined);
+  assert.throws(() => g.do(zoe, "report"), /fin du défi/);
+  g.do(zoe, "finish");
+  assert.equal(g.do(zoe, "state").challenge.report, "full");
+  assert.equal(g.do(lou, "state").challenge.report, undefined);
+  assert.throws(() => g.do(lou, "report"), /organisateur/);
+  const report = g.do(zoe, "report"), [a1, a2, b1] = report.questions;
+  assert.deepEqual([a1.first, a1.later, a1.missed, a1.solution], [1, 1, 0, "0,5"]);
+  assert.deepEqual(a1.errors, [{ text: "-1", n: 1 }]);
+  // Une question sans réponse définitive garde sa solution secrète.
+  assert.deepEqual([a2.pending, a2.solution, b1.solution], [1, undefined, undefined]);
+  assert.equal(report.answers[g.id("Sam")].a2.solution, undefined);
+  const { board } = g.do(zoe, "state").challenge;
+  const answers = answerRows(report, board), results = resultRows(report, board);
+  assert.equal(answers.length, 4);
+  assert.deepEqual(answers.find((r) => r[1] === "Lou").slice(4), ["Partie a", 1, "Étape a1", "Juste ensuite", -1, 0.5, 0.5]);
+  assert.deepEqual(results.find((r) => r[1] === "Lou").slice(4), [2, "", "", ""]);
+  assert(new Set([...answers, ...answers].map((r) => r.length)).size === 1 && results.every((r) => r.length === 8));
+});
+
+test("Bilan provisoire : les réussites par question, pour qui organise sans jouer", () => {
+  const g = table({ plays: false }), host = g.first.token, lou = g.join("Lou");
+  g.do(host, "launch");
+  g.do(lou, "answer", { i: "a1", right: false });
+  g.do(lou, "answer", { i: "a1", right: true });
+  const report = g.do(host, "report");
+  assert.deepEqual([report.access, report.players, report.answers], ["partial", 1, undefined]);
+  assert.equal(report.questions[0].later, 1);
+  assert.doesNotMatch(JSON.stringify(report), /solution|errors|tries|0,5/);
+});
+
+test("Un défi arrêté sans réponse ne livre aucune solution", () => {
+  const g = table({ open: true, plays: false }), host = g.first.token;
+  g.do(host, "finish");
+  assert.doesNotMatch(JSON.stringify(g.do(host, "report")), /0,5/);
 });
 
 test("Indications : on offre ce qu’on a réussi, trois fois, et l’autre décide", () => {

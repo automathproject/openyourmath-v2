@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import missions from "../engine/missions/index.js";
 import { parcours } from "./navigateur.js";
 
@@ -116,6 +117,29 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await sansDebord(lou, "defi-11-fin-mobile");
   await sansDebord(zoe, "defi-12-fin");
 
+  // Le bilan : à la fin, pour l’organisatrice seulement.
+  assert.equal(await lou.locator('.defi [data-defi="report"]').count(), 0);
+  await clic(zoe, "report");
+  await zoe.click(".defi-groupe-0 summary");
+  await zoe.getByText("100 % du premier coup, 0 % manquée · 1 réponse").waitFor();
+  assert.equal(await zoe.locator(".defi-questions details", { hasText: "Réponse attendue" }).count(), 1, "Pas de solution sans réponse");
+  await sansDebord(zoe, "defi-20-bilan");
+  await zoe.locator('.defi [data-defi="reportPlayer"]').selectOption({ label: "1. Zoé" });
+  await zoe.locator(".defi-reponses .ok").waitFor();
+  assert(await zoe.locator(".defi-groupe-0").evaluate((d) => d.open), "Le détail reste ouvert");
+  await sansDebord(zoe, "defi-21-bilan-joueur");
+  const lire = async (bouton) => {
+    const [fichier] = await Promise.all([zoe.waitForEvent("download"), clic(zoe, bouton)]);
+    return [fichier.suggestedFilename(), (await readFile(await fichier.path(), "utf8")).split("\r\n")];
+  };
+  const [nom, reponses] = await lire("csvAnswers");
+  assert.match(nom, /^defi-[A-Z2-9]{6}-reponses\.csv$/);
+  assert.match(reponses[0], /^\ufeff"Rang";"Joueur";"Équipe";"Points";"Partie";"N°";"Question";"Résultat";"Réponse 1"/);
+  assert.equal(reponses.length, 2);
+  assert.match(reponses[1], /^"1";"Zoé";/);
+  const [, resultats] = await lire("csvResults");
+  assert.equal(resultats.length, 3);
+
   // Un organisateur qui ne joue pas projette le classement, sans fenêtre.
   const prof = await page({ width: 1024, height: 800 });
   await prof.click("#creer-defi");
@@ -133,6 +157,10 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await prof.locator("#game tbody tr", { hasText: "Max" }).waitFor();
   await prof.locator('#game [data-defi="launch"]').click();
   await prof.locator("#game .defi-temps", { hasText: ":" }).waitFor();
+  await prof.click('#game [data-defi="report"]');
+  await prof.getByText("Bilan provisoire : les solutions").waitFor();
+  assert.equal(await prof.locator('dialog [data-defi="csvAnswers"], dialog [data-defi="reportPlayer"]').count(), 0);
+  await prof.locator('dialog [data-defi="close"]').click();
   await prof.click("#game .defi-aide summary");
   const aide = await prof.locator("#game .defi-aide").innerText();
   assert.match(aide, /droits d’organisateur/);

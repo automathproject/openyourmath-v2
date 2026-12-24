@@ -60,6 +60,7 @@ const defi = challenges({
   state: () => ({ auth, data }),
   contents: MISSIONS,
   words: MOTS,
+  format: math,
   known: (code) => book.list().find((a) => a.code === code),
   enter: (q, temporaire) => entree(q, !temporaire),
   send: (q) => live.attempt(async () => rafraichir(await call({ ...auth, ...q }))),

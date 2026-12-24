@@ -4,6 +4,7 @@
 // qui contient les solutions.
 import { must, start, close } from "./sessions.js";
 import { rank } from "./scores.js";
+import { reportAccess } from "./report.js";
 
 export const limits = {
   minutes: [5, 7 * 24 * 60],
@@ -370,6 +371,7 @@ export function challengeView(s, who, now, scenario) {
       ...(e.type === "extend" && { minutes: e.minutes }),
     })),
     reactions,
+    report: reportAccess(s, who, scenario),
     me: {
       id: who.id,
       name: who.name,

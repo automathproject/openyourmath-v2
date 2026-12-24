@@ -33,6 +33,8 @@ export function identify(c, i, value) {
   const answer = normalize(value, method.vocabulary);
   c.method.attempts++;
   c.method.solved = method.matches(answer);
+  // Pour le bilan d’un défi : les derniers noms proposés.
+  c.method.tried = [...(c.method.tried ?? []), value.trim()].slice(-5);
   // Une réponse incomplète reçoit son aide ciblée, une seule fois de suite.
   const partial = c.method.solved
     ? null
@@ -57,7 +59,7 @@ export function offer(c) {
   Object.assign(c.method, { solved: true, offered: true, hint: "" });
 }
 export function methodView(c, i, teacher) {
-  const info = { ...c.method };
+  const { tried, ...info } = c.method;
   if (c.result || teacher || c.method.revealed || c.method.offered) info.name = cases[i].method.name;
   if (!c.method.solved && c.method.attempts >= revealAfter) info.revealable = true;
   return info;

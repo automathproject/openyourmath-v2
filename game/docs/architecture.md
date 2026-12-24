@@ -36,9 +36,10 @@ Un défi est une séance que n’importe quel joueur peut créer. Tous jouent pe
 | `reactions` | Messages prédéfinis du jeu, `{clé: "texte"}`. Facultatif : sans eux, le défi n’a pas de réactions |
 | `summary`, `total` | Résumé d’un joueur pour le classement, nombre d’étapes à faire |
 | `finished` | Éléments terminés, annoncés dans le fil d’activité |
+| `report` | Questions du bilan, avec la réponse de chaque joueur. Facultatif : sans lui, pas de bilan |
 | `givable`, `receivable`, `receive` | Étapes qu’un joueur sait expliquer, étapes où un autre a encore besoin d’aide, remise de l’indication |
 
-- **L’organisateur est un participant.** Il donne le départ, prolonge, arrête et exclut. Il ne reçoit jamais la vue enseignant, qui contient les solutions. S’il ne joue pas, il n’apparaît pas au classement.
+- **L’organisateur est un participant.** Il donne le départ, prolonge, arrête et exclut. Il ne reçoit jamais la vue enseignant, qui contient les solutions. Le [bilan](../commun/engine/platform/report.js) décide de ce qu’il peut lire : tout à la fin, les seuls comptes par question pendant la partie s’il ne joue pas, et jamais la solution d’une question sans réponse définitive. Le jeu fournit les réponses, le socle applique ces droits. S’il ne joue pas, il n’apparaît pas au classement.
 - **Le serveur décide de la fin.** Le premier accès après l’échéance clôt la partie à l’heure prévue. Le compte à rebours du navigateur est indicatif.
 - **Aucun texte libre entre joueurs.** Les réactions viennent de la liste écrite par le jeu ; le socle ne gère que l’envoi, le délai de trois secondes et le fil d’activité. Une indication est un texte du jeu, sans la réponse. On n’offre que ce qu’on a réussi sans aide, trois fois par défi. Le destinataire peut décliner. Une indication devenue inutile revient à celui qui l’a offerte.
 - **Le lien** est `<jeu>/#rejoindre=<code>`. L’organisateur peut choisir un nom de 4 à 32 caractères, unique tant que la partie existe. La table SQLite `links` garde la correspondance.
@@ -47,7 +48,7 @@ Un défi est une séance que n’importe quel joueur peut créer. Tous jouent pe
 - **Taille.** Un défi accepte 200 joueurs, sans compter un organisateur qui ne joue pas. Chaque joueur reçoit tout le classement à chaque actualisation : le débit croît avec le carré de leur nombre. Au-delà de 30 joueurs, l’écran montre les 15 premiers, le joueur et ses voisins, puis la liste complète à la demande.
 - **Conservation.** Un défi terminé reste lisible 30 jours. Un défi jamais lancé est supprimé après 7 jours sans activité.
 
-Dans la page, charger `kit/platform/challenge.css` après la feuille du jeu, appeler [challenges](../commun/public/platform/challenge.js), placer son bouton `bar` dans une zone toujours visible et appeler `update` à chaque nouvelle vue.
+Dans la page, charger `kit/platform/challenge.css` après la feuille du jeu, appeler [challenges](../commun/public/platform/challenge.js), placer son bouton `bar` dans une zone toujours visible et appeler `update` à chaque nouvelle vue. `format` met en forme les textes du bilan, par exemple leurs formules.
 
 ## Faire évoluer une sauvegarde
 

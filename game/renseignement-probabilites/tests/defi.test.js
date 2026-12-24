@@ -34,6 +34,22 @@ test("Seules les missions choisies s’ouvrent, au départ ; le classement montr
   assert.equal(v.players, undefined);
 });
 
+test("Bilan : chaque étape et chaque désaccord des missions choisies, essais compris", () => {
+  const barrage = missions.find((m) => m.id === "barrage");
+  const p = creer(), [e] = barrage.etapes;
+  p.faire(p.zoe, "launch");
+  const { courante } = p.faire(p.zoe, "state").missions[1], bon = juste(e, courante);
+  const faux = e.attendu === undefined ? (bon + 1) % courante.options.length : e.attendu / 2;
+  p.faire(p.zoe, "answer", { i: e.id, essai: 1, x: faux });
+  p.faire(p.zoe, "answer", { i: e.id, essai: 2, x: bon });
+  const total = p.faire(p.zoe, "finish").challenge.total;
+  const { questions, answers } = p.faire(p.zoe, "report");
+  assert.equal(questions.length, total);
+  assert.deepEqual([questions[0].later, questions[0].solution, questions[0].errors.length], [1, e.solution, 1]);
+  assert.deepEqual(answers[p.id("Zoé")][e.id].tries.map((t) => t.ok), [false, true]);
+  assert(questions.slice(1).every((q) => q.solution === undefined));
+});
+
 test("Une méthode offerte garde le bonus de rapidité, une méthode demandée le perd", () => {
   const barrage = missions.find((m) => m.id === "barrage");
   for (const offerte of [true, false]) {

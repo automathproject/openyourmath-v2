@@ -33,5 +33,23 @@ export const regles = ({ accessible, courante, summary }) => ({
         ? [{ i: e.id, label: `Mission ${m.numero} · étape ${m.etapes.indexOf(e) + 1}` }]
         : [];
     }),
+  report: (s) =>
+    choisies(s).flatMap((m) =>
+      [...m.etapes, ...debats.filter((d) => d.mission === m.id)].map((e) => ({
+        id: e.id,
+        group: `${m.numero}. ${m.titre}`,
+        title: e.mission ? `Désaccord · ${e.titre}. Qui a raison ?` : e.question,
+        ...(e.gain && e.attendu === undefined && { note: "Un pari : la réussite dépend aussi du hasard." }),
+        answer(p) {
+          const { data, essais = [], fin } = p.etapes[e.id] ?? {};
+          if (!essais.length) return;
+          return {
+            mark: !fin ? "pending" : !essais.at(-1).juste ? "missed" : essais.length === 1 ? "first" : "later",
+            tries: essais.map(({ x, juste }) => ({ text: e.ecrire(data, x), ok: juste })),
+            solution: e.solution,
+          };
+        },
+      })),
+    ),
   receive: (_, p, i) => offrir(p, missions.flatMap((m) => m.etapes).find((e) => e.id === i)),
 });

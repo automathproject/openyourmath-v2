@@ -37,7 +37,9 @@ function grade(s, p, i, a, now) {
     retry: !!activeRetry(c, i)?.failed.length,
     revealed: !!c.method?.revealed,
   });
-  c.result = { at: now, ...reward, failed, numbers, choices, conditions };
+  // Les valeurs d’avant la reprise restent lisibles dans le bilan d’un défi.
+  const before = c.retry && { failed: c.retry.failed, numbers: c.retry.numbers };
+  c.result = { at: now, ...reward, failed, numbers, choices, conditions, ...(before && { before }) };
   delete c.retry;
 }
 
