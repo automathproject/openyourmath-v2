@@ -8,6 +8,7 @@ import { complete, points } from "./scenario/results.js";
 import { view } from "./scenario/view.js";
 import { act } from "./scenario/player.js";
 import { teacherAction } from "./scenario/teacher.js";
+import { challenge } from "./scenario/challenge.js";
 export { grades } from "./scenario/rules.js";
 export { rank } from "../../commun/engine/platform/scores.js";
 export const newCode = () => randomCode();
@@ -63,8 +64,12 @@ export const scenario = {
   act,
   view,
   onStart(s) {
-    s.open = [ids[0]];
+    // Un défi ouvre d’emblée tous les dossiers choisis par son organisateur.
+    s.open = s.challenge ? [...s.challenge.content] : [ids[0]];
+    s.current = s.open[0];
+    if (s.challenge) for (const p of s.players) p.current = s.current;
   },
+  challenge,
   onAction: teacherAction,
   canCollect(s, p, i) {
     return (

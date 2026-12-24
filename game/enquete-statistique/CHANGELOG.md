@@ -10,7 +10,9 @@ Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre 
 
 **Une question subsidiaire sur les conditions du test.** Dans chaque fiche de verdict, une question facultative, repliée à côté du seuil, demande de cocher les conditions que le test suppose : +10 points si la sélection est exacte, sans pénalité. L’enseignant peut régler ces points. Le seuil du dossier figure désormais en tête de la fiche et plus dans les consignes ; la consigne du dossier 1 est reformulée. Voir les décisions D21 et D22.
 
-**Compatibilité.** Aucun changement de données ni de serveur : les clés des indices sont les mêmes, les carnets en cours les gardent. Les verdicts déjà rendus gardent leurs points. Le barème gagne trois réglages (`cond1` à `cond3`, 10 points par défaut), que les séances en cours reçoivent avec leur valeur par défaut. Les captures de référence de la base et des décors sont à réenregistrer.
+**Des défis à durée limitée.** Depuis l’accueil, tout joueur peut créer un défi : durée, dossiers, équipes, code et lien au nom choisi. Le classement est visible de tous. On peut réagir et offrir à un autre joueur le nom du test qu’on a trouvé soi-même, sans pénalité pour lui (décision D23).
+
+**Compatibilité.** Le serveur change avec les défis : la base gagne une table `links`, sans conversion des parties existantes. Après un retour arrière, les défis en cours ne sont plus utilisables. Pour le reste, les clés des indices sont les mêmes, les carnets en cours les gardent. Les verdicts déjà rendus gardent leurs points. Le barème gagne trois réglages (`cond1` à `cond3`, 10 points par défaut), que les séances en cours reçoivent avec leur valeur par défaut. Les captures de référence de la base et des décors sont à réenregistrer.
 
 **Retour arrière.** Aucune donnée n’est modifiée. Revenir à l’image 2026.12.21-1 et recharger les onglets suffit.
 

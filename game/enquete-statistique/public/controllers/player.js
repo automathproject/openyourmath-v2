@@ -56,7 +56,9 @@ export function playerController({
         return toast(
           data.solo
             ? "Terminez le dossier précédent."
-            : "L’enseignant doit ouvrir ce dossier.",
+            : data.challenge
+              ? "Ce dossier ne fait pas partie du défi, ou le départ n’est pas donné."
+              : "L’enseignant doit ouvrir ce dossier.",
         );
       if (data.status === "live" && data.open.includes(i))
         setData(await call({ ...auth, action: "visit", i }));

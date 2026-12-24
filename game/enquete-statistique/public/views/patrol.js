@@ -154,7 +154,9 @@ export function patrol() {
           : near
             ? data.solo
               ? "Terminez le dossier précédent."
-              : "Dossier fermé par l’enseignant."
+              : data.challenge
+                ? "Dossier absent du défi, ou départ pas encore donné."
+                : "Dossier fermé par l’enseignant."
             : flat
               ? "Choisissez un lieu à rejoindre."
               : destination

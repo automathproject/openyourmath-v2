@@ -4,6 +4,8 @@ import { accessController } from "./controllers/access.js";
 import { teacherController } from "./controllers/teacher.js";
 import { playerController } from "./controllers/player.js";
 import { liveSession } from "./kit/controllers/live.js";
+import { challenges, linked, unlink } from "./kit/platform/challenge.js";
+import { title as titles, ids } from "./story.js";
 import { investigationSteps } from "./game/progress.js";
 import { library } from "./kit/platform/library.js";
 import { parties } from "./kit/platform/parties.js";
@@ -162,7 +164,7 @@ function navigate(next, index = current) {
   current = index;
   render();
 }
-const { run, signalTime } = liveSession({
+const { run, attempt, signalTime } = liveSession({
   state,
   call,
   apply,
@@ -175,7 +177,24 @@ const { run, signalTime } = liveSession({
     handle("disconnected");
   },
 });
+// Le défi à durée limitée : son bouton prend place dans l’en-tête à chaque rendu.
+const contest = challenges({
+  call,
+  state,
+  contents: ids.map((id) => ({ id, title: titles[id] })),
+  words: {
+    contents: "Dossiers à jouer",
+    progress: "Dossiers",
+    tie: "À égalité de points, le moins d’erreurs de décision l’emporte, puis le temps le plus court.",
+    gift: "L’indication est le nom du test à utiliser, sans pénalité pour ce joueur. Vous l’offrez si vous l’avez trouvé vous-même.",
+  },
+  known: (code) => games.credentials().find((a) => a.code === code && !a.teacher),
+  enter: (q, temporary) => enter(q, null, temporary),
+  send: (q) => attempt(async () => apply(await call({ ...auth, ...q }))),
+});
+const organises = () => !!data?.challenge?.me.spectator;
 const access = accessController({
+  contest,
   games,
   shared: () => sharedDevice,
   setShared: (value) => (sharedDevice = value),
@@ -228,7 +247,12 @@ function confirmAction(label, detail, act) {
 function render(top = true) {
   tour.close();
   stage.keep(main);
-  display(main, page, { home, hub, dossier, teacher, ranking }, nav, top);
+  if (organises()) page = "defi";
+  const defi = () => '<div class="wrap"><div id="defi"></div></div>';
+  display(main, page, { home, hub, dossier, teacher, ranking, defi }, nav, top);
+  contest.update();
+  if (page === "defi") contest.mount(main.querySelector("#defi"));
+  else main.querySelector("header nav")?.prepend(contest.bar);
   stage.mount(main);
   // Fiche affichée : ses relevés sont vus. Puis panneau latéral et pastilles.
   if (page === "dossier" && view === "analyse") stage.seeDocs(current);
@@ -267,6 +291,7 @@ async function copy(text) {
 }
 async function enter(q, restore, temporary = false) {
   const result = await call(q);
+  unlink();
   auth = {
     code: result.code,
     token: result.token || q.token,
@@ -300,7 +325,7 @@ async function enter(q, restore, temporary = false) {
   current = restore?.current || data.current;
   if (page === "dossier" && !data.cases[current - 1]) page = "hub";
   render();
-  if (auth.temporary && !auth.teacher && ["solo", "join"].includes(q.action))
+  if (!data.challenge && auth.temporary && !auth.teacher && ["solo", "join"].includes(q.action))
     myGames.panel();
 }
 async function send(action, params = {}) {
@@ -410,6 +435,7 @@ async function handle(act) {
     ].includes(a)
   )
     return myGames.act(a, i);
+  if (a === "contest") return contest.create();
   if (a === "lex") return lex();
   if (a === "help") return help();
   if (
@@ -541,6 +567,8 @@ function apply(fresh) {
   )
     sync?.update(fresh);
   data = fresh;
+  if (!changed || organises()) contest.update();
+  if (organises()) return;
   if (changed) {
     if (effects && fresh.status === "live" && fresh.open.length)
       audio.cue("ring");
@@ -558,6 +586,17 @@ function apply(fresh) {
       $("#board").innerHTML = board(page === "teacher");
   }
 }
+// Lien d’un défi, ou d’une séance de classe : le code est déjà saisi.
+function follow() {
+  const code = linked();
+  if (!code) return;
+  if (data) return unlink(), toast("Quittez d’abord votre partie, puis ouvrez de nouveau le lien.");
+  contest
+    .invite(code)
+    .then((found) => found || access.action("join", code))
+    .catch((e) => toast(e.message));
+}
+window.addEventListener("hashchange", follow);
 const restore = JSON.parse(sessionStorage.getItem(prefix + "active") || "null");
 if (
   !offline &&
@@ -567,6 +606,9 @@ if (
   history.replaceState(null, "", location.pathname);
   render();
   myGames.open(code);
+} else if (location.hash.startsWith("#rejoindre=") && !offline) {
+  render();
+  follow();
 } else if (restore)
   enter({ ...restore.auth, action: "state" }, restore).catch((e) => {
     if (/expiré|introuvable/.test(e.message)) games.remove(restore.auth);

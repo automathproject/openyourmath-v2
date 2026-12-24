@@ -2,6 +2,7 @@ import { b, submit } from "../kit/components/controls.js";
 import { esc } from "../kit/forms.js";
 const $ = (s) => document.querySelector(s);
 export function accessController({
+  contest,
   games,
   shared,
   setShared,
@@ -17,7 +18,7 @@ export function accessController({
     local: { read },
   } = games;
   let loginChoices = [];
-  function login(teacher) {
+  function login(teacher, code = "") {
     loginChoices = shared()
       ? []
       : credentials().filter((a) => a.teacher === teacher);
@@ -40,7 +41,7 @@ export function accessController({
       return show(
         "Rejoindre une séance",
         saved +
-          `<form data-form="join">${codeField}<label>Nom ou pseudonyme<input name="name" maxlength="32" required placeholder="Votre nom"></label><label class="check"><input type="checkbox" name="shared" ${$("#shared")?.checked ? "checked" : ""}>Ordinateur partagé · ne pas mémoriser</label>${submit("Rejoindre", "Users")}</form>`,
+          `<form data-form="join"><label>Code de la séance ou nom du lien<input name="code" maxlength="32" minlength="4" required autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(code)}"></label><label>Nom ou pseudonyme<input name="name" maxlength="32" required placeholder="Votre nom"></label><label class="check"><input type="checkbox" name="shared" ${$("#shared")?.checked ? "checked" : ""}>Ordinateur partagé · ne pas mémoriser</label>${submit("Rejoindre", "Users")}</form>`,
       );
     show(
       "Espace enseignant",
@@ -61,7 +62,7 @@ export function accessController({
   }
 
   async function action(a, i) {
-    if (a === "teacher" || a === "join") return login(a === "teacher");
+    if (a === "teacher" || a === "join") return login(a === "teacher", typeof i === "string" ? i : "");
     if (a === "resume") {
       const key = loginChoices[i];
       try {
@@ -131,6 +132,7 @@ export function accessController({
       setShared(sharedDevice);
       const code = v.code.trim().toUpperCase(),
         name = v.name.trim();
+      if (await contest.invite(code, name)) return dialog.close();
       const token = !sharedDevice
         ? credentials().find(
             (x) =>

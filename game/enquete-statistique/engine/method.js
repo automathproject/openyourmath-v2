@@ -50,9 +50,15 @@ export function reveal(c) {
     throw Error(`Proposez au moins ${revealAfter} méthodes avant de demander la réponse.`);
   Object.assign(c.method, { solved: true, revealed: true, hint: "" });
 }
+// Offerte par un autre joueur dans un défi : connue, et sans pénalité.
+export function offer(c) {
+  if (!c.method || c.result || c.method.solved)
+    throw Error("La méthode est déjà validée.");
+  Object.assign(c.method, { solved: true, offered: true, hint: "" });
+}
 export function methodView(c, i, teacher) {
   const info = { ...c.method };
-  if (c.result || teacher || c.method.revealed) info.name = cases[i].method.name;
+  if (c.result || teacher || c.method.revealed || c.method.offered) info.name = cases[i].method.name;
   if (!c.method.solved && c.method.attempts >= revealAfter) info.revealable = true;
   return info;
 }
