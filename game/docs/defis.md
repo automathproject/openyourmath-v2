@@ -50,10 +50,13 @@ Cette étape n’existe que pour un défi joué tous ensemble. Quand les joueurs
 
 | Besoin | Action |
 |---|---|
+| Voir où en est chacun | **Suivre les joueurs** : un tableau avec une ligne par joueur et une colonne par mission ou dossier |
 | Donner du temps | **Ajouter 5 minutes**, ou **Ajouter 1 jour** si le défi dure au moins un jour. Le total ne peut pas dépasser 7 jours |
 | Finir plus tôt | **Arrêter maintenant**, puis confirmer |
 | Écarter un joueur | Toucher son nom dans le classement, puis **Exclure du défi** |
 | Faire entrer un retardataire | **Inviter d’autres joueurs** |
+
+Le bouton **Suivre les joueurs** est à côté du temps restant si l’organisateur joue, sur la page de classement sinon. Le tableau compte les questions terminées, justes ou non, et se met à jour seul. Il ne montre aucune réponse. Les autres joueurs n’y ont pas accès.
 
 L’exclusion supprime la partie du joueur, mais ne l’empêche pas de revenir avec le code ou le lien. Il repart alors de zéro.
 
@@ -65,7 +68,7 @@ L’organisateur ouvre le [bilan des réponses](#bilan-des-réponses). Le classe
 
 ## Bilan des réponses
 
-Seul l’organisateur y accède, depuis la fenêtre du défi ou la page de classement.
+Seul l’organisateur y accède, depuis **Suivre les joueurs**, la fenêtre du défi ou la page de classement.
 
 | Moment | L’organisateur ne joue pas | L’organisateur joue |
 |---|---|---|

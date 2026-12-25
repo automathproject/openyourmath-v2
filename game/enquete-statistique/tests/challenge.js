@@ -58,6 +58,11 @@ try {
   await zoe.click(".defi-barre");
   await zoe.locator(".defi tbody button", { hasText: "Lou" }).click();
   await click(zoe, "offer:0");
+  await click(zoe, "close");
+  await zoe.click(".defi-suivre");
+  await zoe.locator(".defi-suivi .encours", { hasText: "1/14" }).waitFor();
+  await check(zoe, "enquete-defi-8-suivi");
+  assert.equal(await lou.locator(".defi-suivre").isVisible(), false);
   await lou.locator(".defi-barre i").waitFor();
   await lou.click(".defi-barre");
   await lou.locator('.defi [data-defi^="openGift:"]').click();

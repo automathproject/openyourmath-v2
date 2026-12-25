@@ -41,6 +41,21 @@ function player(report, p, format) {
   }).join("")}</ul>`).join("");
 }
 
+// Où en est chaque joueur : une colonne par partie. Un titre numéroté garde son numéro.
+export function followView(progress, board, live) {
+  const heads = progress.groups.map(({ title }, k) => title.match(/^(\d+)\./)?.[1] ?? k + 1);
+  const cell = (x, k) => {
+    const { title, total } = progress.groups[k], full = x.done >= total;
+    const label = !x.started ? "pas commencé" : full ? "terminé" : `${x.done} sur ${total}`;
+    return `<td class="${full ? "fini" : x.started ? "encours" : ""}" title="${esc(`${title} : ${label}`)}">${!x.started ? "·" : full ? "✓" : `${x.done}/${total}`}</td>`;
+  };
+  // Un joueur arrivé depuis la dernière lecture n’a pas encore sa ligne.
+  const rows = board.filter((p) => progress.players[p.id]);
+  return `${rows.length ? `<div class="defi-defile" tabindex="0" role="region" aria-label="Avancée par joueur"><table class="defi-suivi"><thead><tr><th>Joueur</th><th>Points</th>${heads.map((h, k) => `<th title="${esc(progress.groups[k].title)}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((p) => `<tr><th scope="row">${live ? `<button type="button" class="plain" data-defi="person:${esc(p.id)}">${esc(p.name)}</button>` : esc(p.name)}</th><td>${p.score.toLocaleString("fr-FR").replace("-", "−")}</td>${progress.players[p.id].map(cell).join("")}</tr>`).join("")}</tbody></table></div>
+<p class="defi-note">3/8 : questions terminées, justes ou non. ✓ : partie terminée. · : pas commencée.</p>
+<p class="defi-note">${progress.groups.map(({ title }, k) => (/^\d+\./.test(title) ? esc(title) : `${heads[k]}. ${esc(title)}`)).join(" · ")}</p>` : "<p>Aucun joueur pour l’instant.</p>"}`;
+}
+
 // board : le classement du défi, pour nommer les joueurs et garder son ordre.
 export function reportView(report, board, selected, format = esc) {
   const full = report.access === "full";

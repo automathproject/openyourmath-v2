@@ -230,6 +230,24 @@ test("Bilan : réservé à l’organisateur, complet à la fin seulement", () =>
   assert(new Set([...answers, ...answers].map((r) => r.length)).size === 1 && results.every((r) => r.length === 8));
 });
 
+test("Suivi : l’avancée par partie, pour l’organisateur, même s’il joue, sans dire ce qui est juste", () => {
+  const g = table(), zoe = g.first.token, lou = g.join("Lou");
+  assert.equal(g.do(zoe, "state").challenge.follow, false);
+  assert.throws(() => g.do(zoe, "progress"), /pas commencé/);
+  g.do(zoe, "launch");
+  g.do(lou, "answer", { i: "a1", right: false });
+  assert.deepEqual(g.do(zoe, "progress").players[g.id("Lou")][0], { done: 0, started: true });
+  g.do(lou, "answer", { i: "a1", right: false });
+  const seen = g.do(zoe, "progress");
+  assert.deepEqual(seen.groups, [{ title: "Partie a", total: 2 }, { title: "Partie b", total: 2 }]);
+  assert.deepEqual(seen.players[g.id("Lou")], [{ done: 1, started: true }, { done: 0, started: false }]);
+  assert.doesNotMatch(JSON.stringify(seen), /mark|missed|solution|tries|0,5/);
+  assert.equal(g.do(lou, "state").challenge.follow, false);
+  assert.throws(() => g.do(lou, "progress"), /organisateur/);
+  g.do(zoe, "finish");
+  assert.equal(g.do(zoe, "progress").groups.length, 2);
+});
+
 test("Bilan provisoire : les réussites par question, pour qui organise sans jouer", () => {
   const g = table({ plays: false }), host = g.first.token, lou = g.join("Lou");
   g.do(host, "launch");

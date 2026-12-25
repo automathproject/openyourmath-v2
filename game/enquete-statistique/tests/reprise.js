@@ -72,7 +72,7 @@ try {
   await a.locator("dialog [data-act=solo]").click();
   await click(a, "home");
   await a.goto(root);
-  await a.locator(".reprise").click();
+  await a.locator(".reprise[href^=\"/enquete-statistique/\"]").click();
   await a.waitForSelector(".saved-game");
   assert.equal(await a.locator(".saved-game").count(), 2);
   await noOverflow(a);

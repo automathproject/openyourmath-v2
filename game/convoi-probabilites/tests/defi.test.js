@@ -48,6 +48,10 @@ test("Bilan : chaque étape et chaque désaccord des missions choisies, essais c
   assert.deepEqual([questions[0].later, questions[0].solution, questions[0].errors.length], [1, e.solution, 1]);
   assert.deepEqual(answers[p.id("Zoé")][e.id].tries.map((t) => t.ok), [false, true]);
   assert(questions.slice(1).every((q) => q.solution === undefined));
+  // Le suivi compte les étapes de la mission, sans son désaccord.
+  const { groups, players } = p.faire(p.zoe, "progress");
+  assert.deepEqual(groups, [{ title: "2. Le barrage", total: barrage.etapes.length }]);
+  assert.deepEqual(players[p.id("Zoé")], [{ done: 1, started: true }]);
 });
 
 test("Une méthode offerte garde le bonus de rapidité, une méthode demandée le perd", () => {

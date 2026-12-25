@@ -51,12 +51,12 @@ function questions(s, i) {
       const expected = solution(p).choices[k], chosen = result.choices[k];
       return once(options[k][chosen], chosen === expected, options[k][expected]);
     })),
-    row("conditions", "Conditions du test, question facultative", (p) => {
+    { optional: true, ...row("conditions", "Conditions du test, question facultative", (p) => {
       const picked = p.cases[i].result?.conditions;
       if (!picked) return;
       const expected = dossier.conditions.correct;
       return once(list(picked), picked.length === expected.length && expected.every((k) => picked.includes(k)), list(expected));
-    }),
+    }) },
     ...s.questions.filter((q) => q.dossier === i).map((q) => row(q.id, "Examen · " + q.question, (p) => {
       const item = p.cases[i].exam.find((x) => x.id === q.id);
       if (!item?.result) return;

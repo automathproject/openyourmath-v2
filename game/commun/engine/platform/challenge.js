@@ -374,6 +374,7 @@ export function challengeView(s, who, now, scenario) {
     })),
     reactions,
     report: reportAccess(s, who, scenario),
+    follow: !!(who.host && scenario.challenge.report && s.status !== "waiting"),
     me: {
       id: who.id,
       name: who.name,

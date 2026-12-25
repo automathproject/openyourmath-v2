@@ -38,6 +38,8 @@ export const regles = ({ accessible, courante, summary }) => ({
       [...m.etapes, ...debats.filter((d) => d.mission === m.id)].map((e) => ({
         id: e.id,
         group: `${m.numero}. ${m.titre}`,
+        // Une mission est finie sans son désaccord, posé à part.
+        ...(e.mission && { optional: true }),
         title: e.mission ? `Désaccord · ${e.titre}. Qui a raison ?` : e.question,
         ...(e.gain && e.attendu === undefined && { note: "Un pari : la réussite dépend aussi du hasard." }),
         answer(p) {

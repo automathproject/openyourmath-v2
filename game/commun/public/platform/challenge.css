@@ -1,7 +1,9 @@
 /* Défis à durée limitée. À charger après la feuille du jeu : les boutons, champs et
    tableaux gardent son style, cette feuille ne règle que la mise en page. */
 button.defi-barre[data-defi] {display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 12px;border:1px solid var(--gold);border-radius:18px;background:var(--panel);color:var(--paper);font-size:.95rem;white-space:nowrap}
-button.defi-barre[data-defi][hidden],.defi [hidden],.defi-avis[hidden] {display:none}
+.defi-outils {display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px} .defi-outils:not(:has(:not([hidden]))) {display:none}
+button.defi-suivre[data-defi] {min-height:36px;padding:3px 14px;border:1px solid var(--gold);border-radius:18px;background:var(--gold);color:#1b1403;font-size:.95rem;font-weight:700;white-space:nowrap}
+button.defi-suivre[data-defi][hidden],button.defi-barre[data-defi][hidden],.defi [hidden],.defi-avis[hidden] {display:none}
 .defi-barre b {color:var(--gold);font-variant-numeric:tabular-nums}
 .defi-barre i {padding:0 8px;border-radius:10px;background:var(--gold);color:#1b1403;font-style:normal;font-weight:700;font-size:.85rem}
 .defi-avis {position:fixed;z-index:60;left:50%;top:10px;pointer-events:none;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:10px 18px;border:1px solid var(--gold);border-radius:8px;background:var(--panel);color:var(--paper)}
@@ -34,6 +36,8 @@ dialog.defi {width:min(38rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);
 .defi thead th:nth-child(2) {text-align:left} .defi td:first-child,.defi thead th:first-child {text-align:center;width:3.2em} .defi tr {border-bottom:1px solid var(--line)}
 .defi tbody th button {padding:4px 0;min-height:36px;color:var(--paper);text-decoration:underline;text-underline-offset:3px;text-align:left}
 .defi-defile + .defi-actions {margin-top:.8rem}
+dialog.defi:has(.defi-suivi) {width:min(52rem,calc(100vw - 24px))}
+.defi table.defi-suivi th:first-child {position:sticky;left:0;width:auto;min-width:7rem;text-align:left;background:var(--panel)} .defi .defi-suivi td:first-child {width:auto} .defi .defi-suivi td,.defi .defi-suivi thead th:not(:first-child) {text-align:center} .defi .defi-suivi :is(tr,th,td) {background:var(--panel)} .defi-defile + .defi-note {margin-top:.6rem} .defi-suivi .fini {color:#63c68a;font-weight:700} .defi-suivi .encours {color:var(--gold)}
 .defi .defi-saut td {text-align:center;color:var(--muted)}
 .defi-aide {margin-bottom:.8rem} .defi-aide ul {margin:.5rem 0 0;padding-left:1.2rem} .defi-aide li {margin-bottom:.4rem}
 .defi-questions,.defi-reponses {display:grid;gap:14px;margin:.8rem 0;padding-left:0;list-style:none} .defi-questions li p,.defi-reponses p {margin:0 0 .3rem;overflow-x:auto;overflow-y:hidden}

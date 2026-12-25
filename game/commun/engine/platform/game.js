@@ -6,7 +6,7 @@ import { pulse } from "./timing.js";
 import { collect, saveDraft } from "./progress.js";
 import { isTeacher } from "../teacher.js";
 import * as challenge from "./challenge.js";
-import { report } from "./report.js";
+import { progress, report } from "./report.js";
 
 // Le scénario fournit les règles. Seule sa vue sort du moteur.
 /** @param {import("../contracts.js").Scenario} scenario */
@@ -82,9 +82,10 @@ export function createGame(scenario) {
         write = !teacher && state.status !== "closed" && now - who.seen > 12000;
         if (write) who.seen = now;
         write ||= expired;
-      } else if (action === "report") {
-        must(state.challenge, "Ce bilan est réservé aux défis.");
-        return { state, write: expired, response: report(state, who, scenario) };
+      } else if (action === "report" || action === "progress") {
+        must(state.challenge, "Cette action est réservée aux défis.");
+        const read = action === "report" ? report : progress;
+        return { state, write: expired, response: read(state, who, scenario) };
       } else {
         must(
           state.status !== "closed",

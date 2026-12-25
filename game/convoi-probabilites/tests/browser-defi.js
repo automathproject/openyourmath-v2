@@ -78,6 +78,16 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   }
   await zoe.click("#reponse .primary");
   await zoe.locator("#reperes .pas.ok").waitFor();
+
+  // Zoé organise en jouant : elle suit l’avancée de chacun, sans les réponses.
+  assert.equal(await lou.locator(".defi-suivre").isVisible(), false, "Un joueur ne suit pas les autres");
+  await zoe.click(".defi-suivre");
+  await zoe.locator(".defi-suivi tbody tr", { hasText: "Zoé" }).locator(".encours", { hasText: "1/7" }).waitFor();
+  assert.equal(await zoe.locator(".defi-suivi tbody tr").count(), 3);
+  await zoe.getByText("l’export CSV s’ouvrent ici à la fin du défi").waitFor();
+  assert.equal(await zoe.locator('dialog [data-defi="report"]').count(), 0);
+  await sansDebord(zoe, "defi-22-suivi");
+  await clic(zoe, "close");
   await zoe.click(".defi-barre");
   await zoe.locator(".defi tbody button", { hasText: "Lou" }).click();
   await clic(zoe, "offer:0");
@@ -157,7 +167,9 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await prof.locator("#game tbody tr", { hasText: "Max" }).waitFor();
   await prof.locator('#game [data-defi="launch"]').click();
   await prof.locator("#game .defi-temps", { hasText: ":" }).waitFor();
-  await prof.click('#game [data-defi="report"]');
+  await prof.click('#game [data-defi="follow"]');
+  await prof.locator("dialog .defi-suivi").waitFor();
+  await prof.locator('dialog [data-defi="report"]').click();
   await prof.getByText("Bilan provisoire : les solutions").waitFor();
   assert.equal(await prof.locator('dialog [data-defi="csvAnswers"], dialog [data-defi="reportPlayer"]').count(), 0);
   await prof.locator('dialog [data-defi="close"]').click();

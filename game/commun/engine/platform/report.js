@@ -1,9 +1,33 @@
-// Le bilan des réponses d’un défi, pour son organisateur. N’importe qui peut
+// Le suivi et le bilan des réponses d’un défi, pour son organisateur. N’importe qui peut
 // organiser un défi, et y jouer : le bilan ne doit donc rien apprendre à un joueur
 // avant la fin, ni donner la solution d’une question que personne n’a traitée.
 import { must } from "./sessions.js";
 
 const settled = ["first", "later", "missed"];
+
+// Où en est chaque joueur, partie par partie. L’organisateur peut jouer lui-même :
+// on compte les questions terminées, sans dire si elles sont justes.
+export function progress(s, who, scenario) {
+  must(who.host, "Seul l’organisateur peut suivre les joueurs.");
+  must(scenario.challenge.report, "Ce jeu ne propose pas de suivi.");
+  must(s.status !== "waiting", "Le défi n’a pas commencé.");
+  const groups = new Map();
+  for (const q of scenario.challenge.report(s))
+    if (!q.optional) groups.set(q.group, [...(groups.get(q.group) ?? []), q]);
+  return {
+    groups: [...groups].map(([title, list]) => ({ title, total: list.length })),
+    players: Object.fromEntries(
+      s.players.filter((p) => !p.spectator).map((p) => [
+        p.id,
+        [...groups.values()].map((list) => {
+          const marks = list.map((q) => q.answer(p)?.mark).filter(Boolean);
+          const done = marks.filter((m) => m !== "pending").length;
+          return { done, started: marks.length > 0 };
+        }),
+      ]),
+    ),
+  };
+}
 
 // « full » à la fin ; « partial » pendant la partie, pour qui ne joue pas.
 export function reportAccess(s, who, scenario) {
