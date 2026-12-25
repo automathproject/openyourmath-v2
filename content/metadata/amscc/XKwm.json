@@ -1,26 +1,27 @@
 {
   "uuid": "XKwm",
   "source_path": "amscc/XKwm.tex",
-  "summary": "Déterminer l'ordre de multiplicité de la racine 1 du polynôme P(X) = X^5 - 5X^4 + 14X^3 - 22X^2 + 17X - 5 et en déduire sa factorisation.",
+  "summary": "L'exercice demande de déterminer l'ordre de multiplicité de la racine 1 pour un polynôme de degré 5. Il s'agit ensuite d'en déduire la factorisation complète du polynôme.",
   "concepts": [
-    "racine d'un polynôme",
     "multiplicité d'une racine",
-    "factorisation de polynôme",
     "polynôme irréductible",
-    "division euclidienne",
-    "dérivées successives"
+    "division euclidienne de polynômes",
+    "racines complexes conjuguées",
+    "discriminant d'un trinôme"
   ],
   "methods": [
-    "division euclidienne successive",
-    "évaluation des dérivées successives",
-    "factorisation par racines"
+    "divisions successives",
+    "calcul de dérivées successives",
+    "factorisation de polynôme",
+    "résolution d'équation du second degré"
   ],
   "objects": [
-    "polynôme de degré 5",
+    "polynôme univarié",
     "racine multiple",
-    "polynôme irréductible du second degré"
+    "corps des réels",
+    "corps des complexes"
   ],
-  "content_hash": "57589df64f5ecff8fcbde72aa966e2d87e99d7f2ba6c3aac8eb64fd1dbe33a8b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T08:03:30.159Z"
+  "content_hash": "c6b55096a452c5c84bab8c4e38796143d20e24b9933fbbf5fdf5aa3f52d48be3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T16:43:22.070Z"
 }

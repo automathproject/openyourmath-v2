@@ -1,27 +1,27 @@
 {
   "uuid": "PxjQ",
   "source_path": "amscc/PxjQ.tex",
-  "summary": "Déterminer la valeur de a pour laquelle la matrice M_a est inversible, puis calculer son inverse. La matrice M_a est donnée sous forme explicite.",
+  "summary": "L'exercice demande de déterminer les valeurs du paramètre réel $a$ pour lesquelles une matrice carrée d'ordre 3 est inversible. Il s'agit ensuite de calculer la matrice inverse pour ces valeurs de $a$.",
   "concepts": [
-    "déterminant d'une matrice",
-    "inversibilité d'une matrice",
-    "cofacteur",
-    "matrice transposée",
-    "matrice inverse"
+    "matrice inversible",
+    "déterminant",
+    "comatrice",
+    "matrice inverse",
+    "polynôme du second degré"
   ],
   "methods": [
-    "calcul de déterminant",
-    "opérations sur les lignes",
-    "calcul des cofacteurs",
-    "transposition de matrice"
+    "opérations élémentaires sur les colonnes",
+    "opérations élémentaires sur les lignes",
+    "développement du déterminant",
+    "calcul de cofacteurs",
+    "calcul du discriminant"
   ],
   "objects": [
-    "matrice carrée 3x3",
-    "déterminant",
-    "cofacteurs",
+    "matrice 3x3",
+    "paramètre réel",
     "matrice inverse"
   ],
-  "content_hash": "d984e6fce44802bd56f750c284098d4db45f7afc7a9b3494a28b749fface754f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:49:09.956Z"
+  "content_hash": "073cdf4e32fa4f0769022951df9a980245f38320facfa19419cf8ab082927899",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T16:42:58.599Z"
 }

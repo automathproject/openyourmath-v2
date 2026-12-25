@@ -1,0 +1,28 @@
+{
+  "uuid": "Bq5t",
+  "source_path": "amscc/Bq5t.tex",
+  "summary": "L'exercice demande de calculer des probabilités liées au nombre de pannes de balises et de caisses abîmées dans un convoi. Il s'agit d'identifier et d'appliquer des approximations de lois binomiales pour estimer des probabilités et déterminer un seuil de stock minimal.",
+  "concepts": [
+    "loi binomiale",
+    "loi de Poisson",
+    "loi normale",
+    "théorème de Moivre-Laplace",
+    "approximation d'une loi binomiale par une loi de Poisson",
+    "approximation d'une loi binomiale par une loi normale",
+    "fonction de répartition de la loi normale centrée réduite"
+  ],
+  "methods": [
+    "correction de continuité",
+    "standardisation",
+    "calcul de probabilité discrète",
+    "résolution d'inéquation avec fonction de répartition"
+  ],
+  "objects": [
+    "variable aléatoire binomiale",
+    "variable aléatoire de Poisson",
+    "variable aléatoire normale"
+  ],
+  "content_hash": "5968bd58e1315fceea171c51e31d3549df104d1c5c09d21c58fa532729035b04",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:23.539Z"
+}

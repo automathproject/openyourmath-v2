@@ -1,0 +1,28 @@
+{
+  "uuid": "Rw8d",
+  "source_path": "amscc/Rw8d.tex",
+  "summary": "L'exercice porte sur l'estimation d'une distance via la moyenne d'un échantillon de mesures bruitées. Il compare l'efficacité de l'inégalité de Bienaymé-Tchebychev et du théorème central limite pour borner la probabilité d'erreur d'estimation.",
+  "concepts": [
+    "théorème central limite",
+    "inégalité de Bienaymé-Tchebychev",
+    "convergence en loi",
+    "loi normale",
+    "loi binomiale",
+    "espérance",
+    "variance"
+  ],
+  "methods": [
+    "approximation gaussienne",
+    "calcul de probabilité conditionnelle",
+    "détermination de la taille d'échantillon"
+  ],
+  "objects": [
+    "moyenne empirique",
+    "somme de variables iid",
+    "variable aléatoire centrée",
+    "loi de Bernoulli"
+  ],
+  "content_hash": "6d5accb82fb145213ece0bec9fde078da2e7a599c6fb9efc5f2db20bf8a05eb1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:55:46.909Z"
+}

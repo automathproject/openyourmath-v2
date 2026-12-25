@@ -1,0 +1,27 @@
+{
+  "uuid": "Qm3f",
+  "source_path": "amscc/Qm3f.tex",
+  "summary": "L'exercice demande d'étudier la loi de probabilité de la distance X où un éclair touche une route, sachant que l'angle de tir suit une loi uniforme. Il s'agit de déterminer la fonction de répartition, la densité, l'espérance et un quantile, puis d'optimiser une fonction de score basée sur la probabilité de présence dans un intervalle.",
+  "concepts": [
+    "loi uniforme",
+    "fonction de répartition",
+    "densité de probabilité",
+    "espérance mathématique",
+    "quantile",
+    "variable aléatoire continue"
+  ],
+  "methods": [
+    "changement de variable",
+    "dérivation de la fonction de répartition",
+    "calcul d'intégrale",
+    "résolution d'équation"
+  ],
+  "objects": [
+    "variable aléatoire",
+    "loi de probabilité",
+    "intervalle de confiance"
+  ],
+  "content_hash": "1c494c4422e6c6b857297a88ce542d95e6ec27aea9f0e85168b4792748c06ae6",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:55:42.171Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "Mc9d",
+  "source_path": "amscc/Mc9d.tex",
+  "summary": "L'exercice demande d'estimer l'aire d'une zone irrégulière contenue dans un carré en utilisant la méthode de Monte Carlo. Il s'agit de déterminer le nombre de tirages nécessaires pour garantir une précision donnée sur l'estimation de la probabilité d'appartenance à cette zone.",
+  "concepts": [
+    "loi de Bernoulli",
+    "loi uniforme",
+    "inégalité de Tchebychev",
+    "variance",
+    "espérance mathématique",
+    "indépendance"
+  ],
+  "methods": [
+    "majoration de variance",
+    "calcul de probabilité",
+    "étude de fonction",
+    "estimation par Monte Carlo"
+  ],
+  "objects": [
+    "variable aléatoire indicatrice",
+    "moyenne empirique",
+    "proportion",
+    "aire"
+  ],
+  "content_hash": "66ef57a2be7d828b9495d5d630042ccd63529b1c9f2fd8efdcab7ddf14ae8d7a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:55:25.398Z"
+}

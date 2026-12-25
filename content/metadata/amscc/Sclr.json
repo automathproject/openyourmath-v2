@@ -1,27 +1,26 @@
 {
   "uuid": "Sclr",
   "source_path": "amscc/Sclr.tex",
-  "summary": "L'exercice demande d'identifier l'inverse d'une matrice donnée parmi trois candidates en justifiant par calcul matriciel, puis d'utiliser cette inverse pour calculer des puissances de la matrice A et son inverse.",
+  "summary": "L'exercice demande d'identifier l'inverse d'une matrice parmi plusieurs propositions, puis de calculer une matrice diagonalisée. Il s'agit enfin de déterminer l'inverse et les puissances d'une matrice à l'aide d'une relation de similitude.",
   "concepts": [
-    "inverse de matrice",
-    "matrice identité",
-    "puissance de matrice",
+    "matrice inverse",
+    "matrice diagonale",
+    "similitude de matrices",
     "unicité de l'inverse",
-    "conjugaison matricielle"
+    "puissance d'une matrice"
   ],
   "methods": [
     "produit matriciel",
-    "vérification par multiplication",
-    "calcul de puissances de matrice",
-    "récurrence"
+    "diagonalisation",
+    "récurrence",
+    "calcul de puissance"
   ],
   "objects": [
-    "matrice carrée",
-    "matrice inverse",
+    "matrice carrée 3x3",
     "matrice identité",
-    "puissances de matrice"
+    "suite de matrices"
   ],
-  "content_hash": "68a69b737dbd6e1e15be36eabdf4259bf85c975fbd16d7847a114e55ad65ac73",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T05:59:20.268Z"
+  "content_hash": "81bfedd163c3357d2abc2a29f2fb04c82d2cccf4dba1e803765b761e2b534c0d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T16:43:06.149Z"
 }

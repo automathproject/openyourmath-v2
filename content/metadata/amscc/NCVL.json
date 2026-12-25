@@ -1,30 +1,27 @@
 {
   "uuid": "NCVL",
   "source_path": "amscc/NCVL.tex",
-  "summary": "L'exercice demande de déterminer le reste de la division euclidienne du polynôme X^n par X^3 + X^2 + X + 1 pour tout entier naturel n. Il s'agit d'exploiter les racines du diviseur pour exprimer le reste sous forme quadratique.",
+  "summary": "L'exercice demande de déterminer le reste de la division euclidienne du polynôme $X^n$ par le polynôme $X^3+X^2+X+1$ pour tout entier naturel $n$. La résolution nécessite l'étude des racines du diviseur dans l'ensemble des nombres complexes.",
   "concepts": [
-    "division euclidienne des polynômes",
+    "division euclidienne de polynômes",
     "racine d'un polynôme",
     "factorisation de polynôme",
-    "nombre complexe",
-    "polynôme unitaire",
-    "conjugaison complexe"
+    "nombres complexes",
+    "degré d'un polynôme"
   ],
   "methods": [
-    "recherche de racine évidente",
-    "factorisation par racine évidente",
-    "utilisation du théorème de d'Alembert-Gauss",
-    "système d'équations linéaires",
-    "résolution de système sur les complexes"
+    "identification de racine évidente",
+    "résolution de système d'équations linéaires",
+    "évaluation de polynômes en des points",
+    "disjonction de cas"
   ],
   "objects": [
-    "polynôme monique",
-    "racine complexe",
-    "reste quadratique",
-    "système d'équations linéaires",
-    "polynôme diviseur"
+    "polynôme",
+    "reste de division",
+    "racines complexes",
+    "entier naturel"
   ],
-  "content_hash": "21b6d6f1d4444b901198139ed942a5ad74e0d8198a9563e7695d2aed91065295",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T07:54:08.223Z"
+  "content_hash": "96f81447e16f9b6fa302cff7219a05acdb35b2cc4a0409b690d2beb02a6e1d19",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T16:43:17.772Z"
 }

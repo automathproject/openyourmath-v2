@@ -1,0 +1,27 @@
+{
+  "uuid": "Vm9t",
+  "source_path": "amscc/alea-convoi/Vm9t.tex",
+  "summary": "L'exercice demande de déterminer le nombre de points nécessaires pour estimer la proportion d'un volume occupé par une zone donnée via la méthode de Monte Carlo. Il s'agit de comparer le besoin en échantillons entre un domaine en dimension 2 et un domaine en dimension 3 pour une précision et un risque identiques.",
+  "concepts": [
+    "méthode de Monte Carlo",
+    "inégalité de Tchebychev",
+    "loi binomiale",
+    "variance",
+    "estimation ponctuelle",
+    "indépendance statistique"
+  ],
+  "methods": [
+    "calcul de variance",
+    "majoration de la variance",
+    "estimation de la taille d'échantillon"
+  ],
+  "objects": [
+    "proportion empirique",
+    "variable aléatoire indicatrice",
+    "distribution uniforme",
+    "domaine multidimensionnel"
+  ],
+  "content_hash": "a57d6bf42d1057579b9c390926f3e048cb728b0415ce25d7f600e86d368f2946",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:03.485Z"
+}

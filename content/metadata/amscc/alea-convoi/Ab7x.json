@@ -1,0 +1,22 @@
+{
+  "uuid": "Ab7x",
+  "source_path": "amscc/alea-convoi/Ab7x.tex",
+  "summary": "L'exercice demande de calculer l'attente moyenne d'un convoi à un barrage sachant qu'il est arrêté. Le temps d'attente suit une loi mixte combinant une probabilité d'absence d'attente et une loi exponentielle.",
+  "concepts": [
+    "espérance conditionnelle",
+    "loi mixte",
+    "loi exponentielle",
+    "probabilité conditionnelle"
+  ],
+  "methods": [
+    "calcul d'espérance",
+    "conditionnement par un événement"
+  ],
+  "objects": [
+    "variable aléatoire continue",
+    "événement"
+  ],
+  "content_hash": "f316b06b461634924ee6373d3717daca1de15cf58113316811f2b962c3b7711b",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:26.882Z"
+}

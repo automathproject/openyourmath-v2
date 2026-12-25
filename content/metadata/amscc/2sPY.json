@@ -1,31 +1,27 @@
 {
   "uuid": "2sPY",
   "source_path": "amscc/2sPY.tex",
-  "summary": "L'exercice demande de déterminer le déterminant d'une matrice à paramètre réel, puis d'en déduire les valeurs du paramètre pour lesquelles un système linéaire homogène admet des solutions non nulles et de résoudre ce système. Ensuite, il s'agit de trouver les solutions d'un système linéaire non homogène pour des valeurs spécifiques du paramètre.",
+  "summary": "L'exercice demande l'étude de la résolution de deux systèmes d'équations linéaires, l'un homogène et l'autre non homogène, dépendant d'un paramètre réel m. Il s'agit de déterminer les conditions sur m pour l'existence de solutions et de résoudre les systèmes pour des valeurs spécifiques.",
   "concepts": [
-    "déterminant d'une matrice",
-    "système linéaire homogène",
-    "système linéaire non homogène",
-    "rang d'une matrice",
-    "théorème de Cramer",
-    "système compatible déterminé",
-    "système compatible indéterminé"
+    "système linéaire",
+    "système homogène",
+    "déterminant",
+    "système de Cramer",
+    "matrice carrée",
+    "espace des solutions"
   ],
   "methods": [
-    "développement par rapport à une ligne ou une colonne",
     "calcul de déterminant",
-    "résolution par substitution",
-    "formules de Cramer"
+    "méthode de Cramer",
+    "substitution",
+    "pivot de Gauss"
   ],
   "objects": [
-    "matrice carrée 3x3",
-    "système linéaire à paramètre",
-    "déterminant",
-    "solution non nulle",
-    "solution unique",
-    "solution paramétrique"
+    "matrice 3x3",
+    "paramètre réel",
+    "système d'équations linéaires"
   ],
-  "content_hash": "bd7500d23593bcf7fc676c2e4fe8da1282028091e33f71b975b83e90a96bdad6",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:29:24.545Z"
+  "content_hash": "eb1ac58403d0b0db0d93f7f1cd3a2a6888a99256c556052942d1db97f60151f3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T16:42:45.341Z"
 }

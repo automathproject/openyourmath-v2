@@ -1,7 +1,7 @@
 {
   "uuid": "p6hG",
   "source_path": "amscc/p6hG.tex",
-  "summary": "L'exercice demande de déterminer le nombre de termes nécessaires pour approximer la constante e à $10^{-6}$ près. Pour ce faire, il faut majorer le reste de la série exponentielle par une série géométrique.",
+  "summary": "L'exercice demande de déterminer le nombre de termes nécessaires pour approximer la constante e à $10^{-6}$ près. Il s'appuie sur l'étude du reste de la série exponentielle et sa majoration.",
   "concepts": [
     "série exponentielle",
     "série géométrique",
@@ -11,15 +11,16 @@
   ],
   "methods": [
     "majoration",
-    "somme d'une série géométrique",
-    "calcul de borne"
+    "calcul de somme géométrique",
+    "encadrement",
+    "comparaison de termes"
   ],
   "objects": [
     "somme partielle",
     "constante d'Euler",
     "factorielle"
   ],
-  "content_hash": "a217aea9f6dd4029d35d9f49aa07a54de74c1fe7a3bac42b0c77d00a073f0343",
+  "content_hash": "1314ee5ecba346703ef335be528204114b8cd1f5f49854fdf6dbbcd0c4066558",
   "model": "openweight-medium",
-  "indexed_at": "2026-12-22T16:16:46.285Z"
+  "indexed_at": "2026-12-25T16:43:25.883Z"
 }

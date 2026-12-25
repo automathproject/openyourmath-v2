@@ -1,0 +1,26 @@
+{
+  "uuid": "Nw2k",
+  "source_path": "amscc/Nw2k.tex",
+  "summary": "L'exercice demande de construire des simulateurs de variables aléatoires pour modéliser un temps d'attente, une distance d'impact et la position d'une cible dans un demi-disque. Il s'agit de déterminer des fonctions de variables uniformes permettant de reproduire des lois spécifiques.",
+  "concepts": [
+    "loi uniforme",
+    "loi exponentielle",
+    "fonction de répartition",
+    "loi mixte",
+    "indépendance",
+    "probabilité géométrique"
+  ],
+  "methods": [
+    "méthode d'inversion",
+    "transformation de variable",
+    "calcul de rapport d'aires"
+  ],
+  "objects": [
+    "variable aléatoire",
+    "demi-disque",
+    "fonction de répartition"
+  ],
+  "content_hash": "3e5004a69e6cb591deca16f6457f1cbe7e8d12a23c97bead28623bc10984eec0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:55:32.798Z"
+}

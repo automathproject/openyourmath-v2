@@ -1,0 +1,28 @@
+{
+  "uuid": "Zk4n",
+  "source_path": "amscc/Zk4n.tex",
+  "summary": "L'exercice étudie le comportement asymptotique de la moyenne empirique d'une suite de variables aléatoires indépendantes et identiquement distribuées suivant une loi à densité dont l'espérance est infinie. Il s'agit d'analyser la divergence de cette moyenne et d'estimer des proportions d'événements via des variables indicatrices.",
+  "concepts": [
+    "loi forte des grands nombres",
+    "espérance",
+    "convergence presque sûre",
+    "variable aléatoire à densité",
+    "variable de Bernoulli",
+    "indépendance"
+  ],
+  "methods": [
+    "troncation de variable aléatoire",
+    "calcul d'intégrale",
+    "passage à l'événement contraire",
+    "étude de la divergence d'une intégrale"
+  ],
+  "objects": [
+    "moyenne empirique",
+    "somme de variables iid",
+    "densité de probabilité",
+    "proportion"
+  ],
+  "content_hash": "3870f5ddaddcd1e7669cad7431f6b1632f2a60fc4b1fd4d536db5bf09dead465",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:13.406Z"
+}

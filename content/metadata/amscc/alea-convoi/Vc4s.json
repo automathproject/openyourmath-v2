@@ -1,0 +1,24 @@
+{
+  "uuid": "Vc4s",
+  "source_path": "amscc/alea-convoi/Vc4s.tex",
+  "summary": "L'exercice demande de déterminer si la variance d'une somme de deux variables aléatoires est égale à la somme de leurs variances dans le cas où elles sont dépendantes mais ont une covariance nulle. Le contexte concerne les coordonnées d'un point suivant une loi uniforme sur un demi-disque.",
+  "concepts": [
+    "variance d'une somme",
+    "covariance",
+    "indépendance",
+    "loi uniforme",
+    "couple de variables aléatoires"
+  ],
+  "methods": [
+    "linéarité de l'espérance",
+    "développement d'un carré"
+  ],
+  "objects": [
+    "variable aléatoire",
+    "loi conjointe",
+    "demi-disque"
+  ],
+  "content_hash": "dc02145800beed0841362c59d471b658524ef9b1adbbcaef8e5fca299bf2d3fc",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:55:58.166Z"
+}

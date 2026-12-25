@@ -1,0 +1,29 @@
+{
+  "uuid": "bRg7",
+  "source_path": "amscc/bRg7.tex",
+  "summary": "L'exercice porte sur l'étude d'une variable aléatoire représentant le temps d'attente d'un convoi à un point de contrôle. Il s'agit de déterminer sa fonction de répartition, de caractériser sa loi et de calculer son espérance ainsi qu'un quantile.",
+  "concepts": [
+    "fonction de répartition",
+    "loi mixte",
+    "loi exponentielle",
+    "espérance d'une variable aléatoire positive",
+    "quantile",
+    "loi absolument continue",
+    "loi discrète",
+    "théorème de Fubini-Tonelli"
+  ],
+  "methods": [
+    "formule des probabilités totales",
+    "intégration d'une fonction indicatrice",
+    "calcul d'intégrale impropre",
+    "résolution d'équation logarithmique"
+  ],
+  "objects": [
+    "variable aléatoire positive",
+    "fonction indicatrice",
+    "loi de probabilité"
+  ],
+  "content_hash": "e128f301d3f3995218646e6ffac0f350f484b129616834510ae7c71303abb02a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:18.478Z"
+}

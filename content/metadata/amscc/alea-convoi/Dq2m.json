@@ -1,0 +1,22 @@
+{
+  "uuid": "Dq2m",
+  "source_path": "amscc/alea-convoi/Dq2m.tex",
+  "summary": "L'exercice demande de déterminer l'espérance de l'attente restante pour une balise dont le temps d'émission suit une loi exponentielle, sachant qu'un certain temps s'est déjà écoulé sans émission.",
+  "concepts": [
+    "loi exponentielle",
+    "absence de mémoire",
+    "probabilité conditionnelle",
+    "espérance mathématique"
+  ],
+  "methods": [
+    "calcul de probabilité conditionnelle",
+    "utilisation de la fonction de survie"
+  ],
+  "objects": [
+    "variable aléatoire continue",
+    "temps d'attente"
+  ],
+  "content_hash": "47af20119f6a387f7ba6350f8d73b7e4781999827e323318da9ac1a70efd91b7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:34.448Z"
+}

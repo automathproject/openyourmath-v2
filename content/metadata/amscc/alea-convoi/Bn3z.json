@@ -1,0 +1,23 @@
+{
+  "uuid": "Bn3z",
+  "source_path": "amscc/alea-convoi/Bn3z.tex",
+  "summary": "L'exercice demande d'interpréter le résultat d'une majoration de probabilité obtenue via l'inégalité de Tchebychev dans le contexte de la mesure de la position d'un pont. Il s'agit de déterminer si une borne supérieure permet d'affirmer une valeur exacte ou une borne inférieure pour le risque d'erreur.",
+  "concepts": [
+    "inégalité de Tchebychev",
+    "espérance",
+    "variance",
+    "loi des grands nombres",
+    "variable aléatoire"
+  ],
+  "methods": [
+    "majoration de probabilité",
+    "calcul d'écart-type"
+  ],
+  "objects": [
+    "moyenne empirique",
+    "somme de variables aléatoires indépendantes"
+  ],
+  "content_hash": "74206bcd64bb227250a45fd8d1304a5ad3d38c1565fcb05eaa743ce1e24a6194",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:30.828Z"
+}

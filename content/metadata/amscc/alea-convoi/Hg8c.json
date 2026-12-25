@@ -1,0 +1,26 @@
+{
+  "uuid": "Hg8c",
+  "source_path": "amscc/alea-convoi/Hg8c.tex",
+  "summary": "L'exercice demande de déterminer la forme de l'histogramme d'un échantillon de données et celui de la moyenne d'échantillons de taille fixe. Le contexte porte sur des temps d'attente à un barrage suivant un mélange de loi ponctuelle et de loi exponentielle.",
+  "concepts": [
+    "théorème central limite",
+    "loi des grands nombres",
+    "variable aléatoire",
+    "espérance",
+    "variance finie",
+    "loi exponentielle"
+  ],
+  "methods": [
+    "approximation gaussienne",
+    "analyse de distribution empirique"
+  ],
+  "objects": [
+    "somme de variables iid",
+    "moyenne empirique",
+    "histogramme",
+    "loi de probabilité"
+  ],
+  "content_hash": "5937a8a2fdb53bbccb7fb9c14eadd0e502b1858d19001eef4fc4d8031e3b8a64",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:55:16.966Z"
+}

@@ -1,0 +1,30 @@
+{
+  "uuid": "Vt6p",
+  "source_path": "amscc/Vt6p.tex",
+  "summary": "L'exercice porte sur l'estimation d'une distance via une moyenne empirique de mesures bruitées et l'étude de la convergence de suites d'indicateurs liés à des échos parasites. Il traite de la précision des mesures et de la fréquence d'apparition d'événements aléatoires.",
+  "concepts": [
+    "espérance",
+    "variance",
+    "loi normale",
+    "inégalité de Bienaymé-Tchebychev",
+    "convergence en probabilité",
+    "convergence presque sûre",
+    "lemme de Borel-Cantelli",
+    "indépendance"
+  ],
+  "methods": [
+    "calcul de moyenne empirique",
+    "majoration de probabilité",
+    "étude de la convergence de séries",
+    "analyse de trajectoires"
+  ],
+  "objects": [
+    "somme de variables iid",
+    "variable aléatoire indicatrice",
+    "loi uniforme",
+    "suite de variables aléatoires"
+  ],
+  "content_hash": "333d1f48ab42f94542c1105ead74b9077cebd09fe226e387153062f66c9069f5",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:56:08.482Z"
+}

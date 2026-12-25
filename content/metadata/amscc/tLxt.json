@@ -1,29 +1,26 @@
 {
   "uuid": "tLxt",
   "source_path": "amscc/tLxt.tex",
-  "summary": "L'exercice demande de modéliser les ventes et les prix d'une buvette sous forme de matrices, puis de calculer le bénéfice total en utilisant un produit matriciel. Il propose ensuite d'évaluer l'impact d'une baisse de 20% des prix et d'une augmentation de 20% des ventes sur le bénéfice total.",
+  "summary": "L'exercice demande de modéliser les ventes et les prix d'une buvette sous forme matricielle pour calculer le bénéfice total. Il propose ensuite d'analyser l'impact d'une variation proportionnelle simultanée des prix et des volumes de ventes sur ce bénéfice.",
   "concepts": [
     "produit matriciel",
-    "matrice",
-    "calcul de bénéfice",
-    "modélisation linéaire",
-    "opérations sur matrices",
-    "somme de vecteurs"
+    "multiplication d'une matrice par un scalaire",
+    "modélisation matricielle"
   ],
   "methods": [
-    "multiplication de matrices",
-    "calcul de bénéfice par produit matriciel",
-    "application de coefficients multiplicatifs"
+    "calcul de produit matrice-vecteur",
+    "calcul de somme via produit matriciel",
+    "application de coefficient multiplicateur"
   ],
   "objects": [
-    "matrice de ventes",
-    "matrice de prix",
-    "vecteur bénéfice",
-    "matrice de coefficients"
+    "matrice",
+    "vecteur colonne",
+    "vecteur ligne",
+    "scalaire"
   ],
-  "content_hash": "08e80c1df88a172010eeaf8e20026e3dcb0a80a6f3d33509c7e863f5dc6eaba3",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:58:07.803Z",
+  "content_hash": "fa31aed225a7c94e881f0c82e1f742b6e890eb295b6b03274590a148d53fba2d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T16:43:09.459Z",
   "previous_content_hash": "e3f203aabd72a802f5fa9185293ade334bbf7b14743f3c34e234d1e4f3415c8c",
   "revalidated_at": "2026-11-08T17:04:11.070Z"
 }

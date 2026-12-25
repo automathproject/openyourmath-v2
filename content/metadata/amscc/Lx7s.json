@@ -1,0 +1,27 @@
+{
+  "uuid": "Lx7s",
+  "source_path": "amscc/Lx7s.tex",
+  "summary": "L'exercice demande de déterminer la loi de la somme de deux variables aléatoires indépendantes suivant respectivement des lois exponentielles et des lois normales. Il s'agit ensuite de calculer des probabilités de dépassement de seuil pour ces durées de trajet.",
+  "concepts": [
+    "indépendance",
+    "densité de probabilité",
+    "loi exponentielle",
+    "loi normale",
+    "produit de convolution",
+    "fonction caractéristique",
+    "loi normale centrée réduite"
+  ],
+  "methods": [
+    "calcul de convolution",
+    "intégration par parties",
+    "standardisation",
+    "identification de loi par la fonction caractéristique"
+  ],
+  "objects": [
+    "somme de variables aléatoires indépendantes",
+    "variable aléatoire continue"
+  ],
+  "content_hash": "9e3b3f65624a286bfa3a31bffc3853690ecfe835c6301a03a0afaaa41f5c2f99",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-25T14:55:21.091Z"
+}
