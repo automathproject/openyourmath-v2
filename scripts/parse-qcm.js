@@ -196,6 +196,7 @@ export async function parseQcmFile(filePath, { qcmRoot = QCM_ROOT, contentRoot =
     module: meta.module || '',
     author: meta.author || '',
     organization: meta.organization || '',
+    ai_contributions: parsed.iaContributions,
     ...(meta.license_code && { license_code: meta.license_code, license_url: licenseUrl(meta.license_code) }),
     video_id: '',
     created_at: meta.created_at || '',

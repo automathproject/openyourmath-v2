@@ -1,7 +1,9 @@
 // src/lib/qcm/source.js
 // Lecture d'un contenu qcm d'exobase (content/qcm/FORMAT.md) : en-tête de
 // métadonnées, puis \contenu{} au format du paquet LaTeX exo7qcm. Aucune
-// dépendance : le module sert à la construction du site comme aux tests.
+// dépendance externe : le module sert à la construction du site comme aux tests.
+
+import { parseIaContribution } from '../iaContributions.js';
 
 /** Types de question d'exo7qcm que le site sait jouer. */
 export const QCM_TYPES = ['onetoall', 'onlyone', 'zerotoall', 'truefalse'];
@@ -131,6 +133,7 @@ function readQuestion(raw) {
  * @param {string} latex
  * @returns {{
  *   meta: Record<string, string>,
+ *   iaContributions?: Array<{ model: string, role: string, date: string }>,
  *   context: string,
  *   ordered: boolean,
  *   questions: Array<{ stem: string, answers: Array<{correct: boolean, latex: string, feedback: string}>,
@@ -150,6 +153,12 @@ export function parseQcmSource(latex) {
     if (!call) continue;
     const group = readBraced(head, call.index + call[0].length - 1);
     if (group) meta[key] = group.value.trim();
+  }
+  // \ia{modèle ; rôle ; date}, répétable, comme pour les exercices.
+  const iaContributions = [];
+  for (const call of head.matchAll(/\\ia\s*\{/g)) {
+    const contribution = parseIaContribution(readBraced(head, call.index + call[0].length - 1)?.value);
+    if (contribution) iaContributions.push(contribution);
   }
 
   if (!contentCall) return { meta, context: '', ordered: false, questions: [], errors: ['\\contenu{} absent'] };
@@ -178,7 +187,7 @@ export function parseQcmSource(latex) {
     }
   });
 
-  return { meta, context, ordered: meta.serie === 'ordonnee' || questions.length > 1, questions, errors };
+  return { meta, iaContributions, context, ordered: meta.serie === 'ordonnee' || questions.length > 1, questions, errors };
 }
 
 /** Lettre d'une réponse d'après son rang : A, B, C… */

@@ -24,6 +24,7 @@ const SINGLE = String.raw`\uuid{Ab12}
 \auteur{bodin ; hanani}
 \organisation{exo7}
 \licence{CC BY-NC-SA 4.0}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du corrigé ; 2026-12-22}
 \datecreate{2020-01-20}
 \niveau{L1}
 \module{Algèbre}
@@ -98,6 +99,9 @@ describe('parseQcmSource', () => {
       difficulty: '2',
       source_id: 'lille-1.logique.001',
     });
+    expect(parsed.iaContributions).toEqual([
+      { model: 'Claude Opus 5.6 (Anthropic)', role: 'rédaction du corrigé', date: '2026-12-22' },
+    ]);
     expect(parsed.ordered).toBe(false);
     expect(parsed.questions).toHaveLength(1);
 
