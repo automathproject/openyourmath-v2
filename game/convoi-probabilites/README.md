@@ -32,7 +32,7 @@ Pour une partie minutée à plusieurs, avec un classement visible de tous, voir 
 | [engine/fiches.js](engine/fiches.js), [public/carnet.js](public/carnet.js) | Les fiches du carnet, remises avec le bilan de chaque mission, et leur affichage |
 | [public/portrait.js](public/portrait.js), [public/parole.js](public/parole.js) | Portraits animés des personnages ; feuilles fabriquées par [tools/portraits](tools/portraits) |
 | [public/](public/) | Interface, courbes et styles |
-| [exercices/](exercices/) | Énoncés et corrigés TeX de référence, `Tj5w`, `bRg7` et `Hc8n` |
+| [exercices/](exercices/) | Énoncés et corrigés TeX : un exercice par mission, un QCM par désaccord. Copies identiques dans la banque OpenYourMath (`content/exercises/amscc`, `content/qcm/amscc/alea-convoi`), gérée depuis exobase : reporter toute modification |
 
 **Ajouter une mission.** Écrire son fichier et son exercice, l’inscrire dans `engine/missions/index.js` et `exercices/references.json`, puis donner sa figure de bilan dans `public/courbe.js` et ses indices dans `engine/indices.js` et `conception/indices.md`. Ne jamais changer l’identifiant d’une étape : il sert de clé aux parties enregistrées.
 

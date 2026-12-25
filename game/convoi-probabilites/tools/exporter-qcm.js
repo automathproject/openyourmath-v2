@@ -23,7 +23,7 @@ export const meta = {
     ],
   },
   "debat-variance": {
-    uuid: "Vc4s", titre: "Variance d'une somme et covariance nulle", sous: "Densité de probabilité", theme: "couple de variables aléatoires, covariance, indépendance, variance d'une somme", difficulte: 2,
+    uuid: "Vc4s", titre: "Variance d'une somme et covariance nulle", sous: "Loi conjointe", theme: "couple de variables aléatoires, covariance, indépendance, variance d'une somme", difficulte: 2,
     hors: [
       ["La cible est uniforme dans le demi-disque. Ses coordonnées $X$ et $Y$", "Une cible est placée selon la loi uniforme sur le demi-disque $\\{x^2+y^2\\leq 1,\\ y\\geq 0\\}$. Ses coordonnées $X$ et $Y$"],
       ["La mission vient de montrer que ces deux coordonnées sont dépendantes.", "L’énoncé précise que ces deux coordonnées sont dépendantes."],
@@ -83,14 +83,14 @@ export function qcmTex(d) {
 \\uuid{${m.uuid}}
 \\titre{${m.titre}}
 \\niveau{L3}
-\\module{Probabilité et statistique}
+\\module{Probabilité}
 \\chapitre{Probabilité continue}
 \\sousChapitre{${m.sous}}
 \\theme{${m.theme}}
-\\auteur{OpenYourMath}
+\\auteur{Maxime Nguyen}
 \\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-22}
 \\datecreate{2026-12-22}
-\\organisation{OpenYourMath}
+\\organisation{AMSCC}
 \\difficulte{${m.difficulte}}
 \\contenu{
 \\begin{question}
