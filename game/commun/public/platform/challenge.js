@@ -7,6 +7,7 @@ import { reportView, followView, download } from "./report.js";
 const durations = [
   [15, "15 minutes"], [30, "30 minutes"], [45, "45 minutes"], [60, "1 heure"],
   [90, "1 heure 30"], [120, "2 heures"], [1440, "1 jour"], [4320, "3 jours"], [10080, "7 jours"],
+  [20160, "14 jours"], [43200, "30 jours"], [86400, "60 jours"], [129600, "90 jours"], [259200, "180 jours"],
 ];
 const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
 const points = (n) => n.toLocaleString("fr-FR").replace("-", "−");
@@ -252,7 +253,7 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindr
 ${closed && winners.length && winners[0].score > 0 ? `<p class="defi-gagnant">${winners.length > 1 ? "Premiers ex æquo" : "Premier"} : <b>${winners.map((p) => esc(p.name)).join(", ")}</b>, ${points(winners[0].score)} points${c.teams[0]?.players ? `. Équipe en tête : <b>${c.teams.filter((t) => t.rank === 1 && t.players).map((t) => esc(t.name)).join(", ")}</b>` : ""}.</p>` : ""}
 ${closed ? "" : me.inbox.map((g) => `<div class="defi-cadeau"><p><b>${esc(g.from)}</b> vous offre une indication.<br>${esc(g.label)}</p><p class="defi-actions">${button("openGift:" + g.id, "Ouvrir", "primary")}${button("declineGift:" + g.id, "Décliner")}</p></div>`).join("")}
 ${waiting && me.team ? `<label>Votre équipe<select data-defi="team">${c.teams.map((t) => t.name).sort().map((t) => `<option ${t === me.team ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
-${me.host && !closed ? `<div class="defi-actions">${waiting ? button("launch", "Donner le départ", "primary", c.board.length ? "" : "disabled") : asked === "finish" ? `<span>Arrêter tout de suite, pour tout le monde ?</span>${button("finish", "Arrêter le défi", "primary")}${button("keep", "Continuer")}` : (c.minutes + step(c) <= 7 * day ? button("extend", c.minutes >= day ? "Ajouter 1 jour" : "Ajouter 5 minutes") : "") + button("askFinish", "Arrêter maintenant")}</div>` : waiting ? "<p>L’organisateur donnera le départ.</p>" : ""}
+${me.host && !closed ? `<div class="defi-actions">${waiting ? button("launch", "Donner le départ", "primary", c.board.length ? "" : "disabled") : asked === "finish" ? `<span>Arrêter tout de suite, pour tout le monde ?</span>${button("finish", "Arrêter le défi", "primary")}${button("keep", "Continuer")}` : extensions(c).map((m) => button("extend:" + m, "Ajouter " + length(m))).join("") + button("askFinish", "Arrêter maintenant")}</div>` : waiting ? "<p>L’organisateur donnera le départ.</p>" : ""}
 ${c.follow || c.report ? `<p class="defi-actions">${c.follow ? button("follow", "Suivre les joueurs", closed ? "" : "primary") : ""}${c.report ? button("report", c.report === "full" ? "Bilan des réponses" : "Bilan provisoire", closed ? "primary" : "") : ""}</p>` : ""}
 ${waiting || (c.open && me.host && !closed) ? invitation(c) : ""}${waiting ? help(c, inPage) : ""}
 ${c.teams.length ? `<h3>Équipes</h3><ol class="defi-equipes">${c.teams.map((t) => `<li class="${t.name === me.team ? "moi" : ""}"><span>${t.players ? t.rank + ". " : ""}<b>${esc(t.name)}</b> · ${plural(t.players, "joueur")}</span><b>${t.players ? points(t.score) + " pts" : "–"}</b></li>`).join("")}</ol><p class="defi-note">Score d’équipe : moyenne des points de ses joueurs.</p>` : ""}
@@ -275,8 +276,8 @@ ${c.me.host ? `<h3>Organisation</h3><p class="defi-actions">${button("askExclude
     dialog.offers = options;
   }
 
-  // On prolonge un défi de plusieurs jours par journée.
-  const step = (c) => (c.minutes >= day ? day : 5);
+  // Un défi de plusieurs jours se prolonge par jour, par semaine ou par mois.
+  const extensions = (c) => (c.minutes >= day ? [day, 7 * day, 30 * day] : [5]).filter((m) => c.minutes + m <= c.longest);
   const key = () => {
     const { code, token } = state().auth;
     return { code, token };
@@ -365,7 +366,7 @@ ${followView(tracked, c.board, !closed)}
       say("Indication offerte.");
       return person(id);
     }
-    if (a === "extend") return send({ action: "extend", minutes: step(current()) });
+    if (a === "extend") return send({ action: "extend", minutes: Number(k) });
     if (a === "openGift") {
       await send({ action: a, gift: k });
       return say("Indication ajoutée à votre partie.");

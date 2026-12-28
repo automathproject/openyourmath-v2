@@ -7,7 +7,8 @@ import { rank } from "./scores.js";
 import { reportAccess } from "./report.js";
 
 export const limits = {
-  minutes: [5, 7 * 24 * 60],
+  // Six mois au plus : un défi peut couvrir un semestre.
+  minutes: [5, 180 * 24 * 60],
   // Chaque joueur reçoit tout le classement à chaque sondage : le débit croît
   // avec le carré de leur nombre. À 300, le serveur commence à ralentir.
   players: 200,
@@ -61,7 +62,7 @@ export function openChallenge(s, q, scenario) {
   must(text(q.title, 60), "Donnez un titre au défi, de 60 caractères au plus.");
   must(
     Number.isInteger(q.minutes) && q.minutes >= least && q.minutes <= most,
-    "La durée doit être comprise entre 5 minutes et 7 jours.",
+    `La durée doit être comprise entre 5 minutes et ${most / 1440} jours.`,
   );
   const teams = q.teams ?? 0;
   must(
@@ -221,11 +222,12 @@ export function challengeAct(s, who, q, now, scenario) {
     must(s.status === "live", "Le défi n’a pas commencé.");
     if (action === "finish") return close(s, now);
     must(
-      Number.isInteger(q.minutes) && q.minutes >= 1 && q.minutes <= 1440,
+      Number.isInteger(q.minutes) && q.minutes >= 1,
       "Durée invalide.",
     );
+    const [, most] = limits.minutes;
+    must(c.minutes + q.minutes <= most, `Un défi dure ${most / 1440} jours au plus.`);
     c.minutes += q.minutes;
-    must(c.minutes <= limits.minutes[1], "Un défi dure sept jours au plus.");
     c.endsAt += q.minutes * 60000;
     return void tell(s, now, "extend", { minutes: q.minutes });
   }
@@ -346,6 +348,7 @@ export function challengeView(s, who, now, scenario) {
     title: c.title,
     link: c.link,
     minutes: c.minutes,
+    longest: limits.minutes[1],
     open: !!c.open,
     endsAt: c.endsAt,
     now,

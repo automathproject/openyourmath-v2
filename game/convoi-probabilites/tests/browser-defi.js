@@ -217,7 +217,7 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   const lien = await eva.locator("dialog.defi .defi-lien").innerText();
   await eva.getByText(/^Fin le /).waitFor();
   assert.equal(await eva.locator('.defi [data-defi="launch"]').count(), 0);
-  await clic(eva, "extend");
+  await clic(eva, "extend:1440");
   await eva.locator(".defi-temps", { hasText: "4 j 0 h" }).or(eva.locator(".defi-temps", { hasText: "3 j 23 h" })).waitFor();
   await sansDebord(eva, "defi-17-differe");
   const tom = await mobile();

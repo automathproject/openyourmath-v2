@@ -230,6 +230,22 @@ test("Bilan : réservé à l’organisateur, complet à la fin seulement", () =>
   assert(new Set([...answers, ...answers].map((r) => r.length)).size === 1 && results.every((r) => r.length === 8));
 });
 
+test("Un défi dure 180 jours au plus, prolongations comprises", () => {
+  assert.throws(() => table({ minutes: 180 * 1440 + 1 }), /180 jours/);
+  const g = table({ open: true, minutes: 7 * 1440 }), host = g.first.token;
+  const { endsAt, longest } = g.do(host, "state").challenge;
+  assert.equal(longest, 180 * 1440);
+  // Un défi d’une semaine se prolonge d’un mois.
+  assert.equal(g.do(host, "extend", { minutes: 30 * 1440 }).challenge.endsAt, endsAt + 30 * 86400000);
+  assert.throws(() => g.do(host, "extend", { minutes: 144 * 1440 }), /180 jours au plus/);
+  assert.throws(() => g.do(host, "extend", { minutes: -5 }), /invalide/);
+  assert.equal(g.do(host, "extend", { minutes: 143 * 1440 }).challenge.minutes, longest);
+  g.now = endsAt + 173 * 86400000 - 1;
+  assert.equal(g.do(host, "state").status, "live");
+  g.now += 1;
+  assert.equal(g.do(host, "state").status, "closed");
+});
+
 test("Suivi : l’avancée par partie, pour l’organisateur, même s’il joue, sans dire ce qui est juste", () => {
   const g = table(), zoe = g.first.token, lou = g.join("Lou");
   assert.equal(g.do(zoe, "state").challenge.follow, false);
@@ -291,7 +307,7 @@ test("Indications : on offre ce qu’on a réussi, trois fois, et l’autre déc
 
 test("Réglages refusés", () => {
   for (const [q, why] of [
-    [{ title: " " }, /titre/], [{ minutes: 4 }, /durée/], [{ minutes: 10081 }, /durée/], [{ minutes: "30" }, /durée/],
+    [{ title: " " }, /titre/], [{ minutes: 4 }, /durée/], [{ minutes: 180 * 1440 + 1 }, /durée/], [{ minutes: "30" }, /durée/],
     [{ teams: 1 }, /équipes/], [{ teams: 7 }, /équipes/], [{ content: [] }, /élément/], [{ content: ["a", "z"] }, /élément/],
     [{ link: "abc" }, /entre 4 et 32/], [{ link: "cohort" }, /confondu/], [{ name: "" }, /Nom/],
   ]) assert.throws(() => table(q), why, JSON.stringify(q));

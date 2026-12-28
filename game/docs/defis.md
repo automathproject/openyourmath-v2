@@ -15,7 +15,7 @@ Un défi réunit jusqu’à 200 joueurs dans un jeu, pendant une durée fixée, 
 |---|---|---|
 | Pour | Une compétition, une révision, un temps fort | Un cours, un suivi sur plusieurs jours |
 | Créé par | N’importe quel joueur | L’enseignant, depuis « Espace enseignant » |
-| Durée | Fixée à l’avance, de 15 minutes à 7 jours | Jusqu’à la clôture par l’enseignant |
+| Durée | Fixée à l’avance, de 15 minutes à 180 jours | Jusqu’à la clôture par l’enseignant |
 | Activités | Choisies à la création, toutes ouvertes au départ | Ouvertes une à une par l’enseignant |
 | Réponses des joueurs et solutions | [Bilan de l’organisateur](#bilan-des-réponses), complet à la fin | Pendant toute la séance, sur l’écran enseignant |
 
@@ -51,7 +51,7 @@ Cette étape n’existe que pour un défi joué tous ensemble. Quand les joueurs
 | Besoin | Action |
 |---|---|
 | Voir où en est chacun | **Suivre les joueurs** : un tableau avec une ligne par joueur et une colonne par mission ou dossier |
-| Donner du temps | **Ajouter 5 minutes**, ou **Ajouter 1 jour** si le défi dure au moins un jour. Le total ne peut pas dépasser 7 jours |
+| Donner du temps | **Ajouter 5 minutes**. Si le défi dure au moins un jour : **Ajouter 1 jour**, **7 jours** ou **30 jours**. Le total ne peut pas dépasser 180 jours |
 | Finir plus tôt | **Arrêter maintenant**, puis confirmer |
 | Écarter un joueur | Toucher son nom dans le classement, puis **Exclure du défi** |
 | Faire entrer un retardataire | **Inviter d’autres joueurs** |
@@ -94,16 +94,17 @@ Dans Le convoi, les formules y sont écrites en LaTeX. **Exporter dans les 30 jo
 
 ## Chacun à son heure
 
-Pour un défi d’une semaine, par exemple, les joueurs se connectent quand ils veulent et n’ont pas besoin d’être là en même temps.
+Pour un défi d’une semaine ou d’un semestre, les joueurs se connectent quand ils veulent et n’ont pas besoin d’être là en même temps.
 
-1. À la création, choisir le déroulement **Chacun à son heure : le défi s’ouvre tout de suite**. La durée passe à 7 jours ; la réduire si besoin.
+1. À la création, choisir le déroulement **Chacun à son heure : le défi s’ouvre tout de suite**. La durée proposée passe à 7 jours ; en choisir une autre si besoin, jusqu’à 180 jours.
 2. Envoyer le lien. La fenêtre du défi le garde affiché pour l’organisateur, avec la date de fin.
 3. Laisser jouer. On peut arriver n’importe quel jour, faire plusieurs passages et reprendre là où l’on s’est arrêté.
 
 > Le défi est ouvert jusqu’au [date et heure] : [lien]. Jouez quand vous voulez, en une ou plusieurs fois. Choisissez un pseudonyme, pas votre nom. En entrant, cochez « Mémoriser ma partie » sur votre appareil personnel, ou notez votre code personnel pour revenir.
 
 - **Le défi commence à sa création.** On ne peut pas programmer une ouverture future : le créer le jour voulu.
-- **Un défi de 7 jours ne peut pas être prolongé.** Choisir 3 jours et ajouter des journées pour garder une marge.
+- **La date de fin peut reculer.** Prolonger avant l’échéance : un défi terminé ne se rouvre pas.
+- **Sur une longue durée, chacun doit garder son accès.** Mémoriser sa partie sur son appareil personnel ou noter son code personnel. L’organisateur ne peut pas retrouver le code d’un joueur.
 - **Le temps ne départage pas les joueurs**, même dans L’Enquête.
 - **Dans Le convoi, le bonus de rapidité compte les pauses.** Finir en une fois une mission commencée.
 - **Messages et indications.** Un joueur absent retrouve à son retour les cinq derniers messages qui lui sont adressés. Une indication l’attend tant qu’elle lui est utile. Le jeu n’envoie ni courriel ni notification.

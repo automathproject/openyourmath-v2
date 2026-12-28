@@ -47,6 +47,7 @@ Un défi est une séance que n’importe quel joueur peut créer. Tous jouent pe
 - **Ensemble ou chacun à son heure.** Avec `open: true` à la création, le défi démarre aussitôt, même sans joueur. `s.challenge.open` permet au scénario d’adapter ses règles : l’enquête n’y départage pas au temps. Côté page, `words.open` donne le départage et le conseil propres à ce mode.
 - **Fil d’activité.** Il garde 60 événements, et les cinq derniers messages adressés à chaque joueur, envoyés à lui seul. Le navigateur retient le dernier message vu pour signaler les nouveaux au retour.
 - **Taille.** Un défi accepte 200 joueurs, sans compter un organisateur qui ne joue pas. Chaque joueur reçoit tout le classement à chaque actualisation : le débit croît avec le carré de leur nombre. Au-delà de 30 joueurs, l’écran montre les 15 premiers, le joueur et ses voisins, puis la liste complète à la demande.
+- **Durée.** De 5 minutes à 180 jours, prolongations comprises (`limits` dans [challenge.js](../commun/engine/platform/challenge.js)).
 - **Conservation.** Un défi terminé reste lisible 30 jours. Un défi jamais lancé est supprimé après 7 jours sans activité.
 
 Dans la page, charger `kit/platform/challenge.css` après la feuille du jeu, appeler [challenges](../commun/public/platform/challenge.js), placer ses boutons `bar` dans une zone toujours visible et appeler `update` à chaque nouvelle vue. `format` met en forme les textes du bilan, par exemple leurs formules.

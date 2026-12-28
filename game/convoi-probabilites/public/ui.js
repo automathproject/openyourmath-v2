@@ -260,7 +260,7 @@ ${parties.length ? `<section class="carte" id="parties"><h2>Mes parties</h2><ul 
 <details class="carte" id="espace"><summary>Espace enseignant</summary><p>Créez une séance pour suivre une classe au fil du cours. Vous ouvrez les missions une à une, et une séance peut durer tout le semestre.</p>
 <label class="check"><input id="garder-prof" type="checkbox"> Mémoriser la séance sur ce poste, s’il n’est pas partagé</label><p class="boutons"><button type="button" id="creer">Créer une séance</button>${classes.map((a, k) => `<button type="button" data-classe="${k}">Séance ${esc(a.code)}</button>`).join("")}</p>
 <h3>Reprendre une séance</h3><form id="prof" class="champs"><label>Code de séance<input name="code" maxlength="6" autocomplete="off" spellcheck="false" required></label><label>Code enseignant<input name="secret" type="password" autocomplete="off" required></label><button>Ouvrir</button></form></details>
-<p class="pied-accueil"><a href="/">Catalogue des jeux</a> · <a href="https://openyourmath.org/">openyourmath.org</a> · <a href="voix/credits.txt">Crédits des voix</a> · Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time></p>`;
+<p class="pied-accueil"><a href="/">Catalogue des jeux</a> · <a href="https://openyourmath.org/">openyourmath.org</a> · <a href="voix/credits.txt">Crédits des voix</a> · Mis à jour le <time datetime="2026-12-28">28 décembre 2026</time></p>`;
   const code = (f) => f.elements.code.value.trim().toUpperCase();
   $("#rejoindre").onsubmit = (e) => {
     e.preventDefault();
