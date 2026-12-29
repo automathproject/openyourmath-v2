@@ -45,7 +45,7 @@ function home() {
  <form id="join"><label>Code de séance<input name="code" required maxlength="6"></label>
  <label>Pseudonyme<input name="name" required maxlength="32"></label><button>Rejoindre</button></form></details>
  <details><summary>Reprendre avec un code</summary>
- <form id="resumePlayer"><label>Code personnel<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
+ <form id="resumePlayer"><label>Code de reprise<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
  <details><summary>Espace enseignant</summary>
  <button id="create">Créer une séance</button>
  <form id="resumeTeacher"><label>Code de séance<input name="code" required maxlength="6"></label>

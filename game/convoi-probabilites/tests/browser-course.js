@@ -10,13 +10,15 @@ await parcours("Course du défi · missions choisies, départ au signal, camions
     for (const id of ["barrage", "cible", "appareil"]) await p.check(`.defi [name=content][value=${id}]`);
     await p.fill(".defi [name=name]", nom);
     if (!joue) await p.uncheck(".defi [name=plays]");
-    await p.click(".defi [type=submit]");
+    await p.click(".defi > form [type=submit]");
+  await p.click('.defi [data-defi="noted"]');
   };
   const rejoindre = async (p, code, nom) => {
     await p.fill("#rejoindre [name=code]", code);
     await p.fill("#rejoindre [name=name]", nom);
     await p.click("#rejoindre button");
-    await p.click(".defi [type=submit]");
+    await p.click(".defi > form [type=submit]");
+  await p.click('.defi [data-defi="noted"]');
     await p.getByText("L’organisateur donnera le départ.").waitFor();
     await p.click('.defi [data-defi="close"]');
   };
@@ -95,6 +97,7 @@ await parcours("Course du défi · missions choisies, départ au signal, camions
   await zoe.click('#game [data-defi="askFinish"]');
   await zoe.click('#game [data-defi="finish"]');
   await zoe.click("#home");
+  await zoe.click('.defi [data-defi="quit"]');
   await zoe.locator("#creer-defi").waitFor();
   assert.equal(await zoe.locator(".course").count(), 0);
 }, { relief: true });

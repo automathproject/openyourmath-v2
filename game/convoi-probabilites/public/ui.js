@@ -65,7 +65,10 @@ const defi = challenges({
   words: MOTS,
   format: math,
   known: (code) => book.list().find((a) => a.code === code),
-  enter: (q, temporaire) => entree(q, !temporaire),
+  enter: (q, temporaire) => {
+    if (!temporaire && q.token) book.adopt(q.token);
+    return entree(q, !temporaire);
+  },
   send: (q) => live.attempt(async () => rafraichir(await call({ ...auth, ...q }))),
 });
 $("footer").prepend(defi.bar);
@@ -254,13 +257,13 @@ function accueil() {
 <p><button type="button" class="primary" id="solo">Prendre le quart</button></p>
 <label class="check"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label></section>
 <form class="carte" id="rejoindre"><h2>Rejoindre une classe ou un défi</h2><div class="champs"><label>Code ou nom du lien<input name="code" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Pseudonyme<input name="name" maxlength="32" autocomplete="off" required></label><button>Rejoindre</button></div><label class="check"><input id="garder-classe" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><p class="conseil">En classe, votre enseignant voit ce pseudonyme, vos réponses et le temps passé. Les autres élèves ne les voient pas. Dans un défi, le classement est visible de tous.</p></form>
+<details class="carte" id="reprendre"><summary>Reprendre avec un code</summary><form id="reprise"><label>Code de reprise<input name="secret" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label class="check"><input id="garder-reprise" type="checkbox"> Mémoriser ma partie sur cet appareil personnel</label><button>Reprendre</button></form></details>
 <section class="carte"><h2>Défi à durée limitée</h2><p>Jouez à plusieurs pendant un temps choisi, seuls ou en équipes, avec un classement en direct.</p><p><button type="button" id="creer-defi">Créer un défi</button></p></section>
 ${parties.length ? `<section class="carte" id="parties"><h2>Mes parties</h2><ul class="parties">${parties.map((a, k) => `<li><button type="button" data-ouvrir="${k}">${a.solo ? "Solo" : `${a.title ? `Défi ${esc(a.title)}` : `Classe ${esc(a.code)}`} · ${esc(a.name)}`} · ${a.done} étapes sur ${a.total} · ${pts(a.score)} points</button><button type="button" class="plain" data-oublier="${k}">Oublier</button></li>`).join("")}</ul></section>` : ""}
-<details class="carte" id="reprendre"><summary>Reprendre avec un code</summary><form id="reprise"><label>Code personnel<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
 <details class="carte" id="espace"><summary>Espace enseignant</summary><p>Créez une séance pour suivre une classe au fil du cours. Vous ouvrez les missions une à une, et une séance peut durer tout le semestre.</p>
 <label class="check"><input id="garder-prof" type="checkbox"> Mémoriser la séance sur ce poste, s’il n’est pas partagé</label><p class="boutons"><button type="button" id="creer">Créer une séance</button>${classes.map((a, k) => `<button type="button" data-classe="${k}">Séance ${esc(a.code)}</button>`).join("")}</p>
 <h3>Reprendre une séance</h3><form id="prof" class="champs"><label>Code de séance<input name="code" maxlength="6" autocomplete="off" spellcheck="false" required></label><label>Code enseignant<input name="secret" type="password" autocomplete="off" required></label><button>Ouvrir</button></form></details>
-<p class="pied-accueil"><a href="/">Catalogue des jeux</a> · <a href="https://openyourmath.org/">openyourmath.org</a> · <a href="voix/credits.txt">Crédits des voix</a> · Mis à jour le <time datetime="2026-12-28">28 décembre 2026</time></p>`;
+<p class="pied-accueil"><a href="/">Catalogue des jeux</a> · <a href="https://openyourmath.org/">openyourmath.org</a> · <a href="voix/credits.txt">Crédits des voix</a> · Mis à jour le <time datetime="2026-12-29">29 décembre 2026</time></p>`;
   const code = (f) => f.elements.code.value.trim().toUpperCase();
   $("#rejoindre").onsubmit = (e) => {
     e.preventDefault();
@@ -283,7 +286,7 @@ ${parties.length ? `<section class="carte" id="parties"><h2>Mes parties</h2><ul 
   $("#solo").onclick = () => entrer({ action: "solo" });
   $("#reprise").onsubmit = (e) => {
     e.preventDefault();
-    entrer({ action: "resumePlayer", secret: e.target.elements.secret.value });
+    entrer({ action: "resumePlayer", secret: e.target.elements.secret.value }, "#garder-reprise");
   };
   for (const el of document.querySelectorAll("[data-ouvrir]"))
     el.onclick = () => {
@@ -681,7 +684,7 @@ ${d ? debat(d) : ""}`;
 
 $("#home").onclick = () =>
   commande(async () => {
-    if ((await flush()) !== false) accueil();
+    if ((await flush()) !== false && !(await defi.leave(accueil))) accueil();
   });
 $("#personal").onclick = () =>
   commande(async () => {

@@ -47,6 +47,14 @@ export function library(prefix) {
     for (const k of Object.keys(store))
       if (k.startsWith(prefix + token + ".")) store.removeItem(k);
   }
+  // Une partie mémorisée après coup garde ses brouillons.
+  function adopt(token) {
+    for (const k of Object.keys(sessionStorage))
+      if (k.startsWith(prefix + token + ".")) {
+        localStorage.setItem(k, sessionStorage.getItem(k));
+        sessionStorage.removeItem(k);
+      }
+  }
   function remove(key) {
     if (!key.temporary) {
       setSolos(solos().filter((a) => a.token !== key.token));
@@ -64,5 +72,5 @@ export function library(prefix) {
       ...credentials().filter((a) => !a.teacher),
     ].sort((a, b) => (b.updated || 0) - (a.updated || 0));
   }
-  return { local, temporary, credentials, remember, remove, list };
+  return { local, temporary, credentials, remember, adopt, remove, list };
 }

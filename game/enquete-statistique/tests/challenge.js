@@ -33,13 +33,15 @@ try {
   await zoe.fill(".defi [name=title]", "Nuit des enquêtes");
   await zoe.fill(".defi [name=name]", "Zoé");
   await check(zoe, "enquete-defi-0-creation");
-  await zoe.click(".defi [type=submit]");
+  await zoe.click(".defi > form [type=submit]");
+  await zoe.click('.defi [data-defi="noted"]');
   const link = await zoe.locator(".defi-lien").innerText();
   const lou = await page(link, 375);
   await lou.getByText("visibles de tous les participants").waitFor();
   await check(lou, "enquete-defi-1-invitation");
   await lou.fill(".defi [name=name]", "Lou");
-  await lou.click(".defi [type=submit]");
+  await lou.click(".defi > form [type=submit]");
+  await lou.click('.defi [data-defi="noted"]');
   await lou.getByText("L’organisateur donnera le départ.").waitFor();
   await lou.click(".defi-aide summary");
   await lou.getByText("le nom du test à utiliser").waitFor();
@@ -91,7 +93,8 @@ try {
   await prof.locator('[data-act="contest"]').click();
   await prof.uncheck(".defi [name=plays]");
   await prof.fill(".defi [name=name]", "Prof");
-  await prof.click(".defi [type=submit]");
+  await prof.click(".defi > form [type=submit]");
+  await prof.click('.defi [data-defi="noted"]');
   await prof.locator("#defi .defi-code").waitFor();
   await check(prof, "enquete-defi-5-projection");
   // Une semaine, chacun à son heure : l’organisateur a le lien, le joueur entre et joue.
@@ -99,12 +102,14 @@ try {
   await eva.locator('[data-act="contest"]').click();
   await eva.selectOption(".defi [name=open]", "1");
   await eva.fill(".defi [name=name]", "Eva");
-  await eva.click(".defi [type=submit]");
+  await eva.click(".defi > form [type=submit]");
+  await eva.click('.defi [data-defi="noted"]');
   await eva.getByText(/^Fin le /).waitFor();
   assert.doesNotMatch(await eva.locator("dialog.defi").innerText(), /temps le plus court/);
   const tom = await page(await eva.locator("dialog.defi .defi-lien").innerText(), 375);
   await tom.fill(".defi [name=name]", "Tom");
-  await tom.click(".defi [type=submit]");
+  await tom.click(".defi > form [type=submit]");
+  await tom.click('.defi [data-defi="noted"]');
   await tom.locator("header .defi-barre", { hasText: /^(7 j 0 h|6 j 23 h)/ }).waitFor();
   await tom.getByText("Sur le terrain").first().waitFor();
   await check(tom, "enquete-defi-6-differe-mobile");

@@ -2,6 +2,14 @@
 
 Chaque version correspond à une image `convoi-probabilites:<version>` installée sur le serveur, de la plus récente à la plus ancienne. Pour une nouvelle version, ajouter une entrée en tête et mettre à jour la date de l’accueil dans [public/ui.js](public/ui.js). Suivre le [guide de livraison](../docs/livraison.md#mettre-à-jour-un-jeu).
 
+## 2026.12.29-1, 29 décembre 2026
+
+**Retrouver sa partie.** Qui rejoint un défi sans mémoriser sa partie reçoit aussitôt son code de reprise, à copier ou à noter. Le lien du défi propose « J’ai déjà une partie ». Quitter une partie non mémorisée, même en solo ou en classe, rappelle le code et demande confirmation. Une partie peut être mémorisée après coup.
+
+**Compatibilité.** Aucun changement de données. Un joueur déjà entré sans mémoriser sa partie voit son code au prochain chargement de la page, si son onglet est resté ouvert.
+
+**Retour arrière.** Revenir à l’image 2026.12.28-1 et recharger les onglets suffit.
+
 ## 2026.12.28-1, 28 décembre 2026
 
 **Des défis de six mois.** Un défi peut durer jusqu’à 180 jours, contre 7 auparavant. L’organisateur prolonge un défi d’au moins un jour par 1, 7 ou 30 jours.

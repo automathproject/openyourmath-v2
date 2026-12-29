@@ -191,7 +191,10 @@ const contest = challenges({
     open: { tie: "À égalité de points, le moins d’erreurs de décision l’emporte." },
   },
   known: (code) => games.credentials().find((a) => a.code === code && !a.teacher),
-  enter: (q, temporary) => enter(q, null, temporary),
+  enter: (q, temporary) => {
+    if (!temporary && q.token) games.adopt(q.token);
+    return enter(q, null, temporary);
+  },
   send: (q) => attempt(async () => apply(await call({ ...auth, ...q }))),
 });
 const organises = () => !!data?.challenge?.me.spectator;

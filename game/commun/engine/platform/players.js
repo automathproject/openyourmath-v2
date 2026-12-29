@@ -36,7 +36,10 @@ export function join(s, { name, token }, now, initialize) {
   if (!player) return addPlayer(s, name, now, initialize);
   must(
     findPlayer(s, token) === player,
-    "Ce pseudonyme est déjà utilisé. Utilisez votre code de reprise ou demandez-en un à votre enseignant.",
+    // Dans un défi, personne ne peut redonner un code perdu.
+    s.challenge
+      ? "Ce pseudonyme est déjà utilisé. Si c’est le vôtre, reprenez votre partie avec votre code de reprise. Sinon, choisissez-en un autre."
+      : "Ce pseudonyme est déjà utilisé. Utilisez votre code de reprise ou demandez-en un à votre enseignant.",
   );
   player.seen = now;
   return player;

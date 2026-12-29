@@ -26,6 +26,8 @@ dialog.defi {width:min(38rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);
 .defi-cadeau {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;margin-bottom:.8rem} .defi-cadeau p {margin:0}
 .defi-invite {padding:12px 14px;border-radius:8px;background:#ffffff0d;margin-bottom:.8rem} .defi-invite p:last-of-type {margin:0}
 .defi-code {font:700 2rem/1 Cond,sans-serif;letter-spacing:.12em;color:var(--gold);margin-left:8px} .defi-lien {overflow-wrap:anywhere;color:var(--muted)}
+.defi-secret {font-size:1.25rem;color:var(--gold);overflow-wrap:anywhere;user-select:all}
+.defi-retour {margin-bottom:.8rem;padding:10px 14px;border:1px solid var(--line);border-radius:8px} .defi-retour summary {font-weight:700} .defi-retour form {margin-top:.8rem}
 .defi canvas {display:block;margin-top:12px;border-radius:6px}
 .defi-equipes,.defi-fil,.defi-aides {list-style:none;margin:0 0 .6rem;padding:0} .defi-equipes li,.defi-aides li {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
 .defi-fil li {display:flex;justify-content:space-between;gap:12px;padding:5px 8px;border-bottom:1px solid var(--line)} .defi-fil small {flex:none;align-self:center}

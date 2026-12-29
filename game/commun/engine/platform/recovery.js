@@ -4,7 +4,7 @@ import { must, record } from "./sessions.js";
 
 // Le préfixe public trouve la séance en SQLite. Les 12 caractères privés
 // identifient un joueur sans publier son nom, son id ou un jeton de poste.
-export const invalidPlayerCode = "Code personnel incorrect ou partie expirée.";
+export const invalidPlayerCode = "Code de reprise incorrect ou partie expirée.";
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 async function secret(session, player) {
   const input = new TextEncoder().encode(

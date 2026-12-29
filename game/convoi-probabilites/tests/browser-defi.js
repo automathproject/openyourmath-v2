@@ -23,7 +23,8 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await zoe.fill(".defi [name=link]", "Promo Été");
   await zoe.fill(".defi [name=name]", "Zoé");
   await sansDebord(zoe, "defi-0-creation");
-  await zoe.click(".defi [type=submit]");
+  await zoe.click(".defi > form [type=submit]");
+  await zoe.click('.defi [data-defi="noted"]');
   await zoe.getByText("En attente du départ").waitFor();
   assert.match(await zoe.locator(".defi-lien").innerText(), /#rejoindre=promo-ete$/);
   await clic(zoe, "qr");
@@ -39,14 +40,16 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await lou.fill("dialog.defi [name=name]", "Lou");
   await lou.selectOption(".defi [name=team]", "Bravo");
   await sansDebord(lou, "defi-2-invitation");
-  await lou.click(".defi [type=submit]");
+  await lou.click(".defi > form [type=submit]");
+  await lou.click('.defi [data-defi="noted"]');
   await lou.getByText("L’organisateur donnera le départ.").waitFor();
   const sam = await page({ width: 1024, height: 800 });
   await sam.fill("#rejoindre [name=code]", "PROMO ete");
   await sam.fill("#rejoindre [name=name]", "Sam");
   await sam.click("#rejoindre button");
   assert.equal(await sam.locator(".defi [name=name]").inputValue(), "Sam");
-  await sam.click(".defi [type=submit]");
+  await sam.click(".defi > form [type=submit]");
+  await sam.click('.defi [data-defi="noted"]');
   await sam.getByText("L’organisateur donnera le départ.").waitFor();
   await lou.click(".defi-aide summary");
   await lou.getByText("la méthode de l’adjudante").waitFor();
@@ -155,7 +158,8 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await prof.click("#creer-defi");
   await prof.uncheck(".defi [name=plays]");
   await prof.fill(".defi [name=name]", "Prof");
-  await prof.click(".defi [type=submit]");
+  await prof.click(".defi > form [type=submit]");
+  await prof.click('.defi [data-defi="noted"]');
   await prof.locator("#game.defi-page").waitFor();
   await defi(prof).waitFor({ state: "detached" });
   const code = await prof.locator(".defi-code").innerText();
@@ -163,7 +167,8 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await max.fill("#rejoindre [name=code]", code.toLowerCase());
   await max.fill("#rejoindre [name=name]", "Max");
   await max.click("#rejoindre button");
-  await max.click(".defi [type=submit]");
+  await max.click(".defi > form [type=submit]");
+  await max.click('.defi [data-defi="noted"]');
   await prof.locator("#game tbody tr", { hasText: "Max" }).waitFor();
   await prof.locator('#game [data-defi="launch"]').click();
   await prof.locator("#game .defi-temps", { hasText: ":" }).waitFor();
@@ -188,7 +193,8 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   const nina = await mobile();
   await nina.goto(adresse + "#rejoindre=" + code);
   await nina.fill("dialog.defi [name=name]", "Nina");
-  await nina.click(".defi [type=submit]");
+  await nina.click(".defi > form [type=submit]");
+  await nina.click('.defi [data-defi="noted"]');
   await nina.click(".defi-barre");
   assert.equal(await nina.locator(".defi tbody tr:not(.defi-saut)").count(), 18);
   assert.equal(await nina.locator(".defi .defi-saut").count(), 1);
@@ -203,6 +209,7 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await prof.click('#game [data-defi="whole"]');
   assert.equal(await prof.locator("#game tbody tr").count(), 15);
   await prof.click("#home");
+  await prof.click('.defi [data-defi="quit"]');
   await prof.locator("#creer-defi").waitFor();
 
   // Une semaine, chacun à son heure : pas de départ à donner, le lien d’abord.
@@ -213,7 +220,8 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await eva.selectOption(".defi [name=minutes]", "4320");
   await eva.fill(".defi [name=name]", "Eva");
   await sansDebord(eva, "defi-16-differe-creation");
-  await eva.click(".defi [type=submit]");
+  await eva.click(".defi > form [type=submit]");
+  await eva.click('.defi [data-defi="noted"]');
   const lien = await eva.locator("dialog.defi .defi-lien").innerText();
   await eva.getByText(/^Fin le /).waitFor();
   assert.equal(await eva.locator('.defi [data-defi="launch"]').count(), 0);
@@ -224,9 +232,9 @@ await parcours("Défi · création, lien, équipes, départ, réactions, indicat
   await tom.goto(lien);
   await tom.getByText("Jouez quand vous voulez, en une ou plusieurs fois.").waitFor();
   await tom.fill("dialog.defi [name=name]", "Tom");
-  await tom.check("dialog.defi [name=remember]");
+  await tom.check("dialog.defi > form [name=remember]");
   await sansDebord(tom, "defi-18-differe-invitation-mobile");
-  await tom.click(".defi [type=submit]");
+  await tom.click(".defi > form [type=submit]");
   await tom.locator("[data-mission]").first().waitFor();
   // Tom part. Deux messages l’attendent à son retour par le même lien.
   await tom.goto(adresse + "game.css");

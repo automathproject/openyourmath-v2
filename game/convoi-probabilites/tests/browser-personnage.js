@@ -45,11 +45,13 @@ await parcours("Personnage · tirage, choix, reprise et partie suivante vérifi�
   assert.equal(await lou.locator("#reperes [data-perso]").count(), 0);
   await lou.click("#reperes button >> nth=0");
   await lou.click("#home");
+  await lou.click('.defi [data-defi="quit"]');
 
   // L’organisateur retrouve son personnage dans un défi, avant le départ.
   await lou.click("#creer-defi");
   await lou.fill(".defi [name=name]", "Lou");
-  await lou.click(".defi [type=submit]");
+  await lou.click(".defi > form [type=submit]");
+  await lou.click('.defi [data-defi="noted"]');
   const code = await lou.locator(".defi-code").innerText();
   await lou.click('.defi [data-defi="close"]');
   await lou.locator(".course li.moi").waitFor();
@@ -60,7 +62,8 @@ await parcours("Personnage · tirage, choix, reprise et partie suivante vérifi�
   await sam.fill("#rejoindre [name=code]", code);
   await sam.fill("#rejoindre [name=name]", "Sam <b>");
   await sam.click("#rejoindre button");
-  await sam.click(".defi [type=submit]");
+  await sam.click(".defi > form [type=submit]");
+  await sam.click('.defi [data-defi="noted"]');
   await sam.click('.defi [data-defi="close"]');
   await controle(sam, "personnage-5-mobile-salle");
   await sam.click("#reperes [data-perso]");

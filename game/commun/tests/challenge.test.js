@@ -329,10 +329,12 @@ test("Lien au nom choisi : unique, tolérant à la saisie, libéré après expir
     assert.doesNotMatch(JSON.stringify(seen), /Zoé|token/);
     await run({ action: "join", code: "promo-ete", name: "Lou" });
     await run({ action: "join", code: made.code.toLowerCase(), name: "Max" });
+    // Personne ne peut redonner un code perdu : ne pas renvoyer vers un enseignant.
+    await assert.rejects(run({ action: "join", code: "promo-ete", name: "lou" }), (e) => /déjà utilisé.*code de reprise/.test(e.message) && !/enseignant/.test(e.message));
     await assert.rejects(run({ action: "invitation", code: "inconnu-ici" }), /Aucune partie/);
     // Personne ne peut prendre la place d’un enseignant.
     await assert.rejects(run({ action: "resumeTeacher", code: made.code, secret: "A".repeat(12) }), /incorrect/);
-    // La reprise par code personnel rend ses droits à l’organisateur.
+    // La reprise par code rend ses droits à l’organisateur.
     const { secret } = await run({ action: "playerCode", code: made.code, token: made.token });
     assert.equal((await run({ action: "resumePlayer", secret })).challenge.me.host, true);
     store.clean(Date.now() + 8 * 86400000);

@@ -34,7 +34,7 @@ Un défi réunit jusqu’à 200 joueurs dans un jeu, pendant une durée fixée, 
 - **Le nom du lien**, facultatif, par exemple `promo-alpha`. Un nom facile à deviner laisse entrer n’importe qui.
 - **Je joue aussi.** Décocher cette case pour organiser sans jouer : la page affiche alors le classement, prêt à projeter.
 
-Sur un appareil personnel, cocher **Mémoriser ma partie**. Sinon, noter tout de suite son code personnel : dans la fenêtre du défi, ouvrir **Reprendre sur un autre appareil**, puis **Afficher mon code**. Lui seul rend les droits d’organisateur si l’onglet est fermé. Ne pas l’afficher pendant une projection.
+Sur un appareil personnel, cocher **Mémoriser ma partie**. Sinon, le jeu propose tout de suite d’afficher ou de copier le **code de reprise** : le noter. On le retrouve dans la fenêtre du défi, sous **Mon code de reprise**. Lui seul rend les droits d’organisateur si l’onglet est fermé. Ne pas l’afficher pendant une projection.
 
 ### 2. Inviter
 
@@ -100,11 +100,11 @@ Pour un défi d’une semaine ou d’un semestre, les joueurs se connectent quan
 2. Envoyer le lien. La fenêtre du défi le garde affiché pour l’organisateur, avec la date de fin.
 3. Laisser jouer. On peut arriver n’importe quel jour, faire plusieurs passages et reprendre là où l’on s’est arrêté.
 
-> Le défi est ouvert jusqu’au [date et heure] : [lien]. Jouez quand vous voulez, en une ou plusieurs fois. Choisissez un pseudonyme, pas votre nom. En entrant, cochez « Mémoriser ma partie » sur votre appareil personnel, ou notez votre code personnel pour revenir.
+> Le défi est ouvert jusqu’au [date et heure] : [lien]. Jouez quand vous voulez, en une ou plusieurs fois. Choisissez un pseudonyme, pas votre nom. En entrant, cochez « Mémoriser ma partie » sur votre appareil personnel, ou notez le code de reprise que le jeu vous donne. Pour revenir, rouvrez le lien : sans partie mémorisée, touchez « J’ai déjà une partie » et saisissez ce code.
 
 - **Le défi commence à sa création.** On ne peut pas programmer une ouverture future : le créer le jour voulu.
 - **La date de fin peut reculer.** Prolonger avant l’échéance : un défi terminé ne se rouvre pas.
-- **Sur une longue durée, chacun doit garder son accès.** Mémoriser sa partie sur son appareil personnel ou noter son code personnel. L’organisateur ne peut pas retrouver le code d’un joueur.
+- **Sur une longue durée, chacun doit garder son accès.** Mémoriser sa partie sur son appareil personnel ou noter son code de reprise. L’organisateur ne peut pas retrouver le code d’un joueur.
 - **Le temps ne départage pas les joueurs**, même dans L’Enquête.
 - **Dans Le convoi, le bonus de rapidité compte les pauses.** Finir en une fois une mission commencée.
 - **Messages et indications.** Un joueur absent retrouve à son retour les cinq derniers messages qui lui sont adressés. Une indication l’attend tant qu’elle lui est utile. Le jeu n’envoie ni courriel ni notification.
@@ -113,7 +113,11 @@ Pour un défi d’une semaine ou d’un semestre, les joueurs se connectent quan
 
 1. **Rejoindre.** Ouvrir le lien, scanner le QR code, ou saisir à l’accueil le code ou le nom du lien, sous **Rejoindre une classe ou un défi** (Le convoi) ou **Rejoindre une séance** (L’Enquête).
 2. **Choisir un pseudonyme**, et une équipe s’il y en a. Tous les participants verront ce pseudonyme, le score et l’avancement, et l’organisateur pourra lire les réponses : **éviter son vrai nom**. On peut changer d’équipe jusqu’au départ.
-3. **Garder sa partie.** Recharger la page ne fait rien perdre. Avant de fermer l’onglet, cocher **Mémoriser ma partie** à l’entrée ou noter son code personnel.
+3. **Garder sa partie.** Les réponses sont enregistrées au fur et à mesure. Il reste à garder son accès :
+   - sur un appareil personnel, cocher **Mémoriser ma partie**. Pour revenir, rouvrir le lien du défi sur le même appareil ;
+   - sinon, noter le **code de reprise** que le jeu affiche à l’entrée. Pour revenir, sur n’importe quel appareil, rouvrir le lien, toucher **J’ai déjà une partie** et saisir ce code.
+
+   Le jeu rappelle ce code avant de quitter une partie non mémorisée, mais pas si l’on ferme l’onglet.
 4. **Suivre le défi.** Le bouton qui montre le temps restant et le rang ouvre le classement et l’activité. La même fenêtre contient une aide courte, **Comment ça marche ?**
 
 ### Classement
@@ -139,8 +143,8 @@ Une indication ne donne jamais la réponse finale. Chaque joueur peut en offrir 
 | Problème | Solution |
 |---|---|
 | « Aucune partie ne porte ce code ou ce nom de lien » | Vérifier la saisie, et que l’on est dans le bon jeu : un code de L’Enquête ne marche pas dans Le convoi |
-| « Ce pseudonyme est déjà utilisé » | Choisir un autre pseudonyme. Pour retrouver sa propre partie, saisir son code personnel à l’accueil : **Reprendre avec un code** (Le convoi) ou **Mes parties · Reprendre avec un code** (L’Enquête) |
-| Partie perdue, sans code personnel | L’organisateur ne peut pas la rendre. Rejoindre avec un autre pseudonyme, à partir de zéro. L’organisateur peut exclure l’ancien |
+| « Ce pseudonyme est déjà utilisé » | Choisir un autre pseudonyme. Pour retrouver sa propre partie, ouvrir **J’ai déjà une partie** dans la même fenêtre et saisir son code de reprise |
+| Partie perdue, sans code de reprise | L’organisateur ne peut pas la rendre. Rejoindre avec un autre pseudonyme, à partir de zéro. L’organisateur peut exclure l’ancien |
 | « Ce défi est complet » | Les 200 places sont prises. Une exclusion en libère une |
 | « Cette partie est terminée » ou « Ce défi est terminé » | On ne peut plus rejoindre un défi terminé |
 

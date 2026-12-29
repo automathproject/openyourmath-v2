@@ -50,7 +50,9 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
   async function enter(q, temporary) {
     await join(q, temporary);
     const { code, token } = state().auth;
-    if (current()) sessionStorage.setItem(place, JSON.stringify({ code, token, temporary }));
+    // Qui reprend avec son code l’a déjà noté : inutile de le lui redonner.
+    const noted = q.action === "resumePlayer" || (kept()?.code === code && kept().noted);
+    if (current()) sessionStorage.setItem(place, JSON.stringify({ code, token, temporary, noted }));
   }
   // Le dernier message vu, pour signaler au retour ceux reçus entre-temps.
   const seenAt = "oym.defi.lu" + location.pathname;
@@ -68,6 +70,7 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
     if (!saved) return false;
     try {
       await enter({ action: "state", code: saved.code, token: saved.token }, !!saved.temporary);
+      if (saved.temporary && !saved.noted && current()) await keep(() => dialog.close()).catch(() => {});
       return true;
     } catch (e) {
       if (!/expiré|introuvable/i.test(e.message)) throw e;
@@ -98,7 +101,7 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
   follow.hidden = true;
   tools.append(bar, follow);
 
-  let view = "", page, deadline, before, busy = false, noticeTimer, secret, asked, whole = false, summary, tracked;
+  let view = "", page, deadline, before, busy = false, noticeTimer, secret, asked, after, whole = false, summary, tracked;
   const current = () => state().data?.challenge;
   const status = () => state().data?.status;
   const address = (c) => location.origin + location.pathname + "#rejoindre=" + (c.link ?? state().data.code);
@@ -152,6 +155,9 @@ export function challenges({ call, state, enter: join, send, known, contents, wo
     const error = dialog.open && dialog.querySelector(".defi-erreur");
     if (error) error.textContent = e.message;
     else say(e.message);
+    // Un pseudonyme pris est souvent le sien : proposer la reprise.
+    if (error && /déjà utilisé/.test(e.message)) dialog.querySelector(".defi-retour")?.setAttribute("open", "");
+    if (error) error.scrollIntoView({ block: "nearest" });
   };
 
   // --- Écrans
@@ -177,19 +183,49 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Créer l
     const { challenge: c, ...session } = await call({ action: "invitation", code });
     if (!c) return false;
     if (await resume(session.code)) return true;
-    if (session.status === "closed") throw Error("Ce défi est terminé.");
+    if (session.status === "closed") throw Error("Ce défi est terminé. Si vous y avez joué, retrouvez votre partie avec votre code de reprise.");
     asked = session.code;
     const wait = session.status === "waiting";
     show("invite", `${heading(c.title)}
 <p class="defi-resume">${wait ? `Durée : ${length(c.minutes)}. Le départ n’est pas encore donné.` : c.open ? `Ouvert jusqu’au ${until(c.endsAt)}. Jouez quand vous voulez, en une ou plusieurs fois.` : `Le défi est commencé. Il reste ${clock(c.remaining)}.`} ${c.players ? plural(c.players, "joueur") + " déjà là." : ""}</p>
+<details class="defi-retour"><summary>J’ai déjà une partie</summary><form data-defi-form="resume"><label>Votre code de reprise<input name="secret" maxlength="36" placeholder="XXXXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>${remember}<p class="defi-actions"><button type="submit" class="primary">Reprendre ma partie</button></p></form></details>
 <details><summary>${esc(words.contents)} : ${c.content.length}</summary><ul>${c.content.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>
 <form data-defi-form="join"><label>Votre pseudonyme<input name="name" maxlength="32" autocomplete="off" required value="${esc(name)}"></label>
 ${c.teams.length ? select("team", "Équipe", [["", "Au choix du jeu, pour équilibrer"], ...c.teams.map((t) => [t.name, `${t.name} · ${plural(t.players, "joueur")}`])], "") : ""}${remember}
-${c.open ? '<p class="defi-note">Pour revenir plus tard, mémorisez votre partie ou notez votre code personnel, dans la fenêtre du défi.</p>' : ""}
+<p class="defi-note">Vos réponses sont enregistrées au fur et à mesure. Pour les retrouver plus tard, cochez cette case sur votre appareil. Sinon, le jeu vous donnera un code de reprise à noter.</p>
 <p class="defi-note">Votre pseudonyme, votre score et votre avancement seront visibles de tous les participants. L’organisateur pourra lire vos réponses. Évitez votre nom complet.</p>
 ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindre le défi</button></p></form>`);
     dialog.querySelector("[name=name]").focus();
     return true;
+  }
+
+  // Sans mémorisation, seul le code de reprise rouvre la partie une fois l’onglet
+  // fermé : le donner à l’entrée, et le rappeler avant de quitter.
+  async function keep(then, leaving = false) {
+    const { secret: code } = await call({ ...key(), action: "playerCode" });
+    const c = current(), host = c?.me.host;
+    show(leaving ? "leave" : "keep", `${heading(leaving ? "Quitter la partie" : "Gardez votre accès")}
+<p>Vos réponses sont enregistrées, mais cet appareil ne mémorise pas votre partie. Pour la retrouver, il vous faudra ce code de reprise :</p>
+<div class="defi-invite"><p>${host ? button("showSecret", "Afficher mon code") : ""}<output class="defi-secret" ${host ? "hidden" : ""}>${esc(code)}</output></p><p class="defi-actions">${button("copySecret", "Copier le code")}</p></div>
+<p class="defi-note">${c ? "Pour revenir, rouvrez le lien du défi, puis « J’ai déjà une partie »." : "Pour revenir, ouvrez le jeu, puis « Reprendre avec un code »."} Ce code est confidentiel : il ouvre votre partie${host ? " et vos droits d’organisateur. Ne l’affichez pas pendant une projection" : ""}.${c ? " Personne ne pourra vous le redonner." : ""}</p>
+${failure}<p class="defi-actions">${leaving
+      ? button("stay", "Rester", "primary") + button("quit", "Quitter") + button("remember", "Mémoriser ici et quitter")
+      : button("noted", "J’ai noté mon code", "primary") + button("remember", "Mémoriser sur cet appareil")}</p>
+<p class="defi-note">Ne mémorisez que sur un appareil personnel.</p>`);
+    after = then;
+    secret = code;
+  }
+  // Retourne false si le jeu peut quitter tout de suite, sans rien faire perdre.
+  async function leave(quit) {
+    const { auth } = state();
+    if (!auth?.temporary || auth.teacher) return false;
+    try {
+      await keep(quit, true);
+      return true;
+    } catch (e) {
+      if (!/expiré|introuvable/i.test(e.message)) throw e;
+      return false;
+    }
   }
 
   const sentence = (e) => {
@@ -224,7 +260,7 @@ ${failure}<p class="defi-actions"><button type="submit" class="primary">Rejoindr
       reacts && "Touchez un nom dans le classement pour envoyer un message prédéfini à ce joueur.",
       !me.spectator && `${c.open ? "Touchez" : "Après le départ, touchez"} un nom pour offrir une indication. ${esc(words.gift)} Vous pouvez encore en offrir ${me.left}.`,
       me.host && "Touchez un nom pour exclure un joueur. Il peut revenir avec le lien, à partir de zéro.",
-      `Recharger la page ne fait rien perdre. Avant de fermer l’onglet, notez votre code personnel, sauf si votre partie est mémorisée sur cet appareil.${me.host ? " Ce code rend aussi vos droits d’organisateur : ne l’affichez pas pendant une projection." : ""}`,
+      `Vos réponses sont enregistrées au fur et à mesure. Avant de fermer l’onglet, notez votre code de reprise, sauf si votre partie est mémorisée sur cet appareil. Pour revenir, rouvrez le lien du défi, puis « J’ai déjà une partie ».${me.host ? " Ce code rend aussi vos droits d’organisateur : ne l’affichez pas pendant une projection." : ""}`,
       me.host && (me.spectator
         ? "Le bilan provisoire montre les réussites par question. Les solutions, les réponses des joueurs et l’export CSV s’ouvrent à la fin."
         : "À la fin, vous aurez le bilan des réponses de tous les joueurs et son export CSV."),
@@ -261,7 +297,7 @@ ${c.teams.length ? `<h3>Équipes</h3><ol class="defi-equipes">${c.teams.map((t) 
 ${closed ? "" : `<h3>Activité</h3>${reactions(c, "Réagir pour tous")}`}
 ${c.feed.length ? `<ul class="defi-fil">${c.feed.filter((e, k) => k < 20 || e.forMe).map((e) => `<li class="${e.forMe ? "moi" : ""}"><span>${sentence(e)}</span> <small>${ago(c.now - e.at)}</small></li>`).join("")}</ul>` : ""}
 ${waiting || closed ? "" : `${help(c, inPage)}${c.open && me.host ? "" : `<details class="defi-inviter"><summary>Inviter d’autres joueurs</summary>${invitation(c)}</details>`}`}
-<details class="defi-reprise"><summary>Reprendre sur un autre appareil</summary><p>Ce code personnel est confidentiel : il ouvre votre partie${me.host ? " et vos droits d’organisateur" : ""}.</p><p class="defi-actions">${button("secret", "Afficher mon code")}<output></output></p></details>${failure}`;
+<details class="defi-reprise"><summary>Mon code de reprise</summary><p>Il sert à revenir plus tard ou sur un autre appareil. Il est confidentiel : il ouvre votre partie${me.host ? " et vos droits d’organisateur" : ""}.</p><p class="defi-actions">${button("secret", "Afficher mon code")}<output></output></p></details>${failure}`;
   }
   async function person(id) {
     const c = current(), p = c.board.find((x) => x.id === id);
@@ -376,7 +412,36 @@ ${followView(tracked, c.board, !closed)}
       asked = undefined;
       return send({ action: a });
     }
+    if (a === "stay") return dialog.close();
+    if (a === "quit") {
+      dialog.close();
+      return after();
+    }
+    if (a === "noted") {
+      sessionStorage.setItem(place, JSON.stringify({ ...kept(), noted: true }));
+      return after();
+    }
+    if (a === "remember") {
+      const next = after;
+      await enter({ action: "state", ...key() }, false);
+      if (view === "leave") dialog.close();
+      next();
+      return say("Partie mémorisée sur cet appareil.");
+    }
     const root = page?.isConnected && !dialog.open ? page : dialog;
+    if (a === "showSecret" || a === "copySecret") {
+      const el = root.querySelector(".defi-secret");
+      if (a === "copySecret")
+        try {
+          await navigator.clipboard.writeText(secret);
+          return say("Code copié. Collez-le dans vos notes.");
+        } catch {}
+      el.hidden = false;
+      root.querySelector('[data-defi="showSecret"]')?.remove();
+      if (a === "showSecret") return;
+      getSelection().selectAllChildren(el);
+      throw Error("Copie refusée par le navigateur. Le code est sélectionné : utilisez Ctrl+C ou ⌘C.");
+    }
     if (a === "secret") {
       ({ secret } = await call({ ...key(), action: "playerCode" }));
       root.querySelector(".defi-reprise output").textContent = secret;
@@ -414,9 +479,16 @@ ${followView(tracked, c.board, !closed)}
         name: f.get("name"),
         plays: !!f.get("plays"),
       }, temporary);
-    } else
+    } else if (form.dataset.defiForm === "resume")
+      await enter({ action: "resumePlayer", secret: f.get("secret") }, temporary);
+    else
       await enter({ action: "join", code: asked, name: f.get("name"), team: f.get("team") ?? undefined }, temporary);
     asked = undefined;
+    if (temporary && current() && form.dataset.defiForm !== "resume")
+      return keep(begin).catch(begin);
+    begin();
+  }
+  function begin() {
     // La salle d’attente s’ouvre avec la vue reçue ; un défi en cours se joue tout de suite.
     // Qui ouvre un défi libre y trouve d’abord le lien à envoyer.
     if (current() && !current().me.spectator && (status() === "waiting" || (current().open && current().me.host))) open();
@@ -491,7 +563,7 @@ ${followView(tracked, c.board, !closed)}
       if (before) sessionStorage.removeItem(place);
       page?.classList.remove("defi", "defi-page");
       before = deadline = page = undefined;
-      if (dialog.open && !["create", "invite"].includes(view)) dialog.close();
+      if (dialog.open && !["create", "invite", "leave"].includes(view)) dialog.close();
       return;
     }
     const now = status(), { me } = c;
@@ -518,7 +590,7 @@ ${followView(tracked, c.board, !closed)}
       say("C’est parti !");
     } else if (same && last.status === "live" && now === "closed") {
       // Qui suit les joueurs garde son écran : le bilan vient de s’y ouvrir.
-      if (!me.spectator && !(dialog.open && view === "follow")) open();
+      if (!me.spectator && !(dialog.open && ["follow", "keep", "leave"].includes(view))) open();
       say("Le défi est terminé. Voici le classement final.");
     } else if (news.length > 1) say(`Vous avez ${news.length} nouveaux messages. Ouvrez le défi pour les lire.`);
     else if (news.length) {
@@ -537,7 +609,7 @@ ${followView(tracked, c.board, !closed)}
     drawn.delete(host);
     refresh();
   }
-  return { bar: tools, create, invite, resume, update, mount, close: () => dialog.close() };
+  return { bar: tools, create, invite, resume, update, mount, leave, close: () => dialog.close() };
 }
 // Le nom ou le code reçu dans l’adresse. Il y reste jusqu’à l’entrée dans la partie :
 // recharger la page redonne l’invitation.

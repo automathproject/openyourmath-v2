@@ -145,6 +145,7 @@ await parcours("Le convoi · deux missions, salle de veille, mobile, clavier, er
   await b.click("#etape [data-salle]");
   await b.getByText("128 / 844 points").waitFor();
   await b.click("#home");
+  await b.click('.defi [data-defi="quit"]');
   assert.equal(await b.locator("[data-ouvrir]").count(), 0, "partie non mémorisée");
   await a.reload();
   await a.click("[data-ouvrir]");

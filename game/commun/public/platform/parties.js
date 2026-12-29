@@ -29,7 +29,7 @@ export function parties({
       "Mes parties",
       `
       <form data-form="resumePlayer" autocomplete="off">
-        <label>Code personnel de reprise<input name="secret" type="password" maxlength="36" placeholder="XXXXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required></label>
+        <label>Code de reprise<input name="secret" type="password" maxlength="36" placeholder="XXXXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required></label>
         ${shared() ? "" : '<label class="check"><input name="remember" type="checkbox">Mémoriser sur cet appareil personnel</label>'}
         ${submit("Reprendre avec mon code", "LockKeyhole")}
       </form>
@@ -77,15 +77,15 @@ export function parties({
         : `<p>Votre progression est enregistrée sur le serveur.</p>
     ${
       key.temporary
-        ? "<p class='gold'>Poste partagé : cette partie n’est pas mémorisée sur cet ordinateur. Notez votre code personnel de reprise avant de quitter, sinon vous ne pourrez plus la reprendre une fois l’onglet fermé.</p>"
-        : "<p>Pour la reprendre, rouvrez ${esc(title)} depuis le catalogue : elle est mémorisée sur cet appareil. Sur un autre appareil, il vous faudra votre code personnel de reprise.</p>"
+        ? "<p class='gold'>Poste partagé : cette partie n’est pas mémorisée sur cet ordinateur. Notez votre code de reprise avant de quitter, sinon vous ne pourrez plus la reprendre une fois l’onglet fermé.</p>"
+        : `<p>Pour la reprendre, rouvrez ${esc(title)} depuis le catalogue : elle est mémorisée sur cet appareil. Sur un autre appareil, il vous faudra votre code de reprise.</p>`
     }
     <div class="actions compact">${b("dismiss", "Rester")}${key.temporary ? code + go : go + code}</div>`,
     );
   }
   function reveal(secret) {
     show(
-      "Code personnel de reprise",
+      "Code de reprise",
       `<p>Sur l’autre appareil, ouvrez ce jeu puis « Mes parties ». Gardez ce code confidentiel. Il sera masqué après une minute.</p>
     <div id="personal" class="access-box"><output>${esc(secret)}</output>
     <div class="actions compact">${b("copyPlayer", "Copier", "Copy")}${b("downloadPlayer", "Télécharger", "Download")}${b("qrPlayer", "QR code", "Eye")}</div></div>
@@ -131,7 +131,7 @@ export function parties({
     if (a === "forgetGame")
       return confirmAction(
         "Oublier cette partie sur cet appareil",
-        "Conservez votre code personnel avant de continuer. Sans ce code ou un autre poste connecté, vous ne pourrez plus retrouver une partie solo.",
+        "Conservez votre code de reprise avant de continuer. Sans ce code ou un autre poste connecté, vous ne pourrez plus retrouver une partie solo.",
         "forgetNow:" + i,
       );
     if (a === "forgetNow") {
