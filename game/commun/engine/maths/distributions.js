@@ -71,6 +71,28 @@ export function student(t, df) {
   const p = 0.5 * ibeta(df / (df + t * t), df / 2, 0.5);
   return t < 0 ? 1 - p : p;
 }
+// Valeur dépassée avec la probabilité p (quantile d'ordre 1 − p), par dichotomie.
+export function studentQuantile(p, df) {
+  let lo = -100,
+    hi = 100;
+  for (let i = 0; i < 60; i++) {
+    const t = (lo + hi) / 2;
+    if (student(t, df) > p) lo = t;
+    else hi = t;
+  }
+  return (lo + hi) / 2;
+}
+// Densité de Student décentrée : loi de (Z + shift) / W, où Z est normale
+// centrée réduite et W² un khi deux divisé par ses df degrés de liberté. Pour
+// shift = 0, c'est la loi de Student. Intégrale sur W par la méthode des trapèzes.
+export function studentDensity(t, df, shift = 0) {
+  const scale = Math.log(2) + (df / 2) * Math.log(df / 2) - lg(df / 2),
+    step = 0.01;
+  let s = 0;
+  for (let w = step; w < 6; w += step)
+    s += Math.exp(scale + df * Math.log(w) - (df * w * w + (t * w - shift) ** 2) / 2);
+  return (s * step) / Math.sqrt(2 * Math.PI);
+}
 // Tirage gaussien de Box-Muller. L'ordre des appels à r() fait partie des
 // tirages enregistrés : ne pas le modifier.
 export function normal(r, mu, sigma) {

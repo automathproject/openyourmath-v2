@@ -17,6 +17,9 @@ function visible(s, p, i, teacher) {
     info.explanation = cases[i].explain(info.answer, c.result, info.params);
   // Le débriefing ne montre que les tailles réellement acquises, après validation.
   if (cases[i].steps && c.result) info.steps = cases[i].steps(d, size(i, p));
+  // Les données des graphiques du rapport, pour le seul joueur qui a conclu.
+  const debrief = c.result && !teacher && cases[i].debrief?.(d, size(i, p));
+  if (debrief) info.debrief = debrief;
   if (c.exam && (c.result || teacher || c.exam.some((x) => x.result)))
     info.exam = examView(
       c.exam,

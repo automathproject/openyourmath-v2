@@ -3,7 +3,12 @@ import { activity } from "../../../commun/engine/activities/activity.js";
 import { statisticalDraw, percent, statisticalSheet } from "./statistics.js";
 // Dossier 2 · Dumont Armement : intervalle de Student sur les premières
 // mesures, puis test unilatéral à droite sur toutes les mesures acquises.
-import { normal, student } from "../../../commun/engine/maths/distributions.js";
+import {
+  normal,
+  student,
+  studentDensity,
+  studentQuantile,
+} from "../../../commun/engine/maths/distributions.js";
 import { oneSampleT } from "../maths/statistique/tests.js";
 import { number, probability } from "../../../commun/engine/answers.js";
 import { vocabulary } from "../maths/statistique/vocabulaire.js";
@@ -85,6 +90,51 @@ export function steps(data, n) {
     out.push({ n: k, p: numbers.p, decision: choices.final });
   }
   return out;
+}
+
+// Graphiques du rapport. Pour chaque taille acquise : la moyenne, l'intervalle à
+// 95 % et la moyenne à dépasser pour refuser le lot. Pour la taille finale : la
+// loi de la statistique dans un lot à la limite du contrat et dans un lot
+// défectueux, avec la dispersion supposée de la jauge.
+const curveCache = new Map();
+function curves(n, alpha) {
+  const key = n + "/" + alpha;
+  if (!curveCache.has(key)) {
+    const from = -4,
+      step = 0.1,
+      df = n - 1,
+      shift = ((defective - limit) * Math.sqrt(n)) / sigma;
+    const trace = (delta) =>
+      Array.from({ length: 116 }, (_, k) =>
+        Number(studentDensity(from + k * step, df, delta).toFixed(4)),
+      );
+    curveCache.set(key, {
+      from,
+      step,
+      critical: studentQuantile(alpha, df),
+      compliant: trace(0),
+      defective: trace(shift),
+    });
+  }
+  return curveCache.get(key);
+}
+export function debrief(data, n) {
+  const alpha = alphaOf(data),
+    sizesHeld = steps(data, n).map((step) => step.n);
+  return {
+    samples: sizesHeld.map((k) => {
+      const { m, se } = oneSampleT(data.values.slice(0, k), limit),
+        margin = studentQuantile(0.025, k - 1) * se;
+      return {
+        n: k,
+        mean: m,
+        lo: m - margin,
+        hi: m + margin,
+        critical: limit + studentQuantile(alpha, k - 1) * se,
+      };
+    }),
+    curves: curves(sizesHeld.at(-1), alpha),
+  };
 }
 
 // Champs numériques de la fiche et leur type de réponse.
@@ -202,4 +252,5 @@ export default activity({
   method,
   explain,
   steps,
+  debrief,
 });

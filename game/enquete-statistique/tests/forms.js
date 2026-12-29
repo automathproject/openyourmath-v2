@@ -100,6 +100,17 @@ try {
     const response = await sent;
     assert.equal(response.cases?.[i - 1].result.correct, true, response.error);
     await student.waitForSelector(".stamp");
+    // Le graphique s'affiche d'abord ; les réponses sont à côté (décision D27).
+    assert(await student.locator(".report .chart").isVisible());
+    if (i === 3) {
+      await act(student, "replay:3");
+      await student.getByText(/Sur 1\s000 journées simulées/).waitFor();
+      assert(await student.locator(".replay svg path.ref").count());
+    }
+    await act(student, "report:answers");
+    assert(await student.locator(".report .report-answers table").first().isVisible());
+    assert(await student.locator(".report .chart").isHidden());
+    await act(student, "report:chart");
     if (i === 3) {
       assert.equal(response.cases[2].result.delta, 75);
       await act(student, "exam:3");

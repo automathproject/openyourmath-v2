@@ -41,15 +41,17 @@ const otherCompanies = [0, 2];
 function registers(r) {
   const P = params;
   const company = Array.from({ length: 3 }, () => [0, 0]),
-    time = Array.from({ length: P.slots }, () => [0, 0]);
+    time = Array.from({ length: P.slots }, () => [0, 0]),
+    held = Array(P.slots).fill(0);
   for (let i = 0; i < P.observations; i++) {
     const slot = i % P.slots,
       c = r() < P.secondCompany[slot] ? 1 : pick(r, otherCompanies),
       result = r() < (slot === P.riskySlot ? P.riskyLoss : P.usualLoss) ? 0 : 1;
     company[c][result]++;
     time[slot][result]++;
+    if (c === 1) held[slot]++;
   }
-  return { company, time };
+  return { company, time, held };
 }
 
 // Le premier tableau doit rejeter l’indépendance au seuil de l’élève.
@@ -88,6 +90,11 @@ export function solve(data) {
 }
 
 export const visible = (data) => ({ company: data.company, time: data.time });
+
+// Graphique du rapport : les pièces confiées à la deuxième compagnie, créneau
+// par créneau. Ce croisement n'est ni dans les tableaux ni dans la fiche : il
+// n'est montré qu'après le verdict. Absent des dossiers tirés avant son ajout.
+export const debrief = ({ held }) => (held ? { held } : null);
 
 // Champs numériques de la fiche et leur type de réponse.
 export const fields = {
@@ -230,4 +237,5 @@ export default activity({
   assess,
   method,
   explain,
+  debrief,
 });

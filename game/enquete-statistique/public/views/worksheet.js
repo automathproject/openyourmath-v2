@@ -2,6 +2,7 @@ import { b, submit } from "../kit/components/controls.js";
 import { title, mission, whereDocuments } from "../story.js";
 import { esc, val, fieldsMarkup, tablesMarkup, conditionsMarkup } from "../kit/forms.js";
 import { sample, compareSteps } from "../sample.js";
+import { reportTabs } from "../charts.js";
 import { choice, label } from "./format.js";
 import { examLink, nextCase } from "./exams.js";
 import icons from "../kit/icons.js";
@@ -113,9 +114,13 @@ function verdictTitle(c) {
   if (!r.bonus) return "« Verdict juste. Relisez la dernière question. »";
   return "« Bon travail, officier. »";
 }
+// Nombre de lignes fausses dans le tableau des réponses, hors question subsidiaire.
+const mistakes = ({ result: r, answer }) =>
+  r.failed.length +
+  Object.entries(answer.choices).filter(([k, v]) => r.choices[k] !== v).length;
 // Rapport en deux blocs (décision D18) : à gauche le verdict, l’explication,
-// le détail des points et l’examen ; à droite l’évolution de l’échantillon,
-// les réponses attendues et la suite. Sur ordinateur, chacun tient sa colonne.
+// le détail des points et l’examen ; à droite le graphique ou les réponses
+// attendues (décision D27), et la suite. Sur ordinateur, chacun tient sa colonne.
 function correction(data, i, c) {
   const r = c.result;
   const points = Object.entries(r.breakdown)
@@ -132,7 +137,7 @@ function correction(data, i, c) {
     )
     .join("");
   return `<div class="report"><div class="report-text"><div class="stamp">Verdict enregistré</div><div class="row"><h2>Rapport de la colonelle</h2><strong class="gold">${r.delta > 0 ? "+" : ""}${r.delta} pts</strong></div><h3>${verdictTitle(c)}</h3>${c.method?.name ? "<strong>Méthode · " + esc(c.method.name) + "</strong>" : ""}<p>${esc(c.explanation)}</p><div class="points">${points}</div>${examLink(data, i, c.exam)}</div>
- <div class="report-data">${compareSteps(c)}${answers(c)}<hr>
+ <div class="report-data">${reportTabs(c, i, compareSteps(c) + answers(c), mistakes(c))}<hr>
  ${c.exam?.next ? b("exam:" + i, "Examen de grade", "GraduationCap", "primary") : nextCase(data, i)}</div></div>`;
 }
 // Les relevés s’ouvrent depuis le décor ; « Tous les documents » les ouvre d’un coup.

@@ -82,7 +82,8 @@ for (const [i, activity] of cases.entries()) {
     for (let k = 0; k < 100; k++) {
       const seed = k % 2 === 0 ? "archive/" + k + "/" + i : "série-" + k;
       for (const alpha of [undefined, 0.05, 0.01]) {
-        const data = activity.generate({ seed, alpha });
+        // held (dossier 1) a été ajouté sans toucher aux tirages : hors empreinte.
+        const { held, ...data } = activity.generate({ seed, alpha });
         hash.update(JSON.stringify(data) + "\n");
       }
     }

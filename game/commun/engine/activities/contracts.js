@@ -3,6 +3,7 @@
  * @typedef {{numbers:Record<string,number>,choices:Record<string,string>,failed:string[],criteria:object}} Evaluation
  * @typedef {object} Activity
  * @property {(data:any,n:number)=>unknown} [steps]
+ * @property {(data:any,n:number)=>unknown} [debrief]
  * @property {string} id
  * @property {(params:any)=>object} generate
  * @property {(data:any, observation?:any)=>{sheet:PublicSheet,params:object}} describe

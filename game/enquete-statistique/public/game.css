@@ -1779,3 +1779,44 @@ body.immersive {overflow:hidden}
 .conditions-box p {grid-column:1/-1;margin:0 0 4px !important;font-size:.88rem;color:var(--muted)}
 .conditions-box .check {font-size:.9rem;align-items:flex-start}
 @media(max-width:700px){.conditions-box{grid-template-columns:1fr}}
+
+/* Graphiques du rapport (décision D27). Or : l’élève ; bleu : l’attendu ; vert : un lot défectueux.
+   Le texte garde les couleurs du texte ; les couleurs sont validées sur le fond du panneau. */
+.report-view {--mine:#c98500;--ref:#3987e5;--other:#199e70}
+.report-view[data-view="chart"] .report-answers,.report-view[data-view="answers"] .chart {display:none}
+.report-tabs {margin:0 0 8px}
+.report-tabs .on {border-color:var(--gold);color:var(--gold)}
+.chart h3 {margin-top:8px}
+.chart-box {overflow-x:auto}
+.chart svg {display:block;width:100%;min-width:440px;max-width:720px;height:auto}
+.chart text {fill:var(--muted);font:500 14px Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.chart text.strong {fill:var(--paper);font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.chart path.mine,.chart circle.mine {fill:var(--mine)}
+.chart path.ref {fill:var(--ref)}
+.chart .ring {stroke:var(--panel);stroke-width:2}
+.chart .hit {fill:transparent}
+.chart .grid {stroke:#22334c;stroke-width:1}
+.chart .axis {stroke:#4d627e;stroke-width:1}
+.chart .limit {stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
+.chart .critical {stroke:var(--paper);stroke-width:2}
+.chart .interval {stroke:var(--mine);stroke-width:4;stroke-linecap:round}
+.chart .curve {fill:none;stroke-width:2;stroke-linejoin:round}
+.chart .curve.ok {stroke:var(--ref)}
+.chart .curve.bad {stroke:var(--other)}
+.chart .area.ok {fill:var(--ref);fill-opacity:.55}
+.chart .area.bad {fill:var(--other);fill-opacity:.3}
+.legend {display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0;padding:0;list-style:none;color:var(--muted);font-size:.88rem}
+.legend li {display:flex;align-items:center;gap:7px}
+.legend .dot {width:20px;height:4px;border-radius:2px;background:var(--mine)}
+.legend .tick {width:2px;height:16px;background:var(--paper)}
+.bars {display:grid;gap:8px;margin:8px 0}
+.bar-row {display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:12px;align-items:center;font-size:.9rem;line-height:1.25}
+.bar-track {display:flex;align-items:center;gap:8px;padding-right:3.2em;border-left:1px solid #4d627e}
+.bar-track i {flex:none;height:20px;border-radius:0 4px 4px 0;min-width:2px}
+.bar-track .mine {background:var(--mine)}
+.bar-track .ref {background:var(--ref)}
+.bar-track b {font-variant-numeric:tabular-nums}
+.replay button {margin:4px 4px 4px}
+@media (forced-colors:active) {.bar-track i,.legend i {forced-color-adjust:none}}
+/* Sur téléphone, le graphique tient en largeur ; son texte grandit pour rester lisible. */
+@media (max-width:600px) {.chart svg {min-width:0} .chart text {font-size:17px}}

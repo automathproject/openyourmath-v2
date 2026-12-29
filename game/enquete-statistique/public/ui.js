@@ -20,6 +20,7 @@ import { createSceneManager } from "./kit/engine/scenes/manager.js";
 import { lobby } from "./views/lobby.js";
 import { examView } from "./views/exams.js";
 import { dossierView, briefcaseView, missionView } from "./views/worksheet.js";
+import { reportAction } from "./charts.js";
 import { lexicon } from "./lexicon.js";
 import * as audio from "./ambience.js";
 import { call, offline } from "./kit/access.js";
@@ -371,6 +372,7 @@ async function handle(act) {
   if (a === "hub" && page === "dossier") stage.leaving(current);
   if (a === "immersive") return immersion.toggle();
   if (a === "view") return showView(k);
+  if (a === "report" || a === "replay") return reportAction(main, a, k, data);
   if (a === "mission") return show("Mission", missionView(data, i));
   if (a === "verdict") {
     immersion.exit();
