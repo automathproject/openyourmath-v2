@@ -19,7 +19,8 @@ try {
   const errors = [];
   async function page(path = url) {
     const p = await browser.newPage({ viewport: { width: 375, height: 760 } });
-    p.setDefaultTimeout(6000);
+    // Plusieurs parties en 3D partagent ici le processeur, sans carte graphique.
+    p.setDefaultTimeout(15000);
     p.on("pageerror", (e) => errors.push(e.message));
     await p.goto(path);
     return p;

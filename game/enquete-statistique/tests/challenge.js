@@ -16,7 +16,8 @@ try {
   const errors = [];
   async function page(path = url, width = 1280) {
     const p = await browser.newPage({ viewport: { width, height: 800 } });
-    p.setDefaultTimeout(9000);
+    // Plusieurs parties en 3D partagent ici le processeur, sans carte graphique.
+    p.setDefaultTimeout(15000);
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     await p.goto(path);
@@ -97,6 +98,8 @@ try {
   await prof.click('.defi [data-defi="noted"]');
   await prof.locator("#defi .defi-code").waitFor();
   await check(prof, "enquete-defi-5-projection");
+  // Leurs parties sont finies : elles ne doivent plus dessiner la base derrière les suivantes.
+  await Promise.all([lou.close(), prof.close(), zoe.goto("about:blank")]);
   // Une semaine, chacun à son heure : l’organisateur a le lien, le joueur entre et joue.
   const eva = await page();
   await eva.locator('[data-act="contest"]').click();

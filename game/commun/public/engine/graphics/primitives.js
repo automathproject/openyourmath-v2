@@ -1,6 +1,10 @@
 import * as T from "../../three.module.min.js";
 
-export function primitives({ scene, clock, assets }) {
+// Matériau par défaut d'une couleur ; un jeu peut fournir le sien (material).
+const standard = (color) =>
+  new T.MeshStandardMaterial({ color, flatShading: true, roughness: 0.83 });
+
+export function primitives({ scene, clock, assets, material = standard }) {
   const { geos, mats, textures } = assets;
   const put = (parent, o, x, y, z) => {
     parent.add(o);
@@ -28,13 +32,7 @@ export function primitives({ scene, clock, assets }) {
     if (!mats.has(col))
       mats.set(
         col,
-        typeof col === "object"
-          ? col
-          : new T.MeshStandardMaterial({
-              color: col,
-              flatShading: true,
-              roughness: 0.83,
-            }),
+        typeof col === "object" ? col : material(col),
       );
     const o = put(parent, new T.Mesh(g, mats.get(col)), x, y, z);
     return o;

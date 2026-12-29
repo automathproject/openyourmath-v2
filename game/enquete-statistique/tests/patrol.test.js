@@ -113,6 +113,13 @@ test("Accès solo, fermeture, correction et absence de raccourci direct", () => 
   assert(!accessible(data, 3));
 });
 
+// Contexte 2D factice : toute méthode de dessin est sans effet, dégradés compris.
+const blank = {
+  createElement: () => ({
+    getContext: () => new Proxy({}, { get: () => () => ({ addColorStop() {} }) }),
+  }),
+};
+
 test("Construction de la scène et suivi de la caméra sans contexte graphique", async (t) => {
   const { Scene } = await import("../../commun/public/three.module.min.js");
   const { resources } = await import("../../commun/public/engine/rendering/resources.js");
@@ -126,21 +133,18 @@ test("Construction de la scène et suivi de la caméra sans contexte graphique",
     lookAt = [],
     pose = { position, lookAt, hfov: walkFov };
   const previous = globalThis.document;
-  globalThis.document = {
-    // Contexte 2D factice : toute méthode de dessin est sans effet.
-    createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => {} }) }),
-  };
+  globalThis.document = blank;
   t.after(() => {
     assets.dispose();
     if (previous) globalThis.document = previous;
     else delete globalThis.document;
   });
-  buildPatrol({ scene, clock, assets, reduce: true }, p, () => walk(p, 1, 0, 0.04), pose);
+  buildPatrol({ scene, clock, assets, reduce: true, stillShadows() {} }, p, () => walk(p, 1, 0, 0.04), pose);
   for (const fn of clock) fn(1);
-  // Le décor fixe est fusionné : peu d'appels de dessin pour toute la base.
+  // Le décor fixe est fusionné par secteurs : peu d'appels de dessin pour toute la base.
   let meshes = 0;
   scene.traverse((o) => (meshes += o.isMesh ? 1 : 0));
-  assert(meshes > 30 && meshes < 260, meshes + " maillages");
+  assert(meshes > 30 && meshes < 320, meshes + " maillages");
   assert.equal(position[2], p.z);
   assert.equal(position[1], height(p));
   assert(position[2] < 11);
@@ -167,9 +171,7 @@ test("Chaque dossier se joue dans la base, avec ses témoins et objets cliquable
   const { site } = await import("../public/game/scenes/base.js");
   const { clues } = await import("../public/clues.js");
   const previous = globalThis.document;
-  globalThis.document = {
-    createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => {} }) }),
-  };
+  globalThis.document = blank;
   t.after(() => {
     if (previous) globalThis.document = previous;
     else delete globalThis.document;
@@ -180,7 +182,7 @@ test("Chaque dossier se joue dans la base, avec ses témoins et objets cliquable
       clock = [];
     const { camera, build, world } = site(i);
     assert(world);
-    build({ scene, clock, assets, reduce: true }, i === 2 ? { values: [3, 5, 8], remaining: 4, power: 0.5 } : {}, () => {});
+    build({ scene, clock, assets, reduce: true, stillShadows() {} }, i === 2 ? { values: [3, 5, 8], remaining: 4, power: 0.5 } : {}, () => {});
     for (const fn of clock) fn(9);
     const ids = new Set();
     scene.traverse((o) => o.userData.interaction && ids.add(o.userData.interaction));

@@ -21,7 +21,7 @@ export const spots = [
     [600, 28, "Drapeau"],
   ],
   [
-    [336, 306, "Le sergent"],
+    [377, 315, "Le sergent"],
     [496, 358, "Caisse du fournisseur"],
     [232, 223, "Graphique des écarts"],
     [674, 297, "Compteur de mesures"],

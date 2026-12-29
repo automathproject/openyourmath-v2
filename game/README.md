@@ -188,7 +188,7 @@ Commencer par décrire les actions disponibles. Un bouton « Examiner la balance
 |---|---|
 | Déclarer le lieu, son illustration, les entrées interactives, son ambiance et le chargement du décor | [Registre des lieux](enquete-statistique/public/game/places.js) |
 | Décrire les témoins, les objets, les répliques et les aides | [Indices](enquete-statistique/public/clues.js) et [pistes](enquete-statistique/public/hints.js) |
-| Préparer le décor, le cadrage et les objets propres au jeu | [Cour](enquete-statistique/public/game/scenes/yard.js), [personnages](enquete-statistique/public/game/objects/characters.js) et [véhicules](enquete-statistique/public/game/objects/trucks.js) |
+| Préparer le décor, le cadrage et les objets propres au jeu | [Base](enquete-statistique/public/game/scenes/base.js), [personnages](enquete-statistique/public/game/objects/characters.js) et [matériel](enquete-statistique/public/game/objects/equipment.js) |
 | Fournir les formes, les matériaux, la caméra et la boucle de rendu | [Primitives](commun/public/engine/graphics/primitives.js), [caméra](commun/public/engine/rendering/camera.js) et [rendu 3D](commun/public/engine/rendering/renderer3d.js) |
 | Identifier une cible à la souris ou au toucher et offrir les mêmes choix au clavier | [Sélection 3D](commun/public/engine/interactions/picking.js) et [liste 2D](commun/public/engine/rendering/renderer2d.js) |
 | Interpréter la sélection et retrouver les découvertes lors d’une nouvelle visite | [Inspection](commun/public/engine/interactions/inspection.js), [carnet](commun/public/components/notebook.js) et [vue d’exploration](enquete-statistique/public/views/exploration.js) |

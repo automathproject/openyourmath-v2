@@ -105,7 +105,7 @@ export const sites = {
     camera: { position: [0.8, 3, 11.6], lookAt: [0.8, 2.5, -2.6] },
   },
   2: {
-    sergeant: [-32.7, -30.8, 0.3],
+    sergeant: [-32.05, -30.8, 0.2],
     display: [-27.3, -30.2],
     chart: [-34.4, -32.55, 3],
     gauge: [-36.55, -32.55, 3],
@@ -113,7 +113,7 @@ export const sites = {
     camera: { position: [-30.4, 3.1, -20.6], lookAt: [-30.4, 1.9, -33] },
   },
   3: {
-    sergeant: [30.6, -30.3, 0.35],
+    sergeant: [30.9, -30.3, 0.25],
     console: [34.6, -31.1, -0.35],
     generator: [35.6, -32.6],
     light: [32.6, hill.height + 2.2, -30.4],
@@ -144,6 +144,7 @@ export const solids = [
   ...siteSolids(),
   box(-9, 6, 1.4, 1), // monument
   box(42, -12, 3.6, 3.6), // château d'eau
+  box(34.5, -35, 2, 2), // casemate de la parabole
   box(-15, -30, 5.2, 2.1), // camionnette Dumont
   // Abri de tir : poteaux et tables, merlons de part et d'autre de l'allée.
   ...[range.x0 + 0.2, -30, range.x1 - 0.2].flatMap((x) => [

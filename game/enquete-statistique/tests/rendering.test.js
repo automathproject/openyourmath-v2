@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Scene } from "../../commun/public/three.module.min.js";
 import { resources } from "../../commun/public/engine/rendering/resources.js";
+import { mergeStatic } from "../../commun/public/engine/graphics/merge.js";
+import { surfaces } from "../public/game/objects/surfaces.js";
 import { primitives } from "../../commun/public/engine/graphics/primitives.js";
 import { createSceneManager } from "../../commun/public/engine/scenes/manager.js";
 import { places } from "../public/game/places.js";
@@ -116,4 +118,22 @@ test("Les primitives mutualisent leurs ressources pendant la scène et les libè
   assets.dispose();
   assets.dispose();
   assert.equal(disposed, 2);
+});
+
+test("La fusion réunit les teintes d’une même matière sans perdre leurs couleurs", () => {
+  const assets = resources();
+  const { paint } = surfaces(assets);
+  const scene = new Scene();
+  const { box } = primitives({ scene, assets, clock: [], material: (c) => paint(c, "grain") });
+  box(0, 0, 0, 1, 1, 1, 0xff0000);
+  box(2, 0, 0, 1, 1, 1, 0x0000ff);
+  box(4, 0, 0, 1, 1, 1, paint(0x00ff00, "brique"));
+  mergeStatic(scene, assets);
+  // Un maillage pour les deux boîtes grainées, un pour la brique.
+  assert.equal(scene.children.length, 2);
+  const { color, position } = scene.children[0].geometry.attributes;
+  assert.equal(position.count, 72);
+  assert.deepEqual([color.getX(0), color.getZ(0)], [1, 0]);
+  assert.deepEqual([color.getX(71), color.getZ(71)], [0, 1]);
+  assets.dispose();
 });

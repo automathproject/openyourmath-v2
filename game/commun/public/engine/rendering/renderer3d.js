@@ -35,8 +35,18 @@ export function render3d(host, pose, build, interactions) {
       // Finesse de l'image, à changer depuis clock : l'image est redessinée ensuite.
       sharpness: (ratio) =>
         renderer.setPixelRatio(Math.min(1.5, devicePixelRatio, ratio)),
+      // Ombres d'un décor fixe : calculées une seule fois, à la première image.
+      stillShadows() {
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = T.PCFShadowMap;
+        renderer.shadowMap.autoUpdate = false;
+        renderer.shadowMap.needsUpdate = true;
+      },
     });
     if (release) cleanup.push(release);
+    // Lance d'avance la compilation de toutes les matières : le pilote les traite
+    // en parallèle, au lieu d'une par une pendant la première image.
+    renderer.compile(scene, new T.PerspectiveCamera());
     const motion = createCamera(host, renderer, pose, reduce, (camera) =>
       renderer.render(scene, camera),
     );
@@ -73,7 +83,7 @@ export function render3d(host, pose, build, interactions) {
         renderer.render(scene, motion.camera);
         interactions?.project?.(motion.camera);
         host.dataset.triangles = String(renderer.info.render.triangles);
-      }, reduce, pose.interval),
+      }, reduce, pose.interval, pose.covered),
     );
     return dispose;
   } catch (error) {
