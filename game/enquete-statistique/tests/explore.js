@@ -39,8 +39,12 @@ try {
   await request({ code, token, action: "start" });
   for (const i of [2, 3]) await request({ code, token, action: "toggle", i });
   await page.goto(url);
-  const summary = page.locator(".prerequis summary");
-  const skills = page.locator(".competences");
+  // Le catalogue présente plusieurs jeux : la carte de l'enquête.
+  const sheet = page
+    .locator("article.jeu")
+    .filter({ has: page.locator('a[href="/enquete-statistique/"]') });
+  const summary = sheet.locator(".prerequis summary");
+  const skills = sheet.locator(".competences");
   assert(await summary.isVisible());
   assert(await skills.isHidden());
   await summary.press("Enter");
@@ -56,11 +60,11 @@ try {
   assert.equal(new URL(page.url()).pathname, "/");
   await summary.press("Space");
   assert(await skills.isHidden());
-  await page.locator(".fiche").click();
+  await sheet.locator(".fiche").click();
   // La sortie de l'en-tête ramène au catalogue de la plateforme.
   await page.locator("header a.exit").click();
   assert.equal(new URL(page.url()).pathname, "/");
-  await page.locator(".jouer").click();
+  await sheet.locator(".jouer").click();
   await click("join");
   await page.fill("form[data-form=join] [name=code]", code);
   await page.fill("form[data-form=join] [name=name]", "Élève");
@@ -275,7 +279,7 @@ try {
   // qui passe par la fenêtre « Quitter la partie ».
   await page.locator("header a.exit").click();
   await click("leaveNow");
-  await page.locator(".fiche").click();
+  await sheet.locator(".fiche").click();
   if (!await page.locator(".guided").count()) await page.click(".switchView");
   await page.click('[data-post="1"]');
   await click("case:1");

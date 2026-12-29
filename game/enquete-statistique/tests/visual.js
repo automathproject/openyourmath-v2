@@ -117,7 +117,12 @@ try {
       names,
       targets.map((p) => p[2]),
     );
-    if (i) await capture("documents-" + i, "#documents");
+    if (i) {
+      // Les relevés et la fiche sont dans l’onglet Fiche (décision D18).
+      await click("view:analyse");
+      await capture("documents-" + i, "#documents");
+      await click("view:terrain");
+    }
     await click("flat:" + i);
     await wait(".stage .vista.flat");
     await capture("liste-" + i, ".stage .vista");
@@ -144,11 +149,13 @@ try {
     await wait(".stage .vista[data-triangles] canvas");
     if (i === 2)
       for (const n of [30, 40]) {
+        await click("view:analyse");
         await click("buy");
         await page
           .locator(".sample")
           .getByText(n + " mesures sur 40")
           .waitFor();
+        await click("view:terrain");
         // Le décor est remonté pour afficher les nouvelles mesures.
         await wait(".stage .vista[data-triangles] canvas");
         await capture("mesures-" + n, ".stage .vista");
@@ -170,7 +177,9 @@ try {
   });
   await page.locator('[data-post="1"]').evaluate((el) => el.click());
   await click("case:1");
+  await click("view:analyse");
   await wait('[data-act="exam:1"]');
+  await capture("rapport-1", "#verdict");
   await click("exam:1");
   await wait(".exam-office[data-triangles] canvas");
   await capture("portrait", ".exam-office");

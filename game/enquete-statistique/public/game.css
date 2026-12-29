@@ -1761,6 +1761,8 @@ body.immersive {overflow:hidden}
 /* La barre du dossier tient sur une ligne : l’objectif se tronque, et sous
    1500 px le nom du joueur s’efface (grade, points et « Ma partie » restent). */
 @media (min-width:901px) {.screen-bar .mission {max-width:min(22em,30vw)}}
+/* L'objectif prend la place libre : un texte plus long ne replie pas la barre, ce qui décalerait le décor. */
+@media (min-width:1367px) {.screen-bar .mission {flex:1 1 0;min-width:12em;justify-content:flex-start}}
 @media (max-width:900px) {.screen-bar .mission {flex:1 1 100%;max-width:100%;justify-content:flex-start;order:1}.screen-bar .view-tabs,.screen-bar .game-tools,.screen-bar .me {order:2}}
 @media (max-width:1500px) and (min-width:901px) {.fit-screen:not(.base-screen) .me .who {display:none}}
 @media (max-width:1366px) and (min-width:901px) {.fit-screen .screen-bar {column-gap:10px}.screen-bar .mission {max-width:15em}}
