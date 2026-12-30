@@ -1,28 +1,24 @@
 {
   "uuid": "Jqvg",
   "source_path": "exo7/lille-2/Jqvg.tex",
-  "summary": "L'exercice demande de déterminer les propriétés d'une application linéaire définie sur l'ensemble des matrices carrées d'ordre 2 à coefficients réels, qui associe à une matrice sa transposée. Il s'agit de vérifier si l'application est linéaire et de calculer les dimensions de son noyau et de son image.",
+  "summary": "L'exercice demande de déterminer si l'application de transposition sur l'ensemble des matrices carrées d'ordre 2 est linéaire et d'en déterminer la dimension du noyau et de l'image.",
   "concepts": [
     "application linéaire",
-    "noyau d'une application linéaire",
-    "image d'une application linéaire",
+    "noyau",
+    "image",
     "dimension d'un espace vectoriel",
-    "transposée d'une matrice",
-    "matrice carrée"
+    "matrice transposée"
   ],
   "methods": [
     "vérification de la linéarité",
-    "calcul du noyau",
-    "calcul de l'image",
-    "détermination de la dimension"
+    "calcul de la dimension du noyau",
+    "calcul de la dimension de l'image"
   ],
   "objects": [
-    "matrice carrée 2x2",
-    "application linéaire",
-    "noyau",
-    "image"
+    "matrice carrée d'ordre 2",
+    "espace vectoriel des matrices"
   ],
-  "content_hash": "eaeb4e2e0959989598e1ffbccbc880d4cae1d7ce531776601c9e28994871c1c8",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-11-12T18:51:59.942Z"
+  "content_hash": "cd5e1aa57478ad4acfdc71a28139aa26d45af435933ae461e0c48213170b3394",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T18:29:12.345Z"
 }

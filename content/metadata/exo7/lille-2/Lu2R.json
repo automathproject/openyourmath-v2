@@ -1,27 +1,25 @@
 {
   "uuid": "Lu2R",
   "source_path": "exo7/lille-2/Lu2R.tex",
-  "summary": "L'exercice demande de vérifier la validité de quatre assertions concernant des opérations sur des matrices (somme, produit, transposée) avec des matrices données de tailles variées.",
+  "summary": "L'exercice demande de vérifier la véracité de plusieurs assertions portant sur des opérations élémentaires entre matrices. Il s'agit de calculer des sommes, des produits et des transposées de matrices de dimensions variées.",
   "concepts": [
+    "matrice",
     "transposée d'une matrice",
     "somme de matrices",
-    "produit de matrices",
-    "matrice ligne",
-    "matrice colonne",
-    "matrice carrée"
+    "produit matriciel",
+    "dimension d'une matrice"
   ],
   "methods": [
-    "calcul de transposée",
-    "addition matricielle",
-    "multiplication matricielle"
+    "calcul matriciel",
+    "vérification d'égalité de matrices"
   ],
   "objects": [
-    "matrice 1x3",
-    "matrice 3x1",
-    "matrice 2x3",
-    "matrice 3x3"
+    "matrice ligne",
+    "matrice colonne",
+    "matrice rectangulaire",
+    "matrice carrée"
   ],
-  "content_hash": "23bd8b6f3f14a5121a27d8c915b0a61ea7407f6bbb204aa182cc9c2fe77e66f4",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-11-12T18:52:15.792Z"
+  "content_hash": "8290cbc4d6649c1558db044a89bbc38c2ff3d63fa3eb0a0c5fecd1493f6b6f53",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T18:29:17.721Z"
 }
