@@ -1,29 +1,30 @@
 {
   "uuid": "F8dJ",
   "source_path": "exo7/2-L1/F8dJ.tex",
-  "summary": "Étudier la convergence et le comportement asymptotique de deux suites définies par des relations de récurrence non linéaires, avec des conditions initiales données.",
+  "summary": "Étude de la convergence et du comportement asymptotique de suites numériques définies par des relations de récurrence, incluant un cas général avec coefficient variable et un cas spécifique non linéaire. L'exercice demande de déterminer la limite de ces suites en utilisant des encadrements et des comparaisons avec des suites de référence.",
   "concepts": [
-    "suite récurrente",
     "convergence de suite",
-    "limite de suite",
-    "relation de récurrence non linéaire",
-    "stabilité",
-    "point fixe"
+    "relation de récurrence",
+    "encadrement de suite",
+    "suite arithmético-géométrique",
+    "théorème des gendarmes",
+    "limite d'une suite"
   ],
   "methods": [
-    "analyse de la relation de récurrence",
-    "recherche de point fixe",
-    "étude de la convergence",
-    "comparaison de suites"
+    "récurrence",
+    "encadrement",
+    "comparaison de suites",
+    "résolution d'équation fixe"
   ],
   "objects": [
-    "suite (u_n)",
+    "suite numérique",
     "relation de récurrence",
-    "condition initiale"
+    "somme partielle",
+    "valeur absolue"
   ],
-  "content_hash": "625fa282c1f91e90ecba0ea884c33ce357b287103ba70260a8b111d7c7945aae",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:08:46.322Z",
+  "content_hash": "ac0741006d70ff331cbeb4e1407fcbc4d30e607f533c0f7ef864870ea168f201",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:59:05.811Z",
   "previous_content_hash": "bfcf1ea57012d1763e098befde66bf318ba790803df39fb02a36847b8c6a426b",
   "revalidated_at": "2026-09-01T13:56:28.721Z"
 }

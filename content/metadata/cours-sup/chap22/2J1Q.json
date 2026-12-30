@@ -1,0 +1,27 @@
+{
+  "uuid": "2J1Q",
+  "source_path": "cours-sup/chap22/2J1Q.tex",
+  "summary": "Déterminer les coefficients de la partie principale d'une fraction rationnelle au voisinage d'un pôle multiple. L'exercice demande d'exprimer ces coefficients à l'aide des dérivées successives d'une fonction auxiliaire obtenue par multiplication par la puissance du pôle, puis de généraliser le résultat à un pôle d'ordre quelconque.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "pôle multiple",
+    "dérivées successives",
+    "développement en série de Taylor"
+  ],
+  "methods": [
+    "multiplication par la puissance du pôle",
+    "évaluation en le point du pôle",
+    "calcul de dérivées successives",
+    "généralisation par récurrence"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "coefficient de la partie principale",
+    "fonction auxiliaire"
+  ],
+  "content_hash": "f0ab4f947b0b00317b5d33d3c0cbd02ba9989f79772d3bbd489e5761b9046a7c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:56:14.453Z"
+}

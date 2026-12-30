@@ -1,0 +1,25 @@
+{
+  "uuid": "EE1P",
+  "source_path": "cours-sup/chap21/EE1P.tex",
+  "summary": "L'exercice demande de démontrer qu'un nombre réel est une racine double d'un polynôme de degré quatre, de le factoriser dans l'anneau des polynômes à coefficients réels, puis d'en déterminer l'ensemble des racines dans le corps des nombres complexes.",
+  "concepts": [
+    "multiplicité d'une racine",
+    "factorisation de polynôme",
+    "racines complexes",
+    "racines de l'unité",
+    "polynôme à coefficients réels"
+  ],
+  "methods": [
+    "critère de multiplicité par dérivées successives",
+    "identification des coefficients",
+    "résolution d'équation du second degré"
+  ],
+  "objects": [
+    "polynôme de degré quatre",
+    "polynôme du second degré",
+    "racines complexes conjuguées"
+  ],
+  "content_hash": "3a966f8547b9bf43cfe3be697f3221fcd26f958186bd84d266d2f46a9fb2d999",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:00:59.933Z"
+}

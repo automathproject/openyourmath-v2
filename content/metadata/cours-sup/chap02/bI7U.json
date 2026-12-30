@@ -1,0 +1,26 @@
+{
+  "uuid": "bI7U",
+  "source_path": "cours-sup/chap02/bI7U.tex",
+  "summary": "Démontrer l'égalité des déterminants formés par les vecteurs issus des sommets d'un triangle. L'exercice propose deux approches : une interprétation géométrique via l'aire du triangle et une démonstration algébrique par manipulation vectorielle.",
+  "concepts": [
+    "déterminant de deux vecteurs",
+    "bilinéarité",
+    "antisymétrie",
+    "relation de Chasles",
+    "aire d'un triangle",
+    "orientation du plan"
+  ],
+  "methods": [
+    "développement par bilinéarité",
+    "simplification par antisymétrie",
+    "interprétation géométrique de l'aire"
+  ],
+  "objects": [
+    "déterminant de deux vecteurs",
+    "vecteurs du plan",
+    "triangle"
+  ],
+  "content_hash": "46912b0413c036c412e44a350a2c994bc6f06ff3573f52dfc916d5e6b1af8dd6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:11:16.331Z"
+}

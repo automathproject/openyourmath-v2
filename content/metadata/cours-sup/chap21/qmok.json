@@ -1,0 +1,25 @@
+{
+  "uuid": "qmok",
+  "source_path": "cours-sup/chap21/qmok.tex",
+  "summary": "Déterminer le reste de la division euclidienne d'un polynôme de la forme X^n par un polynôme du troisième degré (X-1)^3. L'exercice s'inscrit dans le cadre de l'algèbre polynomiale et de la manipulation des fractions rationnelles.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "formule de Taylor",
+    "unicité du reste",
+    "développement limité",
+    "polynôme"
+  ],
+  "methods": [
+    "développement de Taylor au voisinage d'un point",
+    "identification des coefficients",
+    "changement de variable"
+  ],
+  "objects": [
+    "polynôme X^n",
+    "polynôme (X-1)^3",
+    "reste de division"
+  ],
+  "content_hash": "29c3678b88661670b4b8baf31bedc6d0b20ed33e8953211f019c34307d78269e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:17:54.083Z"
+}

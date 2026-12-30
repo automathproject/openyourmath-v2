@@ -1,0 +1,29 @@
+{
+  "uuid": "1MiL",
+  "source_path": "cours-sup/chap28/1MiL.tex",
+  "summary": "Identifier la nature d'une application affine de l'espace définie par un système d'équations linéaires. L'exercice consiste à déterminer si cette application est une rotation, puis à en extraire l'axe, l'orientation et l'angle de rotation.",
+  "concepts": [
+    "application affine",
+    "rotation vectorielle",
+    "matrice orthogonale",
+    "déterminant",
+    "trace d'une matrice",
+    "point fixe",
+    "produit scalaire"
+  ],
+  "methods": [
+    "décomposition en partie linéaire et translation",
+    "résolution de système d'équations linéaires",
+    "calcul de la trace et du déterminant",
+    "détermination de l'angle par le produit vectoriel"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "vecteur colonne",
+    "droite affine",
+    "angle de rotation"
+  ],
+  "content_hash": "7ae94fbd1066f0cc08b5746dcf7d34fd85159a4e539e134f3812c2e2250162ca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:54:44.530Z"
+}

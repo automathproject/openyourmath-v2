@@ -1,27 +1,28 @@
 {
   "uuid": "aJER",
   "source_path": "exo7/2-L1/aJER.tex",
-  "summary": "On étudie une suite récurrente linéaire d'ordre 2 définie par u_{n+1} = u_n + u_{n-1} avec u_0 et u_1 strictement positifs. On demande de montrer l'existence de la limite de u_{n+1}/u_n et de la déterminer, puis d'étudier les suites adjacentes a_{2n} et a_{2n+1}.",
+  "summary": "Étude de la convergence du rapport des termes consécutifs d'une suite récurrente linéaire du second ordre à coefficients constants. L'exercice demande de déterminer la limite de ce rapport, d'analyser la structure des sous-suites d'indices pairs et impairs, et d'en déduire une approximation rationnelle du nombre d'or.",
   "concepts": [
     "suite récurrente linéaire",
     "équation caractéristique",
-    "solution générale d'une suite récurrente",
-    "limite de suite",
+    "convergence de suite",
     "suites adjacentes",
+    "point fixe",
     "nombre d'or"
   ],
   "methods": [
-    "résolution d'équation caractéristique",
-    "détermination des coefficients par conditions initiales",
-    "étude de la limite d'un rapport de suites",
-    "démonstration de l'adjacence de suites"
+    "résolution par équation caractéristique",
+    "analyse de la monotonie par récurrence",
+    "étude de la fonction itérée",
+    "encadrement par des termes consécutifs"
   ],
   "objects": [
-    "suite récurrente d'ordre 2",
-    "rapport de suites",
-    "suites adjacentes"
+    "suite définie par récurrence",
+    "rapport de termes consécutifs",
+    "sous-suites d'indices pairs et impairs",
+    "nombre irrationnel"
   ],
-  "content_hash": "258b0699998b41b305a8a77814555d5681b88785f49eb304c0ebfc6efeda2c04",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:23:52.204Z"
+  "content_hash": "52659911ffc4d486f3169008919f8082c539ccb2a2cbab9c41bd996dd3642d4a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:17:47.930Z"
 }

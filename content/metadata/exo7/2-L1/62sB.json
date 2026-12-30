@@ -1,26 +1,29 @@
 {
   "uuid": "62sB",
   "source_path": "exo7/2-L1/62sB.tex",
-  "summary": "On considère une suite de réels strictement positifs convergeant vers 0. On demande de montrer l'existence d'une bijection permettant de réordonner cette suite pour qu'elle converge vers 0 de manière strictement décroissante.",
+  "summary": "Démontrer l'existence d'une permutation des indices d'une suite de réels positifs convergeant vers zéro, telle que la suite réordonnée converge vers zéro de manière strictement décroissante. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de la théorie des ensembles dénombrables.",
   "concepts": [
     "convergence de suite",
     "bijection",
-    "réordonnancement de suite",
-    "suite strictement décroissante",
-    "propriété de limite"
+    "ensemble fini",
+    "monotonie",
+    "principe du plus petit terme"
   ],
   "methods": [
-    "construction explicite de bijection",
-    "utilisation de la convergence de la suite originale"
+    "construction par récurrence",
+    "preuve par l'absurde",
+    "argument de finitude",
+    "choix du maximum sur un ensemble fini"
   ],
   "objects": [
-    "suite de réels strictement positifs",
-    "bijection de ℕ vers ℕ",
+    "suite de réels positifs",
+    "permutation des entiers naturels",
+    "ensemble des indices",
     "suite réordonnée"
   ],
-  "content_hash": "bc469f75c37180976829d0f51d46bf557247f5ffe0cb9af423f4e704aa7f3e1f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:04:12.485Z",
+  "content_hash": "98c6eb63c2e43449c27276f32e81cba23b00a204b305cc01ab21ee614ea79f6c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:52:44.693Z",
   "previous_content_hash": "7e2951d2fd48b876fdf1f4cf5cad557e6fc6647f103c575cb916085beee52021",
   "revalidated_at": "2026-09-01T13:56:28.111Z"
 }

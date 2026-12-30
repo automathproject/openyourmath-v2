@@ -1,34 +1,31 @@
 {
   "uuid": "7A9D",
   "source_path": "amscc/7A9D.tex",
-  "summary": "L'exercice étudie les propriétés de la loi de Gumbel, notamment sa densité et sa fonction de répartition. Il demande de calculer des limites, de vérifier que la densité est bien normalisée, de transformer une variable exponentielle en variable de Gumbel, et d'étudier la convergence de suites de variables aléatoires liées à des maxima.",
+  "summary": "L'exercice étudie la loi de Gumbel en vérifiant que sa fonction de répartition est bien une densité de probabilité, puis en démontrant que la variable transformée d'une loi exponentielle suit cette loi. Il s'agit ensuite d'analyser la convergence en loi du maximum de variables aléatoires exponentielles indépendantes, normalisé par le logarithme de leur nombre, vers la distribution de Gumbel.",
   "concepts": [
     "loi de Gumbel",
     "fonction de répartition",
     "densité de probabilité",
-    "variable aléatoire exponentielle",
     "convergence en loi",
-    "fonction de survie",
-    "limite de suite de fonctions",
-    "indépendance de variables aléatoires"
-  ],
-  "methods": [
-    "calcul de limites",
-    "intégration par parties",
-    "transformation de variable",
-    "calcul de fonction de répartition",
-    "dérivation de fonction de répartition",
+    "loi exponentielle",
+    "maximum de variables aléatoires indépendantes",
     "convergence simple de fonctions"
   ],
-  "objects": [
-    "fonction de répartition G(x)",
-    "densité de probabilité g(x)",
-    "variable aléatoire exponentielle X",
-    "variable aléatoire Z = -ln(X)",
-    "suite de variables aléatoires M_n",
-    "suite de variables aléatoires Z_n"
+  "methods": [
+    "calcul de limites de fonctions",
+    "dérivation de la fonction de répartition",
+    "changement de variable dans une probabilité",
+    "utilisation de la limite de la forme (1 + a/n)^n",
+    "analyse de la convergence des fonctions de répartition"
   ],
-  "content_hash": "f9387c80e98187dfb93d4dfdef197b25c571103d0d9ead63a6467492983d4b4a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T08:39:32.568Z"
+  "objects": [
+    "fonction de répartition",
+    "densité de probabilité",
+    "maximum de variables aléatoires",
+    "suite de variables aléatoires",
+    "loi exponentielle"
+  ],
+  "content_hash": "d94842ac3965180ca530777823edc210fb24dbd1ca08d9cdb3ffdfa2de70ef55",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:21:26.207Z"
 }

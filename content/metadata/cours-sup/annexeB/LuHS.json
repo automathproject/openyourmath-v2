@@ -1,0 +1,26 @@
+{
+  "uuid": "LuHS",
+  "source_path": "cours-sup/annexeB/LuHS.tex",
+  "summary": "L'exercice demande de vérifier la simplicité des racines d'un polynôme cubique, d'effectuer la division euclidienne de X^5 par ce polynôme, puis de calculer la somme des puissances cinquièmes de ses racines sans les déterminer explicitement.",
+  "concepts": [
+    "racines simples",
+    "relations de Newton",
+    "fonctions symétriques élémentaires",
+    "division euclidienne",
+    "polynôme à coefficients complexes"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "division euclidienne de polynômes",
+    "réduction modulo un polynôme",
+    "expression en fonctions symétriques"
+  ],
+  "objects": [
+    "polynôme cubique",
+    "somme de puissances de racines",
+    "reste de division euclidienne"
+  ],
+  "content_hash": "4ab3afccb3cc2d8710455cdf2b5a631724cbec4e17d67c086021fa632def944c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:04:07.233Z"
+}

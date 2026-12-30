@@ -1,0 +1,25 @@
+{
+  "uuid": "Xj45",
+  "source_path": "cours-sup/chap22/Xj45.tex",
+  "summary": "Décomposer en éléments simples dans le corps des fractions rationnelles réelles la fraction rationnelle dont le dénominateur est un polynôme de la forme X à la puissance 2n plus 1. L'exercice implique de traiter les racines complexes du dénominateur et de les regrouper par conjuguées pour obtenir une expression à coefficients réels.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fractions rationnelles",
+    "racines complexes",
+    "conjugaison complexe",
+    "polynôme à coefficients réels"
+  ],
+  "methods": [
+    "résolution d'équation polynomiale dans le corps complexe",
+    "calcul des résidus par dérivation du dénominateur",
+    "regroupement de pôles conjugués"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme de degré pair",
+    "racines complexes"
+  ],
+  "content_hash": "07f1e43e61903903a497c502edc86b5d82268802739f0059ef3e8ce61ddce41f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:10:58.272Z"
+}

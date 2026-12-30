@@ -1,0 +1,28 @@
+{
+  "uuid": "ecF3",
+  "source_path": "cours-sup/chap25/ecF3.tex",
+  "summary": "L'exercice porte sur le calcul des puissances et l'inverse d'une matrice carrée réelle dont les éléments hors diagonale sont égaux à 1 et la diagonale nulle. Il s'agit de déterminer la forme générale de ces puissances, de prouver l'inversibilité de la matrice par le calcul de son rang, puis d'exprimer son inverse sous une forme linéaire combinant l'identité et la matrice de tous les uns.",
+  "concepts": [
+    "puissance d'une matrice",
+    "formule du binôme",
+    "rang d'une matrice",
+    "matrice inversible",
+    "matrice identité",
+    "combinaison linéaire de matrices"
+  ],
+  "methods": [
+    "récurrence",
+    "développement par la formule du binôme",
+    "opérations élémentaires sur les colonnes",
+    "détermination de l'inverse par ansatz"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice de tous les uns",
+    "matrice identité",
+    "matrice triangulaire supérieure"
+  ],
+  "content_hash": "b8fd9ef7cd69290d4575a12b6c8b1b202c1fc1fc570bb724036f0271d586f4c2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:37:15.665Z"
+}

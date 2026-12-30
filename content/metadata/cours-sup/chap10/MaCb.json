@@ -1,0 +1,25 @@
+{
+  "uuid": "MaCb",
+  "source_path": "cours-sup/chap10/MaCb.tex",
+  "summary": "Déterminer la convergence d'une suite définie par une relation de récurrence où le terme suivant dépend de la parité de l'indice. L'exercice consiste à prouver que la suite n'est pas convergente en exploitant les relations entre les termes d'indices pairs et impairs.",
+  "concepts": [
+    "convergence d'une suite",
+    "suite récurrente",
+    "bornitude",
+    "sous-suite",
+    "raisonnement par l'absurde"
+  ],
+  "methods": [
+    "preuve par récurrence",
+    "analyse des sous-suites",
+    "équation limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "relation de récurrence",
+    "limite"
+  ],
+  "content_hash": "e31fd24bd9c8b174bcd56d17a035e1cd1592513b47d677f7722e1a8eca89b190",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:06:43.403Z"
+}

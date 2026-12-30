@@ -1,0 +1,27 @@
+{
+  "uuid": "wb9c",
+  "source_path": "cours-sup/chap09/wb9c.tex",
+  "summary": "Déterminer l'existence et les valeurs de la borne supérieure, de la borne inférieure, du maximum et du minimum de l'ensemble des valeurs d'une fraction rationnelle définie sur les réels. L'exercice consiste à analyser le comportement asymptotique et les extrêmes de cette fonction pour caractériser ses bornes.",
+  "concepts": [
+    "borne supérieure",
+    "borne inférieure",
+    "maximum",
+    "minimum",
+    "propriété de l'ensemble des réels",
+    "image d'un ensemble par une fonction"
+  ],
+  "methods": [
+    "décomposition algébrique",
+    "majoration et minoration",
+    "argument par contradiction",
+    "étude du comportement asymptotique"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "ensemble de valeurs",
+    "polynôme du second degré"
+  ],
+  "content_hash": "8d3904bafc3891d968d70c0d40e5e542ac1c54de5da70fbb831ec1a677090103",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:41:47.376Z"
+}

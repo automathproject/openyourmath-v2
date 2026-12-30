@@ -1,0 +1,30 @@
+{
+  "uuid": "oVYt",
+  "source_path": "cours-sup/chap01/oVYt.tex",
+  "summary": "L'exercice demande de construire géométriquement dans le plan complexe les images d'un point d'affixe z sous l'effet de diverses transformations algébriques (conjugaison, multiplication par des scalaires, addition, puissance). Il s'agit de visualiser les correspondances entre les opérations sur les nombres complexes et les transformations géométriques élémentaires telles que la symétrie, la rotation, la translation et la similitude.",
+  "concepts": [
+    "affixe",
+    "conjugaison complexe",
+    "symétrie centrale",
+    "symétrie axiale",
+    "homothétie",
+    "rotation",
+    "translation",
+    "similitude directe"
+  ],
+  "methods": [
+    "interprétation géométrique des opérations complexes",
+    "décomposition de la multiplication par un complexe en homothétie et rotation",
+    "utilisation de la forme exponentielle pour les puissances",
+    "construction de points par transformations géométriques"
+  ],
+  "objects": [
+    "nombre complexe",
+    "point du plan complexe",
+    "cercle unité",
+    "vecteur d'affixe"
+  ],
+  "content_hash": "7b6957f3bb19870346c7fd2e2fd7bf08a31188837cc84aa351e2ebbf3f7c37fe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:52:54.146Z"
+}

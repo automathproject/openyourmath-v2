@@ -1,0 +1,24 @@
+{
+  "uuid": "wpUj",
+  "source_path": "cours-sup/chap03/wpUj.tex",
+  "summary": "Déterminer l'ensemble des points de l'espace dont la distance à deux plans donnés est égale. L'exercice consiste à identifier le lieu géométrique formé par ces points, qui correspond à la réunion de deux plans bissecteurs.",
+  "concepts": [
+    "distance d'un point à un plan",
+    "plans bissecteurs",
+    "lieu géométrique",
+    "équation cartésienne d'un plan"
+  ],
+  "methods": [
+    "résolution d'équations impliquant des valeurs absolues",
+    "linéarisation de l'équation de distance",
+    "décomposition en cas selon le signe des expressions"
+  ],
+  "objects": [
+    "plans de l'espace",
+    "points de l'espace",
+    "équations linéaires"
+  ],
+  "content_hash": "d6827f9aa41dc737484c638db21f364ee680df009a7e02f869409665684b5585",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:08:05.846Z"
+}

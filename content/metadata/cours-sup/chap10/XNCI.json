@@ -1,0 +1,23 @@
+{
+  "uuid": "XNCI",
+  "source_path": "cours-sup/chap10/XNCI.tex",
+  "summary": "Étude de la convergence d'une suite définie par une somme de termes dépendant de l'indice de sommation et du paramètre n. L'exercice demande de déterminer le comportement asymptotique de cette suite, qui diverge vers l'infini.",
+  "concepts": [
+    "convergence des suites",
+    "divergence vers l'infini",
+    "comparaison de suites",
+    "minoration de somme"
+  ],
+  "methods": [
+    "minoration terme à terme",
+    "comparaison avec une suite divergente"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "fraction rationnelle"
+  ],
+  "content_hash": "48c7f4120e637936b3251527e4826b80ebc354cee6679a1bd75d237918e05483",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:14:50.604Z"
+}

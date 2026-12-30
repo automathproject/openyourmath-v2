@@ -1,0 +1,25 @@
+{
+  "uuid": "Igb5",
+  "source_path": "cours-sup/chap21/Igb5.tex",
+  "summary": "Déterminer une condition nécessaire et suffisante pour que la différence de deux monômes divise une autre différence de monômes dans l'anneau des polynômes à coefficients complexes. L'exercice s'appuie sur la factorisation des polynômes et les propriétés des racines de l'unité.",
+  "concepts": [
+    "divisibilité de polynômes",
+    "racines de l'unité",
+    "théorème de Gauss",
+    "polynôme irréductible",
+    "racine simple"
+  ],
+  "methods": [
+    "factorisation par extraction d'un facteur commun",
+    "analyse des racines complexes",
+    "décomposition en facteurs premiers"
+  ],
+  "objects": [
+    "différence de monômes",
+    "polynôme à coefficients complexes",
+    "entiers naturels"
+  ],
+  "content_hash": "81977f8a74e7cba25a3c0531fb89817df52f32e156d832278a51c8de1c7f2bce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:02:58.196Z"
+}

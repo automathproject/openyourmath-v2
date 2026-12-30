@@ -1,25 +1,26 @@
 {
   "uuid": "P5Mh",
   "source_path": "exo7/2-L1/P5Mh.tex",
-  "summary": "Montrer une inégalité entre une combinaison linéaire de x² et y² et leur produit, pour des réels x, y et un réel strictement positif λ.",
+  "summary": "Démontrer une inégalité algébrique reliant le produit de deux réels à une combinaison linéaire de leurs carrés pondérée par un paramètre strictement positif. L'exercice vise à établir une borne supérieure pour le terme croisé 2xy.",
   "concepts": [
-    "inégalité",
-    "réels",
-    "combinaison linéaire",
-    "produit de réels",
-    "majoration"
+    "inégalité algébrique",
+    "carré parfait",
+    "positivité d'un carré",
+    "paramètre strictement positif"
   ],
   "methods": [
-    "manipulation algébrique",
-    "complétion du carré"
+    "complétion du carré",
+    "factorisation par différence de carrés",
+    "analyse du signe d'une expression"
   ],
   "objects": [
-    "réels x, y, λ",
-    "expression quadratique"
+    "réels",
+    "paramètre scalaire",
+    "expression polynomiale de degré 2"
   ],
-  "content_hash": "6e5ae12d209a43f26fc62b39b9d4339be98af4ad54c10cc223a5e76a947828b3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:51:29.016Z",
+  "content_hash": "62512156db4006597674a38ac79c27b5cfead9fb4142c9f8e190e476879786ac",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:33:28.367Z",
   "previous_content_hash": "af701fde799d9594a303b06a3632ed68bb80468f17808f8e15a54c8ea042d963",
   "revalidated_at": "2026-09-01T13:56:29.508Z"
 }

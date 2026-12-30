@@ -1,0 +1,28 @@
+{
+  "uuid": "1WlA",
+  "source_path": "cours-sup/chap10/1WlA.tex",
+  "summary": "L'exercice demande de démontrer que deux suites définies par des sommes de termes de la forme 1/k sont adjacentes et convergentes vers ln 2. Il s'agit d'établir des inégalités encadrant ces sommes par des logarithmes pour identifier leur limite commune.",
+  "concepts": [
+    "suites adjacentes",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "inégalités logarithmiques",
+    "somme télescopique",
+    "propriété des limites"
+  ],
+  "methods": [
+    "analyse de la monotonie par différence de deux termes consécutifs",
+    "encadrement par des inégalités logarithmiques",
+    "addition de logarithmes pour obtenir un produit",
+    "passage à la limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "logarithme népérien",
+    "limite"
+  ],
+  "content_hash": "54e1ca2c8723b014e90d97317925a47f284157724babb443fc9865ceacb62c30",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:51:30.440Z"
+}

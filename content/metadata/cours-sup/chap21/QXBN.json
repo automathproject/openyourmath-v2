@@ -1,0 +1,25 @@
+{
+  "uuid": "QXBN",
+  "source_path": "cours-sup/chap21/QXBN.tex",
+  "summary": "L'exercice demande de démontrer que deux polynômes à coefficients entiers sont premiers entre eux et de déterminer explicitement une relation de Bézout les reliant. Le contexte est l'algèbre linéaire et l'arithmétique des polynômes en L1.",
+  "concepts": [
+    "premier entre eux",
+    "relation de Bézout",
+    "racine complexe",
+    "polynôme irréductible",
+    "division euclidienne"
+  ],
+  "methods": [
+    "algorithme d'Euclide",
+    "analyse des racines communes",
+    "reconstruction de la relation de Bézout"
+  ],
+  "objects": [
+    "polynôme de degré 5",
+    "polynôme de degré 2",
+    "anneau des polynômes"
+  ],
+  "content_hash": "bb8a8d8a72bfa421c7b0ea28b0122fce2ebe5a57d418b202737734874008d10f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:05:43.335Z"
+}

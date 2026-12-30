@@ -1,0 +1,25 @@
+{
+  "uuid": "dbPD",
+  "source_path": "cours-sup/annexeB/dbPD.tex",
+  "summary": "Déterminer l'ensemble des matrices carrées réelles qui commutent avec toutes les matrices symétriques. L'exercice consiste à caractériser ces matrices en utilisant des matrices symétriques spécifiques comme outils de test.",
+  "concepts": [
+    "commutation de matrices",
+    "matrice symétrique",
+    "matrice scalaire",
+    "matrice diagonale",
+    "matrice élémentaire"
+  ],
+  "methods": [
+    "calcul matriciel élémentaire",
+    "utilisation de matrices de test",
+    "comparaison de coefficients"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice symétrique",
+    "matrice scalaire"
+  ],
+  "content_hash": "8b82fad87701be7c46e09b95df49ec10642936aca936cd72e42409381cdb470b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:36:48.951Z"
+}

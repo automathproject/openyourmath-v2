@@ -1,0 +1,26 @@
+{
+  "uuid": "Cgqp",
+  "source_path": "cours-sup/chap21/Cgqp.tex",
+  "summary": "Démontrer que la dérivée d'un polynôme réel scindé possède des racines réelles distinctes, puis en déduire qu'un polynôme de la forme somme d'un carré et d'une constante positive n'admet pas de racines complexes multiples.",
+  "concepts": [
+    "théorème de Rolle",
+    "racine multiple",
+    "polynôme scindé",
+    "dérivation des polynômes",
+    "argument par l'absurde"
+  ],
+  "methods": [
+    "application du théorème de Rolle sur des intervalles",
+    "analyse des conditions d'annulation simultanée d'un polynôme et de sa dérivée",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "polynôme réel",
+    "dérivée d'un polynôme",
+    "polynôme somme de carrés",
+    "racine complexe"
+  ],
+  "content_hash": "7e096cf6281a6576599e6a52042d7b0ee2eaa1b8032916fe8933c67ab8b254fb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:00:38.032Z"
+}

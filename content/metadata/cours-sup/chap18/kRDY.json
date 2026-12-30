@@ -1,0 +1,25 @@
+{
+  "uuid": "kRDY",
+  "source_path": "cours-sup/chap18/kRDY.tex",
+  "summary": "Démontrer une majoration de l'intégrale double d'une fonction de classe C4 sur le carré unitaire, sous la condition que la fonction s'annule sur le bord et que sa dérivée partielle quatrième mixte est bornée. L'exercice s'inscrit dans le cadre de l'analyse fonctionnelle et de l'intégration multiple.",
+  "concepts": [
+    "intégrale multiple",
+    "dérivées partielles",
+    "majoration d'intégrale",
+    "fonction de classe C4",
+    "conditions aux limites"
+  ],
+  "methods": [
+    "intégration par parties itérée",
+    "construction d'une fonction auxiliaire",
+    "estimation par borne supérieure"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivée partielle quatrième",
+    "carré unitaire"
+  ],
+  "content_hash": "e766a3233050d81e238d1e7431796f2577cb0d9262a592aaa9c3420201f067f2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:19:41.517Z"
+}

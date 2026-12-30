@@ -1,25 +1,27 @@
 {
   "uuid": "LsR9",
   "source_path": "exo7/2-L1/LsR9.tex",
-  "summary": "On considère deux suites réelles divergentes vers l'infini avec une relation d'o-petit. On demande de construire une suite intermédiaire qui préserve ces relations d'ordre.",
+  "summary": "Démontrer l'existence d'une suite intermédiaire divergente vers l'infini qui est négligeable devant une suite donnée et dont la suite initiale est négligeable, dans le cadre de la comparaison asymptotique de suites réelles.",
   "concepts": [
-    "suite réelle",
-    "limite infinie",
-    "relation d'o-petit",
-    "construction de suite intermédiaire"
+    "notation de Landau",
+    "asymptotique",
+    "convergence de suite",
+    "divergence vers l'infini",
+    "ordre de grandeur"
   ],
   "methods": [
-    "comparaison asymptotique",
-    "construction explicite de suite"
+    "construction explicite d'une suite",
+    "manipulation algébrique des rapports",
+    "utilisation de la racine carrée géométrique"
   ],
   "objects": [
-    "suite (u_n)",
-    "suite (v_n)",
-    "suite (w_n)"
+    "suite réelle",
+    "rapport de deux suites",
+    "suite intermédiaire"
   ],
-  "content_hash": "3e77c5c21a419fd4b705f1d19cf415a91a542f75ecbb42158e19eef04a63d999",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:14:31.571Z",
+  "content_hash": "07d9b2fe872ffa70450aaaeacbc791951e41f28aa2f15432aa7879613cf72a9e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:06:03.857Z",
   "previous_content_hash": "94284119a11178e6c7881fba51734d3625cd00d018c1cd5ec26fdeebbcb8e24f",
   "revalidated_at": "2026-09-01T13:56:29.235Z"
 }

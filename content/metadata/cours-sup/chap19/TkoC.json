@@ -1,0 +1,26 @@
+{
+  "uuid": "TkoC",
+  "source_path": "cours-sup/chap19/TkoC.tex",
+  "summary": "Démontrer que l'ensemble des puissances entières d'un nombre complexe non nul constitue un sous-groupe du groupe multiplicatif des complexes non nuls. L'exercice met en évidence la structure de groupe monogène engendré par un élément.",
+  "concepts": [
+    "sous-groupe",
+    "groupe monogène",
+    "générateur",
+    "groupe multiplicatif",
+    "élément inverse",
+    "élément neutre"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-groupe",
+    "propriété de fermeture",
+    "calcul de l'inverse"
+  ],
+  "objects": [
+    "ensemble des puissances entières",
+    "groupe multiplicatif des complexes non nuls",
+    "élément du groupe"
+  ],
+  "content_hash": "53a7776dc5027f4d39d75c0b2a36360b3560f127b394fc8d7710d5a52dd3f080",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:39:48.748Z"
+}

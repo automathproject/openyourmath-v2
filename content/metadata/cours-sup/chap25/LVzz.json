@@ -1,0 +1,28 @@
+{
+  "uuid": "LVzz",
+  "source_path": "cours-sup/chap25/LVzz.tex",
+  "summary": "Démontrer qu'une sous-algèbre de l'algèbre des endomorphismes d'un espace vectoriel de dimension finie, qui contient tout endomorphisme dont le carré lui appartient, est nécessairement égale à l'algèbre entière. L'exercice se traduit en termes de matrices carrées pour montrer que la sous-algèbre contient la base canonique.",
+  "concepts": [
+    "sous-algèbre",
+    "algèbre des endomorphismes",
+    "matrices carrées",
+    "base canonique",
+    "matrice élémentaire",
+    "espace vectoriel de dimension finie"
+  ],
+  "methods": [
+    "génération par la base canonique",
+    "calcul de produit de matrices élémentaires",
+    "récurrence sur la dimension",
+    "utilisation des propriétés de sous-algèbre"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice élémentaire",
+    "sous-algèbre",
+    "endomorphisme"
+  ],
+  "content_hash": "c171452b86c6d3f63235ad64b5ca5240e07962043479a4424f1e17b233cbd0ea",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:30:56.145Z"
+}

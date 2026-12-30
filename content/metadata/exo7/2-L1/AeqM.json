@@ -1,27 +1,29 @@
 {
   "uuid": "AeqM",
   "source_path": "exo7/2-L1/AeqM.tex",
-  "summary": "L'exercice demande de prouver la convergence de la somme partielle d'une famille sommable vers la somme totale lorsque les parties indexées forment une suite croissante couvrant l'ensemble d'indices. Il s'agit ensuite d'en déduire une propriété de décomposition de la somme sur une partition dénombrable.",
+  "summary": "Démontrer la convergence des sommes partielles d'une famille sommable indexée par une suite croissante de parties de l'ensemble d'indices vers la somme totale. En déduire la validité de la sommation par paquets (ou regroupement) pour une partition dénombrable de l'ensemble d'indices.",
   "concepts": [
     "famille sommable",
-    "suite croissante de parties",
-    "convergence de suites",
+    "somme d'une famille",
+    "convergence de suite",
     "partition dénombrable",
-    "somme sur un ensemble dénombrable"
+    "sommation par paquets"
   ],
   "methods": [
-    "passage à la limite dans les inégalités",
-    "utilisation de la définition de la sommabilité",
-    "décomposition de la somme sur une partition"
+    "preuve par epsilon",
+    "majoration par la somme des valeurs absolues",
+    "argument de finitude",
+    "décomposition en sommes disjointes"
   ],
   "objects": [
-    "famille d'éléments sommable",
-    "suite de parties de l'ensemble d'indices",
-    "partition dénombrable de l'ensemble d'indices"
+    "famille sommable",
+    "suite croissante de parties",
+    "partition dénombrable",
+    "somme double"
   ],
-  "content_hash": "bd8da867598c93f6e2408a02bdbf59d07ce28d09f149fbedf8ad4c454110963c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:04:44.187Z",
+  "content_hash": "c6e0d01bb6fd88d59da0c93d17404609e5e428caf03833a6f5b1e567347de546",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:42:36.151Z",
   "previous_content_hash": "c1f9ca2611937e8888c0b44ad3f229471d67f93bfdc3c1f73f7c74483fc092b5",
   "revalidated_at": "2026-09-01T13:56:28.393Z"
 }

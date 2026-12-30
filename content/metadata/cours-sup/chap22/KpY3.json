@@ -1,0 +1,28 @@
+{
+  "uuid": "KpY3",
+  "source_path": "cours-sup/chap22/KpY3.tex",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité d'une fraction rationnelle représentant la cotangente d'un multiple de l'angle, puis de calculer un produit trigonométrique et de déterminer la décomposition en éléments simples de cette fraction. Le but final est d'obtenir une formule explicite de la cotangente en termes de tangentes.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "formule de Moivre",
+    "pôles d'une fonction rationnelle",
+    "racines de l'unité",
+    "unicité d'une fraction rationnelle"
+  ],
+  "methods": [
+    "développement par la formule du binôme",
+    "calcul du produit des racines d'un polynôme",
+    "calcul des résidus par développement asymptotique",
+    "changement de variable trigonométrique"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "produit trigonométrique",
+    "polynôme à coefficients réels",
+    "somme de fractions simples"
+  ],
+  "content_hash": "f69bd58c2cb1bb847d628be9f3bfe9d2ab3656bdbececcdc837369815fc040c9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:03:26.940Z"
+}

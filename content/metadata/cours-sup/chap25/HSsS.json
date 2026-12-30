@@ -1,0 +1,26 @@
+{
+  "uuid": "HSsS",
+  "source_path": "cours-sup/chap25/HSsS.tex",
+  "summary": "L'exercice demande de démontrer qu'une matrice triangulaire supérieure est nilpotente d'ordre 3 après soustraction de l'identité, puis d'en déduire l'expression explicite de ses puissances. Le contexte est l'algèbre linéaire élémentaire appliquée aux matrices carrées.",
+  "concepts": [
+    "matrice nilpotente",
+    "formule du binôme de Newton",
+    "commutativité des matrices",
+    "matrice identité",
+    "puissance d'une matrice"
+  ],
+  "methods": [
+    "calcul direct de puissances matricielles",
+    "décomposition additive d'une matrice",
+    "application de la formule du binôme"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "matrice identité",
+    "matrice nilpotente",
+    "somme de matrices"
+  ],
+  "content_hash": "724aa75b791fe7e35af15c317bb4ec5cf45beca1753e10a4b99b21fb01aca5af",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:30:06.358Z"
+}

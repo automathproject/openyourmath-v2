@@ -1,28 +1,28 @@
 {
   "uuid": "Ab62",
   "source_path": "amscc/Ab62.tex",
-  "summary": "L'exercice demande de représenter graphiquement une fonction 2π-périodique définie par morceaux et de vérifier son caractère impair. Ensuite, il s'agit de calculer ses coefficients de Fourier trigonométriques et d'établir sa série de Fourier, en analysant la convergence de cette série vers la fonction.",
+  "summary": "L'exercice demande de déterminer les coefficients de Fourier trigonométriques d'une fonction périodique impaire définie par morceaux et d'analyser la convergence de sa série de Fourier. Il s'agit de vérifier l'impairité de la fonction, de calculer les coefficients en exploitant cette symétrie, et d'appliquer le théorème de Dirichlet pour établir l'égalité entre la série et la fonction aux points de continuité et de discontinuité.",
   "concepts": [
-    "fonction périodique",
-    "fonction impaire",
-    "coefficient de Fourier",
     "série de Fourier",
-    "intégrale de Riemann",
-    "convergence ponctuelle"
+    "fonction impaire",
+    "théorème de Dirichlet",
+    "convergence des séries de Fourier",
+    "fonction périodique",
+    "fonction de classe C1 par morceaux"
   ],
   "methods": [
-    "calcul des coefficients de Fourier",
-    "intégration par parties",
-    "analyse de parité",
-    "représentation graphique"
+    "calcul des coefficients de Fourier par intégration",
+    "exploitation de la parité pour simplifier les coefficients",
+    "vérification de l'impairité",
+    "analyse de la convergence aux points de discontinuité"
   ],
   "objects": [
-    "fonction définie par morceaux",
-    "coefficient an",
-    "coefficient bn",
-    "série trigonométrique"
+    "fonction périodique impaire",
+    "coefficients de Fourier",
+    "série trigonométrique",
+    "fonction définie par morceaux"
   ],
-  "content_hash": "b3c3768853519f834d75c9a948d26d7cb5886d279123258acbbdf3c5e7d115fe",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T14:19:33.925Z"
+  "content_hash": "aea28e1a0903f286c860417882992cb1fa86bbb8330e74b185a468799a86e516",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:40:00.519Z"
 }

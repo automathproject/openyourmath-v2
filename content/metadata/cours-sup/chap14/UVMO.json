@@ -1,0 +1,28 @@
+{
+  "uuid": "UVMO",
+  "source_path": "cours-sup/chap14/UVMO.tex",
+  "summary": "L'exercice demande de déterminer les points stationnaires de plusieurs courbes planes définies par des équations paramétriques et d'analyser leur allure locale au voisinage de ces points. Il s'agit de classifier ces points (rebroussement de première ou seconde espèce, point banal) en étudiant le comportement des coordonnées.",
+  "concepts": [
+    "courbe paramétrée",
+    "point stationnaire",
+    "point de rebroussement",
+    "développement limité",
+    "colinéarité de vecteurs",
+    "géométrie différentielle des courbes"
+  ],
+  "methods": [
+    "calcul des dérivées premières",
+    "développement limité au voisinage du point stationnaire",
+    "analyse de la colinéarité des coefficients des termes dominants",
+    "classification des singularités par ordre de contact"
+  ],
+  "objects": [
+    "fonctions paramétriques x(t) et y(t)",
+    "vecteurs tangents",
+    "développements limités",
+    "courbes planes"
+  ],
+  "content_hash": "4c26856a5939c14604712cfd12df609b119f522742708c0f5f63885e84e9d6f1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:53:47.853Z"
+}

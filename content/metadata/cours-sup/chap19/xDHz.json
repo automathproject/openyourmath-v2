@@ -1,0 +1,25 @@
+{
+  "uuid": "xDHz",
+  "source_path": "cours-sup/chap19/xDHz.tex",
+  "summary": "L'exercice demande de démontrer que l'application puissance n est un endomorphisme du groupe multiplicatif des réels non nuls. Il s'agit ensuite de déterminer explicitement l'image et le noyau de ce morphisme en distinguant les cas selon la parité de l'entier n.",
+  "concepts": [
+    "endomorphisme de groupe",
+    "morphisme de groupes",
+    "noyau d'un morphisme",
+    "image d'un morphisme",
+    "groupe multiplicatif des réels non nuls"
+  ],
+  "methods": [
+    "vérification de la compatibilité avec la loi de composition",
+    "analyse selon la parité de l'entier",
+    "résolution d'équations algébriques"
+  ],
+  "objects": [
+    "application puissance n",
+    "groupe multiplicatif des réels non nuls",
+    "ensemble des réels strictement positifs"
+  ],
+  "content_hash": "af66deab3bc124e9e2522a8e13945ea44a0134aa5dd6b4b07d07180f7611dddf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:48:41.014Z"
+}

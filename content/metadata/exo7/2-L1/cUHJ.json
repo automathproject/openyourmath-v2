@@ -1,27 +1,27 @@
 {
   "uuid": "cUHJ",
   "source_path": "exo7/2-L1/cUHJ.tex",
-  "summary": "On considère une fonction injective de l'ensemble des entiers naturels dans lui-même. On demande de prouver que cette fonction tend vers l'infini quand l'argument tend vers l'infini.",
+  "summary": "Démontrer qu'une fonction injective de l'ensemble des entiers naturels dans lui-même tend vers l'infini. L'exercice s'appuie sur la définition de la convergence vers l'infini et les propriétés des ensembles finis.",
   "concepts": [
-    "fonction injective",
-    "limite de suite",
-    "divergence vers l'infini",
-    "ensemble des entiers naturels",
-    "propriété d'injectivité"
+    "convergence vers l'infini",
+    "injectivité",
+    "ensemble fini",
+    "ensemble infini",
+    "suite numérique"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation de la définition de l'injectivité",
-    "analyse de la croissance des suites"
+    "argument cardinalitaire",
+    "utilisation de la définition de la limite"
   ],
   "objects": [
     "fonction injective",
-    "suite d'entiers naturels",
-    "limite infinie"
+    "suite entière",
+    "ensemble des entiers naturels"
   ],
-  "content_hash": "4c0be905afe45a742fbfc28d669f31e9d2a71592e85996074eb373a6144b81ed",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:25:12.709Z",
+  "content_hash": "6fc44954eb79d8aa3aa4ac1e1676f81cade0ca1615fbd56ab325943e256b4924",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:19:17.151Z",
   "previous_content_hash": "d65aff5f120fdfa3568a802467fad364c27a198919dbc75f620369734069ddc0",
   "revalidated_at": "2026-09-01T13:56:30.621Z"
 }

@@ -1,0 +1,29 @@
+{
+  "uuid": "ZzFI",
+  "source_path": "cours-sup/chap10/ZzFI.tex",
+  "summary": "Étude de la convergence de six suites numériques définies par leur terme général, incluant des expressions avec exponentielles, racines carrées, fonctions trigonométriques et termes alternés. L'exercice demande de déterminer la limite ou la divergence de chaque suite en utilisant des outils adaptés à la structure algébrique du terme général.",
+  "concepts": [
+    "convergence de suite",
+    "théorème des gendarmes",
+    "quantité conjuguée",
+    "suites extraites",
+    "divergence de suite",
+    "limites usuelles"
+  ],
+  "methods": [
+    "encadrement",
+    "multiplication par la quantité conjuguée",
+    "factorisation par le terme dominant",
+    "analyse des suites extraites"
+  ],
+  "objects": [
+    "suite numérique",
+    "terme général",
+    "expression trigonométrique",
+    "expression exponentielle",
+    "expression avec racine carrée"
+  ],
+  "content_hash": "54e050bda050b64be45903a5ca1eb282b2e7204df743c0ed6a12136c34095bc8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:17:31.947Z"
+}

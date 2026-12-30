@@ -1,28 +1,28 @@
 {
   "uuid": "KFTe",
   "source_path": "exo7/2-L1/KFTe.tex",
-  "summary": "Montrer que l'ensemble des cubes de nombres rationnels est dense dans l'ensemble des nombres réels.",
+  "summary": "Démontrer que l'ensemble des cubes de nombres rationnels est dense dans l'ensemble des nombres réels. L'exercice s'appuie sur la densité des rationnels et les propriétés de monotonie des fonctions puissances.",
   "concepts": [
-    "densité d'un ensemble",
-    "nombres rationnels",
-    "nombres réels",
-    "topologie de R",
-    "propriété d Archimède",
-    "partie dense"
+    "densité d'un sous-ensemble",
+    "monotonie stricte",
+    "bijection",
+    "propriétés de l'ensemble des rationnels",
+    "propriétés de l'ensemble des réels"
   ],
   "methods": [
-    "approximation par les rationnels",
-    "utilisation de la densité de Q dans R",
-    "construction explicite de suites"
+    "utilisation de la fonction réciproque",
+    "transformation d'intervalle par application strictement croissante",
+    "argument par densité"
   ],
   "objects": [
     "ensemble des cubes de rationnels",
-    "nombres réels",
-    "nombres rationnels"
+    "fonction cube",
+    "fonction racine cubique",
+    "intervalle ouvert"
   ],
-  "content_hash": "8da18c6ba4fc67f96655ba76784fba30c6ba83017ee1ccac4b8850730721e7f1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:50:22.655Z",
+  "content_hash": "9b8ca7101865a46dc15296ab638417b266fac88539a5bca59a8b202cfc6083cf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:31:52.775Z",
   "previous_content_hash": "e550ca197fd8fc0cb6a7ab4bb45bfd0e8a2f431f453203a09b41298363a48466",
   "revalidated_at": "2026-09-01T13:56:29.089Z"
 }

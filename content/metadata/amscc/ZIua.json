@@ -1,27 +1,27 @@
 {
   "uuid": "ZIua",
   "source_path": "amscc/ZIua.tex",
-  "summary": "Détermination de la loi de probabilité d'une variable aléatoire discrète prenant 4 valeurs, avec des contraintes sur les probabilités conditionnelles. Calcul des moments (espérance, variance, écart-type).",
+  "summary": "Déterminer la loi de probabilité d'une variable aléatoire discrète à partir de contraintes sur les probabilités de ses valeurs, puis calculer ses moments d'ordre un et deux (espérance, variance, écart-type).",
   "concepts": [
     "variable aléatoire discrète",
     "loi de probabilité",
     "espérance mathématique",
     "variance",
     "écart-type",
-    "probabilité conditionnelle"
+    "axiomes de Kolmogorov"
   ],
   "methods": [
-    "résolution de système d'équations",
-    "calcul de moments"
+    "résolution d'un système d'équations linéaires",
+    "calcul de l'espérance par somme pondérée",
+    "formule de la variance par l'espérance du carré"
   ],
   "objects": [
     "variable aléatoire discrète",
-    "loi de probabilité",
+    "tableau de probabilités",
     "espérance",
-    "variance",
-    "écart-type"
+    "variance"
   ],
-  "content_hash": "81e982b58545d9ebf66e35d37a1d0a71a5e311632d7f976dd3654698bd4edfc4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:31:15.990Z"
+  "content_hash": "05327ba0a8ced8184f3db50e9ee4f4ca4408ed97b5ed463b1be5f4cd108976ef",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:25:34.537Z"
 }

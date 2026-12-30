@@ -1,0 +1,26 @@
+{
+  "uuid": "BiME",
+  "source_path": "cours-sup/chap03/BiME.tex",
+  "summary": "Démontrer l'identité vectorielle connue sous le nom de formule du double produit vectoriel (ou formule de Lagrange) pour trois vecteurs de l'espace. L'exercice consiste à vérifier l'égalité entre le produit vectoriel d'un vecteur et du produit vectoriel de deux autres, et une combinaison linéaire de ces deux derniers pondérée par des produits scalaires.",
+  "concepts": [
+    "produit vectoriel",
+    "produit scalaire",
+    "identité vectorielle",
+    "repère orthonormal direct",
+    "coordonnées de vecteurs"
+  ],
+  "methods": [
+    "choix d'un repère adapté",
+    "calcul des coordonnées",
+    "développement du produit vectoriel",
+    "vérification par coordonnées"
+  ],
+  "objects": [
+    "vecteurs de l'espace",
+    "produit vectoriel",
+    "produit scalaire"
+  ],
+  "content_hash": "45408993975127d56b231a66d1b238485aec6097236dd469377fe750ee758874",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:03:47.371Z"
+}

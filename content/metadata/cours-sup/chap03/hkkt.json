@@ -1,0 +1,27 @@
+{
+  "uuid": "hkkt",
+  "source_path": "cours-sup/chap03/hkkt.tex",
+  "summary": "Déterminer la condition nécessaire et suffisante sur un paramètre réel pour que les projections orthogonales d'un point sur quatre plans distincts soient coplanaires. L'exercice implique le calcul des coordonnées de ces projections et l'analyse de leur alignement ou coplanarité dans l'espace vectoriel.",
+  "concepts": [
+    "projection orthogonale",
+    "coplanarité",
+    "produit mixte",
+    "déterminant",
+    "équation de plan",
+    "vecteur normal"
+  ],
+  "methods": [
+    "calcul de la projection orthogonale",
+    "développement du déterminant",
+    "résolution d'équation polynomiale"
+  ],
+  "objects": [
+    "point de l'espace",
+    "plan affine",
+    "vecteur directeur",
+    "polynôme en une variable"
+  ],
+  "content_hash": "663c0c473ece5f91f51d22317d2af1f38db7174174ce042827d034bccaf6d579",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:07:00.013Z"
+}

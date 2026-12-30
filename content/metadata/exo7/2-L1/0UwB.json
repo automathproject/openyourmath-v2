@@ -1,27 +1,27 @@
 {
   "uuid": "0UwB",
   "source_path": "exo7/2-L1/0UwB.tex",
-  "summary": "Comparaison de croissance asymptotique de quatre suites définies par des expressions exponentielles et logarithmiques.",
+  "summary": "L'exercice demande de déterminer l'ordre de grandeur relatif de quatre suites numériques définies par des expressions impliquant des puissances et des logarithmes. Il s'agit de classer ces suites par croissance asymptotique croissante.",
   "concepts": [
-    "croissance comparée des suites",
-    "comparaison asymptotique",
-    "fonctions exponentielles",
-    "fonctions logarithmiques",
-    "limite de suites"
+    "croissances comparées",
+    "équivalent asymptotique",
+    "notation petit o",
+    "limite d'une suite",
+    "logarithme népérien"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "utilisation de logarithmes",
-    "approximation pour grandes valeurs"
+    "écriture sous forme exponentielle",
+    "comparaison des exposants",
+    "analyse de la limite de la différence des exposants"
   ],
   "objects": [
-    "suite définie par une expression",
+    "suite numérique",
     "fonction exponentielle",
-    "fonction logarithmique"
+    "logarithme"
   ],
-  "content_hash": "d32c5bbd3864f133f002f2039ae4352200aeab0bef9df144fc8b226cb3c32a5e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:01:22.561Z",
+  "content_hash": "dc1b91caca39bc1fa9f06a090957700c7f26d4a9381122d445d7d4a7fb495f65",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:50:48.035Z",
   "previous_content_hash": "d37f0354c6f1839802354d45e11fbcd363bfc5823e6c7a58ddb8aa03f57e51c5",
   "revalidated_at": "2026-09-01T13:56:27.734Z"
 }

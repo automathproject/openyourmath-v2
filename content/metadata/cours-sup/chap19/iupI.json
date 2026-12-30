@@ -1,0 +1,26 @@
+{
+  "uuid": "iupI",
+  "source_path": "cours-sup/chap19/iupI.tex",
+  "summary": "Déterminer le plus petit sous-groupe de (R, +) contenant l'ensemble des inverses des entiers naturels non nuls. L'exercice consiste à identifier la structure algébrique minimale engendrée par cette partie.",
+  "concepts": [
+    "sous-groupe engendré",
+    "groupe additif",
+    "fermeture sous l'addition",
+    "existence d'un élément neutre",
+    "existence d'un inverse",
+    "ensemble des nombres rationnels"
+  ],
+  "methods": [
+    "construction de l'ensemble engendré",
+    "vérification des axiomes de sous-groupe",
+    "argument d'inclusion minimale"
+  ],
+  "objects": [
+    "groupe additif des réels",
+    "ensemble des inverses d'entiers",
+    "groupe additif des rationnels"
+  ],
+  "content_hash": "c6a96262e50470ceeef9d9eee43c95ef0f172f9ee9226fb5ddf39cf1015627ec",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:43:45.998Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "OkcN",
+  "source_path": "cours-sup/chap10/OkcN.tex",
+  "summary": "Étude de la convergence d'une suite définie par une somme de termes dépendant de l'indice de sommation et de l'indice général. L'exercice consiste à déterminer la limite de cette suite en utilisant des inégalités pour l'encadrer.",
+  "concepts": [
+    "convergence d'une suite",
+    "théorème des gendarmes",
+    "encadrement",
+    "somme de Riemann",
+    "limite d'une suite"
+  ],
+  "methods": [
+    "encadrement terme à terme",
+    "majoration et minoration de somme",
+    "calcul de limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "fraction rationnelle"
+  ],
+  "content_hash": "74c1af6275bc54c6aa427c4b751e6351be5befd86353a675de4e72cc394b9217",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:09:09.049Z"
+}

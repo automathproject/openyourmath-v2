@@ -1,25 +1,27 @@
 {
   "uuid": "D4WM",
   "source_path": "exo7/2-L1/D4WM.tex",
-  "summary": "On définit une suite u_n comme somme de produits de termes de trois séries absolument convergentes. On demande de montrer que la série de terme général u_n converge vers le produit des sommes de ces trois séries.",
+  "summary": "Démontrer que la somme de la série définie par la convolution triple de trois séries absolument convergentes est égale au produit de leurs sommes respectives. L'exercice s'inscrit dans le cadre de l'analyse des séries numériques et de leurs propriétés algébriques.",
   "concepts": [
     "série absolument convergente",
-    "convergence d'une série",
-    "produit de séries",
-    "somme de séries"
+    "produit de Cauchy",
+    "convolution de suites",
+    "convergence absolue",
+    "algèbre des séries convergentes"
   ],
   "methods": [
-    "somme de produits de termes",
-    "manipulation de sommes multiples"
+    "application itérée du théorème du produit de Cauchy",
+    "regroupement des termes par somme d'indices",
+    "décomposition en convolution binaire"
   ],
   "objects": [
-    "suite u_n",
-    "séries a_n, b_n, c_n",
-    "produit ABC"
+    "série numérique",
+    "convolution triple",
+    "produit de sommes"
   ],
-  "content_hash": "04a1a2bc742ed24269e4dea17ead967f18c5c25380830298e23749d2941714a6",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:05:34.865Z",
+  "content_hash": "4f4e764008806f67bbde788baf4557f9790f8087b8afb5dacaaf9a160d6c918f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:42:47.493Z",
   "previous_content_hash": "bd6cf01bdc3ed341801b539ac9c663fda69aa90dedbacfacdec3965d8d3d3e76",
   "revalidated_at": "2026-09-01T13:56:28.583Z"
 }

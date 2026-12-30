@@ -1,0 +1,28 @@
+{
+  "uuid": "d31P",
+  "source_path": "cours-sup/chap09/d31P.tex",
+  "summary": "Démontrer la classification des sous-groupes additifs de la droite réelle : un tel sous-groupe est soit discret et engendré par un élément positif, soit dense dans la droite réelle. L'exercice s'appuie sur l'analyse de la borne inférieure de la partie positive du sous-groupe pour distinguer ces deux cas.",
+  "concepts": [
+    "sous-groupe additif",
+    "axiome de la borne supérieure",
+    "propriété d'Archimède",
+    "densité dans la droite réelle",
+    "structure discrète",
+    "générateur de sous-groupe"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "caractérisation de la borne inférieure",
+    "division euclidienne généralisée",
+    "construction d'éléments contradictoires"
+  ],
+  "objects": [
+    "sous-groupe de la droite réelle",
+    "partie positive d'un ensemble",
+    "borne inférieure",
+    "ensemble des multiples entiers d'un réel"
+  ],
+  "content_hash": "106cc0086ef5c1ed9031fef2f0360c35f0a8baff87cbf2c4a6851bec9d826421",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:36:56.478Z"
+}

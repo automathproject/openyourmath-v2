@@ -1,28 +1,26 @@
 {
   "uuid": "kqMB",
   "source_path": "amscc/kqMB.tex",
-  "summary": "L'exercice demande de déterminer la constante de normalisation C pour qu'une fonction donnée soit une densité de probabilité, puis de calculer la fonction de répartition, l'espérance et une probabilité associée à une variable aléatoire Y définie par cette densité.",
+  "summary": "L'exercice porte sur la caractérisation d'une variable aléatoire continue à partir d'une fonction de densité paramétrée. Il s'agit de déterminer le paramètre de normalisation, de construire la fonction de répartition, de calculer l'espérance et d'évaluer une probabilité d'intervalle.",
   "concepts": [
     "densité de probabilité",
     "fonction de répartition",
     "espérance mathématique",
     "variable aléatoire continue",
-    "intégrale de probabilité",
-    "normalisation"
+    "normalisation d'une densité"
   ],
   "methods": [
-    "calcul d'intégrale",
-    "détermination de constante de normalisation",
-    "calcul de fonction de répartition",
-    "calcul d'espérance"
+    "intégration de la densité",
+    "calcul de l'espérance par intégration",
+    "utilisation de la fonction de répartition pour le calcul de probabilités"
   ],
   "objects": [
-    "densité de probabilité",
+    "fonction de densité",
     "fonction de répartition",
     "variable aléatoire continue",
-    "espérance mathématique"
+    "intervalle de probabilité"
   ],
-  "content_hash": "83f28d466e4cee2f189c37ee354331dd2de422da65234461444a64191500988b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:04:50.860Z"
+  "content_hash": "dd16181dd88ef922c2f1ad0cc000422747aa5f974e1b735654f935d0e0650230",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:22:51.133Z"
 }

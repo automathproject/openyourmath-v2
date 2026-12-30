@@ -1,28 +1,29 @@
 {
   "uuid": "6DsG",
   "source_path": "exo7/2-L1/6DsG.tex",
-  "summary": "Étudier la convergence d'une suite récurrente définie par une fonction trigonométrique et déterminer un équivalent asymptotique de ses termes.",
+  "summary": "Étude de la convergence et du comportement asymptotique d'une suite récurrente définie par une application trigonométrique. L'exercice demande de déterminer un équivalent de la suite en utilisant une limite spécifique et le théorème de Cesàro.",
   "concepts": [
-    "suite récurrente",
-    "fonction trigonométrique",
-    "limite de suite",
-    "développement limité",
+    "convergence d'une suite",
     "équivalent asymptotique",
-    "convergence d'une suite"
+    "théorème de Cesàro",
+    "développement limité",
+    "monotonie et bornes"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de termes",
-    "approximation d'équivalent"
+    "récurrence",
+    "calcul de limite par développement limité",
+    "application du théorème de Cesàro",
+    "analyse de la différence des inverses"
   ],
   "objects": [
-    "suite numérique",
+    "suite récurrente",
     "fonction sinus",
-    "limite de fonction"
+    "limite en zéro",
+    "somme de différences"
   ],
-  "content_hash": "6d8337fb1fc477e15ae3d765f97477533d10bff6c254fc7a79153676e5d19ede",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:04:22.384Z",
+  "content_hash": "4d6539e20fb078870fdf1a2fb86b98f9a50bad7532e2792f0cd0eb82e7e84af2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:52:57.888Z",
   "previous_content_hash": "142354663a466fdab4b1a9351702a5307d701681ec2df1955965fabe1cb8fc6a",
   "revalidated_at": "2026-09-01T13:56:28.124Z"
 }

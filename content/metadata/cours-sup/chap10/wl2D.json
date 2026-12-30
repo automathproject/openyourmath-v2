@@ -1,0 +1,25 @@
+{
+  "uuid": "wl2D",
+  "source_path": "cours-sup/chap10/wl2D.tex",
+  "summary": "Déterminer l'équivalent asymptotique de sommes partielles de suites croissantes (exponentielle de carré et factorielle) en démontrant que la somme est équivalente à son dernier terme. L'exercice s'inscrit dans l'étude des suites numériques et de leurs comportements à l'infini.",
+  "concepts": [
+    "équivalent de suite",
+    "convergence de suite",
+    "théorème des gendarmes",
+    "croissance comparée",
+    "majoration de somme"
+  ],
+  "methods": [
+    "factorisation par le dernier terme",
+    "encadrement par une somme géométrique ou majorée",
+    "passage à la limite"
+  ],
+  "objects": [
+    "somme partielle",
+    "suite exponentielle",
+    "suite factorielle"
+  ],
+  "content_hash": "9a47fb6ec39ede641aa0919943fdd8d20fce9442531a4afcd6dbe6ff08e859aa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:35:56.735Z"
+}

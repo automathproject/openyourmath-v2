@@ -1,0 +1,28 @@
+{
+  "uuid": "Hlk0",
+  "source_path": "cours-sup/chap28/Hlk0.tex",
+  "summary": "L'exercice demande de définir la mesure algébrique sur une droite et de prouver l'invariance du rapport de deux mesures algébriques par rapport au choix du vecteur directeur. Il s'agit ensuite de démontrer le théorème de Thalès et sa réciproque dans le plan affine, en utilisant la configuration de trois droites parallèles coupées par deux sécantes.",
+  "concepts": [
+    "mesure algébrique",
+    "géométrie affine",
+    "projection affine",
+    "colinéarité des vecteurs",
+    "théorème de Thalès",
+    "invariance du rapport"
+  ],
+  "methods": [
+    "changement de base vectorielle",
+    "linéarité de la projection",
+    "argument par unicité du point d'intersection",
+    "calcul de rapports de vecteurs"
+  ],
+  "objects": [
+    "vecteurs colinéaires",
+    "droites parallèles",
+    "projection vectorielle",
+    "rapport de mesures algébriques"
+  ],
+  "content_hash": "82dcc5c1a47a177cf3e34179a7e05c49ea9b22522b37b528305f05499cc00196",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:50:28.803Z"
+}

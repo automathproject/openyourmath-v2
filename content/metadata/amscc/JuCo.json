@@ -1,27 +1,25 @@
 {
   "uuid": "JuCo",
   "source_path": "amscc/JuCo.tex",
-  "summary": "On tire successivement deux boules avec remise dans une urne choisie au hasard entre deux urnes de compositions différentes. On étudie l'indépendance des événements 'boule blanche au premier tirage' et 'boule blanche au second tirage'.",
+  "summary": "L'exercice demande de déterminer si deux événements de tirage successif avec remise sont indépendants, dans un contexte de mélange de deux populations distinctes (urnes) choisies au hasard. Il s'agit de vérifier la condition d'indépendance en comparant la probabilité de l'intersection au produit des probabilités marginales.",
   "concepts": [
+    "indépendance d'événements",
+    "probabilités totales",
     "probabilité conditionnelle",
-    "indépendance de variables aléatoires",
-    "tirage avec remise",
-    "probabilité discrète",
-    "loi binomiale",
-    "espaces probabilisés"
+    "indépendance conditionnelle",
+    "probabilité discrète"
   ],
   "methods": [
-    "calcul de probabilités conjointes",
-    "vérification de l'indépendance",
-    "utilisation de la formule des probabilités composées"
+    "application de la formule des probabilités totales",
+    "calcul de probabilités conditionnelles",
+    "vérification de l'égalité P(A ∩ B) = P(A)P(B)"
   ],
   "objects": [
-    "urne",
-    "boules noires et blanches",
-    "événements B1 et B2",
-    "tirage successif avec remise"
+    "événements",
+    "tirage avec remise",
+    "mélange de populations"
   ],
-  "content_hash": "5e40298242aa342c8d2df24bdc9c3b07410c4083c96d006ae308223344b9876b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:24:32.223Z"
+  "content_hash": "779d4c20fb98f3b44d3951a523fdebb43f9eb347a6eb7030e9cca0493995b25b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:24:15.837Z"
 }

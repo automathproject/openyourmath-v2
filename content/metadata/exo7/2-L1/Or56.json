@@ -1,27 +1,27 @@
 {
   "uuid": "Or56",
   "source_path": "exo7/2-L1/Or56.tex",
-  "summary": "L'exercice demande de prouver qu'il existe un nombre fini d'entiers n pour lesquels 2^n² est strictement inférieur au factoriel de 4n.",
+  "summary": "Démontrer que l'ensemble des entiers naturels satisfaisant une inégalité entre une fonction exponentielle et une factorielle est fini. L'exercice s'appuie sur la comparaison asymptotique de la croissance de ces deux termes.",
   "concepts": [
+    "croissance comparée",
+    "convergence de suite",
+    "asymptotique",
     "factorielle",
-    "croissance exponentielle",
-    "comparaison de suites",
-    "majoration",
-    "limite de suites"
+    "fonction exponentielle"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "majoration",
-    "analyse asymptotique"
+    "majoration de la factorielle",
+    "linéarisation par logarithme",
+    "étude de la limite d'une suite"
   ],
   "objects": [
-    "suite exponentielle",
-    "suite factorielle",
-    "entiers naturels"
+    "suite numérique",
+    "inégalité",
+    "ensemble fini"
   ],
-  "content_hash": "0a848b526d0441e9fbbca0e0526c36a6e62b057b264bc9611126d81e2ca996d4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:15:53.097Z",
+  "content_hash": "ed7ef71011598bd5ee9cb0e3ad1fcc165a08db4d1173cf9015b1a50aefc31c8a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:09:18.415Z",
   "previous_content_hash": "273f86a68d8209e0770f86d5cf9ddccb203742b2fa2785c0911f26694ff1adfa",
   "revalidated_at": "2026-09-01T13:56:29.483Z"
 }

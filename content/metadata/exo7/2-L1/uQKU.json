@@ -1,24 +1,26 @@
 {
   "uuid": "uQKU",
   "source_path": "exo7/2-L1/uQKU.tex",
-  "summary": "L'exercice demande de convertir trois développements décimaux périodiques en fractions rationnelles sous forme irréductible.",
+  "summary": "Déterminer la représentation fractionnaire exacte de nombres réels dont le développement décimal est périodique. L'exercice consiste à convertir des décimales périodiques en fractions de nombres rationnels.",
   "concepts": [
-    "nombre rationnel",
+    "nombres rationnels",
     "développement décimal périodique",
-    "fraction irréductible",
-    "algèbre des fractions"
+    "représentation fractionnaire",
+    "propriétés de l'ensemble des réels"
   ],
   "methods": [
-    "conversion décimal périodique en fraction",
-    "simplification de fraction"
+    "multiplication par une puissance de dix",
+    "soustraction d'équations",
+    "résolution d'équation linéaire"
   ],
   "objects": [
-    "développement décimal périodique",
-    "fraction rationnelle"
+    "nombres réels",
+    "fractions",
+    "décimales périodiques"
   ],
-  "content_hash": "309fd6bbdf167e9406e221f10620cd36807659f1fc55514b6533b08906d0211d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:04:56.798Z",
+  "content_hash": "3b1b386862f56b2b25dd564d32368130bf84ec7617a29f99af45f94eaa3df3e6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:40:47.157Z",
   "previous_content_hash": "2272405f2c561e62d4e8d671ac63301fb1fba6f496f934bdbe9b9bc92201b2ae",
   "revalidated_at": "2026-09-01T13:56:32.679Z"
 }

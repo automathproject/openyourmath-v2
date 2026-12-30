@@ -1,0 +1,28 @@
+{
+  "uuid": "zZMK",
+  "source_path": "cours-sup/chap19/zZMK.tex",
+  "summary": "Analyse des propriétés algébriques d'une loi de composition interne définie sur l'ensemble des réels par la formule $a \\star b = \\ln(e^a + e^b)$. L'exercice demande de vérifier l'associativité et la commutativité, de déterminer l'existence d'un élément neutre et d'identifier les éléments réguliers selon la définition donnée.",
+  "concepts": [
+    "loi de composition interne",
+    "associativité",
+    "commutativité",
+    "élément neutre",
+    "élément régulier",
+    "structure algébrique"
+  ],
+  "methods": [
+    "vérification de l'associativité par développement",
+    "démonstration par l'absurde pour l'élément neutre",
+    "injection de la fonction exponentielle",
+    "analyse de l'injectivité de l'application de multiplication à gauche"
+  ],
+  "objects": [
+    "ensemble des réels",
+    "fonction logarithme népérien",
+    "fonction exponentielle",
+    "loi de composition interne"
+  ],
+  "content_hash": "5fd4d1fb7ebca9e9fd1f89630c44cdfdeee899e7d53cd91d16ed0825c2ed9eb0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:49:32.083Z"
+}

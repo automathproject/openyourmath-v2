@@ -1,0 +1,28 @@
+{
+  "uuid": "r41d",
+  "source_path": "cours-sup/chap25/r41d.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des matrices 3x3 satisfaisant des conditions de sommes nulles (lignes, colonnes, diagonales) forme un sous-espace vectoriel, puis de le décomposer en somme directe des sous-espaces des matrices symétriques et antisymétriques. Il s'agit de caractériser explicitement ces sous-espaces et d'en déduire la dimension de l'ensemble des matrices magiques.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "matrice symétrique",
+    "matrice antisymétrique",
+    "somme directe",
+    "forme linéaire",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "intersection de noyaux de formes linéaires",
+    "décomposition symétrique-antisymétrique",
+    "paramétrage par les coefficients libres",
+    "vérification de la stabilité par transposition"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 3",
+    "ensemble des matrices magiques",
+    "sous-espace des matrices symétriques",
+    "sous-espace des matrices antisymétriques"
+  ],
+  "content_hash": "339cfb794f4054c913b2926cce01a551acf971e7a647eae39077191f65ee9186",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:41:29.859Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "HwTV",
+  "source_path": "cours-sup/chap19/HwTV.tex",
+  "summary": "L'exercice demande de démontrer que l'application exponentielle complexe restreinte à l'axe réel est un homomorphisme de groupes entre (R, +) et (C*, ×). Il s'agit ensuite de déterminer explicitement le noyau et l'image de ce morphisme, puis d'en déduire sa non-injectivité.",
+  "concepts": [
+    "homomorphisme de groupes",
+    "noyau d'un morphisme",
+    "image d'un morphisme",
+    "injectivité",
+    "exponentielle complexe",
+    "groupe abélien"
+  ],
+  "methods": [
+    "vérification de la propriété de morphisme",
+    "résolution d'équation exponentielle",
+    "identification géométrique de l'image"
+  ],
+  "objects": [
+    "application de R dans C*",
+    "groupe additif des réels",
+    "groupe multiplicatif des complexes non nuls",
+    "cercle unité"
+  ],
+  "content_hash": "ea984224d72092f094da853a35425469abdb04754167793f66643a90dc503cd0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:36:59.969Z"
+}

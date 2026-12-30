@@ -1,27 +1,29 @@
 {
   "uuid": "ygr9",
   "source_path": "exo7/2-L1/ygr9.tex",
-  "summary": "L'exercice demande de démontrer l'équivalence entre deux propriétés d'une partie D de ℝ : être dense dans ℝ et que tout réel soit limite d'une suite de points de D.",
+  "summary": "Démontrer l'équivalence entre la densité d'un sous-ensemble de la droite réelle et l'existence, pour tout réel, d'une suite d'éléments de ce sous-ensemble convergeant vers ce réel. L'exercice porte sur la caractérisation topologique de la densité via les limites de suites.",
   "concepts": [
-    "densité d'un ensemble",
-    "limite de suite",
-    "topologie de ℝ",
-    "suite de réels",
-    "propriété dense"
+    "densité d'un sous-ensemble",
+    "convergence d'une suite",
+    "topologie de la droite réelle",
+    "voisinage",
+    "équivalence logique"
   ],
   "methods": [
-    "raisonnement par équivalence",
-    "utilisation de la définition de suite convergente",
-    "argument par l'absurde"
+    "démonstration par équivalence",
+    "construction d'une suite convergente",
+    "argument par contradiction implicite via les voisinages",
+    "utilisation de la définition de la limite"
   ],
   "objects": [
-    "partie D de ℝ",
-    "suite de points de D",
-    "réel"
+    "partie de la droite réelle",
+    "suite numérique",
+    "intervalle ouvert",
+    "point limite"
   ],
-  "content_hash": "c16467ac1576a39ddc8928caa3ddfc543461907b4078518976f90fcf445a7ac4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:43:51.063Z",
+  "content_hash": "90a9bcf468f6b25824ebaadbc0b4d3ceffd6c77baff4b86b32a30f7622cd878d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:38:07.827Z",
   "previous_content_hash": "5d3e693183ffbef6d3e765b69e62bd746ddc57c6e481542ded3e98161da5329c",
   "revalidated_at": "2026-09-01T13:56:33.034Z"
 }

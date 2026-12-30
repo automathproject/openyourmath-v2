@@ -1,0 +1,24 @@
+{
+  "uuid": "njZV",
+  "source_path": "cours-sup/annexeA/njZV.tex",
+  "summary": "Démontrer que l'injectivité d'une application garantit l'égalité entre une partie de l'ensemble de départ et l'image réciproque de son image directe. Montrer également que la surjectivité garantit l'égalité entre une partie de l'ensemble d'arrivée et l'image directe de son image réciproque.",
+  "concepts": [
+    "injectivité",
+    "surjectivité",
+    "image directe",
+    "image réciproque",
+    "égalité d'ensembles"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "raisonnement par l'absurde",
+    "utilisation des définitions des images"
+  ],
+  "objects": [
+    "application entre deux ensembles",
+    "parties d'ensembles"
+  ],
+  "content_hash": "87855c80ded48d8158ebf9a11dec3848588c0c67d86d9fc0a465a250d891898d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:14:53.067Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "R5ZO",
+  "source_path": "cours-sup/chap02/R5ZO.tex",
+  "summary": "Déterminer l'ensemble des points du plan satisfaisant une équation vectorielle impliquant la somme de deux produits scalaires avec un vecteur fixe. L'exercice consiste à identifier la géométrie de cet ensemble, qui s'avère être une droite.",
+  "concepts": [
+    "produit scalaire",
+    "vecteur normal",
+    "milieu d'un segment",
+    "équation vectorielle d'une droite",
+    "linéarité du produit scalaire"
+  ],
+  "methods": [
+    "décomposition vectorielle par un point intermédiaire",
+    "simplification algébrique de l'expression vectorielle",
+    "identification géométrique de l'ensemble solution"
+  ],
+  "objects": [
+    "vecteur non nul",
+    "points du plan",
+    "milieu d'un segment",
+    "droite"
+  ],
+  "content_hash": "d85c8f8f89854df903d75e22a31accc78a5332ca7fc276863f47a8e7feb9cedb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:10:53.275Z"
+}

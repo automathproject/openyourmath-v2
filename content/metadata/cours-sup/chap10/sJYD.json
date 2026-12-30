@@ -1,0 +1,29 @@
+{
+  "uuid": "sJYD",
+  "source_path": "cours-sup/chap10/sJYD.tex",
+  "summary": "L'exercice porte sur l'étude d'une suite définie implicitement comme la solution unique d'une équation polynomiale de degré n. Il s'agit de démontrer l'existence et l'unicité de cette solution, d'établir sa convergence vers 1, puis de déterminer un équivalent de l'écart à la limite en utilisant des encadrements logarithmiques.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "monotonie d'une fonction",
+    "convergence d'une suite",
+    "équivalent asymptotique",
+    "encadrement",
+    "logarithme népérien"
+  ],
+  "methods": [
+    "étude de la dérivée",
+    "passage à la limite",
+    "encadrement par des inégalités logarithmiques",
+    "démonstration par l'absurde",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "suite numérique",
+    "équation polynomiale",
+    "fonction logarithmique",
+    "équivalent"
+  ],
+  "content_hash": "0547f464b7553f031ed8771ee9ed7df2fc510d5f1983be2c60756de7a17a0d14",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:31:58.108Z"
+}

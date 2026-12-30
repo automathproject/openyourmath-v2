@@ -1,0 +1,25 @@
+{
+  "uuid": "KWOs",
+  "source_path": "cours-sup/chap19/KWOs.tex",
+  "summary": "Démontrer que l'ensemble des éléments d'un anneau qui commutent avec tous les éléments de cet anneau forme un sous-anneau. L'exercice porte sur la structure algébrique de la centre d'un anneau.",
+  "concepts": [
+    "anneau",
+    "sous-anneau",
+    "commutativité",
+    "centre d'un anneau",
+    "élément neutre"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-anneau",
+    "manipulation algébrique des produits",
+    "associativité de la multiplication"
+  ],
+  "objects": [
+    "anneau",
+    "ensemble de définition",
+    "élément d'un anneau"
+  ],
+  "content_hash": "3fb822ea8cfc7a6985b31a9f023335b87e465c4ac02bd82ca23c0732c0ea3f8e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:37:22.883Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "NiwI",
+  "source_path": "cours-sup/chap25/NiwI.tex",
+  "summary": "Calculer les puissances entières d'une matrice symétrique d'ordre 2 à coefficients réels. L'exercice s'appuie sur la décomposition de la matrice en combinaison linéaire de la matrice identité et d'une matrice involutive.",
+  "concepts": [
+    "matrice symétrique",
+    "commutation de matrices",
+    "formule du binôme",
+    "matrice involutive",
+    "décomposition spectrale"
+  ],
+  "methods": [
+    "décomposition en somme de matrices commutantes",
+    "application de la formule du binôme",
+    "séparation des termes pairs et impairs",
+    "résolution d'un système linéaire par combinaison linéaire"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "matrice identité",
+    "matrice de permutation",
+    "puissance entière d'une matrice"
+  ],
+  "content_hash": "6e90f34e6905e935f22956d4d044ae4929f5449708fe2cf1c214e23dca507f65",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:31:47.229Z"
+}

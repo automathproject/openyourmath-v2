@@ -1,0 +1,26 @@
+{
+  "uuid": "JiIf",
+  "source_path": "cours-sup/chap10/JiIf.tex",
+  "summary": "Déterminer un équivalent asymptotique d'une suite définie comme la somme de deux termes impliquant des racines carrées et des fractions. L'exercice nécessite d'identifier le terme dominant pour simplifier l'expression lorsque n tend vers l'infini.",
+  "concepts": [
+    "équivalent de suite",
+    "négligeabilité",
+    "développement asymptotique",
+    "croissance comparée",
+    "limite en l'infini"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "utilisation de l'équivalent standard (1+x)^alpha - 1",
+    "comparaison de croissances",
+    "addition d'équivalents"
+  ],
+  "objects": [
+    "suite numérique",
+    "racine carrée",
+    "fraction rationnelle"
+  ],
+  "content_hash": "465ea4b0a3cbb1fda536ad7b36ffcccbac0f9ea445e1ad9d6f915912a9232b68",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:04:46.975Z"
+}

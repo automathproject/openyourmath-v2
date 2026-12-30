@@ -1,24 +1,25 @@
 {
   "uuid": "rf0B",
   "source_path": "amscc/rf0B.tex",
-  "summary": "Déterminer les conditions nécessaires sur les réels x et y pour qu'il existe une probabilité sur un ensemble Ω = {a, b, c} vérifiant P({a, b}) = x et P({b, c}) = y.",
+  "summary": "Déterminer les conditions sur deux paramètres réels pour qu'il existe une mesure de probabilité sur un espace fini à trois éléments satisfaisant des contraintes sur les probabilités de deux sous-ensembles. L'exercice consiste à traduire ces contraintes en un système d'équations linéaires et à imposer les axiomes de probabilité (positivité et normalisation).",
   "concepts": [
-    "probabilité",
+    "axiomes de Kolmogorov",
     "mesure de probabilité",
-    "axiomes de la probabilité",
-    "ensemble fini",
-    "fonction de probabilité"
+    "espace probabilisable fini",
+    "système d'équations linéaires",
+    "positivité des probabilités"
   ],
   "methods": [
-    "vérification des axiomes de la probabilité",
-    "analyse des conditions de cohérence"
+    "résolution de système linéaire",
+    "imposition de contraintes de positivité",
+    "expression des probabilités des atomes"
   ],
   "objects": [
-    "ensemble fini",
-    "événements",
-    "probabilités d'événements"
+    "probabilité d'un sous-ensemble",
+    "paramètres réels",
+    "espace fini à trois éléments"
   ],
-  "content_hash": "b1054ac0a3234136209b432346d11c50133a9906be3a7faab160478c80eecb6f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:40:36.909Z"
+  "content_hash": "a72cdd861a8dfa122cb235ffc4a11f58efa1d0bc9cda1ccd65b62e42c14bd2e6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:26:44.737Z"
 }

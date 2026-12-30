@@ -1,33 +1,29 @@
 {
   "uuid": "3UMn",
   "source_path": "exo7/2-L1/3UMn.tex",
-  "summary": "Étude de la convergence de trois suites complexes définies par des relations de récurrence rationnelles, selon la valeur initiale u₀.",
+  "summary": "Étude de la convergence et de la définition de suites complexes définies par des relations de récurrence de type homographique. L'exercice demande d'analyser le comportement asymptotique de trois suites spécifiques en fonction de la valeur initiale, en identifiant les points fixes et les éventuelles périodicités.",
   "concepts": [
-    "suite récurrente",
-    "convergence de suite",
+    "suite définie par récurrence",
+    "fraction homographique",
     "point fixe",
-    "fonction rationnelle",
-    "limite de suite",
-    "stabilité",
-    "valeur propre"
+    "convergence de suite",
+    "périodicité",
+    "suite géométrique"
   ],
   "methods": [
-    "recherche de point fixe",
-    "analyse de la fonction itérée",
-    "linéarisation",
-    "calcul de limite",
-    "étude de la dérivée"
+    "recherche des points fixes",
+    "changement de variable",
+    "linéarisation de la récurrence",
+    "analyse de la périodicité"
   ],
   "objects": [
     "suite complexe",
-    "relation de récurrence",
-    "fonction itérée",
-    "point fixe",
-    "valeur initiale"
+    "fraction homographique",
+    "polynôme caractéristique"
   ],
-  "content_hash": "dd12b8fb2a3551b8d9150dac46027ee5c166e86cd86ab7ff3679a559ba20f0b7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T15:08:07.450Z",
+  "content_hash": "ca6dc7b185f3805c39b868a2119c81c3524d13492ec5fe3300585247fa699062",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:51:55.397Z",
   "previous_content_hash": "62d04eb1244333999b4d864608de5a17beafa15fff22877692bedf8a7bbf1c6c",
   "revalidated_at": "2026-09-01T13:56:27.955Z"
 }

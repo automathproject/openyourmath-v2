@@ -1,0 +1,27 @@
+{
+  "uuid": "Vk6l",
+  "source_path": "cours-sup/chap25/Vk6l.tex",
+  "summary": "Résoudre une équation matricielle linéaire impliquant la trace de l'inconnue, en déterminant l'ensemble des solutions selon les valeurs de la trace des matrices données. L'exercice consiste à caractériser l'existence et la forme des matrices X satisfaisant une relation additive avec un terme scalaire dépendant de Tr(X).",
+  "concepts": [
+    "trace d'une matrice",
+    "propriétés linéaires de la trace",
+    "équation matricielle",
+    "discussion de cas",
+    "algèbre linéaire"
+  ],
+  "methods": [
+    "application de la trace à l'équation",
+    "résolution d'une équation scalaire",
+    "substitution et vérification réciproque",
+    "discussion selon un paramètre"
+  ],
+  "objects": [
+    "matrice carrée",
+    "trace",
+    "ensemble de solutions",
+    "matrice scalaire"
+  ],
+  "content_hash": "01889047f54dd6f45c180a3d9d66a1e5228d66d563ad97e73d363ae306cad417",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:34:42.012Z"
+}

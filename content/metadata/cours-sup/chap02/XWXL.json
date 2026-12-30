@@ -1,0 +1,26 @@
+{
+  "uuid": "XWXL",
+  "source_path": "cours-sup/chap02/XWXL.tex",
+  "summary": "Déterminer les équations de deux droites passant par l'origine, orthogonales entre elles et tangentes à un cercle de centre donné. L'exercice se situe dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "tangence à un cercle",
+    "orthogonalité de droites",
+    "distance d'un point à une droite",
+    "équation réduite d'une droite"
+  ],
+  "methods": [
+    "paramétrisation par la pente",
+    "condition d'orthogonalité des coefficients directeurs",
+    "équation de la distance point-droite",
+    "résolution d'une équation du second degré"
+  ],
+  "objects": [
+    "droites passant par l'origine",
+    "cercle de centre donné",
+    "système de deux droites orthogonales"
+  ],
+  "content_hash": "d90a477f3a2546aa20f8804c3b008812d1bb043a8c275478be4863afcf76e0e3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:57:51.678Z"
+}

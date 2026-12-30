@@ -1,0 +1,28 @@
+{
+  "uuid": "uN1n",
+  "source_path": "cours-sup/chap25/uN1n.tex",
+  "summary": "Déterminer le rang de cinq matrices carrées dépendant de paramètres réels ou trigonométriques. L'exercice exige une discussion complète des valeurs des paramètres pour lesquelles le rang change, en exploitant les propriétés structurelles des matrices (Vandermonde, circulaire, trigonométrique).",
+  "concepts": [
+    "rang d'une matrice",
+    "déterminant de Vandermonde",
+    "matrice circulaire",
+    "indépendance linéaire",
+    "discussion de paramètres",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "combinaisons linéaires de lignes",
+    "triangulation par opérations élémentaires",
+    "factorisation de déterminants",
+    "analyse des cas particuliers"
+  ],
+  "objects": [
+    "matrice carrée paramétrée",
+    "matrice de Vandermonde",
+    "matrice circulaire",
+    "matrice trigonométrique"
+  ],
+  "content_hash": "2e89e6e200d016a72f70674fd8955279df717fe8f723f10404d8929b135a98a2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:42:54.584Z"
+}

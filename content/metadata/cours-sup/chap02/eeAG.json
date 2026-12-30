@@ -1,0 +1,24 @@
+{
+  "uuid": "eeAG",
+  "source_path": "cours-sup/chap02/eeAG.tex",
+  "summary": "Déterminer les équations des droites tangentes à un cercle donné et parallèles à une droite de référence. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "tangence à un cercle",
+    "distance d'un point à une droite",
+    "droites parallèles",
+    "équation cartésienne d'une droite"
+  ],
+  "methods": [
+    "paramétrage de la famille de droites parallèles",
+    "résolution d'une équation avec valeur absolue",
+    "application de la condition de tangence"
+  ],
+  "objects": [
+    "cercle",
+    "droite",
+    "paramètre réel"
+  ],
+  "content_hash": "bcaee6ed124bf1de1ce5956ec9ee6f6009889be3d551252bb087a7e05447f8ff",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:59:08.594Z"
+}

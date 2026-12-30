@@ -1,26 +1,28 @@
 {
   "uuid": "tcOJ",
   "source_path": "exo7/2-L1/tcOJ.tex",
-  "summary": "On étudie une suite de rationnels convergeant vers un réel non nul. On montre que si l'une des suites des numérateurs ou dénominateurs est bornée, alors l'autre l'est aussi et le réel est rationnel.",
+  "summary": "L'exercice demande de démontrer que si une suite de nombres rationnels converge vers un réel non nul, la bornitude d'une des suites de numérateurs ou de dénominateurs implique celle de l'autre et la rationalité de la limite. Il s'agit ensuite d'en déduire que pour une limite irrationnelle, les numérateurs et dénominateurs doivent diverger en module.",
   "concepts": [
-    "suite rationnelle",
     "convergence de suite",
-    "nombre rationnel",
-    "nombre irrationnel",
-    "bornes de suite",
-    "limite infinie"
+    "bornitude",
+    "suite extraite",
+    "ensemble des nombres rationnels",
+    "ensemble des nombres réels",
+    "divergence en module"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation de la définition de la convergence"
+    "utilisation de la bornitude d'une suite convergente",
+    "analyse de la finitude des valeurs possibles",
+    "estimation à partir d'un certain rang"
   ],
   "objects": [
     "suite de rationnels",
     "numérateur",
     "dénominateur",
-    "réel non nul"
+    "limite réelle"
   ],
-  "content_hash": "a52e6c7f186b75e7feee1a210beab107256b5ed262b07b716a40433e1c6b3920",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:38:48.100Z"
+  "content_hash": "bc18b7a7e4bb30f0ea4159e756ed973aeb994336de8736db67c711afe4e39bef",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:33:18.258Z"
 }

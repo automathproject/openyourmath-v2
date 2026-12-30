@@ -1,0 +1,27 @@
+{
+  "uuid": "Lx85",
+  "source_path": "cours-sup/chap19/Lx85.tex",
+  "summary": "Déterminer l'ensemble des morphismes de groupes entre le groupe additif des nombres rationnels et le groupe additif des entiers relatifs. L'exercice vise à démontrer que le seul tel morphisme est l'application nulle, en exploitant les propriétés de divisibilité du groupe source.",
+  "concepts": [
+    "morphisme de groupes",
+    "groupe abélien",
+    "divisibilité",
+    "génération d'un groupe",
+    "application nulle"
+  ],
+  "methods": [
+    "argument par contradiction",
+    "exploitation de la divisibilité",
+    "déduction par récurrence sur les dénominateurs",
+    "extension par linéarité additive"
+  ],
+  "objects": [
+    "groupe additif des rationnels",
+    "groupe additif des entiers",
+    "élément divisible",
+    "morphisme de groupes"
+  ],
+  "content_hash": "32dcd6637b55cb6116a64ebd28702647f581b9400f558340bed39aa750e5acfb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:37:58.354Z"
+}

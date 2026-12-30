@@ -1,0 +1,27 @@
+{
+  "uuid": "tUTT",
+  "source_path": "cours-sup/chap25/tUTT.tex",
+  "summary": "Déterminer la condition nécessaire et suffisante pour que deux matrices élémentaires de la base canonique de l'espace des matrices carrées soient semblables. L'exercice s'appuie sur l'interprétation de ces matrices comme des endomorphismes et sur l'effet d'un changement de base par permutation sur leur représentation matricielle.",
+  "concepts": [
+    "matrices semblables",
+    "matrice élémentaire",
+    "trace d'une matrice",
+    "changement de base",
+    "matrice de passage",
+    "endomorphisme vectoriel"
+  ],
+  "methods": [
+    "utilisation de la trace comme invariant de similitude",
+    "construction d'une base par permutation",
+    "calcul de la matrice d'un endomorphisme dans une base donnée"
+  ],
+  "objects": [
+    "matrice élémentaire",
+    "base canonique",
+    "permutation de vecteurs",
+    "matrice de passage"
+  ],
+  "content_hash": "93992b6f9f85efe0bc85eb9c2d7f3c8863cbffff61280d1100521f504abb9908",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:42:22.449Z"
+}

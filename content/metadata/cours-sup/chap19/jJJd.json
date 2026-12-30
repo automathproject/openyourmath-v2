@@ -1,0 +1,25 @@
+{
+  "uuid": "jJJd",
+  "source_path": "cours-sup/chap19/jJJd.tex",
+  "summary": "Vérifier que la structure définie sur les couples d'entiers par des lois de composition internes spécifiques constitue un anneau commutatif. Démontrer ensuite qu'un sous-ensemble particulier de cette structure forme un sous-anneau.",
+  "concepts": [
+    "anneau commutatif",
+    "sous-anneau",
+    "loi de composition interne",
+    "élément neutre",
+    "distributivité",
+    "associativité"
+  ],
+  "methods": [
+    "vérification des axiomes d'anneau",
+    "vérification des axiomes de sous-anneau",
+    "calcul direct sur les composantes"
+  ],
+  "objects": [
+    "ensemble des couples d'entiers",
+    "sous-ensemble de couples d'entiers"
+  ],
+  "content_hash": "fe1be1cce990de3c780eebd688978142d0d2e593c1b08b7807ba90eb343346bc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:43:57.067Z"
+}

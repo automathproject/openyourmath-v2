@@ -1,29 +1,28 @@
 {
   "uuid": "1BUl",
   "source_path": "exo7/2-L1/1BUl.tex",
-  "summary": "L'exercice demande de prouver la convergence d'une série numérique à l'aide du critère de D'Alembert et de calculer la limite d'une suite associée. Il utilise des suites définies par récurrence et des propriétés des nombres de Fibonacci et de Lucas.",
+  "summary": "L'exercice porte sur l'étude de la convergence et le calcul de la somme de séries numériques dont les termes sont définis par des suites de type Fibonacci et Lucas généralisées. Il s'agit de démontrer la convergence par le critère de D'Alembert, d'exploiter une identité algébrique admise pour obtenir une expression des sommes partielles, et de déterminer la somme exacte dans des cas spécifiques.",
   "concepts": [
+    "convergence des séries numériques",
     "critère de D'Alembert",
-    "série numérique",
-    "suite récurrente",
-    "nombres de Fibonacci",
-    "nombres de Lucas",
-    "convergence de série",
-    "limite de suite"
+    "équivalent asymptotique",
+    "suites récurrentes",
+    "somme télescopique",
+    "fonctions hyperboliques"
   ],
   "methods": [
-    "critère de D'Alembert",
-    "calcul de limite",
-    "identité de Backstrom",
-    "réduction par récurrence"
+    "analyse asymptotique des termes généraux",
+    "récurrence sur les sommes partielles",
+    "somme télescopique",
+    "simplification algébrique"
   ],
   "objects": [
-    "suite de Fibonacci",
-    "suite de Lucas",
     "série numérique",
+    "suite de Fibonacci généralisée",
+    "suite de Lucas généralisée",
     "somme partielle"
   ],
-  "content_hash": "7ce014ab680d654ebf22acff77b38a7d49918e4ed4af8cba9685153083ed6605",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T14:58:54.721Z"
+  "content_hash": "2a1d28253106ebaaac50afe8c41fa89302d0aa42567ef4f9077b95f13358d378",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:40:42.013Z"
 }

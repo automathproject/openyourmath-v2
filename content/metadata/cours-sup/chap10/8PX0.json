@@ -1,0 +1,28 @@
+{
+  "uuid": "8PX0",
+  "source_path": "cours-sup/chap10/8PX0.tex",
+  "summary": "Étude de la convergence d'une suite définie par une somme de tangentes hyperboliques soustrait d'un terme logarithmique. L'exercice demande de déterminer le comportement asymptotique de cette suite en utilisant des outils d'analyse réelle.",
+  "concepts": [
+    "convergence des suites",
+    "théorème de la limite monotone",
+    "comparaison somme-intégrale",
+    "tangente hyperbolique",
+    "croissance d'une fonction",
+    "primitive"
+  ],
+  "methods": [
+    "étude de la monotonie par différence",
+    "majoration par intégrale",
+    "somme de termes majorés",
+    "calcul de limite de quotient"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "fonction tangente hyperbolique",
+    "fonction logarithme"
+  ],
+  "content_hash": "e4a080e69040961b80fe1ec530fcaaeda90e3ef0a6a9fd25f00f604364768686",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:54:07.827Z"
+}

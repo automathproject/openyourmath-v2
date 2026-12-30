@@ -1,28 +1,26 @@
 {
   "uuid": "KPgD",
   "source_path": "exo7/2-L1/KPgD.tex",
-  "summary": "L'exercice étudie les propriétés d'une suite réelle positive décroissante dont la série converge. Il demande de prouver que la suite n*u_n tend vers 0, puis que certaines séries associées convergent et ont même somme. Enfin, il applique ces résultats au calcul de sommes impliquant des puissances de r.",
+  "summary": "Démontrer que pour une suite réelle positive décroissante dont la série converge, le produit de l'indice par le terme tend vers zéro, et établir l'égalité des sommes entre la série des termes et celle des différences pondérées. Appliquer ce résultat au calcul des sommes des séries de puissances pondérées par l'indice et son carré.",
   "concepts": [
-    "série numérique",
-    "suite réelle positive décroissante",
-    "convergence de série",
-    "critère de Cauchy",
-    "somme de série",
-    "téléscopage"
+    "convergence de série numérique",
+    "suite décroissante",
+    "critère de convergence",
+    "série géométrique",
+    "somme partielle"
   ],
   "methods": [
-    "téléscopage",
-    "comparaison de séries",
-    "changement de variable",
-    "calcul de somme de série"
+    "encadrement par les sommes partielles",
+    "décalage d'indice",
+    "somme de Riemann",
+    "identification de la forme des différences"
   ],
   "objects": [
-    "suite numérique",
+    "suite réelle positive décroissante",
     "série numérique",
-    "somme de série",
-    "puissance de r"
+    "série de puissances"
   ],
-  "content_hash": "e584a7d4896da52c9ee5ebfc8d619982113939b1ff2e275d7979dc28e2e62ced",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:12:02.373Z"
+  "content_hash": "3c1277ca9951d645c5f17e342f2f70ffa74d8f98b9089e6495b50e303f193322",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:44:30.433Z"
 }

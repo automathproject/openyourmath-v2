@@ -1,30 +1,29 @@
 {
   "uuid": "TnHi",
   "source_path": "exo7/2-L1/TnHi.tex",
-  "summary": "L'exercice demande d'étudier le comportement asymptotique d'une suite transformée (vn) définie à partir d'une suite (un) de réels strictement positifs, sous des hypothèses de croissance spécifiques. On applique ensuite ce résultat pour étudier la convergence d'une série particulière.",
+  "summary": "Étude de la convergence d'une suite positive dont le rapport des termes consécutifs admet un développement asymptotique de la forme 1 - alpha/n + O(1/n^beta). L'exercice demande de déterminer la limite d'une suite transformée par un facteur de puissance pour en déduire l'équivalent asymptotique du terme général, puis d'appliquer ce résultat à l'étude de la convergence d'une série définie par un produit de sinus.",
   "concepts": [
-    "suite numérique",
-    "limite de suite",
     "développement asymptotique",
-    "convergence de série",
-    "critère de comparaison",
-    "notation O petit"
+    "convergence de série numérique",
+    "équivalent asymptotique",
+    "suite de réels positifs",
+    "critère de convergence par comparaison"
   ],
   "methods": [
-    "analyse asymptotique",
-    "transformation de suite",
-    "étude de la limite",
-    "comparaison de termes"
+    "analyse du rapport des termes consécutifs",
+    "développement limité",
+    "transformation de suite par facteur de puissance",
+    "étude de la convergence par somme logarithmique"
   ],
   "objects": [
-    "suite (un)",
-    "suite (vn)",
-    "série numérique",
-    "terme général un"
+    "suite de réels positifs",
+    "série à termes positifs",
+    "produit infini",
+    "fonction sinus"
   ],
-  "content_hash": "3a8aaf3edfe7e33e6c303dd25db5372c27c99cb4ae0523455a81aa05be71640a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:19:18.986Z",
+  "content_hash": "9f2dc0f4d9c7c2e24a3163920e06529ccda033867603205fd43be958133e3e9f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:46:24.717Z",
   "previous_content_hash": "972462fde17980908b07c1324351dfa9cc338cf7245132fc12dbd14e58c87586",
   "revalidated_at": "2026-09-01T13:56:29.880Z"
 }

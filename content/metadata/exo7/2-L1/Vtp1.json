@@ -1,26 +1,27 @@
 {
   "uuid": "Vtp1",
   "source_path": "exo7/2-L1/Vtp1.tex",
-  "summary": "L'exercice demande de comparer les valeurs de quatre quantités définies à partir de deux réels strictement positifs x et y, et de montrer que leur ordre de grandeur est indépendant des valeurs spécifiques de x et y.",
+  "summary": "Démontrer l'ordre croissant des moyennes harmonique, géométrique, arithmétique et quadratique de deux réels strictement positifs. L'exercice consiste à établir que cette hiérarchie est indépendante des valeurs spécifiques des variables.",
   "concepts": [
-    "inégalités entre moyennes",
     "moyenne arithmétique",
     "moyenne géométrique",
     "moyenne harmonique",
     "moyenne quadratique",
-    "bornes supérieures et inférieures"
+    "inégalité algébrique",
+    "ordre des réels"
   ],
   "methods": [
-    "comparaison d'expressions algébriques",
-    "utilisation de l'inégalité arithmético-géométrique"
+    "factorisation de différence de carrés",
+    "comparaison de quotients",
+    "analyse du signe d'une expression"
   ],
   "objects": [
-    "moyennes arithmétique, géométrique, harmonique et quadratique",
-    "réels strictement positifs"
+    "moyennes de deux réels",
+    "expression algébrique"
   ],
-  "content_hash": "d41ac16ba6b0defd9b48bde2391cbcf2b728b7ab62257a7c3999d64a61734294",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:56:09.413Z",
+  "content_hash": "376f1080c8a810c1365e5502524c8e7a6fd3569759224889d9a15e7b844b6b9a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:34:39.923Z",
   "previous_content_hash": "a79ef18e4d6e086d52c461497e3254119f16340d53f5018552636a23b6b7f83f",
   "revalidated_at": "2026-09-01T13:56:30.062Z"
 }

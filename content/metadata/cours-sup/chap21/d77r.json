@@ -1,0 +1,28 @@
+{
+  "uuid": "d77r",
+  "source_path": "cours-sup/chap21/d77r.tex",
+  "summary": "Résolution de quatre équations fonctionnelles polynomiales sur le corps des nombres complexes. L'exercice consiste à déterminer l'ensemble des polynômes satisfaisant des relations impliquant des compositions, des translations et des produits, en exploitant principalement la contrainte sur le degré du polynôme.",
+  "concepts": [
+    "polynôme",
+    "degré d'un polynôme",
+    "équation fonctionnelle",
+    "identification des coefficients",
+    "composition de polynômes",
+    "espace vectoriel des polynômes"
+  ],
+  "methods": [
+    "détermination du degré par comparaison",
+    "identification des coefficients",
+    "résolution de système linéaire",
+    "substitution de forme générale"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "équation polynomiale",
+    "système d'équations linéaires",
+    "famille de polynômes"
+  ],
+  "content_hash": "2a852e00ee87938ccd15d49acf2b01ed8f7b49409f64d93a7995fd89da96485f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:12:38.544Z"
+}

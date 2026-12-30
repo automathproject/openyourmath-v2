@@ -1,0 +1,27 @@
+{
+  "uuid": "QKeI",
+  "source_path": "cours-sup/chap25/QKeI.tex",
+  "summary": "L'exercice porte sur la caractérisation des matrices de rang 1 comme produit d'une matrice colonne et d'une matrice ligne, ainsi que sur la déduction de la relation algébrique satisfaite par le carré de telles matrices. Il s'agit de démontrer que toute matrice carrée de rang 1 est idempotente à un facteur scalaire près, en exprimant ce facteur via la trace.",
+  "concepts": [
+    "rang d'une matrice",
+    "produit matriciel",
+    "trace d'une matrice",
+    "proportionnalité des lignes",
+    "matrice carrée"
+  ],
+  "methods": [
+    "majoration du rang d'un produit",
+    "décomposition en produit de vecteurs",
+    "calcul de la trace",
+    "commutation de scalaires et de matrices"
+  ],
+  "objects": [
+    "matrice colonne",
+    "matrice carrée",
+    "produit matriciel",
+    "scalaire"
+  ],
+  "content_hash": "658dfe550a7427344b2364cf89ef86aa54cba9de4804cdbd64cf6060c29c21a6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:32:21.761Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "oaXN",
+  "source_path": "cours-sup/chap01/oaXN.tex",
+  "summary": "Démontrer que l'image du cercle unité (sauf le point 1) par la transformation (z+1)/(z-1) est l'axe imaginaire. L'exercice demande de prouver cette propriété à l'aide de trois approches distinctes : algébrique, trigonométrique et géométrique.",
+  "concepts": [
+    "nombres complexes de module 1",
+    "conjugaison complexe",
+    "argument d'un nombre complexe",
+    "théorème de Thalès",
+    "triangle rectangle",
+    "représentation trigonométrique"
+  ],
+  "methods": [
+    "multiplication par le conjugué",
+    "factorisation par l'angle moitié",
+    "interprétation géométrique de l'argument",
+    "calcul du module"
+  ],
+  "objects": [
+    "cercle unité",
+    "fraction rationnelle complexe",
+    "triangle inscrit",
+    "diamètre"
+  ],
+  "content_hash": "187c9c3260c0160041a0a5559f95d6df5810ae47279764e0253cfa619200d10d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:53:07.156Z"
+}

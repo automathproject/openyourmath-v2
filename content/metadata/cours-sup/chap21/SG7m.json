@@ -1,0 +1,25 @@
+{
+  "uuid": "SG7m",
+  "source_path": "cours-sup/chap21/SG7m.tex",
+  "summary": "Démontrer la divisibilité d'un polynôme par un produit de facteurs linéaires en vérifiant l'annulation aux racines correspondantes. Déterminer ensuite la multiplicité d'une racine spécifique en évaluant la dérivée du polynôme en ce point.",
+  "concepts": [
+    "divisibilité de polynômes",
+    "racine de polynôme",
+    "multiplicité d'une racine",
+    "dérivée d'un polynôme",
+    "racine simple"
+  ],
+  "methods": [
+    "évaluation du polynôme en un point",
+    "calcul de la dérivée",
+    "critère de multiplicité par dérivée"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "polynôme quadratique",
+    "dérivée première"
+  ],
+  "content_hash": "f6c193814c37c80996e0329a5fb1f7cadf5c60cdfdcb2d5ed37d8762c0bcbc30",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:06:22.295Z"
+}

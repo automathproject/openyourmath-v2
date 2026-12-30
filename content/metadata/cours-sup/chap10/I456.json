@@ -1,0 +1,25 @@
+{
+  "uuid": "I456",
+  "source_path": "cours-sup/chap10/I456.tex",
+  "summary": "Étude de la convergence d'une suite définie par un produit fini de fractions. L'exercice demande de déterminer le comportement asymptotique de cette suite positive en s'appuyant sur ses propriétés de monotonie et de bornitude.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "convergence d'une suite",
+    "suite décroissante",
+    "suite minorée",
+    "produit fini"
+  ],
+  "methods": [
+    "analyse du rapport des termes consécutifs",
+    "démonstration de la monotonie",
+    "vérification de la bornitude"
+  ],
+  "objects": [
+    "suite numérique",
+    "produit de fractions",
+    "terme général"
+  ],
+  "content_hash": "27458b487dfef87c51e76e10a0fd4d217ac01a96b30cde6fe23562632212b685",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:02:35.611Z"
+}

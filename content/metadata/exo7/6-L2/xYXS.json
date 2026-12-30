@@ -1,28 +1,27 @@
 {
   "uuid": "xYXS",
   "source_path": "exo7/6-L2/xYXS.tex",
-  "summary": "Déterminer l'intersection d'une droite et d'un plan dans l'espace affine ℝ³. La droite est paramétrée par un vecteur directeur et un point, le plan est défini par une équation cartésienne.",
+  "summary": "Déterminer l'intersection d'une droite et d'un plan dans l'espace euclidien à trois dimensions. L'exercice consiste à trouver le point commun unique en résolvant le système d'équations définissant ces deux objets géométriques.",
   "concepts": [
     "géométrie affine",
-    "droite affine",
-    "plan affine",
-    "équation cartésienne",
+    "droite dans l'espace",
+    "plan dans l'espace",
     "intersection de sous-espaces affines",
-    "système d'équations linéaires"
+    "représentation paramétrique"
   ],
   "methods": [
-    "substitution paramétrique",
-    "résolution d'équation linéaire",
-    "calcul de coordonnées"
+    "substitution de la paramétrisation dans l'équation cartésienne",
+    "résolution d'une équation linéaire à une inconnue",
+    "calcul des coordonnées du point d'intersection"
   ],
   "objects": [
     "droite paramétrée",
-    "plan cartésien",
-    "point d'intersection"
+    "plan défini par une équation cartésienne",
+    "point de l'espace"
   ],
-  "content_hash": "12c93b904a9ce81f75a45db016a259f07c1c2d3f9cd5e0858144e98bda00e040",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:52:51.125Z",
+  "content_hash": "46b898c6d5199d81d92271ff7013d943943eb0d20d1694b3206ec2c1d7421e46",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:54:18.935Z",
   "previous_content_hash": "322b2df2f099719f598c54a820b83a89b443436754c7212254d995a214515b16",
   "revalidated_at": "2026-09-01T13:56:32.944Z"
 }

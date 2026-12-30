@@ -1,0 +1,28 @@
+{
+  "uuid": "5NCZ",
+  "source_path": "cours-sup/chap01/5NCZ.tex",
+  "summary": "Déterminer l'expression analytique dans le plan complexe des transformations géométriques élémentaires (translation, symétrie, rotation, homothétie, similitude) à partir de leurs paramètres géométriques. L'exercice consiste à identifier la forme générale de l'application affine et à calculer le terme constant en utilisant la condition d'invariance du centre ou du vecteur de translation.",
+  "concepts": [
+    "nombres complexes",
+    "transformations du plan",
+    "application affine",
+    "géométrie du plan complexe",
+    "point fixe"
+  ],
+  "methods": [
+    "identification de la forme générale de l'application",
+    "résolution d'équation pour déterminer le paramètre constant",
+    "utilisation de la condition de point fixe",
+    "expression exponentielle des rotations"
+  ],
+  "objects": [
+    "application affine du plan complexe",
+    "vecteur de translation",
+    "centre de symétrie",
+    "centre de rotation",
+    "centre d'homothétie"
+  ],
+  "content_hash": "a9b6ba2975eced2f4964dd50a5e91f127d3c31d8e014256ffaa8024d89e9bc2c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:46:07.523Z"
+}

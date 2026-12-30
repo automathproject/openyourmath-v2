@@ -1,0 +1,28 @@
+{
+  "uuid": "Xwt2",
+  "source_path": "cours-sup/chap25/Xwt2.tex",
+  "summary": "Démontrer que la matrice carrée définie par des coefficients binomiaux alternés est une racine cubique de l'identité, puis en déduire une identité combinatoire double. L'exercice s'appuie sur la représentation matricielle d'un endomorphisme de l'espace des polynômes de degré inférieur à n.",
+  "concepts": [
+    "endomorphisme",
+    "matrice d'une application linéaire",
+    "puissance d'une matrice",
+    "coefficients binomiaux",
+    "espace vectoriel des polynômes",
+    "matrice identité"
+  ],
+  "methods": [
+    "calcul de la matrice dans une base",
+    "composition d'endomorphismes",
+    "développement par la formule du binôme",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "matrice carrée",
+    "polynôme",
+    "somme double",
+    "endomorphisme"
+  ],
+  "content_hash": "3c84a59000d393c45c5d135eec1753770736ad87afe3871228726160b0220e1b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:35:05.219Z"
+}

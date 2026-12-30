@@ -1,0 +1,25 @@
+{
+  "uuid": "jzyJ",
+  "source_path": "cours-sup/chap21/jzyJ.tex",
+  "summary": "Démontrer que si une fonction polynôme à coefficients complexes est nulle sur tout le plan complexe, alors tous ses coefficients sont nuls. L'exercice propose de le faire en évaluant une intégrale définie sur le cercle unité de deux manières différentes, exploitant la nullité de la fonction et le développement en série de Fourier.",
+  "concepts": [
+    "polynôme complexe",
+    "orthogonalité des fonctions exponentielles",
+    "développement en série de Fourier",
+    "intégrale définie",
+    "paramétrage du cercle unité"
+  ],
+  "methods": [
+    "linéarité de l'intégrale",
+    "calcul d'intégrale d'exponentielle complexe",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "polynôme",
+    "intégrale définie",
+    "exponentielle complexe"
+  ],
+  "content_hash": "80dd1ba78f1431fe24b6918585b3d466a5f1ffd1aec337754b27f46503d5abd8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:15:12.123Z"
+}

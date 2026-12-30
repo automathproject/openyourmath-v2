@@ -1,0 +1,27 @@
+{
+  "uuid": "NbWa",
+  "source_path": "cours-sup/annexeA/NbWa.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'un point fixe pour une application croissante définie sur l'ensemble des parties d'un ensemble E. Il s'agit de prouver que l'intersection de la famille des ensembles stables par inclusion est un point fixe de l'application.",
+  "concepts": [
+    "point fixe",
+    "application croissante",
+    "inclusion",
+    "ensemble des parties",
+    "intersection d'une famille d'ensembles",
+    "ordre partiel"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "utilisation de la définition de l'intersection",
+    "raisonnement par l'absurde ou par contraposée implicite",
+    "application de la monotonie"
+  ],
+  "objects": [
+    "application de l'ensemble des parties dans lui-même",
+    "famille d'ensembles",
+    "ensemble stable par inclusion"
+  ],
+  "content_hash": "831a3f71a3aa06faecdbb32b6ca87e1a0417f431a59516d398642129b86d694d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:22:59.425Z"
+}

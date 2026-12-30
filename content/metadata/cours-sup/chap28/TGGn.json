@@ -1,0 +1,29 @@
+{
+  "uuid": "TGGn",
+  "source_path": "cours-sup/chap28/TGGn.tex",
+  "summary": "Démontrer que la composée de trois demi-tours de l'espace est elle-même un demi-tour si les trois axes admettent une perpendiculaire commune, et étudier la réciproque de cette propriété. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne de l'espace.",
+  "concepts": [
+    "demi-tour",
+    "isométrie de l'espace",
+    "perpendiculaire commune",
+    "vissage",
+    "symétrie centrale",
+    "rotation",
+    "translation"
+  ],
+  "methods": [
+    "analyse de la restriction à une droite invariante",
+    "projection sur un plan perpendiculaire",
+    "composition de symétries orthogonales",
+    "classification des isométries de l'espace"
+  ],
+  "objects": [
+    "droites de l'espace",
+    "composée d'isométries",
+    "perpendiculaire commune",
+    "axe de rotation"
+  ],
+  "content_hash": "49ba4af0b50be152169d34b2dd78badfad948aa4c44ed5d4262d5e3038edac94",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:57:26.703Z"
+}

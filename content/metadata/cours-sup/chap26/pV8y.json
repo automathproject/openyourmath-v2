@@ -1,0 +1,29 @@
+{
+  "uuid": "pV8y",
+  "source_path": "cours-sup/chap26/pV8y.tex",
+  "summary": "Démontrer que la conjugaison par un élément d'un groupe définit un automorphisme et que l'application associée est un morphisme de groupes. Appliquer ce résultat au groupe symétrique pour calculer l'image d'une transposition et d'un cycle par conjugaison.",
+  "concepts": [
+    "automorphisme de groupe",
+    "morphisme de groupes",
+    "conjugaison",
+    "groupe symétrique",
+    "transposition",
+    "cycle"
+  ],
+  "methods": [
+    "vérification de la compatibilité avec la loi de composition",
+    "démonstration de la bijectivité par construction de l'inverse",
+    "décomposition d'un cycle en produit de transpositions",
+    "calcul de l'image d'une permutation"
+  ],
+  "objects": [
+    "groupe abstrait",
+    "groupe symétrique",
+    "transposition",
+    "cycle",
+    "permutation"
+  ],
+  "content_hash": "502239cdee7b4201780335e4d5406915546348faf2ff2462d6be2738abc3fe0b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:45:48.886Z"
+}

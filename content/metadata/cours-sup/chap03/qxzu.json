@@ -1,0 +1,29 @@
+{
+  "uuid": "qxzu",
+  "source_path": "cours-sup/chap03/qxzu.tex",
+  "summary": "L'exercice demande d'identifier les caractéristiques géométriques d'une sphère à partir de son équation générale, puis d'étudier l'intersection de cette sphère avec un plan affine. Il s'agit de déterminer la nature de cette intersection et de calculer les coordonnées de son centre ainsi que son rayon.",
+  "concepts": [
+    "équation d'une sphère",
+    "équation d'un plan",
+    "distance point-plan",
+    "projection orthogonale",
+    "théorème de Pythagore",
+    "géométrie affine euclidienne"
+  ],
+  "methods": [
+    "complétion du carré",
+    "calcul de la distance point-plan",
+    "paramétrage d'une droite",
+    "résolution d'un système d'équations linéaires"
+  ],
+  "objects": [
+    "sphère",
+    "plan",
+    "cercle",
+    "vecteur normal",
+    "droite paramétrée"
+  ],
+  "content_hash": "32d68011e10430b7c4a1c76bc612d963a16aab1f8f30dca3e905b0aa9970e98c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:01:04.663Z"
+}

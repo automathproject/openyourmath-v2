@@ -1,26 +1,28 @@
 {
   "uuid": "btR8",
   "source_path": "exo7/2-L1/btR8.tex",
-  "summary": "L'exercice demande de démontrer qu'une suite définie par un terme trigonométrique divisé par une puissance de 2 est de Cauchy, et qu'une autre suite alternée avec un terme en 1/n ne l'est pas.",
+  "summary": "L'exercice demande de démontrer le caractère de Cauchy d'une suite définie par une fonction trigonométrique pondérée par une exponentielle, et de réfuter ce caractère pour une suite alternée avec un terme en 1/n. Il s'agit d'appliquer la définition formelle de la convergence de Cauchy pour valider ou invalider la propriété sur ces deux exemples spécifiques.",
   "concepts": [
     "suite de Cauchy",
     "convergence des suites",
-    "suite définie par récurrence",
-    "critère de Cauchy"
+    "inégalité triangulaire",
+    "majoration de termes",
+    "critère de non-convergence"
   ],
   "methods": [
-    "étude de la différence entre termes consécutifs",
-    "majoration des termes",
-    "limite d'une suite"
+    "estimation de la différence entre deux termes généraux",
+    "choix d'un contre-exemple pour epsilon",
+    "analyse de la différence entre termes consécutifs",
+    "démonstration par la définition"
   ],
   "objects": [
-    "suite trigonométrique",
-    "suite alternée",
-    "suite numérique"
+    "suite numérique",
+    "terme général",
+    "paramètre epsilon"
   ],
-  "content_hash": "60eabeb3d64e083514826569331f1677b1b0934fc05287bd423d438cd9c5f769",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:24:51.954Z",
+  "content_hash": "0fcab55794c7ba7322e8713e6b8d988e46fc9884e842899ef0e517688edbdd50",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:18:44.307Z",
   "previous_content_hash": "81ebd4891e56be3d1fe948e04b23d35bc160fc46a3571b96e077bf0f2953f562",
   "revalidated_at": "2026-09-01T13:56:30.573Z"
 }

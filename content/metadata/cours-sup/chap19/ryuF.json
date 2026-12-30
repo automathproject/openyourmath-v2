@@ -1,0 +1,25 @@
+{
+  "uuid": "ryuF",
+  "source_path": "cours-sup/chap19/ryuF.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des éléments d'un anneau commutatif dont la valeur absolue ultramétrique est inférieure ou égale à un est un sous-anneau. Il s'agit de vérifier les axiomes de sous-anneau (stabilité par addition, opposé et multiplication) à partir des propriétés de l'application de valeur absolue.",
+  "concepts": [
+    "anneau commutatif",
+    "sous-anneau",
+    "valeur absolue ultramétrique",
+    "stabilité par opération",
+    "image réciproque"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-anneau",
+    "démonstration par les propriétés de l'application",
+    "utilisation de l'inégalité ultramétrique"
+  ],
+  "objects": [
+    "anneau",
+    "application de valeur absolue",
+    "ensemble défini par une inégalité"
+  ],
+  "content_hash": "e8de9e90b7a5c7be89285c7914bdc7ac69208a1f75e1ba92b2f98b32f3e1c36d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:46:37.533Z"
+}

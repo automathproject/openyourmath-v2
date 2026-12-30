@@ -1,0 +1,26 @@
+{
+  "uuid": "15nQ",
+  "source_path": "cours-sup/chap22/15nQ.tex",
+  "summary": "Démontrer qu'une fraction rationnelle complexe qui est racine d'un polynôme unitaire à coefficients polynomiaux est nécessairement un polynôme. L'exercice s'inscrit dans l'étude des propriétés arithmétiques des fractions rationnelles et fait écho au théorème de Gauss pour les entiers.",
+  "concepts": [
+    "fraction rationnelle",
+    "polynôme unitaire",
+    "théorème de Gauss",
+    "polynômes premiers entre eux",
+    "intégrité de l'anneau des polynômes"
+  ],
+  "methods": [
+    "décomposition en polynômes premiers entre eux",
+    "changement de dénominateur commun",
+    "argument de divisibilité",
+    "réduction à l'absurde"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "équation polynomiale"
+  ],
+  "content_hash": "5f233e028bde2ec5d23594cfe9db867131f8a5dc8ab7228383abcc94bba25501",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:55:30.211Z"
+}

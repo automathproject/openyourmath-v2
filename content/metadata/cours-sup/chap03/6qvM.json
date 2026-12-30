@@ -1,0 +1,28 @@
+{
+  "uuid": "6qvM",
+  "source_path": "cours-sup/chap03/6qvM.tex",
+  "summary": "L'exercice demande de déterminer l'équation cartésienne d'un plan défini par une représentation paramétrique, de calculer la distance d'un point à ce plan et de trouver l'équation de la droite perpendiculaire au plan passant par ce point.",
+  "concepts": [
+    "représentation paramétrique d'un plan",
+    "équation cartésienne d'un plan",
+    "vecteur normal",
+    "produit vectoriel",
+    "distance d'un point à un plan",
+    "droite perpendiculaire à un plan"
+  ],
+  "methods": [
+    "calcul du produit vectoriel",
+    "détermination de l'équation cartésienne à partir d'un point et d'un vecteur normal",
+    "application de la formule de la distance point-plan",
+    "écriture paramétrique et cartésienne d'une droite"
+  ],
+  "objects": [
+    "plan de l'espace",
+    "vecteurs directeurs",
+    "point de l'espace",
+    "droite de l'espace"
+  ],
+  "content_hash": "62e66e6e4e260462a334a22da8544a3a37d505bb1a6d028ba49b2d578baf919b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:03:18.758Z"
+}

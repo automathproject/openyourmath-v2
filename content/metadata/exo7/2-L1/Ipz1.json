@@ -1,27 +1,28 @@
 {
   "uuid": "Ipz1",
   "source_path": "exo7/2-L1/Ipz1.tex",
-  "summary": "On considère deux suites convergentes et on demande de montrer la convergence d'une suite définie comme une moyenne pondérée des produits des termes des deux suites.",
+  "summary": "Démontrer que la moyenne arithmétique des produits croisés de deux suites convergentes tend vers le produit de leurs limites. L'exercice porte sur la convergence d'une somme de convolution normalisée.",
   "concepts": [
-    "convergence de suites",
-    "limite de suites",
-    "moyenne pondérée",
-    "produit de suites",
-    "théorème des gendarmes"
+    "convergence de suite",
+    "théorème de Cesàro",
+    "bornitude d'une suite convergente",
+    "inégalité triangulaire",
+    "majoration de somme"
   ],
   "methods": [
-    "passage à la limite",
-    "utilisation de la linéarité de la limite",
-    "majoration"
+    "décomposition additive",
+    "estimation par majorant",
+    "application du théorème de Cesàro",
+    "changement d'indice de sommation"
   ],
   "objects": [
     "suite numérique",
-    "moyenne arithmétique pondérée",
-    "produit de termes de suites"
+    "somme de convolution",
+    "moyenne arithmétique"
   ],
-  "content_hash": "75471fe8fba0b9ed508d34dde3cb78057314b673e29c9e8084d37f1fad55f7f2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:12:33.932Z",
+  "content_hash": "abee1a6252805b03ad39ab669f9c6da21af683720f554578f67b32777d1dc750",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:03:37.089Z",
   "previous_content_hash": "845665f93bc785b7992c72425ff49b41089c1bf2e456f4f3a8a4de5e99b85c60",
   "revalidated_at": "2026-09-01T13:56:29.000Z"
 }

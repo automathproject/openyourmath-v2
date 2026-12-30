@@ -1,0 +1,29 @@
+{
+  "uuid": "J2o7",
+  "source_path": "cours-sup/chap02/J2o7.tex",
+  "summary": "Démontrer l'alignement de trois points construits à partir de deux diamètres d'un cercle et de symétries affines. L'exercice se situe dans le cadre de la géométrie affine euclidienne du plan, où les points sont définis par des intersections de droites et des symétries.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "alignement de points",
+    "colinéarité de vecteurs",
+    "paramétrage du cercle",
+    "symétrie axiale",
+    "repère orthonormé"
+  ],
+  "methods": [
+    "choix d'un repère orthonormé",
+    "paramétrage trigonométrique",
+    "calcul de coordonnées par intersection de droites",
+    "vérification de la colinéarité par déterminant nul"
+  ],
+  "objects": [
+    "cercle",
+    "diamètre",
+    "vecteur directeur",
+    "droite",
+    "point symétrique"
+  ],
+  "content_hash": "a51bace888490226c0a4386e168fb513075bc44ebf2a39a04b8223de9e2018a3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:56:34.028Z"
+}

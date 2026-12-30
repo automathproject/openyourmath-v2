@@ -1,0 +1,24 @@
+{
+  "uuid": "Mg0g",
+  "source_path": "cours-sup/chap10/Mg0g.tex",
+  "summary": "Démontrer la convergence ou la divergence d'une suite croissante à partir du comportement d'une de ses suites extraites. L'exercice s'appuie sur la relation entre une suite et ses sous-suites pour établir la nature de la limite.",
+  "concepts": [
+    "convergence d'une suite",
+    "divergence d'une suite",
+    "suite croissante",
+    "suite extraite",
+    "théorème de la limite monotone"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "propriété de passage à la limite des suites extraites",
+    "argumentation par contraposée"
+  ],
+  "objects": [
+    "suite numérique",
+    "suite extraite"
+  ],
+  "content_hash": "5338be67205b2eaa3409ac45ec79c594bb35f33de24b1b73313e17f25cb68fc7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:06:53.442Z"
+}

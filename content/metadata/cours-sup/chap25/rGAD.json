@@ -1,0 +1,27 @@
+{
+  "uuid": "rGAD",
+  "source_path": "cours-sup/chap25/rGAD.tex",
+  "summary": "Calcul des produits de la matrice de Jordan nilpotente de taille n avec sa transposée. L'exercice s'appuie sur l'interprétation de ces matrices comme les représentations d'endomorphismes de décalage dans la base canonique.",
+  "concepts": [
+    "matrice de Jordan",
+    "matrice nilpotente",
+    "transposée d'une matrice",
+    "endomorphisme vectoriel",
+    "matrice d'un endomorphisme",
+    "composition d'endomorphismes"
+  ],
+  "methods": [
+    "interprétation par endomorphismes",
+    "calcul de l'image des vecteurs de base",
+    "multiplication matricielle"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice transposée",
+    "endomorphisme de décalage",
+    "base canonique"
+  ],
+  "content_hash": "eaeacbbe0589599a393075d0a0dbc18e9b9b80d636e6c10e789ea0ad5ae870c9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:41:42.645Z"
+}

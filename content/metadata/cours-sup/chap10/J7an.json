@@ -1,0 +1,24 @@
+{
+  "uuid": "J7an",
+  "source_path": "cours-sup/chap10/J7an.tex",
+  "summary": "Étude de la convergence d'une suite définie par un produit de 2n facteurs dépendant de l'indice. L'exercice demande de déterminer le comportement asymptotique de cette suite, qui diverge vers l'infini.",
+  "concepts": [
+    "convergence d'une suite",
+    "divergence vers l'infini",
+    "produit fini",
+    "minoration",
+    "comparaison de suites"
+  ],
+  "methods": [
+    "minoration terme à terme",
+    "comparaison avec une suite géométrique",
+    "estimation de bornes inférieures"
+  ],
+  "objects": [
+    "suite définie par un produit",
+    "suite géométrique"
+  ],
+  "content_hash": "fe1a2d633a592763f7ea74c9c43e241e7059d8e51a4a2f8f9a185b213e87578d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:03:58.769Z"
+}

@@ -1,27 +1,28 @@
 {
   "uuid": "cFG8",
   "source_path": "exo7/2-L1/cFG8.tex",
-  "summary": "L'exercice demande de déterminer les valeurs réelles de α pour lesquelles la série numérique αⁿ converge et de calculer sa somme. Il s'ensuit une application à l'écriture en base 10 et en base k des nombres 1/9, 1/11, 1/(k-1) et 1/(k+1).",
+  "summary": "Déterminer les conditions de convergence et la somme de la série géométrique pour un paramètre réel. Appliquer ce résultat pour déterminer l'écriture décimale périodique de fractions spécifiques et généraliser cette représentation en base entière arbitraire.",
   "concepts": [
-    "série numérique",
-    "convergence de série",
-    "somme de série",
-    "écriture en base",
-    "nombre rationnel"
+    "série géométrique",
+    "convergence d'une série numérique",
+    "critère de divergence",
+    "somme d'une série",
+    "représentation positionnelle des nombres"
   ],
   "methods": [
-    "calcul de somme de série géométrique",
-    "détermination de convergence de série",
-    "transposition en écriture décimale"
+    "calcul de la somme partielle",
+    "passage à la limite",
+    "substitution de paramètre",
+    "développement en série"
   ],
   "objects": [
-    "série géométrique",
-    "nombre rationnel",
-    "base de numération"
+    "série numérique",
+    "fraction rationnelle",
+    "base entière"
   ],
-  "content_hash": "eb773a0064ffcd30f20ac85cd0bb22b801b779a6f74c330144fa7d36ba52ad2a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:25:06.500Z",
+  "content_hash": "b611393fa12d77b953ddc2d48343c4fbcc1c7e6a649bb3712285be01c4a2d7c9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:47:46.568Z",
   "previous_content_hash": "a77c281a31ecbb08c74ed4f522ab1756f8f11d15f834582f2027337ae152a7fd",
   "revalidated_at": "2026-09-01T13:56:30.602Z"
 }

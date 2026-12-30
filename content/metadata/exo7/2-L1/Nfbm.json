@@ -1,28 +1,27 @@
 {
   "uuid": "Nfbm",
   "source_path": "exo7/2-L1/Nfbm.tex",
-  "summary": "L'exercice demande de déterminer les suites convergentes qui vérifient l'équation de récurrence linéaire d'ordre 2 donnée par 2u_{n+2} = 7u_{n+1} - 3u_n.",
+  "summary": "Déterminer l'ensemble des suites convergentes vérifiant une relation de récurrence linéaire d'ordre 2 à coefficients constants. L'exercice consiste à identifier les conditions sur les paramètres de la solution générale garantissant la convergence de la suite.",
   "concepts": [
-    "équation de récurrence linéaire",
-    "suite récurrente",
+    "suite récurrente linéaire",
+    "équation caractéristique",
     "convergence de suite",
-    "valeur propre",
-    "vecteur propre",
-    "solution générale"
+    "solution générale d'une récurrence",
+    "racines de polynôme"
   ],
   "methods": [
-    "résolution d'équation de récurrence linéaire",
-    "calcul du polynôme caractéristique",
-    "diagonalisation"
+    "résolution de l'équation caractéristique",
+    "analyse asymptotique des termes de la suite",
+    "détermination des conditions de convergence"
   ],
   "objects": [
-    "suite récurrente linéaire",
+    "suite numérique",
     "polynôme caractéristique",
-    "valeurs propres"
+    "suite géométrique"
   ],
-  "content_hash": "5c38b3d2b90c7f9e66007f69ad28284a130a676abcde4fdcf5821ae0235692e6",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:15:24.183Z",
+  "content_hash": "e5791e27e7c7fe096fbb873a5a203028b11ae3bc8127a54ca40cf8f604d3aa1b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:07:53.037Z",
   "previous_content_hash": "4ed365913801b1dfb50f0a253122171e8ba4978aa7bc659e82124473846d97ab",
   "revalidated_at": "2026-09-01T13:56:29.389Z"
 }

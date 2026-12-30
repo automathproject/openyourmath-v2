@@ -1,0 +1,25 @@
+{
+  "uuid": "FqIM",
+  "source_path": "cours-sup/chap22/FqIM.tex",
+  "summary": "L'exercice demande la décomposition en éléments simples d'une fraction rationnelle dont le dénominateur présente un facteur double. L'objectif est d'isoler la partie entière et les termes simples associés aux pôles du dénominateur.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "partie entière",
+    "pôle multiple",
+    "polynôme"
+  ],
+  "methods": [
+    "division euclidienne de polynômes",
+    "détermination des coefficients par identification",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme du troisième degré",
+    "polynôme du second degré"
+  ],
+  "content_hash": "1678a25878e6b6cc3f667751583424aac1ce80386fa44522390c2ebb599dc57b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:01:23.796Z"
+}

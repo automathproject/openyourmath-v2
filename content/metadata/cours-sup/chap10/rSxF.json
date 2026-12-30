@@ -1,0 +1,27 @@
+{
+  "uuid": "rSxF",
+  "source_path": "cours-sup/chap10/rSxF.tex",
+  "summary": "Étude de la convergence de deux suites définies par le terme général impliquant la partie entière de nx. L'exercice demande de déterminer la limite de la première suite et le comportement asymptotique de la seconde selon le signe du réel x.",
+  "concepts": [
+    "partie entière",
+    "encadrement",
+    "théorème des gendarmes",
+    "convergence de suite",
+    "divergence de suite",
+    "inégalité"
+  ],
+  "methods": [
+    "encadrement par la partie entière",
+    "théorème des gendarmes",
+    "comparaison de suites",
+    "discussion selon le signe du paramètre"
+  ],
+  "objects": [
+    "suite numérique",
+    "partie entière",
+    "réel non nul"
+  ],
+  "content_hash": "16d1a8e30474e4ade636532cf57eebbc65d7abfec811d9b467a6149910d73f30",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:29:57.772Z"
+}

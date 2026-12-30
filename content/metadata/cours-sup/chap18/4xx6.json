@@ -1,0 +1,26 @@
+{
+  "uuid": "4xx6",
+  "source_path": "cours-sup/chap18/4xx6.tex",
+  "summary": "Calcul de l'intégrale double d'une fonction polynomiale sur un domaine délimité par deux cercles et l'axe des abscisses. L'exercice implique la description du domaine d'intégration et l'évaluation de l'intégrale via un changement de coordonnées.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "jacobien",
+    "domaine d'intégration",
+    "trigonométrie"
+  ],
+  "methods": [
+    "changement de variable en coordonnées polaires",
+    "détermination des bornes d'intégration",
+    "intégration immédiate",
+    "simplification trigonométrique"
+  ],
+  "objects": [
+    "fonction polynomiale de deux variables",
+    "domaine plan",
+    "cercle"
+  ],
+  "content_hash": "b19abb624c198f99801c50c9912ec068c968b8819d374038fe2ee46bc18fdac7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:16:41.867Z"
+}

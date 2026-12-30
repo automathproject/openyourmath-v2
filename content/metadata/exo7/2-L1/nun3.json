@@ -1,29 +1,30 @@
 {
   "uuid": "nun3",
   "source_path": "exo7/2-L1/nun3.tex",
-  "summary": "Calcul des limites de quatre suites différentes lorsque celles-ci convergent. Les suites impliquent des expressions algébriques, trigonométriques et des racines carrées.",
+  "summary": "Calcul des limites de quatre suites numériques définies par des expressions impliquant des racines carrées, des fonctions trigonométriques et des fractions. L'exercice demande de déterminer la convergence ou la divergence de chaque suite et de trouver la valeur de la limite lorsque celle-ci existe.",
   "concepts": [
-    "limite de suite",
+    "limite d'une suite",
     "convergence",
-    "fonction trigonométrique",
-    "racine carrée",
-    "expression algébrique"
+    "divergence",
+    "bornéité",
+    "équivalents asymptotiques",
+    "fonctions trigonométriques"
   ],
   "methods": [
-    "développement limité",
-    "simplification algébrique",
-    "utilisation de propriétés trigonométriques",
-    "comparaison de termes dominants"
+    "rationalisation",
+    "factorisation par le terme dominant",
+    "analyse par parité",
+    "encadrement"
   ],
   "objects": [
     "suite numérique",
-    "fonction trigonométrique",
-    "racine carrée",
-    "expression algébrique"
+    "expression algébrique",
+    "fonction sinus",
+    "fonction cosinus"
   ],
-  "content_hash": "b8f3e64b7758c4a0be84509a2e556027bbe9f51dfdf8f592c70b59cdabbcf7dc",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:34:09.661Z",
+  "content_hash": "dbe403981d4ce0b0a104a05224a47fac7867f208679ce05b3e5b4c34c83c87f6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:28:00.153Z",
   "previous_content_hash": "76d306b4815bed3733839b7cd9c8fa8cc8550628383f31300e0b11c55ab0c1ee",
   "revalidated_at": "2026-09-01T13:56:32.144Z"
 }

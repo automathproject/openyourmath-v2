@@ -1,0 +1,28 @@
+{
+  "uuid": "xJMv",
+  "source_path": "cours-sup/chap25/xJMv.tex",
+  "summary": "L'exercice demande de vérifier qu'une famille de vecteurs constitue une base, de calculer la matrice de passage vers cette nouvelle base et d'en déduire la matrice de la puissance n-ième d'un endomorphisme dans la base initiale. Le contexte est l'algèbre linéaire sur un espace vectoriel de dimension 3.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "matrice de passage",
+    "changement de base",
+    "diagonalisation",
+    "puissance d'une matrice",
+    "déterminant"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "formule de changement de base",
+    "inversion de matrice",
+    "calcul de puissance de matrice diagonale"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "famille de vecteurs",
+    "endomorphisme",
+    "matrice diagonale"
+  ],
+  "content_hash": "aa446170e13bf62b1231cbbe8e23b275c07b87ac42c99a2c5f8a30098303f423",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:43:07.585Z"
+}

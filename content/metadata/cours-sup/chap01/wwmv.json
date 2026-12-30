@@ -1,0 +1,28 @@
+{
+  "uuid": "wwmv",
+  "source_path": "cours-sup/chap01/wwmv.tex",
+  "summary": "Démontrer que le triangle formé par les sommets de deux triangles rectangles isocèles construits sur les côtés d'un triangle donné et le milieu du troisième côté est lui-même rectangle et isocèle. L'exercice s'inscrit dans le cadre de la géométrie plane utilisant les nombres complexes.",
+  "concepts": [
+    "nombres complexes",
+    "rotation plane",
+    "affixe",
+    "milieu d'un segment",
+    "triangle rectangle isocèle",
+    "isométrie directe"
+  ],
+  "methods": [
+    "choix du repère par transformation affine",
+    "écriture de la rotation par multiplication par i",
+    "résolution d'équations complexes",
+    "identification de la relation d'image par rotation"
+  ],
+  "objects": [
+    "triangle",
+    "point milieu",
+    "affixe",
+    "rotation"
+  ],
+  "content_hash": "a3b1b34aff09dab0a8c93d979ec39b18b8111251df3ec48517824a56f4f3df08",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:54:08.360Z"
+}

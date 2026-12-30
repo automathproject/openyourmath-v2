@@ -1,27 +1,30 @@
 {
   "uuid": "AuGs",
   "source_path": "exo7/2-L1/AuGs.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence trigonométrique avec condition initiale. On demande d'analyser le comportement de la suite.",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence de la forme u_{n+1} = f(u_n) avec f(x) = cos(x). L'exercice demande de déterminer la limite de la suite et de justifier sa convergence à partir d'une valeur initiale arbitraire.",
   "concepts": [
-    "suite définie par récurrence",
-    "fonction cosinus",
-    "convergence d'une suite",
     "point fixe",
-    "stabilité d'un point fixe"
+    "stabilité d'un intervalle",
+    "inégalité des accroissements finis",
+    "convergence d'une suite",
+    "monotonie d'une fonction",
+    "théorème des valeurs intermédiaires"
   ],
   "methods": [
-    "analyse de la monotonie",
-    "recherche de points fixes",
-    "étude de la limite"
+    "encadrement de la suite",
+    "démonstration de l'existence et de l'unicité d'un point fixe",
+    "estimation de la vitesse de convergence",
+    "analyse de la dérivée pour majorer le taux de contraction"
   ],
   "objects": [
     "suite numérique",
-    "fonction cosinus",
-    "condition initiale"
+    "fonction trigonométrique",
+    "intervalle borné",
+    "point fixe"
   ],
-  "content_hash": "c83c8643ff0c16e4ac3bf84114a9de4b44c22cf12d86a16e5062f4233e6df9ab",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:06:58.590Z",
+  "content_hash": "6f999ad149b3a8856dba11179f089c1db6490f159d3d5ebe31ad9664960f2045",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:56:02.255Z",
   "previous_content_hash": "15223ae8be59c282624c8205e095c40627f847325c877cb9f896fa7743b88aa3",
   "revalidated_at": "2026-09-01T13:56:28.399Z"
 }

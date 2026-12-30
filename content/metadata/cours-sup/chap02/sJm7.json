@@ -1,0 +1,28 @@
+{
+  "uuid": "sJm7",
+  "source_path": "cours-sup/chap02/sJm7.tex",
+  "summary": "Démontrer que les médiatrices des côtés d'un triangle non dégénéré sont concourantes en un point unique, qui est le centre du cercle circonscrit. L'exercice propose deux approches : une preuve géométrique basée sur les propriétés de symétrie et une vérification analytique par calcul de coordonnées dans un repère orthonormé.",
+  "concepts": [
+    "médiatrice d'un segment",
+    "cercle circonscrit",
+    "concurrence de droites",
+    "géométrie affine du plan",
+    "équation cartésienne d'une droite",
+    "vecteur normal"
+  ],
+  "methods": [
+    "argument géométrique par symétrie",
+    "choix d'un repère orthonormé adapté",
+    "calcul de coordonnées de milieux",
+    "résolution d'un système d'équations linéaires"
+  ],
+  "objects": [
+    "triangle",
+    "droites",
+    "points du plan",
+    "vecteurs"
+  ],
+  "content_hash": "a95124434f2f774b2c12d70f38772de39e4558877c2ba126d2642952da2d7c9a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:53:57.252Z"
+}

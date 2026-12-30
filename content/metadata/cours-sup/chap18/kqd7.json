@@ -1,0 +1,25 @@
+{
+  "uuid": "kqd7",
+  "source_path": "cours-sup/chap18/kqd7.tex",
+  "summary": "Calcul de l'intégrale double de la fonction sin(x² + y²) sur un disque centré à l'origine. L'exercice met en œuvre le passage en coordonnées polaires pour simplifier l'intégration sur un domaine circulaire.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "jacobien",
+    "symétrie radiale",
+    "intégrale définie"
+  ],
+  "methods": [
+    "changement de variables en coordonnées polaires",
+    "substitution dans l'intégrale",
+    "calcul d'aire élémentaire en polaires"
+  ],
+  "objects": [
+    "disque",
+    "fonction trigonométrique",
+    "intégrale multiple"
+  ],
+  "content_hash": "6780d69a7558c097d7ab32a56dd8720ccee616b49153ac69a82f6619195ec80b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:19:52.136Z"
+}

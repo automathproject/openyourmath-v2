@@ -1,0 +1,28 @@
+{
+  "uuid": "EWEp",
+  "source_path": "cours-sup/chap02/EWEp.tex",
+  "summary": "Déterminer le lieu géométrique du milieu du segment reliant deux points situés sur deux cercles distincts, sous la contrainte que les tangentes aux cercles en ces points soient orthogonales. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "lieu géométrique",
+    "orthogonalité de vecteurs",
+    "paramétrage trigonométrique",
+    "nombres complexes",
+    "cercle"
+  ],
+  "methods": [
+    "choix d'un repère orthonormé",
+    "paramétrage par l'argument",
+    "calcul du produit scalaire",
+    "simplification d'expression complexe"
+  ],
+  "objects": [
+    "cercle",
+    "tangente",
+    "milieu de segment",
+    "vecteur directeur"
+  ],
+  "content_hash": "2539fd6312a2bbc620f3967dcf61191522f03185656ecc38b278a24be58fb3d6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:55:29.872Z"
+}

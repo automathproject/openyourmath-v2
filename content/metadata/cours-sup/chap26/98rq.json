@@ -1,0 +1,26 @@
+{
+  "uuid": "98rq",
+  "source_path": "cours-sup/chap26/98rq.tex",
+  "summary": "Démontrer que le groupe symétrique est engendré par les transpositions impliquant un élément fixe, et que le groupe alterné est engendré par les cycles de longueur trois. L'exercice s'inscrit dans l'étude des systèmes de générateurs des groupes de permutations.",
+  "concepts": [
+    "groupe symétrique",
+    "groupe alterné",
+    "transposition",
+    "cycle",
+    "générateurs d'un groupe",
+    "permutation paire"
+  ],
+  "methods": [
+    "décomposition en transpositions",
+    "calcul de produit de permutations",
+    "identification de cycles"
+  ],
+  "objects": [
+    "permutation",
+    "transposition",
+    "cycle de longueur trois"
+  ],
+  "content_hash": "d607c044ac1e5f1c5919c6982458be2508e1c03faaab99ead88bf3871cf15ae5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:34:51.656Z"
+}

@@ -1,28 +1,27 @@
 {
   "uuid": "jsoY",
   "source_path": "exo7/2-L1/jsoY.tex",
-  "summary": "L'exercice demande d'approcher la somme d'une série alternée infinie en garantissant une précision d'erreur inférieure ou égale à 10⁻³.",
+  "summary": "Calculer une valeur approchée de la somme d'une série numérique alternée avec une précision garantie. L'exercice consiste à déterminer le nombre de termes nécessaires pour que l'erreur d'approximation reste inférieure ou égale à une tolérance donnée.",
   "concepts": [
     "série alternée",
-    "convergence absolue",
-    "convergence conditionnelle",
-    "erreur d'approximation",
+    "critère d'alternance",
     "somme partielle",
-    "critère de Leibniz"
+    "borne d'erreur",
+    "convergence de série numérique"
   ],
   "methods": [
-    "approximation de série alternée",
-    "estimation de reste",
-    "calcul de somme partielle"
+    "estimation de l'erreur par le premier terme négligé",
+    "calcul de somme partielle",
+    "résolution d'inégalité pour déterminer l'indice de coupure"
   ],
   "objects": [
     "série numérique",
-    "somme infinie",
-    "terme général"
+    "somme partielle",
+    "suite numérique"
   ],
-  "content_hash": "d2936593c0890cd419fdaf92e4006cf2bbf8692ec71dfb2a598f8922a32ca325",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:30:46.746Z",
+  "content_hash": "9e0fc33f1e1be332397bb2b45e8c47d048fab898bb551ccecc012e527670ebcc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:49:49.748Z",
   "previous_content_hash": "83adc16fc4f916555c08348ee913a4cf8dc50b59d2ebe1daaaac72cd7dbfd2b6",
   "revalidated_at": "2026-09-01T13:56:31.706Z"
 }

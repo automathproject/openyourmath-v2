@@ -1,0 +1,27 @@
+{
+  "uuid": "gaME",
+  "source_path": "cours-sup/chap02/gaME.tex",
+  "summary": "Déterminer l'ensemble des droites passant par un point fixe et situées à une distance donnée d'un autre point dans le plan euclidien. L'exercice implique de paramétrer ces droites et de résoudre une équation issue de la formule de distance point-droite.",
+  "concepts": [
+    "géométrie analytique du plan",
+    "équation cartésienne d'une droite",
+    "distance d'un point à une droite",
+    "pente d'une droite",
+    "équation du second degré"
+  ],
+  "methods": [
+    "paramétrage par la pente",
+    "application de la formule de distance point-droite",
+    "résolution d'une équation quadratique",
+    "vérification du cas particulier de la droite verticale"
+  ],
+  "objects": [
+    "droite du plan",
+    "point du plan",
+    "pente",
+    "distance"
+  ],
+  "content_hash": "520b788e3af4f7f8288b8a34310d3286627a735304e62431a500d8e2948632a2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:12:14.507Z"
+}

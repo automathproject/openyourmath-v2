@@ -1,0 +1,26 @@
+{
+  "uuid": "rwOm",
+  "source_path": "cours-sup/chap25/rwOm.tex",
+  "summary": "Déterminer le rang de trois matrices carrées et rectangulaires de dimensions variées. L'exercice consiste à réduire ces matrices à leur forme échelonnée pour identifier le nombre de pivots non nuls.",
+  "concepts": [
+    "rang d'une matrice",
+    "opérations élémentaires sur les lignes",
+    "opérations élémentaires sur les colonnes",
+    "forme échelonnée",
+    "pivot de Gauss"
+  ],
+  "methods": [
+    "réduction de Gauss",
+    "combinaison linéaire de lignes",
+    "permutation de lignes et de colonnes",
+    "normalisation des pivots"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "matrice rectangulaire 4x4",
+    "matrice rectangulaire 4x6"
+  ],
+  "content_hash": "6f8b278bc19afae6544eca893e97e6602891b8736a4ff17076ce038b418f9ca3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:41:54.721Z"
+}

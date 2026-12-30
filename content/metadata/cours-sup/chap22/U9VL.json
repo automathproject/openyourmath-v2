@@ -1,0 +1,26 @@
+{
+  "uuid": "U9VL",
+  "source_path": "cours-sup/chap22/U9VL.tex",
+  "summary": "Décomposition en éléments simples de fractions rationnelles à pôles simples dans le corps des nombres complexes. L'exercice porte sur le calcul des coefficients associés aux pôles, incluant le cas général des racines de l'unité pour le dénominateur $X^n-1$.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "pôle simple",
+    "racines de l'unité",
+    "corps des nombres complexes"
+  ],
+  "methods": [
+    "calcul des résidus",
+    "formule des coefficients pour pôles simples",
+    "factorisation du polynôme dénominateur",
+    "développement limité à l'infini"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "somme de fractions partielles"
+  ],
+  "content_hash": "c93a9ded047ccfa9422d340008097e14ea84b16713614c00017871e8252ad151",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:07:58.494Z"
+}

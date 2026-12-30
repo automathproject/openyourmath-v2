@@ -1,0 +1,26 @@
+{
+  "uuid": "W1EC",
+  "source_path": "cours-sup/chap21/W1EC.tex",
+  "summary": "Résolution de quatre équations fonctionnelles polynomiales sur le corps des nombres complexes. L'exercice demande de déterminer l'ensemble des polynômes satisfaisant des relations impliquant la composition, la multiplication et le changement de variable, en exploitant principalement les propriétés du degré.",
+  "concepts": [
+    "degré d'un polynôme",
+    "composition de polynômes",
+    "polynôme constant",
+    "polynôme nul",
+    "équation fonctionnelle"
+  ],
+  "methods": [
+    "analyse du degré",
+    "identification des coefficients",
+    "discussion par cas",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "équation polynomiale",
+    "polynôme constant"
+  ],
+  "content_hash": "0a93a420c7083be7c40bb3ccbf49d6ec79953921f395d198bd798e7c251b7377",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:09:54.716Z"
+}

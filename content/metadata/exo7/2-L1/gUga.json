@@ -1,25 +1,28 @@
 {
   "uuid": "gUga",
   "source_path": "exo7/2-L1/gUga.tex",
-  "summary": "On considère deux suites réelles tendant vers l'infini et dont la différence successive tend vers 0. On demande de montrer que l'ensemble des différences entre termes de ces suites est dense dans ℝ.",
+  "summary": "Démontrer que l'ensemble des différences entre deux suites réelles divergentes vers l'infini, dont l'une a des différences consécutives tendant vers zéro, est dense dans l'ensemble des réels. L'exercice s'appuie sur la définition topologique de la densité et les propriétés asymptotiques des suites.",
   "concepts": [
-    "suite réelle",
-    "limite infinie",
-    "densité dans ℝ",
-    "suite convergente",
-    "ensemble dense"
+    "densité d'un sous-ensemble",
+    "convergence de suite",
+    "divergence vers l'infini",
+    "différence finie",
+    "propriété de l'ordre des réels"
   ],
   "methods": [
-    "étude de la limite",
-    "construction d'ensemble dense"
+    "preuve par contradiction implicite via l'approximation",
+    "choix du plus petit entier satisfaisant une condition",
+    "estimation par encadrement",
+    "utilisation de la définition de la limite"
   ],
   "objects": [
-    "suite numérique",
-    "ensemble de différences"
+    "suite réelle",
+    "ensemble de différences",
+    "entiers naturels"
   ],
-  "content_hash": "6fa83b8f053e5b65ba8b498d77da6f52b6bfa9caf3eacef2d50607b2fa7a1b4b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:28:05.720Z",
+  "content_hash": "f84b81b33ca25a452b59e4704277ca1f916c3432771db200ecd806d646f655a1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:22:39.319Z",
   "previous_content_hash": "c2a925c3f7a032624da5881cd841fb819606e1d37e723d1f1547c86d7db705bd",
   "revalidated_at": "2026-09-01T13:56:31.157Z"
 }

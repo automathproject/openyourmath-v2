@@ -1,0 +1,25 @@
+{
+  "uuid": "qH2k",
+  "source_path": "cours-sup/chap03/qH2k.tex",
+  "summary": "Calculer la somme des carrés des normes des produits vectoriels d'un vecteur unitaire avec les vecteurs d'une base orthonormale directe. En déduire une borne inférieure pour la plus grande de ces normes.",
+  "concepts": [
+    "produit vectoriel",
+    "norme euclidienne",
+    "base orthonormale",
+    "vecteur unitaire",
+    "argument par l'absurde"
+  ],
+  "methods": [
+    "calcul des coordonnées du produit vectoriel",
+    "développement de la somme des carrés",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "vecteur unitaire",
+    "base orthonormale directe",
+    "somme de normes au carré"
+  ],
+  "content_hash": "62a52f334276b79ec8f78b907e4d5606038732dcbb13eb3fdcabb8f0a2910171",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:07:11.330Z"
+}

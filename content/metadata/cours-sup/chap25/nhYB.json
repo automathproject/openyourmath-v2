@@ -1,0 +1,27 @@
+{
+  "uuid": "nhYB",
+  "source_path": "cours-sup/chap25/nhYB.tex",
+  "summary": "L'exercice porte sur la transformation de Cayley appliquée à une matrice carrée, demandant de démontrer la commutation de la matrice transformée avec l'identité et d'exprimer la matrice initiale en fonction de la transformée. Le contexte est l'algèbre linéaire, spécifiquement l'étude des propriétés algébriques des matrices inversibles.",
+  "concepts": [
+    "commutation de matrices",
+    "matrice inversible",
+    "polynôme matriciel",
+    "algèbre des matrices",
+    "relation de dépendance linéaire"
+  ],
+  "methods": [
+    "manipulation algébrique des matrices",
+    "démonstration par commutation de polynômes",
+    "résolution d'équation matricielle",
+    "expression de l'inverse par polynôme"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice identité",
+    "matrice inverse",
+    "polynôme en une matrice"
+  ],
+  "content_hash": "654455d99f0a093163e342f2bd4f0ef26e5c6aba9191a254cf8f9f26fd1564cb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:40:18.412Z"
+}

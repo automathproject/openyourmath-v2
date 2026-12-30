@@ -1,0 +1,25 @@
+{
+  "uuid": "ESlu",
+  "source_path": "cours-sup/chap10/ESlu.tex",
+  "summary": "L'exercice demande de démontrer la convergence de la suite définie par le produit des impairs divisé par le produit des pairs, puis de déterminer sa limite. Il s'agit d'analyser le comportement asymptotique de cette suite en utilisant une suite auxiliaire construite à partir de son carré.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "convergence d'une suite",
+    "monotonie d'une suite",
+    "suite auxiliaire",
+    "produit fini"
+  ],
+  "methods": [
+    "étude du rapport des termes consécutifs",
+    "construction d'une suite auxiliaire",
+    "passage à la limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "produit de termes",
+    "suite auxiliaire"
+  ],
+  "content_hash": "d7ebcde5050f6894e38b2a27b34f4baf891ff32a91da31f006f5b6a054d755f9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:58:04.760Z"
+}

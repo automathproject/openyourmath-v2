@@ -1,0 +1,27 @@
+{
+  "uuid": "yhi8",
+  "source_path": "cours-sup/chap09/yhi8.tex",
+  "summary": "Démontrer l'existence des bornes supérieure et inférieure de l'ensemble des inverses d'une partie bornée de R, strictement positive. Exprimer ensuite le sup et l'inf de cet ensemble transformé en fonction des bornes de l'ensemble initial.",
+  "concepts": [
+    "borne supérieure",
+    "borne inférieure",
+    "monotonie de la fonction inverse",
+    "propriété de l'ordre dans R",
+    "image d'un ensemble par une fonction"
+  ],
+  "methods": [
+    "vérification de la majoration et de la minoration",
+    "raisonnement par passage à la borne supérieure",
+    "raisonnement par passage à la borne inférieure",
+    "inversion des inégalités"
+  ],
+  "objects": [
+    "partie de R",
+    "ensemble des inverses",
+    "borne supérieure",
+    "borne inférieure"
+  ],
+  "content_hash": "a77879ca6d5ce7d70361df8cc75819176d53bc676cab5d3ceb63c2a02b59671f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:42:27.309Z"
+}

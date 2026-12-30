@@ -1,0 +1,28 @@
+{
+  "uuid": "Gs6r",
+  "source_path": "cours-sup/chap02/Gs6r.tex",
+  "summary": "L'exercice demande de démontrer que la somme des distances d'un point intérieur à un triangle équilatéral à ses trois côtés est constante. Il propose deux approches : une première par le calcul analytique des distances à des droites, et une seconde par la décomposition de l'aire du triangle en sous-triangles.",
+  "concepts": [
+    "distance d'un point à une droite",
+    "équation cartésienne d'une droite",
+    "déterminant de deux vecteurs",
+    "aire d'un triangle",
+    "géométrie analytique du plan",
+    "propriété de constance de la somme des distances"
+  ],
+  "methods": [
+    "calcul de la distance à l'aide de la formule analytique",
+    "détermination de l'équation de droite par le déterminant nul",
+    "partition de l'aire en sous-triangles",
+    "utilisation de la formule de l'aire via le déterminant"
+  ],
+  "objects": [
+    "triangle équilatéral",
+    "point intérieur",
+    "droites supportant les côtés",
+    "aire du triangle"
+  ],
+  "content_hash": "3326b292080764800c639fdf744a9b1a6a14bf5e45462e3ab5e4d027495ddd72",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:10:12.318Z"
+}

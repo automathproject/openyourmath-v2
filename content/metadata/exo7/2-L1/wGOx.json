@@ -1,27 +1,27 @@
 {
   "uuid": "wGOx",
   "source_path": "exo7/2-L1/wGOx.tex",
-  "summary": "L'exercice définit deux suites récurrentes (uₙ) et (vₙ) et demande de montrer par récurrence que leurs termes sont strictement positifs, puis qu'elles sont décroissantes et convergent vers des limites ℓ et ℓ'. On doit enfin prouver que ℓℓ' = 0 et déterminer ces limites.",
+  "summary": "Étude de la convergence de deux suites numériques définies par récurrence couplée. L'exercice demande de prouver la positivité, la monotonie décroissante et la convergence des suites, puis de déterminer leurs limites en exploitant une relation d'invariance entre elles.",
   "concepts": [
-    "suite récurrente",
-    "récurrence",
-    "convergence de suite",
-    "limite de suite",
-    "inégalité",
-    "monotonie"
+    "suite numérique définie par récurrence",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "limite d'une suite",
+    "suite constante",
+    "récurrence"
   ],
   "methods": [
-    "récurrence forte",
-    "étude de la monotonie",
-    "calcul de limite",
-    "analyse de la différence de suites"
+    "preuve par récurrence",
+    "étude du rapport des termes consécutifs",
+    "passage à la limite dans une relation de récurrence",
+    "calcul de différence de termes consécutifs"
   ],
   "objects": [
     "suite numérique",
-    "terme de suite",
-    "limite de suite"
+    "limite",
+    "relation de récurrence"
   ],
-  "content_hash": "ba71dfb68ce14ed7edc4511de57c4b7fc0b8c32b1482b734141658b19b61c0df",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:41:20.123Z"
+  "content_hash": "db6ffc0e7f3919c1db7b54fb0c228c54c1a870f8addcdb0e79eb779959cd820c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:35:29.817Z"
 }

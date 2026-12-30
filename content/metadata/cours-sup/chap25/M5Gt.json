@@ -1,0 +1,25 @@
+{
+  "uuid": "M5Gt",
+  "source_path": "cours-sup/chap25/M5Gt.tex",
+  "summary": "Déterminer l'ensemble des formes linéaires sur l'algèbre des matrices carrées réelles qui satisfont une condition d'invariance spécifique impliquant la transposition d'un facteur. L'exercice consiste à caractériser ces applications linéaires en exploitant la structure algébrique de l'espace des matrices.",
+  "concepts": [
+    "forme linéaire",
+    "algèbre des matrices",
+    "transposée d'une matrice",
+    "produit matriciel",
+    "base canonique de l'espace vectoriel"
+  ],
+  "methods": [
+    "évaluation sur une base",
+    "choix stratégique de matrices élémentaires",
+    "démonstration par contre-exemple implicite via l'annulation"
+  ],
+  "objects": [
+    "matrices élémentaires",
+    "matrice nulle",
+    "espace vectoriel des matrices carrées"
+  ],
+  "content_hash": "b61123684914840cde610d40e8f8c96057cecef235d253314f092e32b40669e4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:31:09.402Z"
+}

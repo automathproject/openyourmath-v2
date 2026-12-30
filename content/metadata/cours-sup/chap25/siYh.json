@@ -1,0 +1,29 @@
+{
+  "uuid": "siYh",
+  "source_path": "cours-sup/chap25/siYh.tex",
+  "summary": "Démontrer qu'une famille de matrices 3x3 paramétrées par un réel forme un groupe sous la multiplication, en exploitant les formules de trigonométrie pour identifier la loi de composition. Calculer le déterminant de ces matrices, soit par développement direct, soit par des arguments topologiques et algébriques liés à la structure de groupe.",
+  "concepts": [
+    "groupe",
+    "morphisme de groupes",
+    "matrice inversible",
+    "déterminant",
+    "formules de trigonométrie",
+    "continuité",
+    "sous-groupe"
+  ],
+  "methods": [
+    "calcul de produit de matrices",
+    "simplification trigonométrique",
+    "développement du déterminant",
+    "argument par bornes et continuité"
+  ],
+  "objects": [
+    "matrice 3x3",
+    "famille paramétrée de matrices",
+    "déterminant",
+    "application continue"
+  ],
+  "content_hash": "fd236a9e9dcb866b332cf3c9ebb27e38453ffc0ca0262826184572d2d3e812e4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:47:04.147Z"
+}

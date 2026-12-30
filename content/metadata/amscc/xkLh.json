@@ -1,27 +1,28 @@
 {
   "uuid": "xkLh",
   "source_path": "amscc/xkLh.tex",
-  "summary": "L'exercice demande d'expliquer graphiquement le fonctionnement d'un perceptron simple à deux entrées (x, y) et une sortie, en analysant les poids des connexions et les seuils des neurones. Il s'agit de décrire la transformation linéaire effectuée par ce réseau de neurones.",
+  "summary": "L'exercice demande d'analyser la fonction de décision d'un réseau de neurones à deux couches en déterminant la région du plan où la sortie est active. Il s'agit d'interpréter géométriquement la combinaison logique des seuils linéaires calculés par les neurones cachés.",
   "concepts": [
-    "application linéaire",
-    "fonction affine",
-    "réseau de neurones",
     "perceptron",
-    "combinaison linéaire",
-    "seuil de décision"
+    "fonction de Heaviside",
+    "classification linéaire",
+    "propagation avant",
+    "opérateur logique ET",
+    "frontière de décision"
   ],
   "methods": [
-    "analyse des poids synaptiques",
-    "calcul de la fonction de sortie",
-    "interprétation géométrique"
+    "calcul de la somme pondérée",
+    "application de la fonction d'activation",
+    "analyse des inégalités linéaires",
+    "représentation graphique de demi-plans"
   ],
   "objects": [
-    "neurone artificiel",
-    "couche d'entrée",
-    "couche de sortie",
-    "fonction d'activation"
+    "réseau de neurones",
+    "fonction de deux variables",
+    "droites d'équation",
+    "zone de classification"
   ],
-  "content_hash": "17482690c0b22f5a0866ded8e5e66fa6943b5eb7087e69ce713f111490429b01",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:14:33.113Z"
+  "content_hash": "8bbe32f15345f580677527afbe0d469d9d34cf6b5908978590420e911b599805",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:44:52.117Z"
 }

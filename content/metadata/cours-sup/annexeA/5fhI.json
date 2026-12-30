@@ -1,0 +1,26 @@
+{
+  "uuid": "5fhI",
+  "source_path": "cours-sup/annexeA/5fhI.tex",
+  "summary": "Démontrer deux implications concernant les propriétés d'injection et de surjection des applications composées et de leurs facteurs. L'exercice demande de prouver que si la composée est injective et le premier facteur surjectif, alors le second facteur est injectif, et que si la composée est surjective et le second facteur injectif, alors le premier facteur est surjectif.",
+  "concepts": [
+    "injection",
+    "surjection",
+    "composée d'applications",
+    "propriétés des applications",
+    "logique mathématique"
+  ],
+  "methods": [
+    "démonstration par l'absurde",
+    "raisonnement par l'unicité de l'image",
+    "utilisation de la définition des propriétés",
+    "construction d'antécédents"
+  ],
+  "objects": [
+    "application entre ensembles",
+    "composée de deux applications",
+    "éléments d'ensembles"
+  ],
+  "content_hash": "0612ebac3ae362eb9be1a04fe632df54c1e63edc3fb2c3145128082b4682e9b4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:14:16.043Z"
+}

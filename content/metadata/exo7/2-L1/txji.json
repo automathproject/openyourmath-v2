@@ -1,27 +1,26 @@
 {
   "uuid": "txji",
   "source_path": "exo7/2-L1/txji.tex",
-  "summary": "L'exercice demande de montrer par calcul direct que les sommes partielles de la série harmonique ne forment pas une suite de Cauchy, puis d'en déduire la divergence de cette série.",
+  "summary": "Démontrer par un calcul direct que les sommes partielles de la série harmonique ne satisfont pas au critère de Cauchy. En déduire la divergence de la série et l'existence de sa somme infinie.",
   "concepts": [
+    "critère de Cauchy",
     "série numérique",
-    "série harmonique",
-    "suite de Cauchy",
-    "convergence de série",
-    "critère de Cauchy"
+    "série à termes positifs",
+    "divergence d'une série",
+    "somme partielle"
   ],
   "methods": [
-    "calcul direct de sommes partielles",
-    "comparaison de termes",
-    "raisonnement par l'absurde"
+    "majoration de somme par le terme minimal",
+    "raisonnement par l'absurde",
+    "contre-exemple au critère de Cauchy"
   ],
   "objects": [
-    "somme partielle",
-    "série divergente",
-    "suite numérique"
+    "série harmonique",
+    "suite des sommes partielles"
   ],
-  "content_hash": "8e7b09fa1776571affe38594a92f5a290f9f3f82c321e027f17c519a3696210e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:35:35.994Z",
+  "content_hash": "baf71d83bddfedec7ab9ef193465bd155f6c79b0ef3a0078d21d3248c357a9da",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:51:33.879Z",
   "previous_content_hash": "4b9ac6ba7e71ca0ee34d1615cabceae2f4e79c33b366fdcde834ef4ea9c2b18c",
   "revalidated_at": "2026-09-01T13:56:32.646Z"
 }

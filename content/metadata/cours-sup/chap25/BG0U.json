@@ -1,0 +1,26 @@
+{
+  "uuid": "BG0U",
+  "source_path": "cours-sup/chap25/BG0U.tex",
+  "summary": "L'exercice demande de déterminer les matrices qui commutent avec l'ensemble des matrices diagonales, puis avec l'ensemble des matrices symétriques. Il s'agit de caractériser ces sous-ensembles de l'algèbre matricielle en utilisant les propriétés de commutation et la structure des matrices élémentaires.",
+  "concepts": [
+    "commutation de matrices",
+    "matrice diagonale",
+    "matrice symétrique",
+    "matrice scalaire",
+    "matrice élémentaire",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "calcul du produit de matrices élémentaires",
+    "comparaison des coefficients matriciels",
+    "utilisation de la symétrie pour contraindre les coefficients"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice élémentaire",
+    "matrice identité"
+  ],
+  "content_hash": "f55931b4972846564a764024c8e5de182c63dcd0a8f162391271cb9707b4045a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:28:15.595Z"
+}

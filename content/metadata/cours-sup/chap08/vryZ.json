@@ -1,0 +1,27 @@
+{
+  "uuid": "vryZ",
+  "source_path": "cours-sup/chap08/vryZ.tex",
+  "summary": "Démontrer que deux ensembles finis d'entiers naturels sont en bijection si et seulement s'ils ont le même cardinal. L'exercice s'inscrit dans le cadre de la logique des ensembles et de la théorie des fonctions, en utilisant une preuve par récurrence sur la taille des ensembles.",
+  "concepts": [
+    "bijection",
+    "injection",
+    "surjection",
+    "cardinal d'un ensemble fini",
+    "récurrence",
+    "restriction d'une fonction"
+  ],
+  "methods": [
+    "preuve par récurrence",
+    "raisonnement par l'absurde",
+    "construction d'une bijection par restriction",
+    "analyse de cas"
+  ],
+  "objects": [
+    "ensemble fini d'entiers naturels",
+    "fonction entre ensembles finis",
+    "bijection réciproque"
+  ],
+  "content_hash": "9bc2edabb620913d8319aac8b431384f1099688cb45ff62c2e8e261c3c9d22ff",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:25:00.678Z"
+}

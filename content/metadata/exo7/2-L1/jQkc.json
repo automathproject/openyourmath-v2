@@ -1,26 +1,26 @@
 {
   "uuid": "jQkc",
   "source_path": "exo7/2-L1/jQkc.tex",
-  "summary": "On définit deux suites (y_n) et (z_n) à partir d'une suite bornée (x_n) de réels. On demande de montrer que ces deux suites convergent, puis que la convergence de (x_n) est équivalente à celle de (y_n) et (z_n) vers la même limite.",
+  "summary": "L'exercice demande de démontrer la convergence des suites des suprema et infima des queues d'une suite bornée de réels. Il s'agit ensuite d'établir l'équivalence entre la convergence de la suite initiale et la convergence de ces deux suites auxiliaires vers une même limite.",
   "concepts": [
-    "suite bornée",
     "supremum",
     "infimum",
-    "convergence de suite",
-    "limite d'une suite",
-    "équivalence de convergence"
+    "monotonie des suites",
+    "théorème de la convergence monotone",
+    "convergence des suites",
+    "encadrement"
   ],
   "methods": [
-    "étude de la monotonie",
-    "encadrement de suite",
-    "limite supérieure et inférieure"
+    "démonstration par encadrement",
+    "analyse de la monotonie",
+    "preuve par équivalence"
   ],
   "objects": [
-    "suite de réels",
-    "suite (y_n)",
-    "suite (z_n)"
+    "suite bornée de réels",
+    "suite des suprema des queues",
+    "suite des infima des queues"
   ],
-  "content_hash": "ec5a22b959041582db8aaded5d422b4bb9e04991ff0153f8c6335646fabc5ef0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:31:02.272Z"
+  "content_hash": "66653d4e3bc083fde2596040fc59de7c1f1df66901cc4855dd764ff9a7a0a710",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:25:23.070Z"
 }

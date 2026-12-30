@@ -1,0 +1,27 @@
+{
+  "uuid": "p2bj",
+  "source_path": "cours-sup/chap01/p2bj.tex",
+  "summary": "Déterminer l'ensemble des nombres complexes z tels que les points d'affixes z, z² et z⁴ sont alignés dans le plan complexe. L'exercice consiste à traduire cette condition géométrique en une contrainte algébrique sur le paramètre z et à en déduire le lieu géométrique correspondant.",
+  "concepts": [
+    "alignement de points dans le plan complexe",
+    "argument d'un nombre complexe",
+    "équation du second degré à paramètre réel",
+    "discriminant",
+    "lieu géométrique"
+  ],
+  "methods": [
+    "condition d'alignement par quotient réel",
+    "résolution d'équation quadratique avec paramètre",
+    "analyse du signe du discriminant",
+    "identification de l'ensemble des solutions"
+  ],
+  "objects": [
+    "nombres complexes",
+    "puissances entières d'un nombre complexe",
+    "paramètre réel",
+    "droite du plan complexe"
+  ],
+  "content_hash": "1207b0f073c45280d05ee32dbf12aaaa33dc9869df7eada7803b991905afc7f7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:53:21.595Z"
+}

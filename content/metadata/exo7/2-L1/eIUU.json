@@ -1,27 +1,27 @@
 {
   "uuid": "eIUU",
   "source_path": "exo7/2-L1/eIUU.tex",
-  "summary": "On considère une fonction continue f de R^d dans R^d et une suite définie par récurrence x_{n+1} = f(x_n). On suppose que la suite des différences ||x_n - x_{n+1}|| converge vers 0. On demande de montrer que si a est un point d'adhérence de la suite (x_n), alors f(a) = a.",
+  "summary": "Démontrer que tout point d'un ensemble d'accumulation d'une suite récurrente définie par une application continue est un point fixe de cette application. L'exercice s'inscrit dans le cadre de l'analyse des suites dans les espaces vectoriels normés de dimension finie.",
   "concepts": [
-    "fonction continue",
-    "suite définie par récurrence",
-    "point d'adhérence",
-    "limite de suite",
-    "convergence uniforme"
+    "continuité d'une application",
+    "point fixe",
+    "ensemble d'accumulation",
+    "unicité de la limite",
+    "convergence de suite"
   ],
   "methods": [
-    "utilisation de la définition de continuité",
-    "analyse des points d'adhérence",
-    "passage à la limite"
+    "extraction d'une sous-suite convergente",
+    "passage à la limite",
+    "argument par contradiction implicite via l'unicité de la limite"
   ],
   "objects": [
-    "fonction continue",
     "suite récurrente",
-    "point d'adhérence"
+    "application continue",
+    "espace vectoriel normé"
   ],
-  "content_hash": "a2368e770ca0145f41eb555b6e7099ddd1df25f4e3b56eac4cb05d25e5b15315",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:27:05.868Z",
+  "content_hash": "09e36969fa430425ed0c00bec4210fe3c89e4810f8385a2fcab13984d987420f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:21:12.204Z",
   "previous_content_hash": "8bc8f720d7d710ee5338126604cfd82b167e938f20f8ed37573f8fbd1b51e121",
   "revalidated_at": "2026-09-01T13:56:30.857Z"
 }

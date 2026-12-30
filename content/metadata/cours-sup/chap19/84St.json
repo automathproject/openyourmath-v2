@@ -1,0 +1,25 @@
+{
+  "uuid": "84St",
+  "source_path": "cours-sup/chap19/84St.tex",
+  "summary": "Démontrer que si la réunion de deux sous-groupes d'un groupe est elle-même un sous-groupe, alors l'un des deux sous-groupes est inclus dans l'autre. L'exercice porte sur la structure algébrique des sous-groupes et les propriétés de fermeture sous l'opération du groupe.",
+  "concepts": [
+    "sous-groupe",
+    "fermeture sous l'opération",
+    "élément inverse",
+    "inclusion d'ensembles",
+    "raisonnement par l'absurde"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "argument par contre-exemple",
+    "utilisation de la fermeture du sous-groupe"
+  ],
+  "objects": [
+    "groupe",
+    "sous-groupe",
+    "réunion d'ensembles"
+  ],
+  "content_hash": "5745c209774b81a4198d29c8e9c5930257f203422e61de6f5ea50651b79a1cc4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:34:23.353Z"
+}

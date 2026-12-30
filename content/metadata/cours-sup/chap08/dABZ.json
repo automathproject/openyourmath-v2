@@ -1,0 +1,23 @@
+{
+  "uuid": "dABZ",
+  "source_path": "cours-sup/chap08/dABZ.tex",
+  "summary": "Démontrer par récurrence que l'expression $3^{2n+1}+2^{n+2}$ est divisible par 7 pour tout entier naturel $n$. L'exercice porte sur la preuve d'une propriété de divisibilité d'une somme de puissances entières.",
+  "concepts": [
+    "récurrence",
+    "divisibilité",
+    "arithmétique modulaire",
+    "propriété de divisibilité"
+  ],
+  "methods": [
+    "preuve par récurrence",
+    "décomposition algébrique",
+    "utilisation de l'hypothèse de récurrence"
+  ],
+  "objects": [
+    "somme de puissances entières",
+    "entier naturel"
+  ],
+  "content_hash": "66284ade685ca897c3112de1825ae9fd6f64ec8f5379e60ed44807e7e896ae19",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:24:13.644Z"
+}

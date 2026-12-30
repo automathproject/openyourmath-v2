@@ -1,0 +1,24 @@
+{
+  "uuid": "Wv5v",
+  "source_path": "cours-sup/chap25/Wv5v.tex",
+  "summary": "Démontrer que la matrice identité moins une matrice carrée nilpotente est inversible. L'exercice consiste à construire explicitement l'inverse de cette matrice en exploitant la propriété de nilpotence.",
+  "concepts": [
+    "matrice nilpotente",
+    "matrice inversible",
+    "somme géométrique de matrices",
+    "algèbre linéaire"
+  ],
+  "methods": [
+    "construction explicite de l'inverse",
+    "développement par télescopage",
+    "utilisation de la nilpotence"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice identité",
+    "polynôme matriciel"
+  ],
+  "content_hash": "542fc8b91c812f7adee12a603fc76a7d13f91144012d9f1667a76a2bded2e405",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:34:51.250Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "zbyy",
+  "source_path": "cours-sup/chap10/zbyy.tex",
+  "summary": "Démontrer la divergence de la suite des cosinus des entiers naturels. L'exercice s'appuie sur un raisonnement par l'absurde en supposant l'existence d'une limite finie, puis en exploitant les relations trigonométriques entre termes consécutifs et doubles pour aboutir à une contradiction.",
+  "concepts": [
+    "divergence d'une suite",
+    "convergence d'une sous-suite",
+    "raisonnement par l'absurde",
+    "identité trigonométrique",
+    "propriété de passage à la limite"
+  ],
+  "methods": [
+    "supposition de convergence",
+    "utilisation d'identités trigonométriques",
+    "passage à la limite",
+    "mise en évidence d'une contradiction"
+  ],
+  "objects": [
+    "suite trigonométrique",
+    "sous-suite",
+    "limite réelle"
+  ],
+  "content_hash": "0ab2d47d65f68b7874ba5337a9f771a8f797d9cd33c8f71d8f2c39c7837300d5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:39:14.410Z"
+}

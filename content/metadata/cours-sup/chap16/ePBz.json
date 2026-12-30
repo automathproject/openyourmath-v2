@@ -1,0 +1,27 @@
+{
+  "uuid": "ePBz",
+  "source_path": "cours-sup/chap16/ePBz.tex",
+  "summary": "L'exercice demande de déterminer la validité d'une affirmation concernant le comportement asymptotique des parties réelle et imaginaire d'une suite de nombres complexes dont le module diverge. Il s'agit de vérifier si la divergence du module implique nécessairement la divergence de l'une des deux composantes.",
+  "concepts": [
+    "suite de nombres complexes",
+    "module d'un nombre complexe",
+    "convergence d'une suite",
+    "divergence",
+    "partie réelle",
+    "partie imaginaire",
+    "contre-exemple"
+  ],
+  "methods": [
+    "construction d'un contre-exemple",
+    "analyse par cas"
+  ],
+  "objects": [
+    "suite de nombres complexes",
+    "module",
+    "partie réelle",
+    "partie imaginaire"
+  ],
+  "content_hash": "a60f7cdbbdb4612150e6fb56a05e1354e50d874d7bb391be68e1f58972c61902",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:21:35.055Z"
+}

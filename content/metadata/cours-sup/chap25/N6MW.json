@@ -1,0 +1,25 @@
+{
+  "uuid": "N6MW",
+  "source_path": "cours-sup/chap25/N6MW.tex",
+  "summary": "L'exercice demande de démontrer l'inversibilité d'une matrice définie comme la somme de la matrice identité et d'une matrice antisymétrique. Il s'agit de prouver que le noyau de cette matrice est réduit au vecteur nul en exploitant les propriétés algébriques des formes quadratiques associées aux matrices antisymétriques.",
+  "concepts": [
+    "matrice antisymétrique",
+    "matrice inversible",
+    "noyau d'une application linéaire",
+    "produit scalaire euclidien",
+    "forme quadratique"
+  ],
+  "methods": [
+    "développement en coordonnées",
+    "utilisation de la symétrie des coefficients",
+    "preuve par l'annulation de la norme euclidienne"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice colonne",
+    "somme de matrices"
+  ],
+  "content_hash": "205d044c494bf5e9c990f8c4acfcc27c289d5611d53b408715f1db713b3f762f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:31:22.957Z"
+}

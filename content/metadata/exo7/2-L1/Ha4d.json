@@ -1,29 +1,30 @@
 {
   "uuid": "Ha4d",
   "source_path": "exo7/2-L1/Ha4d.tex",
-  "summary": "On étudie la convergence d'une suite définie par récurrence et de séries associées. La suite est donnée par u₀ ∈ ]0,1[ et uₙ₊₁ = uₙ - uₙ². On demande de montrer la convergence de la suite et de ses séries associées.",
+  "summary": "Étude de la convergence d'une suite récurrente définie par une relation non linéaire et analyse de la nature de convergence ou divergence de trois séries associées à cette suite. L'exercice demande de déterminer la limite de la suite, la somme de la série des carrés des termes, et de prouver la divergence des séries des termes eux-mêmes et des logarithmes des rapports successifs.",
   "concepts": [
-    "suite numérique",
-    "convergence de suite",
-    "série numérique",
-    "série à termes positifs",
-    "critère de comparaison",
-    "limite de suite"
+    "convergence d'une suite",
+    "monotonie et bornes",
+    "série télescopique",
+    "équivalence asymptotique",
+    "critère de comparaison de séries",
+    "convergence de séries à termes positifs"
   ],
   "methods": [
-    "étude de la monotonie",
-    "recherche de point fixe",
-    "comparaison de séries"
+    "preuve par récurrence",
+    "passage à la limite",
+    "somme télescopique",
+    "analyse asymptotique au voisinage de zéro"
   ],
   "objects": [
     "suite récurrente",
-    "série de terme général uₙ²",
-    "série de terme général uₙ",
-    "série de terme général ln(uₙ₊₁/uₙ)"
+    "série numérique",
+    "logarithme",
+    "limite"
   ],
-  "content_hash": "4bf93ddd2de05edac61ba1d85926fae5184255e22dc8022df440b1ff64e7fda5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:09:08.332Z",
+  "content_hash": "259242db7223b119ec91f2f42907b8431efa7eb2355bd8d5ee33201594e43973",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:43:19.811Z",
   "previous_content_hash": "0da7b23b6722fb012955a7ff2e2f2d8f6fc03b2daef2b81c38cba005b605a999",
   "revalidated_at": "2026-09-01T13:56:28.924Z"
 }

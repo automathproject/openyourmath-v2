@@ -1,0 +1,28 @@
+{
+  "uuid": "vbFe",
+  "source_path": "cours-sup/chap28/vbFe.tex",
+  "summary": "Déterminer l'expression analytique de la réflexion orthogonale dans l'espace euclidien de dimension 3 qui échange deux points donnés. L'exercice consiste à identifier le plan médiateur du segment reliant ces points et à en déduire la formule de transformation des coordonnées.",
+  "concepts": [
+    "réflexion orthogonale",
+    "plan médiateur",
+    "géométrie affine euclidienne",
+    "isométrie",
+    "vecteur normal",
+    "équation cartésienne d'un plan"
+  ],
+  "methods": [
+    "détermination du plan médiateur",
+    "résolution d'un système d'équations linéaires",
+    "utilisation de la colinéarité des vecteurs",
+    "substitution de coordonnées"
+  ],
+  "objects": [
+    "points de l'espace",
+    "plan affine",
+    "vecteur directeur",
+    "transformation linéaire affine"
+  ],
+  "content_hash": "95a674bcba522630b948330cd727b957a820121103707e557c872d8f29021e01",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:01:59.572Z"
+}

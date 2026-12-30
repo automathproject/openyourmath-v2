@@ -1,0 +1,24 @@
+{
+  "uuid": "DfJw",
+  "source_path": "cours-sup/chap01/DfJw.tex",
+  "summary": "Calcul de la somme arithmético-géométrique des puissances d'une racine n-ième de l'unité différente de 1. L'exercice demande de déterminer la valeur exacte de cette somme en exploitant les propriétés algébriques des racines de l'unité.",
+  "concepts": [
+    "racines de l'unité",
+    "somme arithmético-géométrique",
+    "propriétés des puissances des nombres complexes",
+    "somme géométrique"
+  ],
+  "methods": [
+    "multiplication par un facteur (1 - racine)",
+    "télescopage",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "somme finie",
+    "racine n-ième de l'unité",
+    "nombres complexes"
+  ],
+  "content_hash": "3446db255a483d21b0ceb16cec86d26325dc56b9ea49a772856b3dfa45ea9e57",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:47:51.744Z"
+}

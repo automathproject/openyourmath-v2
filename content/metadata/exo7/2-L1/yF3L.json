@@ -1,27 +1,29 @@
 {
   "uuid": "yF3L",
   "source_path": "exo7/2-L1/yF3L.tex",
-  "summary": "On étudie la convergence d'une suite définie par récurrence et on détermine sa limite. La suite est donnée par u₀=0 et ∀n≥1, uₙ₊₁=√(6+uₙ).",
+  "summary": "L'exercice demande de démontrer la convergence d'une suite numérique définie par une relation de récurrence impliquant une racine carrée, puis de déterminer sa limite. Le contexte est purement mathématique, sans application concrète.",
   "concepts": [
-    "suite définie par récurrence",
     "convergence d'une suite",
-    "limite d'une suite",
-    "suite croissante",
-    "suite majorée",
-    "théorème de la limite monotone"
+    "monotonie",
+    "majoration",
+    "théorème de la limite monotone",
+    "point fixe",
+    "récurrence"
   ],
   "methods": [
+    "démonstration par récurrence",
     "étude de la monotonie",
-    "recherche d'une borne supérieure",
-    "application du théorème de la limite monotone"
+    "résolution d'une équation algébrique",
+    "analyse de la fonction de récurrence"
   ],
   "objects": [
     "suite numérique",
+    "relation de récurrence",
     "limite"
   ],
-  "content_hash": "28e316bfc0ee14657c8fea799b5d352abc5f78750218402aa63670b3d90a6b2d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:43:18.539Z",
+  "content_hash": "fbd0b4995c876e544ec98eb9bc245cd51873784d1283c7c0153bb4fa5a9c3dd5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:37:43.515Z",
   "previous_content_hash": "40077e100f9c103d1f1adf186c39a1a03060bf2a074f111c2786bf0a815259b9",
   "revalidated_at": "2026-09-01T13:56:33.002Z"
 }

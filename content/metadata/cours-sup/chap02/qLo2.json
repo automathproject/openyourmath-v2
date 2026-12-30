@@ -1,0 +1,28 @@
+{
+  "uuid": "qLo2",
+  "source_path": "cours-sup/chap02/qLo2.tex",
+  "summary": "L'exercice demande de déterminer l'équation cartésienne d'une droite définie par deux points, de calculer la distance d'un point à cette droite et de trouver les coordonnées du projeté orthogonal. Il s'agit d'appliquer les outils de la géométrie analytique du plan pour résoudre ces problèmes de positionnement et de mesure.",
+  "concepts": [
+    "géométrie analytique du plan",
+    "équation cartésienne d'une droite",
+    "distance d'un point à une droite",
+    "projeté orthogonal",
+    "colinéarité de vecteurs",
+    "vecteur normal"
+  ],
+  "methods": [
+    "calcul du déterminant de deux vecteurs",
+    "application de la formule de la distance point-droite",
+    "résolution d'un système d'équations linéaires",
+    "calcul de la norme d'un vecteur"
+  ],
+  "objects": [
+    "droite du plan",
+    "point du plan",
+    "vecteur directeur",
+    "vecteur normal"
+  ],
+  "content_hash": "87545d9a5a3d87ce6d21c87f132da57e8c068370d14daebba4165917916c7113",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:12:58.045Z"
+}

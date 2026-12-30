@@ -1,0 +1,29 @@
+{
+  "uuid": "tmN1",
+  "source_path": "cours-sup/chap18/tmN1.tex",
+  "summary": "Calcul de trois intégrales doubles sur le domaine délimité par une ellipse, impliquant les distances d'un point aux foyers de la conique. L'exercice met en jeu des changements de variables adaptés à la géométrie de l'ellipse et l'utilisation de fonctions hyperboliques pour l'intégration finale.",
+  "concepts": [
+    "intégrale double",
+    "changement de variables",
+    "jacobien",
+    "propriétés géométriques de l'ellipse",
+    "fonctions hyperboliques",
+    "intégrale définie"
+  ],
+  "methods": [
+    "paramétrisation elliptique",
+    "calcul du jacobien",
+    "substitution trigonométrique",
+    "substitution hyperbolique",
+    "intégration par parties"
+  ],
+  "objects": [
+    "ellipse",
+    "foyers",
+    "distance euclidienne",
+    "domaine plan"
+  ],
+  "content_hash": "4ba9ac39568b7bd63760d592ad64d9b3fc532ca016091d3ec4b9991f2f440648",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:20:58.752Z"
+}

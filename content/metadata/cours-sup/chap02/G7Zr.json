@@ -1,0 +1,28 @@
+{
+  "uuid": "G7Zr",
+  "source_path": "cours-sup/chap02/G7Zr.tex",
+  "summary": "Démontrer la concurrence de trois droites définies par des propriétés géométriques (tangente, projection orthogonale, perpendiculaire) dans un cercle unité. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan, en utilisant un repère orthonormal et un paramétrage trigonométrique du cercle.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "concurrence de droites",
+    "paramétrage trigonométrique du cercle",
+    "équation cartésienne d'une droite",
+    "tangente à un cercle",
+    "projection orthogonale"
+  ],
+  "methods": [
+    "choix d'un repère orthonormal adapté",
+    "calcul d'équations de droites",
+    "détermination de coordonnées par intersection",
+    "vérification d'appartenance à une droite"
+  ],
+  "objects": [
+    "cercle unité",
+    "diamètre",
+    "tangente",
+    "droites concourantes"
+  ],
+  "content_hash": "976f01605a72dfdb7791749543920ada5cabd0262b8c8a1c17965865e55a4735",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:56:06.683Z"
+}

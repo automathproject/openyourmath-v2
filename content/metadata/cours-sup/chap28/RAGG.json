@@ -1,0 +1,25 @@
+{
+  "uuid": "RAGG",
+  "source_path": "cours-sup/chap28/RAGG.tex",
+  "summary": "Démontrer l'existence d'un point fixe pour une application affine d'un espace affine sur lui-même, sous l'hypothèse que cette application est d'ordre fini (c'est-à-dire qu'une de ses itérées est l'identité). L'exercice s'inscrit dans le cadre de la géométrie affine et de l'étude des transformations du plan ou de l'espace.",
+  "concepts": [
+    "application affine",
+    "point fixe",
+    "isobarycentre",
+    "itération d'une application",
+    "invariance par les applications affines"
+  ],
+  "methods": [
+    "construction d'un isobarycentre",
+    "utilisation de la propriété de conservation des barycentres par les applications affines",
+    "argument par symétrie cyclique"
+  ],
+  "objects": [
+    "application affine",
+    "suite d'images itérées",
+    "point fixe"
+  ],
+  "content_hash": "d00897a0798b4ccebe8cdaeaee67055857905bd123e830de1f47cd3f7699dfb2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:50:59.620Z"
+}

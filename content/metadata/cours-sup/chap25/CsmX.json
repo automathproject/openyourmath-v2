@@ -1,0 +1,27 @@
+{
+  "uuid": "CsmX",
+  "source_path": "cours-sup/chap25/CsmX.tex",
+  "summary": "L'exercice demande de comparer le coût opérationnel (nombre d'additions et de multiplications) du produit matriciel standard pour des matrices 2x2 avec celui d'un algorithme alternatif utilisant des combinaisons linéaires intermédiaires. Il s'agit de vérifier l'exactitude de cet algorithme par développement algébrique et d'évaluer son efficacité en termes de complexité arithmétique.",
+  "concepts": [
+    "produit matriciel",
+    "complexité arithmétique",
+    "algèbre linéaire",
+    "matrices carrées",
+    "optimisation algorithmique"
+  ],
+  "methods": [
+    "développement algébrique",
+    "simplification d'expressions polynomiales",
+    "comptage d'opérations élémentaires",
+    "substitution de variables intermédiaires"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "coefficients matriciels",
+    "combinaisons linéaires",
+    "produit scalaire de vecteurs"
+  ],
+  "content_hash": "794a81609a0968e0d55f7057a84218a14aaaca6be2aef03f84b27c14bd7ed19c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:29:03.282Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "L6re",
+  "source_path": "cours-sup/chap03/L6re.tex",
+  "summary": "Démontrer l'existence et l'unicité d'un couple de plans parallèles contenant respectivement deux droites non coplanaires de l'espace. Déterminer ensuite les équations cartésiennes de ces deux plans.",
+  "concepts": [
+    "faisceau de plans",
+    "parallélisme de plans",
+    "colinéarité de vecteurs",
+    "produit vectoriel",
+    "équation cartésienne d'un plan",
+    "géométrie affine de l'espace"
+  ],
+  "methods": [
+    "paramétrisation du faisceau de plans",
+    "condition de colinéarité des vecteurs normaux",
+    "résolution d'un système d'équations algébriques",
+    "vérification de l'unicité par contradiction"
+  ],
+  "objects": [
+    "droites de l'espace",
+    "plans de l'espace",
+    "vecteurs normaux",
+    "système d'équations"
+  ],
+  "content_hash": "ff0a826641e06efa7a26dd73f80cfad9279ff6d6725a81e39558274fe69a8f9e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:04:35.583Z"
+}

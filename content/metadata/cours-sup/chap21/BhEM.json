@@ -1,0 +1,28 @@
+{
+  "uuid": "BhEM",
+  "source_path": "cours-sup/chap21/BhEM.tex",
+  "summary": "Démontrer que quatre points distincts d'une ellipse paramétrée sont cocycliques si et seulement si la somme de leurs paramètres est congrue à zéro modulo 2π. L'exercice s'appuie sur la caractérisation algébrique de l'intersection entre une ellipse et un cercle via les racines d'un polynôme.",
+  "concepts": [
+    "relations coefficients-racines",
+    "polynôme à coefficients complexes",
+    "exponentielle complexe",
+    "fonctions symétriques élémentaires",
+    "géométrie analytique",
+    "cercle"
+  ],
+  "methods": [
+    "substitution trigonométrique par exponentielle complexe",
+    "construction de polynôme caractéristique",
+    "utilisation des relations de Viète",
+    "identification de coefficients"
+  ],
+  "objects": [
+    "ellipse paramétrée",
+    "polynôme de degré 4",
+    "racines sur le cercle unité",
+    "équation cartésienne d'un cercle"
+  ],
+  "content_hash": "1aa1ac632b8fc9769afa3130baca3363031edf08da7f74ffa94ba5c2a998daf3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:59:59.102Z"
+}

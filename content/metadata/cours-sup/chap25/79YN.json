@@ -1,0 +1,29 @@
+{
+  "uuid": "79YN",
+  "source_path": "cours-sup/chap25/79YN.tex",
+  "summary": "L'exercice demande de vérifier qu'un triplet de vecteurs forme une base de l'espace vectoriel, de déterminer la matrice d'un endomorphisme dans cette nouvelle base, puis d'en déduire une base du noyau et de l'image. Le contexte est l'algèbre linéaire en dimension 3.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "matrice de passage",
+    "changement de base",
+    "endomorphisme",
+    "noyau d'un endomorphisme",
+    "image d'un endomorphisme",
+    "formule du rang"
+  ],
+  "methods": [
+    "vérification de l'inversibilité d'une matrice",
+    "calcul de la matrice d'un endomorphisme dans une base donnée",
+    "détermination d'une base du noyau par lecture de la matrice",
+    "détermination d'une base de l'image par combinaison linéaire des images des vecteurs de base"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "triplet de vecteurs",
+    "endomorphisme de l'espace vectoriel",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "e1916911c86f69db45f37d9672e70896796a798427811725e3a4db694f7f837d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:27:18.817Z"
+}

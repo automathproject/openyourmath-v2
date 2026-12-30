@@ -1,26 +1,29 @@
 {
   "uuid": "G3dr",
   "source_path": "exo7/2-L1/G3dr.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire du second ordre. On demande d'analyser son comportement.",
+  "summary": "Étude complète du comportement asymptotique d'une suite numérique définie par une relation de récurrence non linéaire du second ordre. L'exercice demande de déterminer la convergence ou la divergence de la suite ainsi que sa limite éventuelle en fonction de la valeur initiale.",
   "concepts": [
-    "suite récurrente",
-    "convergence de suite",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité",
-    "analyse qualitative"
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "stabilité d'un intervalle",
+    "dérivabilité"
   ],
   "methods": [
-    "recherche de points fixes",
-    "linéarisation",
-    "analyse des variations"
+    "analyse du signe de la différence entre l'image et l'antécédent",
+    "étude de la monotonie de la fonction de récurrence",
+    "identification des points fixes",
+    "analyse par cas selon la valeur initiale"
   ],
   "objects": [
-    "suite réelle",
-    "relation de récurrence non linéaire"
+    "suite numérique",
+    "polynôme de degré trois",
+    "fonction de récurrence"
   ],
-  "content_hash": "9f1c5e540a220d6f7275bf8b380d5f1863f44e346c2dbacf8f428038939be245",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:09:33.747Z",
+  "content_hash": "331340ada61e75208cfa65845e4cc81f3909dcf97b1a6e1fc5ef5579dfbab926",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:59:57.418Z",
   "previous_content_hash": "1d1aae7322528a9cc1ed595589c345a806bf372475cc10ed3801613d147c93f4",
   "revalidated_at": "2026-09-01T13:56:28.798Z"
 }

@@ -1,28 +1,27 @@
 {
   "uuid": "A6FE",
   "source_path": "exo7/2-L1/A6FE.tex",
-  "summary": "L'exercice étudie une suite récurrente définie par une relation de récurrence rationnelle et demande de montrer que cette suite est de signe constant à partir d'un certain rang, puis d'étudier la convergence d'une suite transformée et d'en déduire les conditions de convergence d'une série associée.",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence du premier ordre et de la somme de la série associée. L'exercice demande d'analyser le comportement asymptotique via une transformation de la suite et d'exploiter la convergence de la série des logarithmes des rapports successifs.",
   "concepts": [
-    "suite récurrente",
-    "convergence de suite",
-    "série numérique",
+    "convergence de série numérique",
     "relation de récurrence",
-    "signe constant",
-    "transformée logarithmique"
+    "équivalence asymptotique",
+    "série harmonique",
+    "logarithme népérien",
+    "signe constant"
   ],
   "methods": [
-    "étude asymptotique",
-    "comparaison de termes",
-    "téléscopage",
-    "somme de série"
+    "analyse du rapport des termes consécutifs",
+    "transformation de la suite",
+    "somme des logarithmes",
+    "calcul de somme par récurrence"
   ],
   "objects": [
-    "suite $(u_n)$",
-    "suite $(v_n)$",
-    "série $\\sum u_n$",
-    "relation de récurrence"
+    "suite numérique",
+    "série numérique",
+    "paramètres réels"
   ],
-  "content_hash": "7b2c80103f3821c2582ad187191e8e18acc32be0f3074e65fc879794eccf51d2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:03:32.968Z"
+  "content_hash": "0bfb7bb7d4142a57626403538477adde76431452285d218748db3582117da2e7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:42:22.951Z"
 }

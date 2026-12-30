@@ -1,0 +1,25 @@
+{
+  "uuid": "UJsi",
+  "source_path": "cours-sup/chap01/UJsi.tex",
+  "summary": "Calculer la longueur d'un côté d'un polygone régulier à n sommets inscrit dans le cercle unité. L'exercice s'appuie sur la représentation des sommets par les racines de l'unité dans le plan complexe.",
+  "concepts": [
+    "racines de l'unité",
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "géométrie du plan complexe",
+    "polygone régulier"
+  ],
+  "methods": [
+    "factorisation par un terme exponentiel",
+    "utilisation de la formule d'Euler",
+    "calcul du module d'une différence de nombres complexes"
+  ],
+  "objects": [
+    "nombre complexe",
+    "cercle unité",
+    "polygone régulier"
+  ],
+  "content_hash": "3078d625714189c5c9f99d4019b653c6c012e9bfba0f81ac49936902dac804fb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:49:05.436Z"
+}

@@ -1,25 +1,29 @@
 {
   "uuid": "RqkV",
   "source_path": "exo7/2-L1/RqkV.tex",
-  "summary": "L'exercice étudie une suite réelle définie par une relation de récurrence. Il demande de montrer que tous les termes sont supérieurs ou égaux à 1, puis de déterminer la limite de la suite si elle converge. Enfin, il explore la vitesse de convergence vers cette limite.",
+  "summary": "Étude de la convergence d'une suite réelle définie par une relation de récurrence de la forme $x_{n+1} = \\sqrt{2x_n+1}$. L'exercice demande de prouver la minoration de la suite, de déterminer la limite potentielle sous l'hypothèse de convergence, puis d'établir la convergence effective via une estimation de l'erreur par une suite géométrique.",
   "concepts": [
     "suite définie par récurrence",
-    "limite de suite",
-    "convergence",
-    "inégalité",
-    "vitesse de convergence"
+    "convergence d'une suite",
+    "continuité d'une fonction",
+    "unicité de la limite",
+    "majoration d'erreur",
+    "convergence géométrique"
   ],
   "methods": [
-    "raisonnement par récurrence",
-    "calcul de limite",
-    "analyse de la vitesse de convergence"
+    "récurrence",
+    "passage à la limite",
+    "résolution d'équation algébrique",
+    "estimation de l'écart à la limite",
+    "majoration par une suite géométrique"
   ],
   "objects": [
     "suite réelle",
-    "relation de récurrence",
-    "limite l"
+    "fonction racine carrée",
+    "limite",
+    "constante de contraction"
   ],
-  "content_hash": "e85fe2dd48c137e48e68071a8213434ca79ca12c92cca06c09c6912fc8a91105",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:18:10.951Z"
+  "content_hash": "1b95581fafe8c7e90a9206fbdb920d3118ba6562a48316a63da41c79587e323a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:10:46.661Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "xyh0",
+  "source_path": "cours-sup/chap01/xyh0.tex",
+  "summary": "Calcul de la somme des puissances successives d'un nombre complexe sur le cercle unité, puis déduction des sommes trigonométriques de cosinus et de sinus. L'exercice demande également le calcul de la somme pondérée par l'indice de la fonction sinus via la dérivation paramétrique.",
+  "concepts": [
+    "somme géométrique",
+    "formule d'Euler",
+    "partie réelle et partie imaginaire",
+    "dérivation paramétrique",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "reconnaissance de la somme géométrique",
+    "factorisation par le terme central",
+    "extraction de la partie réelle et imaginaire",
+    "dérivation par rapport au paramètre"
+  ],
+  "objects": [
+    "somme de puissances d'un nombre complexe",
+    "somme de cosinus",
+    "somme de sinus",
+    "somme pondérée par l'indice"
+  ],
+  "content_hash": "210faee0e501567d8892eb5f1f583271c95d95671aaac73964efe31d11d0fa59",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:54:34.645Z"
+}

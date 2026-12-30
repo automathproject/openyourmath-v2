@@ -1,0 +1,28 @@
+{
+  "uuid": "Tvse",
+  "source_path": "cours-sup/chap21/Tvse.tex",
+  "summary": "Déterminer les racines d'un polynôme de degré n dont les coefficients sont définis par une combinaison de coefficients binomiaux et de termes trigonométriques. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de l'analyse complexe, en reliant la structure du polynôme aux racines de l'unité.",
+  "concepts": [
+    "formule du binôme",
+    "racines de l'unité",
+    "conjugaison complexe",
+    "partie réelle d'un nombre complexe",
+    "décomposition en facteurs irréductibles",
+    "injectivité de la fonction cotangente"
+  ],
+  "methods": [
+    "recherche de la partie réelle d'une puissance complexe",
+    "résolution d'une équation d'ordre n",
+    "simplification trigonométrique",
+    "argumentation par réciproque et comptage de racines"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "nombre complexe",
+    "coefficient binomial",
+    "suite de racines distinctes"
+  ],
+  "content_hash": "c182736a54f17d493c63a3ca52c2f4782a4ca5c5f04ece7f4173bf89a6338624",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:07:46.184Z"
+}

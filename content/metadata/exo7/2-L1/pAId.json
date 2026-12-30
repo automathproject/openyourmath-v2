@@ -1,26 +1,27 @@
 {
   "uuid": "pAId",
   "source_path": "exo7/2-L1/pAId.tex",
-  "summary": "Étude de la convergence d'une suite définie de manière récursive par des fonctions logarithmes imbriquées.",
+  "summary": "Étude de la convergence d'une suite définie par une expression logarithmique imbriquée de profondeur croissante. L'exercice demande de démontrer que la suite est croissante et majorée pour en déduire son existence de la limite.",
   "concepts": [
-    "suite numérique",
-    "convergence",
-    "fonction logarithme",
-    "limite de suite",
-    "composition de fonctions"
+    "convergence des suites",
+    "monotonie",
+    "majoration",
+    "récurrence",
+    "inégalité logarithmique"
   ],
   "methods": [
-    "étude de la monotonie",
-    "limite infinie",
-    "comparaison de suites"
+    "récurrence descendante",
+    "démonstration par majoration",
+    "analyse de la monotonie"
   ],
   "objects": [
-    "suite définie par récurrence",
-    "fonction composée de logarithmes"
+    "suite numérique",
+    "logarithme népérien",
+    "expression imbriquée"
   ],
-  "content_hash": "b2df48f49053c4789b39e02934d741e6bfcd3450a7c40cda25c776b53ed96e3b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:35:12.268Z",
+  "content_hash": "668f6a2b3e8e193e3d2023aba6f2cb5b2c94c83a64bb5b94ac60d786b630aa86",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:28:50.368Z",
   "previous_content_hash": "e6da29a40c01c933220138cc35931f8cdb5efc6484cfd927b172ebd4f0e79968",
   "revalidated_at": "2026-09-01T13:56:32.288Z"
 }

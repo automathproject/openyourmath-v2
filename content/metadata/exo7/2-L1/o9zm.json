@@ -1,30 +1,28 @@
 {
   "uuid": "o9zm",
   "source_path": "exo7/2-L1/o9zm.tex",
-  "summary": "L'exercice étudie des séries numériques à termes positifs en analysant leur comportement asymptotique via le rapport de deux termes consécutifs. Il demande de déterminer les conditions de convergence de séries spécifiques et d'appliquer ces résultats à des exemples concrets.",
+  "summary": "L'exercice demande d'établir un critère de convergence pour les séries à termes positifs basé sur l'asymptotique du rapport des termes consécutifs, en le comparant aux séries de Riemann et à la série harmonique logarithmique. Il inclut des applications concrètes à des séries définies par des produits ou des fonctions exponentielles.",
   "concepts": [
-    "série numérique",
-    "termes positifs",
-    "comportement asymptotique",
-    "convergence de séries",
-    "critère de comparaison",
-    "développement asymptotique",
-    "fonction génératrice"
+    "série à termes positifs",
+    "série de Riemann",
+    "asymptotique du rapport des termes consécutifs",
+    "convergence des séries",
+    "série harmonique logarithmique",
+    "équivalent asymptotique"
   ],
   "methods": [
-    "analyse du rapport de termes consécutifs",
-    "comparaison avec des séries de référence",
     "développement asymptotique",
-    "étude de la fonction génératrice"
+    "comparaison de séries",
+    "critère de Raabe-Duhamel",
+    "test de l'intégrale"
   ],
   "objects": [
-    "suite de réels strictement positifs",
-    "série de terme général",
-    "rapport de termes consécutifs",
-    "série de factorielle",
-    "série exponentielle"
+    "suite de réels positifs",
+    "série numérique",
+    "rapport des termes consécutifs",
+    "produit de termes arithmétiques"
   ],
-  "content_hash": "0028d35c8bdb1bf2c5440db00e8180828fbda2fbcc2ba4bf12c4e658bff8a016",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:33:27.068Z"
+  "content_hash": "f435c6ae6288979681ca1dddaeb5939c7e976f5b06de26950a4e226707023d3e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:50:27.038Z"
 }

@@ -1,27 +1,29 @@
 {
   "uuid": "Y5Cw",
   "source_path": "amscc/Y5Cw.tex",
-  "summary": "Trois affirmations sur la convergence de séries numériques à termes positifs doivent être évaluées comme vraies ou fausses, avec justification. Les séries considérées sont définies par des termes spécifiques ou des conditions générales.",
+  "summary": "L'exercice demande de déterminer la validité de trois affirmations concernant la convergence de séries numériques à termes positifs et la valeur de leur somme. Il s'agit de justifier chaque réponse en utilisant des critères de convergence et des propriétés des suites associées.",
   "concepts": [
-    "série numérique",
-    "série à termes positifs",
-    "convergence de série",
-    "critère de comparaison",
-    "comparaison terme à terme",
-    "somme d'une série",
-    "croissance comparée"
+    "convergence des séries numériques",
+    "séries à termes positifs",
+    "série de Riemann",
+    "critère de convergence par comparaison",
+    "condition nécessaire de convergence",
+    "équivalent asymptotique",
+    "limite d'une suite"
   ],
   "methods": [
-    "comparaison de termes",
-    "évaluation de la somme d'une série",
-    "analyse de la croissance des termes"
+    "majoration de terme général",
+    "calcul de somme partielle",
+    "développement asymptotique",
+    "analyse de la limite du terme général"
   ],
   "objects": [
     "série numérique",
-    "termes d'une série",
-    "somme d'une série"
+    "suite de terme général positif",
+    "série de Riemann",
+    "suite définie par une expression logarithmique et exponentielle"
   ],
-  "content_hash": "a7d03271b324403e1d0ef465df1b3da36714793755f70080eb5b45c958eecc57",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:36:57.886Z"
+  "content_hash": "3bd6d9e3b52e0a3fe44ae35ea25f572a7a8cc06ded3d9038a0cc19fd6c0b85f0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:46:38.488Z"
 }

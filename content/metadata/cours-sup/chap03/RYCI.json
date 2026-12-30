@@ -1,0 +1,27 @@
+{
+  "uuid": "RYCI",
+  "source_path": "cours-sup/chap03/RYCI.tex",
+  "summary": "Résolution d'une équation vectorielle linéaire impliquant le produit vectoriel dans l'espace euclidien. L'exercice demande de déterminer l'unique vecteur inconnu satisfaisant une relation de la forme x + a ∧ x = b, en exploitant les propriétés algébriques du produit vectoriel.",
+  "concepts": [
+    "produit vectoriel",
+    "produit scalaire",
+    "formule du double produit vectoriel",
+    "équation vectorielle",
+    "espace vectoriel euclidien"
+  ],
+  "methods": [
+    "projection sur un vecteur donné",
+    "application du produit vectoriel à l'équation",
+    "substitution et simplification algébrique",
+    "vérification de la solution"
+  ],
+  "objects": [
+    "vecteur inconnu",
+    "vecteurs constants",
+    "produit vectoriel",
+    "norme euclidienne"
+  ],
+  "content_hash": "72084df9cdcf01023d4ae66e7d5c986280a0ba6470e3fb06fba9e2a2cf1e5b60",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:05:19.527Z"
+}

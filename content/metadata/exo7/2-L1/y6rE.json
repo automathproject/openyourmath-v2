@@ -1,26 +1,28 @@
 {
   "uuid": "y6rE",
   "source_path": "exo7/2-L1/y6rE.tex",
-  "summary": "On considère une suite bornée de nombres réels telle que la différence entre deux termes consécutifs tend vers 0. On demande de montrer que les valeurs d'adhérence de cette suite forment un intervalle de ℝ.",
+  "summary": "Démontrer que l'ensemble des valeurs d'adhérence d'une suite bornée de nombres réels, dont la différence entre deux termes consécutifs tend vers zéro, constitue un intervalle. L'exercice s'inscrit dans l'étude de la convergence des suites numériques et des propriétés topologiques de leurs sous-ensembles d'accumulation.",
   "concepts": [
-    "suite bornée",
     "valeurs d'adhérence",
-    "limite de suite",
-    "intervalle réel",
-    "convergence"
+    "suite bornée",
+    "convergence de suite",
+    "propriété d'intervalle",
+    "critère de convergence par encadrement"
   ],
   "methods": [
-    "étude des valeurs d'adhérence",
-    "utilisation de la bornitude",
-    "analyse de la différence entre termes consécutifs"
+    "démonstration par l'absurde",
+    "construction d'une sous-suite",
+    "encadrement",
+    "argument de franchissement"
   ],
   "objects": [
-    "suite réelle",
-    "intervalle de ℝ"
+    "suite numérique",
+    "ensemble des valeurs d'adhérence",
+    "sous-suite"
   ],
-  "content_hash": "eedb7768aa669e9d89e47abe92e2d363a3de7d012b0e3fba3e81a99c0ea80207",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:43:06.003Z",
+  "content_hash": "77e3bd7bb2940b27db9fe814a442f47a573def1174e5632cca7df4a5a347e012",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:37:31.556Z",
   "previous_content_hash": "5e7c3413c2ea5a68b09321e3f6e9b7c4d28a70d5082834875d48fcf24b6a1bf6",
   "revalidated_at": "2026-09-01T13:56:32.980Z"
 }

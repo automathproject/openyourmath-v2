@@ -1,0 +1,25 @@
+{
+  "uuid": "Dhy0",
+  "source_path": "cours-sup/chap01/Dhy0.tex",
+  "summary": "Déterminer le module et un argument des expressions e^{iθ}+1 et e^{iθ}-1, puis en déduire ceux du quotient (e^{iθ}+1)/(e^{iθ}-1) pour θ dans ]-π, π[ \\ {0}. L'exercice s'inscrit dans le cadre de l'algèbre des nombres complexes et de la manipulation de la forme exponentielle.",
+  "concepts": [
+    "nombres complexes",
+    "module et argument",
+    "exponentielle imaginaire",
+    "formules de l'angle moitié",
+    "propriétés du module et de l'argument"
+  ],
+  "methods": [
+    "factorisation par l'angle moitié",
+    "étude du signe des fonctions trigonométriques",
+    "calcul du quotient de nombres complexes"
+  ],
+  "objects": [
+    "somme de nombres complexes",
+    "quotient de nombres complexes",
+    "fonctions trigonométriques"
+  ],
+  "content_hash": "0fc4886889e3056890da7327590e44f326e0517b7ebe37acd33163397c651e00",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:48:05.682Z"
+}

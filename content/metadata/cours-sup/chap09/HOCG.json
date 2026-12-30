@@ -1,0 +1,26 @@
+{
+  "uuid": "HOCG",
+  "source_path": "cours-sup/chap09/HOCG.tex",
+  "summary": "Démontrer une inégalité reliant la différence des bornes supérieures de deux fonctions bornées à la borne supérieure de leur différence. L'exercice s'inscrit dans l'étude des propriétés de l'ensemble des réels et des fonctions bornées sur un intervalle.",
+  "concepts": [
+    "borne supérieure",
+    "fonction bornée",
+    "valeur absolue",
+    "majorant",
+    "propriété de l'ensemble des réels"
+  ],
+  "methods": [
+    "majoration terme à terme",
+    "passage à la borne supérieure",
+    "décomposition additive",
+    "symétrie des rôles"
+  ],
+  "objects": [
+    "fonction réelle",
+    "intervalle",
+    "différence de fonctions"
+  ],
+  "content_hash": "34aeb3a42e7df411dedf30758a3124afd96467228689daddb24d04c1f1a92ac7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:31:02.228Z"
+}

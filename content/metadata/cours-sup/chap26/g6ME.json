@@ -1,0 +1,28 @@
+{
+  "uuid": "g6ME",
+  "source_path": "cours-sup/chap26/g6ME.tex",
+  "summary": "L'exercice demande de démontrer que le centre d'un groupe est un sous-groupe, puis de déterminer le centre du groupe symétrique S_n pour n supérieur ou égal à 3. Il s'agit de caractériser les éléments qui commutent avec tous les éléments du groupe dans le contexte des groupes de permutation.",
+  "concepts": [
+    "centre d'un groupe",
+    "sous-groupe",
+    "groupe symétrique",
+    "commutativité",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-groupe",
+    "manipulation algébrique de la loi de composition",
+    "argument par contrainte sur les images des éléments",
+    "utilisation des transpositions"
+  ],
+  "objects": [
+    "groupe abstrait",
+    "groupe symétrique",
+    "permutation",
+    "transposition"
+  ],
+  "content_hash": "80b71a6458b997d8c26fc4fb28b95d2d95fb2dedebcdb48545a3bb70d331b241",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:42:55.200Z"
+}

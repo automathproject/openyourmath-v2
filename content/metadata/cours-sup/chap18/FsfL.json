@@ -1,0 +1,26 @@
+{
+  "uuid": "FsfL",
+  "source_path": "cours-sup/chap18/FsfL.tex",
+  "summary": "Calcul de l'intégrale double de la fonction x² sur le domaine délimité par une ellipse. L'exercice s'inscrit dans le cadre de l'intégration multiple en analyse, nécessitant l'adaptation du domaine d'intégration à la géométrie de l'ellipse.",
+  "concepts": [
+    "intégrale double",
+    "changement de variables",
+    "jacobien",
+    "coordonnées polaires",
+    "domaine d'intégration"
+  ],
+  "methods": [
+    "changement de variables en coordonnées polaires",
+    "calcul du jacobien",
+    "séparation des variables d'intégration",
+    "intégration trigonométrique"
+  ],
+  "objects": [
+    "ellipse",
+    "fonction polynôme de degré deux",
+    "jacobien de transformation"
+  ],
+  "content_hash": "3b8669d982e4bd70a0e78ced9f85741b5dffa42cd3f33336451611433505ea4d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:17:07.725Z"
+}

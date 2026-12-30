@@ -1,23 +1,25 @@
 {
   "uuid": "TpFC",
   "source_path": "amscc/TpFC.tex",
-  "summary": "L'exercice demande de déterminer la fonction de répartition d'une variable aléatoire suivant une loi géométrique et de vérifier la propriété de mémoire sans mémoire de cette loi.",
+  "summary": "Déterminer la fonction de répartition d'une variable aléatoire suivant une loi géométrique et démontrer la propriété de sans mémoire de cette distribution. L'exercice s'inscrit dans le cadre des probabilités discrètes et des lois de distributions.",
   "concepts": [
     "loi géométrique",
     "fonction de répartition",
-    "propriété sans mémoire",
-    "probabilité discrète",
-    "variable aléatoire"
+    "propriété de sans mémoire",
+    "probabilité conditionnelle",
+    "variable aléatoire discrète"
   ],
   "methods": [
-    "calcul de probabilités conditionnelles",
-    "vérification de propriétés de lois"
+    "calcul de probabilités par complémentarité",
+    "application de la formule de probabilité conditionnelle",
+    "simplification algébrique de puissances"
   ],
   "objects": [
-    "variable aléatoire géométrique",
-    "fonction de répartition"
+    "variable aléatoire",
+    "fonction de répartition",
+    "paramètre de probabilité"
   ],
-  "content_hash": "b67063ccc7b0e179acc58fccb99b337c2785a0d3529d93a4ee4a338d875cf5e0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:28:15.861Z"
+  "content_hash": "fdd62748ced359972c225b180428421275d627e7e0df82bbb1480e664e6e6150",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:25:06.255Z"
 }

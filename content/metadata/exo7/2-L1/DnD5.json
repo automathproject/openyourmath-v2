@@ -1,28 +1,28 @@
 {
   "uuid": "DnD5",
   "source_path": "exo7/2-L1/DnD5.tex",
-  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence non linéaire, pour différentes valeurs initiales. La suite est définie par u_{n+1} = e^{u_n} - 2.",
+  "summary": "Étude de la convergence et du comportement asymptotique d'une suite définie par une relation de récurrence de la forme u_{n+1} = f(u_n) avec f(x) = e^x - 2. L'exercice demande d'analyser la dynamique de la suite selon la valeur de la condition initiale a, en identifiant les points fixes et les intervalles de stabilité.",
   "concepts": [
-    "suite récurrente",
-    "convergence",
+    "suite définie par récurrence",
     "point fixe",
-    "fonction exponentielle",
-    "stabilité",
-    "analyse qualitative"
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "stabilité d'un intervalle",
+    "étude de fonction"
   ],
   "methods": [
-    "recherche de points fixes",
-    "analyse de la fonction itérée",
-    "étude de la monotonie",
-    "limite de suite"
+    "analyse du signe de la différence entre terme et point fixe",
+    "détermination des points fixes par résolution d'équation",
+    "étude de la monotonie via le signe de la fonction associée",
+    "discussion de cas selon la position de la condition initiale"
   ],
   "objects": [
     "suite numérique",
-    "fonction f(x) = e^x - 2",
+    "fonction exponentielle",
     "point fixe",
-    "valeur initiale"
+    "intervalle réel"
   ],
-  "content_hash": "bb135eedfdd3b6fda621272be7c756c27a64f0659f6b030be80f35820d48aff3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:08:07.426Z"
+  "content_hash": "4212a1ea3bd7a84fda718175123f9bf8927ad61014ea73a16e2c003ac095cfdb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:57:52.723Z"
 }

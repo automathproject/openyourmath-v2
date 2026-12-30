@@ -1,26 +1,27 @@
 {
   "uuid": "V8p8",
   "source_path": "exo7/2-L1/V8p8.tex",
-  "summary": "L'exercice demande d'encadrer une suite définie par une somme de termes rationnels et d'en déduire des propriétés de convergence.",
+  "summary": "L'exercice demande d'établir des bornes supérieures et inférieures pour une suite définie par une somme de termes dépendant de l'indice de sommation et de l'indice de la suite. L'objectif est de déterminer la limite de cette suite à partir de l'encadrement obtenu.",
   "concepts": [
-    "suite numérique",
-    "convergence",
-    "encadrement de suite",
-    "somme de termes rationnels",
-    "limite de suite"
+    "convergence d'une suite",
+    "théorème des gendarmes",
+    "majoration de somme",
+    "minoration de somme",
+    "inégalité triangulaire"
   ],
   "methods": [
-    "comparaison de suites",
-    "majoration/minoration",
-    "étude de la limite"
+    "encadrement terme à terme",
+    "somme d'inégalités",
+    "passage à la limite"
   ],
   "objects": [
-    "suite définie par une somme",
-    "termes rationnels"
+    "suite numérique",
+    "somme finie",
+    "fraction rationnelle"
   ],
-  "content_hash": "4d46f64c30688feb0bfc14bf14c9f67bd1c8dc2a032f7304b6ac8ed920a738ac",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:19:39.885Z",
+  "content_hash": "1218fa917119ce2136ca58f4118ad56dd58341c052e69a5ae6ffb015ff26d157",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:12:22.293Z",
   "previous_content_hash": "17197d977dbe8554ab720f0dca3443a641d9bf1904f36caafda7fcce655dc50c",
   "revalidated_at": "2026-09-01T13:56:29.977Z"
 }

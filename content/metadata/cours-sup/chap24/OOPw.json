@@ -1,0 +1,28 @@
+{
+  "uuid": "OOPw",
+  "source_path": "cours-sup/chap24/OOPw.tex",
+  "summary": "L'exercice demande de programmer une suite récurrente linéaire d'ordre 2 et d'analyser les divergences entre les résultats numériques obtenus et la valeur théorique exacte. Il s'agit de démontrer l'instabilité numérique de l'algorithme due à l'accumulation des erreurs d'arrondi, qui provoque l'émergence d'un terme dominant instable.",
+  "concepts": [
+    "suite récurrente linéaire",
+    "erreur d'arrondi",
+    "instabilité numérique",
+    "racine du polynôme caractéristique",
+    "convergence de suite",
+    "précision en virgule flottante"
+  ],
+  "methods": [
+    "programmation itérative",
+    "démonstration par unicité de la solution",
+    "analyse de la solution générale",
+    "comparaison entre valeur exacte et valeur approchée"
+  ],
+  "objects": [
+    "suite définie par récurrence",
+    "polynôme caractéristique",
+    "terme général de la suite",
+    "erreur numérique"
+  ],
+  "content_hash": "42ddb769a9e8840d4dd6c41001a9f114924e48828cc65b79654d3ab9d98f238f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:08:33.102Z"
+}

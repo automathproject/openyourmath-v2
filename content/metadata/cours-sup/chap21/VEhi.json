@@ -1,0 +1,28 @@
+{
+  "uuid": "VEhi",
+  "source_path": "cours-sup/chap21/VEhi.tex",
+  "summary": "Déterminer l'ensemble des polynômes à coefficients complexes satisfaisant une équation fonctionnelle polynomiale spécifique. L'exercice consiste à caractériser les solutions en analysant les contraintes imposées sur les racines et la structure factorielle du polynôme.",
+  "concepts": [
+    "équation fonctionnelle polynomiale",
+    "racine de polynôme",
+    "multiplicité d'une racine",
+    "décomposition en facteurs irréductibles",
+    "racines de l'unité",
+    "géométrie du plan complexe"
+  ],
+  "methods": [
+    "récurrence sur les itérations d'une application",
+    "analyse des contraintes géométriques sur les racines",
+    "comparaison des multiplicités des racines",
+    "identification de coefficients"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "ensemble des racines",
+    "cercle unité",
+    "polynôme factorisé"
+  ],
+  "content_hash": "b1eb24c1793842854901a060103c8246fe60ad8cc8842ba38b852a87c8b69bce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:09:02.059Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "jpjC",
+  "source_path": "cours-sup/chap10/jpjC.tex",
+  "summary": "L'exercice porte sur l'étude d'une suite récurrente linéaire d'ordre 2 définie par la moyenne de deux termes consécutifs. Il s'agit de déterminer l'expression générale du terme général de la suite et sa limite à l'infini en passant par l'analyse de la suite des différences successives.",
+  "concepts": [
+    "suite récurrente linéaire",
+    "suite géométrique",
+    "somme géométrique",
+    "somme télescopique",
+    "convergence d'une suite"
+  ],
+  "methods": [
+    "analyse de la suite des différences",
+    "calcul de somme géométrique",
+    "méthode du télescopage",
+    "calcul de limite"
+  ],
+  "objects": [
+    "suite récurrente d'ordre 2",
+    "suite des différences successives",
+    "somme partielle"
+  ],
+  "content_hash": "1822e648a1e0e6df258d8f62f218ef32e5deab205ee597ac9a328b08316eb892",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:25:36.298Z"
+}

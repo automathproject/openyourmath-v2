@@ -1,0 +1,25 @@
+{
+  "uuid": "ttF1",
+  "source_path": "cours-sup/chap22/ttF1.tex",
+  "summary": "Déterminer la limite d'une suite définie par une somme finie de termes rationnels en utilisant la décomposition en éléments simples de la fraction rationnelle associée. L'exercice met en œuvre la technique de la somme télescopique pour simplifier l'expression du terme général avant de passer à la limite.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "somme télescopique",
+    "limite de suite",
+    "pôles simples"
+  ],
+  "methods": [
+    "décomposition en éléments simples",
+    "reconnaissance de somme télescopique",
+    "calcul de limite"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "suite numérique",
+    "somme finie"
+  ],
+  "content_hash": "5512c5b403f3e19be1fcd95fb8b0690b2c5f579de64d878391cc19581ad7e46b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:18:27.561Z"
+}

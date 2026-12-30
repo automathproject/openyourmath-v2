@@ -1,0 +1,27 @@
+{
+  "uuid": "895z",
+  "source_path": "cours-sup/chap22/895z.tex",
+  "summary": "L'exercice demande de déterminer la décomposition en éléments simples sur le corps des réels de cinq fractions rationnelles dont le dénominateur est un produit de polynômes irréductibles de degré deux, certains élevés à des puissances supérieures. Il s'agit de traiter des cas variés incluant des pôles multiples et des paramètres réels.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "polynôme irréductible",
+    "pôle multiple",
+    "division euclidienne",
+    "partie polaire"
+  ],
+  "methods": [
+    "division euclidienne successive",
+    "identification des coefficients",
+    "développement asymptotique",
+    "factorisation du dénominateur"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme de degré deux",
+    "paramètre réel"
+  ],
+  "content_hash": "deaf78e3c66687a2cf8ea8f91871b78416054c4f3bbcc790f3f53becb064270a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:58:23.815Z"
+}

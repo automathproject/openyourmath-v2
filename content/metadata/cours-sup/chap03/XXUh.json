@@ -1,0 +1,27 @@
+{
+  "uuid": "XXUh",
+  "source_path": "cours-sup/chap03/XXUh.tex",
+  "summary": "Calculer la distance minimale entre une droite définie par un système d'équations cartésiennes et une sphère donnée par son équation générale. L'exercice implique de déterminer les éléments caractéristiques de la sphère et de la droite pour ensuite évaluer la distance entre le centre de la sphère et la droite.",
+  "concepts": [
+    "distance point-droite",
+    "équation canonique de la sphère",
+    "produit vectoriel",
+    "vecteur directeur",
+    "géométrie de l'espace"
+  ],
+  "methods": [
+    "complétion du carré",
+    "calcul du produit vectoriel",
+    "détermination d'un vecteur directeur par produit vectoriel de normales",
+    "formule de la distance d'un point à une droite"
+  ],
+  "objects": [
+    "droite de l'espace",
+    "sphère",
+    "vecteur directeur",
+    "centre de la sphère"
+  ],
+  "content_hash": "239f33c6eaf83d81b59cc20490b8d24af5c091bb3a8108d1a17110c1a73444c8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:05:46.296Z"
+}

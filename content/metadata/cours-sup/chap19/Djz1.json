@@ -1,0 +1,25 @@
+{
+  "uuid": "Djz1",
+  "source_path": "cours-sup/chap19/Djz1.tex",
+  "summary": "Démontrer qu'un ensemble défini par les combinaisons linéaires à coefficients entiers de 1 et d'un nombre complexe est un sous-groupe de l'addition des complexes. L'exercice porte sur la vérification des axiomes de sous-groupe dans le contexte de l'algèbre abstraite.",
+  "concepts": [
+    "sous-groupe",
+    "groupe additif",
+    "sous-groupe engendré",
+    "nombres complexes",
+    "combinaison linéaire entière"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-groupe",
+    "stabilité par soustraction",
+    "existence de l'élément neutre"
+  ],
+  "objects": [
+    "ensemble de nombres complexes",
+    "groupe additif des complexes",
+    "générateurs du sous-groupe"
+  ],
+  "content_hash": "1218ddd79a0713422654cf87a437ca01c4e7019b6ad925c46b1bb32840ab5833",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:36:09.296Z"
+}

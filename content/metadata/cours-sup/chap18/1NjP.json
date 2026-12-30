@@ -1,0 +1,27 @@
+{
+  "uuid": "1NjP",
+  "source_path": "cours-sup/chap18/1NjP.tex",
+  "summary": "Calcul d'une intégrale double sur un domaine du plan limité par des hyperboles et des droites, en utilisant un changement de variables spécifique. L'exercice demande de déterminer l'image du domaine dans le repère des nouvelles variables et d'évaluer l'intégrale via le jacobien.",
+  "concepts": [
+    "intégrale double",
+    "changement de variables",
+    "jacobien",
+    "bijection",
+    "domaine d'intégration"
+  ],
+  "methods": [
+    "calcul du jacobien",
+    "détermination de l'image du domaine",
+    "résolution d'un système d'équations",
+    "intégration itérée"
+  ],
+  "objects": [
+    "domaine du plan",
+    "hyperboles",
+    "fonction de deux variables",
+    "application bijective"
+  ],
+  "content_hash": "44e50f0bb2e6bbc78dc8a592588213878d88770c4e7bbdf5d318d9452c184a50",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:16:01.667Z"
+}

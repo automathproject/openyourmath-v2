@@ -1,0 +1,28 @@
+{
+  "uuid": "MO5c",
+  "source_path": "cours-sup/chap21/MO5c.tex",
+  "summary": "Démontrer l'existence et l'unicité d'une relation de Bézout entre les polynômes (1-X)^n et X^n, puis déterminer explicitement les coefficients du polynôme P de degré inférieur à n. L'exercice exploite les propriétés de coprimalité et la récurrence sur les coefficients pour identifier P comme une série de coefficients binomiaux.",
+  "concepts": [
+    "relation de Bézout",
+    "théorème de Gauss",
+    "coprimalité de polynômes",
+    "division euclidienne",
+    "coefficients binomiaux",
+    "unicité de la solution"
+  ],
+  "methods": [
+    "récurrence sur les coefficients",
+    "identification des coefficients",
+    "dérivation de l'équation polynomiale",
+    "substitution de variable"
+  ],
+  "objects": [
+    "polynôme de degré n-1",
+    "couple de polynômes",
+    "coefficients binomiaux",
+    "équation différentielle algébrique"
+  ],
+  "content_hash": "abf9336de09643823ee7c68645b8c47d058d9148c138283bd759620a4bd33150",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:04:22.312Z"
+}

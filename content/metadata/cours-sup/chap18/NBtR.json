@@ -1,0 +1,26 @@
+{
+  "uuid": "NBtR",
+  "source_path": "cours-sup/chap18/NBtR.tex",
+  "summary": "Calcul de l'intégrale double de la fonction (x+y)² sur le disque unité. L'exercice met en jeu la simplification de l'intégrande par symétrie et le passage en coordonnées polaires pour l'évaluation finale.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "symétrie de l'intégrande",
+    "jacobien",
+    "linéarité de l'intégrale"
+  ],
+  "methods": [
+    "développement de l'intégrande",
+    "annulation par symétrie",
+    "changement de variables en coordonnées polaires",
+    "calcul d'intégrales itérées"
+  ],
+  "objects": [
+    "disque unité",
+    "fonction polynomiale de deux variables",
+    "intégrale multiple"
+  ],
+  "content_hash": "5767b188cca1c54eeac87677a1fcbf841059149e2df3f4ec80660247f5cfef15",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:17:45.331Z"
+}

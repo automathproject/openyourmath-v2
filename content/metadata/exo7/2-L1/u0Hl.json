@@ -1,25 +1,26 @@
 {
   "uuid": "u0Hl",
   "source_path": "exo7/2-L1/u0Hl.tex",
-  "summary": "L'exercice demande de déterminer les propriétés des nombres réels a et b vérifiant une inégalité pour tout entier naturel n non nul.",
+  "summary": "Déterminer la relation entre deux nombres réels a et b sachant que b est borné par a ± 1/n pour tout entier naturel non nul n. L'exercice vise à conclure sur l'égalité des deux réels à partir de cette condition d'encadrement.",
   "concepts": [
-    "inégalité",
-    "limite",
-    "convergence",
-    "nombre réel",
-    "entier naturel"
+    "convergence de suite",
+    "théorème des gendarmes",
+    "limite nulle",
+    "inégalité triangulaire"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "limite de suite"
+    "encadrement",
+    "passage à la limite",
+    "réduction en valeur absolue"
   ],
   "objects": [
-    "suite d'inégalités",
-    "nombre réel"
+    "nombres réels",
+    "suite numérique",
+    "encadrement"
   ],
-  "content_hash": "32fc3436411e5563d9ed65841a216b5ce4f898d342e80a89daa618cd133e511d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:39:06.818Z",
+  "content_hash": "c6ee6e5ebdb28d2f3b2a52a6ac885c96bbeb0eb9f49e60ec9a7aeb2caa0734c6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:33:40.219Z",
   "previous_content_hash": "e1e6339e7b410e45f92f96ffd55190b82798f268fe55b54756c156d6ad5c196d",
   "revalidated_at": "2026-09-01T13:56:32.648Z"
 }

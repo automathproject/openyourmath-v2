@@ -1,0 +1,28 @@
+{
+  "uuid": "lnIb",
+  "source_path": "cours-sup/chap19/lnIb.tex",
+  "summary": "L'exercice demande de démontrer qu'une loi de composition interne définie sur un ensemble E par transport de structure depuis un groupe G via une bijection satisfait les axiomes de groupe. Il s'agit ensuite de prouver que cette bijection constitue un isomorphisme de groupes entre les deux structures.",
+  "concepts": [
+    "transport de structure",
+    "isomorphisme de groupes",
+    "morphisme de groupes",
+    "axiomes de groupe",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "vérification de l'associativité",
+    "construction de l'élément neutre",
+    "construction de l'élément inverse",
+    "vérification de la compatibilité avec la loi de composition"
+  ],
+  "objects": [
+    "groupe",
+    "ensemble",
+    "bijection",
+    "loi de composition interne"
+  ],
+  "content_hash": "ff6ccaabdf2bc1c9e9bb4dab2292122e2a37ee986da3adea880e781d5860bfb9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:44:54.083Z"
+}

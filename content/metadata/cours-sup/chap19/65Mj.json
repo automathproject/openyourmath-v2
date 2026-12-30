@@ -1,0 +1,28 @@
+{
+  "uuid": "65Mj",
+  "source_path": "cours-sup/chap19/65Mj.tex",
+  "summary": "Déterminer le sous-groupe engendré par les nombres complexes i et j dans le groupe additif des complexes, puis dans le groupe multiplicatif des complexes non nuls. L'exercice met en jeu la structure des sous-groupes engendrés et la caractérisation des racines de l'unité.",
+  "concepts": [
+    "sous-groupe engendré",
+    "groupe additif",
+    "groupe multiplicatif",
+    "racines de l'unité",
+    "générateur d'un groupe cyclique",
+    "nombres complexes"
+  ],
+  "methods": [
+    "calcul de la combinaison linéaire entière",
+    "détermination de l'ordre d'un élément",
+    "calcul du plus petit commun multiple",
+    "construction d'un générateur par quotient"
+  ],
+  "objects": [
+    "nombres complexes",
+    "sous-groupe",
+    "racines de l'unité",
+    "groupe cyclique"
+  ],
+  "content_hash": "9e66b47c7c38e95c531020b80942e0f86abc181134d62b7ec5ce3d9ce1660ad6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:33:59.557Z"
+}

@@ -1,25 +1,26 @@
 {
   "uuid": "c4R1",
   "source_path": "amscc/c4R1.tex",
-  "summary": "Un mage doit décider quel sort invoquer contre une créature dans les marais maudits, en utilisant les probabilités conditionnelles pour évaluer la nature de la créature après un signal de vigie.",
+  "summary": "L'exercice demande de calculer des probabilités conditionnelles et d'appliquer le théorème de Bayes pour déterminer la nature probable d'une créature à partir d'un signal imparfait. Il s'agit ensuite de prendre une décision optimale en fonction de la probabilité a posteriori calculée.",
   "concepts": [
     "probabilité conditionnelle",
     "théorème de Bayes",
-    "probabilité a priori",
     "probabilité a posteriori",
-    "événement indépendant"
+    "complément d'événement",
+    "règle de la probabilité totale"
   ],
   "methods": [
-    "calcul de probabilité conditionnelle",
-    "application du théorème de Bayes",
-    "interprétation probabiliste"
+    "application de la formule de Bayes",
+    "calcul de probabilités conditionnelles",
+    "utilisation de la complémentarité des événements",
+    "interprétation probabiliste pour la décision"
   ],
   "objects": [
-    "événement aléatoire",
-    "probabilité conditionnelle",
+    "événements discrets",
+    "probabilités numériques",
     "signal d'observation"
   ],
-  "content_hash": "cb48b4072e34d5ff70635f19c30e596214877264b8ce2875828c3ad81e6a2435",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:33:18.753Z"
+  "content_hash": "03159a06f27290fa1929b152dac5966b5ed057bee683ee0912827ca54447d847",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:26:04.569Z"
 }

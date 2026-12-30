@@ -1,27 +1,28 @@
 {
   "uuid": "Lks3",
   "source_path": "exo7/2-L1/Lks3.tex",
-  "summary": "L'exercice demande de montrer qu'une suite récurrente linéaire est bien définie et de la déterminer explicitement. La suite est définie par ses deux premiers termes et une relation de récurrence non linéaire.",
+  "summary": "L'exercice demande de démontrer l'existence de tous les termes d'une suite définie par une relation de récurrence non linéaire impliquant une racine carrée, puis d'en déterminer l'expression générale et la limite. Le contexte est purement mathématique, sans application concrète.",
   "concepts": [
-    "suite récurrente",
-    "relation de récurrence",
-    "existence et unicité de la solution",
-    "suite positive",
-    "induction mathématique"
+    "suite récurrente linéaire",
+    "équation caractéristique",
+    "récurrence",
+    "convergence de suite",
+    "logarithme népérien"
   ],
   "methods": [
-    "résolution de relation de récurrence",
-    "calcul explicite des termes",
-    "démonstration par récurrence"
+    "linéarisation par changement de variable",
+    "résolution d'équation caractéristique",
+    "détermination des constantes par conditions initiales",
+    "preuve par récurrence"
   ],
   "objects": [
-    "suite définie par récurrence",
-    "termes initiaux",
-    "relation de récurrence non linéaire"
+    "suite numérique",
+    "relation de récurrence",
+    "polynôme caractéristique"
   ],
-  "content_hash": "79c08e172f18a9bf3ad031bb679f0bdeff58c5659c690e198ff51ad5678fb872",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:14:22.997Z",
+  "content_hash": "cfda399125f6aefef42c74360cd562def8c3a5b88c0dd67a916ed5c4cb761aea",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:05:52.214Z",
   "previous_content_hash": "9a82b8a7590ec838d8369229c0df6898f892acda90367efdd85bda4def9f44bd",
   "revalidated_at": "2026-09-01T13:56:29.225Z"
 }

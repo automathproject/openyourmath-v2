@@ -1,32 +1,30 @@
 {
   "uuid": "a1ba",
   "source_path": "amscc/a1ba.tex",
-  "summary": "L'exercice demande de tester l'hypothèse d'une distribution uniforme des tirages d'un générateur de nombres aléatoires à partir de 200 observations. Il s'agit de déterminer si les écarts observés par rapport à l'uniformité sont statistiquement significatifs avec un seuil de confiance de 95%.",
+  "summary": "L'exercice demande de déterminer si une distribution d'effectifs observés sur une population finie est compatible avec une loi uniforme, à partir d'un échantillon de 200 tirages. Il s'agit de trancher un litige statistique en utilisant un test d'hypothèse au seuil de confiance de 95 %.",
   "concepts": [
+    "test du chi-deux d'adéquation",
+    "loi uniforme discrète",
     "test d'hypothèse",
-    "loi uniforme",
-    "test du chi-deux",
-    "statistique d'ajustement",
-    "seuil de signification",
-    "intervalle de confiance",
-    "fréquence observée",
-    "fréquence théorique"
+    "degrés de liberté",
+    "valeur critique",
+    "p-valeur"
   ],
   "methods": [
-    "calcul de la statistique de Pearson",
-    "comparaison avec la loi du chi-deux",
-    "test d'ajustement",
-    "calcul des fréquences attendues"
+    "calcul de la statistique de test",
+    "détermination des effectifs théoriques",
+    "comparaison avec la valeur critique",
+    "interprétation du résultat du test"
   ],
   "objects": [
-    "tableau de fréquences",
-    "distribution empirique",
-    "distribution uniforme",
-    "statistique de test"
+    "effectifs observés",
+    "effectifs théoriques",
+    "statistique de test",
+    "loi des chi-deux"
   ],
-  "content_hash": "e6a00e9cc34e581cb7ec70f935b53320dcf1ced7c2f7c1305453cf819f233672",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-16T11:30:19.581Z",
+  "content_hash": "d4d125d5bb7de98daf43cd2e6d889e95ca3a3dc906543e178fc7aa16772cc87f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:47:51.556Z",
   "previous_content_hash": "3c6ee40fed1a72aa1519b4cab3b94769600a6b149ce843bc15451b466fe9f040",
   "revalidated_at": "2026-11-08T17:04:10.986Z"
 }

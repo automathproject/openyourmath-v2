@@ -1,25 +1,26 @@
 {
   "uuid": "3j5V",
   "source_path": "exo7/2-L1/3j5V.tex",
-  "summary": "L'exercice demande de prouver deux égalités impliquant la somme de parties entières consécutives de fractions linéaires. La première version concerne des entiers, la seconde des réels.",
+  "summary": "Démontrer une identité arithmétique reliant la somme des parties entières d'une suite de fractions à la partie entière du numérateur initial. L'exercice traite d'abord le cas où le numérateur est un entier, puis généralise au cas d'un numérateur réel.",
   "concepts": [
     "partie entière",
     "division euclidienne",
-    "somme de termes",
-    "propriété arithmétique"
+    "propriétés de l'ordre dans les réels",
+    "arithmétique des entiers"
   ],
   "methods": [
-    "décomposition en quotient et reste",
-    "somme de termes consécutifs",
-    "calcul algébrique"
+    "décomposition par division euclidienne",
+    "analyse du reste dans la division",
+    "réduction au cas entier par invariance de la partie entière",
+    "somme de termes constants"
   ],
   "objects": [
-    "partie entière d'une fraction",
     "somme de parties entières",
-    "entier naturel",
-    "réel"
+    "fraction rationnelle",
+    "entier relatif",
+    "nombre réel"
   ],
-  "content_hash": "c3d14423dbb51d25cf655841afff67d91b60579b99725cbe9c9bd7e4b620aa83",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-28T08:40:52.751Z"
+  "content_hash": "a130f63057537b177e5576d48bc92d61b704cafad9a19e4908a0af017bf102d4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:27:11.562Z"
 }

@@ -1,30 +1,28 @@
 {
   "uuid": "btWx",
   "source_path": "amscc/btWx.tex",
-  "summary": "L'exercice demande de construire un schéma de résolution d'une équation différentielle ordinaire (EDO) à partir d'une approximation intégrale dépendant d'un paramètre θ, puis d'identifier des schémas usuels pour des valeurs spécifiques de θ et de démontrer la consistance d'ordre 1 du schéma pour θ ≠ 1/2.",
+  "summary": "L'exercice demande de dériver un schéma numérique pour la résolution d'une équation différentielle ordinaire à partir d'une formule d'intégration approchée paramétrée par theta. Il s'agit ensuite d'identifier les méthodes classiques correspondantes et de démontrer l'ordre de consistance du schéma général.",
   "concepts": [
-    "équation différentielle ordinaire",
     "consistance d'un schéma numérique",
-    "développement de Taylor",
+    "méthodes de Runge-Kutta",
+    "méthode d'Euler",
+    "méthode de Crank-Nicolson",
     "erreur de consistance",
-    "ordre de consistance",
-    "méthode d'Euler explicite",
-    "méthode d'Euler implicite",
-    "méthode de Crank-Nicolson"
+    "développement de Taylor"
   ],
   "methods": [
-    "approximation intégrale",
-    "calcul de l'erreur de consistance",
-    "développement de Taylor",
-    "analyse de l'ordre de consistance"
+    "discrétisation temporelle",
+    "approximation d'intégrale",
+    "analyse asymptotique de l'erreur",
+    "développement limité"
   ],
   "objects": [
-    "fonction continue par morceaux",
+    "équation différentielle ordinaire",
     "schéma numérique",
-    "EDO",
-    "paramètre θ"
+    "pas de temps",
+    "paramètre theta"
   ],
-  "content_hash": "04f2ab9bbd117ed92653cad9f23857d67aa145b0cd64faafd7fbede59cf02726",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T11:37:41.843Z"
+  "content_hash": "eda07dc641bfd8c9866a75f51ee86ec0568e2de833546a1e562277a5f3500aa0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:45:49.672Z"
 }

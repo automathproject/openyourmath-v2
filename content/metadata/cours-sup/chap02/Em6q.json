@@ -1,0 +1,25 @@
+{
+  "uuid": "Em6q",
+  "source_path": "cours-sup/chap02/Em6q.tex",
+  "summary": "Déterminer les équations cartésiennes des droites tangentes à un cercle donné et parallèles à une droite de référence. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "équation cartésienne d'une droite",
+    "équation d'un cercle",
+    "tangence à un cercle",
+    "distance d'un point à une droite",
+    "droites parallèles"
+  ],
+  "methods": [
+    "détermination du centre et du rayon du cercle",
+    "paramétrage de la famille de droites parallèles",
+    "résolution d'une équation par la condition de distance"
+  ],
+  "objects": [
+    "cercle",
+    "droite",
+    "tangente"
+  ],
+  "content_hash": "c76aade86f7f597957dd3d47d3a83f4e61a7cabfdc0a1d12699e01e13bde43af",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:55:40.723Z"
+}

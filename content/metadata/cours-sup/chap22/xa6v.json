@@ -1,0 +1,28 @@
+{
+  "uuid": "xa6v",
+  "source_path": "cours-sup/chap22/xa6v.tex",
+  "summary": "L'exercice demande de déterminer la décomposition en éléments simples d'une fraction rationnelle à pôles multiples sur le corps des réels. Il s'agit ensuite d'en déduire une relation de Bézout entre les deux polynômes formant le dénominateur.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "relation de Bézout",
+    "développement limité",
+    "unicité de la décomposition",
+    "parité d'une fonction"
+  ],
+  "methods": [
+    "développement limité au voisinage d'un pôle",
+    "identification des coefficients",
+    "exploitation de la parité",
+    "multiplication par le dénominateur commun"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynômes irréductibles",
+    "coefficients de la décomposition",
+    "relation d'identité polynomiale"
+  ],
+  "content_hash": "84ea7efc05320fe47893ec40027365b2a90ca61b8e6ad496d9ffe652683d60b9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:20:09.340Z"
+}

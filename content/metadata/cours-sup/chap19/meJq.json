@@ -1,0 +1,26 @@
+{
+  "uuid": "meJq",
+  "source_path": "cours-sup/chap19/meJq.tex",
+  "summary": "Démontrer qu'un ensemble de fonctions réelles, défini par la condition d'annulation sur les entiers naturels, forme un groupe pour l'addition. L'exercice s'inscrit dans le cadre de l'algèbre abstraite et de la théorie des groupes.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "groupe additif",
+    "ensemble de fonctions",
+    "élément neutre",
+    "stabilité par l'opération"
+  ],
+  "methods": [
+    "critère de sous-groupe",
+    "vérification de la stabilité par soustraction",
+    "vérification de l'appartenance de l'élément neutre"
+  ],
+  "objects": [
+    "ensemble de fonctions",
+    "groupe additif des fonctions",
+    "fonction nulle"
+  ],
+  "content_hash": "7f728de860a9b49add035f825d7560088da92907dd27cfe4c7305fb2a466a260",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:45:22.947Z"
+}

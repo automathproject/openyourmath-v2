@@ -1,0 +1,25 @@
+{
+  "uuid": "kTe2",
+  "source_path": "cours-sup/chap19/kTe2.tex",
+  "summary": "Déterminer l'ensemble des sous-anneaux de l'anneau des entiers relatifs et identifier tous les morphismes d'anneaux de cet anneau vers lui-même. L'exercice s'appuie sur la structure algébrique de l'anneau des entiers et la propriété de l'élément unité.",
+  "concepts": [
+    "sous-anneau",
+    "morphisme d'anneaux",
+    "anneau unitaire",
+    "endomorphisme",
+    "élément unité"
+  ],
+  "methods": [
+    "récurrence",
+    "déduction à partir de l'image de l'unité",
+    "preuve par contraposée"
+  ],
+  "objects": [
+    "anneau des entiers relatifs",
+    "application identité",
+    "ensemble des entiers naturels"
+  ],
+  "content_hash": "a5c6c95d32418d534363ad0069a06817bc66c5abcd8aa96cc2189be86991b850",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:44:28.118Z"
+}

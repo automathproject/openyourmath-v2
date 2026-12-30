@@ -1,0 +1,25 @@
+{
+  "uuid": "WgBV",
+  "source_path": "cours-sup/chap21/WgBV.tex",
+  "summary": "Déterminer le reste de la division euclidienne d'un polynôme de degré n par un polynôme de degré 2 dans l'anneau des polynômes à coefficients réels. L'exercice exploite la structure du diviseur pour relier le calcul algébrique à la trigonométrie via les racines complexes.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "formule de Moivre",
+    "racines complexes",
+    "polynôme à coefficients réels",
+    "reste de division"
+  ],
+  "methods": [
+    "substitution des racines du diviseur",
+    "résolution de système linéaire",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "polynôme de degré n",
+    "polynôme quadratique",
+    "reste de degré inférieur à 2"
+  ],
+  "content_hash": "c38865f94b07b97df554095946206a502d665ee971d7e59f82bb407f8c598ebf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:10:30.249Z"
+}

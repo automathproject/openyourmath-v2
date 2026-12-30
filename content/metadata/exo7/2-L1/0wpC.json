@@ -1,29 +1,30 @@
 {
   "uuid": "0wpC",
   "source_path": "exo7/2-L1/0wpC.tex",
-  "summary": "L'exercice interroge sur l'existence d'un plus grand rationnel strictement inférieur à √2 et sur la nature rationnelle ou décimale des limites de suites de nombres rationnels ou décimaux.",
+  "summary": "L'exercice interroge sur l'existence d'un plus grand élément dans l'ensemble des rationnels inférieurs à une valeur irrationnelle, ainsi que sur la nature de la limite d'une suite de nombres rationnels ou décimaux. Il s'agit de déterminer si ces ensembles sont fermés pour la convergence et s'ils possèdent des bornes immédiates.",
   "concepts": [
-    "densité des rationnels",
-    "limite de suite",
-    "nombre irrationnel",
-    "propriété d'ordre dense",
-    "continuité de R",
-    "nombre décimal"
+    "densité des rationnels dans les réels",
+    "complétude des réels",
+    "irrationalité",
+    "convergence de suite",
+    "ensemble borné",
+    "plus grand élément"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "approximation rationnelle",
-    "étude de la densité"
+    "argument par densité",
+    "construction de contre-exemple",
+    "estimation d'erreur",
+    "définition de la convergence"
   ],
   "objects": [
-    "suite de nombres rationnels",
-    "suite de nombres décimaux",
-    "nombre √2",
-    "majorant rationnel"
+    "ensemble des nombres rationnels",
+    "suite numérique",
+    "nombre irrationnel",
+    "nombre décimal"
   ],
-  "content_hash": "ce28a645a6a9214eb2f2fb6862117f07f4a5350dce1d6cb2da22fc511fae0728",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:46:02.842Z",
+  "content_hash": "8d53e24eb49b552bacad36f21efb50529cc82855e531c03c2fcc76a261c3e4c2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:26:58.335Z",
   "previous_content_hash": "2868369377bb901eb0038801c89e4a05019d46ffd74ce1f953ba81782914141c",
   "revalidated_at": "2026-09-01T13:56:27.764Z"
 }

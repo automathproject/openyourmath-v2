@@ -1,0 +1,27 @@
+{
+  "uuid": "Aajs",
+  "source_path": "cours-sup/annexeC/Aajs.tex",
+  "summary": "L'exercice demande de majorer trois suites numériques par une suite de la forme Cn^alpha à partir d'un certain rang. Il s'agit de déterminer des bornes supérieures explicites pour des expressions impliquant des polynômes, des exponentielles et des racines carrées.",
+  "concepts": [
+    "majoration de suites",
+    "formule du binôme",
+    "quantités conjuguées",
+    "croissance comparée",
+    "propriétés des nombres réels"
+  ],
+  "methods": [
+    "majoration terme à terme",
+    "développement par la formule du binôme",
+    "rationalisation par quantités conjuguées",
+    "comparaison d'ordres de grandeur"
+  ],
+  "objects": [
+    "suite numérique",
+    "fraction rationnelle",
+    "exponentielle",
+    "racine carrée"
+  ],
+  "content_hash": "a661c539bcb3266aec250773278b6f01b76593f05ee5119f2a092bd051d01a11",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:29:12.410Z"
+}

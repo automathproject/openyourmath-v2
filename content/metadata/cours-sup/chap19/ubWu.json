@@ -1,0 +1,27 @@
+{
+  "uuid": "ubWu",
+  "source_path": "cours-sup/chap19/ubWu.tex",
+  "summary": "Démontrer que l'ensemble des bijections d'un ensemble non vide laissant invariant un élément donné forme un groupe pour la composition. L'exercice s'inscrit dans l'étude des sous-groupes du groupe symétrique.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "groupe des permutations",
+    "bijection",
+    "point fixe",
+    "composition de fonctions"
+  ],
+  "methods": [
+    "critère de sous-groupe",
+    "vérification de la stabilité par composition",
+    "vérification de l'existence de l'élément neutre",
+    "vérification de l'existence de l'inverse"
+  ],
+  "objects": [
+    "ensemble non vide",
+    "ensemble des bijections",
+    "élément invariant"
+  ],
+  "content_hash": "d660b879a7acdf04849c9758f6b6cf78f7ecf5a5554a5a84906ed500af9e715d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:48:17.993Z"
+}

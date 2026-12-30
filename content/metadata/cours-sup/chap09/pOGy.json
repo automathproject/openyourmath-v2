@@ -1,0 +1,25 @@
+{
+  "uuid": "pOGy",
+  "source_path": "cours-sup/chap09/pOGy.tex",
+  "summary": "Démontrer que l'image d'une partie majorée par une fonction croissante est majorée par l'image de sa borne supérieure, et fournir un contre-exemple montrant que l'inégalité peut être stricte. L'exercice porte sur les propriétés de la borne supérieure et la monotonie des fonctions réelles.",
+  "concepts": [
+    "borne supérieure",
+    "monotonie croissante",
+    "majorant",
+    "image d'un ensemble",
+    "propriété de complétude de l'ensemble des réels"
+  ],
+  "methods": [
+    "démonstration par majoration",
+    "construction d'un contre-exemple",
+    "utilisation de la définition de la borne supérieure"
+  ],
+  "objects": [
+    "fonction réelle croissante",
+    "partie non vide majorée de l'ensemble des réels",
+    "image d'un ensemble par une fonction"
+  ],
+  "content_hash": "3e2418bc5445e2cbe766b5853e295cfdca0031f2481eae5e46f3331c1465dcc7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:38:48.411Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "t4O4",
+  "source_path": "cours-sup/chap25/t4O4.tex",
+  "summary": "L'exercice demande de vérifier que l'ensemble des matrices réelles de la forme xI+yJ, où J est une matrice carrée d'ordre 2 telle que J²=-I, forme un corps. Il s'agit ensuite de démontrer que l'application associant à chaque nombre complexe sa représentation matricielle correspondante est un isomorphisme de corps entre les nombres complexes et cet ensemble de matrices.",
+  "concepts": [
+    "isomorphisme de corps",
+    "structure de corps",
+    "matrice carrée",
+    "nombres complexes",
+    "linéarité",
+    "surjectivité",
+    "injectivité"
+  ],
+  "methods": [
+    "vérification des axiomes de corps",
+    "démonstration de la compatibilité avec la multiplication",
+    "calcul matriciel",
+    "vérification de la bijectivité"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "ensemble de matrices",
+    "application entre corps",
+    "élément unitaire"
+  ],
+  "content_hash": "5590b86abba822f8142050825195cd94dc8ca8b23a9a576136f550a767550f67",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:47:30.336Z"
+}

@@ -1,28 +1,28 @@
 {
   "uuid": "YuII",
   "source_path": "amscc/YuII.tex",
-  "summary": "L'exercice demande de tester l'hypothèse que la variance d'un échantillon de masses mesurées par une nouvelle balance est conforme à une variance de référence σ₀² = 4 g², au risque de 5%. Les données sont distribuées selon une loi normale.",
+  "summary": "L'exercice demande de vérifier la conformité de la variance d'un échantillon de masses à une norme théorique donnée, en supposant une distribution normale des données. Il s'agit de réaliser un test d'hypothèse bilatéral sur la variance au risque de 5% pour déterminer si la nouvelle balance est plus régulière que la norme habituelle.",
   "concepts": [
-    "test d'hypothèses sur une variance",
-    "loi du chi-deux",
-    "échantillon normal",
-    "variance d'un échantillon",
+    "test d'hypothèse sur la variance",
+    "loi du khi-deux",
+    "échantillonnage gaussien",
     "risque de première espèce",
-    "statistique de test"
+    "quantile",
+    "variance empirique"
   ],
   "methods": [
+    "construction de la variable de décision",
     "calcul de la variance empirique",
-    "construction de la statistique de test",
-    "comparaison avec la loi du chi-deux",
-    "prise de décision statistique"
+    "détermination de la zone de rejet",
+    "comparaison avec les quantiles de la loi du khi-deux"
   ],
   "objects": [
-    "échantillon de masses",
-    "variance de référence",
-    "statistique de test",
-    "loi normale"
+    "échantillon de variables aléatoires",
+    "variance théorique",
+    "statistique du test",
+    "intervalle de confiance"
   ],
-  "content_hash": "4bc55bbab121736af2036c098e3d9c57d26be9f5eb202fa627c61baeecc65311",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T12:44:24.638Z"
+  "content_hash": "90377f59b9e0bec5022eb6af313e420ed8a62a586dcf62af8d37b4bdd6bfd6c5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:47:37.898Z"
 }

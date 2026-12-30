@@ -1,0 +1,30 @@
+{
+  "uuid": "OQ3f",
+  "source_path": "cours-sup/chap28/OQ3f.tex",
+  "summary": "Démontrer que la composée de deux homothéties de centres distincts est soit une homothétie (si le produit des rapports est différent de 1), soit une translation (si le produit est égal à 1), en déterminant le centre ou le vecteur de translation. Appliquer ce résultat pour prouver le théorème de Ménélaüs concernant l'alignement de trois points situés sur les côtés d'un triangle.",
+  "concepts": [
+    "homothétie",
+    "composée d'applications affines",
+    "théorème de Ménélaüs",
+    "alignement de points",
+    "point fixe",
+    "translation",
+    "géométrie affine"
+  ],
+  "methods": [
+    "calcul vectoriel de la composée",
+    "détermination du point fixe",
+    "analyse du cas particulier produit des rapports égal à 1",
+    "preuve par l'absurde",
+    "réciprocité"
+  ],
+  "objects": [
+    "homothétie de plan",
+    "triangle",
+    "points alignés",
+    "rapport de homothétie"
+  ],
+  "content_hash": "0f3231b89764faca6d56147e7eabc315433ee10a040164d25011e35245a8a06f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:50:46.612Z"
+}

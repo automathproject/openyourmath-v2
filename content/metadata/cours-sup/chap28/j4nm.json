@@ -1,0 +1,28 @@
+{
+  "uuid": "j4nm",
+  "source_path": "cours-sup/chap28/j4nm.tex",
+  "summary": "Démontrer que le point d'intersection d'une droite parallèle à une direction donnée avec une droite sécante reste fixe lorsque le point de départ se déplace sur une autre droite, dans un contexte de géométrie affine du plan. L'exercice met en jeu la composition de projections affines et l'invariance d'une application affine sur une droite.",
+  "concepts": [
+    "application affine",
+    "projection affine",
+    "théorème de Thalès",
+    "point fixe",
+    "homothétie",
+    "repère affine"
+  ],
+  "methods": [
+    "composition d'applications affines",
+    "restriction d'une application affine à une droite",
+    "détermination par un repère affine",
+    "identification d'une homothétie"
+  ],
+  "objects": [
+    "droites sécantes",
+    "projection affine",
+    "application affine",
+    "point fixe"
+  ],
+  "content_hash": "384a639f32a1fbcc38a48668a99f7a8098b444248d5a90a0e4beec17407f7fa5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:53:21.316Z"
+}

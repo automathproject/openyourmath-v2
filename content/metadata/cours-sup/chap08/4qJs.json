@@ -1,0 +1,26 @@
+{
+  "uuid": "4qJs",
+  "source_path": "cours-sup/chap08/4qJs.tex",
+  "summary": "L'exercice demande de calculer la somme des cubes des entiers impairs et la somme des inverses des produits de deux entiers consécutifs. Il s'agit de démontrer les formules de fermeture de ces sommes par récurrence et par décomposition en éléments simples.",
+  "concepts": [
+    "récurrence",
+    "somme télescopique",
+    "décomposition en éléments simples",
+    "somme finie",
+    "polynôme"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "identification de coefficients",
+    "mise au même dénominateur",
+    "développement de polynôme"
+  ],
+  "objects": [
+    "somme de cubes",
+    "fraction rationnelle",
+    "suite numérique"
+  ],
+  "content_hash": "3d98f1360427bdf8faebbf32ef6018984e1bab67188f7210b1e20ac79190c8c4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:28:08.116Z"
+}

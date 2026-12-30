@@ -1,26 +1,26 @@
 {
   "uuid": "CWuW",
   "source_path": "exo7/2-L1/CWuW.tex",
-  "summary": "Soient a et b deux rationnels positifs tels que √a et √b soient irrationnels. Montrer que √a + √b est irrationnel.",
+  "summary": "Démontrer que la somme de deux racines carrées de rationnels positifs est irrationnelle, sous l'hypothèse que chacune des racines est irrationnelle. L'exercice porte sur les propriétés algébriques des nombres réels et la distinction entre rationnels et irrationnels.",
   "concepts": [
-    "nombre rationnel",
-    "nombre irrationnel",
-    "racine carrée",
-    "somme de nombres irrationnels",
-    "propriété des nombres irrationnels"
+    "nombres rationnels",
+    "nombres irrationnels",
+    "classe de fermeture des rationnels",
+    "preuve par l'absurde"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "manipulation algébrique",
-    "utilisation de la densité des rationnels"
+    "preuve par l'absurde",
+    "manipulation algébrique d'expressions radicales",
+    "utilisation des propriétés arithmétiques des rationnels"
   ],
   "objects": [
-    "racine carrée de nombre rationnel",
-    "somme de deux nombres irrationnels"
+    "racine carrée",
+    "somme de nombres réels",
+    "quotient de rationnels"
   ],
-  "content_hash": "5c6c6e46e9b8cdb1f598b351539efb05bbf001e3fd97dd6826251a73eb335461",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:48:21.840Z",
+  "content_hash": "3470b45eb2dc0a37ab4460468a3f76018fe1cae16103cc438022e110bda58685",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:29:23.980Z",
   "previous_content_hash": "bc213a330855a3ce625b67db5be58300062cb7d7f1c5611803c1e5ceed75ae2a",
   "revalidated_at": "2026-09-01T13:56:28.525Z"
 }

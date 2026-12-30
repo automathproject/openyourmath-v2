@@ -1,0 +1,28 @@
+{
+  "uuid": "BP1W",
+  "source_path": "cours-sup/chap19/BP1W.tex",
+  "summary": "L'exercice demande de vérifier que l'ensemble des paires d'entiers muni de lois de composition spécifiques forme un anneau commutatif, d'identifier son élément neutre et de montrer l'existence d'une racine carrée de 2. Il s'agit également de prouver qu'un sous-ensemble constitue un sous-anneau et que tout élément s'écrit de manière unique comme combinaison d'un entier et d'un élément spécifique.",
+  "concepts": [
+    "anneau commutatif",
+    "sous-anneau",
+    "élément neutre",
+    "associativité",
+    "distributivité",
+    "unicité de l'écriture"
+  ],
+  "methods": [
+    "vérification des axiomes d'anneau",
+    "calcul direct des lois de composition",
+    "vérification de la stabilité par les opérations",
+    "décomposition d'un élément"
+  ],
+  "objects": [
+    "ensemble des paires d'entiers",
+    "lois de composition internes",
+    "sous-ensemble de paires",
+    "élément carré"
+  ],
+  "content_hash": "6dfb753a8972e976c8663f8d8575c06020093d179a509feb215bfaa17c105644",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:35:46.533Z"
+}

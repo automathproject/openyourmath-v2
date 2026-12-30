@@ -1,0 +1,22 @@
+{
+  "uuid": "8olh",
+  "source_path": "cours-sup/chap10/8olh.tex",
+  "summary": "Étude de la convergence de la suite définie par la somme partielle des racines carrées des entiers naturels. L'exercice demande de déterminer le comportement asymptotique de cette suite, qui diverge vers l'infini.",
+  "concepts": [
+    "convergence d'une suite",
+    "divergence vers l'infini",
+    "comparaison de suites",
+    "somme partielle"
+  ],
+  "methods": [
+    "minoration par un terme de la somme",
+    "comparaison avec une suite divergente"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme de racines carrées"
+  ],
+  "content_hash": "fa76e664accca7483d5ee63249c9164a0f95a0159f6fd5ffb9bf7ef0685d1927",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:54:31.265Z"
+}

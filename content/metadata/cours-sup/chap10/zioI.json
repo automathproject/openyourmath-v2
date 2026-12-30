@@ -1,0 +1,28 @@
+{
+  "uuid": "zioI",
+  "source_path": "cours-sup/chap10/zioI.tex",
+  "summary": "L'exercice demande de déterminer la limite d'une suite définie comme la somme des inverses des entiers de n à np. Il s'agit de prouver la convergence de cette suite en utilisant des encadrements issus d'inégalités entre l'exponentielle et le logarithme, puis d'appliquer le théorème des gendarmes.",
+  "concepts": [
+    "inégalité exponentielle",
+    "propriété du logarithme népérien",
+    "somme télescopique",
+    "théorème des gendarmes",
+    "convergence de suite",
+    "étude de fonction par dérivée"
+  ],
+  "methods": [
+    "encadrement par inégalités",
+    "somme d'inégalités",
+    "identification de somme télescopique",
+    "passage à la limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie d'inverses",
+    "fonction exponentielle",
+    "fonction logarithme"
+  ],
+  "content_hash": "6113f8a5432ff44b3e0ece0b4e40df661ec9ff4b43bca6a743b07d1f12790b8a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:39:29.267Z"
+}

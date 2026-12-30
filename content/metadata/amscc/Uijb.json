@@ -1,32 +1,29 @@
 {
   "uuid": "Uijb",
   "source_path": "amscc/Uijb.tex",
-  "summary": "L'exercice demande de montrer l'existence et l'unicité d'une solution à l'équation x = -ln(x) dans l'intervalle [1/10, 1]. Il étudie ensuite la convergence de méthodes numériques (point fixe et Newton) pour approcher cette solution, en analysant leur ordre de convergence et en implémentant un algorithme.",
+  "summary": "L'exercice porte sur la résolution numérique de l'équation x = -ln(x) en démontrant l'existence et l'unicité de la solution sur un intervalle donné. Il compare ensuite l'efficacité de différentes méthodes itératives (point fixe, Newton) et analyse leurs conditions de convergence ainsi que le nombre d'itérations nécessaires pour atteindre une précision donnée.",
   "concepts": [
     "théorème des valeurs intermédiaires",
     "point fixe",
-    "convergence globale du point fixe",
-    "méthode de Newton",
+    "convergence locale",
+    "convergence globale",
     "ordre de convergence",
-    "fonction strictement croissante",
-    "fonction strictement décroissante",
-    "théorème des accroissements finis"
+    "méthode de Newton",
+    "inégalité des accroissements finis"
   ],
   "methods": [
-    "méthode du point fixe",
-    "méthode de Newton",
-    "standardisation",
-    "calcul de dérivée",
-    "majoration du nombre d'itérations"
+    "étude de la monotonie",
+    "analyse de la dérivée au point fixe",
+    "majoration de l'erreur par récurrence",
+    "formulation de la suite itérative de Newton"
   ],
   "objects": [
-    "fonction continue",
-    "point fixe",
-    "suite numérique",
-    "intervalle de confiance",
-    "solution d'équation"
+    "équation transcendante",
+    "suite numérique définie par récurrence",
+    "fonction logarithme népérien",
+    "fonction exponentielle"
   ],
-  "content_hash": "c0c89cf8958a048f758e6ff420a73f59d7761bf7d64da03e4108dc6f564424f6",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-28T08:40:27.836Z"
+  "content_hash": "f9ccd9999dd638e9bff317c389a1950220fbc1eef109929af5b8437f676d68e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:15:33.085Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "1Qnj",
+  "source_path": "cours-sup/chap21/1Qnj.tex",
+  "summary": "Déterminer l'ensemble des polynômes complexes satisfaisant l'équation fonctionnelle P(1-2X) = P(X). L'exercice consiste à caractériser ces polynômes en analysant la dynamique des racines sous l'application affine X ↦ 1-2X.",
+  "concepts": [
+    "équation fonctionnelle polynomiale",
+    "racine d'un polynôme",
+    "suite arithmético-géométrique",
+    "point fixe d'une application affine",
+    "coefficient dominant",
+    "polynôme constant"
+  ],
+  "methods": [
+    "étude de la suite des itérés d'une racine",
+    "changement de variable pour linéariser la récurrence",
+    "argument par le nombre fini de racines",
+    "comparaison des coefficients dominants"
+  ],
+  "objects": [
+    "polynôme complexe",
+    "suite numérique",
+    "application affine"
+  ],
+  "content_hash": "4489bf6ebdd3d84690a46ca284197aebafd680e60ff584969dc492d458fee323",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:56:00.620Z"
+}

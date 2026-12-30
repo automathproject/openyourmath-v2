@@ -1,0 +1,29 @@
+{
+  "uuid": "qiDT",
+  "source_path": "cours-sup/chap02/qiDT.tex",
+  "summary": "Démontrer que le produit des mesures algébriques des segments délimités par l'intersection d'une droite sécante avec un cercle est invariant par rapport au choix de la droite passant par un point fixe. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan et vise à établir la définition de la puissance d'un point par rapport à un cercle.",
+  "concepts": [
+    "puissance d'un point par rapport à un cercle",
+    "produit scalaire",
+    "mesure algébrique",
+    "propriété de la médiatrice",
+    "théorème de Pythagore",
+    "triangles semblables",
+    "angle inscrit"
+  ],
+  "methods": [
+    "décomposition vectorielle",
+    "calcul du produit scalaire",
+    "application du théorème de Pythagore",
+    "démonstration par similitude de triangles"
+  ],
+  "objects": [
+    "cercle",
+    "droite sécante",
+    "point",
+    "segment"
+  ],
+  "content_hash": "7aaac3fa7d0e753db8bb4de3da853ac2cfe03fe65b4f191d184514a64666e6f6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:00:50.366Z"
+}

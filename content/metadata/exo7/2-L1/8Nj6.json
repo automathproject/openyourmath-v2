@@ -1,27 +1,27 @@
 {
   "uuid": "8Nj6",
   "source_path": "exo7/2-L1/8Nj6.tex",
-  "summary": "L'exercice demande de montrer une équivalence asymptotique entre ln(1 + un) et un lorsque la suite (un) tend vers 0 et est non nulle. Il s'agit ensuite d'appliquer ce résultat pour déterminer la limite d'une suite exponentielle.",
+  "summary": "Démontrer l'équivalence asymptotique entre le logarithme népérien de une plus une suite tendant vers zéro et la suite elle-même. Appliquer ce résultat pour déterminer la limite d'une suite de la forme (1 + a/n) à la puissance n.",
   "concepts": [
     "équivalence asymptotique",
-    "limite de suite",
-    "fonction logarithme",
-    "suite convergente",
-    "suite exponentielle"
+    "limite d'une suite",
+    "dérivabilité",
+    "continuité de l'exponentielle",
+    "composition de limites"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de termes dominants",
-    "calcul de limite"
+    "utilisation de la dérivée en un point",
+    "changement de variable logarithmique",
+    "passage à la limite par continuité"
   ],
   "objects": [
     "suite numérique",
-    "fonction logarithme",
-    "suite exponentielle"
+    "logarithme népérien",
+    "exponentielle"
   ],
-  "content_hash": "acc77061c65ba4fb3096d66f5c2f64fa3be120aacbf6706fc95e847937a8a209",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:05:25.305Z",
+  "content_hash": "c78e9a6875942df3f3c9fc0204a686ac8a1d18a6ce621fcb165bf9f3a654fe6a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:53:54.847Z",
   "previous_content_hash": "328f389271aa4292edfabaf95b2d6420ad80b006fef60862a88980d8b77905c3",
   "revalidated_at": "2026-09-01T13:56:28.276Z"
 }

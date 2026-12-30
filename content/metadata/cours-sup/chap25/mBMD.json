@@ -1,0 +1,29 @@
+{
+  "uuid": "mBMD",
+  "source_path": "cours-sup/chap25/mBMD.tex",
+  "summary": "L'exercice porte sur l'analyse d'une matrice carrée de dimension 3, en demandant le calcul de son carré, la détermination de son rang et la démonstration d'une propriété algébrique spécifique concernant le produit inverse de deux matrices rectangulaires dont le produit est cette matrice. Le contexte est purement algébrique, sans application concrète.",
+  "concepts": [
+    "rang d'une matrice",
+    "produit matriciel",
+    "injectivité d'une application linéaire",
+    "surjectivité d'une application linéaire",
+    "matrice inversible à gauche",
+    "matrice inversible à droite",
+    "matrice carrée"
+  ],
+  "methods": [
+    "calcul de produit matriciel",
+    "combinaison linéaire de lignes",
+    "utilisation des propriétés de rang",
+    "construction de matrices inverses partielles"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "matrice rectangulaire 3x2",
+    "matrice rectangulaire 2x3",
+    "matrice identité"
+  ],
+  "content_hash": "95555782744c3de65897fd987be68d2ed0b7ca7d4d79894fd31c302b9316bd0b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:39:50.813Z"
+}

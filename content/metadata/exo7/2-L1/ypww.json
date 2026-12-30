@@ -1,27 +1,31 @@
 {
   "uuid": "ypww",
   "source_path": "exo7/2-L1/ypww.tex",
-  "summary": "L'exercice demande de tracer les graphiques de plusieurs suites numériques définies explicitement ou par récurrence, avec des unités spécifiques sur l'axe des ordonnées pour certaines d'entre elles.",
+  "summary": "L'exercice demande de représenter graphiquement une série de suites numériques définies par des formules explicites ou des conditions initiales, en choisissant une échelle adaptée à la visualisation. Il s'agit d'identifier visuellement le comportement asymptotique (convergence, divergence, oscillation) et les propriétés qualitatives (monotonie, périodicité) de chaque suite.",
   "concepts": [
-    "suite numérique",
-    "fonction trigonométrique",
-    "limite de suite",
-    "comportement asymptotique"
+    "convergence de suite",
+    "divergence de suite",
+    "monotonie",
+    "bornitude",
+    "périodicité",
+    "oscillation",
+    "représentation graphique"
   ],
   "methods": [
-    "tracé de courbe",
-    "analyse de comportement",
-    "évaluation de termes"
+    "calcul de termes successifs",
+    "analyse du comportement asymptotique",
+    "choix d'échelle graphique",
+    "identification de la limite"
   ],
   "objects": [
     "suite numérique",
-    "fonction cosinus",
-    "fonction sinus",
-    "suite définie par récurrence"
+    "fonction trigonométrique",
+    "fraction rationnelle",
+    "suite alternée"
   ],
-  "content_hash": "26181c7b6c4d43a64d5448424f8829c418d1cbaf469b62bacaaa5ea59ed94356",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:44:02.338Z",
+  "content_hash": "008a49d5d65fa719912bf1d6652d3b8296692d4fa8db15b6c8f8ce6c1241c1bf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:38:24.973Z",
   "previous_content_hash": "094ab165f972f427d0c6d7c9dc5fac71422cfc40af8e114d62132f3b06461a04",
   "revalidated_at": "2026-09-01T13:56:33.049Z"
 }

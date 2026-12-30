@@ -1,31 +1,31 @@
 {
   "uuid": "cHUe",
   "source_path": "amscc/cHUe.tex",
-  "summary": "L'exercice demande de réaliser un test d'indépendance du chi-carré pour évaluer si le milieu socio-professionnel des parents influence le type d'études des enfants, à partir d'un tableau de contingence. Il faut interpréter le résultat pour un risque de première espèce de 5% et déterminer la p-valeur associée.",
+  "summary": "L'exercice demande de réaliser un test d'indépendance du khi-deux sur un tableau de contingence croisant le cursus d'études et la catégorie socio-professionnelle des parents. Il s'agit ensuite de déterminer la p-valeur associée pour évaluer la robustesse du rejet de l'hypothèse nulle.",
   "concepts": [
-    "test du chi-carré",
-    "tableau de contingence",
+    "test d'indépendance",
+    "loi du khi-deux",
     "hypothèse nulle",
-    "hypothèse alternative",
     "risque de première espèce",
     "p-valeur",
-    "indépendance statistique"
+    "tableau de contingence"
   ],
   "methods": [
-    "calcul de la statistique du chi-carré",
-    "comparaison avec la loi du chi-carré",
-    "détermination de la p-valeur",
-    "interprétation du test"
+    "calcul des effectifs théoriques",
+    "calcul de la statistique de test",
+    "détermination des degrés de liberté",
+    "comparaison avec la valeur critique",
+    "calcul de la p-valeur"
   ],
   "objects": [
-    "tableau de contingence 4x4",
-    "fréquences observées",
-    "fréquences théoriques",
-    "statistique de test"
+    "tableau de contingence",
+    "statistique de test",
+    "degrés de liberté",
+    "p-valeur"
   ],
-  "content_hash": "66ed949f5ccf7954f64a698ed3104918b43af4da028566763098493bf6c21161",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-16T11:30:38.875Z",
+  "content_hash": "555239bcae6ad099d8c10396c2dfd0a655e7770da908e25713ce878a1facc102",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:48:32.219Z",
   "previous_content_hash": "c7651b5e41da1e131c42b346f616ba7dfd573696a213371471588a97e1fb1b31",
   "revalidated_at": "2026-11-08T17:04:10.999Z"
 }

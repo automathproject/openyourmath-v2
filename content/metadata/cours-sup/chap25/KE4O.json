@@ -1,0 +1,25 @@
+{
+  "uuid": "KE4O",
+  "source_path": "cours-sup/chap25/KE4O.tex",
+  "summary": "Démontrer qu'une matrice est nulle si la forme bilinéaire associée s'annule pour tous les vecteurs, et construire un contre-exemple avec une matrice antisymétrique non nulle pour laquelle la forme quadratique associée est identiquement nulle.",
+  "concepts": [
+    "forme bilinéaire",
+    "matrice antisymétrique",
+    "base canonique",
+    "produit matriciel",
+    "transposée d'une matrice"
+  ],
+  "methods": [
+    "évaluation sur la base canonique",
+    "construction d'un contre-exemple",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "matrice réelle",
+    "vecteur colonne",
+    "matrice carrée 2x2"
+  ],
+  "content_hash": "17e4bc826243677118dc146c113a53bb3a3c942ad7f83636c973dc8c057eeb1b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:30:42.877Z"
+}

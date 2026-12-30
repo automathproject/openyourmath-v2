@@ -1,0 +1,28 @@
+{
+  "uuid": "v7Ox",
+  "source_path": "cours-sup/chap19/v7Ox.tex",
+  "summary": "L'exercice demande de démontrer le théorème de Lagrange pour un groupe fini, en passant par l'étude des classes à gauche d'un sous-groupe. Il s'agit de montrer que deux classes à gauche sont soit disjointes soit confondues, puis d'en déduire que le cardinal du sous-groupe divise celui du groupe.",
+  "concepts": [
+    "théorème de Lagrange",
+    "classe à gauche",
+    "sous-groupe",
+    "groupe fini",
+    "bijection",
+    "partition d'un ensemble"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "construction d'une bijection",
+    "lemme des bergers",
+    "argument de partition"
+  ],
+  "objects": [
+    "groupe fini",
+    "sous-groupe",
+    "classe à gauche",
+    "cardinal"
+  ],
+  "content_hash": "d6d1db0917bfa7a49e48d773fac75dee28e68eff929389529abed447c94ed94a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:48:29.688Z"
+}

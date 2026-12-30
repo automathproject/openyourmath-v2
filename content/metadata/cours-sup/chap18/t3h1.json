@@ -1,0 +1,26 @@
+{
+  "uuid": "t3h1",
+  "source_path": "cours-sup/chap18/t3h1.tex",
+  "summary": "Calculer l'intégrale double d'une fonction de deux variables sur un domaine rectangulaire. L'exercice consiste à évaluer l'intégrale d'une expression combinant une somme et une exponentielle sur un rectangle défini par des bornes constantes.",
+  "concepts": [
+    "intégrale double",
+    "théorème de Fubini",
+    "intégrale itérée",
+    "intégrale définie",
+    "séparabilité des variables"
+  ],
+  "methods": [
+    "décomposition en intégrales itérées",
+    "intégration par parties",
+    "linéarité de l'intégrale",
+    "factorisation de l'intégrale"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "domaine rectangulaire",
+    "intégrale simple"
+  ],
+  "content_hash": "d10b0d50ed9ae6e82a44ed4be94d7e8e16f476816cb11ba7cd75f11657fd2425",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:20:43.935Z"
+}

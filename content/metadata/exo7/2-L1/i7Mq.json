@@ -1,26 +1,26 @@
 {
   "uuid": "i7Mq",
   "source_path": "exo7/2-L1/i7Mq.tex",
-  "summary": "L'exercice demande de montrer la convergence d'une suite définie par un produit de cosinus et d'en déduire la limite en étudiant une suite géométrique associée.",
+  "summary": "L'exercice demande de démontrer la convergence d'une suite définie par un produit infini de cosinus et de déterminer sa limite. Il s'agit d'exploiter la relation de récurrence entre deux suites liées par une fonction trigonométrique pour identifier une suite géométrique auxiliaire.",
   "concepts": [
-    "convergence de suite",
-    "produit infini",
+    "convergence des suites",
     "suite géométrique",
-    "limite de suite",
-    "fonction trigonométrique"
+    "monotonie et bornes",
+    "identités trigonométriques",
+    "produit infini"
   ],
   "methods": [
-    "étude de la convergence d'un produit infini",
+    "démonstration par monotonie et bornes",
+    "utilisation de l'identité du double angle",
     "calcul de la limite d'une suite géométrique",
-    "utilisation des propriétés des fonctions trigonométriques"
+    "équivalence asymptotique"
   ],
   "objects": [
     "suite définie par un produit",
     "suite géométrique",
-    "fonction cosinus",
-    "fonction sinus"
+    "fonctions trigonométriques"
   ],
-  "content_hash": "01da0786ef11ba89f48aa265c3d93f39272fb7886b65c1b318ddaabc4942e2cf",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:29:34.393Z"
+  "content_hash": "65c4f56010fc5a08ff0af6e12ce1f29c4c817165bcbc43c16f254f08e1555cc7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:23:59.815Z"
 }

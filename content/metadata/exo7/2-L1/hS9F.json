@@ -1,19 +1,22 @@
 {
   "uuid": "hS9F",
   "source_path": "exo7/2-L1/hS9F.tex",
-  "summary": "L'exercice demande de déterminer si plusieurs ensembles construits à partir d'un ensemble infini dénombrable A sont dénombrables ou non.",
+  "summary": "Déterminer si divers ensembles dérivés d'un ensemble infini dénombrable (ensemble des parties, parties finies, suites périodiques, suites ultimement périodiques, relations d'ordre total) sont dénombrables. L'exercice met en jeu la distinction entre ensembles dénombrables et non dénombrables via des constructions explicites ou des théorèmes classiques.",
   "concepts": [
-    "ensemble dénombrable",
-    "ensemble infini",
-    "cardinalité",
+    "dénombrabilité",
+    "théorème de Cantor",
     "ensemble des parties",
-    "suite périodique",
-    "suite ultimement périodique",
-    "relation d'ordre total"
+    "bijection",
+    "injection",
+    "réunion dénombrable",
+    "produit cartésien"
   ],
   "methods": [
-    "comparaison de cardinalité",
-    "argument diagonal"
+    "construction d'une bijection",
+    "construction d'une injection",
+    "preuve par l'absurde",
+    "décomposition en réunion dénombrable",
+    "encadrement par cardinalité"
   ],
   "objects": [
     "ensemble infini dénombrable",
@@ -23,9 +26,9 @@
     "suites ultimement périodiques",
     "relations d'ordre total"
   ],
-  "content_hash": "cd079fa47f3e900934fc2aec3874e32eff90ce303a05dd61e375bfcbcda75e3f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:28:31.540Z",
+  "content_hash": "0feacdbd80f74f85d64919d3ec216ff3da098e35466db24af1f680fa0fec88b8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:49:37.957Z",
   "previous_content_hash": "6f86acf4ef9a5c7795538929c6a4dfced1494bd3a20f35c98402d924aa1d052a",
   "revalidated_at": "2026-11-08T17:04:11.023Z"
 }

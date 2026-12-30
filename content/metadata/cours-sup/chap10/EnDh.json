@@ -1,0 +1,25 @@
+{
+  "uuid": "EnDh",
+  "source_path": "cours-sup/chap10/EnDh.tex",
+  "summary": "Étude de la convergence d'une suite définie comme la somme partielle des inverses des racines carrées des entiers naturels. L'exercice demande de déterminer le comportement asymptotique de cette suite, en particulier de prouver sa divergence vers l'infini.",
+  "concepts": [
+    "convergence d'une suite",
+    "divergence vers l'infini",
+    "somme partielle",
+    "comparaison de suites",
+    "minoration"
+  ],
+  "methods": [
+    "minoration par le terme le plus petit",
+    "comparaison avec une suite divergente",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "racine carrée"
+  ],
+  "content_hash": "07c611c7b2dc4b898346cd0dbf480827ecbf5a334e077f16403ad72d72f0414f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:58:30.092Z"
+}

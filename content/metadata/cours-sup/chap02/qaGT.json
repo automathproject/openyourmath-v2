@@ -1,0 +1,28 @@
+{
+  "uuid": "qaGT",
+  "source_path": "cours-sup/chap02/qaGT.tex",
+  "summary": "Déterminer l'équation d'un cercle passant par un point fixe et la condition de tangence d'une droite issue de l'origine. L'exercice demande ensuite de caractériser le lieu géométrique des centres de cercles pour lesquels les deux tangentes issues de l'origine sont orthogonales.",
+  "concepts": [
+    "équation du cercle",
+    "tangence à un cercle",
+    "distance point-droite",
+    "orthogonalité de droites",
+    "relations coefficients-racines",
+    "lieu géométrique"
+  ],
+  "methods": [
+    "calcul de la distance point-droite",
+    "résolution d'une équation du second degré",
+    "application des relations coefficients-racines",
+    "reconnaissance d'une équation de cercle"
+  ],
+  "objects": [
+    "cercle",
+    "droite",
+    "pente",
+    "équation du second degré"
+  ],
+  "content_hash": "5818f79a3d63263f42355c91cd66ceb5ef9ad225fde1577de82631d4bd8c756a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:00:35.119Z"
+}

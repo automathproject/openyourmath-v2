@@ -1,27 +1,28 @@
 {
   "uuid": "Q1Oq",
   "source_path": "exo7/2-L1/Q1Oq.tex",
-  "summary": "L'exercice demande de résoudre une suite récurrente linéaire d'ordre 2 et de déterminer sa limite dans un cas particulier. Il propose ensuite de résoudre une suite récurrente non linéaire.",
+  "summary": "Résolution de suites récurrentes linéaires d'ordre 2 et d'une suite récurrente non linéaire de type géométrique. L'exercice demande de déterminer l'expression générale des termes et d'étudier la convergence de ces suites à partir de conditions initiales données.",
   "concepts": [
     "suite récurrente linéaire",
-    "suite récurrente non linéaire",
-    "solution générale de suite linéaire",
-    "limite de suite",
-    "équation de récurrence"
+    "équation caractéristique",
+    "convergence de suite",
+    "suite géométrique",
+    "logarithme népérien"
   ],
   "methods": [
-    "résolution de suite linéaire d'ordre 2",
-    "calcul de limite",
-    "méthode de résolution par changement de variable"
+    "résolution par l'équation caractéristique",
+    "détermination des coefficients par conditions initiales",
+    "linéarisation par logarithme",
+    "analyse de la convergence"
   ],
   "objects": [
-    "suite récurrente",
-    "solution explicite",
-    "limite de suite"
+    "suite récurrente d'ordre 2",
+    "polynôme caractéristique",
+    "suite définie par une relation multiplicative"
   ],
-  "content_hash": "6e1b6cd78bf8cc6cc0d97c529b6e9c1ae7831ea65cc17d4b77de90668f82e908",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:17:25.111Z",
+  "content_hash": "05888079a99d733c006ee8b3776e46af5fd7ddf3e536fdcced0b295b25a92ea4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:09:43.327Z",
   "previous_content_hash": "a8ebf402f59b18f22d558a5ac975cad7270ee9ac1f7fe9ac288044e13bdc6082",
   "revalidated_at": "2026-09-01T13:56:29.583Z"
 }

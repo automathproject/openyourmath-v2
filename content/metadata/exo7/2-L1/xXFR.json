@@ -1,29 +1,27 @@
 {
   "uuid": "xXFR",
   "source_path": "exo7/2-L1/xXFR.tex",
-  "summary": "Déterminer les suites (uₙ) et (vₙ) définies par récurrence linéaire avec conditions initiales données.",
+  "summary": "Déterminer les termes généraux de deux suites numériques couplées par un système de récurrences linéaires du premier ordre. L'exercice consiste à résoudre ce système en le ramenant à une équation aux différences d'ordre supérieur.",
   "concepts": [
-    "suite récurrente linéaire",
-    "système de suites couplées",
-    "résolution de récurrence",
-    "matrice de transition",
-    "valeurs propres",
-    "vecteurs propres"
+    "système de récurrences linéaires",
+    "équation aux différences",
+    "équation caractéristique",
+    "racines distinctes",
+    "conditions initiales"
   ],
   "methods": [
-    "résolution par diagonalisation",
-    "méthode des coefficients indéterminés",
-    "calcul de valeurs propres",
-    "calcul de vecteurs propres"
+    "élimination de variable",
+    "résolution d'équation caractéristique",
+    "détermination des coefficients par conditions initiales"
   ],
   "objects": [
-    "suite récurrente",
-    "système de suites",
-    "matrice de transition"
+    "système de deux suites",
+    "équation du second ordre à coefficients constants",
+    "polynôme caractéristique"
   ],
-  "content_hash": "08fc5c5ea767732ddb4b2dbcc7c87bc0a63c815dd0fbd9aa47e436d7f11fafd5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:42:27.035Z",
+  "content_hash": "028f737b085a10bcd2211a930b509c47896e5e7eae9083bb7650bf60c404d4c0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:36:42.198Z",
   "previous_content_hash": "68d55e21b2202024b1e3b1d5fb3e710b45e14168f3f7cf414bd3b790a1c362b9",
   "revalidated_at": "2026-09-01T13:56:32.943Z"
 }

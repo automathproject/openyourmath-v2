@@ -1,0 +1,27 @@
+{
+  "uuid": "41Vy",
+  "source_path": "cours-sup/chap09/41Vy.tex",
+  "summary": "L'exercice demande de déterminer des majorants et des minorants asymptotiques de suites numériques définies par des expressions rationnelles en n, sous la forme de constantes multipliées par des puissances de n. L'objectif est d'identifier l'ordre de grandeur de ces suites pour n suffisamment grand.",
+  "concepts": [
+    "ordre de grandeur",
+    "encadrement de suites",
+    "comparaison de polynômes",
+    "propriétés des nombres réels",
+    "inégalités algébriques"
+  ],
+  "methods": [
+    "décomposition en termes dominants",
+    "encadrement terme à terme",
+    "simplification par les termes de plus haut degré",
+    "détermination du seuil n0"
+  ],
+  "objects": [
+    "suite numérique",
+    "fraction rationnelle",
+    "polynôme",
+    "puissance de n"
+  ],
+  "content_hash": "53c860d76f19a2132def62a9ca8f5e1138795ecab678024431a9bb1ae315f7ca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:27:40.737Z"
+}

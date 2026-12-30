@@ -1,0 +1,26 @@
+{
+  "uuid": "orAf",
+  "source_path": "cours-sup/chap10/orAf.tex",
+  "summary": "Étude de la convergence de deux suites définies par des sommes partielles impliquant des factorielles, en démontrant qu'elles sont adjacentes. L'exercice demande de déterminer un encadrement numérique de la limite commune à partir des termes initiaux.",
+  "concepts": [
+    "suites adjacentes",
+    "monotonie d'une suite",
+    "convergence de suites numériques",
+    "encadrement d'une limite",
+    "somme partielle"
+  ],
+  "methods": [
+    "analyse de la monotonie par le signe de la différence des termes consécutifs",
+    "calcul de la différence entre deux termes consécutifs",
+    "vérification de la convergence de l'écart entre deux suites",
+    "encadrement numérique de la limite"
+  ],
+  "objects": [
+    "suite définie par une somme partielle",
+    "facteur factorielle",
+    "limite commune"
+  ],
+  "content_hash": "f875ee40c3ac3ddd69e57ed307598b1abc218036bc15763c9fa79997bdb99a41",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:28:40.434Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "a5Qd",
+  "source_path": "cours-sup/chap25/a5Qd.tex",
+  "summary": "Démontrer l'inversibilité d'une matrice carrée à coefficients complexes vérifiant la condition de diagonale dominante stricte. L'exercice consiste à prouver le lemme d'Hadamard en montrant que le noyau de la matrice est réduit au vecteur nul.",
+  "concepts": [
+    "diagonale dominante",
+    "inversibilité d'une matrice",
+    "lemme d'Hadamard",
+    "inégalité triangulaire",
+    "noyau d'une application linéaire"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "normalisation du vecteur",
+    "estimation par la valeur absolue",
+    "utilisation de l'inégalité triangulaire"
+  ],
+  "objects": [
+    "matrice carrée",
+    "vecteur colonne",
+    "norme infinie"
+  ],
+  "content_hash": "fe3a3a8312146cc96c28990909b2a8dd88c6b5eba2ee7591a93883a2d7a0368a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:35:38.052Z"
+}

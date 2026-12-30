@@ -1,0 +1,27 @@
+{
+  "uuid": "yXYU",
+  "source_path": "cours-sup/chap22/yXYU.tex",
+  "summary": "Décomposition en éléments simples de fractions rationnelles à pôles doubles dans le corps des fractions rationnelles. L'exercice met en jeu la détermination des coefficients par développement limité local et l'exploitation de la parité de la fonction pour simplifier le calcul.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "pôle double",
+    "développement limité",
+    "parité d'une fonction",
+    "unicité de la décomposition"
+  ],
+  "methods": [
+    "développement limité au voisinage d'un pôle",
+    "changement de variable local",
+    "exploitation de la parité",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme du second degré",
+    "développement limité"
+  ],
+  "content_hash": "4ef303e951f9540f0b7800cb874d1ca8c1d3318471b931d4c6071cd296f874ce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:20:57.172Z"
+}

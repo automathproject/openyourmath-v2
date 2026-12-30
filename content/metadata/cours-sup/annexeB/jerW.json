@@ -1,0 +1,25 @@
+{
+  "uuid": "jerW",
+  "source_path": "cours-sup/annexeB/jerW.tex",
+  "summary": "Démontrer qu'un triplet de nombres complexes de module unitaire dont la somme est égale à 1 contient nécessairement le nombre 1. L'exercice s'inscrit dans l'étude des relations entre coefficients et racines pour les polynômes à coefficients complexes.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "conjugué complexe",
+    "relations coefficients-racines",
+    "polynôme unitaire",
+    "racine d'un polynôme"
+  ],
+  "methods": [
+    "construction du polynôme dont les nombres donnés sont les racines",
+    "utilisation de la relation entre somme des racines et coefficients",
+    "vérification de l'annulation du polynôme en un point"
+  ],
+  "objects": [
+    "triplet de nombres complexes",
+    "polynôme de degré 3",
+    "somme de racines"
+  ],
+  "content_hash": "450bce4b91301512bca12dfdbb31ccbb6f5e6233e07f4f081764dbcf2858babc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:14:44.663Z"
+}

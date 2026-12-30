@@ -1,31 +1,28 @@
 {
   "uuid": "uaba",
   "source_path": "amscc/uaba.tex",
-  "summary": "L'exercice demande de vérifier qu'une fonction donnée est une densité de probabilité, puis d'étudier la loi, l'espérance et la variance d'une transformation exponentielle d'une variable aléatoire, et enfin d'approximer la loi d'une somme normalisée de ces transformations.",
+  "summary": "L'exercice porte sur la loi de Gumbel, demandant de vérifier qu'une fonction donnée est une densité de probabilité, de déterminer la loi d'une transformation exponentielle de la variable aléatoire, et d'obtenir une approximation asymptotique de la moyenne empirique de ces variables transformées.",
   "concepts": [
     "densité de probabilité",
-    "variable aléatoire indépendante et identiquement distribuée",
     "loi exponentielle",
-    "espérance",
-    "variance",
     "théorème central limite",
-    "approximation gaussienne"
+    "convergence en loi",
+    "espérance",
+    "variance"
   ],
   "methods": [
-    "intégration pour normalisation",
-    "transformation de variable",
-    "calcul d'espérance et de variance",
+    "changement de variable",
+    "calcul de la fonction de répartition",
     "standardisation",
-    "approximation par la loi normale"
+    "approximation gaussienne"
   ],
   "objects": [
-    "densité de probabilité",
-    "variable aléatoire",
-    "transformation exponentielle",
-    "somme de variables aléatoires",
-    "variable aléatoire normalisée"
+    "variable aléatoire continue",
+    "moyenne empirique",
+    "loi de Gumbel",
+    "loi normale"
   ],
-  "content_hash": "f31e54c7238aba48fca3839b6af94e757ba964b45972b6efe6091e45776a0a2f",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:34:04.869Z"
+  "content_hash": "18c4fe248625adafbe81027b94e34c05ab122d72a2127fbe20e75014a44baa1c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:23:18.241Z"
 }

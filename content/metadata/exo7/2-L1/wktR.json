@@ -1,28 +1,30 @@
 {
   "uuid": "wktR",
   "source_path": "exo7/2-L1/wktR.tex",
-  "summary": "On considère une suite de réels positifs et on définit deux suites associées, un produit et une somme. On demande de comparer ces deux suites et d'analyser leurs convergences respectives.",
+  "summary": "L'exercice demande d'établir des inégalités reliant une somme partielle et un produit partiel de termes positifs, puis d'en déduire l'équivalence de leur convergence. Le contexte est l'analyse des séries numériques et des produits infinis.",
   "concepts": [
-    "suite numérique",
-    "produit de termes",
-    "somme de termes",
-    "inégalité exponentielle",
-    "convergence de suites",
-    "récurrence"
+    "inégalité entre somme et produit",
+    "convergence des suites",
+    "croissance monotone",
+    "majoration",
+    "produit infini",
+    "série numérique"
   ],
   "methods": [
     "récurrence",
-    "comparaison de suites",
-    "utilisation de l'inégalité exponentielle"
+    "utilisation de l'inégalité 1+x ≤ e^x",
+    "multiplication d'inégalités",
+    "critère de convergence par majoration"
   ],
   "objects": [
-    "suite (a_n)",
-    "produit P_N",
-    "somme S_N"
+    "suite de réels positifs",
+    "somme partielle",
+    "produit partiel",
+    "suite croissante"
   ],
-  "content_hash": "771d2fdb27d22fdea8833a98d9aaf4228da58df890f27842f95bc613c27af2c0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:38:52.529Z",
+  "content_hash": "e9d4c830f1202a6d10e2e53e50124f9c4cf0274d5cc341f402dcd98cde9f2382",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:52:31.278Z",
   "previous_content_hash": "536bd5605b034549fb3edd7328e1ded961a6b4e8b31979218d22e3433b890102",
   "revalidated_at": "2026-09-01T13:56:32.848Z"
 }

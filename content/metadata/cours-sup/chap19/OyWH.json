@@ -1,0 +1,27 @@
+{
+  "uuid": "OyWH",
+  "source_path": "cours-sup/chap19/OyWH.tex",
+  "summary": "Démontrer qu'un ensemble muni d'une loi de composition interne associative et satisfaisant une condition de solvabilité des équations est un groupe. L'exercice consiste à établir l'existence d'un élément neutre et d'inverses pour chaque élément à partir de ces hypothèses.",
+  "concepts": [
+    "groupe",
+    "loi de composition interne",
+    "associativité",
+    "élément neutre",
+    "élément symétrique",
+    "solvabilité des équations"
+  ],
+  "methods": [
+    "démonstration par construction",
+    "utilisation de l'associativité",
+    "identification de l'élément neutre",
+    "preuve de l'unicité de l'inverse"
+  ],
+  "objects": [
+    "ensemble non vide",
+    "loi de composition interne",
+    "équations algébriques"
+  ],
+  "content_hash": "14648659e5f639ca44987efb9fa242989b5ab625b9b013a30dbf531264da7df2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:38:36.614Z"
+}

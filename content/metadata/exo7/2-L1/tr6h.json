@@ -1,27 +1,28 @@
 {
   "uuid": "tr6h",
   "source_path": "exo7/2-L1/tr6h.tex",
-  "summary": "L'exercice demande de démontrer l'existence d'une fonction exponentielle complexe à partir d'une fonction vérifiant la relation fonctionnelle de Cauchy, d'abord sous l'hypothèse de dérivabilité puis sous l'hypothèse de continuité.",
+  "summary": "Démontrer qu'une fonction de R dans C* satisfaisant l'équation fonctionnelle f(x+y)=f(x)f(y) est nécessairement une exponentielle complexe, sous l'hypothèse de dérivabilité ou de simple continuité. Le contexte est l'analyse réelle et complexe en licence, traitant des propriétés régulières des solutions de cette équation.",
   "concepts": [
-    "fonction exponentielle complexe",
-    "relation fonctionnelle de Cauchy",
-    "fonction dérivable",
-    "fonction continue",
-    "primitive d'une fonction",
-    "classe C²"
+    "équation fonctionnelle",
+    "dérivabilité",
+    "continuité",
+    "primitive",
+    "classe de régularité C^2",
+    "équation différentielle linéaire du premier ordre"
   ],
   "methods": [
-    "utilisation de la relation fonctionnelle",
-    "dérivation",
-    "recherche de primitive",
-    "démonstration de régularité"
+    "dérivation de l'équation fonctionnelle",
+    "construction d'une fonction auxiliaire constante",
+    "intégration de l'équation fonctionnelle",
+    "argument de régularité par primitive"
   ],
   "objects": [
-    "fonction de la droite réelle dans les complexes non nuls",
-    "fonction exponentielle",
-    "primitive"
+    "fonction de R dans C*",
+    "exponentielle complexe",
+    "primitive",
+    "paramètre complexe"
   ],
-  "content_hash": "4777611060aabd55c8c618f66e2fc0a718f45f23bde93b0d9fd2b2454512d497",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:35:26.598Z"
+  "content_hash": "79f7700498b3e64b143fb875ff131103e4aaf34bdcf2c8c420057b48243f1d5e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:51:23.506Z"
 }

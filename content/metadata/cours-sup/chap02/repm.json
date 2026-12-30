@@ -1,0 +1,26 @@
+{
+  "uuid": "repm",
+  "source_path": "cours-sup/chap02/repm.tex",
+  "summary": "Calcul du rapport des aires entre un triangle initial et le triangle formé par les symétriques successives de ses sommets par rapport aux sommets adjacents. L'exercice se situe dans le cadre de la géométrie affine du plan.",
+  "concepts": [
+    "géométrie affine",
+    "symétrie centrale",
+    "déterminant",
+    "aire d'un triangle",
+    "relation de Chasles",
+    "bilinearité du déterminant"
+  ],
+  "methods": [
+    "expression vectorielle des points",
+    "développement du déterminant par bilinéarité",
+    "calcul de l'aire via le déterminant"
+  ],
+  "objects": [
+    "triangle",
+    "vecteurs",
+    "déterminant"
+  ],
+  "content_hash": "90ecddae84fc581c580aa1da097db2da29b86ec1235915f039b9bd1c06ba9e0a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:53:43.260Z"
+}

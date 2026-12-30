@@ -1,0 +1,24 @@
+{
+  "uuid": "tDRr",
+  "source_path": "cours-sup/chap21/tDRr.tex",
+  "summary": "Démontrer la divisibilité d'une expression polynomiale par le produit $A^2+A$ pour un polynôme $A$ donné. L'exercice s'appuie sur l'analyse des racines d'un polynôme auxiliaire et la propriété de composition des polynômes.",
+  "concepts": [
+    "divisibilité de polynômes",
+    "racine d'un polynôme",
+    "composition de polynômes",
+    "critère de divisibilité par un polynôme"
+  ],
+  "methods": [
+    "identification des racines",
+    "factorisation par le polynôme auxiliaire",
+    "substitution polynomiale"
+  ],
+  "objects": [
+    "polynôme",
+    "polynôme composé",
+    "produit de polynômes"
+  ],
+  "content_hash": "fdfaed4c3182444bcea342f9829f68b6b8513bd5a3618cba2c624b539b1cd37c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:18:17.453Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "3ZmB",
+  "source_path": "cours-sup/chap18/3ZmB.tex",
+  "summary": "Calcul de l'intégrale double de la fonction x^2y sur un domaine triangulaire défini par des inégalités linéaires. L'exercice exploite la symétrie du domaine par rapport à l'axe des ordonnées pour simplifier le calcul et réduire l'intégrale à une intégrale simple.",
+  "concepts": [
+    "intégrale double",
+    "théorème de Fubini",
+    "symétrie d'un domaine",
+    "domaine borné",
+    "intégrale itérée"
+  ],
+  "methods": [
+    "réduction par symétrie",
+    "détermination des bornes d'intégration",
+    "calcul d'intégrale simple",
+    "développement polynomial"
+  ],
+  "objects": [
+    "fonction polynomiale de deux variables",
+    "triangle",
+    "intégrale double"
+  ],
+  "content_hash": "21b2ee2371586378863467001e6c927d096329addd88f7df38d57667acabe7de",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:16:14.676Z"
+}

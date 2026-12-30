@@ -1,0 +1,28 @@
+{
+  "uuid": "xpSH",
+  "source_path": "cours-sup/chap02/xpSH.tex",
+  "summary": "L'exercice demande de démontrer l'interprétation géométrique de la puissance d'un point par rapport à un cercle comme produit scalaire des vecteurs reliant ce point aux intersections d'une sécante. Il exige ensuite de prouver que l'ensemble des points de même puissance par rapport à deux cercles non concentriques constitue une droite orthogonale à la ligne des centres.",
+  "concepts": [
+    "puissance d'un point par rapport à un cercle",
+    "axe radical",
+    "produit scalaire",
+    "géométrie affine euclidienne",
+    "propriété de Thalès",
+    "équation cartésienne d'une droite"
+  ],
+  "methods": [
+    "décomposition vectorielle",
+    "calcul de produit scalaire",
+    "choix d'un repère orthonormé adapté",
+    "simplification d'équations algébriques"
+  ],
+  "objects": [
+    "cercle",
+    "vecteur",
+    "droite",
+    "point du plan"
+  ],
+  "content_hash": "96964a2d237a4c9a6f91b775d8baf7c46beb3fd3bf00069d8c74d3e3faef8bb6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:02:13.432Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "aKpG",
+  "source_path": "cours-sup/chap28/aKpG.tex",
+  "summary": "Démontrer qu'une partie non vide d'un espace affine réel est un sous-espace affine si et seulement si elle contient la droite reliant n'importe quels deux de ses points distincts. L'exercice porte sur la caractérisation structurelle des sous-espaces affines via la propriété de convexité ou de fermeture par les droites.",
+  "concepts": [
+    "sous-espace affine",
+    "sous-espace vectoriel",
+    "droite affine",
+    "milieu d'un segment",
+    "parallélogramme",
+    "espace affine de dimension finie"
+  ],
+  "methods": [
+    "démonstration par l'implication directe",
+    "démonstration par l'implication réciproque",
+    "vérification des axiomes d'espace vectoriel",
+    "argument géométrique par le milieu et le parallélogramme"
+  ],
+  "objects": [
+    "partie non vide d'un espace affine",
+    "direction d'un sous-espace affine",
+    "vecteurs de l'espace vectoriel associé"
+  ],
+  "content_hash": "9dd31a671d060f5d54228b7fb5c24e93f83aa19eb145f9ef1fc1f136bd3b7931",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:52:38.716Z"
+}

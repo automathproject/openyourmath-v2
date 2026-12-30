@@ -1,26 +1,28 @@
 {
   "uuid": "nvlt",
   "source_path": "exo7/2-L1/nvlt.tex",
-  "summary": "On considère l'ensemble E des termes de la forme 1/n cos(n) pour n entier naturel non nul. On demande de calculer l'infimum et le supremum de cet ensemble.",
+  "summary": "Déterminer l'infimum et le supremum de l'ensemble des valeurs d'une suite numérique définie par le produit d'une fonction trigonométrique et d'une suite décroissante. L'exercice consiste à identifier les éléments extrêmes de cet ensemble borné.",
   "concepts": [
-    "bornes d'un ensemble",
-    "infimum",
+    "borne supérieure",
+    "borne inférieure",
     "supremum",
-    "fonction trigonométrique",
-    "suite numérique",
-    "limite d'une suite"
+    "infimum",
+    "majoration",
+    "minoration"
   ],
   "methods": [
-    "étude de la limite",
-    "analyse des oscillations"
+    "estimation des termes de la suite",
+    "comparaison de termes",
+    "identification des éléments extrêmes"
   ],
   "objects": [
-    "ensemble de nombres réels",
-    "suite définie par récurrence"
+    "suite numérique",
+    "ensemble de réels",
+    "fonction cosinus"
   ],
-  "content_hash": "6eaaee126c3c2b7e2fa08ef3a5ee3514e0a0013744beee5a1bbea7ffd2335214",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:02:12.864Z",
+  "content_hash": "cad57be6b1cabe4308a29c03cd353ca0758a65fe9a052e013940ce16faa59973",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:38:28.423Z",
   "previous_content_hash": "14cc67bc462ad7eec5ded943f7e8fcc996c99495150d425ab479a322d44999e7",
   "revalidated_at": "2026-09-01T13:56:32.147Z"
 }

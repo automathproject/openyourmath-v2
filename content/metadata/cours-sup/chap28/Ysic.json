@@ -1,0 +1,29 @@
+{
+  "uuid": "Ysic",
+  "source_path": "cours-sup/chap28/Ysic.tex",
+  "summary": "Démontrer que une application affine est une projection si et seulement si son carré est égal à elle-même, et qu'elle est une symétrie si et seulement si son carré est l'identité. L'exercice s'inscrit dans le cadre de la géométrie affine du plan et de l'espace, reliant les propriétés algébriques de l'application à sa géométrie.",
+  "concepts": [
+    "application affine",
+    "projection affine",
+    "symétrie affine",
+    "application linéaire associée",
+    "projecteur",
+    "symétrie vectorielle",
+    "décomposition en somme directe"
+  ],
+  "methods": [
+    "analyse de la partie linéaire",
+    "identification de l'image et du noyau",
+    "construction d'un point fixe",
+    "vérification de la bijectivité"
+  ],
+  "objects": [
+    "application affine",
+    "sous-espace vectoriel",
+    "point fixe",
+    "milieu d'un segment"
+  ],
+  "content_hash": "3cbe39c7370775aa37672809a59f033c37971b7c0c39906afd68313d503385b7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:51:56.481Z"
+}

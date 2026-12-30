@@ -1,30 +1,27 @@
 {
   "uuid": "h1vG",
   "source_path": "exo7/2-L1/h1vG.tex",
-  "summary": "L'exercice demande de montrer l'existence et l'unicité d'une racine positive pour une équation polynomiale dépendant de n, puis d'étudier la suite formée par ces racines.",
+  "summary": "Démontrer l'existence et l'unicité d'une racine positive pour une équation polynomiale dépendant d'un paramètre entier, puis étudier la convergence de la suite définie par cette racine et déterminer sa limite.",
   "concepts": [
-    "équation polynomiale",
-    "racine d'une fonction",
-    "unicité d'une solution",
-    "suite numérique",
-    "limite de suite",
-    "convergence"
+    "théorème des valeurs intermédiaires",
+    "monotonie stricte",
+    "convergence de suite",
+    "encadrement",
+    "limite d'une suite"
   ],
   "methods": [
-    "étude de la dérivée",
-    "théorème des valeurs intermédiaires",
-    "analyse de la monotonie",
-    "calcul de limite"
+    "étude de la monotonie d'une fonction",
+    "encadrement par des suites convergentes",
+    "passage à la limite"
   ],
   "objects": [
-    "équation polynomiale",
-    "racine positive",
-    "suite (u_n)",
-    "fonction polynomiale"
+    "polynôme à paramètre",
+    "suite numérique",
+    "racine positive"
   ],
-  "content_hash": "1155c5dfbc0f85a412eedc232941c8ad6bcd37543173cbc128aae6291a0d916d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:29:13.645Z",
+  "content_hash": "12a7e72166e83e5255433c8a1dd34c6286e0bda2175ee85fd77f1ba58fdf9b9b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:23:32.651Z",
   "previous_content_hash": "67cd577748e54cdbe2fc8d832b4a81825570fb10b928e58bb506874568483688",
   "revalidated_at": "2026-09-01T13:56:31.253Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "VkBG",
+  "source_path": "cours-sup/chap22/VkBG.tex",
+  "summary": "Décomposition en éléments simples de fractions rationnelles possédant des pôles multiples d'ordre n. L'exercice demande de déterminer les coefficients des termes polaires pour des dénominateurs de la forme X(X-1)^n et X^2(X-1)^n.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "pôle multiple",
+    "développement limité",
+    "partie polaire"
+  ],
+  "methods": [
+    "développement limité au voisinage du pôle",
+    "développement limité à l'infini",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "développement limité"
+  ],
+  "content_hash": "ba281e55708c3ac44926fcd8db2c835bb1fccd4af66f7f9b634bf3c51c0ed95c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:09:12.354Z"
+}

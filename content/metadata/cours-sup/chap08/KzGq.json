@@ -1,0 +1,27 @@
+{
+  "uuid": "KzGq",
+  "source_path": "cours-sup/chap08/KzGq.tex",
+  "summary": "Calculer le produit fini de cosinus d'angles doublés successifs pour tout réel x et entier naturel n. L'exercice distingue le cas où x est un multiple de pi du cas général, où la simplification du produit est obtenue par une manipulation trigonométrique itérative.",
+  "concepts": [
+    "identités trigonométriques",
+    "formule de duplication",
+    "produit fini",
+    "arithmétique modulaire",
+    "propriétés de la fonction sinus"
+  ],
+  "methods": [
+    "simplification par multiplication par le sinus",
+    "récurrence implicite",
+    "analyse de cas",
+    "factorisation par puissances de deux"
+  ],
+  "objects": [
+    "produit de cosinus",
+    "fonction sinus",
+    "entier naturel",
+    "réel"
+  ],
+  "content_hash": "0b865105de316a3a47657192b9e8fb27388096ae2a41bb3c667d1c7adf327778",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:33:05.489Z"
+}

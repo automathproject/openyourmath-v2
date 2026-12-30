@@ -1,0 +1,27 @@
+{
+  "uuid": "Awxy",
+  "source_path": "cours-sup/chap12/Awxy.tex",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence du premier ordre. L'exercice demande de prouver la bornitude de la suite, d'identifier sa limite potentielle comme point fixe de la fonction associée, puis d'établir la convergence via une estimation de l'écart à la limite.",
+  "concepts": [
+    "suite récurrente",
+    "point fixe",
+    "inégalité des accroissements finis",
+    "convergence de suite",
+    "stabilité d'un intervalle",
+    "théorème des gendarmes"
+  ],
+  "methods": [
+    "récurrence",
+    "estimation de la dérivée",
+    "résolution d'équation de point fixe",
+    "majoration géométrique"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction polynomiale",
+    "intervalle fermé borné"
+  ],
+  "content_hash": "0f8336c09ba8139bd389edb31fe694afe915816690d5ae2218cf06e011457055",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:56:16.931Z"
+}

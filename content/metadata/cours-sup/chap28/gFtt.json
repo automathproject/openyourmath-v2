@@ -1,0 +1,27 @@
+{
+  "uuid": "gFtt",
+  "source_path": "cours-sup/chap28/gFtt.tex",
+  "summary": "Déterminer l'expression analytique de la symétrie orthogonale par rapport à un plan donné dans l'espace euclidien. L'exercice consiste à établir la relation entre les coordonnées d'un point et celles de son image par cette isométrie.",
+  "concepts": [
+    "symétrie orthogonale",
+    "géométrie affine euclidienne",
+    "vecteur normal",
+    "isométrie",
+    "plan affine"
+  ],
+  "methods": [
+    "utilisation du vecteur normal au plan",
+    "condition de colinéarité des vecteurs",
+    "résolution d'un système d'équations linéaires",
+    "projection orthogonale"
+  ],
+  "objects": [
+    "plan affine",
+    "vecteur normal",
+    "coordonnées cartésiennes",
+    "symétrie orthogonale"
+  ],
+  "content_hash": "58f8e18c0115c4e9cec4d0d95dd9067110bfec66f84cea9569466eb1675b03b5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:59:20.069Z"
+}

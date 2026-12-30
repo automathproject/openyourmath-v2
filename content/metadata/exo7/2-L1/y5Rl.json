@@ -1,27 +1,26 @@
 {
   "uuid": "y5Rl",
   "source_path": "exo7/2-L1/y5Rl.tex",
-  "summary": "L'exercice demande d'étudier la limite d'une suite définie par une relation de récurrence non linéaire et de déterminer les limites possibles. Il introduit ensuite une transformation de la suite pour en déduire sa limite.",
+  "summary": "Déterminer les limites possibles d'une suite définie par une relation de récurrence non linéaire de la forme u_{n+1} = a + b/u_n. L'exercice demande ensuite d'étudier la convergence vers une racine spécifique en construisant une suite auxiliaire géométrique à partir des racines de l'équation caractéristique.",
   "concepts": [
-    "suite récurrente",
-    "limite de suite",
-    "équation quadratique",
-    "racines réelles",
-    "convergence",
-    "relation de récurrence non linéaire"
+    "convergence d'une suite",
+    "relation de récurrence",
+    "équation caractéristique",
+    "suite géométrique",
+    "limite d'une suite"
   ],
   "methods": [
-    "analyse de la convergence",
-    "transformation de suite",
-    "étude des racines"
+    "passage à la limite",
+    "construction d'une suite auxiliaire",
+    "factorisation de l'expression de la récurrence",
+    "analyse du comportement asymptotique"
   ],
   "objects": [
-    "suite $(u_n)$",
-    "suite $(v_n)$",
-    "équation $x^2 = ax + b$",
-    "racines $\\alpha$ et $\\beta$"
+    "suite numérique",
+    "équation polynomiale du second degré",
+    "racines réelles"
   ],
-  "content_hash": "2123a6a3fc7824eb7bbef1983d2656d473301e5e06db3b2f2b3b3b2e3c154e15",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:42:56.104Z"
+  "content_hash": "7a09475c7994e4902ab5043605d499da7fd8b21483d862039db6a500b311512e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:37:18.418Z"
 }

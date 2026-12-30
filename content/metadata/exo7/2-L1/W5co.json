@@ -1,24 +1,26 @@
 {
   "uuid": "W5co",
   "source_path": "exo7/2-L1/W5co.tex",
-  "summary": "Trouver deux suites numériques où l'une est bornée par l'autre asymptotiquement (O-notation) mais sans relation d'ordre stricte (o-notation) ni réciproque.",
+  "summary": "L'exercice demande de construire un contre-exemple à l'implication entre les notations de Landau, en fournissant deux suites numériques telles que l'une est bornée par l'autre au sens de la notation O, mais sans que la relation soit stricte (o) ni réciproque (O).",
   "concepts": [
-    "notation O",
-    "notation o",
-    "croissance asymptotique",
+    "notations de Landau",
+    "bornitude d'une suite",
+    "convergence vers zéro",
     "suites numériques"
   ],
   "methods": [
-    "comparaison de croissance",
-    "analyse asymptotique"
+    "construction d'un contre-exemple",
+    "vérification de la définition de la borne supérieure",
+    "analyse de la limite du rapport de deux suites"
   ],
   "objects": [
     "suite numérique",
-    "notation asymptotique"
+    "suite constante",
+    "suite alternée"
   ],
-  "content_hash": "dc9e36b0a9b2547ff5be98eb6a24949511cc04a8b5c833fb010a5deab379374a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:20:57.936Z",
+  "content_hash": "431333d355f6b95c37450e7998ed3858ba28da24db72b43aed5873feb58a5cc3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:13:36.995Z",
   "previous_content_hash": "fe19be4f8aa92f57b8bfc823f11466abcd6a59c8a1b461be266cd6c8077911c6",
   "revalidated_at": "2026-09-01T13:56:30.083Z"
 }

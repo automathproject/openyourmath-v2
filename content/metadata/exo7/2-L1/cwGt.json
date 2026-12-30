@@ -1,30 +1,29 @@
 {
   "uuid": "cwGt",
   "source_path": "exo7/2-L1/cwGt.tex",
-  "summary": "L'exercice demande de justifier la convergence et de calculer la somme de quatre séries numériques à termes positifs. Les séries impliquent des fractions rationnelles, des factoriels et des logarithmes.",
+  "summary": "L'exercice demande de justifier la convergence et de calculer la somme exacte de quatre séries numériques à termes positifs. Il s'agit de manipuler des séries définies par des fractions rationnelles, des factorielles et des logarithmes.",
   "concepts": [
-    "série numérique",
-    "série à termes positifs",
-    "convergence absolue",
-    "critère de comparaison",
-    "critère de d'Alembert",
-    "décomposition en éléments simples"
+    "convergence des séries numériques",
+    "série télescopique",
+    "équivalent asymptotique",
+    "série entière",
+    "combinaison linéaire de séries convergentes"
   ],
   "methods": [
     "décomposition en éléments simples",
-    "téléscopage",
-    "comparaison de séries",
-    "critère de d'Alembert"
+    "identification de la somme télescopique",
+    "décomposition en fractions partielles",
+    "utilisation de la série entière de l'exponentielle"
   ],
   "objects": [
-    "série numérique",
+    "série à termes positifs",
     "fraction rationnelle",
-    "factorielles",
-    "fonction logarithme"
+    "factielle",
+    "logarithme"
   ],
-  "content_hash": "160c28b3cad96a7bfbd35638bc16a9a619be88155239e7b21dd1ae5616e4022a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:25:39.117Z",
+  "content_hash": "ad496076b0ca89f3fcc78de69fa0704634aba9a28571b7c6a3fbacab354a43c3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:47:57.710Z",
   "previous_content_hash": "fbd312cddb443ca2b2b92dbe2445fcff2a2b67473a097f240df9e4234b58362d",
   "revalidated_at": "2026-09-01T13:56:30.652Z"
 }

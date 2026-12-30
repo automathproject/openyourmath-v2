@@ -1,27 +1,29 @@
 {
   "uuid": "asDE",
   "source_path": "exo7/2-L1/asDE.tex",
-  "summary": "On considère une suite définie par itération d'une fonction continue. On demande de prouver l'équivalence entre la convergence de la suite et la convergence vers 0 de la distance entre termes consécutifs.",
+  "summary": "Démontrer l'équivalence entre la convergence d'une suite récurrente bornée définie par une fonction continue et la nullité de la différence entre deux termes consécutifs. L'exercice s'appuie sur l'analyse des valeurs d'adhérence de la suite pour prouver qu'elle ne peut contenir qu'un seul point.",
   "concepts": [
-    "suite définie par itération",
-    "fonction continue",
     "convergence de suite",
-    "bornitude de suite",
-    "distance entre termes consécutifs"
+    "suite bornée",
+    "ensemble des valeurs d'adhérence",
+    "continuité",
+    "point fixe",
+    "suite stationnaire"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "analyse des cas stationnaires",
-    "utilisation de la continuité"
+    "récurrence",
+    "analyse des valeurs d'adhérence",
+    "argument par l'absurde",
+    "passage à la limite"
   ],
   "objects": [
-    "suite numérique",
+    "suite récurrente",
     "fonction continue",
-    "distance euclidienne"
+    "segment compact"
   ],
-  "content_hash": "e9f3581a27d6a0965a1f74d0093b95949bc575a32a87ff1b58198c57b494fcb7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:24:02.814Z",
+  "content_hash": "62286a324b3f24555581dc96e331a0e5fbd849f29ecd98fb49f7d66d888edc2a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:18:00.629Z",
   "previous_content_hash": "d94560bed492a035e896951155cd09debc9b0b4ef837127f9db74e155b0174e1",
   "revalidated_at": "2026-09-01T13:56:30.475Z"
 }

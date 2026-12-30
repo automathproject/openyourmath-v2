@@ -1,28 +1,30 @@
 {
   "uuid": "KIWt",
   "source_path": "exo7/2-L1/KIWt.tex",
-  "summary": "L'exercice demande de démontrer une propriété de densité d'un sous-anneau de ℝ en relation avec son intersection avec l'intervalle ]0,1[.",
+  "summary": "Démontrer l'équivalence entre la densité d'un sous-anneau de l'ensemble des réels et l'existence d'un élément strictement compris entre 0 et 1. L'exercice s'inscrit dans l'étude des propriétés algébriques et topologiques des sous-ensembles de la droite réelle.",
   "concepts": [
+    "densité d'un sous-ensemble",
     "sous-anneau",
-    "densité dans ℝ",
-    "intervalle ouvert",
-    "propriété topologique des réels",
-    "structure algébrique",
-    "topologie de ℝ"
+    "convergence de suite",
+    "partie entière",
+    "stabilité par produit",
+    "groupe additif"
   ],
   "methods": [
-    "raisonnement par contraposée",
-    "utilisation de la densité des rationnels",
-    "argument par l'absurde"
+    "démonstration par équivalence",
+    "construction d'une approximation",
+    "utilisation de la partie entière",
+    "estimation d'erreur"
   ],
   "objects": [
-    "sous-anneau de ℝ",
-    "intervalle ]0,1[",
-    "ensemble dense"
+    "sous-anneau de R",
+    "intervalle ouvert",
+    "suite géométrique",
+    "entier relatif"
   ],
-  "content_hash": "bc3e6cae7b478bae6caccc4983d4896579fb7a768c9ef67c2940877871e42ac8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:50:33.323Z",
+  "content_hash": "a4b27122d042b8547e67a2f93ba09f5d371bf9dec6c5f54ed76485898eeef7b4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:32:05.665Z",
   "previous_content_hash": "c5ee9b096083b34dffe53e4f669b38423dcd1a2bd7146b6895a082e724fb8bad",
   "revalidated_at": "2026-09-01T13:56:29.093Z"
 }

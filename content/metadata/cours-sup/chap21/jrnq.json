@@ -1,0 +1,26 @@
+{
+  "uuid": "jrnq",
+  "source_path": "cours-sup/chap21/jrnq.tex",
+  "summary": "Déterminer les coefficients des polynômes résultant du carré de la somme géométrique $1+X+\\dots+X^n$ et du produit de cette somme par sa version alternée. L'exercice implique le calcul explicite des coefficients selon le degré de la puissance de $X$ et la parité de l'indice.",
+  "concepts": [
+    "polynôme",
+    "somme géométrique",
+    "coefficient d'un polynôme",
+    "produit de polynômes",
+    "parité"
+  ],
+  "methods": [
+    "développement du produit de polynômes",
+    "comptage des termes",
+    "composition par un polynôme",
+    "analyse de la parité des indices"
+  ],
+  "objects": [
+    "somme géométrique",
+    "polynôme carré",
+    "produit de polynômes alternés"
+  ],
+  "content_hash": "ecae314bb318036f29f72f487106a1dca4d6a8052eae77ba1a19931932b8ed1e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:14:58.411Z"
+}

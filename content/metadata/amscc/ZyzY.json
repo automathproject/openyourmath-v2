@@ -1,28 +1,28 @@
 {
   "uuid": "ZyzY",
   "source_path": "amscc/ZyzY.tex",
-  "summary": "L'exercice demande de déterminer le degré de deux polynômes, d'identifier une racine double, de factoriser un polynôme en facteurs irréductibles sur les complexes, et d'effectuer une division euclidienne de polynômes.",
+  "summary": "L'exercice demande de déterminer le degré de deux polynômes réels, de vérifier la multiplicité d'une racine réelle et de factoriser un polynôme du second degré en racines complexes. Il s'agit ensuite d'effectuer une division euclidienne pour obtenir la factorisation complète du polynôme initial en facteurs irréductibles dans le corps des nombres complexes.",
   "concepts": [
-    "racine d'un polynôme",
-    "racine multiple",
-    "polynôme irréductible",
-    "division euclidienne",
-    "factorisation",
-    "degré d'un polynôme"
+    "multiplicité d'une racine",
+    "discriminant du polynôme du second degré",
+    "racines complexes conjuguées",
+    "division euclidienne des polynômes",
+    "factorisation en facteurs irréductibles",
+    "dérivation des polynômes"
   ],
   "methods": [
-    "identification de racines",
-    "factorisation",
+    "calcul de la dérivée pour déterminer la multiplicité",
+    "résolution d'équation du second degré",
     "division euclidienne",
-    "recherche de racines réelles et complexes"
+    "identification de facteurs"
   ],
   "objects": [
-    "polynôme réel",
-    "polynôme irréductible",
-    "racine double",
-    "division euclidienne"
+    "polynôme de degré 4",
+    "polynôme de degré 2",
+    "racine complexe",
+    "quotient et reste de division"
   ],
-  "content_hash": "5f2d4b7249e258542029c951d8a77d9febd5befa7e688489f992d726b15b94bd",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T08:05:16.628Z"
+  "content_hash": "f33c9025f558a24ebd137f2b97acd5805c99ceb9da3f5440e7909a7966392f50",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:11:38.542Z"
 }

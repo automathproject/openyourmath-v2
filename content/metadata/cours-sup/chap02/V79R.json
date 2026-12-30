@@ -1,0 +1,28 @@
+{
+  "uuid": "V79R",
+  "source_path": "cours-sup/chap02/V79R.tex",
+  "summary": "Démontrer l'identité vectorielle reliant les produits scalaires des côtés d'un triangle à un point arbitraire du plan, puis en déduire la non-parallélisme des hauteurs et leur concyclicité en l'orthocentre. L'exercice s'inscrit dans le cadre de la géométrie affine du plan et des propriétés métriques du triangle.",
+  "concepts": [
+    "produit scalaire",
+    "géométrie affine",
+    "orthocentre",
+    "concyclicité de droites",
+    "vecteur normal",
+    "colinéarité"
+  ],
+  "methods": [
+    "décomposition vectorielle",
+    "linéarité du produit scalaire",
+    "argument par vecteurs normaux",
+    "substitution de point"
+  ],
+  "objects": [
+    "triangle",
+    "hauteur",
+    "vecteurs du plan",
+    "point d'intersection"
+  ],
+  "content_hash": "b8ddbf07b4f77cc4a27430e1e909cc5e364fb988b8875507046cfb2fc726d5ed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:51:30.234Z"
+}

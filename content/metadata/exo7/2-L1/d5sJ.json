@@ -1,27 +1,27 @@
 {
   "uuid": "d5sJ",
   "source_path": "exo7/2-L1/d5sJ.tex",
-  "summary": "On étudie la convergence d'une suite entière associée à une suite réelle convergente. L'exercice demande d'analyser le comportement de la partie entière d'une suite qui tend vers une limite réelle.",
+  "summary": "L'exercice demande de déterminer si la suite des parties entières d'une suite réelle convergente est elle-même convergente. Il s'agit d'analyser le comportement de la fonction partie entière au voisinage de la limite, en distinguant le cas où la limite est entière ou non.",
   "concepts": [
-    "convergence de suite",
-    "suite entière",
+    "convergence d'une suite",
     "partie entière",
-    "limite de suite",
-    "propriétés des suites réelles"
+    "continuité",
+    "voisinage",
+    "contre-exemple"
   ],
   "methods": [
-    "étude de la limite",
-    "comparaison de suites",
-    "utilisation des propriétés de la fonction partie entière"
+    "analyse par cas",
+    "encadrement",
+    "construction d'un contre-exemple"
   ],
   "objects": [
     "suite réelle",
-    "suite entière",
-    "limite réelle"
+    "partie entière",
+    "limite"
   ],
-  "content_hash": "53a5fa4c7c378c08114466acb6f154468d39f5831b3917dcf5b5cfae63f12f1f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:26:13.029Z",
+  "content_hash": "04e387c8ab87064d4c3d65540611527e5849265db320659453380a86f8f581ec",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:20:20.690Z",
   "previous_content_hash": "e4d5b2ac9ab866a2b6431c3fe5f94e1a4869c8b8b27fcc7d5616dffabe4d4be2",
   "revalidated_at": "2026-09-01T13:56:30.668Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "DXhD",
+  "source_path": "cours-sup/chap25/DXhD.tex",
+  "summary": "Calculer le rang de trois familles de vecteurs de l'espace vectoriel R^3. L'exercice demande de déterminer la dimension de l'espace vectoriel engendré par ces vecteurs, en identifiant s'ils forment une base ou s'ils sont liés linéairement.",
+  "concepts": [
+    "rang d'une famille de vecteurs",
+    "indépendance linéaire",
+    "générateurs d'un sous-espace vectoriel",
+    "base d'un espace vectoriel",
+    "matrice associée à une famille de vecteurs"
+  ],
+  "methods": [
+    "recherche de relation de dépendance linéaire",
+    "réduction de matrice par opérations élémentaires sur les lignes",
+    "comptage des pivots"
+  ],
+  "objects": [
+    "famille de vecteurs de R^3",
+    "matrice carrée 3x3",
+    "sous-espace vectoriel engendré"
+  ],
+  "content_hash": "b075d1cb940ce8e46e4d1fccdb063d42ed9301d321b593fc88c0399ef0dd03a2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:29:17.042Z"
+}

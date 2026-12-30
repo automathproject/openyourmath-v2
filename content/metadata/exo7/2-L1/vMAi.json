@@ -1,27 +1,28 @@
 {
   "uuid": "vMAi",
   "source_path": "exo7/2-L1/vMAi.tex",
-  "summary": "On étudie les limites de suites définies par récurrence à partir d'une suite bornée. On montre d'abord que la limite de la suite des différences secondes est nulle, puis que la suite des différences premières converge vers zéro.",
+  "summary": "Démontrer que si une suite bornée possède des différences secondes convergentes, alors la limite de ces différences secondes est nulle et les différences premières convergent également vers zéro. L'exercice s'inscrit dans l'étude des propriétés asymptotiques des suites numériques réelles.",
   "concepts": [
-    "suite bornée",
-    "suite convergente",
-    "limite de suite",
+    "bornitude d'une suite",
+    "convergence d'une suite",
     "différence finie",
-    "convergence vers zéro"
+    "contradiction",
+    "majoration"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation de la bornitude",
-    "étude de la limite d'une suite récurrente"
+    "somme de termes consécutifs",
+    "estimation par majoration",
+    "symétrie par changement de signe"
   ],
   "objects": [
-    "suite bornée",
+    "suite numérique bornée",
     "suite des différences premières",
     "suite des différences secondes"
   ],
-  "content_hash": "d82c4b84df068aa996b32704a8fd68a37a89a9337212aaf46a841bb3e0836f6c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:40:09.830Z",
+  "content_hash": "a6e7b3ff6021220a2ba1511c386ff27c6e50e46d5d189f51690a40b651dda6d6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:34:30.636Z",
   "previous_content_hash": "18130ffa56aa0f7d71e228928668c5ea966d3e9d24327656510193cf5314bf8e",
   "revalidated_at": "2026-09-01T13:56:32.744Z"
 }

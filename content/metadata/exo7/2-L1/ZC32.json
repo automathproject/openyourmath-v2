@@ -1,27 +1,26 @@
 {
   "uuid": "ZC32",
   "source_path": "exo7/2-L1/ZC32.tex",
-  "summary": "On étudie deux suites définies par récurrence, partant de deux valeurs initiales distinctes a et b. On doit montrer qu'elles convergent vers la même limite, puis exprimer cette limite en fonction de b et d'un angle φ.",
+  "summary": "L'exercice demande de démontrer la convergence vers une même limite de deux suites définies par une relation de récurrence couplée (moyenne arithmétique et géométrique). Il s'agit ensuite d'exprimer cette limite commune en fonction des paramètres initiaux, en utilisant une paramétrisation trigonométrique.",
   "concepts": [
-    "suite définie par récurrence",
-    "convergence de suite",
-    "limite de suite",
+    "suites adjacentes",
+    "convergence de suites",
+    "monotonie",
     "relation de récurrence",
-    "fonction trigonométrique"
+    "moyenne arithmétique",
+    "moyenne géométrique"
   ],
   "methods": [
-    "étude de la monotonie",
-    "encadrement de suite",
-    "calcul de limite",
-    "substitution trigonométrique"
+    "récurrence",
+    "encadrement de la différence entre deux termes",
+    "paramétrisation trigonométrique"
   ],
   "objects": [
-    "suite numérique",
-    "relation de récurrence",
+    "suites numériques",
     "limite commune",
-    "angle"
+    "paramètres initiaux"
   ],
-  "content_hash": "d9d6d7294066100a26c4bb0f3bfbac5d82ba3c22c68a38c4c4d7b2fb31c6b55f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:22:51.097Z"
+  "content_hash": "5faecf0bc3084c8559ac15885d873f265ca947055e8fac9075a6bd47edc04f91",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:16:22.985Z"
 }

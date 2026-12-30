@@ -1,0 +1,26 @@
+{
+  "uuid": "9oUl",
+  "source_path": "cours-sup/chap19/9oUl.tex",
+  "summary": "L'exercice demande de démontrer les propriétés algébriques fondamentales d'un anneau de Boole, notamment sa commutativité et le fait que chaque élément est son propre opposé. Il s'agit ensuite de définir une relation d'ordre sur cet anneau et de prouver qu'un anneau de Boole intègre est nécessairement réduit à deux éléments.",
+  "concepts": [
+    "anneau de Boole",
+    "élément idempotent",
+    "commutativité",
+    "relation d'ordre",
+    "anneau intègre",
+    "élément inversible"
+  ],
+  "methods": [
+    "développement de l'expression quadratique",
+    "démonstration par les propriétés de la relation d'ordre",
+    "raisonnement par l'absence de diviseurs par zéro"
+  ],
+  "objects": [
+    "anneau",
+    "relation binaire",
+    "élément non nul"
+  ],
+  "content_hash": "474eb7b26bdfddbdb07e181a886ec2e1fd41d9fa50373a04bf7d6b7ee3d46cfa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:35:05.453Z"
+}

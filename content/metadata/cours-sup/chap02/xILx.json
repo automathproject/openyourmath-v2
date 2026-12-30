@@ -1,0 +1,27 @@
+{
+  "uuid": "xILx",
+  "source_path": "cours-sup/chap02/xILx.tex",
+  "summary": "Étude de l'ensemble des points du plan défini par une relation d'égalité entre les carrés des distances à deux points fixes. L'exercice demande de caractériser géométriquement cette ligne de niveau en utilisant les propriétés du produit scalaire et du milieu du segment reliant les deux points.",
+  "concepts": [
+    "produit scalaire",
+    "milieu d'un segment",
+    "distance euclidienne",
+    "droite normale",
+    "vecteur directeur"
+  ],
+  "methods": [
+    "décomposition vectorielle",
+    "utilisation de la relation de Chasles",
+    "simplification par le produit scalaire",
+    "identification géométrique d'une droite"
+  ],
+  "objects": [
+    "ensemble de points",
+    "vecteurs du plan",
+    "segment",
+    "droite"
+  ],
+  "content_hash": "108e15ef5f1483d4bd8b3c5f710150d29cdd82cd77486b0614a37a274607743c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:14:01.432Z"
+}

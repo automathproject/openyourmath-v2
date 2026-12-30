@@ -1,26 +1,30 @@
 {
   "uuid": "GrBU",
   "source_path": "exo7/2-L1/GrBU.tex",
-  "summary": "On définit deux fonctions sur l'ensemble des rationnels strictement compris entre 0 et 1. On demande de déterminer les bornes supérieure et inférieure des images de ces fonctions.",
+  "summary": "Déterminer la borne supérieure et la borne inférieure de l'image d'un ensemble dense dans l'intervalle unité par deux fonctions rationnelles paramétrées. L'exercice met en jeu l'analyse de la monotonie et la densité de l'ensemble des nombres rationnels pour caractériser les bornes non atteintes.",
   "concepts": [
     "borne supérieure",
     "borne inférieure",
-    "ensemble des rationnels",
-    "fonction définie sur un ensemble"
+    "monotonie",
+    "densité de l'ensemble des rationnels",
+    "continuité",
+    "image d'un ensemble par une fonction"
   ],
   "methods": [
-    "étude des variations",
-    "limite de suite",
-    "comparaison de valeurs"
+    "simplification algébrique",
+    "étude de la monotonie",
+    "construction de suites convergentes",
+    "analyse des limites aux bornes de l'intervalle"
   ],
   "objects": [
+    "ensemble des nombres rationnels",
     "fonction rationnelle",
-    "ensemble A",
-    "bornes de l'image d'une fonction"
+    "intervalle ouvert",
+    "paramètres réels positifs"
   ],
-  "content_hash": "7a96c206503e54b3d020f8cda616702468bbd63ecb34b3a5f098113db1684398",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:49:15.167Z",
+  "content_hash": "a353ab9a9d464ca795cea560ec3a5aa0f84be5ee870fa6244b04ade71faaa9f0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:30:37.451Z",
   "previous_content_hash": "1cbb02d24fb7d5601e711621a762f11bceddb5d0065b657a5a0ae07e3efded02",
   "revalidated_at": "2026-09-01T13:56:28.872Z"
 }

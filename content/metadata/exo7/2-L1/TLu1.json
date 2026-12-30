@@ -1,25 +1,27 @@
 {
   "uuid": "TLu1",
   "source_path": "exo7/2-L1/TLu1.tex",
-  "summary": "On considère une suite réelle convergente et une bijection de ℕ sur ℕ. On demande de montrer que la suite composée conserve la même limite.",
+  "summary": "Démontrer que la convergence d'une suite réelle est préservée par toute réindexation bijective de l'ensemble des entiers naturels. L'exercice met en jeu la définition epsilon-N de la limite et les propriétés d'injectivité de la bijection.",
   "concepts": [
-    "convergence de suite",
+    "convergence d'une suite",
+    "définition epsilon-N",
     "bijection",
-    "composition de suites",
-    "limite de suite"
+    "injectivité",
+    "réindexation"
   ],
   "methods": [
-    "passage à la limite",
-    "utilisation de la définition de la bijection"
+    "preuve par epsilon-N",
+    "argument de cardinalité finie",
+    "majoration d'indices"
   ],
   "objects": [
     "suite réelle",
-    "bijection de ℕ",
+    "bijection de N dans N",
     "suite composée"
   ],
-  "content_hash": "b64e5b633e4d6e3a4344bf37488e2617dc5d667ea9eb3abbd500c35e48897670",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:19:00.564Z",
+  "content_hash": "fcaf52df8e9fc58ab87fb84ac9e9ff6e3ba38bfb0199a94ec4c21c2bdc19db68",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:11:36.954Z",
   "previous_content_hash": "908222fe7547a1b691f3c3b6da22484d40ddc8a990387163960831c8c7014f00",
   "revalidated_at": "2026-09-01T13:56:29.852Z"
 }

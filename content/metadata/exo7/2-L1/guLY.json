@@ -1,27 +1,29 @@
 {
   "uuid": "guLY",
   "source_path": "exo7/2-L1/guLY.tex",
-  "summary": "Étude de la convergence d'une série à termes positifs de terme général u_n = (a^n * 2^√n) / (2^√n + b^n), où a et b sont des réels strictement positifs. L'indication suggère d'analyser les équivalents selon les valeurs de b.",
+  "summary": "Étude de la convergence d'une série numérique à termes positifs dont le terme général dépend de paramètres réels strictement positifs. L'exercice demande de déterminer les conditions de convergence en fonction de ces paramètres en identifiant le comportement asymptotique du terme général.",
   "concepts": [
-    "série numérique",
-    "termes positifs",
-    "convergence de série",
+    "série numérique à termes positifs",
     "équivalent asymptotique",
-    "comparaison de séries"
+    "règle de Cauchy",
+    "croissance comparée des suites",
+    "convergence conditionnelle"
   ],
   "methods": [
-    "comparaison directe",
     "recherche d'équivalent",
-    "analyse des cas selon les valeurs de paramètres"
+    "comparaison de croissances exponentielles",
+    "application de la règle de Cauchy",
+    "analyse par cas"
   ],
   "objects": [
-    "terme général de série",
-    "fonction exponentielle",
-    "fonction racine carrée"
+    "série numérique",
+    "terme général",
+    "paramètres réels",
+    "suite exponentielle"
   ],
-  "content_hash": "88a1e2310994e3dda47ec15c01fda245c4216693901dab04198f507094b9499d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:28:10.728Z",
+  "content_hash": "2f148a34c63974279f0f6a4a84d64cebde9f404ee2f69908f468fd7de439b8b3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:49:21.670Z",
   "previous_content_hash": "edf15ad8def4be25897d70d57bfc74f63608baa0f0f65c6fc2bbc324a78651c7",
   "revalidated_at": "2026-09-01T13:56:31.233Z"
 }

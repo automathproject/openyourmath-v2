@@ -1,24 +1,28 @@
 {
   "uuid": "0mwr",
   "source_path": "exo7/2-L1/0mwr.tex",
-  "summary": "L'exercice demande d'analyser le comportement asymptotique d'une suite (u_n) en fonction de la limite de la suite (n u_n) lorsque n tend vers l'infini. Trois cas sont considérés : la limite vaut 0, 1 ou +∞.",
+  "summary": "Analyser le comportement asymptotique et la convergence d'une suite réelle à partir de la limite du produit de son indice par son terme. L'exercice demande de déterminer si la suite converge, diverge ou si aucune conclusion ne peut être tirée, selon que la limite est nulle, finie non nulle ou infinie.",
   "concepts": [
-    "limite de suite",
-    "comportement asymptotique",
-    "croissance des suites",
-    "comparaison de suites"
+    "convergence de suite",
+    "équivalent asymptotique",
+    "notation de Landau",
+    "ordre de grandeur",
+    "divergence de suite"
   ],
   "methods": [
-    "comparaison de termes",
-    "analyse de limites"
+    "analyse asymptotique",
+    "construction de contre-exemples",
+    "décomposition du terme général"
   ],
   "objects": [
     "suite numérique",
-    "limite de suite"
+    "produit d'une suite par son indice",
+    "limite finie",
+    "limite infinie"
   ],
-  "content_hash": "023b7c7f40c1d3136655848baf7c0e9099d6bb4c148bbde92f4a5f3b511570c1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:01:33.298Z",
+  "content_hash": "566da250111c43bec84160cb40a5403c80dab47ee40984446514cccd7c59b44c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:51:16.032Z",
   "previous_content_hash": "11ae88f56d5e010d231a8cb0bb5081340670ef67d8cb41612fc7777f4978df11",
   "revalidated_at": "2026-09-01T13:56:27.752Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "aopC",
+  "source_path": "cours-sup/chap01/aopC.tex",
+  "summary": "Déterminer les entiers naturels n pour lesquels la puissance n-ième du nombre complexe √3 + i est un nombre réel. L'exercice s'appuie sur la représentation polaire du complexe et l'analyse de l'argument.",
+  "concepts": [
+    "forme polaire des nombres complexes",
+    "argument d'un nombre complexe",
+    "formule de Moivre",
+    "condition de réalité d'un nombre complexe",
+    "congruence modulo pi"
+  ],
+  "methods": [
+    "conversion en forme exponentielle",
+    "élévation à une puissance entière",
+    "résolution d'une congruence trigonométrique"
+  ],
+  "objects": [
+    "nombre complexe",
+    "puissance entière d'un complexe",
+    "ensemble des entiers naturels"
+  ],
+  "content_hash": "ce5b60b29e3c374eee1cb5694686f057623eb2ff7fe434b5dc8bdbb73a758d06",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:50:40.727Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "0zSg",
+  "source_path": "cours-sup/chap28/0zSg.tex",
+  "summary": "Identifier la nature géométrique de deux applications du plan euclidien données par leurs formules analytiques. L'exercice consiste à déterminer si ces transformations sont des rotations, en précisant leur centre et leur angle.",
+  "concepts": [
+    "application affine",
+    "matrice orthogonale",
+    "rotation du plan",
+    "point fixe",
+    "déterminant",
+    "transformation directe"
+  ],
+  "methods": [
+    "décomposition en partie linéaire et translation",
+    "vérification de l'orthogonalité de la matrice",
+    "calcul du point fixe",
+    "détermination de l'angle de rotation"
+  ],
+  "objects": [
+    "application affine du plan",
+    "matrice carrée d'ordre 2",
+    "vecteur colonne",
+    "angle orienté"
+  ],
+  "content_hash": "cb721c5b480470f0e3158ff25b6631bfc18c73dc2f16258d47c101a5d27b6ebe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:54:31.455Z"
+}

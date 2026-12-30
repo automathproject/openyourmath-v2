@@ -1,0 +1,25 @@
+{
+  "uuid": "a1Bg",
+  "source_path": "cours-sup/chap03/a1Bg.tex",
+  "summary": "Calculer la distance entre deux droites de l'espace définies par des points donnés dans un repère orthonormé. L'exercice met en jeu la géométrie vectorielle de l'espace euclidien pour déterminer la distance minimale entre deux droites non coplanaires.",
+  "concepts": [
+    "distance entre deux droites",
+    "produit vectoriel",
+    "produit mixte",
+    "géométrie vectorielle de l'espace",
+    "repère orthonormé"
+  ],
+  "methods": [
+    "calcul du produit vectoriel",
+    "calcul du produit mixte",
+    "calcul de la norme d'un vecteur"
+  ],
+  "objects": [
+    "droites de l'espace",
+    "vecteurs directeurs",
+    "déterminant"
+  ],
+  "content_hash": "b2c5200bccb4ac256d03f050d3cb42172bab5cfa4e6ed0d64fab9e0967e0daf5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:06:35.616Z"
+}

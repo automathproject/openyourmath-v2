@@ -1,25 +1,26 @@
 {
   "uuid": "z6Qb",
   "source_path": "exo7/2-L1/z6Qb.tex",
-  "summary": "Étude de la convergence de la suite définie par $u_n = \\frac{a^n - b^n}{a^n + b^n}$ où $a$ et $b$ sont des réels strictement positifs.",
+  "summary": "Étude de la convergence et de la monotonie d'une suite numérique définie par une expression fractionnaire impliquant des puissances de deux réels positifs. L'exercice demande d'analyser le comportement asymptotique de la suite selon les relations d'ordre entre les paramètres.",
   "concepts": [
-    "suite numérique",
-    "convergence de suite",
-    "limite de suite",
-    "comparaison de termes"
+    "convergence d'une suite",
+    "monotonie d'une suite",
+    "limite d'une suite géométrique",
+    "propriétés des puissances"
   ],
   "methods": [
-    "comparaison de termes",
-    "analyse de cas",
-    "limite de quotient"
+    "analyse par cas",
+    "factorisation par la plus grande puissance",
+    "étude de la monotonie par différence ou rapport"
   ],
   "objects": [
-    "suite $u_n$",
-    "réels strictement positifs $a$ et $b$"
+    "suite numérique",
+    "réels positifs",
+    "fraction rationnelle"
   ],
-  "content_hash": "859c07f34d405b8f4b6db3a8764afb04698a7b96a101be20f096dadfb827353a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:07:14.414Z",
+  "content_hash": "45e0d38a74e7dceffc2ad5f148ad1619ad18d929897f0cd8ee229a794b034731",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:42:37.876Z",
   "previous_content_hash": "fd0f6925a265e6ab69370756211bbc8a3f35a06456b06ad81331acccbebc043f",
   "revalidated_at": "2026-09-01T13:56:33.076Z"
 }

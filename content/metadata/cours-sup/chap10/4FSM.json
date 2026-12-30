@@ -1,0 +1,30 @@
+{
+  "uuid": "4FSM",
+  "source_path": "cours-sup/chap10/4FSM.tex",
+  "summary": "Étude de la convergence de six suites numériques définies par leur terme général, impliquant des expressions avec des puissances alternées, des logarithmes, des fonctions trigonométriques et des exponentielles. L'exercice vise à déterminer la limite de chaque suite lorsque l'indice tend vers l'infini.",
+  "concepts": [
+    "convergence de suite",
+    "limite de suite",
+    "opérations sur les limites",
+    "limite trigonométrique",
+    "croissance comparée",
+    "continuité des fonctions usuelles"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "changement de variable",
+    "utilisation de la limite canonique du sinus",
+    "linéarisation du logarithme",
+    "développement asymptotique"
+  ],
+  "objects": [
+    "suite numérique",
+    "logarithme népérien",
+    "fonction sinus",
+    "fonction cosinus",
+    "exponentielle"
+  ],
+  "content_hash": "56cb1a5c78b0ce405b99e0da6a08c93d415bcdac29e7676f760e951c7605e93c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:52:09.664Z"
+}

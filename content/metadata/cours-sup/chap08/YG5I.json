@@ -1,0 +1,28 @@
+{
+  "uuid": "YG5I",
+  "source_path": "cours-sup/chap08/YG5I.tex",
+  "summary": "Démontrer une inégalité majorantant une somme de fractions dont les dénominateurs dépendent du produit des autres variables, pour des réels compris dans l'intervalle [0;1]. L'exercice s'inscrit dans le cadre de la logique et du raisonnement par récurrence en algèbre.",
+  "concepts": [
+    "raisonnement par récurrence",
+    "inégalité",
+    "monotonie des fonctions",
+    "propriété d'une fonction affine",
+    "produit de réels",
+    "majoration"
+  ],
+  "methods": [
+    "majoration terme à terme",
+    "récurrence sur l'entier n",
+    "étude du maximum d'une fonction affine sur un intervalle",
+    "factorisation"
+  ],
+  "objects": [
+    "somme de fractions",
+    "produit de variables",
+    "fonction affine",
+    "suite d'inégalités"
+  ],
+  "content_hash": "11a1013684245b91f3c7a85aa4f8b009ebd5366279dc5e270bde6bd5c0235c46",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:24:04.091Z"
+}

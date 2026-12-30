@@ -1,0 +1,24 @@
+{
+  "uuid": "lFms",
+  "source_path": "cours-sup/chap10/lFms.tex",
+  "summary": "Démontrer la convergence d'une suite définie par un produit fini de facteurs strictement inférieurs à 1. L'exercice s'appuie sur l'analyse de la monotonie et de la bornitude de la suite pour appliquer le théorème de la limite monotone.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "monotonie d'une suite",
+    "bornitude d'une suite",
+    "convergence d'une suite",
+    "suite positive"
+  ],
+  "methods": [
+    "étude du rapport des termes consécutifs",
+    "démonstration de la décroissance",
+    "vérification de la minoration"
+  ],
+  "objects": [
+    "produit fini",
+    "suite numérique"
+  ],
+  "content_hash": "ddfd149da555b57f5be66048ce96f07ad136d598e367cfa0a30e187a111fd765",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:26:27.405Z"
+}

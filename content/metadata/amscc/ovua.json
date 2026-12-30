@@ -1,31 +1,27 @@
 {
   "uuid": "ovua",
   "source_path": "amscc/ovua.tex",
-  "summary": "L'exercice demande de tester l'adéquation d'un échantillon de dépenses mensuelles à une loi normale de paramètres donnés, en utilisant un test non paramétrique au risque de 5%. Les données sont fournies sous forme de tableau de fréquences.",
+  "summary": "L'exercice demande de tester l'adéquation d'une série de données groupées en classes à une loi normale de paramètres connus, au risque de 5%. Le contexte est une enquête sur les dépenses mensuelles de produits surgelés.",
   "concepts": [
-    "test d'adéquation",
+    "test du chi-deux d'adéquation",
     "loi normale",
-    "test non paramétrique",
-    "risque de première espèce",
-    "statistique d'échantillon",
-    "distribution empirique",
-    "hypothèse nulle"
+    "standardisation",
+    "degrés de liberté",
+    "test d'hypothèse"
   ],
   "methods": [
-    "test du chi-deux d'adéquation",
-    "comparaison de fréquences observées et théoriques",
-    "calcul de statistique de test",
-    "consultation de table critique"
+    "calcul des effectifs théoriques",
+    "calcul de la statistique du chi-deux",
+    "comparaison avec la valeur critique"
   ],
   "objects": [
-    "tableau de fréquences",
-    "distribution des dépenses",
-    "loi normale de paramètres fixés",
-    "statistique de test"
+    "distribution de fréquences",
+    "loi normale",
+    "statistique du chi-deux"
   ],
-  "content_hash": "5382ad01f3a7fc6aa3c09502521ff2b3fa86646ddea0138ea696e33709963eec",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-16T11:30:51.502Z",
+  "content_hash": "df930de24db2d761d46a6b58ec56a69aa645873cdb0f0c2fd338baf6ba166111",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:49:01.562Z",
   "previous_content_hash": "98554f56f27be610422a9b602f2e506c810a4aef3c10be4be1e28415aca32257",
   "revalidated_at": "2026-11-24T20:54:44.870Z"
 }

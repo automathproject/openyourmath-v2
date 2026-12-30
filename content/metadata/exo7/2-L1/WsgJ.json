@@ -1,27 +1,27 @@
 {
   "uuid": "WsgJ",
   "source_path": "exo7/2-L1/WsgJ.tex",
-  "summary": "L'exercice demande de comparer deux limites itérées impliquant une fraction de puissances de n et k, en analysant l'ordre de prise des limites.",
+  "summary": "L'exercice demande de calculer et de comparer deux limites itérées de la fonction de deux variables (n, k) -> (n/(n+1))^k, en inversant l'ordre des passages à la limite. L'objectif est de démontrer que les deux résultats sont distincts, illustrant ainsi la non-commutativité des limites successives.",
   "concepts": [
     "limite itérée",
-    "convergence de suites",
-    "ordre de prise des limites",
-    "limite de suite",
-    "comparaison de limites"
+    "non-commutativité des limites",
+    "convergence de suite",
+    "fonction de deux variables",
+    "limite d'une suite géométrique"
   ],
   "methods": [
-    "analyse de l'ordre des limites",
-    "calcul de limite de suite",
-    "comparaison de comportements asymptotiques"
+    "calcul de limite itérée",
+    "fixation d'une variable",
+    "analyse de la convergence d'une suite géométrique"
   ],
   "objects": [
-    "limites itérées",
-    "fraction de puissances",
-    "suites de termes"
+    "fonction de deux variables",
+    "limite itérée",
+    "suite géométrique"
   ],
-  "content_hash": "ab398f7882fd93fb3a0f6595b7065c653e1f26ab3213de93a7581e2186ddc672",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:21:30.063Z",
+  "content_hash": "495eccff5ee45120b5b4ca4c9d01f362e2498cde75bb1c185b70872dde9aab93",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:14:29.991Z",
   "previous_content_hash": "2b3cceb887c8828ea0f77947d85f3355e3919de833eea3c3b9a87f4616d72f9d",
   "revalidated_at": "2026-09-01T13:56:30.157Z"
 }

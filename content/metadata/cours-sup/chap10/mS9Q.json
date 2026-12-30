@@ -1,0 +1,26 @@
+{
+  "uuid": "mS9Q",
+  "source_path": "cours-sup/chap10/mS9Q.tex",
+  "summary": "Déterminer un équivalent asymptotique d'une suite réelle convergeant vers zéro, sachant que la somme de deux de ses termes (l'indice n et 2n) est équivalente à l'inverse de n. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de leurs comportements asymptotiques.",
+  "concepts": [
+    "équivalent asymptotique",
+    "convergence de suite",
+    "somme géométrique",
+    "inégalité triangulaire",
+    "somme télescopique"
+  ],
+  "methods": [
+    "estimation par encadrement",
+    "somme télescopique",
+    "passage à la limite",
+    "utilisation de la convergence vers zéro"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme de termes de suite",
+    "suite géométrique"
+  ],
+  "content_hash": "217185abb6cbb3949a9271f113c6cdef39c49c5dc65ab6e4a4388c902dc21250",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:27:34.939Z"
+}

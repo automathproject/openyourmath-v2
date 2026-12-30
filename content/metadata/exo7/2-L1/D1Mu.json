@@ -1,26 +1,27 @@
 {
   "uuid": "D1Mu",
   "source_path": "exo7/2-L1/D1Mu.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire impliquant la fonction partie entière. La suite est initialisée par u₀ = 0.",
+  "summary": "Étude de la convergence d'une suite numérique définie par une relation de récurrence faisant intervenir la fonction partie entière. L'exercice demande de déterminer le terme général de la suite et d'en déduire sa limite, en gérant la discontinuité de la fonction de récurrence.",
   "concepts": [
     "suite définie par récurrence",
     "fonction partie entière",
-    "convergence de suite",
-    "limite de suite",
-    "récurrence non linéaire"
+    "convergence d'une suite",
+    "monotonie d'une suite",
+    "discontinuité d'une fonction"
   ],
   "methods": [
-    "analyse de la monotonie",
-    "recherche de point fixe",
-    "étude de la limite"
+    "démonstration par récurrence",
+    "calcul du terme général",
+    "analyse de la limite"
   ],
   "objects": [
     "suite numérique",
-    "fonction partie entière"
+    "fonction de récurrence",
+    "limite finie"
   ],
-  "content_hash": "3821b76bee14d75341384c12fe46e9cfed0d08f6842584d359dbd934ef43bcfa",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:07:27.283Z",
+  "content_hash": "1c7e0a003f4480bc344b2f38326cb03b28b3cd71fed97ec093f095f78f4085fc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:57:25.092Z",
   "previous_content_hash": "be9a460be5d6b558a2febd7cdc4048d4babbb403bfb57601d9e8aa04d8422c7c",
   "revalidated_at": "2026-09-01T13:56:28.574Z"
 }

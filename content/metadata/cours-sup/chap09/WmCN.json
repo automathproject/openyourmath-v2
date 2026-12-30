@@ -1,0 +1,25 @@
+{
+  "uuid": "WmCN",
+  "source_path": "cours-sup/chap09/WmCN.tex",
+  "summary": "Déterminer la borne inférieure de l'image d'une fonction définie sur les réels, qui prend des valeurs distinctes selon que l'argument est rationnel ou irrationnel. L'exercice met en jeu la densité des irrationnels pour caractériser l'infimum sans que celui-ci soit atteint.",
+  "concepts": [
+    "borne inférieure",
+    "densité des irrationnels dans les réels",
+    "propriété de caractérisation de la borne inférieure",
+    "minorant",
+    "image d'une fonction"
+  ],
+  "methods": [
+    "preuve par contradiction implicite via la définition de l'infimum",
+    "construction d'une suite ou d'un point arbitrairement proche de la borne",
+    "utilisation de la densité d'un sous-ensemble"
+  ],
+  "objects": [
+    "fonction définie par morceaux sur les rationnels et les irrationnels",
+    "ensemble des réels",
+    "ensemble des irrationnels"
+  ],
+  "content_hash": "4221a62adea5e1ed6ca1c69a74c78869eb62233cd61aa2f40a27621afab8f1ad",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:35:20.637Z"
+}

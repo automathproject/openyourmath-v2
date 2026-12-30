@@ -1,28 +1,30 @@
 {
   "uuid": "wGof",
   "source_path": "exo7/2-L1/wGof.tex",
-  "summary": "L'exercice demande de montrer la convergence d'une série associée à une suite croissante d'entiers et d'établir la bijection entre l'ensemble de ces suites et l'intervalle ]0,1]. Il étudie ensuite la rationalité de la somme de la série en fonction de la stationnarité de la suite.",
+  "summary": "L'exercice étudie la convergence d'une série définie par les produits successifs d'une suite croissante d'entiers et établit que l'application associant à cette suite la somme de la série est une bijection entre l'ensemble des telles suites et l'intervalle ]0,1]. Il demande enfin de caractériser les suites dont l'image est un nombre rationnel.",
   "concepts": [
-    "série numérique",
-    "suite croissante",
-    "convergence",
+    "convergence de série numérique",
+    "comparaison de séries",
     "bijection",
+    "récurrence",
+    "partie entière",
     "rationalité",
     "suite stationnaire"
   ],
   "methods": [
-    "majoration",
-    "comparaison de séries",
-    "étude de la bijection",
-    "analyse de la rationalité"
+    "majoration par une série géométrique",
+    "factorisation de la somme",
+    "construction récursive",
+    "analyse de la partie entière",
+    "récurrence sur les dénominateurs"
   ],
   "objects": [
-    "suite d'entiers",
-    "série à termes positifs",
-    "application bijective",
+    "suite croissante d'entiers",
+    "série numérique",
+    "application",
     "nombre rationnel"
   ],
-  "content_hash": "c618a2b64ab7061bee3c12b5a4a1b3616e21fdf8050128195acb542a216aad52",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:38:00.317Z"
+  "content_hash": "3cedf19da9a993c74625634b3d11edb98bc445cb4fdfd2721cc0fcd467591ceb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:52:17.731Z"
 }

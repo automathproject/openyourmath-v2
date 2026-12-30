@@ -1,0 +1,29 @@
+{
+  "uuid": "0PZU",
+  "source_path": "cours-sup/chap03/0PZU.tex",
+  "summary": "Démontrer que l'ensemble des plans contenant une droite donnée (faisceau de plans) correspond exactement à l'ensemble des plans dont l'équation cartésienne est une combinaison linéaire des équations cartésiennes de la droite. L'exercice s'inscrit dans le cadre de la géométrie analytique de l'espace.",
+  "concepts": [
+    "faisceau de plans",
+    "équation cartésienne d'un plan",
+    "équations cartésiennes d'une droite",
+    "vecteur normal",
+    "vecteur directeur",
+    "orthogonalité",
+    "plan vectoriel engendré"
+  ],
+  "methods": [
+    "calcul du produit vectoriel",
+    "décomposition vectorielle dans une base",
+    "preuve par double implication",
+    "substitution de coordonnées"
+  ],
+  "objects": [
+    "droite de l'espace",
+    "plan de l'espace",
+    "vecteur normal",
+    "vecteur directeur"
+  ],
+  "content_hash": "377948382072b37079cda99f0703fe157ed0b78be05e10fe0a8a6306f2ee0b66",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:02:51.392Z"
+}

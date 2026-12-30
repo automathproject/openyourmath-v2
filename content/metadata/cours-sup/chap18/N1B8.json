@@ -1,0 +1,28 @@
+{
+  "uuid": "N1B8",
+  "source_path": "cours-sup/chap18/N1B8.tex",
+  "summary": "Calcul de deux intégrales doubles de la fonction x²/(x²+y²) sur des domaines plans définis par des inégalités. Le premier domaine est un trapèze triangulaire, le second une demi-annulaire, nécessitant l'exploitation des symétries géométriques et du changement de variables.",
+  "concepts": [
+    "intégrale double",
+    "théorème de Fubini",
+    "changement de variables",
+    "symétrie d'intégrale",
+    "coordonnées polaires",
+    "aire d'un domaine plan"
+  ],
+  "methods": [
+    "décomposition en intégrales itérées",
+    "changement de variable pour simplifier l'intégrande",
+    "exploitation des symétries du domaine et de la fonction",
+    "calcul de l'aire d'une couronne circulaire"
+  ],
+  "objects": [
+    "fonction rationnelle de deux variables",
+    "domaine triangulaire",
+    "domaine annulaire",
+    "intégrale multiple"
+  ],
+  "content_hash": "a636f6a7cb3ab3554c9020ba660400acff35d1606a9a989d109f48f12fcb2948",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:17:33.555Z"
+}

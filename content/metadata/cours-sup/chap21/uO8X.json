@@ -1,0 +1,25 @@
+{
+  "uuid": "uO8X",
+  "source_path": "cours-sup/chap21/uO8X.tex",
+  "summary": "Démontrer l'équivalence entre le fait qu'un élément soit une racine multiple d'un polynôme et le fait qu'il soit une racine du plus grand commun diviseur de ce polynôme et de sa dérivée. L'exercice se situe dans le cadre de l'algèbre linéaire et de la théorie des polynômes sur un corps.",
+  "concepts": [
+    "racine multiple",
+    "PGCD de polynômes",
+    "dérivation des polynômes",
+    "divisibilité",
+    "multiplicité d'une racine"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "analyse de la divisibilité par un polynôme irréductible",
+    "propriété du PGCD"
+  ],
+  "objects": [
+    "polynôme",
+    "dérivée d'un polynôme",
+    "PGCD de deux polynômes"
+  ],
+  "content_hash": "7360b1dcaacbf1b5ee55f2579cf137d57d2800ae4c14a525f3e649f6a7cdfcf1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:19:20.307Z"
+}

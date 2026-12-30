@@ -1,0 +1,28 @@
+{
+  "uuid": "0v2g",
+  "source_path": "cours-sup/chap25/0v2g.tex",
+  "summary": "L'exercice porte sur l'étude algébrique de deux ensembles de matrices 2x2 paramétrées par deux réels, en vérifiant s'ils forment des sous-espaces vectoriels et en analysant la structure de multiplication interne. Il inclut également l'étude de l'application linéaire de multiplication à gauche par une matrice donnée, en déterminant sa bijectivité et sa matrice associée dans la base canonique.",
+  "concepts": [
+    "matrice inversible",
+    "sous-espace vectoriel",
+    "endomorphisme",
+    "matrice d'une application linéaire",
+    "bijectivité d'une application linéaire",
+    "base d'un espace vectoriel"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "vérification des axiomes d'espace vectoriel",
+    "construction de la matrice d'une application linéaire par image des vecteurs de base",
+    "utilisation de l'inverse d'une matrice pour prouver la bijectivité"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "ensemble de matrices paramétrées",
+    "application linéaire de multiplication matricielle",
+    "base canonique de l'espace des matrices"
+  ],
+  "content_hash": "98847efa55fcc9782a11b4901945833cbb86693ceeae4b2821bf9ebd835aa1ec",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:25:41.619Z"
+}

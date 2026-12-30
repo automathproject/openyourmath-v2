@@ -1,0 +1,30 @@
+{
+  "uuid": "ScKN",
+  "source_path": "cours-sup/chap28/ScKN.tex",
+  "summary": "Identifier la nature géométrique de deux applications affines de l'espace vectoriel de dimension 3 en déterminant leur ensemble de points fixes et en analysant les propriétés algébriques de leur partie linéaire. L'exercice consiste à reconnaître qu'il s'agit respectivement d'une symétrie et d'une projection, en précisant les sous-espaces affines associés (droite et plan) et les directions de projection.",
+  "concepts": [
+    "application affine",
+    "symétrie affine",
+    "projection affine",
+    "points fixes",
+    "partie linéaire",
+    "idempotence",
+    "involution"
+  ],
+  "methods": [
+    "décomposition en partie linéaire et translation",
+    "résolution du système d'équations des points fixes",
+    "calcul de la puissance de la matrice associée",
+    "détermination du noyau de la partie linéaire"
+  ],
+  "objects": [
+    "application affine de R3 dans R3",
+    "matrice carrée",
+    "droite affine",
+    "plan affine",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "3ee28e023b46d3b81b830672475fc0f5ef546ccb64e0879c70e5ad63b5334e28",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:51:16.434Z"
+}

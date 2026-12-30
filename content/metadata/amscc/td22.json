@@ -1,29 +1,28 @@
 {
   "uuid": "td22",
   "source_path": "amscc/td22.tex",
-  "summary": "L'exercice demande d'établir un intervalle de confiance asymptotique pour le paramètre θ d'une loi de Poisson en utilisant deux approches : d'abord via le théorème central limite, puis en appliquant la méthode Delta pour stabiliser la variance. Il faut ensuite vérifier l'équivalence des deux résultats.",
+  "summary": "L'exercice demande de construire deux intervalles de confiance asymptotiques pour le paramètre d'une loi de Poisson : l'un par standardisation directe du maximum de vraisemblance, l'autre par transformation de variance stabilisante. Il s'agit ensuite de démontrer l'équivalence asymptotique de ces deux approches.",
   "concepts": [
     "théorème central limite",
-    "intervalle de confiance asymptotique",
-    "méthode Delta",
+    "méthode delta",
+    "variance stabilisante",
     "convergence en loi",
-    "loi de Poisson",
-    "stabilisation de la variance",
-    "approximation gaussienne"
+    "intervalle de confiance asymptotique",
+    "loi de Poisson"
   ],
   "methods": [
     "standardisation",
-    "approximation gaussienne",
-    "méthode Delta",
-    "transformation de variable"
+    "choix de fonction de transformation",
+    "développement asymptotique",
+    "comparaison d'ordres de grandeur"
   ],
   "objects": [
-    "estimateur de la moyenne",
-    "variable aléatoire de Poisson",
-    "intervalle de confiance",
-    "fonction de transformation"
+    "moyenne empirique",
+    "paramètre de Poisson",
+    "fonction de variance stabilisante",
+    "bornes d'intervalle de confiance"
   ],
-  "content_hash": "e5856a7be8c8e8346b560e2ba813234f002e6d8f57f1faea378f7490ae747880",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:35:47.792Z"
+  "content_hash": "229f7a452def849a74dc8e9d71f9f6e0e5a712d5dff13d2d0472a58294fc8a9d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:49:28.497Z"
 }

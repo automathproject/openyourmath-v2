@@ -1,0 +1,27 @@
+{
+  "uuid": "SDJi",
+  "source_path": "cours-sup/chap19/SDJi.tex",
+  "summary": "Démontrer l'existence d'un élément idempotent dans un ensemble fini non vide muni d'une loi interne associative. L'exercice s'appuie sur la finitude de l'ensemble pour garantir la répétition d'éléments ou la stabilité de sous-ensembles.",
+  "concepts": [
+    "élément idempotent",
+    "loi de composition interne",
+    "associativité",
+    "principe des tiroirs",
+    "stabilité d'un sous-ensemble",
+    "ensemble fini"
+  ],
+  "methods": [
+    "construction d'une suite itérative",
+    "argument de finitude",
+    "minimisation par cardinalité",
+    "résolution d'équation exponentielle"
+  ],
+  "objects": [
+    "ensemble fini",
+    "suite de puissances",
+    "sous-ensemble stable"
+  ],
+  "content_hash": "4ca457890acf7c0dbe2f7b195be9bad3da55d9c527e3eecd3d46a09367a4c099",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:39:37.791Z"
+}

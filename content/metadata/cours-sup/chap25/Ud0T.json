@@ -1,0 +1,25 @@
+{
+  "uuid": "Ud0T",
+  "source_path": "cours-sup/chap25/Ud0T.tex",
+  "summary": "Calculer les produits matriciels AB et BA pour des paires de matrices rectangulaires de dimensions variées. L'exercice met en évidence la condition de compatibilité des dimensions pour l'existence du produit et la non-commutativité de la multiplication matricielle.",
+  "concepts": [
+    "produit matriciel",
+    "compatibilité des dimensions",
+    "non-commutativité de la multiplication",
+    "matrice rectangulaire"
+  ],
+  "methods": [
+    "règle du produit ligne-colonne",
+    "vérification de la compatibilité des dimensions"
+  ],
+  "objects": [
+    "matrice 2x4",
+    "matrice 4x2",
+    "matrice 1x1",
+    "matrice 3x1",
+    "matrice 1x4"
+  ],
+  "content_hash": "51a2a786f977407ee71f2f1d5ae7ba797180f8232341f42eb062f99e3065fc80",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:33:51.627Z"
+}

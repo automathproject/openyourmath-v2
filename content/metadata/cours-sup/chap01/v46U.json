@@ -1,0 +1,25 @@
+{
+  "uuid": "v46U",
+  "source_path": "cours-sup/chap01/v46U.tex",
+  "summary": "Déterminer le module et un argument d'un nombre complexe défini comme la vingtième puissance d'un quotient de deux nombres complexes. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de l'arithmétique des nombres complexes.",
+  "concepts": [
+    "module d'un nombre complexe",
+    "argument d'un nombre complexe",
+    "forme exponentielle",
+    "formule de Moivre",
+    "propriétés des puissances de nombres complexes"
+  ],
+  "methods": [
+    "conversion en forme exponentielle",
+    "application de la formule de Moivre",
+    "réduction de l'argument modulo 2π"
+  ],
+  "objects": [
+    "nombre complexe",
+    "quotient de nombres complexes",
+    "puissance entière d'un nombre complexe"
+  ],
+  "content_hash": "9786984644ddd678ed7c1c82485027bf38521863b2f8fc399e44804e309b6841",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:53:55.816Z"
+}

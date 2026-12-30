@@ -1,27 +1,28 @@
 {
   "uuid": "snOR",
   "source_path": "exo7/2-L1/snOR.tex",
-  "summary": "On étudie une suite réelle bornée sur [0,1] vérifiant une relation de récurrence. L'objectif est de prouver sa convergence vers 1/2.",
+  "summary": "Démontrer la convergence d'une suite réelle bornée définie par une inégalité de récurrence impliquant le terme suivant et le terme courant. L'exercice consiste à identifier la limite unique en exploitant les propriétés de monotonie et de bornitude, puis à déterminer la valeur exacte de la limite par passage à la limite.",
   "concepts": [
-    "suite réelle",
-    "relation de récurrence",
-    "convergence",
-    "bornes de suite",
-    "valeur d'adhérence"
+    "convergence d'une suite",
+    "théorème de la monotonie",
+    "suite bornée",
+    "limite d'une suite",
+    "inégalité de récurrence"
   ],
   "methods": [
-    "étude de la limite",
-    "analyse des bornes",
-    "raisonnement par l'absurde"
+    "démonstration de la monotonie",
+    "passage à la limite",
+    "résolution d'une inégalité quadratique",
+    "identification de la borne supérieure"
   ],
   "objects": [
-    "suite (u_n)",
-    "intervalle [0,1]",
-    "valeur 1/2"
+    "suite réelle",
+    "relation de récurrence implicite",
+    "limite finie"
   ],
-  "content_hash": "23a83997a098733c6c3dfe22100652faeb50dda75681330c6867a4c102718c15",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:37:21.638Z",
+  "content_hash": "9a02c406de26ed8016469cc655f0c73b8b0efc937da30885fa40af435c086fbe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:32:37.041Z",
   "previous_content_hash": "bbfb7a7c5da02d3040a07b3434f4c34eadcf39b46ab4709b6257e503fc038c4b",
   "revalidated_at": "2026-09-01T13:56:32.561Z"
 }

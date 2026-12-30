@@ -1,26 +1,30 @@
 {
   "uuid": "Ieca",
   "source_path": "exo7/2-L1/Ieca.tex",
-  "summary": "Calculer la limite d'une expression impliquant une fonction cosinus et une factorielle, en fonction des valeurs de x.",
+  "summary": "Calculer la limite double d'une expression trigonométrique élevée à une puissance paire, en distinguant les cas où le paramètre réel est rationnel ou irrationnel. L'exercice vise à identifier la fonction limite comme l'indicateur de l'ensemble des nombres rationnels.",
   "concepts": [
     "limite de suite",
-    "fonction cosinus",
-    "factorielle",
-    "limite itérée",
-    "suites équivalentes"
+    "nombres rationnels",
+    "nombres irrationnels",
+    "propriété de divisibilité de la factorielle",
+    "convergence de suite géométrique",
+    "fonction indicatrice"
   ],
   "methods": [
-    "calcul de limite",
-    "analyse de cas"
+    "analyse cas par cas",
+    "étude de la convergence selon le module",
+    "argumentation sur la divisibilité",
+    "calcul de limite itérée"
   ],
   "objects": [
-    "limite de suite",
-    "fonction cosinus",
+    "limite double",
+    "expression trigonométrique",
+    "paramètre réel",
     "factorielle"
   ],
-  "content_hash": "06f43e4b2bfee60a2554ebba5f4e8c36c02400fc3cd5ed842f71f83986c9f3fb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:12:24.049Z",
+  "content_hash": "3bfe435c874450358f280d5f73317a3bbe63531c445f860821f929b0769a0faf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:03:25.567Z",
   "previous_content_hash": "376a9f008a7870cacb9e6ec68ab578aa8fe4016a647fbcc8edb8ed0d05bf69bc",
   "revalidated_at": "2026-09-01T13:56:28.982Z"
 }

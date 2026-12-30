@@ -1,0 +1,28 @@
+{
+  "uuid": "YA3P",
+  "source_path": "cours-sup/chap10/YA3P.tex",
+  "summary": "Étude de deux suites réelles définies par des relations de récurrence couplées impliquant la moyenne géométrique et la moyenne arithmétique. L'exercice demande de prouver l'ordre entre les termes, la monotonie des suites à partir du rang 1, leur convergence et l'égalité de leurs limites.",
+  "concepts": [
+    "suite définie par récurrence",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "théorème de la limite monotone",
+    "moyenne arithmétique",
+    "moyenne géométrique",
+    "suites adjacentes"
+  ],
+  "methods": [
+    "récurrence",
+    "inégalité arithmético-géométrique",
+    "analyse du signe de la différence ou du rapport des termes consécutifs",
+    "passage à la limite dans une relation de récurrence"
+  ],
+  "objects": [
+    "suites réelles couplées",
+    "relation de récurrence",
+    "limite commune"
+  ],
+  "content_hash": "7a255fe6880367de5a6bab631e042cd83b840a3f85df1318d73519e00252d626",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:15:31.998Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "POLw",
+  "source_path": "cours-sup/chap25/POLw.tex",
+  "summary": "L'exercice demande d'exprimer les puissances d'une matrice carrée d'ordre 2 en fonction des termes de la suite de Fibonacci, puis de démontrer une identité arithmétique reliant les termes de cette suite. Le contexte est l'algèbre linéaire et l'analyse des suites récurrentes.",
+  "concepts": [
+    "puissance d'une matrice",
+    "suite de Fibonacci",
+    "récurrence",
+    "produit matriciel",
+    "matrice carrée"
+  ],
+  "methods": [
+    "récurrence",
+    "calcul de produit matriciel",
+    "identification de coefficients"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "suite numérique",
+    "puissance entière d'une matrice"
+  ],
+  "content_hash": "4166136e4e4141b591defa9a31d1c69e25eca4c45d91977030820de2e44d66ea",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:31:58.336Z"
+}

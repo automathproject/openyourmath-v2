@@ -1,28 +1,30 @@
 {
   "uuid": "HDym",
   "source_path": "exo7/2-L1/HDym.tex",
-  "summary": "Deux suites réelles définies par récurrence, avec des conditions initiales distinctes, doivent être montrées convergentes vers la même limite.",
+  "summary": "Démontrer que deux suites réelles définies par une récurrence couplée, impliquant la moyenne géométrique et la moyenne arithmétique, convergent vers une même limite. L'exercice s'inscrit dans le cadre de l'étude de la convergence des suites numériques et de la moyenne arithmético-géométrique.",
   "concepts": [
-    "suite numérique",
-    "convergence",
-    "limite",
-    "récurrence",
-    "inégalité triangulaire",
-    "théorème des gendarmes"
+    "convergence des suites numériques",
+    "monotonie",
+    "bornitude",
+    "théorème de convergence monotone",
+    "moyenne arithmético-géométrique",
+    "inégalité arithmético-géométrique"
   ],
   "methods": [
-    "récurrence",
-    "encadrement",
-    "comparaison de suites"
+    "étude de la monotonie par comparaison des termes consécutifs",
+    "démonstration de la bornitude",
+    "passage à la limite dans une relation de récurrence",
+    "factorisation d'expression algébrique"
   ],
   "objects": [
-    "suite (u_n)",
-    "suite (v_n)",
-    "limite commune"
+    "suites numériques réelles",
+    "récurrence couplée",
+    "moyenne géométrique",
+    "moyenne arithmétique"
   ],
-  "content_hash": "cbf65b5039dc9962c514e1a92670f22e0f1b06fcb28d22972e3ab2ea8ec0a3fc",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:10:16.587Z",
+  "content_hash": "6c20bc1e49e4672197e2d3f5c4c3787077a81eea2ff05f7a5b7f3b6a509c363b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:00:52.886Z",
   "previous_content_hash": "09849e59590e3f568d51b18809e948af05043368ab9b4f6ba476a0622786838f",
   "revalidated_at": "2026-09-01T13:56:28.903Z"
 }

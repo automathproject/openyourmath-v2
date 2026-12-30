@@ -1,0 +1,30 @@
+{
+  "uuid": "qIxq",
+  "source_path": "cours-sup/chap25/qIxq.tex",
+  "summary": "L'exercice demande de vérifier la linéarité d'une application entre deux espaces vectoriels euclidiens et de déterminer sa matrice associée dans les bases canoniques. Il s'agit ensuite de prouver que deux familles de vecteurs sont des bases, de calculer les matrices de passage correspondantes, et d'en déduire la matrice de l'application dans ces nouvelles bases.",
+  "concepts": [
+    "application linéaire",
+    "matrice d'une application linéaire",
+    "base d'un espace vectoriel",
+    "matrice de passage",
+    "déterminant",
+    "inversibilité d'une matrice"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "construction de la matrice par images des vecteurs de base",
+    "calcul du déterminant pour vérifier l'indépendance linéaire",
+    "formule de changement de base",
+    "calcul de l'inverse d'une matrice"
+  ],
+  "objects": [
+    "application linéaire de R3 dans R2",
+    "matrice 2x3",
+    "matrice carrée 3x3",
+    "matrice carrée 2x2",
+    "famille de vecteurs"
+  ],
+  "content_hash": "33d65ee86f2770d19c57e9be6fe142ce828f45e1448c86680574e3806a2d69a4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:41:13.227Z"
+}

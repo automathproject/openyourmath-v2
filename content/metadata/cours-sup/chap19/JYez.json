@@ -1,0 +1,29 @@
+{
+  "uuid": "JYez",
+  "source_path": "cours-sup/chap19/JYez.tex",
+  "summary": "Déterminer les conditions sur l'entier n pour que la loi de composition interne définie par la racine n-ième de la somme des puissances n-ièmes forme un groupe sur l'ensemble des réels. Démontrer que, dans le cas où la structure est un groupe, elle est isomorphe au groupe additif des réels.",
+  "concepts": [
+    "groupe",
+    "isomorphisme de groupes",
+    "transport de structure",
+    "loi de composition interne",
+    "associativité",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "vérification de l'associativité",
+    "construction d'un isomorphisme",
+    "analyse de la parité de l'entier n",
+    "démonstration par contre-exemple"
+  ],
+  "objects": [
+    "ensemble des nombres réels",
+    "loi de composition interne",
+    "application puissance",
+    "groupe additif des réels"
+  ],
+  "content_hash": "96b226289990e2c938891353f0e16e4902b2ee22958d43b6c32ad1bc02810f59",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:37:13.360Z"
+}

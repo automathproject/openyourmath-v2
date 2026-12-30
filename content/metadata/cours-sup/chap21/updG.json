@@ -1,0 +1,25 @@
+{
+  "uuid": "updG",
+  "source_path": "cours-sup/chap21/updG.tex",
+  "summary": "Déterminer le reste de la division euclidienne d'un polynôme par un produit de deux facteurs linéaires, en distinguant le cas où les racines sont distinctes de celui où elles sont confondues. L'exercice demande d'exprimer ce reste en fonction des valeurs du polynôme et de sa dérivée aux points considérés.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "reste de la division",
+    "formule de Taylor pour les polynômes",
+    "développement limité",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "détermination du reste par identification des coefficients",
+    "résolution d'un système linéaire",
+    "développement de Taylor au premier ordre"
+  ],
+  "objects": [
+    "polynôme",
+    "reste de degré au plus un",
+    "dérivée d'un polynôme"
+  ],
+  "content_hash": "1870716145e3ba903486471ec18f4647036effca7da8fc4bd8af73654c61d4b6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:19:33.053Z"
+}

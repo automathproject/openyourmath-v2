@@ -1,0 +1,27 @@
+{
+  "uuid": "iEtv",
+  "source_path": "cours-sup/chap19/iEtv.tex",
+  "summary": "Démontrer que l'ensemble des fonctions affines bijectives de la droite réelle forme un groupe pour la composition, en vérifiant les axiomes de groupe. Montrer ensuite que le sous-ensemble des translations est un sous-groupe isomorphe au groupe additif des réels.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "isomorphisme de groupes",
+    "morphisme de groupes",
+    "fonction affine",
+    "bijection"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "calcul de la composée de fonctions",
+    "construction d'un morphisme injectif",
+    "identification de l'image d'un morphisme"
+  ],
+  "objects": [
+    "ensemble des fonctions affines bijectives",
+    "ensemble des translations",
+    "groupe additif des réels"
+  ],
+  "content_hash": "e77fcf700ac72fb1c41a52849651682674ba5376b7ec79db66c88481ac105271",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:43:34.218Z"
+}

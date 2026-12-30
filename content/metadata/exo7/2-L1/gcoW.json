@@ -1,26 +1,28 @@
 {
   "uuid": "gcoW",
   "source_path": "exo7/2-L1/gcoW.tex",
-  "summary": "On étudie la convergence des suites trigonométriques (cos(nθ)) et (sin(nθ)) pour un θ réel non congru à 0 modulo π. L'exercice demande de montrer leur divergence en exploitant une relation entre elles.",
+  "summary": "Démontrer la divergence des suites trigonométriques cosinus et sinus d'angle multiple, sous la condition que l'angle ne soit pas un multiple entier de pi. L'exercice impose de prouver d'abord l'équivalence de convergence entre les deux suites, puis d'aboutir à une contradiction en supposant leur convergence simultanée.",
   "concepts": [
     "convergence de suite",
-    "fonctions trigonométriques",
-    "relation entre suites",
-    "raisonnement par l'absurde"
+    "divergence de suite",
+    "formules d'addition trigonométriques",
+    "limite de suite",
+    "arithmétique modulaire"
   ],
   "methods": [
-    "analyse de la limite",
-    "utilisation de relations trigonométriques",
-    "raisonnement par contradiction"
+    "récurrence linéaire",
+    "passage à la limite",
+    "raisonnement par l'absurde",
+    "équivalence de convergence"
   ],
   "objects": [
     "suite trigonométrique",
-    "fonction cosinus",
-    "fonction sinus"
+    "système d'équations algébriques",
+    "paramètre réel"
   ],
-  "content_hash": "e9fe3fa076c3ad804a85f0d9bff53336d77a4f7b34366f8a65deed9c94ead3fa",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:28:29.344Z",
+  "content_hash": "5182a920feb1ab2fb385d853cc4d8e604f0c3ae395c22c70221613e4df293641",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:22:53.026Z",
   "previous_content_hash": "f378a7746b6a9acdfd437679ce617951bff6196ef371c967015c84c784a93771",
   "revalidated_at": "2026-09-01T13:56:31.188Z"
 }

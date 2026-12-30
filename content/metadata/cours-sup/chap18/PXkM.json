@@ -1,0 +1,27 @@
+{
+  "uuid": "PXkM",
+  "source_path": "cours-sup/chap18/PXkM.tex",
+  "summary": "Calcul d'une intégrale double sur un domaine délimité par deux paraboles, où l'intégrande est une fonction exponentielle de la somme de deux termes rationnels. L'exercice met en œuvre un changement de variables adapté à la géométrie du domaine et à la structure de l'intégrande pour transformer l'intégrale en une intégrale sur un rectangle.",
+  "concepts": [
+    "intégrale double",
+    "changement de variables",
+    "difféomorphisme",
+    "jacobien",
+    "domaine borné"
+  ],
+  "methods": [
+    "détermination du jacobien",
+    "calcul de l'inverse d'une transformation",
+    "séparation des variables",
+    "intégration sur un rectangle"
+  ],
+  "objects": [
+    "intégrale double",
+    "domaine défini par des inégalités",
+    "fonction exponentielle",
+    "transformation de variables"
+  ],
+  "content_hash": "30d134a59c2e99927638851d293f0a74923b36f774ee5a9368ee8818f60d65b4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:17:58.714Z"
+}

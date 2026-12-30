@@ -1,0 +1,25 @@
+{
+  "uuid": "TPee",
+  "source_path": "cours-sup/chap22/TPee.tex",
+  "summary": "L'exercice demande la décomposition en éléments simples d'une fraction rationnelle à coefficients réels, d'abord pour un cas simple puis pour un cas plus complexe. Il met en évidence l'utilisation de la substitution pour simplifier la structure du dénominateur avant d'appliquer la décomposition classique.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "polynôme irréductible",
+    "racines réelles",
+    "racines complexes conjuguées"
+  ],
+  "methods": [
+    "substitution de variable",
+    "factorisation du dénominateur",
+    "détermination des coefficients par identification"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme du second degré",
+    "polynôme du troisième degré"
+  ],
+  "content_hash": "3b05d3724c61c189bfd04896d1085cbdda899d148f4d66b7eabc983271fb956e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:06:52.359Z"
+}

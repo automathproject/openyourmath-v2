@@ -1,27 +1,30 @@
 {
   "uuid": "V9B6",
   "source_path": "exo7/2-L1/V9B6.tex",
-  "summary": "L'exercice demande d'étudier une suite récurrente linéaire définie par une relation de récurrence non linéaire et de déterminer un équivalent pour cette suite.",
+  "summary": "L'exercice demande de démontrer que le produit de deux formes linéaires nul implique l'annulation de l'une d'elles, puis d'étudier la convergence et de déterminer un équivalent d'une suite récurrente non linéaire. Le contexte inclut une application concrète à l'analyse asymptotique de suites définies par récurrence.",
   "concepts": [
-    "suite récurrente",
     "forme linéaire",
-    "noyau d'une application linéaire",
-    "équivalent de suite",
-    "convergence de suite"
+    "produit de formes linéaires",
+    "convergence de suite",
+    "monotonie et bornes",
+    "équivalent asymptotique",
+    "somme de termes"
   ],
   "methods": [
+    "preuve par l'absurde",
     "changement de variable",
-    "étude asymptotique",
-    "analyse de la relation de récurrence"
+    "encadrement et somme de termes",
+    "analyse asymptotique"
   ],
   "objects": [
-    "suite numérique",
     "forme linéaire",
-    "relation de récurrence"
+    "suite récurrente",
+    "suite inverse",
+    "suite des carrés"
   ],
-  "content_hash": "92bc233329663f8a94a9e2687cfe320643260cb0a59c0eb07338eedc2cc8a643",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:19:49.756Z",
+  "content_hash": "5ce48b39fef2fc996ee9073140e5c6086e4bf599a43ff47564c83b59fbe191db",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:12:36.164Z",
   "previous_content_hash": "1be67c9abf2535ac2c6e9c0bbcadccb5ca5e6ff25a6c1b1eaa044f9a5f3e6286",
   "revalidated_at": "2026-09-01T13:56:29.981Z"
 }

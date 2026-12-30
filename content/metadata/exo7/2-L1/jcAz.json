@@ -1,24 +1,28 @@
 {
   "uuid": "jcAz",
   "source_path": "exo7/2-L1/jcAz.tex",
-  "summary": "L'exercice demande d'encadrer les expressions a - b et a / b, où a et b sont des réels vérifiant des inégalités strictes données.",
+  "summary": "Déterminer des bornes inférieure et supérieure pour la différence et le quotient de deux nombres réels définis par des inégalités strictes. L'exercice exige de trouver les encadrements optimaux en tenant compte des signes des variables et des propriétés de l'ordre dans l'ensemble des réels.",
   "concepts": [
-    "inégalités",
-    "encadrement de réels",
-    "propriétés de l'ordre sur R",
-    "calcul d'intervalles"
+    "propriétés de l'ordre dans R",
+    "encadrement de nombres réels",
+    "monotonie de la fonction inverse",
+    "signe d'un produit",
+    "optimalité des bornes"
   ],
   "methods": [
-    "manipulation d'inégalités",
-    "combinaison d'inégalités"
+    "addition d'inégalités",
+    "changement de variable par inversion",
+    "analyse par cas selon le signe",
+    "multiplication d'inégalités par un réel positif"
   ],
   "objects": [
-    "nombres réels",
-    "expressions algébriques"
+    "différence de deux réels",
+    "quotient de deux réels",
+    "intervalles ouverts"
   ],
-  "content_hash": "7316dddfd9f7e5bb6712dbac7e80d175a4b30a562366ebbe5ff509ac97e0b0b1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:01:10.125Z",
+  "content_hash": "2a55fcc0f9119d0178386ce0a27f6ab8ec50f291f34c271a795726865099ae9c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:38:17.615Z",
   "previous_content_hash": "442112bd84dd085c2747318208edda8891f0218d8a961d6a4f1e66e2eaf8205e",
   "revalidated_at": "2026-09-01T13:56:31.672Z"
 }

@@ -1,29 +1,28 @@
 {
   "uuid": "J50Z",
   "source_path": "amscc/J50Z.tex",
-  "summary": "L'exercice demande de résoudre numériquement une équation différentielle modélisant l'évolution d'une concentration chimique, en utilisant la méthode d'Euler implicite avec différents pas de temps. Il faut aussi résoudre analytiquement l'équation et comparer les solutions approchées et exactes graphiquement.",
+  "summary": "L'exercice demande d'approximer la solution d'une équation différentielle du premier ordre modélisant une concentration chimique à l'aide de la méthode d'Euler implicite pour différents pas de temps. Il s'agit ensuite de comparer cette approximation numérique à la solution analytique exacte et d'analyser l'impact du pas sur la précision du résultat.",
   "concepts": [
-    "équation différentielle",
+    "équation différentielle du premier ordre",
     "méthode d'Euler implicite",
-    "résolution numérique",
-    "solution exacte",
-    "analyse numérique",
-    "stabilité numérique"
+    "stabilité numérique",
+    "erreur d'approximation",
+    "ordre de convergence",
+    "solution analytique"
   ],
   "methods": [
-    "discrétisation",
-    "schéma implicite",
+    "schéma de discrétisation temporelle",
+    "résolution algébrique de la relation de récurrence",
     "calcul itératif",
-    "résolution analytique",
-    "comparaison graphique"
+    "comparaison avec la solution exacte"
   ],
   "objects": [
-    "équation différentielle du premier ordre",
-    "solution approchée",
-    "solution exacte",
-    "pas de discrétisation"
+    "équation différentielle linéaire à coefficients variables",
+    "condition initiale",
+    "pas de temps",
+    "suite numérique approchée"
   ],
-  "content_hash": "79be324d44adc3f4e6294715674e70b9f7b124afee5c3f397b0cb79d011b9936",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T11:37:13.007Z"
+  "content_hash": "738790fadd271b5c4291b92168b8bc9b3539faaae6cca1a5d653a9e0ec1b9620",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:45:36.050Z"
 }

@@ -1,0 +1,24 @@
+{
+  "uuid": "eGvI",
+  "source_path": "cours-sup/chap21/eGvI.tex",
+  "summary": "Déterminer la condition nécessaire et suffisante sur le paramètre d'un polynôme de degré 3 pour qu'il possède deux racines dont la somme est égale à 1. L'exercice s'appuie sur l'analyse des relations entre les coefficients du polynôme et ses racines.",
+  "concepts": [
+    "relations coefficients-racines",
+    "polynôme de degré 3",
+    "paramètre d'un polynôme",
+    "condition nécessaire et suffisante"
+  ],
+  "methods": [
+    "utilisation des relations de Viète",
+    "démonstration par double implication",
+    "substitution de racine dans le polynôme"
+  ],
+  "objects": [
+    "polynôme à paramètre",
+    "racines d'un polynôme",
+    "somme de racines"
+  ],
+  "content_hash": "4c9137fbef57f9d43b0c200c4f6273ff28bb1666fb23ef785e9e32b31d7ae0a9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:13:50.423Z"
+}

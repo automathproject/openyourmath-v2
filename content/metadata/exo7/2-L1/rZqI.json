@@ -1,26 +1,30 @@
 {
   "uuid": "rZqI",
   "source_path": "exo7/2-L1/rZqI.tex",
-  "summary": "L'exercice demande de démontrer que tout sous-anneau A de Q est principal, c'est-à-dire que tout idéal de A est principal.",
+  "summary": "Démontrer que tout sous-anneau de l'ensemble des nombres rationnels est un anneau principal. L'exercice consiste à montrer que tout idéal de ce sous-anneau est engendré par un seul élément en exploitant la structure des sous-groupes de l'ensemble des entiers relatifs.",
   "concepts": [
     "anneau principal",
     "sous-anneau",
     "idéal",
-    "entiers naturels",
-    "rationnels"
+    "générateur d'idéal",
+    "théorème de Bézout",
+    "anneau intègre"
   ],
   "methods": [
-    "construction d'idéal principal",
-    "intersection d'idéaux"
+    "décomposition en fraction irréductible",
+    "utilisation de la relation de Bézout",
+    "inclusion d'ensembles",
+    "analyse de l'intersection avec l'anneau des entiers"
   ],
   "objects": [
     "sous-anneau de Q",
-    "idéal de A",
-    "I ∩ Z"
+    "idéal",
+    "fraction rationnelle",
+    "sous-groupe de Z"
   ],
-  "content_hash": "400de8dfc6a737c5561fe6f382059600e74f00efe6b84bf911e90dbecd22a047",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:03:29.910Z",
+  "content_hash": "351751d5171213e90e0f34230a128d0b7159a057d6ab243131688ed6f12a9df3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:39:36.360Z",
   "previous_content_hash": "237bc41841a230da048849e39b9f93999044750cf7c9c575cbf24d4e8ba77f85",
   "revalidated_at": "2026-09-01T13:56:32.481Z"
 }

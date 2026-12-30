@@ -1,0 +1,25 @@
+{
+  "uuid": "6RyP",
+  "source_path": "cours-sup/chap08/6RyP.tex",
+  "summary": "Démontrer l'existence d'une suite d'entiers relatifs permettant d'exprimer une fonction arbitraire de N dans Z comme une combinaison linéaire des coefficients binomiaux. L'exercice s'inscrit dans le cadre de l'algèbre et de la logique, en utilisant la méthode de la récurrence pour construire explicitement les coefficients.",
+  "concepts": [
+    "récurrence",
+    "coefficients binomiaux",
+    "existence",
+    "suite numérique",
+    "combinaison linéaire"
+  ],
+  "methods": [
+    "récurrence",
+    "construction inductive",
+    "définition par soustraction"
+  ],
+  "objects": [
+    "fonction de N dans Z",
+    "suite d'entiers relatifs",
+    "somme finie"
+  ],
+  "content_hash": "37c09788efef2225d38efd632ab0b180333d098374083931f482119fd9b39617",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:21:56.489Z"
+}

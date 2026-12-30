@@ -1,24 +1,28 @@
 {
   "uuid": "zoEk",
   "source_path": "exo7/2-L1/zoEk.tex",
-  "summary": "On considère un nombre irrationnel positif α et deux suites (pₙ) et (qₙ) d'entiers naturels strictement positifs telles que α soit la limite de pₙ/qₙ. On demande de montrer que ces deux suites tendent vers +∞.",
+  "summary": "Démontrer que si une suite de fractions de nombres entiers positifs converge vers un nombre irrationnel, alors les dénominateurs et les numérateurs de cette suite tendent tous deux vers l'infini. L'exercice s'inscrit dans l'étude des propriétés de convergence des suites numériques et des approximations rationnelles des nombres irrationnels.",
   "concepts": [
+    "convergence de suite",
     "nombre irrationnel",
-    "suite d'entiers naturels",
-    "limite de suite",
-    "comparaison de suites"
+    "suite extraite",
+    "bornitude",
+    "divisibilité des entiers"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation de la définition de la limite"
+    "extraction d'une sous-suite convergente",
+    "argument de finitude des valeurs entières",
+    "analyse asymptotique du produit de suites"
   ],
   "objects": [
-    "suite numérique",
-    "nombre irrationnel"
+    "suite de fractions rationnelles",
+    "suite d'entiers naturels",
+    "limite infinie"
   ],
-  "content_hash": "cb7f50337975c15078c6fd24cf2c8097de64f3fc30cb68fb4d73213f8ba6ed1e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:45:01.980Z",
+  "content_hash": "26ac5f1dfdd55998acd1e2c21d74b4bbcb0d7b672ef4f6d7ad42022aabdcf6a3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:39:43.822Z",
   "previous_content_hash": "c6fd9863b035eeaa90ff0c44bdf253ec050fbdf1d7755baef453024ea1413f3b",
   "revalidated_at": "2026-09-01T13:56:33.115Z"
 }

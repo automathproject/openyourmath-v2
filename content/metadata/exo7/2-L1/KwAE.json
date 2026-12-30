@@ -1,27 +1,26 @@
 {
   "uuid": "KwAE",
   "source_path": "exo7/2-L1/KwAE.tex",
-  "summary": "L'exercice demande de déterminer les bornes supérieure et inférieure d'un ensemble D défini par une expression rationnelle en n, ainsi que d'identifier si cet ensemble admet un maximum ou un minimum.",
+  "summary": "Déterminer la borne supérieure et la borne inférieure de l'ensemble des valeurs d'une suite numérique définie par une expression rationnelle en n. L'exercice demande également de vérifier l'existence d'un maximum et d'un minimum pour cet ensemble.",
   "concepts": [
     "borne supérieure",
     "borne inférieure",
-    "maximum",
-    "minimum",
-    "ensemble de nombres réels"
+    "monotonie d'une suite",
+    "limite d'une suite",
+    "maximum et minimum"
   ],
   "methods": [
-    "étude de la limite",
-    "analyse de la monotonie",
-    "comparaison de termes"
+    "simplification algébrique",
+    "étude de la monotonie",
+    "calcul de limite"
   ],
   "objects": [
-    "ensemble D",
-    "expression rationnelle en n",
-    "suite numérique"
+    "suite numérique",
+    "ensemble de valeurs"
   ],
-  "content_hash": "c336779666a83f2e4c8b679f7596c3160712e6f02a407293f1ce3b410a2aa264",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:50:59.691Z",
+  "content_hash": "2f091c1f92e5ab554b5c251dcd669399d0444f262518ec58914d6ecccf1c8954",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:32:53.642Z",
   "previous_content_hash": "8c33841ef2f3f5651be6b831877391bdc44b466587734ce7a37336f3a9f200ef",
   "revalidated_at": "2026-09-01T13:56:29.148Z"
 }

@@ -1,0 +1,28 @@
+{
+  "uuid": "jepA",
+  "source_path": "cours-sup/chap25/jepA.tex",
+  "summary": "Déterminer l'ensemble des formes linéaires sur l'algèbre des matrices carrées qui sont invariantes par l'ordre de multiplication, c'est-à-dire telles que la valeur sur le produit AB est égale à celle sur BA. L'exercice conduit à montrer que ces formes sont exactement les multiples de la trace.",
+  "concepts": [
+    "forme linéaire",
+    "trace d'une matrice",
+    "matrices élémentaires",
+    "base canonique",
+    "invariance par permutation des facteurs",
+    "algèbre de matrices"
+  ],
+  "methods": [
+    "utilisation de la base canonique",
+    "calcul sur les matrices élémentaires",
+    "décomposition en coordonnées",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice élémentaire",
+    "produit matriciel",
+    "vecteur espace dual"
+  ],
+  "content_hash": "33c0fbc115522cde0b5c75f73353c1da5a8b1c1ba442df430fc711c6854626aa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:38:59.843Z"
+}

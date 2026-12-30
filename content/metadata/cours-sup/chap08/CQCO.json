@@ -1,0 +1,25 @@
+{
+  "uuid": "CQCO",
+  "source_path": "cours-sup/chap08/CQCO.tex",
+  "summary": "Démontrer par récurrence que pour tout entier naturel n, il existe un entier multiple de 2^n dont la représentation décimale ne contient que les chiffres 1 et 2. L'exercice s'inscrit dans le cadre de la logique et des raisonnements par récurrence en algèbre.",
+  "concepts": [
+    "raisonnement par récurrence",
+    "divisibilité",
+    "représentation décimale",
+    "parité",
+    "arithmétique modulaire"
+  ],
+  "methods": [
+    "construction par récurrence",
+    "analyse de la parité",
+    "décomposition en base 10"
+  ],
+  "objects": [
+    "entier naturel",
+    "puissance de 2",
+    "représentation décimale"
+  ],
+  "content_hash": "5257f48f7b325bf9698426ba80de6c1c4b36d2e95eb46bec82ee3432dd1a8e28",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:22:22.437Z"
+}

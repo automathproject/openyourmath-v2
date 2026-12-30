@@ -1,0 +1,29 @@
+{
+  "uuid": "RB53",
+  "source_path": "cours-sup/chap25/RB53.tex",
+  "summary": "L'exercice demande d'analyser un endomorphisme de l'espace vectoriel R3 défini par sa matrice dans la base canonique. Il s'agit de déterminer son noyau et son image, de construire une base adaptée à leur supplémentarité pour obtenir une forme matricielle simplifiée, et d'interpréter géométriquement la transformation comme une composée d'homothétie et de projection.",
+  "concepts": [
+    "endomorphisme vectoriel",
+    "noyau et image d'une application linéaire",
+    "sous-espaces supplémentaires",
+    "changement de base",
+    "matrice de passage",
+    "homothétie vectorielle",
+    "projection linéaire"
+  ],
+  "methods": [
+    "résolution de système d'équations linéaires",
+    "construction d'une base adaptée",
+    "calcul de matrice de passage et de son inverse",
+    "conjugaison de matrice"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "vecteurs de R3",
+    "base vectorielle",
+    "matrice diagonale"
+  ],
+  "content_hash": "d781515b9a04296a7205d963019d742a2d1e69444331e5fdb467bbc59acc7d8f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:32:48.312Z"
+}

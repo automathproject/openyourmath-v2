@@ -1,0 +1,26 @@
+{
+  "uuid": "6uLI",
+  "source_path": "cours-sup/chap02/6uLI.tex",
+  "summary": "Déterminer l'ensemble des points du plan satisfaisant une équation impliquant la somme de deux déterminants de vecteurs. L'exercice consiste à identifier la géométrie de cet ensemble, qui s'avère être une droite.",
+  "concepts": [
+    "déterminant de deux vecteurs",
+    "colinéarité de vecteurs",
+    "milieu d'un segment",
+    "équation vectorielle d'une droite",
+    "linéarité du déterminant"
+  ],
+  "methods": [
+    "décomposition vectorielle par un point intermédiaire",
+    "simplification algébrique de l'expression",
+    "interprétation géométrique de la condition de colinéarité"
+  ],
+  "objects": [
+    "déterminant",
+    "vecteur",
+    "milieu d'un segment",
+    "droite"
+  ],
+  "content_hash": "c120f1623825527354416a584492e1b5c2bd3bc0c27a4b6553c159328bf4090f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:09:16.100Z"
+}

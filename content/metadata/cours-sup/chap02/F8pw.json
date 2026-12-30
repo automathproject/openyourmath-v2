@@ -1,0 +1,26 @@
+{
+  "uuid": "F8pw",
+  "source_path": "cours-sup/chap02/F8pw.tex",
+  "summary": "Calculer la longueur du segment reliant un point extérieur à un cercle et le point de contact de la tangente menée par ce point. L'exercice s'appuie sur la détermination des paramètres du cercle et la géométrie du triangle formé par le centre, le point extérieur et le point de tangence.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "propriété de la tangente au cercle",
+    "théorème de Pythagore",
+    "équation du cercle",
+    "produit scalaire"
+  ],
+  "methods": [
+    "détermination du centre et du rayon du cercle",
+    "calcul de distance entre deux points",
+    "application du théorème de Pythagore"
+  ],
+  "objects": [
+    "cercle",
+    "tangente",
+    "point extérieur",
+    "triangle rectangle"
+  ],
+  "content_hash": "31b483de6e3dc723ac9992a57cdbb26d90992f2a0f06b8ef0493dc78684b7cba",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:55:52.494Z"
+}

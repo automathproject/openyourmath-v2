@@ -1,28 +1,29 @@
 {
   "uuid": "bJE9",
   "source_path": "exo7/2-L1/bJE9.tex",
-  "summary": "On considère une suite réelle dont les suites extraites des termes pairs et impairs convergent vers la même limite. On demande de montrer que la suite originale converge vers cette même limite, puis d'appliquer ce résultat à une suite définie par une somme alternée de termes factoriels.",
+  "summary": "Démontrer qu'une suite réelle converge si ses sous-suites d'indices pairs et impairs convergent vers la même limite. Appliquer ce résultat à une suite définie par une somme partielle de la série de Taylor de la fonction cosinus pour en déduire sa convergence.",
   "concepts": [
-    "suite numérique",
-    "suite extraite",
-    "convergence de suite",
-    "limite de suite",
-    "somme alternée",
-    "factorielles"
+    "convergence d'une suite",
+    "suites extraites",
+    "suites adjacentes",
+    "critère de convergence par les sous-suites",
+    "développement en série entière"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la convergence",
-    "application d'un théorème de convergence"
+    "preuve par epsilon",
+    "analyse de la monotonie des sous-suites",
+    "étude de la différence entre termes consécutifs",
+    "application du théorème des suites adjacentes"
   ],
   "objects": [
-    "suite réelle",
-    "suite extraite",
-    "somme de termes factoriels"
+    "suite de nombres réels",
+    "suite de terme général défini par une somme finie",
+    "factielle",
+    "limite"
   ],
-  "content_hash": "b151bbd0b016e067fd9c36b172c3fef614357ef474b2f659d63985680c194dc8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:24:15.963Z",
+  "content_hash": "0e8a78d90b05cd084aba92916e12fe4194a87cc757ca3d465870686cb58b4837",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:18:15.847Z",
   "previous_content_hash": "ac302ecacc30a6722b8b2bbfd7f33e1c7717c85e2e4f31ef174f572e05d33824",
   "revalidated_at": "2026-09-01T13:56:30.529Z"
 }

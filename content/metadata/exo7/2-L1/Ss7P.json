@@ -1,26 +1,28 @@
 {
   "uuid": "Ss7P",
   "source_path": "exo7/2-L1/Ss7P.tex",
-  "summary": "L'exercice demande de démontrer l'inégalité triangulaire pour deux normes définies sur ℝⁿ : la norme 1 et la norme ∞. Il s'agit de montrer que la norme d'une somme de deux vecteurs est inférieure ou égale à la somme de leurs normes.",
+  "summary": "Démontrer la propriété d'inégalité triangulaire pour deux normes spécifiques définies sur l'espace vectoriel euclidien de dimension n : la norme 1 (somme des valeurs absolues) et la norme infinie (maximum des valeurs absolues). L'exercice s'inscrit dans l'étude des propriétés algébriques et topologiques de l'espace R^n.",
   "concepts": [
+    "norme",
     "inégalité triangulaire",
-    "norme sur un espace vectoriel",
-    "espace vectoriel normé",
-    "propriétés des normes",
-    "vecteurs de ℝⁿ"
+    "espace vectoriel euclidien",
+    "valeur absolue",
+    "norme 1",
+    "norme infinie"
   ],
   "methods": [
-    "démonstration directe",
-    "utilisation de la définition de la norme"
+    "somme d'inégalités",
+    "majoration terme à terme",
+    "argument par le maximum"
   ],
   "objects": [
-    "norme 1",
-    "norme ∞",
-    "vecteurs de ℝⁿ"
+    "vecteur de R^n",
+    "somme de vecteurs",
+    "norme d'un vecteur"
   ],
-  "content_hash": "1351faf76faac5427a64767801d7e34688db070a4813269a1f1cc8be68dd9cd0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:53:51.623Z",
+  "content_hash": "2eff51f988ef7950c15d3ba77f6478f3141102f61e325da2e45748bfd1a47789",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:34:17.143Z",
   "previous_content_hash": "499172653c0892e4e8a8f70ee70038bb7722319854df3a9fdda17c9e59fd3d78",
   "revalidated_at": "2026-09-01T13:56:29.812Z"
 }

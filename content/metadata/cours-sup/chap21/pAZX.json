@@ -1,0 +1,25 @@
+{
+  "uuid": "pAZX",
+  "source_path": "cours-sup/chap21/pAZX.tex",
+  "summary": "Déterminer l'existence et l'unicité d'un polynôme unitaire de degré 4 satisfaisant des conditions de valeur et de dérivée aux points 0 et 1. L'exercice consiste à identifier la structure factorielle du polynôme à partir de ses racines et de leurs multiplicités, puis à déterminer ses coefficients inconnus.",
+  "concepts": [
+    "racine multiple",
+    "polynôme unitaire",
+    "unicité d'un polynôme",
+    "dérivée d'un polynôme",
+    "décomposition en facteurs irréductibles"
+  ],
+  "methods": [
+    "factorisation par les racines",
+    "détermination des coefficients par identification",
+    "calcul de la dérivée"
+  ],
+  "objects": [
+    "polynôme de degré 4",
+    "conditions aux dérivées",
+    "coefficient directeur"
+  ],
+  "content_hash": "6c20cffdefff1f12130e546245872ed7786e124173c430ebc1490b71c4e07500",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:17:43.346Z"
+}

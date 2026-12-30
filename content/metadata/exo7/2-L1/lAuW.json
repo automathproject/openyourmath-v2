@@ -1,29 +1,29 @@
 {
   "uuid": "lAuW",
   "source_path": "exo7/2-L1/lAuW.tex",
-  "summary": "Étude de la suite définie par récurrence avec un terme initial positif et une relation de récurrence impliquant une racine carrée.",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence impliquant une racine carrée. L'exercice demande de déterminer le comportement asymptotique de la suite en fonction de sa valeur initiale positive.",
   "concepts": [
     "suite définie par récurrence",
-    "racine carrée",
-    "limite de suite",
-    "comportement asymptotique",
-    "suite convergente",
-    "suite monotone"
+    "monotonie",
+    "bornitude",
+    "théorème de convergence monotone",
+    "point fixe",
+    "continuité"
   ],
   "methods": [
-    "étude de la monotonie",
-    "recherche de limite",
-    "comparaison de suites",
-    "utilisation de l'inégalité triangulaire"
+    "étude du signe de la différence entre le terme suivant et le terme courant",
+    "démonstration par récurrence",
+    "identification du point fixe",
+    "passage à la limite"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence",
-    "terme initial"
+    "fonction racine carrée",
+    "nombre d'or"
   ],
-  "content_hash": "ba7f3c52b983eab431bb87da05d244c8d52a51c5bffd2bdf3b8ad208fdff5396",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:32:22.784Z",
+  "content_hash": "1ad751f850c25122b0153e9f3eff93c8255b24277ccc255bfd94838b4f1b38dd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:26:17.239Z",
   "previous_content_hash": "900b1e285a76ecf5a132778d65f8cee156b880bc4a64eaadbfce456b2c7d1b43",
   "revalidated_at": "2026-09-01T13:56:31.904Z"
 }

@@ -1,26 +1,29 @@
 {
   "uuid": "mEC1",
   "source_path": "exo7/2-L1/mEC1.tex",
-  "summary": "Étude de deux suites définies par récurrence : la suite (yₙ) avec une relation de récurrence rationnelle et la suite (zₙ) avec une relation de récurrence non linéaire.",
+  "summary": "Étude de la convergence de deux suites numériques définies par des relations de récurrence de type fractionnaire. L'exercice demande de déterminer la limite de chaque suite en utilisant une méthode de transformation spécifique.",
   "concepts": [
     "suite définie par récurrence",
+    "point fixe",
     "convergence de suite",
-    "limite de suite",
-    "relation de récurrence linéaire",
-    "relation de récurrence non linéaire"
+    "fraction rationnelle",
+    "nombre d'or"
   ],
   "methods": [
-    "calcul de limite",
-    "analyse de la monotonie",
-    "recherche de point fixe"
+    "recherche des points fixes",
+    "transformation en suite géométrique",
+    "analyse du rapport de convergence",
+    "étude de la positivité des termes"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence"
+    "relation de récurrence",
+    "fraction rationnelle",
+    "suite géométrique"
   ],
-  "content_hash": "299701a795a17f3d74cf358dbf39d1b40e91a60cf1e165e5213b358938e6649d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:33:33.775Z",
+  "content_hash": "cc3320041f661debb6479a1b40f1362c1c81c6eb0d84bf61834e42a4f07f499f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:27:21.007Z",
   "previous_content_hash": "e3d8b2b6edc0274279937d31242ccacec0a9d87d1a603c944ef2b96f97f3db19",
   "revalidated_at": "2026-09-01T13:56:31.981Z"
 }

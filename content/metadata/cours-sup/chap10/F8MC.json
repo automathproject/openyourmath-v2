@@ -1,0 +1,24 @@
+{
+  "uuid": "F8MC",
+  "source_path": "cours-sup/chap10/F8MC.tex",
+  "summary": "Déterminer un équivalent simple de la suite définie comme la somme des nombres entiers composés uniquement de chiffres 1, de longueur croissante. L'exercice s'inscrit dans l'étude des suites numériques et de leur comportement asymptotique.",
+  "concepts": [
+    "équivalent de suite",
+    "somme géométrique",
+    "écriture décimale",
+    "asymptotique"
+  ],
+  "methods": [
+    "décomposition en puissances de 10",
+    "somme de suite géométrique",
+    "analyse du terme dominant"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "nombre entier"
+  ],
+  "content_hash": "d005775f3ee645e6297c58f8721650b6f183ee1286a5c940df9e067d08c4514c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:58:51.315Z"
+}

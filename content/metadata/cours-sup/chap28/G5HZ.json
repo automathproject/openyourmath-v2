@@ -1,0 +1,28 @@
+{
+  "uuid": "G5HZ",
+  "source_path": "cours-sup/chap28/G5HZ.tex",
+  "summary": "Démontrer l'équivalence de quatre caractérisations des triangles semblables dans le plan euclidien : l'égalité des angles, la proportionnalité des côtés, l'existence d'une similitude et la condition de deux côtés proportionnels avec l'angle compris égal. L'exercice s'inscrit dans le cadre de la géométrie affine et métrique du plan.",
+  "concepts": [
+    "similitude",
+    "théorème de Thalès",
+    "théorème d'Al-Kashi",
+    "proportionnalité des longueurs",
+    "isométrie",
+    "géométrie euclidienne du plan"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "construction de similitude par composition de transformations",
+    "calcul trigonométrique via la relation d'Al-Kashi",
+    "argument de parallélisme et de proportionnalité"
+  ],
+  "objects": [
+    "triangle",
+    "angles géométriques",
+    "longueurs de côtés",
+    "similitude directe et indirecte"
+  ],
+  "content_hash": "38d1b161a9b77481702f14a519d318c610792af54ce941df42b0401d750d2381",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:50:13.238Z"
+}

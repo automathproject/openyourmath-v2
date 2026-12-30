@@ -1,0 +1,27 @@
+{
+  "uuid": "b1Hh",
+  "source_path": "cours-sup/chap18/b1Hh.tex",
+  "summary": "Démontrer l'inégalité de Chebyshev pour les intégrales, qui établit que l'intégrale du produit de deux fonctions continues et croissantes sur un intervalle est supérieure ou égale au produit de leurs intégrales respectives. L'exercice s'inscrit dans le cadre de l'analyse réelle et de l'intégration multiple.",
+  "concepts": [
+    "inégalité de Chebyshev",
+    "intégrale multiple",
+    "fonction croissante",
+    "continuité",
+    "monotonicité de l'intégrale"
+  ],
+  "methods": [
+    "décomposition du domaine d'intégration",
+    "changement de variable",
+    "symétrie de l'intégrale",
+    "développement de l'intégrale du produit"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale double",
+    "produit de fonctions",
+    "domaine carré"
+  ],
+  "content_hash": "b440c5bd370f9e5675f1622c8204cb70daa08949e1a8ded44bc1b47fbe836493",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:18:55.772Z"
+}

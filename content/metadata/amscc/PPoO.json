@@ -1,26 +1,27 @@
 {
   "uuid": "PPoO",
   "source_path": "amscc/PPoO.tex",
-  "summary": "L'exercice modélise un jeu de tirage de boules colorées dans une urne avec des gains/pertes associés. Il demande de construire un arbre pondéré des éventualités, d'établir la loi de probabilité de la variable aléatoire X représentant le gain, de calculer son espérance, puis de déterminer un gain modifiant l'espérance pour la rendre nulle.",
+  "summary": "L'exercice porte sur la modélisation d'un jeu de tirage au sort avec remise conditionnelle, défini par une variable aléatoire discrète représentant le gain algébrique. Il s'agit de déterminer la loi de probabilité de cette variable, de calculer son espérance mathématique et d'ajuster un paramètre du jeu pour rendre l'espérance nulle.",
   "concepts": [
     "probabilité conditionnelle",
     "variable aléatoire discrète",
-    "arbre pondéré",
+    "loi de probabilité",
     "espérance mathématique",
-    "loi de probabilité"
+    "tirage sans remise"
   ],
   "methods": [
     "construction d'arbre pondéré",
-    "calcul de probabilités conditionnelles",
-    "détermination de la loi de probabilité",
-    "calcul d'espérance"
+    "calcul de probabilités par multiplication des branches",
+    "calcul de l'espérance mathématique",
+    "résolution d'équation linéaire"
   ],
   "objects": [
-    "urne avec boules colorées",
-    "variable aléatoire de gain",
-    "arbre des éventualités"
+    "variable aléatoire discrète",
+    "arbre pondéré",
+    "loi de probabilité",
+    "espérance mathématique"
   ],
-  "content_hash": "33eed1e45071d10cb072dcf0f15814018467a7953178f3a0f37f165443505904",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:26:03.149Z"
+  "content_hash": "55d4df7c21069117eaa43b568446ba66d31af6292232d70a974e1f2736c8607e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:24:29.958Z"
 }

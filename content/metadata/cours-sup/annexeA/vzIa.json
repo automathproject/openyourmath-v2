@@ -1,0 +1,25 @@
+{
+  "uuid": "vzIa",
+  "source_path": "cours-sup/annexeA/vzIa.tex",
+  "summary": "Démontrer l'identité d'ensembles exprimant la distributivité de la réunion sur l'intersection pour trois ensembles arbitraires. L'exercice consiste à prouver l'égalité entre deux expressions booléennes d'ensembles en utilisant la logique propositionnelle.",
+  "concepts": [
+    "théorie des ensembles",
+    "distributivité",
+    "égalité d'ensembles",
+    "logique propositionnelle",
+    "appartenance"
+  ],
+  "methods": [
+    "double inclusion",
+    "raisonnement par disjonction de cas",
+    "démonstration par l'absurde"
+  ],
+  "objects": [
+    "réunion d'ensembles",
+    "intersection d'ensembles",
+    "ensemble"
+  ],
+  "content_hash": "7d2807049acae0fa0a0bc781092ee88fc1ed1b144a32c5030dc1bcac73edc7ad",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:25:11.830Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "jP00",
+  "source_path": "cours-sup/chap02/jP00.tex",
+  "summary": "Déterminer l'équation cartésienne d'une droite passant par deux points donnés, puis calculer la distance minimale entre cette droite et un cercle défini par son équation générale. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "équation cartésienne d'une droite",
+    "équation réduite d'un cercle",
+    "distance d'un point à une droite",
+    "géométrie affine euclidienne",
+    "repère orthonormé"
+  ],
+  "methods": [
+    "détermination de l'équation d'une droite à partir de deux points",
+    "complétion du carré pour identifier le centre et le rayon d'un cercle",
+    "application de la formule de la distance point-droite",
+    "calcul de la distance entre une droite et un cercle"
+  ],
+  "objects": [
+    "droite",
+    "cercle",
+    "point",
+    "distance"
+  ],
+  "content_hash": "b4cecec5db3d66c3a7badfcd419ec1985cc788d01a86703e0a3db131c508977d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:59:57.863Z"
+}

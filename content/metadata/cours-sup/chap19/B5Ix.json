@@ -1,0 +1,29 @@
+{
+  "uuid": "B5Ix",
+  "source_path": "cours-sup/chap19/B5Ix.tex",
+  "summary": "Démontrer qu'une partie non vide d'un groupe fini, stable par la loi de composition interne, constitue un sous-groupe. L'exercice s'appuie sur la finitude de l'ensemble pour établir l'existence de l'élément neutre et des inverses.",
+  "concepts": [
+    "groupe fini",
+    "sous-groupe",
+    "stabilité par la loi de composition",
+    "bijection sur un ensemble fini",
+    "existence de l'élément neutre",
+    "existence de l'inverse"
+  ],
+  "methods": [
+    "construction d'une application de translation",
+    "démonstration d'injectivité par simplification",
+    "utilisation de la surjectivité d'une application injective sur un ensemble fini",
+    "résolution d'équations dans un groupe"
+  ],
+  "objects": [
+    "groupe",
+    "partie stable",
+    "application de translation à gauche",
+    "élément neutre",
+    "symétrique"
+  ],
+  "content_hash": "b9c3b4e80b3803c2ec2a70fa72b59eddbd787deb36d48399464e40a4d6802a74",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:35:30.436Z"
+}

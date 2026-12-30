@@ -1,0 +1,26 @@
+{
+  "uuid": "3i5i",
+  "source_path": "cours-sup/chap21/3i5i.tex",
+  "summary": "Déterminer les couples de polynômes à coefficients complexes dont la somme des puissances n-ièmes est égale à une constante non nulle. L'exercice vise à prouver que seules les solutions constantes satisfont cette équation fonctionnelle polynomiale.",
+  "concepts": [
+    "polynômes premiers entre eux",
+    "théorème de Gauss",
+    "dérivation des polynômes",
+    "degré d'un polynôme",
+    "divisibilité dans l'anneau des polynômes"
+  ],
+  "methods": [
+    "dérivation de l'équation fonctionnelle",
+    "analyse des degrés des polynômes",
+    "argument par l'absurde",
+    "utilisation de la coprimalité pour déduire la divisibilité"
+  ],
+  "objects": [
+    "couples de polynômes",
+    "équation polynomiale",
+    "constante complexe"
+  ],
+  "content_hash": "91089f0544a625934f26815c56ca688cccd38d9a72201564a05013e048c2d839",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:56:50.857Z"
+}

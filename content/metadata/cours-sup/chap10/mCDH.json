@@ -1,0 +1,29 @@
+{
+  "uuid": "mCDH",
+  "source_path": "cours-sup/chap10/mCDH.tex",
+  "summary": "L'exercice demande de démontrer la formule de Stirling pour la factorielle en établissant d'abord l'existence d'une limite via des suites adjacentes, puis en la calculant à l'aide des intégrales de Wallis. Il s'agit de relier l'asymptotique de la factorielle à la constante pi et d'en déduire des encadrements précis ainsi qu'un équivalent simple.",
+  "concepts": [
+    "formule de Stirling",
+    "suites adjacentes",
+    "intégrales de Wallis",
+    "équivalent de suite",
+    "principe des gendarmes",
+    "monotonie de suite"
+  ],
+  "methods": [
+    "étude de variations par dérivées successives",
+    "intégration par parties",
+    "encadrement par des suites",
+    "calcul de limites par équivalents",
+    "démonstration par récurrence implicite (relation de récurrence)"
+  ],
+  "objects": [
+    "factorielle",
+    "intégrale définie",
+    "suite numérique",
+    "fonction logarithmique"
+  ],
+  "content_hash": "d674a106a279799cdaa1977b1b852c46a3ae56a909fd83ba16afdea17f765007",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:27:09.528Z"
+}

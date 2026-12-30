@@ -1,29 +1,29 @@
 {
   "uuid": "cie4",
   "source_path": "exo7/2-L1/cie4.tex",
-  "summary": "L'exercice étudie les propriétés d'une suite définie par récurrence $u_{n+1} = f(u_n)$ où $f$ est une fonction de $[0,1]$ dans $[0,1]$. Il demande d'évaluer la validité de plusieurs affirmations concernant la monotonie, la convergence et la continuité de $f$ et de la suite $(u_n)$.",
+  "summary": "Analyse de la validité de plusieurs affirmations concernant les propriétés de monotonie, de convergence et de continuité d'une suite définie par une relation de récurrence u_{n+1}=f(u_n) sur l'intervalle [0,1]. L'exercice demande de déterminer si ces propriétés sont vraies ou fausses en fournissant des contre-exemples ou des justifications théoriques.",
   "concepts": [
     "suite définie par récurrence",
-    "fonction croissante",
-    "fonction monotone",
-    "convergence de suite",
+    "monotonie d'une suite",
+    "convergence d'une suite",
     "point fixe",
-    "continuité en un point",
-    "bornitude de suite"
+    "continuité d'une fonction",
+    "monotonie d'une fonction",
+    "bornitude d'une suite"
   ],
   "methods": [
-    "analyse de la monotonie",
-    "étude de la convergence",
-    "utilisation de la définition de point fixe",
-    "application du théorème des valeurs intermédiaires"
+    "construction de contre-exemples",
+    "raisonnement par récurrence",
+    "passage à la limite",
+    "analyse de la position du graphe par rapport à la droite y=x"
   ],
   "objects": [
     "suite numérique",
-    "fonction réelle",
-    "point fixe",
-    "limite de suite"
+    "fonction de [0,1] dans [0,1]",
+    "graphe de fonction",
+    "point fixe"
   ],
-  "content_hash": "99df551263afef898edd953f21a3903fb89e83553c9f41d16a14ce72bdcf4875",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:25:27.593Z"
+  "content_hash": "f73eb565ee4db5b6da37a83f8debfe49361942f619e33509a5ce2413ae3fa84d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:19:31.816Z"
 }

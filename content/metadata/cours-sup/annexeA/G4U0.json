@@ -1,0 +1,26 @@
+{
+  "uuid": "G4U0",
+  "source_path": "cours-sup/annexeA/G4U0.tex",
+  "summary": "L'exercice étudie l'application de l'ensemble des parties d'un ensemble E sur lui-même, définie par l'intersection avec une partie fixée A. Il demande de déterminer les propriétés d'injectivité et de surjectivité de cette application dans un cas concret, puis de démontrer que ces propriétés impliquent que A est égal à E.",
+  "concepts": [
+    "ensemble des parties",
+    "injectivité",
+    "surjectivité",
+    "intersection d'ensembles",
+    "démonstration par contraposée"
+  ],
+  "methods": [
+    "construction d'un contre-exemple",
+    "démonstration par contraposée",
+    "raisonnement par l'absurde",
+    "analyse de l'image d'une application"
+  ],
+  "objects": [
+    "application de l'ensemble des parties",
+    "partie d'un ensemble",
+    "ensemble fini"
+  ],
+  "content_hash": "900f22eceaec07442821cac3a0fe64c43698c3e8f9a85a848cd344fddc24b303",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:14:29.558Z"
+}

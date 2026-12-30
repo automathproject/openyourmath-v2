@@ -1,31 +1,31 @@
 {
   "uuid": "dKch",
   "source_path": "exo7/2-L1/dKch.tex",
-  "summary": "L'exercice demande de démontrer plusieurs propriétés des suites réelles, notamment la relation entre suites convergentes et suites de Cauchy, ainsi que des inégalités spécifiques pour une suite harmonique partielle.",
+  "summary": "Cet exercice explore les propriétés fondamentales des suites de Cauchy et leur lien avec la convergence, incluant la démonstration que toute suite convergente est de Cauchy et que toute suite de Cauchy est bornée. Il aborde également la divergence de la suite des nombres harmoniques et l'équivalence entre l'axiome de la borne supérieure, la complétude des suites de Cauchy et la convergence des suites adjacentes.",
   "concepts": [
-    "suite de Cauchy",
-    "convergence de suite",
-    "suite bornée",
-    "critère de Cauchy pour les suites",
+    "critère de Cauchy",
+    "convergence d'une suite",
+    "bornitude d'une suite",
+    "axiome de la borne supérieure",
     "suites adjacentes",
-    "borne supérieure",
-    "borne inférieure"
+    "divergence d'une suite"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la convergence",
-    "majoration de termes de suite",
-    "démonstration d'équivalence d'assertions"
+    "preuve par l'absurde",
+    "récurrence",
+    "dichotomie",
+    "inégalité triangulaire",
+    "passage à la limite"
   ],
   "objects": [
-    "suite réelle",
-    "suite harmonique partielle",
-    "borne supérieure",
-    "borne inférieure"
+    "suite numérique",
+    "suite des nombres harmoniques",
+    "partie majorée de l'ensemble des réels",
+    "suite extraite"
   ],
-  "content_hash": "1f85be19c6c37d15ceb53d938c12a7173c4943111149a91ee90005eed36dd81b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:26:34.306Z",
+  "content_hash": "3d6f561ab0c2f32b82627a3d9daa17f5e8c6e6e8c6aadf1eab9900eeb6d4eccc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:20:50.130Z",
   "previous_content_hash": "a40e5e8450e915bc7835918546fe96685175c3552995d63fb03665333a338220",
   "revalidated_at": "2026-09-01T13:56:30.700Z"
 }

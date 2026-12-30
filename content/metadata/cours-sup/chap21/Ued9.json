@@ -1,0 +1,27 @@
+{
+  "uuid": "Ued9",
+  "source_path": "cours-sup/chap21/Ued9.tex",
+  "summary": "Déterminer les valeurs du paramètre m d'un polynôme de degré 3 à coefficients complexes tel que deux de ses racines vérifient une relation d'égalité entre leur somme et leur produit. L'exercice demande ensuite de calculer explicitement ces racines pour chaque valeur admissible du paramètre.",
+  "concepts": [
+    "relations coefficients-racines",
+    "polynôme de degré 3",
+    "racine complexe",
+    "décomposition en facteurs irréductibles",
+    "polynôme à coefficients complexes"
+  ],
+  "methods": [
+    "utilisation des relations coefficients-racines",
+    "résolution d'une équation quadratique",
+    "factorisation de polynôme",
+    "discutition de cas"
+  ],
+  "objects": [
+    "polynôme de degré 3",
+    "paramètre réel",
+    "racines complexes",
+    "équation quadratique"
+  ],
+  "content_hash": "c681458207ee4b4df83b37469908cce23ee006502cd9b804896dc4c41500c4d7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:08:47.755Z"
+}

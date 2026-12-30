@@ -1,0 +1,25 @@
+{
+  "uuid": "sdn8",
+  "source_path": "cours-sup/chap02/sdn8.tex",
+  "summary": "Déterminer l'ensemble des points du plan satisfaisant une équation impliquant le produit scalaire de vecteurs issus de ces points avec deux vecteurs fixes. L'exercice consiste à identifier la nature géométrique de cet ensemble, qui s'avère être une droite.",
+  "concepts": [
+    "produit scalaire",
+    "vecteur normal",
+    "équation vectorielle d'une droite",
+    "linéarité du produit scalaire",
+    "norme d'un vecteur"
+  ],
+  "methods": [
+    "décomposition vectorielle",
+    "factorisation par le vecteur inconnu",
+    "identification de la droite par son vecteur normal"
+  ],
+  "objects": [
+    "vecteurs du plan",
+    "points du plan",
+    "droite"
+  ],
+  "content_hash": "682bce6bedb4810313821385fef6844825da6045686f9fd5e8e6897b38732c47",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:13:22.841Z"
+}

@@ -1,29 +1,29 @@
 {
   "uuid": "OzjK",
   "source_path": "exo7/2-L1/OzjK.tex",
-  "summary": "On étudie la convergence d'une suite construite à partir d'une fonction décroissante et de son intégrale, avec une application à la constante d'Euler-Mascheroni.",
+  "summary": "Démontrer la convergence de la différence entre une somme partielle et une intégrale pour une fonction décroissante positive, en fournissant une interprétation géométrique de la majoration. Appliquer ce résultat à la définition de la constante d'Euler-Mascheroni pour en justifier l'existence et établir des bornes numériques.",
   "concepts": [
-    "suite numérique",
-    "intégrale impropre",
-    "fonction décroissante",
-    "convergence",
+    "convergence des suites",
+    "critère de convergence par monotonie et majoration",
     "comparaison série-intégrale",
+    "convexité",
     "constante d'Euler-Mascheroni"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "encadrement",
-    "interprétation graphique",
-    "limite de suite"
+    "décomposition en somme de différences",
+    "majoration par intégrale",
+    "estimation par la corde (convexité)",
+    "somme télescopique"
   ],
   "objects": [
-    "suite définie par intégrale",
-    "fonction positive décroissante",
-    "constante γ"
+    "fonction décroissante positive",
+    "somme partielle",
+    "intégrale définie",
+    "suite numérique"
   ],
-  "content_hash": "daac3e24e6f8fd0bb24caaa6e37c1a77d89f3917d886ccb8fca883b27e72e6ae",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:15:04.059Z",
+  "content_hash": "deb3d99aec63f61e2b4599c6b92762017b3acec14aa4db2903e1892f68d611bf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:45:39.375Z",
   "previous_content_hash": "d99166a30aeed9d36662f45494c4960e91380a6df04322e1bcf0a7c7e2e8d58c",
   "revalidated_at": "2026-09-01T13:56:29.497Z"
 }

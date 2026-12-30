@@ -1,0 +1,25 @@
+{
+  "uuid": "LUiS",
+  "source_path": "cours-sup/chap10/LUiS.tex",
+  "summary": "Étude de la convergence d'une suite définie par le rapport d'une somme de factorielles sur la factorielle du rang. L'exercice demande de déterminer le comportement asymptotique de cette suite numérique.",
+  "concepts": [
+    "convergence d'une suite",
+    "théorème de la limite monotone",
+    "monotonie d'une suite",
+    "bornitude d'une suite",
+    "factorielle"
+  ],
+  "methods": [
+    "analyse de la différence entre deux termes consécutifs",
+    "majoration de sommes",
+    "démonstration de monotonie"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme de factorielles",
+    "terme général"
+  ],
+  "content_hash": "0662ee976e87de0c6e7ffab4b1aec5de9403ed130f811fa1618095abd78ccd9a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:05:40.904Z"
+}

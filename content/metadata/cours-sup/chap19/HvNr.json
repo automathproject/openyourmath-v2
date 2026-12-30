@@ -1,0 +1,30 @@
+{
+  "uuid": "HvNr",
+  "source_path": "cours-sup/chap19/HvNr.tex",
+  "summary": "Vérifier que l'ensemble des couples de réels non nuls et de réels, muni d'une loi de composition interne définie par une formule explicite, satisfait aux axiomes de groupe. Démontrer ensuite qu'un sous-ensemble défini par la positivité de la première composante constitue un sous-groupe.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "loi de composition interne",
+    "associativité",
+    "élément neutre",
+    "élément inverse",
+    "non commutativité"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "calcul direct de l'associativité",
+    "identification de l'élément neutre",
+    "construction de l'élément inverse",
+    "vérification de la stabilité par la loi"
+  ],
+  "objects": [
+    "ensemble produit",
+    "loi de composition interne",
+    "sous-ensemble",
+    "couples de réels"
+  ],
+  "content_hash": "041a3057b33958aa3fe303f7b88c9ffa7f078aa60bfe7acc32420d6f7a43d0dd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:36:45.953Z"
+}

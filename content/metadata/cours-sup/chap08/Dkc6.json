@@ -1,0 +1,25 @@
+{
+  "uuid": "Dkc6",
+  "source_path": "cours-sup/chap08/Dkc6.tex",
+  "summary": "Calculer la valeur d'un produit fini de facteurs de la forme (1 + a^{2^k}) pour un réel a et un entier naturel n. L'exercice demande d'évaluer ce produit dans le cas particulier a=1 et de déterminer sa forme générale pour a différent de 1.",
+  "concepts": [
+    "produit fini",
+    "identités remarquables",
+    "télescopage",
+    "propriétés des puissances",
+    "arithmétique des réels"
+  ],
+  "methods": [
+    "multiplication par un facteur conjugué",
+    "application itérative d'identités remarquables",
+    "simplification par annulation des termes intermédiaires"
+  ],
+  "objects": [
+    "produit de facteurs",
+    "puissances successives",
+    "paramètre réel"
+  ],
+  "content_hash": "e6f51d3776917a1e96e15346a8cd89255234542576aaa8ecf454b4c894e85eae",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:29:47.496Z"
+}

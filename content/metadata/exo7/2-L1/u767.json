@@ -1,27 +1,29 @@
 {
   "uuid": "u767",
   "source_path": "exo7/2-L1/u767.tex",
-  "summary": "L'exercice étudie les propriétés des suites bornées en introduisant les suites de bornes supérieures et inférieures. On demande de calculer les limites de ces suites pour un cas particulier et d'interpréter leurs propriétés.",
+  "summary": "L'exercice demande de définir et d'étudier les limites supérieure et inférieure d'une suite bornée via les suprema et infima de ses queues, puis d'appliquer ces définitions à un cas particulier oscillant. Il s'agit ensuite de caractériser ces limites par des propriétés epsilon-delta et de démontrer que la convergence de la suite est équivalente à l'égalité de ces deux limites.",
   "concepts": [
-    "suite bornée",
-    "borne supérieure",
-    "borne inférieure",
-    "limite de suite",
-    "suite décroissante",
-    "suite croissante",
-    "convergence"
+    "limite supérieure",
+    "limite inférieure",
+    "supremum",
+    "infimum",
+    "convergence d'une suite",
+    "monotonie",
+    "bornitude"
   ],
   "methods": [
-    "calcul de limite",
-    "analyse de suite définie par récurrence",
-    "utilisation de la définition de la limite"
+    "démonstration par encadrement",
+    "argumentation par contraposée",
+    "analyse asymptotique",
+    "changement de variable par symétrie"
   ],
   "objects": [
-    "suite numérique",
-    "suite de bornes supérieures",
-    "suite de bornes inférieures"
+    "suite numérique bornée",
+    "suite des suprema de queues",
+    "suite des infima de queues",
+    "suite trigonométrique"
   ],
-  "content_hash": "1d90e771590bfacbc30d4315d3dc14d2cad5418f1f578f6962d9176ab8b66a71",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:04:36.636Z"
+  "content_hash": "0a92f991ad72b125dfe2d778403ae7862809873096670761325c9fb1b680aa93",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:40:26.857Z"
 }

@@ -1,0 +1,26 @@
+{
+  "uuid": "iq4D",
+  "source_path": "cours-sup/chap21/iq4D.tex",
+  "summary": "Déterminer l'ensemble des racines complexes d'un polynôme de degré 4 en exploitant la contrainte que deux de ses racines sont opposées. L'exercice consiste à utiliser cette information pour simplifier le système des relations coefficients-racines et identifier les facteurs du polynôme.",
+  "concepts": [
+    "relations coefficients-racines",
+    "polynôme de degré 4",
+    "racines complexes",
+    "décomposition en facteurs irréductibles",
+    "symétrie des racines"
+  ],
+  "methods": [
+    "résolution de système d'équations algébriques",
+    "reconstruction de polynôme à partir de la somme et du produit des racines",
+    "factorisation par identification de trinômes"
+  ],
+  "objects": [
+    "polynôme unitaire",
+    "système d'équations",
+    "racines opposées",
+    "trinôme"
+  ],
+  "content_hash": "77d393ee50c1a23968f4529f6cc33b25ad2e0013e3279c5ef59c7ceac8274aed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:14:30.805Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "HTgN",
+  "source_path": "cours-sup/chap08/HTgN.tex",
+  "summary": "Démontrer par récurrence la formule de la somme des carrés des entiers naturels, puis l'appliquer pour dénombrer le nombre total de carrés alignés sur un échiquier de taille n par n.",
+  "concepts": [
+    "raisonnement par récurrence",
+    "somme des carrés",
+    "dénombrement",
+    "formule de somme arithmétique-géométrique"
+  ],
+  "methods": [
+    "preuve par récurrence",
+    "factorisation de polynôme",
+    "comptage combinatoire",
+    "application de formule de somme"
+  ],
+  "objects": [
+    "somme finie",
+    "polynôme",
+    "grille carrée",
+    "entier naturel"
+  ],
+  "content_hash": "57a13e701c1eb4769666f4655dbcfc0d7073ef7cf4501ef9e0992f3d7d004c6f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:22:34.058Z"
+}

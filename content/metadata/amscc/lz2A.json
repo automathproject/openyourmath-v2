@@ -1,26 +1,26 @@
 {
   "uuid": "lz2A",
   "source_path": "amscc/lz2A.tex",
-  "summary": "L'exercice demande de déterminer l'ensemble de définition d'une fonction logarithme composée, puis de la décomposer en somme de deux logarithmes. Enfin, il s'agit d'en déduire un développement en série entière avec son intervalle de convergence.",
+  "summary": "Déterminer le développement en série entière de la fonction logarithme d'un trinôme du second degré, en précisant son intervalle de convergence. L'exercice implique de factoriser l'argument du logarithme pour l'exprimer comme somme de logarithmes de la forme ln(1+u) et d'appliquer les développements usuels.",
   "concepts": [
-    "fonction logarithme",
-    "domaine de définition",
-    "décomposition de fonction",
-    "série entière",
-    "rayon de convergence"
+    "développement en série entière",
+    "rayon de convergence",
+    "logarithme népérien",
+    "factorisation de polynôme",
+    "ensemble de définition"
   ],
   "methods": [
-    "détermination du domaine de définition",
-    "décomposition en logarithmes",
-    "développement en série entière",
-    "calcul du rayon de convergence"
+    "factorisation de l'argument",
+    "changement de variable pour mise en forme standard",
+    "addition de séries entières",
+    "détermination du rayon de convergence"
   ],
   "objects": [
-    "fonction d'une variable réelle",
-    "série entière",
-    "intervalle de convergence"
+    "fonction logarithmique",
+    "polynôme du second degré",
+    "série entière"
   ],
-  "content_hash": "6d8ee88967f102356cdef9f221577b8ebf25374b5d84ea002810e59d5c840880",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:36:48.042Z"
+  "content_hash": "49d55db83a204b03e55aeb22090408f67533ab838304a2daa27b6420a22afcca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:40:24.420Z"
 }

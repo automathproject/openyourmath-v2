@@ -1,0 +1,28 @@
+{
+  "uuid": "ycPi",
+  "source_path": "cours-sup/chap19/ycPi.tex",
+  "summary": "L'exercice demande de démontrer que tout endomorphisme de l'anneau des nombres réels est l'identité, en passant par l'étude de sa monotonie et de son action sur les rationnels. Il s'agit de caractériser les morphismes d'anneaux de R vers R en utilisant la densité des rationnels dans les réels.",
+  "concepts": [
+    "morphisme d'anneaux",
+    "monotonie",
+    "densité des rationnels dans les réels",
+    "théorème des gendarmes",
+    "convergence de suites",
+    "propriété de l'unité dans un anneau"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "passage à la limite dans les inégalités",
+    "construction de suites encadrantes",
+    "calcul sur les entiers et les rationnels"
+  ],
+  "objects": [
+    "endomorphisme d'anneau",
+    "suite de rationnels",
+    "nombre réel",
+    "identité"
+  ],
+  "content_hash": "ae933df6bd8a3bdbc5a4e7fe6c8aa577428fa66e355361b94a0dcfa4e31b2eca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:49:17.463Z"
+}

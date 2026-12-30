@@ -1,0 +1,25 @@
+{
+  "uuid": "3TFa",
+  "source_path": "cours-sup/chap02/3TFa.tex",
+  "summary": "L'exercice demande de vérifier la sécance de deux droites du plan définies par leurs équations cartésiennes, puis de déterminer les équations de leurs bissectrices. Le contexte est purement algébrique, sans application concrète.",
+  "concepts": [
+    "bissectrice de deux droites",
+    "distance d'un point à une droite",
+    "colinéarité de vecteurs",
+    "équation cartésienne d'une droite",
+    "propriété de l'égalité des distances"
+  ],
+  "methods": [
+    "vérification de la non-colinéarité des vecteurs directeurs",
+    "résolution d'une équation impliquant des valeurs absolues",
+    "linéarisation de l'équation de la bissectrice"
+  ],
+  "objects": [
+    "droites du plan",
+    "vecteurs directeurs",
+    "équations linéaires"
+  ],
+  "content_hash": "95a3f5cc2a716f27392429904405bb8d93c47a11ba9dc94598093f42c57572ed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:09:03.373Z"
+}

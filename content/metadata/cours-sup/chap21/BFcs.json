@@ -1,0 +1,28 @@
+{
+  "uuid": "BFcs",
+  "source_path": "cours-sup/chap21/BFcs.tex",
+  "summary": "Vérifier la divisibilité d'un polynôme de degré 2m par un trinôme quadratique et déterminer explicitement le quotient. L'exercice s'appuie sur la factorisation du polynôme à l'aide des racines complexes et le calcul des coefficients du quotient via des sommes géométriques.",
+  "concepts": [
+    "divisibilité de polynômes",
+    "racines complexes",
+    "exponentielle complexe",
+    "somme géométrique",
+    "identités trigonométriques",
+    "polynôme à coefficients réels"
+  ],
+  "methods": [
+    "factorisation par les racines",
+    "développement du produit de polynômes",
+    "calcul de somme géométrique",
+    "simplification trigonométrique"
+  ],
+  "objects": [
+    "polynôme de degré 2m",
+    "trinôme quadratique",
+    "quotient de division euclidienne",
+    "coefficients trigonométriques"
+  ],
+  "content_hash": "24a8f184ef0b7a5bc34c583ac3877d6b9d6f37a32c59a6cec9937e734d085364",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:59:43.612Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "rJYU",
+  "source_path": "cours-sup/chap09/rJYU.tex",
+  "summary": "L'exercice demande de déterminer la partie entière d'une somme finie d'inverses de racines carrées. Il s'agit d'abord d'établir un encadrement terme à terme en utilisant des identités algébriques, puis d'appliquer cet encadrement à la somme globale pour en déduire la valeur entière.",
+  "concepts": [
+    "partie entière",
+    "encadrement",
+    "somme télescopique",
+    "propriétés des nombres réels",
+    "inégalité"
+  ],
+  "methods": [
+    "rationalisation par quantité conjuguée",
+    "encadrement terme à terme",
+    "somme télescopique",
+    "déduction de la partie entière"
+  ],
+  "objects": [
+    "somme finie",
+    "racine carrée",
+    "inégalité"
+  ],
+  "content_hash": "b68cd6bac6bc48cd420d6f35d2a28c0829681b31003eea82165938f270630016",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:39:12.824Z"
+}

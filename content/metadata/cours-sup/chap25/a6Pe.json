@@ -1,0 +1,26 @@
+{
+  "uuid": "a6Pe",
+  "source_path": "cours-sup/chap25/a6Pe.tex",
+  "summary": "Démontrer qu'une famille paramétrée de matrices 2x2, définie à l'aide de fonctions hyperboliques, constitue un sous-groupe du groupe des matrices inversibles. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de la théorie des groupes, en lien avec le groupe de Lorentz.",
+  "concepts": [
+    "sous-groupe",
+    "groupe des matrices inversibles",
+    "fonctions hyperboliques",
+    "matrice symétrique",
+    "déterminant"
+  ],
+  "methods": [
+    "paramétrisation par fonctions hyperboliques",
+    "vérification de la fermeture par multiplication",
+    "calcul de déterminant",
+    "identification de l'élément neutre et de l'inverse"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "famille paramétrée de matrices",
+    "groupe de Lorentz"
+  ],
+  "content_hash": "45696eed16749d0e9b0cb37a8a4540764c6f05ab597248a2ed3b24fe1fbcbff6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:41:07.128Z"
+}

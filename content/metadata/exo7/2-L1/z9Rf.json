@@ -1,30 +1,27 @@
 {
   "uuid": "z9Rf",
   "source_path": "exo7/2-L1/z9Rf.tex",
-  "summary": "L'exercice demande de démontrer que tout morphisme de corps de ℝ dans ℝ est l'identité sur ℚ, puis de montrer que cette application est croissante pour en déduire qu'elle est nécessairement l'identité sur ℝ.",
+  "summary": "L'exercice demande de démontrer qu'un morphisme de corps de l'ensemble des réels vers lui-même est nécessairement l'identité. Il s'agit de prouver que la fonction est fixée sur les rationnels, qu'elle est croissante, et d'en déduire son unicité par densité.",
   "concepts": [
     "morphisme de corps",
-    "corps ordonné",
-    "application croissante",
-    "identité",
-    "rationnels",
-    "réels",
-    "propriétés de ℝ"
+    "densité des rationnels dans les réels",
+    "monotonie d'une fonction",
+    "continuité par densité",
+    "structure algébrique"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation des propriétés des rationnels",
-    "montrer qu'une application est croissante",
-    "déduction par continuité"
+    "récurrence",
+    "argument par encadrement",
+    "passage à la limite",
+    "utilisation de la propriété de fermeture sous la racine carrée"
   ],
   "objects": [
-    "morphisme de corps",
-    "application croissante",
-    "fonction identité",
-    "ensemble ℚ",
-    "ensemble ℝ"
+    "application de R dans R",
+    "ensemble des nombres rationnels",
+    "ensemble des nombres réels",
+    "suite de rationnels"
   ],
-  "content_hash": "d14b4e348a2eee9dbbb6eaa2f325816e319c43f822caa36c440456a0e764e5a2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:07:27.700Z"
+  "content_hash": "8ca68e9183f428e308df7982a1826fb4d2a749a9d2e15e70550d6cb96f9dc237",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:42:51.483Z"
 }

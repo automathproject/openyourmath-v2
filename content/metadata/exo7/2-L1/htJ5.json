@@ -1,27 +1,30 @@
 {
   "uuid": "htJ5",
   "source_path": "exo7/2-L1/htJ5.tex",
-  "summary": "On définit deux suites, l'une harmonique et l'autre comme le cosinus de la première. L'exercice demande de prouver l'inexistence d'une fonction continue vérifiant une relation de récurrence entre ces suites.",
+  "summary": "L'exercice demande de démontrer l'existence d'une suite numérique bornée dont les termes consécutifs sont asymptotiquement proches mais qui ne converge pas, afin de prouver par l'absurde qu'elle ne peut pas être générée par une fonction continue. Le contexte est l'analyse des suites réelles et des propriétés de continuité.",
   "concepts": [
-    "suite numérique",
-    "suite harmonique",
-    "fonction continue",
-    "convergence",
-    "relation de récurrence"
+    "continuité",
+    "convergence d'une suite",
+    "bornitude",
+    "lipchitzianité",
+    "suite divergente",
+    "suite extraite"
   ],
   "methods": [
-    "étude de la convergence",
-    "analyse de la continuité",
-    "utilisation de la relation de récurrence"
+    "preuve par l'absurde",
+    "majoration par la constante de Lipschitz",
+    "construction de suites extraites",
+    "analyse asymptotique"
   ],
   "objects": [
-    "suite $s_n$",
-    "suite $x_n$",
-    "fonction $f$"
+    "suite numérique",
+    "fonction continue",
+    "somme partielle",
+    "fonction trigonométrique"
   ],
-  "content_hash": "fa849f21a50a595a50bbcf8e4c6c02ff787e086141a3de42083ac45b517fff5e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:29:23.710Z",
+  "content_hash": "ae59b1133b65638205131786d9a98d282f239f103ceaa10baad02a7e7638daed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:23:46.318Z",
   "previous_content_hash": "f5f1fc6b0d07d6eb19a45fe8c49cac3d6649cecda1ff32e098798ac143122729",
   "revalidated_at": "2026-09-01T13:56:31.408Z"
 }

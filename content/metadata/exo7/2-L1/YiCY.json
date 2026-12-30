@@ -1,24 +1,26 @@
 {
   "uuid": "YiCY",
   "source_path": "exo7/2-L1/YiCY.tex",
-  "summary": "On considère deux suites réelles pour lesquelles la limite de leur somme et de leur produit tend vers 0. On demande de montrer que chaque suite tend individuellement vers 0.",
+  "summary": "Démontrer que deux suites réelles convergent vers zéro sous l'hypothèse que leur somme et leur produit convergent tous deux vers zéro. L'exercice porte sur les propriétés algébriques des limites de suites.",
   "concepts": [
-    "limite de suite",
-    "suite réelle",
-    "limite de somme de suites",
-    "limite de produit de suites"
+    "limites de suites",
+    "convergence",
+    "opérations sur les limites",
+    "équivalence de suites"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la contraposée"
+    "identité algébrique",
+    "linéarité de la limite",
+    "démonstration par équivalences"
   ],
   "objects": [
     "suite réelle",
-    "limite de suite"
+    "somme de suites",
+    "produit de suites"
   ],
-  "content_hash": "e9ca207ea3cace38d5798ffe341d14e1d475a4cc3e0f7270dd625c2487cf5d51",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:22:40.161Z",
+  "content_hash": "8fc25d92b2cbf80eebfa2f557ed7b249d4643b5ab6e61b8e5b5b192aef2c87a4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:15:55.497Z",
   "previous_content_hash": "28ebc60e1e6f64cc25e48d91cd08276e55e7be639fe170bdbe8b17864a25a614",
   "revalidated_at": "2026-09-01T13:56:30.307Z"
 }

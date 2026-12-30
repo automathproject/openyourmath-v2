@@ -1,27 +1,26 @@
 {
   "uuid": "AKnT",
   "source_path": "amscc/AKnT.tex",
-  "summary": "L'exercice demande de concevoir un perceptron capable de classer des points dans un plan en deux catégories (bleus et rouges) séparées par une droite. Le graphique montre une séparation linéaire entre les deux classes.",
+  "summary": "Déterminer les paramètres d'un perceptron simple permettant de séparer linéairement deux classes de points dans le plan. L'exercice consiste à identifier l'équation de la frontière de décision et à définir la fonction d'activation associée.",
   "concepts": [
-    "classification binaire",
-    "séparabilité linéaire",
+    "perceptron",
+    "séparation linéaire",
+    "frontière de décision",
     "fonction d'activation",
-    "hyperplan de séparation",
-    "réseau de neurones artificiels",
-    "apprentissage supervisé"
+    "classification binaire"
   ],
   "methods": [
-    "détermination de l'hyperplan séparateur",
-    "calcul des poids du perceptron",
-    "application de la règle de décision linéaire"
+    "détermination de l'équation d'une droite",
+    "choix des poids et du biais",
+    "vérification par substitution de points"
   ],
   "objects": [
-    "perceptron",
-    "ensemble de points classés",
-    "fonction de décision linéaire",
-    "graphique de séparation"
+    "vecteur de poids",
+    "biais",
+    "fonction de Heaviside",
+    "nuage de points"
   ],
-  "content_hash": "36dd2b4898f213951e3a362299152cfad84744a076f1ff5084095ec9341dcd82",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:23:08.832Z"
+  "content_hash": "9b5c168768a5289adb3ae904e90238bb7be36a99618abd4f98191743d80a11f2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:44:08.970Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "Bb9j",
+  "source_path": "cours-sup/chap25/Bb9j.tex",
+  "summary": "L'exercice demande de vérifier que deux sous-ensembles de l'ensemble des matrices carrées d'ordre 3 sont des sous-espaces vectoriels, puis de déterminer une base et la dimension de chacun. Il s'agit d'identifier la structure vectorielle de ces ensembles paramétrés par des coefficients réels.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "espace vectoriel des matrices"
+  ],
+  "methods": [
+    "décomposition en combinaison linéaire",
+    "vérification de la liberté d'une famille",
+    "calcul de la dimension"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 3",
+    "famille de matrices",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "d86c924506337921ba28106e66cd5820a34cd9b289cb0b8bcbb8ddd2d9b768bf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:28:27.166Z"
+}

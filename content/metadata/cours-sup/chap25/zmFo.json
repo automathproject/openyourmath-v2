@@ -1,0 +1,28 @@
+{
+  "uuid": "zmFo",
+  "source_path": "cours-sup/chap25/zmFo.tex",
+  "summary": "Calculer le rang de quatre applications linéaires définies sur des espaces vectoriels de dimensions variées, incluant des espaces de polynômes. L'exercice consiste à déterminer la dimension de l'image de chaque application en utilisant la matrice associée ou l'image d'une base.",
+  "concepts": [
+    "application linéaire",
+    "rang d'une application linéaire",
+    "matrice d'une application linéaire",
+    "image d'une base",
+    "indépendance linéaire",
+    "espace vectoriel de polynômes"
+  ],
+  "methods": [
+    "construction de la matrice associée",
+    "détermination du rang par inspection des colonnes",
+    "calcul de l'image d'une base canonique",
+    "vérification de l'indépendance linéaire des vecteurs images"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice rectangulaire",
+    "application linéaire sur un espace de polynômes",
+    "base canonique"
+  ],
+  "content_hash": "66c84403f17dc760576622835c893a2750ac5215a22196c91794557ddf9953be",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:44:34.048Z"
+}

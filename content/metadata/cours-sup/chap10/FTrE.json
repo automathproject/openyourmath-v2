@@ -1,0 +1,28 @@
+{
+  "uuid": "FTrE",
+  "source_path": "cours-sup/chap10/FTrE.tex",
+  "summary": "Étude complète de la convergence d'une suite numérique définie par une relation de récurrence du premier ordre, où le terme suivant est obtenu par l'application d'une fonction rationnelle. L'exercice demande d'analyser le comportement asymptotique de la suite en fonction de la valeur initiale, en identifiant les points fixes et les intervalles de stabilité.",
+  "concepts": [
+    "suite définie par récurrence",
+    "point fixe",
+    "monotonie d'une suite",
+    "théorème de la limite monotone",
+    "stabilité d'un intervalle",
+    "étude des variations d'une fonction"
+  ],
+  "methods": [
+    "calcul de la dérivée",
+    "construction du tableau de variations",
+    "résolution d'inéquations",
+    "analyse de la monotonie par comparaison avec la fonction"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction rationnelle",
+    "intervalle borné",
+    "point fixe"
+  ],
+  "content_hash": "b78b1e0c6f0460faf471fe613a9fd6fdad284e8d6ab480e6fd1d35065f8baf83",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:59:32.735Z"
+}

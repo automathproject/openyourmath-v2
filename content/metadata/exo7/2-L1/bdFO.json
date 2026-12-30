@@ -1,29 +1,28 @@
 {
   "uuid": "bdFO",
   "source_path": "exo7/2-L1/bdFO.tex",
-  "summary": "Étudier la courbe décrite par le point M' d'affixe z' = e^z lorsque M d'affixe z = x + iy parcourt une droite verticale, horizontale ou quelconque dans le plan complexe.",
+  "summary": "Étude de l'image géométrique de droites du plan complexe sous l'application exponentielle complexe. L'exercice demande de déterminer la nature des courbes décrites par l'image de droites verticales, horizontales et obliques dans le plan des affixes.",
   "concepts": [
-    "fonction exponentielle complexe",
-    "représentation géométrique des nombres complexes",
-    "paramétrisation de courbes",
-    "fonction de variable complexe",
-    "limite de suite complexe"
+    "exponentielle complexe",
+    "coordonnées polaires",
+    "module et argument",
+    "géométrie du plan complexe",
+    "spirale logarithmique"
   ],
   "methods": [
-    "paramétrisation de trajectoire",
-    "calcul de module et argument",
-    "étude de cas particuliers",
-    "représentation graphique"
+    "décomposition en module et argument",
+    "paramétrage polaire",
+    "analyse de la variation des coordonnées polaires"
   ],
   "objects": [
-    "fonction exponentielle complexe",
     "droite du plan complexe",
-    "courbe paramétrée",
-    "affixe d'un point"
+    "cercle",
+    "demi-droite",
+    "spirale logarithmique"
   ],
-  "content_hash": "2d2cc434449752c0cfa7f34e0cf2545d552316f5d44c1d0685e7088890efa529",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T15:12:12.846Z",
+  "content_hash": "4f53f9e44386d27ffc9452925b47eeab18ecb1930e5160cbfe95afe81590f433",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:47:34.544Z",
   "previous_content_hash": "f6eacdc21c36fb5bdaa43071fd890691c33c61d6ece92de5d4e47f326b47aba7",
   "revalidated_at": "2026-11-08T17:04:10.995Z"
 }

@@ -1,25 +1,28 @@
 {
   "uuid": "EpZ2",
   "source_path": "exo7/2-L1/EpZ2.tex",
-  "summary": "Trouver l'infimum d'une fonction de somme de distances absolues entre un réel x et une suite croissante de n réels donnés.",
+  "summary": "Déterminer la borne inférieure de la somme des distances absolues entre une variable réelle et une suite finie de nombres réels ordonnés. L'exercice demande d'identifier le point ou l'intervalle où cette somme est minimisée et de calculer la valeur minimale correspondante.",
   "concepts": [
     "borne inférieure",
-    "distance absolue",
-    "fonction de somme",
-    "infimum",
-    "suite croissante"
+    "inégalité triangulaire",
+    "médiane",
+    "fonction convexe",
+    "propriétés de l'ordre dans R"
   ],
   "methods": [
-    "optimisation de fonction",
-    "analyse de cas"
+    "regroupement des termes extrêmes",
+    "application de l'inégalité triangulaire",
+    "analyse de la condition d'égalité",
+    "somme de différences"
   ],
   "objects": [
-    "suite de réels",
-    "fonction de distance absolue"
+    "somme de valeurs absolues",
+    "suite finie de réels ordonnés",
+    "fonction d'une variable réelle"
   ],
-  "content_hash": "6fdf12f355bf57eabf4c1ed5627b7c4422da8cbe6679f9d737d75f2c271c30b2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:48:46.196Z",
+  "content_hash": "fdcb1ef3162e316d0f35c91594d4926b7139703d0840c8c152129831521e2f69",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:30:00.042Z",
   "previous_content_hash": "124eb500d638b1f1f3072badf8f84761ba2b9ce05d0beabcccdee443ac0aceda",
   "revalidated_at": "2026-09-01T13:56:28.699Z"
 }

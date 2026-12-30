@@ -1,0 +1,28 @@
+{
+  "uuid": "TeIn",
+  "source_path": "cours-sup/chap22/TeIn.tex",
+  "summary": "L'exercice demande de démontrer les inégalités de Newton pour les coefficients d'un polynôme à racines réelles simples, en passant par la décomposition en éléments simples de la dérivée logarithmique et l'analyse du signe de la combinaison $P''P - (P')^2$. Le contexte est purement algébrique, centré sur les propriétés des polynômes réels.",
+  "concepts": [
+    "dérivée logarithmique",
+    "décomposition en éléments simples",
+    "théorème de Rolle",
+    "racines réelles simples",
+    "inégalités de Newton",
+    "polynôme à coefficients réels"
+  ],
+  "methods": [
+    "décomposition en éléments simples",
+    "dérivation de la dérivée logarithmique",
+    "analyse du signe d'une expression rationnelle",
+    "application du théorème de Rolle aux dérivées successives"
+  ],
+  "objects": [
+    "polynôme de degré n",
+    "fraction rationnelle",
+    "coefficients du polynôme",
+    "dérivées successives"
+  ],
+  "content_hash": "eca05c45c500fcd5c6e800c0b4b8050ee20a742df1048be6e6b4d1470a69d0af",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:07:19.547Z"
+}

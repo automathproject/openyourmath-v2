@@ -1,0 +1,26 @@
+{
+  "uuid": "0wGm",
+  "source_path": "cours-sup/chap02/0wGm.tex",
+  "summary": "Calculer la distance d'un point à une droite dans le plan euclidien à partir de trois représentations différentes : directionnelle, normale et cartésienne. L'exercice illustre les formules de projection et de distance associées à chaque type de paramétrage de la droite.",
+  "concepts": [
+    "distance point-droite",
+    "produit scalaire",
+    "déterminant",
+    "norme euclidienne",
+    "projection orthogonale"
+  ],
+  "methods": [
+    "calcul du déterminant de deux vecteurs",
+    "calcul du produit scalaire",
+    "application de la formule de distance à partir de l'équation cartésienne"
+  ],
+  "objects": [
+    "point du plan",
+    "droite du plan",
+    "vecteur directeur",
+    "vecteur normal"
+  ],
+  "content_hash": "d22d6a8deb703f7d84ae2b4f53bf4f1497545e3ef0f13dd5aa3ad034c6075a13",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:08:50.163Z"
+}

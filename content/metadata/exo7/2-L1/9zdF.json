@@ -1,26 +1,28 @@
 {
   "uuid": "9zdF",
   "source_path": "exo7/2-L1/9zdF.tex",
-  "summary": "L'exercice demande de prouver qu'une suite définie par une somme de termes cosinus sur factorielle est une suite de Cauchy, puis d'en déduire sa convergence.",
+  "summary": "Démontrer qu'une suite définie par une somme partielle de termes impliquant des cosinus et des factorielles est une suite de Cauchy. En déduire ensuite la convergence de cette suite dans l'espace des nombres réels.",
   "concepts": [
-    "suite de Cauchy",
-    "convergence de suite",
-    "somme finie",
-    "fonction cosinus",
-    "factorielles"
+    "critère de Cauchy",
+    "complétude des nombres réels",
+    "majoration de série",
+    "convergence absolue",
+    "inégalité triangulaire"
   ],
   "methods": [
-    "étude de la différence de termes",
-    "critère de Cauchy",
-    "majoration de termes"
+    "majoration par une série géométrique",
+    "estimation de la norme de la différence de deux termes",
+    "choix du rang N en fonction de epsilon"
   ],
   "objects": [
     "suite numérique",
-    "somme de termes trigonométriques"
+    "somme finie",
+    "factorielle",
+    "fonction cosinus"
   ],
-  "content_hash": "cfe5dae482f74a6f0c2825ef877fa6aa88f940925b1910e66b8f390e58872a17",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:06:10.747Z",
+  "content_hash": "62140cae4f2f78cd20e860f0563187c6e74d837f2f8da53ed6d17b64cec989a5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:54:54.706Z",
   "previous_content_hash": "1b540efc9daa78ebfd30ca33c3f05ea63e213646f9dd5073395fed2b41989ae5",
   "revalidated_at": "2026-09-01T13:56:28.355Z"
 }

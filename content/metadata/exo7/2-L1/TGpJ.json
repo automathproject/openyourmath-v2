@@ -1,28 +1,27 @@
 {
   "uuid": "TGpJ",
   "source_path": "exo7/2-L1/TGpJ.tex",
-  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence non linéaire pour différentes valeurs initiales.",
+  "summary": "Étude de la convergence et du comportement asymptotique d'une suite définie par une relation de récurrence non linéaire, selon la valeur de l'initialisation. L'exercice demande d'analyser la dynamique de la suite en fonction de sa position par rapport aux points fixes de la fonction de récurrence.",
   "concepts": [
-    "suite récurrente",
-    "convergence",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité",
-    "fonction contractante",
-    "analyse qualitative"
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "stabilité d'un intervalle",
+    "étude de signe d'un polynôme"
   ],
   "methods": [
-    "étude de la stabilité",
-    "recherche de points fixes",
-    "analyse des itérations",
-    "comparaison de suites"
+    "analyse des points fixes",
+    "étude de la monotonie par comparaison avec la fonction de récurrence",
+    "localisation des racines d'un polynôme",
+    "argument de convergence par monotonie et bornitude"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence",
-    "valeur initiale",
+    "polynôme de degré trois",
     "fonction de récurrence"
   ],
-  "content_hash": "65e3d9a2d3d23ff61d2763db9e53e10b689f64578651e7e5c2620a24f35fab56",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:18:52.171Z"
+  "content_hash": "8cf9869c796047eb24600db9bf60277c5dd895de6319f67ab1541812007445fc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:11:26.349Z"
 }

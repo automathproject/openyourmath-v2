@@ -1,0 +1,25 @@
+{
+  "uuid": "Wz5k",
+  "source_path": "cours-sup/chap28/Wz5k.tex",
+  "summary": "Déterminer l'expression analytique d'une projection affine sur un plan dans l'espace euclidien, parallèlement à une direction donnée. L'exercice consiste à trouver les coordonnées de l'image d'un point arbitraire en utilisant les contraintes d'appartenance au plan et de colinéarité avec le vecteur directeur.",
+  "concepts": [
+    "projection affine",
+    "plan affine",
+    "droite vectorielle",
+    "colinéarité",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "paramétrage par un scalaire",
+    "résolution de système d'équations",
+    "substitution"
+  ],
+  "objects": [
+    "point de l'espace",
+    "vecteur directeur",
+    "coordonnées cartésiennes"
+  ],
+  "content_hash": "af0680ffa90b3a2588c9618d53544a776c7ba4f90872ca0960491b001c9ff742",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:51:41.867Z"
+}

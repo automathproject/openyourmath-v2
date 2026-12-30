@@ -1,27 +1,28 @@
 {
   "uuid": "ZUyQ",
   "source_path": "exo7/2-L1/ZUyQ.tex",
-  "summary": "On étudie la convergence d'une suite bornée $(x_n)$ vérifiant une condition limite impliquant $x_n$ et $x_{2n}$. L'objectif est de démontrer que la suite converge vers $\\frac{2}{3}$.",
+  "summary": "Démontrer la convergence d'une suite bornée vers une valeur spécifique, sachant que la suite satisfait une relation de récurrence impliquant le terme d'indice double. L'exercice consiste à prouver que si la combinaison linéaire $x_n + \\frac{x_{2n}}{2}$ converge vers 1, alors la suite $(x_n)$ converge vers $\\frac{2}{3}$.",
   "concepts": [
-    "suite bornée",
     "convergence de suite",
-    "limite de suite",
-    "relation de récurrence implicite",
-    "théorème de la limite gendarme"
+    "suite bornée",
+    "relation de récurrence",
+    "critère d'epsilon",
+    "majoration par récurrence"
   ],
   "methods": [
-    "passage à la limite",
-    "utilisation de la bornitude",
-    "manipulation algébrique de la condition limite"
+    "changement de variable",
+    "inégalité triangulaire",
+    "récurrence sur les indices",
+    "passage à la limite"
   ],
   "objects": [
-    "suite $(x_n)$",
-    "suite $(x_{2n})$",
-    "limite $\\frac{2}{3}$"
+    "suite numérique",
+    "relation de récurrence",
+    "borne supérieure"
   ],
-  "content_hash": "c517794c290a1ebe32ecb1a4bbed194416fd9591702a290fc6b366f17b00f28f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:23:15.982Z",
+  "content_hash": "efe5798bfea6a30a09bc382dab96d0dd89e76e02f30e83ebce5f27e7879264bb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:16:50.065Z",
   "previous_content_hash": "3c6ee257bbfd7a6c103c1f355ca432589539439519350d46558bb9572fd83b31",
   "revalidated_at": "2026-09-01T13:56:30.364Z"
 }

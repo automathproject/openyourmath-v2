@@ -1,0 +1,24 @@
+{
+  "uuid": "UVhn",
+  "source_path": "cours-sup/chap21/UVhn.tex",
+  "summary": "Calculer l'expression développée d'un produit fini de polynômes de la forme (1+X^{2^k}) pour k allant de 0 à n. L'exercice met en évidence la structure télescopique du produit lorsqu'il est multiplié par (1-X).",
+  "concepts": [
+    "polynôme",
+    "produit télescopique",
+    "somme géométrique",
+    "développement de produit"
+  ],
+  "methods": [
+    "multiplication par un facteur conjugué",
+    "identification de somme géométrique",
+    "simplification par annulation des termes intermédiaires"
+  ],
+  "objects": [
+    "produit de polynômes",
+    "somme de puissances de X",
+    "polynôme unitaire"
+  ],
+  "content_hash": "73545c254e9e52e427cccb4778a704be3554bc69e88201160491c5cbdfab84d9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:08:34.741Z"
+}

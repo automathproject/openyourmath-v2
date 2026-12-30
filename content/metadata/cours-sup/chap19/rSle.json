@@ -1,0 +1,30 @@
+{
+  "uuid": "rSle",
+  "source_path": "cours-sup/chap19/rSle.tex",
+  "summary": "Étude de la structure algébrique de l'anneau des entiers quadratiques de Q(√7), incluant la caractérisation de ses unités via la norme et la génération du groupe des unités par une unité principale. L'exercice exploite cette structure pour résoudre l'équation de Pell-Fermat et établir des bornes d'erreur pour l'approximation rationnelle de la racine carrée de 7.",
+  "concepts": [
+    "anneau des entiers quadratiques",
+    "norme d'un élément quadratique",
+    "groupe des unités",
+    "équation de Pell-Fermat",
+    "classification des sous-groupes de R+",
+    "approximation rationnelle de nombres algébriques",
+    "convergence de suites numériques"
+  ],
+  "methods": [
+    "utilisation du logarithme pour la classification des sous-groupes",
+    "calcul de la norme et vérification de sa multiplicité",
+    "résolution de l'équation de Pell par génération de puissances",
+    "établissement de relations de récurrence",
+    "majoration d'erreur d'approximation"
+  ],
+  "objects": [
+    "anneau Z[√7]",
+    "groupe des unités de l'anneau",
+    "suites de coefficients de puissances d'une unité",
+    "solutions entières de l'équation x² - 7y² = 1"
+  ],
+  "content_hash": "451229bc0e1606c62a5f8200a8cc29ac8cc769e26503ba169704c7cb49652188",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:46:12.732Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "rCnw",
+  "source_path": "cours-sup/chap08/rCnw.tex",
+  "summary": "Démontrer que la suite définie par une relation de récurrence d'ordre deux, impliquant un quotient de termes précédents, est égale à une suite géométrique. L'exercice s'inscrit dans le cadre de la logique et du raisonnement par récurrence en algèbre de niveau L1.",
+  "concepts": [
+    "principe de récurrence",
+    "récurrence double",
+    "suite récurrente",
+    "suite géométrique",
+    "propriété inductive"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "calcul du quotient consécutif",
+    "substitution dans la relation de récurrence"
+  ],
+  "objects": [
+    "suite numérique",
+    "relation de récurrence d'ordre deux",
+    "expression exponentielle"
+  ],
+  "content_hash": "64ca99b2a819d443ad9ecdf9c024c3bb2157ff746a27935a3cf3311e98650eee",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:24:48.334Z"
+}

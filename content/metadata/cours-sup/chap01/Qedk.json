@@ -1,0 +1,25 @@
+{
+  "uuid": "Qedk",
+  "source_path": "cours-sup/chap01/Qedk.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'une racine imaginaire pure pour un polynôme complexe du troisième degré, d'en déduire une factorisation en un facteur linéaire et un polynôme du second degré, puis de résoudre complètement l'équation associée sur les nombres complexes.",
+  "concepts": [
+    "polynôme à coefficients complexes",
+    "racine d'un polynôme",
+    "factorisation de polynôme",
+    "équation du second degré à coefficients complexes",
+    "théorème fondamental de l'algèbre"
+  ],
+  "methods": [
+    "identification des coefficients",
+    "division euclidienne de polynômes",
+    "résolution d'équation du second degré"
+  ],
+  "objects": [
+    "polynôme du troisième degré",
+    "polynôme du second degré",
+    "nombres complexes"
+  ],
+  "content_hash": "9fc6eaa473d7665bd26b18143fc33372acee66baa7c68aae487f72e6b662af89",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:48:30.447Z"
+}

@@ -1,25 +1,24 @@
 {
   "uuid": "TgsV",
   "source_path": "amscc/TgsV.tex",
-  "summary": "L'exercice demande de calculer la probabilité conditionnelle qu'une carte défectueuse provienne de l'atelier A, puis de déterminer si les événements 'provenir de l'atelier A' et 'être défectueuse' sont indépendants.",
+  "summary": "Calcul de la probabilité conditionnelle qu'une carte provienne d'un atelier spécifique sachant qu'elle est défectueuse, dans un contexte de production industrielle. L'exercice demande également de vérifier l'indépendance entre l'origine de la carte et son état de défectuosité.",
   "concepts": [
     "probabilité conditionnelle",
-    "indépendance de deux événements",
-    "probabilité totale",
-    "loi de probabilité discrète",
-    "théorème de Bayes"
+    "formule des probabilités totales",
+    "formule de Bayes",
+    "indépendance d'événements"
   ],
   "methods": [
-    "calcul de probabilité conditionnelle",
     "application de la formule des probabilités totales",
-    "test d'indépendance"
+    "application de la formule de Bayes",
+    "comparaison de probabilités conditionnelles et marginales"
   ],
   "objects": [
-    "événements aléatoires",
-    "probabilités marginales",
-    "probabilités conditionnelles"
+    "événements",
+    "probabilités conditionnelles",
+    "partition d'un espace probabilisé"
   ],
-  "content_hash": "30e58c6289fd30b471976788d511a1f3be311e23fd14ecbee334e5eb68f477c1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:27:54.913Z"
+  "content_hash": "d1f818eb08462e9b66ab355cd7603a18607f1459406d53d891e82984b9c5b40a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:24:56.499Z"
 }

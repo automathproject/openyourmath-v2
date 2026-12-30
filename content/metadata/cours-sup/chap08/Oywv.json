@@ -1,0 +1,28 @@
+{
+  "uuid": "Oywv",
+  "source_path": "cours-sup/chap08/Oywv.tex",
+  "summary": "L'exercice demande de démontrer une identité arithmétique impliquant une somme de factorielles pondérées, puis d'établir l'existence et l'unicité de la décomposition d'un entier naturel en base factorielle. Le contexte est purement algébrique et combinatoire, sans application concrète externe.",
+  "concepts": [
+    "récurrence forte",
+    "division euclidienne",
+    "numération en base factorielle",
+    "unicité de la représentation",
+    "existence de la représentation",
+    "propriété de croissance des factorielles"
+  ],
+  "methods": [
+    "somme télescopique",
+    "preuve par l'absurde",
+    "récurrence sur l'entier",
+    "estimation de bornes"
+  ],
+  "objects": [
+    "somme de factorielles",
+    "entier naturel",
+    "suite de coefficients",
+    "reste de division euclidienne"
+  ],
+  "content_hash": "784e26494078ef8351ce9c63100ff5d8b38b8b1b4ac8f432e56a714437c7f677",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:23:13.797Z"
+}

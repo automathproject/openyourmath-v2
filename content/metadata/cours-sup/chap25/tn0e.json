@@ -1,0 +1,28 @@
+{
+  "uuid": "tn0e",
+  "source_path": "cours-sup/chap25/tn0e.tex",
+  "summary": "L'exercice porte sur l'algèbre linéaire dans l'espace vectoriel des polynômes de degré au plus 2. Il s'agit de vérifier qu'une famille de polynômes constitue une base, de calculer les matrices de passage entre cette base et la base canonique, puis de déterminer la matrice d'un endomorphisme (multiplication par X après dérivation) dans la nouvelle base.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "liberté d'une famille de vecteurs",
+    "matrice de passage",
+    "endomorphisme",
+    "matrice d'un endomorphisme",
+    "changement de base"
+  ],
+  "methods": [
+    "calcul du déterminant d'une matrice",
+    "inversion de matrice",
+    "multiplication matricielle",
+    "formule de changement de base pour une matrice d'endomorphisme"
+  ],
+  "objects": [
+    "espace vectoriel des polynômes de degré 2",
+    "matrice carrée 3x3",
+    "endomorphisme linéaire",
+    "vecteur colonne"
+  ],
+  "content_hash": "a1a97e00af1ab890a33d0e9fe887465fdfcd51b80a389e3f8e20ea971e8d9448",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:42:38.324Z"
+}

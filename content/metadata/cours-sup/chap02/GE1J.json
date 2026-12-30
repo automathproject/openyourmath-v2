@@ -1,0 +1,25 @@
+{
+  "uuid": "GE1J",
+  "source_path": "cours-sup/chap02/GE1J.tex",
+  "summary": "Déterminer les coordonnées des points d'intersection de deux cercles paramétrés par un scalaire positif, dont les centres et rayons dépendent de ce paramètre. Établir ensuite l'équation du lieu géométrique décrit par ces points d'intersection lorsque le paramètre varie sur l'ensemble des réels strictement positifs.",
+  "concepts": [
+    "équation cartésienne du cercle",
+    "intersection de cercles",
+    "lieu géométrique",
+    "paramétrage d'une courbe",
+    "géométrie affine euclidienne"
+  ],
+  "methods": [
+    "résolution de système d'équations",
+    "élimination de paramètre",
+    "calcul de racines d'équation quadratique"
+  ],
+  "objects": [
+    "cercle paramétré",
+    "point d'intersection",
+    "demi-droite"
+  ],
+  "content_hash": "2a4623eb786838fd9b1f75190d7fe0007708d07192d349b17034f75591b6cddc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:56:20.082Z"
+}

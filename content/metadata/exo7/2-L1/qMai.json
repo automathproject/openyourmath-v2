@@ -1,26 +1,28 @@
 {
   "uuid": "qMai",
   "source_path": "exo7/2-L1/qMai.tex",
-  "summary": "Résoudre une équation impliquant des racines quartes de fonctions linéaires en x, avec x réel positif.",
+  "summary": "Résolution d'une équation algébrique impliquant des racines quatrièmes d'expressions linéaires opposées. L'exercice consiste à déterminer la valeur réelle positive de l'inconnue satisfaisant cette relation.",
   "concepts": [
-    "équation",
+    "équation algébrique",
     "racine n-ième",
-    "fonction polynomiale",
-    "résolution d'équation"
+    "identités remarquables",
+    "inégalité arithmético-géométrique",
+    "polynôme du second degré"
   ],
   "methods": [
-    "élévation au carré",
-    "substitution",
-    "résolution algébrique"
+    "changement de variable",
+    "utilisation des relations entre racines et coefficients",
+    "résolution d'une équation quadratique",
+    "bornage de la solution par inégalité"
   ],
   "objects": [
-    "équation non linéaire",
-    "racine quart",
-    "variable réelle"
+    "équation à une inconnue",
+    "somme de racines",
+    "produit de variables auxiliaires"
   ],
-  "content_hash": "539740f07cf3170a8cc0a366fad79ae26204c39574a1cbb3f2de720e3d0a1fef",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:02:34.289Z",
+  "content_hash": "eec0b99360efc7350e3b6f4f98de41d5ce8ef68215fb414032576a5b5b8abf9b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:39:01.122Z",
   "previous_content_hash": "7535fe66592374c2928ab5915a16686efebb65f583a8249295ec9a83db5b922c",
   "revalidated_at": "2026-09-01T13:56:32.384Z"
 }

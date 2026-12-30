@@ -1,0 +1,29 @@
+{
+  "uuid": "yfbT",
+  "source_path": "cours-sup/chap01/yfbT.tex",
+  "summary": "Déterminer les lieux géométriques dans le plan complexe définis par des conditions sur le quotient (z+1)/(z-1) : appartenance aux réels, appartenance aux imaginaires purs, ou module égal à 1. L'exercice relie ces conditions algébriques à des propriétés géométriques élémentaires comme l'alignement, la perpendicularité et l'équidistance.",
+  "concepts": [
+    "argument d'un nombre complexe",
+    "module d'un nombre complexe",
+    "lieu géométrique",
+    "médiatrice d'un segment",
+    "cercle de diamètre donné",
+    "théorème de la médiane"
+  ],
+  "methods": [
+    "interprétation géométrique de l'argument",
+    "interprétation géométrique du module",
+    "analyse de l'alignement de points",
+    "analyse de la perpendicularité de vecteurs"
+  ],
+  "objects": [
+    "quotient de nombres complexes",
+    "segment",
+    "cercle unité",
+    "droite réelle",
+    "droite imaginaire"
+  ],
+  "content_hash": "1ccaf42a4388a835da1b449feab561acfa7f0eea8def127b0052bd944d946124",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:54:49.260Z"
+}

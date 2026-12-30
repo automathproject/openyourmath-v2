@@ -1,0 +1,26 @@
+{
+  "uuid": "vkwL",
+  "source_path": "cours-sup/chap18/vkwL.tex",
+  "summary": "Calcul d'une intégrale double sur un disque décentré défini par une inégalité quadratique. L'exercice met en jeu la simplification du domaine d'intégration et de l'intégrande via un changement de variables, suivi de l'évaluation en coordonnées polaires.",
+  "concepts": [
+    "intégrale double",
+    "changement de variables",
+    "coordonnées polaires",
+    "symétrie de l'intégrale",
+    "jacobien"
+  ],
+  "methods": [
+    "translation du repère",
+    "réduction par symétrie",
+    "passage en coordonnées polaires",
+    "intégration immédiate"
+  ],
+  "objects": [
+    "disque décentré",
+    "fonction exponentielle",
+    "intégrale sur un domaine borné"
+  ],
+  "content_hash": "a4ff5eeeb0da6c68305918287b1b866cc306bf9fa857f8ec4cbd0ecd458a70ba",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:21:10.941Z"
+}

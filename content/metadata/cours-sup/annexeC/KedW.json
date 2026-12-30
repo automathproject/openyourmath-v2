@@ -1,0 +1,23 @@
+{
+  "uuid": "KedW",
+  "source_path": "cours-sup/annexeC/KedW.tex",
+  "summary": "Démontrer que la borne supérieure de la réunion de deux parties non vides et majorées de l'ensemble des réels est égale au maximum des bornes supérieures de ces deux ensembles. L'exercice porte sur les propriétés fondamentales de l'ordre dans R.",
+  "concepts": [
+    "borne supérieure",
+    "majorant",
+    "maximum",
+    "réunion d'ensembles",
+    "propriété de l'ordre dans R"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "vérification de la définition de la borne supérieure"
+  ],
+  "objects": [
+    "parties de R",
+    "réunion d'ensembles"
+  ],
+  "content_hash": "9766f79970444b66239c99ebd27fcfde3afecc9e3287cbc5961d51f82a2be35b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:32:15.020Z"
+}

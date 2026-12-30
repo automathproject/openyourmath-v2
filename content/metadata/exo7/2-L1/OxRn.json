@@ -1,28 +1,27 @@
 {
   "uuid": "OxRn",
   "source_path": "exo7/2-L1/OxRn.tex",
-  "summary": "Montrer une inégalité entre un produit de termes (1-x_i) et une somme de termes x_i pour des x_i appartenant à l'intervalle [0,1].",
+  "summary": "Démontrer une inégalité reliant le produit des complémentaires de variables réelles à leur somme, pour un nombre fini de termes. L'exercice se situe dans le cadre de l'analyse réelle et des propriétés de l'ensemble des nombres réels.",
   "concepts": [
     "inégalité",
-    "produit de nombres réels",
-    "somme de nombres réels",
-    "intervalle borné",
-    "induction mathématique",
-    "fonction polynomiale"
+    "récurrence",
+    "produit fini",
+    "somme finie",
+    "propriétés de l'ordre dans R"
   ],
   "methods": [
-    "induction mathématique",
-    "développement par récurrence",
-    "comparaison terme à terme"
+    "raisonnement par récurrence",
+    "développement du produit",
+    "majoration par élimination de terme positif"
   ],
   "objects": [
-    "produit de termes (1-x_i)",
-    "somme de termes x_i",
-    "suite de nombres réels"
+    "n-uplet de réels",
+    "produit de facteurs",
+    "somme de termes"
   ],
-  "content_hash": "dbae362804ad73a596ba764721788b91ad3c6ffea3eb86dbb26c51da5f577a3a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:51:19.677Z",
+  "content_hash": "6ee8610c27a1c67867335af249b18200429f6737dd0d20b75cc4cd7f3aba5f7f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:33:17.240Z",
   "previous_content_hash": "844d39fd80e5045b893cf66cbde107b6ce419d5041a6c0b42454eac574bc9572",
   "revalidated_at": "2026-09-01T13:56:29.493Z"
 }

@@ -1,26 +1,29 @@
 {
   "uuid": "iwLI",
   "source_path": "exo7/2-L1/iwLI.tex",
-  "summary": "Soient A et B deux parties non vides de ℝ telles que tout élément de A est inférieur ou égal à tout élément de B. Démontrer l'existence de la borne supérieure de A et de la borne inférieure de B, puis établir l'inégalité entre ces deux bornes.",
+  "summary": "Démontrer l'existence du supremum d'une partie majorée et de l'infimum d'une partie minorée de l'ensemble des réels, ainsi que l'inégalité entre ces deux bornes, sous l'hypothèse que tout élément de la première partie est inférieur ou égal à tout élément de la seconde.",
   "concepts": [
-    "borne supérieure",
-    "borne inférieure",
-    "ensemble majoré",
-    "ensemble minoré",
-    "propriétés de ℝ"
+    "supremum",
+    "infimum",
+    "majorant",
+    "minorant",
+    "propriété de la borne supérieure",
+    "ordre total sur les réels"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation des axiomes de ℝ",
-    "définition de borne supérieure et inférieure"
+    "démonstration par l'absurde",
+    "utilisation de la définition du supremum",
+    "utilisation de la définition de l'infimum",
+    "raisonnement par quantification universelle"
   ],
   "objects": [
-    "parties de ℝ",
-    "bornes supérieures et inférieures"
+    "partie non vide de l'ensemble des réels",
+    "borne supérieure",
+    "borne inférieure"
   ],
-  "content_hash": "e17b29c2a17a6ebf5e64d8792ba3eab92213a3fd7ae57f7ac144fb7bd53fd1df",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:01:01.645Z",
+  "content_hash": "49afaaf3afd19b47ff5e428cb358696d903b7bdac9ea3371cec5aee76f001121",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:38:04.478Z",
   "previous_content_hash": "0ff3111d110fd596881d4c79dba7a18324401cca25a73754bf5b3ad344d3f5d5",
   "revalidated_at": "2026-09-01T13:56:31.573Z"
 }

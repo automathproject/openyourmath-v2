@@ -1,25 +1,26 @@
 {
   "uuid": "bXEA",
   "source_path": "exo7/2-L1/bXEA.tex",
-  "summary": "On étudie la convergence d'une série à termes positifs en utilisant une comparaison avec une autre série convergente et une inégalité de comparaison entre termes.",
+  "summary": "Démontrer la convergence d'une série à termes positifs en utilisant une condition de comparaison entre les termes de rangs n et n+2 avec une autre série convergente. L'exercice consiste à établir une majoration terme à terme pour appliquer le critère de comparaison.",
   "concepts": [
-    "série numérique",
-    "série à termes positifs",
-    "convergence de série",
-    "comparaison de séries",
-    "inégalité de termes"
+    "convergence des séries à termes positifs",
+    "critère de comparaison",
+    "monotonie des suites",
+    "majoration de suite"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "utilisation d'une inégalité de majoration"
+    "construction d'une suite auxiliaire",
+    "analyse de la monotonie des sous-suites",
+    "majoration terme à terme"
   ],
   "objects": [
-    "série à termes positifs",
-    "inégalité de comparaison"
+    "série numérique à termes positifs",
+    "suite de quotients",
+    "suite décroissante"
   ],
-  "content_hash": "db6907f01eb241f1badd9b5cd15ec76c5ae7497ad44ec94a59a1d46654b35e7f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:23:59.456Z",
+  "content_hash": "e302101a4c91eda1f8c1e2b10aff74ac1d56c450997a97210987783672666b85",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:47:23.434Z",
   "previous_content_hash": "efc8a1e49a59f4aff732adc230203c7048f199290fce3602ba25be41a8443730",
   "revalidated_at": "2026-09-01T13:56:30.545Z"
 }

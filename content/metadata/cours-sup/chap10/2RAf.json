@@ -1,0 +1,26 @@
+{
+  "uuid": "2RAf",
+  "source_path": "cours-sup/chap10/2RAf.tex",
+  "summary": "L'exercice demande de démontrer la convergence de la suite des différences successives d'une suite bornée vérifiant une condition de convexité discrète, et de déterminer sa limite. Le contexte est purement analytique, sans application concrète.",
+  "concepts": [
+    "convexité discrète",
+    "monotonie d'une suite",
+    "théorème de la limite monotone",
+    "raisonnement par l'absurde",
+    "bornitude d'une suite"
+  ],
+  "methods": [
+    "analyse de la monotonie par différence",
+    "majoration de la suite des différences",
+    "démonstration par l'absurde",
+    "minoration par une suite divergente"
+  ],
+  "objects": [
+    "suite numérique bornée",
+    "suite des différences successives",
+    "limite finie"
+  ],
+  "content_hash": "7e38556031783f15721a9cb1074948bab362b7ef24721cda68d9119d26518c3c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:51:42.953Z"
+}

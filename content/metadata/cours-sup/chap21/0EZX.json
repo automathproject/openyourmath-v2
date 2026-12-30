@@ -1,0 +1,25 @@
+{
+  "uuid": "0EZX",
+  "source_path": "cours-sup/chap21/0EZX.tex",
+  "summary": "Déterminer l'ensemble des polynômes réels de degré au plus 3 qui sont divisibles par (X-1) et qui laissent le même reste lors de la division euclidienne par les polynômes (X-2), (X-3) et (X-4). L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de la théorie des polynômes, en lien avec la division euclidienne et les propriétés de divisibilité.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "théorème du reste",
+    "divisibilité des polynômes",
+    "polynômes irréductibles",
+    "espace vectoriel des polynômes"
+  ],
+  "methods": [
+    "factorisation par produit de facteurs linéaires",
+    "utilisation de la condition de divisibilité",
+    "détermination des coefficients par identification"
+  ],
+  "objects": [
+    "polynôme de degré 3",
+    "reste de division euclidienne",
+    "polynôme irréductible de degré 1"
+  ],
+  "content_hash": "c72d162753ee8422b87e40fc828f2e4c1435c87ed0b51da0896206231bed6ce9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:55:17.744Z"
+}

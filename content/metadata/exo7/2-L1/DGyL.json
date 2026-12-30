@@ -1,30 +1,31 @@
 {
   "uuid": "DGyL",
   "source_path": "exo7/2-L1/DGyL.tex",
-  "summary": "L'exercice demande de démontrer une équivalence asymptotique pour une somme de termes logarithmiques et d'encadrer la constante d'intégration. Il s'agit d'une étude fine du comportement d'une série numérique.",
+  "summary": "Déterminer l'asymptotique de la somme numérique de la fonction logarithme divisée par l'indice, en identifiant une constante d'Euler généralisée et un terme correctif. L'exercice demande d'établir l'existence de cette constante, d'en borner la valeur et de préciser le développement asymptotique complet jusqu'à l'ordre logarithmique.",
   "concepts": [
-    "séries numériques",
-    "équivalence asymptotique",
-    "intégrale impropre",
-    "développement asymptotique",
+    "convergence de suite",
     "comparaison série-intégrale",
-    "estimation d'erreur"
+    "développement asymptotique",
+    "formule de Taylor avec reste",
+    "monotonie de suite",
+    "somme télescopique"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "intégration",
-    "estimation d'erreur",
-    "développement limité"
+    "construction d'une suite auxiliaire",
+    "estimation par intégrale",
+    "somme télescopique",
+    "intégration par parties",
+    "majoration de reste"
   ],
   "objects": [
-    "somme de termes logarithmiques",
-    "constante d'intégration",
+    "somme numérique",
     "fonction logarithme",
-    "intégrale de fonction logarithmique"
+    "intégrale définie",
+    "suite de réels"
   ],
-  "content_hash": "aacfd3b886787cfd615e77adc9d1888a276378ff922398cf901eb20bcee6998a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:05:46.610Z",
+  "content_hash": "f089e2c6c244adb0fad46c5ec64cc6c14ed09fac2da697caa332876e45eabaa9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:43:03.779Z",
   "previous_content_hash": "cfcceaea6704aa9b8a334862e5bb76cf6db8e1e4d5f0760d0dcda16502e200b4",
   "revalidated_at": "2026-09-01T13:56:28.595Z"
 }

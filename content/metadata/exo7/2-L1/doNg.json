@@ -1,26 +1,29 @@
 {
   "uuid": "doNg",
   "source_path": "exo7/2-L1/doNg.tex",
-  "summary": "Étude de la convergence de trois séries numériques à termes positifs : une série trigonométrique, une série exponentielle et une série algébrique.",
+  "summary": "Étude de la convergence de trois séries numériques à termes positifs, dont les termes généraux impliquent des fonctions trigonométriques, exponentielles et logarithmiques. L'exercice demande de déterminer si chaque série converge ou diverge en analysant le comportement asymptotique de ses termes.",
   "concepts": [
-    "série numérique",
-    "termes positifs",
-    "convergence absolue",
-    "critère de comparaison",
-    "fonction trigonométrique",
-    "fonction exponentielle"
+    "convergence des séries numériques",
+    "équivalents asymptotiques",
+    "croissances comparées",
+    "développement limité",
+    "série harmonique",
+    "critère de divergence"
   ],
   "methods": [
-    "comparaison directe",
-    "équivalents asymptotiques",
-    "encadrement"
+    "développement asymptotique",
+    "comparaison avec une série de référence",
+    "analyse du comportement à l'infini",
+    "utilisation de la croissance exponentielle"
   ],
   "objects": [
-    "série trigonométrique",
-    "série exponentielle",
-    "série algébrique"
+    "série numérique",
+    "terme général",
+    "fonction trigonométrique",
+    "fonction exponentielle",
+    "logarithme népérien"
   ],
-  "content_hash": "f26ca980b6cdd22977b5369bf467f410da6b8f18de7cefaff74cdc71674d0f9c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:26:18.609Z"
+  "content_hash": "db7bbc8d06a397d0b1f9ffe6503d01542758e29fcb3a786ebb48b80c2043841b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:48:24.458Z"
 }

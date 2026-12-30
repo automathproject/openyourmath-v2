@@ -1,0 +1,26 @@
+{
+  "uuid": "xsTG",
+  "source_path": "cours-sup/chap03/xsTG.tex",
+  "summary": "Déterminer l'existence et l'unicité d'une sphère tangente à deux droites données en des points précis, puis calculer son centre et son rayon. L'exercice se situe dans le cadre de la géométrie affine euclidienne de l'espace.",
+  "concepts": [
+    "tangence d'une sphère à une droite",
+    "produit scalaire",
+    "système d'équations linéaires",
+    "norme d'un vecteur",
+    "géométrie affine euclidienne"
+  ],
+  "methods": [
+    "calcul de vecteur directeur par produit vectoriel",
+    "résolution de système linéaire",
+    "équation de la sphère"
+  ],
+  "objects": [
+    "sphère",
+    "droite définie par deux équations cartésiennes",
+    "centre de sphère",
+    "rayon"
+  ],
+  "content_hash": "34735281044e5123d9afa4defe8c59b6ef6c27d1eb3d46f386e48ded37cddf85",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:02:25.784Z"
+}

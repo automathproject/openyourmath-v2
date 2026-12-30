@@ -1,0 +1,28 @@
+{
+  "uuid": "R8sO",
+  "source_path": "cours-sup/chap03/R8sO.tex",
+  "summary": "L'exercice porte sur l'analyse géométrique de deux plans de l'espace euclidien : vérification de leur non-parallélisme, détermination de la paramétrisation de leur intersection (une droite) et calcul de l'équation cartésienne d'un plan perpendiculaire à ces deux plans et passant par un point donné.",
+  "concepts": [
+    "vecteur normal",
+    "colinéarité de vecteurs",
+    "produit vectoriel",
+    "intersection de plans",
+    "représentation paramétrique d'une droite",
+    "équation cartésienne d'un plan"
+  ],
+  "methods": [
+    "calcul du produit vectoriel",
+    "résolution de système linéaire",
+    "détermination d'un point par résolution de système",
+    "construction d'équation de plan à partir d'un vecteur normal et d'un point"
+  ],
+  "objects": [
+    "plans de l'espace",
+    "vecteurs normaux",
+    "droite d'intersection",
+    "point de l'espace"
+  ],
+  "content_hash": "4f614406d4bd64b54987e60a8fc2cbf11e4b46b2fbdfadbbe54399e46860e41d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:05:04.734Z"
+}

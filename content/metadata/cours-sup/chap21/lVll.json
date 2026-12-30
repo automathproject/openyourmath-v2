@@ -1,0 +1,30 @@
+{
+  "uuid": "lVll",
+  "source_path": "cours-sup/chap21/lVll.tex",
+  "summary": "L'exercice demande de démontrer le théorème de Gauss sur les racines rationnelles des polynômes à coefficients entiers et d'appliquer ce résultat pour factoriser des polynômes spécifiques dans les anneaux des nombres complexes, réels et rationnels. Il inclut également la vérification de l'irréductibilité d'un polynôme dans Q[X] et l'établissement de propriétés de divisibilité liées aux valeurs du polynôme en 1 et -1.",
+  "concepts": [
+    "théorème de Gauss",
+    "racine rationnelle",
+    "irréductibilité d'un polynôme",
+    "factorisation en facteurs irréductibles",
+    "divisibilité dans les entiers",
+    "polynôme unitaire"
+  ],
+  "methods": [
+    "preuve par divisibilité",
+    "identification des coefficients",
+    "recherche de racines rationnelles",
+    "division euclidienne de polynômes",
+    "récurrence ou somme géométrique pour la divisibilité"
+  ],
+  "objects": [
+    "polynôme à coefficients entiers",
+    "fraction rationnelle irréductible",
+    "polynôme de degré 3",
+    "polynôme de degré 5",
+    "polynôme de degré 4"
+  ],
+  "content_hash": "271bdf3941e4096c91b538d87c149776591db586845a2782954640e37a7324f2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:15:31.091Z"
+}

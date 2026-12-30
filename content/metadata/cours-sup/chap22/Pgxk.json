@@ -1,0 +1,29 @@
+{
+  "uuid": "Pgxk",
+  "source_path": "cours-sup/chap22/Pgxk.tex",
+  "summary": "L'exercice demande la décomposition en éléments simples d'une fraction rationnelle génératrice, l'extraction de son développement limité en zéro et l'interprétation combinatoire des coefficients pour résoudre un problème de dénombrement de partitions entières.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "développement limité",
+    "relation de Bézout",
+    "série génératrice",
+    "dénombrement",
+    "racines de l'unité"
+  ],
+  "methods": [
+    "développement limité au voisinage d'un pôle",
+    "calcul de polynôme caractéristique",
+    "identification des coefficients",
+    "produit de séries formelles"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "série entière",
+    "coefficient de développement limité"
+  ],
+  "content_hash": "800a688e688efbb20ebfba7fc745f2f9f7876273c7d5e31984b8f045cacfd23d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:05:31.343Z"
+}

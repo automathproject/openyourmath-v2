@@ -1,0 +1,27 @@
+{
+  "uuid": "it6E",
+  "source_path": "cours-sup/chap25/it6E.tex",
+  "summary": "L'exercice demande de démontrer l'inversibilité de six matrices carrées de dimensions variées (2x2, 3x3 et 4x4) et de calculer explicitement leur inverse. Le contexte est purement algébrique, incluant des matrices à coefficients réels et complexes.",
+  "concepts": [
+    "matrice inversible",
+    "déterminant",
+    "matrice identité",
+    "algèbre linéaire",
+    "matrice carrée"
+  ],
+  "methods": [
+    "méthode de Gauss",
+    "élimination de Gauss",
+    "calcul du déterminant",
+    "réduction de matrice"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "matrice 3x3",
+    "matrice 4x4",
+    "matrice à coefficients complexes"
+  ],
+  "content_hash": "0e6f47a0a36bdee839b20aabbdb47813c0214006837463a30ff43e0b360f63f5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:38:45.503Z"
+}

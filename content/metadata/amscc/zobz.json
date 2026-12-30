@@ -1,33 +1,30 @@
 {
   "uuid": "zobz",
   "source_path": "amscc/zobz.tex",
-  "summary": "L'exercice demande de proposer des estimateurs pour un paramètre θ à partir d'un échantillon issu d'une loi exponentielle tronquée, puis de déterminer la loi de l'estimateur du maximum de vraisemblance et d'en déduire un intervalle de confiance. Il aborde ensuite la construction et l'analyse de tests d'hypothèses concernant θ, notamment un test de niveau α.",
+  "summary": "L'exercice porte sur l'estimation du paramètre de localisation d'une loi exponentielle décalée par la méthode des moments et le maximum de vraisemblance. Il demande ensuite de déterminer la loi asymptotique de l'estimateur pour construire un intervalle de confiance, puis de définir et analyser des tests d'hypothèse unilatéraux (taille, puissance, convergence).",
   "concepts": [
-    "maximum de vraisemblance",
-    "intervalle de confiance",
-    "test d'hypothèses",
-    "puissance d'un test",
-    "taille d'un test",
+    "estimation par maximum de vraisemblance",
+    "estimation par la méthode des moments",
     "loi exponentielle",
-    "estimation paramétrique",
-    "fonction de vraisemblance"
+    "intervalle de confiance",
+    "test d'hypothèse",
+    "fonction puissance",
+    "taille d'un test"
   ],
   "methods": [
-    "estimation par maximum de vraisemblance",
-    "construction d'intervalle de confiance",
-    "construction de test statistique",
-    "calcul de la puissance d'un test",
-    "analyse de la taille d'un test"
+    "calcul de la fonction de vraisemblance",
+    "dérivation de la loi de l'estimateur",
+    "construction d'un intervalle de confiance par quantile",
+    "détermination de la région critique",
+    "calcul de la fonction puissance"
   ],
   "objects": [
     "échantillon aléatoire",
-    "paramètre θ",
-    "estimateur θ̂_n",
-    "intervalle de confiance",
-    "test statistique",
-    "fonction puissance"
+    "estimateur du minimum",
+    "paramètre de localisation",
+    "hypothèse simple et composée"
   ],
-  "content_hash": "c65f7ebd44fa458d46146d06d781fa9da9bd010c0703679c12d41d67f4e3b6bd",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:01:13.767Z"
+  "content_hash": "bb9bfb46192e420435ff9f14104cb2ae702fa2c242ae1f0c3e62d63b8572aa09",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:50:37.960Z"
 }

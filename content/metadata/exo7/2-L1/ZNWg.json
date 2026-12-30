@@ -1,28 +1,29 @@
 {
   "uuid": "ZNWg",
   "source_path": "exo7/2-L1/ZNWg.tex",
-  "summary": "L'exercice demande de tracer les graphes de la fonction f(x) = x³ - 3x et de ses transformations |f|, f₊ et f₋, où f₊ est la partie positive de f et f₋ est la partie négative de f.",
+  "summary": "L'exercice demande de tracer les graphes d'une fonction polynomiale cubique ainsi que ceux de sa valeur absolue et de ses parties positive et négative. Il s'agit de visualiser la décomposition d'une fonction réelle en ses composantes positives et négatives.",
   "concepts": [
-    "fonction polynôme du troisième degré",
-    "valeur absolue d'une fonction",
     "partie positive d'une fonction",
     "partie négative d'une fonction",
-    "bornes d'une fonction",
-    "représentation graphique"
+    "valeur absolue",
+    "monotonie d'une fonction",
+    "parité d'une fonction",
+    "racines d'un polynôme"
   ],
   "methods": [
-    "tracé de courbe",
-    "analyse des variations",
-    "identification des racines"
+    "factorisation de polynôme",
+    "étude du signe d'une fonction",
+    "analyse de la dérivée",
+    "construction de graphique par morceaux"
   ],
   "objects": [
-    "fonction polynôme",
-    "fonction composée",
-    "graphes de fonctions"
+    "polynôme du troisième degré",
+    "fonction réelle",
+    "graphe de fonction"
   ],
-  "content_hash": "c58d7bb35ea06ef1370550ef6f57cb092d8f3859d517940c103c2a1b61d7ff86",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:57:32.706Z",
+  "content_hash": "a5aa6637a97fdd7041fc1bf822e17dbd6324eb0e9f20d8cae6fc0a02757db4e4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:35:46.234Z",
   "previous_content_hash": "02c7f41b711c59025ec5932e0c5bf6c46c84579d4e3d69db9e0cfcb5e3467779",
   "revalidated_at": "2026-09-01T13:56:30.354Z"
 }

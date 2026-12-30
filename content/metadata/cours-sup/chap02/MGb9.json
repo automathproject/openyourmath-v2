@@ -1,0 +1,28 @@
+{
+  "uuid": "MGb9",
+  "source_path": "cours-sup/chap02/MGb9.tex",
+  "summary": "Calcul de l'aire d'un triangle défini par trois points dans le plan euclidien, puis détermination des longueurs des hauteurs issues de chaque sommet. L'exercice met en relation la formule de l'aire via le déterminant, la distance d'un point à une droite et les équations cartésiennes de droites.",
+  "concepts": [
+    "aire d'un triangle",
+    "déterminant de deux vecteurs",
+    "distance d'un point à une droite",
+    "équation cartésienne d'une droite",
+    "hauteur d'un triangle",
+    "géométrie analytique du plan"
+  ],
+  "methods": [
+    "calcul du déterminant de deux vecteurs",
+    "résolution d'équation de droite à partir d'un vecteur directeur",
+    "application de la formule de distance point-droite",
+    "utilisation de la formule aire = base × hauteur / 2"
+  ],
+  "objects": [
+    "triangle",
+    "vecteurs du plan",
+    "droites",
+    "points du plan"
+  ],
+  "content_hash": "37f9ccdc124745b7fa40d252de55d2d3716990a348c476c8b4566b221a150d76",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:10:28.558Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "cm5m",
+  "source_path": "cours-sup/chap28/cm5m.tex",
+  "summary": "L'exercice demande d'étudier le groupe des isométries affines conservant un tétraèdre régulier, en démontrant qu'il est isomorphe au groupe symétrique S4. Il s'agit ensuite de caractériser la sous-partie des isométries directes en montrant son isomorphisme avec le groupe alterné A4.",
+  "concepts": [
+    "isométrie affine",
+    "groupe symétrique",
+    "groupe alterné",
+    "isomorphisme de groupes",
+    "repère affine",
+    "symétrie orthogonale",
+    "déterminant de l'application linéaire associée"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-groupe",
+    "détermination d'une application affine par ses images sur un repère",
+    "décomposition en transpositions",
+    "analyse du déterminant via la signature de la permutation"
+  ],
+  "objects": [
+    "tétraèdre régulier",
+    "groupe des isométries affines",
+    "permutation de quatre éléments",
+    "symétrie par rapport à un plan"
+  ],
+  "content_hash": "f2358803ef5f1ab0911b16a6ac1c98993faca162ba70d6fcbc4a24d4265e49e3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:58:47.244Z"
+}

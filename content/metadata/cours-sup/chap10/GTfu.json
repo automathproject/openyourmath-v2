@@ -1,0 +1,27 @@
+{
+  "uuid": "GTfu",
+  "source_path": "cours-sup/chap10/GTfu.tex",
+  "summary": "Démontrer la convergence vers zéro ou la divergence vers l'infini de six suites numériques usuelles (rationnelles, exponentielles, algébriques et logarithmiques) en utilisant exclusivement les définitions epsilon-N et M-N. L'exercice vise à maîtriser la construction explicite du rang N à partir d'une condition sur le terme général.",
+  "concepts": [
+    "définition de la convergence d'une suite",
+    "définition de la divergence vers l'infini",
+    "suite convergente",
+    "suite divergente",
+    "partie entière"
+  ],
+  "methods": [
+    "construction du rang N",
+    "résolution d'inéquations",
+    "majoration par le terme au rang N",
+    "utilisation de la partie entière"
+  ],
+  "objects": [
+    "suite numérique",
+    "suite géométrique",
+    "suite logarithmique",
+    "suite algébrique"
+  ],
+  "content_hash": "d1e5bdee31c650542d5c09e45deb0d80019be50c34a1ba8ba573e922f7e29d76",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:00:24.046Z"
+}

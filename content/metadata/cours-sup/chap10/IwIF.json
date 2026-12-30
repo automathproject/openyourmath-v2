@@ -1,0 +1,25 @@
+{
+  "uuid": "IwIF",
+  "source_path": "cours-sup/chap10/IwIF.tex",
+  "summary": "L'exercice demande de démontrer la convergence d'une suite définie par une somme alternée d'inverses de factorielles paires. Il s'agit de prouver que les sous-suites d'indices pairs et impairs sont adjacentes, ce qui implique la convergence de la suite initiale.",
+  "concepts": [
+    "suites adjacentes",
+    "convergence d'une suite",
+    "monotonie d'une suite",
+    "suites extraites",
+    "somme alternée"
+  ],
+  "methods": [
+    "analyse de la monotonie par différence de deux termes consécutifs",
+    "étude de la limite de la différence entre deux sous-suites",
+    "application du théorème des suites adjacentes"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "factielle"
+  ],
+  "content_hash": "329627763f864899edd6e48ff08c8510201e735c87a439b5821371ac0d749837",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:03:49.155Z"
+}

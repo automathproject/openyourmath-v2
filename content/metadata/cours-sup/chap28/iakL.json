@@ -1,0 +1,27 @@
+{
+  "uuid": "iakL",
+  "source_path": "cours-sup/chap28/iakL.tex",
+  "summary": "Démontrer l'existence et l'unicité d'une similitude directe du plan complexe transformant deux points distincts en deux autres points distincts. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "similitude directe",
+    "géométrie affine euclidienne",
+    "translation",
+    "rotation",
+    "homothétie",
+    "point fixe",
+    "unicité"
+  ],
+  "methods": [
+    "composition d'isométries",
+    "construction par décomposition en translation, rotation et homothétie",
+    "preuve par l'identité via les points fixes"
+  ],
+  "objects": [
+    "points du plan complexe",
+    "similitude directe",
+    "application affine"
+  ],
+  "content_hash": "eeee7fb05601666c2dffea98e98445e51ccbf8f0d9e2dd5d245c8da2f32af7ed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:59:44.907Z"
+}

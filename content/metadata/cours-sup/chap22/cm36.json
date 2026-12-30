@@ -1,0 +1,28 @@
+{
+  "uuid": "cm36",
+  "source_path": "cours-sup/chap22/cm36.tex",
+  "summary": "Décomposition en éléments simples de fractions rationnelles à coefficients réels, incluant des pôles complexes conjugués et des pôles multiples. L'exercice couvre le cas général des racines de l'unité, la reconnaissance d'un élément simple irréductible et le calcul des coefficients via des méthodes algébriques et analytiques.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fractions rationnelles",
+    "racines de l'unité",
+    "pôles complexes conjugués",
+    "polynôme irréductible",
+    "développement limité"
+  ],
+  "methods": [
+    "regroupement des pôles conjugués",
+    "développement limité au voisinage d'un pôle",
+    "identification des coefficients par évaluation en pôle",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme du second degré",
+    "pôle multiple",
+    "somme de fractions partielles"
+  ],
+  "content_hash": "74598b808d474d621cf1302e356fe18b64b671e78880991ca07162be3b257f2b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:12:06.170Z"
+}

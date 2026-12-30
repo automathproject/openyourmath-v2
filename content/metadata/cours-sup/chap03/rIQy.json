@@ -1,0 +1,28 @@
+{
+  "uuid": "rIQy",
+  "source_path": "cours-sup/chap03/rIQy.tex",
+  "summary": "Déterminer le centre et le rayon d'une sphère, vérifier l'existence de son intersection avec un plan, et identifier les points de la sphère les plus proches et les plus éloignés de ce plan. L'exercice s'appuie sur la géométrie analytique de l'espace pour résoudre un problème d'optimisation de distance.",
+  "concepts": [
+    "équation de la sphère",
+    "distance d'un point à un plan",
+    "droite perpendiculaire à un plan",
+    "vecteur normal",
+    "représentation paramétrique d'une droite",
+    "intersection sphère-plan"
+  ],
+  "methods": [
+    "complétion du carré",
+    "calcul de la distance point-plan",
+    "résolution de système d'équations",
+    "projection orthogonale"
+  ],
+  "objects": [
+    "sphère",
+    "plan",
+    "droite",
+    "vecteur directeur"
+  ],
+  "content_hash": "46f26a833e7832d4611ffeefad15b56c21537e00127582591ca726949315da20",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:07:25.633Z"
+}

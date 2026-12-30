@@ -1,0 +1,25 @@
+{
+  "uuid": "dNde",
+  "source_path": "cours-sup/chap22/dNde.tex",
+  "summary": "L'exercice demande d'exprimer les sommes des inverses des écarts entre un point donné et les racines d'un polynôme, ainsi que les sommes des carrés de ces inverses, en fonction des valeurs du polynôme et de ses dérivées au point considéré.",
+  "concepts": [
+    "dérivée logarithmique",
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "polynôme à coefficients complexes",
+    "racines distinctes"
+  ],
+  "methods": [
+    "calcul de la dérivée logarithmique",
+    "décomposition en éléments simples",
+    "différenciation de fraction rationnelle"
+  ],
+  "objects": [
+    "polynôme de degré n",
+    "somme de termes rationnels",
+    "dérivées successives d'un polynôme"
+  ],
+  "content_hash": "493285c608ca5c31fdaa1a1f96f37c732d6e632a11595332c20e2d4d9f74ec94",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:13:12.936Z"
+}

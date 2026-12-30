@@ -1,0 +1,26 @@
+{
+  "uuid": "gwre",
+  "source_path": "cours-sup/chap02/gwre.tex",
+  "summary": "Déterminer l'équation d'un cercle de centre donné qui coupe une droite en deux points séparés par une distance fixée. L'exercice consiste à calculer le rayon du cercle à partir de la géométrie de la corde et de la distance du centre à la droite.",
+  "concepts": [
+    "géométrie affine euclidienne du plan",
+    "distance d'un point à une droite",
+    "théorème de Pythagore",
+    "propriété de la corde d'un cercle",
+    "équation cartésienne d'un cercle"
+  ],
+  "methods": [
+    "calcul de la distance point-droite",
+    "application du théorème de Pythagore",
+    "détermination du rayon par la demi-corde"
+  ],
+  "objects": [
+    "cercle",
+    "droite",
+    "corde",
+    "rayon"
+  ],
+  "content_hash": "1d23edf295e862b298c8913ad494da9bd40d04ff02fca5df4d37a298689f96ad",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:59:32.701Z"
+}

@@ -1,26 +1,27 @@
 {
   "uuid": "YcGi",
   "source_path": "exo7/2-L1/YcGi.tex",
-  "summary": "L'exercice demande d'exprimer la dérivée d'ordre k d'une suite en fonction de ses termes consécutifs, puis de démontrer qu'une suite est polynomiale si et seulement si sa dérivée d'un certain ordre est identiquement nulle.",
+  "summary": "L'exercice demande d'exprimer les différences finies successives d'une suite numérique en fonction de ses termes initiaux, puis de caractériser les suites polynomiales par l'annulation de leurs différences d'ordre supérieur. Le contexte est l'analyse des suites récurrentes linéaires et leur lien avec les polynômes.",
   "concepts": [
-    "suite récurrente",
-    "dérivée discrète",
+    "différence finie",
     "suite polynomiale",
-    "combinaisons",
     "binôme de Newton",
-    "récurrence"
+    "récurrence",
+    "polynôme en n"
   ],
   "methods": [
-    "définition récursive",
-    "calcul de combinaison",
-    "raisonnement par équivalence"
+    "démonstration par récurrence",
+    "identité de Pascal",
+    "développement en somme de binômes",
+    "analyse du degré d'un polynôme"
   ],
   "objects": [
-    "suite de réels",
-    "dérivée discrète",
-    "suite polynomiale"
+    "suite numérique",
+    "différence finie d'ordre k",
+    "polynôme",
+    "coefficient binomial"
   ],
-  "content_hash": "81e86e2aeb2a79463552132d693c644f50b453d925aecbc891d21a6931ef4c2b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:22:31.540Z"
+  "content_hash": "78b000cc1dba0f2cb0f130893703cc33643168a8198b90b023624379fd712caf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:15:45.830Z"
 }

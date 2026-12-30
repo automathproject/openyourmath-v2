@@ -1,0 +1,26 @@
+{
+  "uuid": "Q7M6",
+  "source_path": "cours-sup/chap03/Q7M6.tex",
+  "summary": "Résolution d'un système d'équations vectorielles impliquant le produit vectoriel dans l'espace euclidien. L'exercice demande de déterminer l'ensemble des solutions en fonction des normes de deux vecteurs orthogonaux donnés.",
+  "concepts": [
+    "produit vectoriel",
+    "produit scalaire",
+    "orthogonalité",
+    "double produit vectoriel",
+    "système d'équations vectorielles"
+  ],
+  "methods": [
+    "application de la formule du double produit vectoriel",
+    "déduction de l'orthogonalité par produit vectoriel",
+    "paramétrage de la solution par le produit vectoriel des vecteurs donnés",
+    "identification du paramètre scalaire par comparaison"
+  ],
+  "objects": [
+    "vecteurs orthogonaux",
+    "système d'équations",
+    "norme d'un vecteur"
+  ],
+  "content_hash": "9103fc44054be00e0b38f8397444f61d3a970cc69576a8c5226b0e96f3f42d3b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:04:49.781Z"
+}

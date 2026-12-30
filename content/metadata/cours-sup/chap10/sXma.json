@@ -1,0 +1,28 @@
+{
+  "uuid": "sXma",
+  "source_path": "cours-sup/chap10/sXma.tex",
+  "summary": "L'exercice demande de démontrer un encadrement du logarithme naturel par des polynômes, puis d'appliquer cet encadrement pour déterminer la limite d'une suite définie comme un produit fini de termes de la forme 1+k/n². Le contexte est l'analyse de la convergence de suites numériques.",
+  "concepts": [
+    "monotonie d'une fonction",
+    "dérivabilité",
+    "théorème des gendarmes",
+    "convergence de suite",
+    "logarithme népérien",
+    "continuité de la fonction exponentielle"
+  ],
+  "methods": [
+    "étude de fonction par dérivation",
+    "linéarisation du logarithme d'un produit",
+    "encadrement par des sommes",
+    "calcul de sommes de puissances entières"
+  ],
+  "objects": [
+    "fonction logarithmique",
+    "suite définie par un produit",
+    "somme de termes polynomiaux",
+    "fonction exponentielle"
+  ],
+  "content_hash": "426f2f7e42fff5bdaa1c6542978674facce1f025782ca04e156f42e300f8f154",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:32:13.539Z"
+}

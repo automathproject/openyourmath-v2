@@ -1,23 +1,28 @@
 {
   "uuid": "Ki8e",
   "source_path": "exo7/2-L1/Ki8e.tex",
-  "summary": "Calculer la somme de trois fractions égales à 1/3 et la soustraction de trois fractions égales à 1/3 à partir de 1. Expliquer les résultats obtenus.",
+  "summary": "L'exercice demande d'analyser les erreurs d'arrondi et de représentation numérique lors du calcul de sommes et de différences impliquant des fractions non décimales sur une calculatrice. Il s'agit d'expliquer pourquoi le résultat affiché diffère de la valeur mathématique exacte en raison de la limitation du nombre de chiffres significatifs.",
   "concepts": [
-    "opérations sur les fractions",
-    "nombres rationnels",
-    "calcul numérique"
+    "représentation décimale",
+    "erreur d'arrondi",
+    "précision numérique",
+    "irrationalité des nombres rationnels non décimaux",
+    "calcul flottant"
   ],
   "methods": [
-    "addition de fractions",
-    "soustraction de fractions"
+    "analyse de l'erreur de troncature",
+    "décomposition en série géométrique finie",
+    "comparaison entre valeur exacte et valeur approchée"
   ],
   "objects": [
-    "fractions",
-    "nombres entiers"
+    "fraction",
+    "nombre décimal fini",
+    "somme de termes identiques",
+    "erreur relative"
   ],
-  "content_hash": "238c94acc6a46d7ca893bf6872d585c3dd84acb500d5017d331950578298cc58",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:50:41.304Z",
+  "content_hash": "b6c5962534c1b8eda7eb4fbc8cb3c9b7cc70bfe6118a09d5977409e75cfc1a67",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:32:29.754Z",
   "previous_content_hash": "1206252ea4ccf69d78bc1df6b4059ce8a49912f8c3eb6a4bf3fbd1e9ae9922cf",
   "revalidated_at": "2026-09-01T13:56:29.126Z"
 }

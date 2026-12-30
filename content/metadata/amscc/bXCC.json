@@ -1,32 +1,31 @@
 {
   "uuid": "bXCC",
   "source_path": "amscc/bXCC.tex",
-  "summary": "L'exercice demande de démontrer l'existence et l'unicité d'un zéro d'une fonction non linéaire sur un intervalle donné, puis d'étudier la convergence d'une suite itérative vers ce zéro en utilisant différentes fonctions itératives. Le contexte mathématique porte sur l'analyse des points fixes et des propriétés de convergence.",
+  "summary": "L'exercice porte sur la recherche des zéros d'une fonction non linéaire sur un intervalle fermé, en comparant deux méthodes itératives de point fixe : la méthode de Newton et une application contractante. Il s'agit de démontrer l'existence et l'unicité de la solution, d'analyser la convergence locale et globale des suites itératives, et de déterminer le nombre d'itérations nécessaire pour atteindre une précision donnée.",
   "concepts": [
-    "fonction strictement croissante",
     "théorème des valeurs intermédiaires",
+    "monotonie stricte",
     "point fixe",
-    "convergence de suite",
-    "fonction lipschitzienne",
-    "ordre de convergence"
+    "méthode de Newton",
+    "convergence quadratique",
+    "contraction",
+    "théorème du point fixe de Banach"
   ],
   "methods": [
-    "étude de la dérivée",
-    "calcul de point fixe",
-    "analyse de la contraction",
-    "itération de fonctions",
-    "estimation de la précision"
+    "étude de signe et de dérivée",
+    "analyse de la dérivée au point fixe",
+    "majoration de la dérivée pour la lipchitzianité",
+    "estimation de l'erreur par récurrence"
   ],
   "objects": [
-    "fonction réelle",
-    "suite numérique",
-    "intervalle de recherche",
-    "point fixe unique",
-    "fonction itérative"
+    "fonction non linéaire",
+    "suite itérative",
+    "application contractante",
+    "intervalle stable"
   ],
-  "content_hash": "7b0921a04cf81665465388a88409c30b274761ae513a3ee058344d84c1da36f2",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-08-25T12:26:49.146Z",
+  "content_hash": "4d453ecf294b58c3f4cccf785cdb2661e081f257d9284e05af9a967c2e24da81",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:44:52.374Z",
   "previous_content_hash": "f6f9f5ee9753dcc503202f8d1a92e9f4b86f060cdd9f6a8484306ffd4d93eee2",
   "revalidated_at": "2026-11-24T20:54:44.858Z"
 }

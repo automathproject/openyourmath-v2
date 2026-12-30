@@ -1,28 +1,27 @@
 {
   "uuid": "kHHE",
   "source_path": "exo7/2-L1/kHHE.tex",
-  "summary": "L'exercice demande de calculer deux limites de suites liées à une somme de termes en racine carrée inverse, puis de comparer trois expressions pour démontrer la convergence d'une suite spécifique.",
+  "summary": "L'exercice demande d'étudier la convergence de la suite des sommes partielles de la série des inverses des racines carrées, en déterminant d'abord sa divergence. Il s'agit ensuite de prouver la convergence de la suite des restes après soustraction de l'asymptotique principale, en utilisant des comparaisons fines entre les termes de la série et les différences de racines carrées.",
   "concepts": [
-    "suite numérique",
-    "limite de suite",
-    "convergence",
-    "comparaison de termes",
-    "somme de termes"
+    "convergence de suite",
+    "série divergente",
+    "comparaison de suites",
+    "monotonie",
+    "bornitude",
+    "équivalent asymptotique"
   ],
   "methods": [
-    "comparaison de termes",
-    "calcul de limite",
-    "démonstration de convergence"
+    "majoration et minoration de sommes",
+    "rationalisation des expressions radicales",
+    "analyse de la monotonie par différence successive",
+    "preuve de convergence par monotonie et bornitude"
   ],
   "objects": [
-    "suite $u_n$",
-    "suite $u_{2n} - u_n$",
-    "suite $u_n - 2 \\sqrt{n}$",
-    "termes $\frac{1}{\\sqrt{k}}$",
-    "termes $\\sqrt{k+1} - \\sqrt{k}$",
-    "termes $\\sqrt{k} - \\sqrt{k-1}$"
+    "somme partielle de série",
+    "suite numérique",
+    "différence de racines carrées"
   ],
-  "content_hash": "853ef12c90d63944286d97c719af9d9454dd36f9894c9c8fbebabef0ab4c4633",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:31:39.867Z"
+  "content_hash": "cf718ed2608344aca6a396b3b3b8c40f6e8f87cf4d0d281aef00258946c5225b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:26:05.623Z"
 }

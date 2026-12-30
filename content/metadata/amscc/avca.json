@@ -1,33 +1,30 @@
 {
   "uuid": "avca",
   "source_path": "amscc/avca.tex",
-  "summary": "L'exercice demande de tester l'égalité des moyennes de dépenses annuelles en tabac entre trois groupes nationaux (Anglais, Allemands, Italiens) à partir de données échantillonnées. Il s'agit d'une analyse comparative de moyennes par groupes.",
+  "summary": "L'exercice demande de tester l'égalité des moyennes de dépense annuelle en tabac pour trois nationalités distinctes à partir de données échantillonnées. Il s'agit de déterminer si les différences observées entre les groupes sont statistiquement significatives ou imputables au hasard.",
   "concepts": [
-    "analyse de variance (ANOVA)",
+    "analyse de la variance à un facteur",
     "test d'hypothèses",
-    "moyenne d'échantillon",
-    "variabilité inter-groupes",
-    "variabilité intra-groupes",
-    "hypothèse nulle",
-    "test paramétrique"
+    "loi de Fisher",
+    "indépendance des échantillons",
+    "homogénéité des variances",
+    "distribution gaussienne"
   ],
   "methods": [
-    "calcul des moyennes par groupe",
-    "calcul des variances",
-    "calcul de la statistique F",
-    "comparaison avec la loi de Fisher-Snedecor",
-    "test ANOVA à un facteur"
+    "calcul des sommes des carrés entre groupes",
+    "calcul des sommes des carrés intra-groupes",
+    "construction de la statistique de test F",
+    "comparaison avec la valeur critique"
   ],
   "objects": [
-    "tableau de données",
-    "dépenses annuelles",
-    "groupes nationaux",
-    "statistique F",
-    "distribution de Fisher-Snedecor"
+    "échantillons indépendants",
+    "moyennes de groupes",
+    "statistique de test",
+    "degrés de liberté"
   ],
-  "content_hash": "b6f97d6a90e114cb8862edd3241bc44837eaf472f228551934dd432682202816",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-16T11:30:27.074Z",
+  "content_hash": "b966f1c705212b919f5423292f16c2f217206ba82e22eaee3eac17fade7e7f54",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:48:04.494Z",
   "previous_content_hash": "6acb2d82ef0b96c3972a5f1600c5d08c126001cd26232b49e381cbb65ecf691c",
   "revalidated_at": "2026-11-24T20:54:44.857Z"
 }

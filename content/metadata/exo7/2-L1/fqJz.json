@@ -1,25 +1,26 @@
 {
   "uuid": "fqJz",
   "source_path": "exo7/2-L1/fqJz.tex",
-  "summary": "On définit deux suites réelles par récurrence et on demande de montrer qu'elles sont adjacentes, puis de déterminer leur limite commune.",
+  "summary": "L'exercice demande de démontrer que deux suites numériques définies par récurrence sont adjacentes, puis de déterminer leur limite commune en exploitant l'invariance de leur somme. Le contexte est purement mathématique, sans application concrète.",
   "concepts": [
     "suites adjacentes",
-    "convergence de suites",
-    "relation de récurrence",
-    "limite de suite",
-    "suites réelles"
+    "convergence des suites",
+    "monotonie des suites",
+    "invariance par récurrence",
+    "limite d'une suite"
   ],
   "methods": [
-    "calcul de la somme de suites",
-    "analyse de la monotonie",
-    "étude de la convergence"
+    "analyse de la différence entre deux suites",
+    "démonstration par récurrence",
+    "passage à la limite",
+    "étude du signe des variations"
   ],
   "objects": [
-    "suite récurrente",
-    "suite réelle",
-    "limite commune"
+    "suites numériques définies par récurrence",
+    "somme de deux suites",
+    "différence de deux suites"
   ],
-  "content_hash": "7534a2c82b8316da9b016226b88ae4e45cd1185f0ca3c455426d8ac05e71823d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:27:57.229Z"
+  "content_hash": "44eac619108c669ba0d2828e3e76cb301e384204e23a63067fb1c1ed96202adf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:22:24.687Z"
 }

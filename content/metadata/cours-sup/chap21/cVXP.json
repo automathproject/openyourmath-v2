@@ -1,0 +1,24 @@
+{
+  "uuid": "cVXP",
+  "source_path": "cours-sup/chap21/cVXP.tex",
+  "summary": "Déterminer le reste de la division euclidienne d'un polynôme de degré 100 par un polynôme cubique. L'exercice exploite la structure des racines du diviseur pour simplifier le calcul du reste.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "racines complexes",
+    "factorisation de polynôme",
+    "critère de divisibilité par un polynôme"
+  ],
+  "methods": [
+    "factorisation du diviseur en racines",
+    "vérification de la divisibilité par les facteurs premiers",
+    "déduction du reste par soustraction"
+  ],
+  "objects": [
+    "polynôme de degré élevé",
+    "polynôme cubique",
+    "reste de division"
+  ],
+  "content_hash": "7e5e9417ab5c031e1ee2e8597d08e492377182de270ca65d63ddaa526f76e65b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:11:49.972Z"
+}

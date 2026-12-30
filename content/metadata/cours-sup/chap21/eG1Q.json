@@ -1,0 +1,27 @@
+{
+  "uuid": "eG1Q",
+  "source_path": "cours-sup/chap21/eG1Q.tex",
+  "summary": "Déterminer un polynôme réel de degré 5 satisfaisant des conditions de multiplicité sur les racines de deux polynômes dérivés (P+1 et P-1). L'exercice consiste à traduire ces contraintes en équations algébriques et à résoudre le système linéaire associé pour identifier les coefficients du polynôme.",
+  "concepts": [
+    "multiplicité d'une racine",
+    "décomposition en facteurs irréductibles",
+    "identification des coefficients",
+    "système linéaire",
+    "polynôme de degré fini"
+  ],
+  "methods": [
+    "factorisation par racine multiple",
+    "développement de polynômes",
+    "résolution de système linéaire",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "polynôme de degré 5",
+    "polynôme de degré 2",
+    "système d'équations linéaires",
+    "coefficients réels"
+  ],
+  "content_hash": "ec379a9f3fc4605ceb5a434739a8dea3a5794568120105b56218e9d458a75393",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:13:39.185Z"
+}

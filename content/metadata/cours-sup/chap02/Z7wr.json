@@ -1,0 +1,27 @@
+{
+  "uuid": "Z7wr",
+  "source_path": "cours-sup/chap02/Z7wr.tex",
+  "summary": "Démontrer que les trois bissectrices intérieures d'un triangle sont concourantes en un point unique. Montrer que ce point est le centre du cercle inscrit, c'est-à-dire le cercle tangent aux trois côtés du triangle.",
+  "concepts": [
+    "bissectrice d'un angle",
+    "concurrence de droites",
+    "distance d'un point à une droite",
+    "cercle inscrit",
+    "tangence à un cercle",
+    "projection orthogonale"
+  ],
+  "methods": [
+    "argument par équidistance",
+    "transitivité de l'égalité",
+    "propriété de la tangente"
+  ],
+  "objects": [
+    "triangle",
+    "droites du plan",
+    "cercle",
+    "point du plan"
+  ],
+  "content_hash": "70ed25bf290029e86f15cd7b770b1f5fcfadd7c540487f5a4678a0e9f1fa7897",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:52:07.703Z"
+}

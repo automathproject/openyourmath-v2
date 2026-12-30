@@ -1,0 +1,28 @@
+{
+  "uuid": "l6bC",
+  "source_path": "cours-sup/chap25/l6bC.tex",
+  "summary": "L'exercice porte sur la manipulation des bases dans l'espace vectoriel R^3 : il s'agit de vérifier qu'une famille de vecteurs constitue une base, de calculer les matrices de passage entre cette base et la base canonique, puis d'appliquer ces matrices pour déterminer les coordonnées d'un vecteur et la matrice d'un endomorphisme dans la nouvelle base.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "indépendance linéaire",
+    "matrice de passage",
+    "coordonnées d'un vecteur",
+    "matrice d'un endomorphisme",
+    "déterminant"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "inversion de matrice",
+    "formule de changement de base",
+    "multiplication de matrices"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "matrice carrée 3x3",
+    "vecteur colonne",
+    "endomorphisme"
+  ],
+  "content_hash": "36d63e25bf92187d09c849d03cadb7a1d6a841cb785e5c8663dfc3c7d764a517",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:39:36.049Z"
+}

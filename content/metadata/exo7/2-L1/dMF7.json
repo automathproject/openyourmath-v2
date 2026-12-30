@@ -1,26 +1,27 @@
 {
   "uuid": "dMF7",
   "source_path": "exo7/2-L1/dMF7.tex",
-  "summary": "Étude de la convergence absolue des séries de termes généraux u_n et v_n. La série u_n implique des produits de fonctions trigonométriques et de factorielle, tandis que v_n combine une exponentielle et une puissance.",
+  "summary": "Étude de la convergence de deux séries numériques à termes généraux complexes, impliquant des produits de sinus et des exponentielles avec des puissances de n. L'exercice demande de déterminer les conditions sur les paramètres pour que les séries convergent ou divergent.",
   "concepts": [
-    "série numérique",
     "convergence absolue",
-    "produit infini",
-    "fonction exponentielle",
-    "factorielle",
-    "fonction trigonométrique"
+    "règle de D'Alembert",
+    "développement limité",
+    "équivalence asymptotique",
+    "série géométrique"
   ],
   "methods": [
-    "critère de d'Alembert",
-    "critère de Cauchy",
-    "comparaison de termes généraux"
+    "analyse du rapport des termes consécutifs",
+    "développement limité au voisinage de l'infini",
+    "comparaison avec une série géométrique",
+    "étude du comportement asymptotique"
   ],
   "objects": [
-    "série de termes généraux",
-    "fonction exponentielle",
-    "produit trigonométrique"
+    "produit de sinus",
+    "exponentielle composée",
+    "terme général d'une série",
+    "paramètre réel"
   ],
-  "content_hash": "b733d06facb9ecfd038dc6d138e31f8d1277e93a62198b397069d25350b75530",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:25:58.795Z"
+  "content_hash": "cbffff57d225d174ff82b4cedabb149464bbe1d8d1bdd9aefe622dd874551a4e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:48:11.032Z"
 }

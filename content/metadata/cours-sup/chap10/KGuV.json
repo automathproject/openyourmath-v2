@@ -1,0 +1,25 @@
+{
+  "uuid": "KGuV",
+  "source_path": "cours-sup/chap10/KGuV.tex",
+  "summary": "Étude de la convergence d'une suite définie par une somme finie de fractions dépendant de l'indice de sommation et du terme général. L'exercice demande de déterminer le comportement asymptotique de cette suite, qui diverge vers l'infini.",
+  "concepts": [
+    "convergence d'une suite",
+    "divergence vers l'infini",
+    "comparaison de suites",
+    "somme de Riemann",
+    "minoration"
+  ],
+  "methods": [
+    "minoration terme à terme",
+    "calcul de somme arithmétique",
+    "comparaison avec une suite divergente"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "fraction rationnelle"
+  ],
+  "content_hash": "16e9652cd7482b7fc738ad18c76d7ea1b7f4228ddee3c71e98a5bae853dee4c1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:04:57.407Z"
+}

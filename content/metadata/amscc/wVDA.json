@@ -1,26 +1,26 @@
 {
   "uuid": "wVDA",
   "source_path": "amscc/wVDA.tex",
-  "summary": "L'exercice demande de démontrer une inégalité liant l'erreur relative sur la solution d'un système linéaire à l'erreur relative sur le second membre, puis d'en déduire un encadrement de cette erreur relative.",
+  "summary": "Démontrer les bornes supérieure et inférieure de l'erreur relative sur la solution d'un système linéaire en fonction de l'erreur relative sur le second membre, via le conditionnement de la matrice. L'exercice s'inscrit dans l'analyse de la stabilité numérique des méthodes directes de résolution de systèmes linéaires.",
   "concepts": [
     "conditionnement d'une matrice",
-    "erreur relative",
-    "norme vectorielle",
+    "norme subordonnée",
     "stabilité numérique",
-    "système linéaire"
+    "erreur relative",
+    "inversibilité d'une matrice"
   ],
   "methods": [
-    "majoration d'erreur",
-    "utilisation du conditionnement",
-    "propriétés des normes"
+    "majoration par la norme de l'inverse",
+    "minoration par échange des rôles matrice/inverse",
+    "multiplication d'inégalités"
   ],
   "objects": [
-    "matrice",
-    "vecteur",
-    "erreur relative",
-    "conditionnement"
+    "système linéaire",
+    "vecteur de second membre",
+    "vecteur solution",
+    "matrice carrée inversible"
   ],
-  "content_hash": "c36f6c0e52f3c748574e055482694b70129fd68373d5e3a5e1fd3a3f6d48c4b2",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:05:45.565Z"
+  "content_hash": "89880a3ac9681979be184a9d04118d21534c19c2a92fed8bb1abb2d8a859e989",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:46:21.045Z"
 }

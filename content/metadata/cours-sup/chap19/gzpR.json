@@ -1,0 +1,27 @@
+{
+  "uuid": "gzpR",
+  "source_path": "cours-sup/chap19/gzpR.tex",
+  "summary": "L'exercice porte sur la démonstration de l'inversibilité de l'élément $1-ab$ dans un anneau lorsque $ab$ est nilpotent, et sur la détermination explicite de son inverse. Il établit ensuite la relation d'inversibilité entre $1-ab$ et $1-ba$ dans le cas général, en fournissant la formule de l'inverse de $1-ba$ en fonction de celui de $1-ab$.",
+  "concepts": [
+    "anneau",
+    "élément inversible",
+    "élément nilpotent",
+    "série géométrique finie",
+    "identité algébrique"
+  ],
+  "methods": [
+    "développement en série finie",
+    "calcul direct du produit inverse",
+    "factorisation par regroupement",
+    "vérification de l'identité multiplicative"
+  ],
+  "objects": [
+    "éléments d'un anneau",
+    "produit d'éléments",
+    "somme géométrique",
+    "inverse d'un élément"
+  ],
+  "content_hash": "cea13ff863e0708f10f993694ef3e6745cbc9af85aa01748d27a2b478b0fa8f4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:43:23.288Z"
+}

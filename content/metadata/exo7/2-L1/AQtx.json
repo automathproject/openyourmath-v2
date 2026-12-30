@@ -1,27 +1,30 @@
 {
   "uuid": "AQtx",
   "source_path": "exo7/2-L1/AQtx.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire, avec une fonction polynomiale de degré 3. La suite est initialisée par un paramètre a dans l'intervalle [0,1].",
+  "summary": "Étude de la convergence d'une suite numérique définie par une relation de récurrence du premier ordre, où la fonction de transition est un polynôme cubique strictement décroissant sur l'intervalle [0,1]. L'exercice demande d'analyser le comportement asymptotique de la suite en fonction de la valeur initiale, en passant par l'étude des points fixes de la fonction et de sa composée.",
   "concepts": [
-    "suite récurrente",
-    "fonction polynomiale",
-    "convergence de suite",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité d'un point fixe"
+    "monotonie d'une fonction",
+    "convergence de suite",
+    "bijection",
+    "composée de fonctions"
   ],
   "methods": [
-    "étude de la convergence",
-    "recherche de points fixes",
-    "analyse de la stabilité"
+    "étude de signe par dérivée",
+    "analyse des points fixes de la composée",
+    "étude de la monotonie des sous-suites",
+    "théorème des gendarmes"
   ],
   "objects": [
+    "polynôme du troisième degré",
     "suite numérique",
-    "fonction de degré 3",
-    "point fixe"
+    "fonction de deux variables",
+    "intervalle fermé"
   ],
-  "content_hash": "e2cdcff47657906d73c4c62c27c5959b56092a53dc37985bcb6728d4192b6a7e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:06:48.265Z",
+  "content_hash": "4c54afe66d5b0e04a106e87634e2afde865b835d822aefe86faa4e28c31f0b4d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:55:33.361Z",
   "previous_content_hash": "2de55e9383dde81de0ca3f8a426b094abb9a3fafa46a190b29cf6fc230c1cdf6",
   "revalidated_at": "2026-09-01T13:56:28.379Z"
 }

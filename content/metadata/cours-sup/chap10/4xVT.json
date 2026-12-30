@@ -1,0 +1,25 @@
+{
+  "uuid": "4xVT",
+  "source_path": "cours-sup/chap10/4xVT.tex",
+  "summary": "Étude de la convergence d'une suite définie par la moyenne arithmétique des parties entières de multiples d'un réel. L'exercice demande de déterminer la limite de cette suite lorsque l'indice tend vers l'infini.",
+  "concepts": [
+    "partie entière",
+    "convergence de suite",
+    "théorème des gendarmes",
+    "encadrement",
+    "somme arithmétique"
+  ],
+  "methods": [
+    "encadrement terme à terme",
+    "calcul de somme arithmétique",
+    "passage à la limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "partie entière"
+  ],
+  "content_hash": "95fa0633a68704edddd701c18af401a03300490958b161c5830f23c05b3e2e29",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:52:19.857Z"
+}

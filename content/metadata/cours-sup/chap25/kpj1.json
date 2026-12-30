@@ -1,0 +1,28 @@
+{
+  "uuid": "kpj1",
+  "source_path": "cours-sup/chap25/kpj1.tex",
+  "summary": "Calcul des puissances d'une matrice nilpotente de Jordan et d'une matrice de Jordan générale. L'exercice demande de déterminer l'expression explicite des coefficients des matrices J^m et A^m en fonction de l'indice de puissance.",
+  "concepts": [
+    "matrice nilpotente",
+    "matrice de Jordan",
+    "commutativité de matrices",
+    "formule du binôme",
+    "matrice triangulaire inférieure",
+    "matrice identité"
+  ],
+  "methods": [
+    "observation de la structure des puissances successives",
+    "décomposition en somme de matrices commutantes",
+    "application de la formule du binôme",
+    "calcul des coefficients par diagonales"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice nilpotente",
+    "matrice de Jordan",
+    "puissance de matrice"
+  ],
+  "content_hash": "ca967cdd2528411cf006e918aec1d7a042d3eda6bee116637e6286c58d231fbe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:39:13.150Z"
+}

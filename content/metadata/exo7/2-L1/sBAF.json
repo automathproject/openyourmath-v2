@@ -1,27 +1,26 @@
 {
   "uuid": "sBAF",
   "source_path": "exo7/2-L1/sBAF.tex",
-  "summary": "On étudie la convergence d'une suite définie comme la moyenne arithmétique des termes d'une suite convergente vers 0. L'objectif est de montrer que cette moyenne tend aussi vers 0.",
+  "summary": "Démontrer que la moyenne arithmétique des premiers termes d'une suite convergeant vers zéro converge elle aussi vers zéro. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de la convergence.",
   "concepts": [
-    "convergence de suite",
+    "convergence d'une suite",
+    "critère epsilon",
     "moyenne arithmétique",
-    "somme de termes de suite",
-    "limite de suite",
-    "inégalité triangulaire"
+    "majoration de somme"
   ],
   "methods": [
-    "séparation de la somme",
-    "choix de N en fonction de ε",
-    "utilisation de la définition de la limite"
+    "démonstration par epsilon",
+    "découpage de la somme",
+    "majoration terme à terme"
   ],
   "objects": [
     "suite numérique",
-    "somme de termes de suite",
-    "moyenne arithmétique"
+    "somme partielle",
+    "moyenne mobile"
   ],
-  "content_hash": "850aeec1d6af81d0af6955b10e59622e52c0e8c09976e7c4947fe68598651d04",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:37:01.452Z",
+  "content_hash": "3d1bd89416cd7e0659e7884a738983329eb0e61ae0654c11e166a4c735b795d2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:31:30.020Z",
   "previous_content_hash": "a35c22f38af93d0b9518ae56abdf4f00e3b11a23530742405e7315bf5d21503f",
   "revalidated_at": "2026-09-01T13:56:32.527Z"
 }

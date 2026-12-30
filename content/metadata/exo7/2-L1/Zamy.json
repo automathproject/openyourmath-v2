@@ -1,27 +1,30 @@
 {
   "uuid": "Zamy",
   "source_path": "exo7/2-L1/Zamy.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire de second ordre. On demande d'analyser son comportement.",
+  "summary": "Étude de la convergence d'une suite numérique définie par une relation de récurrence non linéaire du second ordre. L'exercice demande de déterminer le comportement asymptotique de la suite, notamment la divergence vers un cycle de période deux, en analysant les points fixes de l'itérée de la fonction de récurrence.",
   "concepts": [
-    "suite récurrente",
-    "équation de récurrence non linéaire",
-    "convergence de suite",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité"
+    "stabilité d'un intervalle",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "cycle de période deux"
   ],
   "methods": [
-    "analyse de points fixes",
-    "linéarisation",
-    "étude de la stabilité"
+    "étude de la monotonie de la fonction de récurrence",
+    "analyse des points fixes de l'itérée",
+    "résolution d'un système d'équations algébriques",
+    "théorème de convergence monotone"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence",
-    "fonction récurrente"
+    "fonction polynomiale",
+    "itérée d'une fonction",
+    "valeurs d'adhérence"
   ],
-  "content_hash": "a361584107e13b771129ea9b6237db728599cd5262475f6f104b79ec7c4e6ce0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:23:24.451Z",
+  "content_hash": "42cdfda9cbafb653c0e8f496047dfcea479dcd2bbdcbbc5af91036f3304cee79",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:17:17.356Z",
   "previous_content_hash": "6b59118ae135c65efcc8b3c597e7c7d9d0776c81ea909bcffb605282008063be",
   "revalidated_at": "2026-09-01T13:56:30.368Z"
 }

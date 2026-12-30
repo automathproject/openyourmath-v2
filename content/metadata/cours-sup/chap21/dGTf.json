@@ -1,0 +1,25 @@
+{
+  "uuid": "dGTf",
+  "source_path": "cours-sup/chap21/dGTf.tex",
+  "summary": "Démontrer une identité algébrique spécifique pour une suite de polynômes définie par une relation de récurrence linéaire d'ordre 2. En déduire que deux termes consécutifs de la suite sont premiers entre eux.",
+  "concepts": [
+    "premier entre eux",
+    "théorème de Bézout",
+    "récurrence",
+    "polynôme",
+    "identité algébrique"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "développement et simplification d'expressions polynomiales",
+    "vérification de l'initialisation"
+  ],
+  "objects": [
+    "suite de polynômes",
+    "relation de récurrence",
+    "expression polynomiale"
+  ],
+  "content_hash": "0da31a0d8c3cd823858ae7a1f594950164e028fbd018a80fff754d47a4f0ab37",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:13:01.522Z"
+}

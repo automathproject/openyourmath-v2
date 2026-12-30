@@ -1,0 +1,27 @@
+{
+  "uuid": "8zhz",
+  "source_path": "cours-sup/chap09/8zhz.tex",
+  "summary": "Démontrer deux inégalités impliquant la racine carrée : l'additivité subadditive de la racine carrée sur les réels positifs et une majoration de la différence des racines carrées de valeurs absolues par la racine carrée de la différence. L'exercice s'inscrit dans l'étude des propriétés algébriques et ordinales des nombres réels.",
+  "concepts": [
+    "inégalité triangulaire",
+    "subadditivité",
+    "monotonie de la fonction racine carrée",
+    "propriétés de l'ordre dans les réels",
+    "valeur absolue"
+  ],
+  "methods": [
+    "élévation au carré",
+    "décomposition additive",
+    "majoration par inégalité intermédiaire",
+    "étude du cas d'égalité"
+  ],
+  "objects": [
+    "réels positifs",
+    "réels",
+    "somme de deux réels",
+    "différence de deux réels"
+  ],
+  "content_hash": "09d46796e3cfdfb8d611eee74d8fcc2268ba1308d92146ecbc8559b3ec69821c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:29:00.734Z"
+}

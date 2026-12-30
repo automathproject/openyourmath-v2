@@ -1,25 +1,28 @@
 {
   "uuid": "yHYS",
   "source_path": "exo7/2-L1/yHYS.tex",
-  "summary": "On considère une suite dans ℝᵈ. L'exercice demande de montrer que l'ensemble des valeurs d'adhérence de cette suite est fermé.",
+  "summary": "Démontrer que l'ensemble des valeurs d'adhérence d'une suite dans un espace euclidien est un ensemble fermé. L'exercice s'appuie sur la caractérisation topologique de la fermeture par l'ouverture du complémentaire.",
   "concepts": [
-    "valeur d'adhérence",
-    "suite dans ℝᵈ",
+    "topologie métrique",
     "ensemble fermé",
-    "complémentaire d'un ensemble",
-    "ensemble ouvert"
+    "ensemble ouvert",
+    "valeur d'adhérence",
+    "boule ouverte",
+    "convergence de suite"
   ],
   "methods": [
-    "preuve par complémentaire",
-    "utilisation de la définition de la valeur d'adhérence"
+    "preuve par l'absurde",
+    "construction d'une sous-suite",
+    "argument par contradiction sur la densité des termes"
   ],
   "objects": [
-    "suite de ℝᵈ",
-    "ensemble des valeurs d'adhérence"
+    "suite dans un espace vectoriel normé",
+    "ensemble des valeurs d'adhérence",
+    "boule ouverte"
   ],
-  "content_hash": "0492d773e7da023418510ea5803fd95e99f12e422875ce29cc26bf4cb626fa83",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:43:27.955Z",
+  "content_hash": "2d2f1486f82d3029d9e515087f23ad2e06c9638673d4eb7654f406b660c81581",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:37:55.183Z",
   "previous_content_hash": "2c438a3f372502c0169a2c8b7a060fb5fc6497ac3f41e88324943eca82f92377",
   "revalidated_at": "2026-09-01T13:56:33.004Z"
 }

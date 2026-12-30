@@ -1,26 +1,27 @@
 {
   "uuid": "UCoi",
   "source_path": "exo7/2-L1/UCoi.tex",
-  "summary": "On considère une suite réelle prenant toutes les valeurs rationnelles. On demande de prouver qu'elle n'admet pas de limite.",
+  "summary": "Démontrer qu'une suite réelle prenant toutes les valeurs rationnelles ne peut pas converger vers une limite finie ou infinie. L'exercice s'appuie sur la densité des nombres rationnels et la finitude des termes hors d'un voisinage donné.",
   "concepts": [
-    "suite réelle",
-    "valeurs rationnelles",
-    "limite d'une suite",
-    "densité des rationnels",
-    "propriété de la limite"
+    "convergence d'une suite",
+    "densité des nombres rationnels",
+    "infinité des nombres rationnels",
+    "raisonnement par l'absurde"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la densité des rationnels",
-    "analyse des propriétés de la limite"
+    "preuve par l'absurde",
+    "contradiction avec la densité",
+    "analyse de la finitude des termes hors d'un intervalle"
   ],
   "objects": [
     "suite réelle",
-    "valeurs rationnelles"
+    "ensemble des nombres rationnels",
+    "limite finie",
+    "limite infinie"
   ],
-  "content_hash": "f51f20e314a06d43f1db20187115e96f8b72b2cafcfc583f951907c525a8a05a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:19:20.442Z",
+  "content_hash": "bec1c67f4325ec974467c96f22f396b275cf6a0bdd4403014c16cc0343290fc5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:11:58.423Z",
   "previous_content_hash": "92c5c906d02e86b594d0c3508738fe372df93bb3a28e887eee6398e05d086ba6",
   "revalidated_at": "2026-09-01T13:56:29.902Z"
 }

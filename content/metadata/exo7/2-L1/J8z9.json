@@ -1,26 +1,27 @@
 {
   "uuid": "J8z9",
   "source_path": "exo7/2-L1/J8z9.tex",
-  "summary": "L'exercice étudie une suite définie par une relation de récurrence non linéaire. Il demande de montrer que cette suite tend vers l'infini, puis d'analyser la convergence d'une suite transformée via l'étude d'une série associée.",
+  "summary": "Étude de la croissance d'une suite définie par une récurrence non linéaire de type quadratique. L'exercice demande de démontrer la divergence vers l'infini, la convergence d'une suite transformée par logarithme et normalisation, puis d'établir une équivalence asymptotique de type double exponentielle.",
   "concepts": [
-    "suite numérique",
-    "convergence",
-    "divergence vers l'infini",
+    "convergence de suite",
+    "monotonie",
     "série numérique",
-    "équivalent asymptotique"
+    "convergence par comparaison",
+    "équivalence asymptotique",
+    "croissance exponentielle"
   ],
   "methods": [
-    "étude de la monotonie",
-    "étude de la limite d'une suite",
-    "téléscopage",
-    "comparaison de termes"
+    "récurrence",
+    "analyse de la convergence par l'étude des différences",
+    "majoration par une série géométrique",
+    "linéarisation logarithmique"
   ],
   "objects": [
     "suite récurrente",
-    "suite transformée",
-    "série télescopique"
+    "série de différences",
+    "logarithme népérien"
   ],
-  "content_hash": "766184848235ebfd5fb9fb21b632a70b254ba98ca511de42952e805265740c20",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:10:47.053Z"
+  "content_hash": "89ebce7d0b7da1cdd0593f28983f0a076c9cc868533ab8550af4b5a564dcb905",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:44:03.940Z"
 }

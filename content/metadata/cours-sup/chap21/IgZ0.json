@@ -1,0 +1,27 @@
+{
+  "uuid": "IgZ0",
+  "source_path": "cours-sup/chap21/IgZ0.tex",
+  "summary": "L'exercice demande de factoriser un polynôme de la forme $(X+1)^n-(X-1)^n$ dans le corps des nombres complexes, en identifiant ses racines via les racines de l'unité. Il s'agit ensuite d'exploiter cette factorisation pour calculer explicitement le produit et la somme des cotangentes d'angles multiples de $\\frac{\\pi}{n}$.",
+  "concepts": [
+    "racines de l'unité",
+    "factorisation de polynôme",
+    "relations entre coefficients et racines",
+    "formules d'Euler",
+    "propriétés trigonométriques de la cotangente"
+  ],
+  "methods": [
+    "identification des racines par changement de variable",
+    "développement par la formule du binôme",
+    "comparaison des coefficients",
+    "symétrie des arguments trigonométriques"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "produit fini de cotangentes",
+    "somme finie de cotangentes",
+    "racines complexes"
+  ],
+  "content_hash": "5b0d963d55ee0e682eb2030318bef387335e08781d72e59b538c1dfff06c89ee",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:02:46.574Z"
+}

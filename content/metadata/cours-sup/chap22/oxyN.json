@@ -1,0 +1,25 @@
+{
+  "uuid": "oxyN",
+  "source_path": "cours-sup/chap22/oxyN.tex",
+  "summary": "Décomposer en éléments simples dans le corps des fractions rationnelles complexes une fraction rationnelle dont le dénominateur est un polynôme du type X^n - 1. L'exercice met en jeu la structure des racines de l'unité et le calcul des coefficients associés aux pôles simples.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "racines de l'unité",
+    "fraction rationnelle",
+    "pôle simple",
+    "corps des fractions rationnelles"
+  ],
+  "methods": [
+    "calcul des résidus",
+    "factorisation du dénominateur",
+    "identification des coefficients par dérivée"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme X^n - 1",
+    "somme de fractions simples"
+  ],
+  "content_hash": "76ad39ceb2d0f4317c53bf7187c2bd1337052e2486d912b8d171f0c1a13dd423",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:17:30.928Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "3qF4",
+  "source_path": "cours-sup/chap09/3qF4.tex",
+  "summary": "Démontrer qu'une fonction non nulle de l'ensemble des réels positifs dans les réels, satisfaisant simultanément les équations fonctionnelles de l'additivité et de la multiplicativité, est nécessairement l'identité. L'exercice s'appuie sur la densité des rationnels dans les réels pour étendre la propriété de l'identité des entiers naturels à tout l'ensemble des réels positifs.",
+  "concepts": [
+    "équation fonctionnelle",
+    "additivité",
+    "multiplicativité",
+    "densité des rationnels dans les réels",
+    "monotonie",
+    "preuve par l'absurde"
+  ],
+  "methods": [
+    "récurrence",
+    "dérivation de propriétés algébriques",
+    "argument de densité",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "ensemble des réels positifs",
+    "ensemble des rationnels positifs",
+    "ensemble des entiers naturels"
+  ],
+  "content_hash": "ecc8b8ce6541e4f9669ad37ff8aef5c21630c9ce507222c9d04024333d194cf8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:27:26.728Z"
+}

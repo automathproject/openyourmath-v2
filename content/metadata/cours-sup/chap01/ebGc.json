@@ -1,0 +1,27 @@
+{
+  "uuid": "ebGc",
+  "source_path": "cours-sup/chap01/ebGc.tex",
+  "summary": "Déterminer l'ensemble des racines n-ièmes de nombres complexes spécifiques (entier négatif, imaginaire pur, fraction complexe). L'exercice consiste à exprimer ces racines sous forme trigonométrique ou exponentielle en utilisant le module et l'argument du nombre complexe de départ.",
+  "concepts": [
+    "racines n-ièmes de nombres complexes",
+    "forme exponentielle",
+    "module et argument",
+    "congruence modulo 2π",
+    "arithmétique des arguments"
+  ],
+  "methods": [
+    "détermination du module et de l'argument",
+    "résolution d'équations trigonométriques",
+    "calcul de racines réelles positives",
+    "généralisation des solutions par pas de 2π/n"
+  ],
+  "objects": [
+    "nombre complexe",
+    "ensemble de racines",
+    "argument principal",
+    "module"
+  ],
+  "content_hash": "8bd120a527949d399365ce35c6b21de66153fe58f19249680d7a4c8514666674",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:50:54.888Z"
+}

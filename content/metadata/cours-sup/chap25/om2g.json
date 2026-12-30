@@ -1,0 +1,25 @@
+{
+  "uuid": "om2g",
+  "source_path": "cours-sup/chap25/om2g.tex",
+  "summary": "Calcul du carré et de l'inverse d'une matrice carrée réelle de dimension n, dont les coefficients hors diagonale sont des quotients d'indices et les coefficients diagonaux sont nuls. L'exercice s'appuie sur la détermination d'une relation polynomiale reliant la matrice à son carré et à l'identité pour en déduire l'expression de l'inverse.",
+  "concepts": [
+    "matrice inversible",
+    "polynôme annulateur",
+    "produit matriciel",
+    "matrice identité",
+    "combinaison linéaire de matrices"
+  ],
+  "methods": [
+    "calcul du produit matriciel par somme de termes",
+    "identification de la structure algébrique de la matrice",
+    "résolution d'une équation matricielle pour l'inverse"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice identité",
+    "polynôme matriciel"
+  ],
+  "content_hash": "028ce1b27414bd8220114e5f959727c19116da6cb16289ca9d0e944992e43b24",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:40:42.923Z"
+}

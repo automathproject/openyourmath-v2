@@ -1,0 +1,27 @@
+{
+  "uuid": "pero",
+  "source_path": "cours-sup/chap18/pero.tex",
+  "summary": "Calcul d'une intégrale double sur un quart de disque unité défini par des inégalités. L'exercice demande l'évaluation d'une fonction rationnelle et racinaire en deux variables sur ce domaine.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "jacobien",
+    "séparabilité des variables",
+    "changement de variable"
+  ],
+  "methods": [
+    "changement de coordonnées polaires",
+    "séparation des intégrales",
+    "changement de variable trigonométrique",
+    "intégration immédiate"
+  ],
+  "objects": [
+    "intégrale double",
+    "quart de disque",
+    "fonction de deux variables",
+    "intégrale simple"
+  ],
+  "content_hash": "7088a75452201ddf9388040c30b328e58932facf73430413ec5fa0ca19967603",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:20:02.994Z"
+}

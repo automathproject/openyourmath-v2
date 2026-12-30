@@ -1,25 +1,28 @@
 {
   "uuid": "ad69",
   "source_path": "amscc/ad69.tex",
-  "summary": "Un exercice sur une marche aléatoire discrète dans un carré ABCD avec centre O. Une puce saute entre les points A, B, C, D, O avec des contraintes de mouvement. On demande de calculer des probabilités conditionnelles et de démontrer une relation de récurrence pour la probabilité d'être en O après n sauts.",
+  "summary": "Modélisation d'une marche aléatoire sur un graphe fini (carré et centre) où les transitions sont équiprobables. L'exercice demande de calculer les probabilités d'occupation des états à différentes étapes, d'établir une relation de récurrence pour la probabilité d'être au centre et de déterminer des probabilités conditionnelles impliquant des événements d'itinéraire.",
   "concepts": [
-    "probabilité conditionnelle",
     "marche aléatoire",
-    "probabilité de transition",
-    "relation de récurrence",
-    "symétrie dans les probabilités"
+    "probabilité conditionnelle",
+    "formule des probabilités totales",
+    "suite géométrique",
+    "symétrie",
+    "indépendance conditionnelle"
   ],
   "methods": [
-    "calcul de probabilités équiprobables",
-    "démonstration par récurrence",
-    "utilisation des symétries"
+    "calcul de probabilités par décomposition en événements incompatibles",
+    "résolution de relation de récurrence linéaire",
+    "utilisation de la symétrie du graphe",
+    "calcul de probabilités conditionnelles"
   ],
   "objects": [
-    "saut aléatoire",
-    "probabilité de position",
-    "événement conditionnel"
+    "graphe fini",
+    "suite de probabilités",
+    "événements d'occupation d'état",
+    "probabilité conditionnelle"
   ],
-  "content_hash": "bcee948f0b53f65da22789af781765dc4e4100995a18fb40cd02f7311638442e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:32:29.751Z"
+  "content_hash": "719f49f148505e2a49f8a120f3df02b8de8d517f145c53dc420eed525586bb28",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:25:50.782Z"
 }

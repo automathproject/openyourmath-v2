@@ -1,0 +1,26 @@
+{
+  "uuid": "iHFJ",
+  "source_path": "cours-sup/chap25/iHFJ.tex",
+  "summary": "L'exercice demande de déterminer les puissances d'une matrice carrée d'ordre 2 en utilisant son polynôme annulateur. Il s'agit de calculer le reste de la division euclidienne du polynôme X^n par ce polynôme annulateur pour en déduire une formule explicite de A^n.",
+  "concepts": [
+    "polynôme annulateur",
+    "division euclidienne des polynômes",
+    "matrice inversible",
+    "puissances d'une matrice",
+    "théorème du reste"
+  ],
+  "methods": [
+    "calcul direct de l'annulation",
+    "détermination du reste par évaluation aux racines",
+    "substitution polynomiale dans la matrice"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "polynôme de degré 2",
+    "polynôme de degré n",
+    "matrice identité"
+  ],
+  "content_hash": "9acb3ef981f4635e3df27f96f1c4d69c64fefe9bfe59fa922861d7272a63ad65",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:38:34.518Z"
+}

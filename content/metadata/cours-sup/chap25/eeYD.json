@@ -1,0 +1,30 @@
+{
+  "uuid": "eeYD",
+  "source_path": "cours-sup/chap25/eeYD.tex",
+  "summary": "L'exercice consiste à diagonaliser un endomorphisme de l'espace vectoriel R^3 en déterminant ses valeurs propres et une base de vecteurs propres. Il s'agit de construire explicitement la matrice de passage permettant de représenter l'endomorphisme par une matrice diagonale.",
+  "concepts": [
+    "diagonalisation",
+    "polynôme caractéristique",
+    "valeur propre",
+    "vecteur propre",
+    "changement de base",
+    "matrice de passage",
+    "noyau d'un endomorphisme"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "factorisation de polynôme",
+    "résolution de système linéaire homogène",
+    "vérification de l'indépendance linéaire par le déterminant",
+    "calcul de matrice inverse"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "endomorphisme",
+    "base vectorielle",
+    "matrice diagonale"
+  ],
+  "content_hash": "a5800f92704a63cebe4593a11ee42c6802ca197b7a8411c3c5f96fcc4ae33179",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:37:29.631Z"
+}

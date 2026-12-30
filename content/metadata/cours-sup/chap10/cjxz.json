@@ -1,0 +1,26 @@
+{
+  "uuid": "cjxz",
+  "source_path": "cours-sup/chap10/cjxz.tex",
+  "summary": "Démonstration du théorème de Cesàro dans le cas particulier d'une suite croissante convergente. L'exercice demande de prouver que la suite des moyennes arithmétiques est croissante, convergente, et que sa limite coïncide avec celle de la suite initiale.",
+  "concepts": [
+    "théorème de Cesàro",
+    "théorème de la limite monotone",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "moyenne arithmétique"
+  ],
+  "methods": [
+    "analyse du signe de la différence des termes consécutifs",
+    "majoration par la borne supérieure",
+    "décomposition de la somme partielle",
+    "passage à la limite dans une inégalité"
+  ],
+  "objects": [
+    "suite croissante",
+    "suite des moyennes de Cesàro",
+    "somme partielle"
+  ],
+  "content_hash": "41f02fce1db928342ccd1f75fac970f6f1937698bc8e8350b03b89760b11517f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:19:44.760Z"
+}

@@ -1,26 +1,28 @@
 {
   "uuid": "JI9W",
   "source_path": "exo7/2-L1/JI9W.tex",
-  "summary": "Démontrer une égalité impliquant des expressions algébriques avec des racines carrées d'entiers naturels.",
+  "summary": "Démontrer l'égalité entre la partie entière de la somme des racines carrées de deux entiers consécutifs et la partie entière de la racine carrée d'une expression linéaire en n. L'exercice s'appuie sur l'encadrement de l'expression par des bornes entières pour identifier la partie entière.",
   "concepts": [
-    "algèbre des réels",
-    "propriétés des racines carrées",
-    "manipulation d'expressions algébriques",
-    "identités remarquables"
+    "partie entière",
+    "encadrement",
+    "arithmétique modulaire",
+    "propriétés des carrés parfaits",
+    "inégalités algébriques"
   ],
   "methods": [
-    "développement d'expressions",
-    "simplification algébrique",
-    "comparaison d'expressions"
+    "élévation au carré",
+    "analyse de la congruence modulo 4",
+    "encadrement par des carrés parfaits",
+    "déduction par l'unicité de la partie entière"
   ],
   "objects": [
-    "expressions algébriques",
-    "racines carrées",
-    "entiers naturels"
+    "somme de racines carrées",
+    "entier naturel",
+    "expression algébrique"
   ],
-  "content_hash": "d531a5ad8d80a2437ed7e084e660f83bf288e6271bb2afd67d38d9823f5755df",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:50:02.566Z",
+  "content_hash": "1916606ccf2e18da7aff7ebc70fc6a7fa412948a8432d1bc1acd2f52005f609a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:31:28.419Z",
   "previous_content_hash": "e6ed9b325b5f2ab05af149022fee1869d9c7dec7c61f1258bd633163ae200a70",
   "revalidated_at": "2026-09-01T13:56:29.027Z"
 }

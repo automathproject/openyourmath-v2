@@ -1,26 +1,26 @@
 {
   "uuid": "IO5v",
   "source_path": "exo7/2-L1/IO5v.tex",
-  "summary": "L'exercice demande de démontrer deux propriétés des suites de Cauchy : d'abord que toute sous-suite extraite d'une suite de Cauchy est aussi une suite de Cauchy, puis qu'on peut extraire une sous-suite vérifiant une inégalité de décroissance exponentielle.",
+  "summary": "Démontrer que toute sous-suite d'une suite de Cauchy est elle-même une suite de Cauchy. Construire ensuite une sous-suite spécifique qui satisfait une condition de convergence accélérée avec un pas exponentiel.",
   "concepts": [
     "suite de Cauchy",
     "sous-suite",
     "convergence",
-    "propriété de Cauchy",
-    "extraction de sous-suite"
+    "propriété de Cauchy"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de suite de Cauchy",
-    "construction explicite de sous-suite"
+    "démonstration par la définition",
+    "construction par récurrence",
+    "choix de l'indice majorant"
   ],
   "objects": [
     "suite numérique",
-    "sous-suite numérique"
+    "sous-suite",
+    "indice strictement croissant"
   ],
-  "content_hash": "4817b9bd2d66d65b9fec8d379668ec534fb07e886797ce4dbe09372df1236f28",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:12:03.172Z",
+  "content_hash": "03a9b06cd081e8376df90499158e7f2b5fba997821f04da2d5840c7049b4db31",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:02:57.408Z",
   "previous_content_hash": "837345ef62bf87c0783c946b864fbb891c608cad9fbce7578ba5d012bfd02d4a",
   "revalidated_at": "2026-09-01T13:56:28.969Z"
 }

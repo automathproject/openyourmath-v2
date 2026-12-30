@@ -1,0 +1,29 @@
+{
+  "uuid": "ZfQT",
+  "source_path": "cours-sup/chap02/ZfQT.tex",
+  "summary": "Démonstration des formules fondamentales de la trigonométrie du triangle (sinus, Al-Kashi, Héron) à partir de la géométrie vectorielle du plan. L'exercice relie l'aire du triangle, le déterminant de deux vecteurs, le produit scalaire et les propriétés des cercles inscrit et circonscrit.",
+  "concepts": [
+    "déterminant de deux vecteurs",
+    "produit scalaire",
+    "aire d'un triangle",
+    "cercle circonscrit",
+    "cercle inscrit",
+    "angle inscrit et angle au centre"
+  ],
+  "methods": [
+    "développement du produit scalaire",
+    "utilisation de la relation trigonométrique fondamentale",
+    "factorisation d'expressions algébriques",
+    "décomposition de l'aire en sous-triangles"
+  ],
+  "objects": [
+    "triangle",
+    "vecteurs du plan",
+    "demi-périmètre",
+    "rayon du cercle inscrit",
+    "rayon du cercle circonscrit"
+  ],
+  "content_hash": "b6484029526b9c5da1f5b33d880ef75440195c74963ae0045fd8a16cdb03e123",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:52:24.358Z"
+}

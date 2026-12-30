@@ -1,0 +1,24 @@
+{
+  "uuid": "Wu7V",
+  "source_path": "cours-sup/chap10/Wu7V.tex",
+  "summary": "Démontrer que si une suite est la somme d'une autre suite et d'un terme négligeable devant celle-ci, alors les deux suites principales sont équivalentes. L'exercice porte sur la manipulation des asymptotiques et la définition de la négligeabilité.",
+  "concepts": [
+    "équivalence de suites",
+    "négligeabilité",
+    "convergence de suites",
+    "arithmétique des limites"
+  ],
+  "methods": [
+    "décomposition en facteur dominant",
+    "utilisation de la définition de la négligeabilité",
+    "passage à la limite"
+  ],
+  "objects": [
+    "suites réelles",
+    "somme de suites",
+    "suite de coefficients tendant vers zéro"
+  ],
+  "content_hash": "d78a33460ab16f1795386bf98fb427329445e9685fc80dfb2395046582f287ae",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:14:40.925Z"
+}

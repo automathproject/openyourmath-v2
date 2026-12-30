@@ -1,0 +1,26 @@
+{
+  "uuid": "PCCN",
+  "source_path": "cours-sup/chap19/PCCN.tex",
+  "summary": "Vérifier si trois ensembles spécifiques (complexes de module fixe, réels positifs, applications affines) satisfont les axiomes de groupe pour les lois d'opération données. L'exercice demande d'identifier la présence ou l'absence de stabilité, d'élément neutre et d'éléments inversibles.",
+  "concepts": [
+    "groupe",
+    "stabilité par l'opération",
+    "élément neutre",
+    "élément inversible",
+    "sous-groupe",
+    "groupe affine"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "calcul de la composée d'applications",
+    "détermination de l'élément inverse"
+  ],
+  "objects": [
+    "ensemble de nombres complexes",
+    "ensemble des réels positifs",
+    "ensemble d'applications affines"
+  ],
+  "content_hash": "0ea1df77760f085dcae0574a90291539965523088f88927ebe5ccde902dd7ec0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:38:48.586Z"
+}

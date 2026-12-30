@@ -1,33 +1,32 @@
 {
   "uuid": "245Q",
   "source_path": "exo7/2-L1/245Q.tex",
-  "summary": "L'exercice demande de classer dix séries numériques en quatre catégories selon leur comportement : divergence grossière, divergence avec limite nulle, convergence absolue ou convergence semi-convergente. Chaque série doit être analysée en justifiant rigoureusement son appartenance à une catégorie.",
+  "summary": "Classification de dix séries numériques en quatre catégories (divergence par terme non nul, divergence avec terme nul, convergence absolue, convergence semi-convergente) en justifiant chaque décision. L'exercice exige de déterminer la nature de la convergence ou de la divergence de chaque série, y compris la distinction entre convergence simple et absolue.",
   "concepts": [
-    "série numérique",
     "convergence absolue",
     "convergence semi-convergente",
-    "divergence grossière",
-    "critère de divergence",
-    "critère de convergence",
-    "limite de terme général",
-    "comparaison de séries"
+    "critère de D'Alembert",
+    "équivalent asymptotique",
+    "série de Riemann",
+    "série géométrique",
+    "produit de Cauchy",
+    "critère de Leibniz"
   ],
   "methods": [
     "analyse du terme général",
-    "comparaison de séries",
-    "développement asymptotique",
-    "intégration terme à terme",
-    "critère de Leibniz",
-    "critère de d'Alembert"
+    "calcul d'équivalent asymptotique",
+    "application du critère de D'Alembert",
+    "comparaison avec une série de référence",
+    "identification du produit de Cauchy"
   ],
   "objects": [
     "série numérique",
     "terme général",
-    "limite de suite",
-    "développement asymptotique",
-    "intégrale impropre"
+    "série alternée",
+    "série géométrique",
+    "produit de Cauchy"
   ],
-  "content_hash": "bab3192df8a37e538905930796e1a9ca8c5ea76a841a2855bb0182ba106eae97",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:36:52.108Z"
+  "content_hash": "02f262448eb96088653d46e0f1d799a993f72b5022531b5f4dfa3e1f3d5ccbd1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:40:58.553Z"
 }

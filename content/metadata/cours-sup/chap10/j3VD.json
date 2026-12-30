@@ -1,0 +1,25 @@
+{
+  "uuid": "j3VD",
+  "source_path": "cours-sup/chap10/j3VD.tex",
+  "summary": "Étude de la convergence d'une suite définie par une somme de n² termes fractionnaires. L'exercice demande de déterminer le comportement asymptotique de cette somme lorsque n tend vers l'infini.",
+  "concepts": [
+    "convergence d'une suite",
+    "divergence vers l'infini",
+    "somme de carrés",
+    "comparaison de suites",
+    "minoration"
+  ],
+  "methods": [
+    "minoration terme à terme",
+    "utilisation de la formule de la somme des carrés",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "fraction rationnelle"
+  ],
+  "content_hash": "14685927fe1ac46bfc832af34cb0ab7453d73e0164e6547a2ce822a6d5e9aa3e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:25:11.062Z"
+}

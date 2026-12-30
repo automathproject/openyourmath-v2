@@ -1,0 +1,28 @@
+{
+  "uuid": "5dLN",
+  "source_path": "cours-sup/chap25/5dLN.tex",
+  "summary": "L'exercice demande de définir et d'étudier les propriétés algébriques des polynômes de Tchebychev du second type, notamment leur récurrence et une identité de composition. Il s'agit ensuite d'appliquer ces propriétés pour démontrer l'inversibilité d'une matrice tridiagonale symétrique et d'expliciter les coefficients de son inverse.",
+  "concepts": [
+    "polynômes de Tchebychev",
+    "matrice tridiagonale",
+    "matrice inversible",
+    "matrice symétrique",
+    "identité trigonométrique",
+    "unicité d'un polynôme"
+  ],
+  "methods": [
+    "récurrence",
+    "transformation de produits en sommes",
+    "vérification de l'identité matricielle",
+    "argument d'unicité par annulation sur un intervalle"
+  ],
+  "objects": [
+    "polynôme à coefficients entiers",
+    "matrice carrée",
+    "matrice identité",
+    "produit matriciel"
+  ],
+  "content_hash": "cccd3d965f3d3f669dba67d23eabd35ccb5c2656f4ada594d8df4f6783435d7f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:27:03.077Z"
+}

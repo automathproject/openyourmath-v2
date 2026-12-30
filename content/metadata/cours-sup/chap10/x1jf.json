@@ -1,0 +1,25 @@
+{
+  "uuid": "x1jf",
+  "source_path": "cours-sup/chap10/x1jf.tex",
+  "summary": "Démontrer que deux suites bornées dans l'intervalle [0, 1] convergent nécessairement vers 1 si leur produit converge vers 1. L'exercice s'inscrit dans l'étude de la convergence des suites numériques et des opérations sur les limites.",
+  "concepts": [
+    "convergence des suites",
+    "théorème des gendarmes",
+    "bornes d'une suite",
+    "produit de suites",
+    "limite d'une suite"
+  ],
+  "methods": [
+    "encadrement de suites",
+    "application du théorème des gendarmes",
+    "dérivation de bornes à partir d'une inégalité"
+  ],
+  "objects": [
+    "suite numérique",
+    "produit de deux suites",
+    "intervalle borné"
+  ],
+  "content_hash": "2737064d3ade4480546e4726a57928b29a14982382d1560c5ecc9b877cd72fde",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:36:07.995Z"
+}

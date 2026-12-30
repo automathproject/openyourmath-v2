@@ -1,26 +1,27 @@
 {
   "uuid": "RsEy",
   "source_path": "amscc/RsEy.tex",
-  "summary": "L'exercice demande de déterminer la loi d'une variable aléatoire transformée linéairement à partir d'une loi normale centrée réduite, puis de calculer sa fonction caractéristique. Il s'applique ensuite à une somme de variables aléatoires indépendantes et identiquement distribuées suivant une loi normale pour en déduire la loi de la somme et calculer une probabilité.",
+  "summary": "L'exercice demande de déterminer la fonction caractéristique d'une variable aléatoire suivant une loi normale, puis d'appliquer cette propriété à la somme de variables aléatoires indépendantes et identiquement distribuées. Il s'agit ensuite de déduire la loi de cette somme et de calculer une probabilité associée via la standardisation.",
   "concepts": [
-    "loi normale",
     "fonction caractéristique",
-    "variable aléatoire indépendante",
-    "variable aléatoire identiquement distribuée",
-    "loi de la somme de variables aléatoires",
-    "transformation linéaire de variable aléatoire"
+    "loi normale",
+    "indépendance de variables aléatoires",
+    "théorème d'unicité de la fonction caractéristique",
+    "standardisation"
   ],
   "methods": [
-    "calcul de fonction caractéristique",
-    "détermination de la loi d'une transformation linéaire",
-    "approximation gaussienne"
+    "calcul de la fonction caractéristique par transformation affine",
+    "produit de fonctions caractéristiques",
+    "identification de la loi par sa fonction caractéristique",
+    "calcul de probabilité par table de la loi normale centrée réduite"
   ],
   "objects": [
-    "variable aléatoire normale centrée réduite",
-    "somme de variables aléatoires",
-    "fonction caractéristique"
+    "variable aléatoire normale",
+    "somme de variables aléatoires indépendantes",
+    "fonction caractéristique",
+    "probabilité d'un événement"
   ],
-  "content_hash": "52653b96b6012299ee81dc92f9a481cbd5511c438d2a23316853dc3e7cca41af",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T08:50:01.048Z"
+  "content_hash": "c81f32556bfdf874dfea7fe0babce67aba45ec8a802bac7a0afc65a2a66f7b6a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:21:53.707Z"
 }

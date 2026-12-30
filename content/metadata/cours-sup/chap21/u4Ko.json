@@ -1,0 +1,28 @@
+{
+  "uuid": "u4Ko",
+  "source_path": "cours-sup/chap21/u4Ko.tex",
+  "summary": "Vérifier la divisibilité d'un polynôme réel par un trinôme quadratique et déterminer explicitement le quotient. L'exercice s'appuie sur l'identification des racines complexes conjuguées du diviseur et sur la manipulation des parties réelles et imaginaires de polynômes à coefficients complexes.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "racines complexes conjuguées",
+    "exponentielle complexe",
+    "partie imaginaire",
+    "divisibilité de polynômes",
+    "formules de récurrence trigonométriques"
+  ],
+  "methods": [
+    "vérification de la racine",
+    "décomposition en facteurs linéaires complexes",
+    "calcul de la partie imaginaire",
+    "reconnaissance de la somme géométrique"
+  ],
+  "objects": [
+    "polynôme réel",
+    "trinôme quadratique",
+    "quotient polynômial",
+    "racines complexes"
+  ],
+  "content_hash": "7059b87c7511220e41e66b30a960c44154a69e03f6dc216bcd1360b0a7b089f2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:18:55.084Z"
+}

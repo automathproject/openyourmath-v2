@@ -1,0 +1,25 @@
+{
+  "uuid": "fhmU",
+  "source_path": "cours-sup/chap09/fhmU.tex",
+  "summary": "Démontrer l'existence d'un point fixe pour une application croissante de l'intervalle [0,1] dans lui-même. L'exercice consiste à définir un ensemble de valeurs propres, à établir l'existence de sa borne supérieure via l'axiome de complétude, puis à prouver que cette borne est un point fixe par raisonnement par l'absurde.",
+  "concepts": [
+    "axiome de la borne supérieure",
+    "point fixe",
+    "monotonie d'une fonction",
+    "complétude de l'ensemble des réels",
+    "raisonnement par l'absurde"
+  ],
+  "methods": [
+    "démonstration par l'absurde",
+    "utilisation de la propriété de borne supérieure",
+    "analyse des cas"
+  ],
+  "objects": [
+    "application croissante",
+    "ensemble défini par une inégalité",
+    "borne supérieure"
+  ],
+  "content_hash": "69d4d66a32ac1e6e91741c319e2c2601e965e03099a5e807cef640a9750e02b5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:37:09.370Z"
+}

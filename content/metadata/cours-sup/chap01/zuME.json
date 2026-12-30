@@ -1,0 +1,28 @@
+{
+  "uuid": "zuME",
+  "source_path": "cours-sup/chap01/zuME.tex",
+  "summary": "Démontrer la propriété de l'angle au centre, qui établit que l'angle orienté sous-tendu par un arc au centre d'un cercle est le double de l'angle inscrit sous-tendu par le même arc. L'exercice se situe dans le cadre de la géométrie du plan complexe et demande d'utiliser les affixes pour formaliser cette relation trigonométrique.",
+  "concepts": [
+    "angle au centre",
+    "angle inscrit",
+    "argument d'un nombre complexe",
+    "affixe",
+    "isométrie du plan",
+    "angle orienté"
+  ],
+  "methods": [
+    "réduction par isométries",
+    "calcul d'argument de quotient",
+    "factorisation par les angles moitiés",
+    "paramétrisation trigonométrique"
+  ],
+  "objects": [
+    "cercle",
+    "points du plan complexe",
+    "vecteurs",
+    "nombres complexes de module unitaire"
+  ],
+  "content_hash": "02581713e1ef0d2c4ca276429f1e27a0f5e38962f04fb082152d1ba6b7427060",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:55:03.301Z"
+}

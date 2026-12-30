@@ -1,0 +1,27 @@
+{
+  "uuid": "dFs2",
+  "source_path": "cours-sup/chap25/dFs2.tex",
+  "summary": "L'exercice demande de démontrer l'inversibilité d'une matrice de permutation spécifique (anti-diagonale) et de calculer son inverse. Il s'agit ensuite d'exploiter cette propriété pour montrer qu'une matrice triangulaire inférieure est semblable à une matrice triangulaire supérieure via une conjugaison par cette matrice.",
+  "concepts": [
+    "matrice de permutation",
+    "matrice inversible",
+    "matrice semblable",
+    "matrice triangulaire inférieure",
+    "matrice triangulaire supérieure",
+    "matrice identité"
+  ],
+  "methods": [
+    "calcul de l'inverse par vérification de la relation P^2 = I",
+    "conjugaison de matrice",
+    "calcul matriciel par unités de base",
+    "symétrie par rapport aux diagonales"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice anti-diagonale",
+    "matrice triangulaire"
+  ],
+  "content_hash": "50bb6610a1a21ac614fecb014800fae5089f2f9963bf01b9e21325a7a12d1db5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:36:39.012Z"
+}

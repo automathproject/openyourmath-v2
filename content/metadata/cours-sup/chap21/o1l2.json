@@ -1,0 +1,24 @@
+{
+  "uuid": "o1l2",
+  "source_path": "cours-sup/chap21/o1l2.tex",
+  "summary": "Déterminer l'expression du reste de la division euclidienne d'un polynôme par le carré d'un binôme, en fonction de la valeur du polynôme et de sa dérivée en la racine du binôme.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "dérivation des polynômes",
+    "évaluation d'un polynôme",
+    "développement limité"
+  ],
+  "methods": [
+    "substitution de la variable",
+    "résolution d'un système linéaire",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "polynôme",
+    "reste de division",
+    "dérivée d'un polynôme"
+  ],
+  "content_hash": "522ed83ca211a1140fb43908fdb4caefe4ad86469fe7985c330ed0103c633423",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:17:19.868Z"
+}

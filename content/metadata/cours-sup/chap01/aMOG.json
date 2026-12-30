@@ -1,0 +1,30 @@
+{
+  "uuid": "aMOG",
+  "source_path": "cours-sup/chap01/aMOG.tex",
+  "summary": "L'exercice porte sur l'étude des sommes de Gauss associées aux racines septièmes de l'unité, en démontrant leurs propriétés de conjugaison et en calculant leurs valeurs exactes via une équation du second degré. Il s'agit ensuite d'exprimer la partie réelle de ces sommes en fonction du cosinus de l'angle 2π/7 pour en déduire le polynôme minimal de ce cosinus.",
+  "concepts": [
+    "racines de l'unité",
+    "conjugaison complexe",
+    "relations entre coefficients et racines",
+    "formules de Moivre",
+    "identités trigonométriques",
+    "polynôme minimal"
+  ],
+  "methods": [
+    "somme géométrique",
+    "calcul du produit de sommes",
+    "résolution d'équation du second degré",
+    "développement trigonométrique",
+    "substitution algébrique"
+  ],
+  "objects": [
+    "somme de puissances d'une racine de l'unité",
+    "nombre complexe",
+    "polynôme du second degré",
+    "polynôme du troisième degré",
+    "cosinus"
+  ],
+  "content_hash": "933c525c33ab41d44066637c04d397f92a1d5fe1c46721c4c2e5ae010530789e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:50:16.913Z"
+}

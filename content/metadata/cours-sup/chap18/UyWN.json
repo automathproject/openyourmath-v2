@@ -1,0 +1,26 @@
+{
+  "uuid": "UyWN",
+  "source_path": "cours-sup/chap18/UyWN.tex",
+  "summary": "Calculer l'intégrale double d'une fonction logarithmique sur un domaine défini par des inégalités linéaires. Le contexte est purement mathématique, impliquant la transformation du domaine d'intégration pour simplifier le calcul.",
+  "concepts": [
+    "intégrale double",
+    "changement de variables",
+    "jacobien",
+    "intégrale impropre",
+    "domaine d'intégration"
+  ],
+  "methods": [
+    "changement de variables linéaire",
+    "calcul du jacobien",
+    "séparation des variables d'intégration",
+    "intégration par parties"
+  ],
+  "objects": [
+    "fonction logarithmique",
+    "domaine polygonal",
+    "matrice jacobienne"
+  ],
+  "content_hash": "5c680837cdf7813d84dcf1a3b8df5618344346c3d3fa1e945f049ec4cb1291bb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:18:18.568Z"
+}

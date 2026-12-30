@@ -1,0 +1,25 @@
+{
+  "uuid": "eHAc",
+  "source_path": "cours-sup/chap03/eHAc.tex",
+  "summary": "Calculer la distance d'un point à une droite de l'espace définie comme l'intersection de deux plans. L'exercice implique de déterminer un vecteur directeur de la droite et un point appartenant à celle-ci pour appliquer la formule de distance.",
+  "concepts": [
+    "distance d'un point à une droite",
+    "produit vectoriel",
+    "vecteur directeur",
+    "intersection de plans",
+    "norme d'un vecteur"
+  ],
+  "methods": [
+    "calcul du produit vectoriel des vecteurs normaux",
+    "détermination d'un point de la droite par résolution d'un système",
+    "formule de la distance via le produit vectoriel"
+  ],
+  "objects": [
+    "droite définie par deux équations de plans",
+    "point de l'espace",
+    "vecteurs normaux aux plans"
+  ],
+  "content_hash": "5a903dc38d68bbef2a29493bf445901eb3abf1cbee7554f200d3e5941406a80b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:06:47.114Z"
+}

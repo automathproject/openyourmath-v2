@@ -1,0 +1,28 @@
+{
+  "uuid": "Agu5",
+  "source_path": "cours-sup/chap01/Agu5.tex",
+  "summary": "Démontrer la formule de Héron pour l'aire d'un triangle en utilisant la géométrie du cercle inscrit et les nombres complexes. L'exercice consiste à exprimer les relations géométriques via la forme exponentielle, à manipuler le produit de nombres complexes pour obtenir une identité algébrique, puis à en déduire l'expression de l'aire.",
+  "concepts": [
+    "nombres complexes",
+    "forme exponentielle",
+    "cercle inscrit",
+    "géométrie du triangle",
+    "formule de Héron",
+    "partie imaginaire"
+  ],
+  "methods": [
+    "représentation géométrique par les nombres complexes",
+    "multiplication de nombres complexes sous forme exponentielle",
+    "identification des parties réelles et imaginaires",
+    "décomposition de l'aire en sous-triangles"
+  ],
+  "objects": [
+    "triangle",
+    "rayon du cercle inscrit",
+    "demi-périmètre",
+    "aire du triangle"
+  ],
+  "content_hash": "dcedbda57fc4a164c25838001b7cc129e0d5448116f262a159a568c483a73f5e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:47:17.449Z"
+}

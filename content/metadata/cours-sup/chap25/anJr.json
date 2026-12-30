@@ -1,0 +1,22 @@
+{
+  "uuid": "anJr",
+  "source_path": "cours-sup/chap25/anJr.tex",
+  "summary": "Démontrer que si le produit de deux matrices carrées est nul et que l'une d'elles est inversible, alors l'autre matrice est nécessairement nulle. L'exercice porte sur les propriétés algébriques du produit matriciel et l'existence de l'inverse.",
+  "concepts": [
+    "matrice inversible",
+    "produit matriciel",
+    "matrice nulle",
+    "propriété de l'inverse matriciel"
+  ],
+  "methods": [
+    "multiplication par l'inverse matriciel",
+    "simplification par l'élément neutre"
+  ],
+  "objects": [
+    "matrice carrée",
+    "produit de matrices"
+  ],
+  "content_hash": "e66fc0a863e40a1d253e842bc0626b9ba541cd0bcef4c700bbb7d0234e05bd87",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:36:01.423Z"
+}

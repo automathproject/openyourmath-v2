@@ -1,27 +1,26 @@
 {
   "uuid": "Y8hq",
   "source_path": "exo7/2-L1/Y8hq.tex",
-  "summary": "L'exercice demande de prouver l'existence et l'unicité d'une racine positive pour une équation polynomiale donnée, puis d'étudier la décroissance d'une suite définie par cette racine et sa convergence vers 1/2.",
+  "summary": "L'exercice porte sur l'étude d'une suite définie comme la racine positive unique d'une équation polynomiale de degré n. Il s'agit de prouver l'existence et l'unicité de cette racine, d'établir le caractère décroissant de la suite et de déterminer sa limite en utilisant une relation de récurrence implicite.",
   "concepts": [
-    "équation polynomiale",
-    "racine d'une fonction",
-    "unicité de la solution",
-    "suite numérique",
+    "théorème des valeurs intermédiaires",
+    "monotonie stricte",
     "convergence d'une suite",
-    "limite d'une suite"
+    "encadrement",
+    "polynôme"
   ],
   "methods": [
-    "théorème des valeurs intermédiaires",
-    "dérivation",
-    "étude de la monotonie",
-    "calcul de limite"
+    "étude de la monotonie d'une fonction",
+    "comparaison de suites",
+    "manipulation algébrique pour isoler le terme dominant",
+    "passage à la limite"
   ],
   "objects": [
-    "équation polynomiale",
-    "suite (a_n)",
+    "polynôme de degré n",
+    "suite numérique",
     "racine positive"
   ],
-  "content_hash": "f3d040afe62ae4a7c3110ffd646e50b42a1ef26554e2eb16961f7aac97d055f9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:22:03.842Z"
+  "content_hash": "1eaf82c19db53f38812b67161c721e95f8f62e185adf5b70ed8f949da641abf3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:15:17.965Z"
 }

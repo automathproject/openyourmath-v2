@@ -1,0 +1,25 @@
+{
+  "uuid": "REsE",
+  "source_path": "cours-sup/chap25/REsE.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des matrices réelles d'ordre 2 qui commutent avec une matrice donnée forme un sous-espace vectoriel de l'algèbre des matrices, puis d'en déterminer la dimension. Le contexte est purement algébrique, sans application concrète.",
+  "concepts": [
+    "commutant d'une matrice",
+    "sous-espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "base d'un sous-espace",
+    "linéarité de l'application de commutation"
+  ],
+  "methods": [
+    "identification du noyau d'une application linéaire",
+    "résolution d'un système d'équations matricielles",
+    "détermination d'une base par génération et indépendance linéaire"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "ensemble des matrices commutant avec une matrice fixée",
+    "système générateur"
+  ],
+  "content_hash": "36f7f85d494080f71f71656f81dee7e4e6a7c989599448071cc834e999a68f8e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:33:02.399Z"
+}

@@ -1,27 +1,28 @@
 {
   "uuid": "KJTX",
   "source_path": "exo7/2-L1/KJTX.tex",
-  "summary": "On considère une suite décroissante à termes positifs dont la série converge. On demande de montrer que la limite de n*u_n tend vers 0 quand n tend vers l'infini.",
+  "summary": "Démontrer que si une suite décroissante de termes positifs est sommable, alors le produit de l'indice par le terme général tend vers zéro. L'exercice s'inscrit dans l'étude des séries numériques à termes positifs et des conditions de convergence.",
   "concepts": [
     "série numérique",
-    "suite décroissante",
     "convergence d'une série",
-    "limite de suite",
-    "critère de comparaison"
+    "critère de Cauchy",
+    "suite décroissante",
+    "limite d'une suite",
+    "définition epsilon de la limite"
   ],
   "methods": [
-    "encadrement de somme partielle",
-    "manipulation d'ε",
-    "utilisation de la décroissance"
+    "encadrement de sommes partielles",
+    "argument par l'absurde ou par epsilon",
+    "exploitation de la monotonie de la suite"
   ],
   "objects": [
     "suite numérique",
-    "série numérique",
-    "termes positifs"
+    "somme partielle",
+    "produit de l'indice et du terme général"
   ],
-  "content_hash": "745a6413791ba263dfaa637a7e5d714efd299d7236dbe834ad08e0434b712350",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:11:48.038Z",
+  "content_hash": "2aa851213dfd0a14f57c41b6a0eeaad6ec207397611e0e90aa9a1b5f9d481bc4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:44:15.886Z",
   "previous_content_hash": "720c0fa01715942f1e84bdadfc81d8a9979ca0c10f3c31587803f996638cf6bd",
   "revalidated_at": "2026-09-01T13:56:29.094Z"
 }

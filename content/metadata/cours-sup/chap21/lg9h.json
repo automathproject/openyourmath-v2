@@ -1,0 +1,26 @@
+{
+  "uuid": "lg9h",
+  "source_path": "cours-sup/chap21/lg9h.tex",
+  "summary": "Démontrer que si la différence de deux polynômes réels divise la différence de leurs compositions avec eux-mêmes, alors cette même différence divise la différence de leurs compositions croisées. L'exercice porte sur les propriétés de divisibilité dans l'anneau des polynômes à une variable.",
+  "concepts": [
+    "divisibilité des polynômes",
+    "composition de polynômes",
+    "racine complexe",
+    "multiplicité d'une racine",
+    "identité polynomiale"
+  ],
+  "methods": [
+    "développement en série de puissances",
+    "factorisation de la différence de puissances",
+    "linéarité de la divisibilité",
+    "argument par les racines"
+  ],
+  "objects": [
+    "polynômes réels",
+    "composition de polynômes",
+    "différence de polynômes"
+  ],
+  "content_hash": "65663c192e2d9c3091327a42d403e2962c578aa14e1dae222753e7c8690fcd45",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:15:44.169Z"
+}

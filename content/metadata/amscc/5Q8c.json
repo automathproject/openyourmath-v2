@@ -1,32 +1,29 @@
 {
   "uuid": "5Q8c",
   "source_path": "amscc/5Q8c.tex",
-  "summary": "L'exercice demande d'étudier une application linéaire de ℝ³ dans ℝ³ en déterminant sa matrice dans la base canonique, son polynôme caractéristique, ses valeurs propres et ses sous-espaces propres, puis de montrer sa diagonalisabilité et de trouver une base de vecteurs propres.",
+  "summary": "L'exercice porte sur l'étude complète d'une application linéaire de l'espace vectoriel R^3, incluant la détermination de sa matrice dans la base canonique et son analyse spectrale. Il s'agit de calculer le polynôme caractéristique, d'identifier les valeurs propres et les sous-espaces propres associés, puis de démontrer la diagonalisabilité de l'endomorphisme et de construire une base de vecteurs propres.",
   "concepts": [
     "application linéaire",
     "matrice d'une application linéaire",
     "polynôme caractéristique",
-    "valeur propre",
-    "sous-espace propre",
-    "diagonalisation",
-    "base de vecteurs propres"
-  ],
-  "methods": [
-    "calcul de matrice dans une base",
-    "calcul de polynôme caractéristique",
-    "recherche de valeurs propres",
-    "détermination de sous-espaces propres",
-    "vérification de diagonalisabilité"
-  ],
-  "objects": [
-    "application linéaire",
-    "matrice",
-    "polynôme caractéristique",
     "valeurs propres",
     "sous-espaces propres",
+    "diagonalisation",
+    "matrice symétrique réelle"
+  ],
+  "methods": [
+    "calcul de la matrice par images des vecteurs de base",
+    "développement du déterminant",
+    "résolution de systèmes linéaires homogènes",
+    "critère de diagonalisabilité par somme des dimensions des sous-espaces propres"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "polynôme caractéristique",
+    "vecteurs propres",
     "base de vecteurs propres"
   ],
-  "content_hash": "5dabe22ab790b693f2ce4a70257cc78beff4507a601edf7a8968edf71e85bb85",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:08:12.708Z"
+  "content_hash": "47d152b48c64d6a359eef0b722241143c16aa37aaecc8d3108ee278e23b8fff1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:43:31.522Z"
 }

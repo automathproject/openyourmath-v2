@@ -1,0 +1,25 @@
+{
+  "uuid": "rrms",
+  "source_path": "cours-sup/chap18/rrms.tex",
+  "summary": "Calculer une intégrale double sur un demi-disque défini par une inégalité quadratique. L'exercice implique la transformation du domaine en coordonnées polaires et l'évaluation de l'intégrale résultante.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "intégrales de Wallis",
+    "jacobien",
+    "domaine d'intégration"
+  ],
+  "methods": [
+    "changement de variable en coordonnées polaires",
+    "décomposition en intégrales itérées",
+    "calcul d'intégrale trigonométrique"
+  ],
+  "objects": [
+    "intégrale double",
+    "demi-disque",
+    "fonction rationnelle"
+  ],
+  "content_hash": "64a17d7fe76a38a1e5fbc85a8f2a8b4613ad5690c1e026e0a6af2e6f63b8a7f6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:20:12.582Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "LMLC",
+  "source_path": "cours-sup/chap19/LMLC.tex",
+  "summary": "Démontrer que l'ensemble des éléments d'un groupe qui commutent avec tous les éléments du groupe forme un sous-groupe. Cet ensemble est défini comme le centre du groupe.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "centre d'un groupe",
+    "commutativité",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-groupe",
+    "manipulation algébrique des relations de commutation",
+    "démonstration par inclusion"
+  ],
+  "objects": [
+    "groupe",
+    "ensemble de commutation",
+    "éléments d'un groupe"
+  ],
+  "content_hash": "b9fac131d8d111bacbc34c0c482da4f95dfb22f771ceada263dd4d5823c08208",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:37:33.251Z"
+}

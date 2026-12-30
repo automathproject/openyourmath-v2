@@ -1,0 +1,28 @@
+{
+  "uuid": "AZqr",
+  "source_path": "cours-sup/chap21/AZqr.tex",
+  "summary": "Déterminer l'ensemble des polynômes réels non constants dont la dérivée est un diviseur du polynôme lui-même. L'exercice consiste à caractériser ces polynômes en exploitant les propriétés de la dérivation et de la divisibilité dans l'anneau des polynômes.",
+  "concepts": [
+    "divisibilité dans l'anneau des polynômes",
+    "dérivation des polynômes",
+    "formule de Leibniz",
+    "degré d'un polynôme",
+    "racine multiple",
+    "décomposition en facteurs irréductibles"
+  ],
+  "methods": [
+    "analyse du degré du quotient",
+    "identification des coefficients",
+    "application de la formule de Leibniz",
+    "déduction par récurrence sur l'ordre de la dérivée"
+  ],
+  "objects": [
+    "polynôme réel",
+    "dérivée d'un polynôme",
+    "quotient polynominal",
+    "polynôme de la forme puissance d'un binôme"
+  ],
+  "content_hash": "3210b9d098233e8a7fc3ef74d557bd4e98fe6114b37213a71e11b3eda3915574",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:59:29.573Z"
+}

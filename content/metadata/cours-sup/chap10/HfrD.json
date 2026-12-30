@@ -1,0 +1,29 @@
+{
+  "uuid": "HfrD",
+  "source_path": "cours-sup/chap10/HfrD.tex",
+  "summary": "Étude de la convergence de six suites numériques définies par leur terme général, incluant des formes indéterminées, des oscillations et des croissances comparées. L'exercice couvre des contextes variés tels que les limites liées à l'exponentielle, les suites trigonométriques et les rapports de puissances.",
+  "concepts": [
+    "convergence de suite",
+    "limite de suite",
+    "croissances comparées",
+    "suites extraites",
+    "suite géométrique",
+    "limite usuelle de la fonction logarithme",
+    "limite usuelle de la fonction sinus"
+  ],
+  "methods": [
+    "linéarisation par logarithme",
+    "analyse par classes de congruence",
+    "opérations sur les limites",
+    "changement de variable pour limite usuelle"
+  ],
+  "objects": [
+    "suite numérique",
+    "expression exponentielle",
+    "expression trigonométrique",
+    "fraction rationnelle en puissances"
+  ],
+  "content_hash": "87bfff400fdd4d27288778b06d5a3b7b786034929bf994aa19419f5af84beebd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:01:47.923Z"
+}

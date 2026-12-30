@@ -1,0 +1,25 @@
+{
+  "uuid": "GCcO",
+  "source_path": "cours-sup/chap21/GCcO.tex",
+  "summary": "Résolution d'un système d'équations non linéaires symétriques à trois inconnues dans les nombres complexes. L'exercice consiste à déterminer les triplets de solutions en exploitant les relations entre les coefficients d'un polynôme et ses racines.",
+  "concepts": [
+    "fonctions symétriques",
+    "relations de Newton",
+    "polynôme caractéristique",
+    "décomposition en facteurs irréductibles",
+    "système d'équations algébriques"
+  ],
+  "methods": [
+    "expression en termes de fonctions symétriques",
+    "construction du polynôme dont les inconnues sont les racines",
+    "factorisation de polynôme"
+  ],
+  "objects": [
+    "système symétrique à trois inconnues",
+    "polynôme de degré trois",
+    "triplet de nombres complexes"
+  ],
+  "content_hash": "36e329f8870bb1d01391fc1743056abb9b0f175570c5f9084d91182bb9826133",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:01:36.051Z"
+}

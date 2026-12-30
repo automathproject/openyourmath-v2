@@ -1,0 +1,29 @@
+{
+  "uuid": "7mY2",
+  "source_path": "cours-sup/chap25/7mY2.tex",
+  "summary": "L'exercice demande d'identifier un endomorphisme comme un projecteur à partir de sa matrice, de déterminer des bases de son image et de son noyau, puis de calculer la matrice de cet endomorphisme dans une base adaptée à la décomposition en somme directe de ces sous-espaces.",
+  "concepts": [
+    "projecteur",
+    "image d'un endomorphisme",
+    "noyau d'un endomorphisme",
+    "supplémentarité de sous-espaces vectoriels",
+    "changement de base",
+    "matrice de passage",
+    "formule du rang"
+  ],
+  "methods": [
+    "calcul de la puissance d'une matrice",
+    "résolution de système linéaire homogène",
+    "vérification de la liberté d'une famille de vecteurs",
+    "construction d'une base adaptée"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "endomorphisme",
+    "sous-espace vectoriel",
+    "base vectorielle"
+  ],
+  "content_hash": "89d0e20dd90743e4eb481305589313be94adf7e633ac1b9aa53266d32c876049",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:27:49.088Z"
+}

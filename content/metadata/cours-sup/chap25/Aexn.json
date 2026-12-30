@@ -1,0 +1,26 @@
+{
+  "uuid": "Aexn",
+  "source_path": "cours-sup/chap25/Aexn.tex",
+  "summary": "Vérifier si deux ensembles de matrices carrées de dimension 2 à coefficients entiers forment un groupe pour la multiplication. L'exercice demande de tester les axiomes de groupe, notamment la stabilité par multiplication et l'existence d'inverses, en s'appuyant sur les propriétés du déterminant.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "matrice inversible",
+    "déterminant",
+    "matrice à coefficients entiers"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "contre-exemple",
+    "calcul du déterminant d'un produit",
+    "formule de l'inverse d'une matrice 2x2"
+  ],
+  "objects": [
+    "ensemble de matrices",
+    "matrice carrée 2x2",
+    "matrice identité"
+  ],
+  "content_hash": "cad1789be65351fb2ffe9be98dad9a5d1b4ace861c32e3713e7c5b6ef37c2e6b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:35:17.430Z"
+}

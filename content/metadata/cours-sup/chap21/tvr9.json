@@ -1,0 +1,26 @@
+{
+  "uuid": "tvr9",
+  "source_path": "cours-sup/chap21/tvr9.tex",
+  "summary": "Calculer la somme des produits k(n-k) pour k variant de 1 à n. L'exercice propose une résolution par calcul direct utilisant les formules de sommation, ainsi qu'une approche algébrique exploitant les dérivées de polynômes et l'identification des coefficients.",
+  "concepts": [
+    "sommation",
+    "polynôme",
+    "dérivation",
+    "coefficient d'un polynôme",
+    "produit de polynômes"
+  ],
+  "methods": [
+    "formules de sommation",
+    "dérivation de polynômes",
+    "identification des coefficients",
+    "règle de Leibniz"
+  ],
+  "objects": [
+    "somme finie",
+    "polynôme géométrique",
+    "dérivée seconde"
+  ],
+  "content_hash": "ec2a36d979fb51f1187fc29e611aec669f2be0d36425c806f7fe040f3bc13599",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:18:39.461Z"
+}

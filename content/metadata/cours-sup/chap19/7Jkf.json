@@ -1,0 +1,24 @@
+{
+  "uuid": "7Jkf",
+  "source_path": "cours-sup/chap19/7Jkf.tex",
+  "summary": "Démontrer que l'ensemble des éléments d'ordre fini d'un groupe commutatif constitue un sous-groupe. L'exercice consiste à vérifier les axiomes de sous-groupe (neutre, stabilité par la loi interne, stabilité par l'inverse) en exploitant la commutativité pour la stabilité du produit.",
+  "concepts": [
+    "groupe commutatif",
+    "ordre d'un élément",
+    "sous-groupe",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-groupe",
+    "manipulation des puissances d'éléments",
+    "utilisation de la commutativité"
+  ],
+  "objects": [
+    "ensemble des éléments d'ordre fini",
+    "groupe abélien"
+  ],
+  "content_hash": "934eaa3811bbf9584a635a37cd54df571bda061807682e34b8297987a92bff40",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:34:11.402Z"
+}

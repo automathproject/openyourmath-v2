@@ -1,0 +1,28 @@
+{
+  "uuid": "B1d2",
+  "source_path": "cours-sup/chap01/B1d2.tex",
+  "summary": "Calculer la valeur exacte d'une somme alternée de puissances de cosinus pour un entier naturel n. L'exercice s'inscrit dans le cadre de la trigonométrie et des nombres complexes, en exploitant les propriétés des racines de l'unité.",
+  "concepts": [
+    "nombres complexes",
+    "racines de l'unité",
+    "formule d'Euler",
+    "binôme de Newton",
+    "somme géométrique",
+    "orthogonalité des racines de l'unité"
+  ],
+  "methods": [
+    "expression du cosinus par les exponentielles complexes",
+    "développement par le binôme de Newton",
+    "interversion des sommes",
+    "calcul de somme géométrique"
+  ],
+  "objects": [
+    "somme trigonométrique",
+    "puissance de cosinus",
+    "exponentielle complexe",
+    "coefficient binomial"
+  ],
+  "content_hash": "eb100e9061e2089f7d37b04ed8684fd915c5b00bdbf5ba1f0ff333a8ef5fa251",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:47:29.927Z"
+}

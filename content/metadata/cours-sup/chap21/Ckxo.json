@@ -1,0 +1,24 @@
+{
+  "uuid": "Ckxo",
+  "source_path": "cours-sup/chap21/Ckxo.tex",
+  "summary": "L'exercice demande d'effectuer la division euclidienne de six paires de polynômes à coefficients réels ou complexes. Il s'agit de déterminer le quotient et le reste pour chaque couple, en tenant compte des cas où le degré du dividende est inférieur ou égal à celui du diviseur.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "quotient et reste",
+    "polynôme à coefficients complexes",
+    "degré d'un polynôme"
+  ],
+  "methods": [
+    "division euclidienne",
+    "identification des coefficients",
+    "calcul du reste"
+  ],
+  "objects": [
+    "polynôme",
+    "quotient",
+    "reste"
+  ],
+  "content_hash": "ec4f033d747c289bde6f24ae3d3c4fef70fa6ec6c4c3412239ff7bb827f6e22a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:00:47.927Z"
+}

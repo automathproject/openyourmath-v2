@@ -1,0 +1,27 @@
+{
+  "uuid": "zTRV",
+  "source_path": "cours-sup/chap25/zTRV.tex",
+  "summary": "Démontrer qu'une matrice carrée d'ordre 2, dont le carré est l'identité et qui n'est pas scalaire, est semblable à une matrice diagonale spécifique. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de la classification des endomorphismes par leurs valeurs propres.",
+  "concepts": [
+    "matrices semblables",
+    "symétrie vectorielle",
+    "décomposition en somme directe",
+    "valeurs propres",
+    "endomorphisme linéaire",
+    "base adaptée"
+  ],
+  "methods": [
+    "construction d'une base adaptée à une somme directe",
+    "diagonalisation par changement de base",
+    "analyse des noyaux des endomorphismes associés aux valeurs propres"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "matrice identité",
+    "matrice diagonale",
+    "endomorphisme de l'espace vectoriel de dimension 2"
+  ],
+  "content_hash": "4f12588f9398517bec08cdc3bfbb17a92a10c8bf23c70cb46438a7f517328d89",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:44:20.915Z"
+}

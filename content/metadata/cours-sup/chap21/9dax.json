@@ -1,0 +1,31 @@
+{
+  "uuid": "9dax",
+  "source_path": "cours-sup/chap21/9dax.tex",
+  "summary": "Démonstration du théorème fondamental de l'algèbre (théorème de d'Alembert-Gauss) par l'absurde, en supposant l'existence d'un polynôme complexe non constant sans racine. L'exercice utilise les propriétés topologiques du plan complexe (compacité, continuité) pour montrer que l'inverse du module du polynôme atteint un maximum, puis exploite la structure algébrique de ce maximum pour aboutir à une contradiction.",
+  "concepts": [
+    "théorème fondamental de l'algèbre",
+    "théorème de Bolzano-Weierstrass",
+    "borne supérieure",
+    "continuité des fonctions polynomiales",
+    "inégalité triangulaire",
+    "valuation d'un polynôme",
+    "racines de l'unité"
+  ],
+  "methods": [
+    "démonstration par l'absurde",
+    "extraction d'une sous-suite convergente",
+    "estimation asymptotique du module d'un polynôme",
+    "changement de variable polynomiale",
+    "passage à la limite"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "fonction inverse du module",
+    "disque fermé",
+    "suite de nombres complexes",
+    "racine p-ième"
+  ],
+  "content_hash": "903fd7fb0b262bee47be8d5a0f6c2d0a33e59899b3de5b35220009b441a7a0f4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:58:58.721Z"
+}

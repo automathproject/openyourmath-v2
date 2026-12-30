@@ -1,0 +1,26 @@
+{
+  "uuid": "Ah0n",
+  "source_path": "cours-sup/chap02/Ah0n.tex",
+  "summary": "Démontrer l'identité du parallélogramme, qui établit l'égalité entre la somme des carrés des longueurs des diagonales et la somme des carrés des longueurs des côtés. L'exercice se situe dans le cadre de la géométrie du plan euclidien.",
+  "concepts": [
+    "produit scalaire",
+    "relation de Chasles",
+    "propriété du milieu d'un segment",
+    "norme d'un vecteur",
+    "géométrie vectorielle"
+  ],
+  "methods": [
+    "décomposition vectorielle par un point intermédiaire",
+    "développement du produit scalaire",
+    "simplification par opposition de vecteurs"
+  ],
+  "objects": [
+    "parallélogramme",
+    "vecteurs",
+    "diagonales",
+    "côtés"
+  ],
+  "content_hash": "8fd116920e7f28f5201d0e824d469435d7da793dd9957b494051694de21ab0c6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:09:29.497Z"
+}

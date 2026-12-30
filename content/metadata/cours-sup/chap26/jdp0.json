@@ -1,0 +1,25 @@
+{
+  "uuid": "jdp0",
+  "source_path": "cours-sup/chap26/jdp0.tex",
+  "summary": "Démontrer que l'ordre de toute permutation de l'ensemble des cinq éléments est inférieur ou égal à six. L'exercice s'inscrit dans l'étude des groupes de permutations et de la structure cyclique des éléments.",
+  "concepts": [
+    "groupe de permutation",
+    "décomposition en cycles",
+    "ordre d'un élément",
+    "cycle disjoint",
+    "identité du groupe"
+  ],
+  "methods": [
+    "décomposition en cycles à supports disjoints",
+    "calcul du plus petit commun multiple",
+    "analyse des cas selon la signature cyclique"
+  ],
+  "objects": [
+    "permutation",
+    "cycle",
+    "groupe symétrique"
+  ],
+  "content_hash": "2ed7453b463f4c008f7590084dec0a5d6d830655d581b592295cdbbe60f94d32",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:44:16.748Z"
+}

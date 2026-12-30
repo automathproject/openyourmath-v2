@@ -1,0 +1,25 @@
+{
+  "uuid": "VZ46",
+  "source_path": "cours-sup/chap10/VZ46.tex",
+  "summary": "Démontrer la convergence d'une suite définie comme la somme partielle d'une série dont les termes sont des produits d'inverses d'entiers strictement croissants. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de leurs propriétés de convergence.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "convergence d'une suite",
+    "majoration de suite",
+    "monotonie d'une suite",
+    "série géométrique"
+  ],
+  "methods": [
+    "démonstration de la monotonie par différence de termes consécutifs",
+    "majoration terme à terme",
+    "comparaison avec une série géométrique"
+  ],
+  "objects": [
+    "suite numérique",
+    "produit fini",
+    "suite d'entiers strictement croissante"
+  ],
+  "content_hash": "7c28ab9820f7bfbb5c7dbe196e7e37194d6eee03c8600b49489ebfa0c491fcf9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:12:47.482Z"
+}

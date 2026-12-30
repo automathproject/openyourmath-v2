@@ -1,0 +1,28 @@
+{
+  "uuid": "LATn",
+  "source_path": "cours-sup/chap21/LATn.tex",
+  "summary": "L'exercice demande de déterminer le quotient euclidien d'une famille de polynômes par un carré de binôme, puis d'étudier l'existence, l'unicité et la convergence de la suite des racines positives de l'équation associée au quotient. Il s'agit de calculer la limite de cette suite en utilisant la convergence des polynômes et la continuité.",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "racine multiple",
+    "théorème des valeurs intermédiaires",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "continuité d'une fonction"
+  ],
+  "methods": [
+    "décomposition en facteurs irréductibles",
+    "étude de la monotonie par dérivée",
+    "encadrement et passage à la limite",
+    "estimation d'erreur"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "suite numérique",
+    "quotient euclidien",
+    "équation polynomiale"
+  ],
+  "content_hash": "f4d3fdb69c3d20c9399ec604e73e392612a361fa0777a6644a75909362fca3f5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:03:55.380Z"
+}

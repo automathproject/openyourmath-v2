@@ -1,0 +1,26 @@
+{
+  "uuid": "yIzb",
+  "source_path": "cours-sup/chap22/yIzb.tex",
+  "summary": "Décomposer en éléments simples sur le corps des réels la fraction rationnelle inverse du polynôme X^4+1. L'exercice exploite la parité de la fonction pour simplifier la détermination des coefficients après factorisation du dénominateur.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "parité d'une fonction",
+    "unicité de la décomposition en éléments simples",
+    "factorisation de polynôme"
+  ],
+  "methods": [
+    "factorisation par complétion de carré",
+    "exploitation de la parité",
+    "identification des coefficients",
+    "substitution de valeurs particulières"
+  ],
+  "objects": [
+    "polynôme de degré 4",
+    "fraction rationnelle",
+    "polynôme quadratique irréductible"
+  ],
+  "content_hash": "c277d2a4c077e3bd4130d76ffc5c2f5e810ffc36bc8abf8b40e3cac6d2a9dbf2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:20:46.325Z"
+}

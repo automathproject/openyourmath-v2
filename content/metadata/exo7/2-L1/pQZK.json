@@ -1,27 +1,30 @@
 {
   "uuid": "pQZK",
   "source_path": "exo7/2-L1/pQZK.tex",
-  "summary": "L'exercice demande de déterminer la nature et la somme d'une série numérique en utilisant les intégrales de Wallis pour comparaison.",
+  "summary": "Déterminer la nature et calculer la somme d'une série numérique alternée dont les termes sont des coefficients binomiaux pondérés par des puissances de deux. L'exercice s'appuie sur l'identification de ces termes avec les intégrales de Wallis pour transformer la somme en une intégrale définie.",
   "concepts": [
     "intégrales de Wallis",
-    "série numérique",
-    "convergence absolue",
-    "convergence conditionnelle",
-    "comparaison de séries"
+    "série numérique alternée",
+    "convergence semi-convergente",
+    "critère des séries alternées",
+    "coefficient binomial",
+    "somme d'une série"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "calcul d'intégrales",
-    "analyse de la convergence"
+    "comparaison avec des intégrales",
+    "somme d'une suite géométrique",
+    "changement de variable trigonométrique",
+    "estimation de l'erreur de troncature"
   ],
   "objects": [
-    "série alternée",
-    "intégrale de Wallis",
-    "termes généraux"
+    "série numérique",
+    "intégrale définie",
+    "coefficient binomial",
+    "fonction trigonométrique"
   ],
-  "content_hash": "94b11fc1a7176c4ce23339a9fdf7a86da47fa4f180c743d11cb9b66acc809c41",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:33:35.942Z",
+  "content_hash": "8b128a122b699d47f81855d07559131522588a69db39e31f59c0e8003ba7967d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:50:41.025Z",
   "previous_content_hash": "abb4ab12c43d6e202937c50ceaec12ae7eb70e28ecdafa284c03c40dff07ad22",
   "revalidated_at": "2026-09-01T13:56:32.297Z"
 }

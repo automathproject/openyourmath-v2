@@ -1,0 +1,27 @@
+{
+  "uuid": "kXS4",
+  "source_path": "cours-sup/chap25/kXS4.tex",
+  "summary": "L'exercice demande d'étudier les propriétés algébriques d'un sous-ensemble de matrices carrées d'ordre 2 défini par une paramétrisation linéaire. Il s'agit de vérifier qu'il s'agit d'un sous-espace vectoriel et d'un sous-anneau commutatif, puis de caractériser ses éléments inversibles et ses diviseurs de zéro.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "sous-anneau",
+    "anneau commutatif",
+    "élément inversible",
+    "diviseur de zéro",
+    "isomorphisme d'espaces vectoriels"
+  ],
+  "methods": [
+    "vérification de la stabilité par addition et multiplication",
+    "calcul de la matrice inverse",
+    "résolution de système d'équations algébriques",
+    "construction d'une base par images de vecteurs de base"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "famille de matrices paramétrées",
+    "application linéaire"
+  ],
+  "content_hash": "08a02e738745c65cf2b6701d9d51ab8d38b63e5b28f62578fe343d226d0b08d8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:44:42.056Z"
+}

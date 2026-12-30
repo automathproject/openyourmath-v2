@@ -1,0 +1,28 @@
+{
+  "uuid": "t0zK",
+  "source_path": "cours-sup/chap02/t0zK.tex",
+  "summary": "Démontrer qu'une droite définie par des points spécifiques d'un carré est tangente à son cercle inscrit et que son intersection avec une autre droite appartient au cercle circonscrit. L'exercice se situe dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "géométrie analytique",
+    "tangence d'une droite à un cercle",
+    "cercle inscrit",
+    "cercle circonscrit",
+    "distance point-droite",
+    "équation cartésienne d'une droite"
+  ],
+  "methods": [
+    "choix d'un repère orthonormé",
+    "calcul de coordonnées par intersection de droites",
+    "calcul de la distance d'un point à une droite",
+    "vérification de l'équation d'un cercle"
+  ],
+  "objects": [
+    "carré",
+    "droite",
+    "cercle",
+    "point milieu"
+  ],
+  "content_hash": "c504cc2dccbde1a1517c36ea5db6195e76bdc8ee5f6e3110c410b60fdc1609bd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:01:45.470Z"
+}

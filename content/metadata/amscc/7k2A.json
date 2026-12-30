@@ -1,30 +1,28 @@
 {
   "uuid": "7k2A",
   "source_path": "amscc/7k2A.tex",
-  "summary": "L'exercice demande de calculer le polynôme caractéristique d'une matrice A, d'en déterminer les valeurs propres, les sous-espaces propres associés, puis de montrer la diagonalisabilité de A. Il s'agit ensuite de trouver une matrice diagonale D semblable à A et une matrice de passage P, pour finalement exprimer An pour tout entier naturel n.",
+  "summary": "L'exercice porte sur la réduction complète d'un endomorphisme de l'espace vectoriel R^3, représenté par une matrice carrée 3x3. Il s'agit de déterminer ses valeurs propres, ses sous-espaces propres, de vérifier sa diagonalisabilité et d'en déduire la formule explicite de la puissance n-ième de la matrice.",
   "concepts": [
     "polynôme caractéristique",
-    "valeur propre",
+    "valeurs propres",
     "sous-espace propre",
     "diagonalisation",
-    "matrice semblable",
+    "similarité de matrices",
     "puissance d'une matrice"
   ],
   "methods": [
-    "calcul du polynôme caractéristique",
-    "recherche des valeurs propres",
-    "détermination des sous-espaces propres",
-    "vérification de la diagonalisabilité",
-    "construction de la matrice de passage"
+    "calcul du déterminant",
+    "résolution de systèmes linéaires homogènes",
+    "construction de la matrice de passage",
+    "récurrence pour les puissances de matrices"
   ],
   "objects": [
-    "matrice carrée",
-    "valeurs propres",
+    "matrice carrée 3x3",
     "vecteurs propres",
     "matrice diagonale",
-    "matrice de passage"
+    "matrice inversible"
   ],
-  "content_hash": "7930b8e85660cd5e5708ca82634bf494f8ac08cfc1398e53ce9f382521e3218d",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:10:07.842Z"
+  "content_hash": "2634affd5527b21701e4c4238f165ed1b70b052ff67ee4ff773ac4ab8cb25959",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:43:45.082Z"
 }

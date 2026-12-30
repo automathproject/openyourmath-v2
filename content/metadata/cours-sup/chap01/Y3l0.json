@@ -1,0 +1,29 @@
+{
+  "uuid": "Y3l0",
+  "source_path": "cours-sup/chap01/Y3l0.tex",
+  "summary": "Résolution dans l'ensemble des réels de huit équations trigonométriques impliquant des fonctions sinus, cosinus et tangente. L'exercice couvre des formes variées incluant des arguments multiples, des combinaisons linéaires et des équations rationnelles en sinus.",
+  "concepts": [
+    "équations trigonométriques",
+    "formules d'addition",
+    "formules de double angle",
+    "congruence modulo",
+    "réciprocité des fonctions trigonométriques",
+    "équation polynomiale"
+  ],
+  "methods": [
+    "réduction à une équation de la forme cos(u) = cos(v)",
+    "réduction à une équation de la forme tan(u) = tan(v)",
+    "changement de variable",
+    "factorisation par extraction d'un facteur commun",
+    "résolution d'une équation du second degré"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "argument linéaire",
+    "polynôme du second degré",
+    "ensemble des solutions"
+  ],
+  "content_hash": "0eadbe6dc9282f3782bd319da7a7c3886f4a63643a8a88943bfbbf544fac2e81",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:49:36.592Z"
+}

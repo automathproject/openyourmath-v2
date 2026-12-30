@@ -1,0 +1,26 @@
+{
+  "uuid": "4Nw7",
+  "source_path": "cours-sup/chap21/4Nw7.tex",
+  "summary": "Déterminer l'ensemble des polynômes réels vérifiant une relation fonctionnelle reliant la valeur du polynôme en X² à sa valeur en X. L'exercice consiste à identifier la structure factorisée de ces polynômes en exploitant les propriétés de leurs racines.",
+  "concepts": [
+    "polynôme",
+    "racine d'un polynôme",
+    "factorisation",
+    "polynôme constant",
+    "récurrence"
+  ],
+  "methods": [
+    "recherche de racines par substitution",
+    "factorisation itérative",
+    "argument par l'infini des racines",
+    "récurrence sur les puissances de 2"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "équation fonctionnelle polynomiale",
+    "polynôme constant"
+  ],
+  "content_hash": "70fa2d519755b7fa3dc4080552fba2d14a3d1554d73216487c023c68c0d0a831",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:57:15.934Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "jabk",
+  "source_path": "cours-sup/chap18/jabk.tex",
+  "summary": "Calcul de l'intégrale double de la distance à l'origine sur un domaine triangulaire défini par des inégalités linéaires. L'exercice implique la transformation du domaine en coordonnées polaires et l'évaluation de l'intégrale résultante par décomposition en éléments simples.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "jacobien",
+    "décomposition en éléments simples",
+    "intégrale rationnelle"
+  ],
+  "methods": [
+    "changement de variable en coordonnées polaires",
+    "détermination des bornes d'intégration",
+    "changement de variable",
+    "décomposition en éléments simples"
+  ],
+  "objects": [
+    "intégrale double",
+    "domaine triangulaire",
+    "fraction rationnelle",
+    "fonction logarithmique"
+  ],
+  "content_hash": "132d362496d553e8448a6ecf42dae0b5a2f48e26c85f28c0a480d6638ea19da0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:19:29.313Z"
+}

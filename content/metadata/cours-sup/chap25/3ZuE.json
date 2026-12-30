@@ -1,0 +1,28 @@
+{
+  "uuid": "3ZuE",
+  "source_path": "cours-sup/chap25/3ZuE.tex",
+  "summary": "L'exercice demande de caractériser les endomorphismes de rang 1 d'un espace vectoriel de dimension finie, en démontrant l'existence d'une base adaptée rendant la matrice diagonale avec un seul coefficient non nul, et en établissant l'équivalence entre le rang de l'endomorphisme et la décomposition de sa matrice en produit de deux vecteurs colonnes.",
+  "concepts": [
+    "rang d'un endomorphisme",
+    "somme directe",
+    "matrices semblables",
+    "matrice de passage",
+    "image et noyau",
+    "décomposition en produit de vecteurs colonnes"
+  ],
+  "methods": [
+    "construction d'une base adaptée à une somme directe",
+    "calcul de la matrice dans une base adaptée",
+    "utilisation de la formule du rang",
+    "changement de base pour les matrices"
+  ],
+  "objects": [
+    "endomorphisme de rang 1",
+    "matrice carrée",
+    "vecteurs colonnes",
+    "base de l'espace vectoriel"
+  ],
+  "content_hash": "e2fe5eca2856c20263d9bccf35565f2750d48bc113ea969ceba056ef973ef1e9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:26:19.207Z"
+}

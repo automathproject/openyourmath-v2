@@ -1,0 +1,22 @@
+{
+  "uuid": "rzuv",
+  "source_path": "cours-sup/chap18/rzuv.tex",
+  "summary": "Calculer l'intégrale double d'une fonction polynomiale sur un disque centré à l'origine. L'exercice met en évidence l'annulation de l'intégrale due à la parité de la fonction intégrande par rapport à l'un des axes de symétrie du domaine.",
+  "concepts": [
+    "intégrale double",
+    "symétrie du domaine",
+    "parité des fonctions",
+    "fonction impaire"
+  ],
+  "methods": [
+    "argument de symétrie",
+    "analyse de la parité"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "disque fermé"
+  ],
+  "content_hash": "0aca52c3479df50d442e597759fc830bed449aea191b0f14a0cba24b5280854f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:20:32.799Z"
+}

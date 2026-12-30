@@ -1,27 +1,27 @@
 {
   "uuid": "y21x",
   "source_path": "exo7/2-L1/y21x.tex",
-  "summary": "On étudie la convergence d'une suite réelle dont la suite des carrés converge vers une limite λ. L'exercice demande d'analyser le comportement de la suite originale.",
+  "summary": "Analyser le comportement asymptotique d'une suite réelle à partir de la convergence de sa suite des carrés. L'exercice demande de déterminer les conditions de convergence ou de divergence de la suite initiale en fonction de la valeur de la limite des carrés.",
   "concepts": [
-    "convergence de suite",
-    "limite de suite",
-    "suite réelle",
-    "suite des carrés",
-    "valeur absolue"
+    "convergence d'une suite",
+    "bornitude",
+    "valeurs d'adhérence",
+    "continuité de la fonction racine carrée",
+    "divergence d'une suite"
   ],
   "methods": [
-    "passage à la limite",
-    "inégalité triangulaire",
-    "encadrement"
+    "analyse par cas",
+    "utilisation de la relation entre valeur absolue et carré",
+    "construction de contre-exemples"
   ],
   "objects": [
     "suite réelle",
     "suite des carrés",
-    "limite λ"
+    "limite finie"
   ],
-  "content_hash": "eda04f5233bd4d495fce7a04bbbfbe13b9c259fdf59daf1106b10ac529e4ee2e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:42:43.296Z",
+  "content_hash": "653f39c9869d82c6e266a32379666a725df09ceab00440f1bb72a1e8d52d16b6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:37:04.892Z",
   "previous_content_hash": "8b3956873581d6fa4f73d976b236447ced72d95bb63ff55ef8557ae656c9c7ed",
   "revalidated_at": "2026-09-01T13:56:32.975Z"
 }

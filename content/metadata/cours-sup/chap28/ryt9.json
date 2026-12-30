@@ -1,0 +1,28 @@
+{
+  "uuid": "ryt9",
+  "source_path": "cours-sup/chap28/ryt9.tex",
+  "summary": "Identifier la nature géométrique d'une application affine de l'espace définie par ses coordonnées. L'exercice consiste à déterminer si cette transformation est une réflexion en analysant sa partie linéaire et l'ensemble de ses points fixes.",
+  "concepts": [
+    "application affine",
+    "matrice orthogonale",
+    "symétrie orthogonale",
+    "ensemble des points fixes",
+    "plan affine",
+    "vecteur normal"
+  ],
+  "methods": [
+    "décomposition en partie linéaire et translation",
+    "vérification de l'involution",
+    "résolution de système linéaire",
+    "calcul du vecteur déplacement"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "vecteur colonne",
+    "plan affine",
+    "vecteur normal"
+  ],
+  "content_hash": "b09d9a418511f5129ae5b4f558480b31b3345049ed5b881429012ec375d37c5a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:01:31.541Z"
+}

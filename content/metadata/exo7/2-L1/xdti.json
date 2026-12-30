@@ -1,27 +1,27 @@
 {
   "uuid": "xdti",
   "source_path": "exo7/2-L1/xdti.tex",
-  "summary": "Étudier la convergence d'une suite définie par cas selon que l'indice est premier ou non, et montrer que sa limite éventuelle est inférieure à 72.",
+  "summary": "Étude de la convergence d'une suite numérique définie par une condition sur la primalité de l'indice. L'exercice demande de démontrer que si la suite converge, sa limite est inférieure à 72, puis de déterminer sa nature réelle (convergence ou divergence).",
   "concepts": [
-    "suite numérique",
-    "nombre premier",
-    "convergence de suite",
-    "limite de suite",
-    "critère de convergence"
+    "convergence d'une suite",
+    "suite extraite",
+    "théorème des sous-suites",
+    "infinitude des nombres premiers",
+    "majorant d'une suite"
   ],
   "methods": [
-    "étude de cas",
-    "calcul de limite",
-    "comparaison de limites"
+    "analyse de suites extraites",
+    "preuve par l'absurde",
+    "construction d'une sous-suite divergente"
   ],
   "objects": [
-    "suite définie par cas",
-    "indice entier",
-    "limite supérieure"
+    "suite numérique",
+    "ensemble des nombres premiers",
+    "limite"
   ],
-  "content_hash": "ecd2ebf0fe9a2f682d279b71d116b172a149f9e6e971eb8bf2af4905322e4da1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:42:35.042Z",
+  "content_hash": "798666907349c2427b7d28d17ae13b98cb44dbee8b21c7d121f1af1e63ed7fbb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:36:54.163Z",
   "previous_content_hash": "e04ecc17a87db7977fb15e6693990d640f759e18c9f46a41bda8c565a87f0ac8",
   "revalidated_at": "2026-09-01T13:56:32.951Z"
 }

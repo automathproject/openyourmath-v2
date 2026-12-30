@@ -1,27 +1,26 @@
 {
   "uuid": "rafr",
   "source_path": "exo7/2-L1/rafr.tex",
-  "summary": "L'exercice demande d'exprimer une suite définie par un produit de nombres impairs sur un produit de nombres pairs en utilisant des factorielles, puis d'étudier la convergence de cette suite et d'une suite dérivée.",
+  "summary": "L'exercice porte sur l'étude de la convergence d'une suite définie par un produit de fractions alternées. Il demande d'exprimer le terme général à l'aide de factorielles, de prouver la convergence de la suite et d'une suite associée, puis d'établir que la limite de cette dernière est strictement positive.",
   "concepts": [
-    "factorielles",
-    "convergence de suite",
-    "limite infinie",
-    "produit de termes",
-    "suite définie par récurrence"
+    "convergence des suites",
+    "critère de convergence par le rapport",
+    "monotonie et bornes",
+    "factorielle",
+    "équivalent asymptotique"
   ],
   "methods": [
-    "réécriture en termes de factorielles",
-    "étude de la limite",
+    "manipulation algébrique de factorielles",
+    "analyse du rapport des termes consécutifs",
     "comparaison de suites",
-    "utilisation de l'inégalité de Cauchy"
+    "passage à la limite"
   ],
   "objects": [
-    "suite $u_n$",
-    "suite $v_n$",
-    "limite $\\alpha$",
-    "produit de termes"
+    "suite numérique",
+    "produit fini",
+    "factorielle"
   ],
-  "content_hash": "98968f6c47faca559cb88c1d7017113ec57c63ace14d9429175fb4666c78dc38",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:36:05.345Z"
+  "content_hash": "9c1afb10aabecc8320a48a23ec8503081c728885322f0490704e73fdd242eb40",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:30:11.363Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "gdaX",
+  "source_path": "cours-sup/chap10/gdaX.tex",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence du premier ordre impliquant une racine carrée. L'exercice demande de déterminer la limite de la suite en fonction de son terme initial, en identifiant le point fixe associé au nombre d'or.",
+  "concepts": [
+    "suite récurrente",
+    "point fixe",
+    "monotonie d'une suite",
+    "bornitude",
+    "convergence d'une suite",
+    "stabilité d'un intervalle"
+  ],
+  "methods": [
+    "étude du signe de la différence entre l'image et l'abscisse",
+    "analyse de la position du graphe par rapport à la bissectrice",
+    "démonstration par récurrence de la stabilité d'un intervalle",
+    "théorème de convergence monotone"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction de la variable réelle",
+    "nombre d'or"
+  ],
+  "content_hash": "a9b43affbdc17cdf6dcc64071402516ede1526ac67b8792ee87e55472da179f6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:23:07.643Z"
+}

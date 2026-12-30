@@ -1,28 +1,27 @@
 {
   "uuid": "bmfB",
   "source_path": "exo7/2-L1/bmfB.tex",
-  "summary": "L'exercice demande de montrer que deux suites définies par des sommes de termes factoriels sont adjacentes, puis d'en déduire une approximation de la constante e avec une précision de 1/1000. Ensuite, il faut démontrer l'irrationalité de e.",
+  "summary": "L'exercice demande de démontrer que deux suites définies par des sommes partielles de la série de l'exponentielle sont adjacentes, d'en déduire une valeur approchée de la constante e, et de prouver l'irrationalité de cette constante. Le contexte est l'analyse des suites numériques et les propriétés arithmétiques de la constante e.",
   "concepts": [
-    "suite numérique",
-    "convergence",
     "suites adjacentes",
-    "constante e",
+    "série convergente",
     "irrationalité",
-    "approximation numérique"
+    "limite d'une suite",
+    "monotonie des suites"
   ],
   "methods": [
-    "encadrement de suite",
-    "limite de suite",
-    "comparaison de suites",
-    "raisonnement par l'absurde"
+    "démonstration par l'absurde",
+    "analyse de la monotonie par différence",
+    "encadrement et approximation numérique",
+    "manipulation algébrique de sommes finies"
   ],
   "objects": [
-    "suite factorielle",
+    "suite numérique",
+    "somme partielle",
     "constante e",
-    "approximation numérique",
-    "suites adjacentes"
+    "factielle"
   ],
-  "content_hash": "950cc0806d8b2b5c4dc13946fb360fca1d592be0d4bc2ee61b1ef041396ecef4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:24:42.270Z"
+  "content_hash": "86bae8a5bd533533602434a0357bb201e924c7ba75774de101ed144f7b36c6ea",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:18:30.591Z"
 }

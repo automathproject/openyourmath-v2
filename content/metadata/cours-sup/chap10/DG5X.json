@@ -1,0 +1,26 @@
+{
+  "uuid": "DG5X",
+  "source_path": "cours-sup/chap10/DG5X.tex",
+  "summary": "Démontrer la convergence vers zéro d'une suite définie comme une moyenne pondérée des termes d'une suite convergente vers zéro. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de la convergence au sens de la définition epsilon.",
+  "concepts": [
+    "convergence d'une suite",
+    "définition epsilon de la limite",
+    "inégalité triangulaire",
+    "majoration de somme",
+    "convergence en moyenne"
+  ],
+  "methods": [
+    "découpage de la somme",
+    "majoration terme à terme",
+    "argument epsilon",
+    "estimation asymptotique"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme pondérée",
+    "moyenne de type Cesàro"
+  ],
+  "content_hash": "c56f7cada049c74c03f70a4dbd32a9e637f14f6bbf6f70e148cf666df936a873",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:57:36.663Z"
+}

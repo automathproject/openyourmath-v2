@@ -1,0 +1,25 @@
+{
+  "uuid": "NOc8",
+  "source_path": "cours-sup/chap25/NOc8.tex",
+  "summary": "Déterminer l'inverse d'une matrice carrée triangulaire inférieure à deux diagonales (diagonale principale unitaire et sous-diagonale constante). L'exercice s'inscrit dans le cadre de l'algèbre linéaire, en lien avec les changements de base et la structure des matrices triangulaires.",
+  "concepts": [
+    "matrice inversible",
+    "matrice triangulaire",
+    "changement de base",
+    "matrice de passage",
+    "déterminant d'une matrice triangulaire"
+  ],
+  "methods": [
+    "résolution par récurrence",
+    "expression des vecteurs de base",
+    "calcul de la matrice de passage"
+  ],
+  "objects": [
+    "matrice carrée",
+    "base vectorielle",
+    "vecteurs de la base canonique"
+  ],
+  "content_hash": "57ee5dea761d0216ee3102c22696fd9599938f90e46e5ab06c78e70ec44c70d0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:31:34.226Z"
+}

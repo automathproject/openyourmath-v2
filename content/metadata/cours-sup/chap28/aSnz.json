@@ -1,0 +1,28 @@
+{
+  "uuid": "aSnz",
+  "source_path": "cours-sup/chap28/aSnz.tex",
+  "summary": "Déterminer le lieu géométrique du milieu d'un segment reliant un point d'une droite à son image par une rotation de 90 degrés, dans le contexte d'un carré. L'exercice consiste à identifier la transformation géométrique reliant le point mobile à son milieu et à appliquer cette transformation à la droite support du point.",
+  "concepts": [
+    "rotation plane",
+    "similitude directe",
+    "lieu géométrique",
+    "milieu d'un segment",
+    "géométrie affine euclidienne",
+    "image d'une droite par une similitude"
+  ],
+  "methods": [
+    "identification de la rotation",
+    "composition de transformations géométriques",
+    "calcul de l'image d'une droite",
+    "détermination de points caractéristiques"
+  ],
+  "objects": [
+    "carré",
+    "point mobile sur une droite",
+    "milieu d'un segment",
+    "droite"
+  ],
+  "content_hash": "703106fcc35b1af14af5b7fb1b71430a8f9151ec139e476581bc2a61a9951f4e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:58:07.196Z"
+}

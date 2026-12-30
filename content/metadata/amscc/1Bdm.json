@@ -1,30 +1,28 @@
 {
   "uuid": "1Bdm",
   "source_path": "amscc/1Bdm.tex",
-  "summary": "L'exercice demande de tester une hypothèse sur la moyenne d'une loi normale à partir d'un échantillon de 13 trajets, avec un risque de première espèce de 5%. Il s'agit ensuite d'étudier graphiquement la puissance du test en fonction de différentes valeurs alternatives.",
+  "summary": "L'exercice demande de réaliser un test d'hypothèse sur la moyenne d'une population normale à variance inconnue, en déterminant la décision au seuil de 5% et en calculant le risque de deuxième espèce. Il requiert ensuite de tracer la courbe de puissance du test en fonction de la valeur de la moyenne sous l'hypothèse alternative.",
   "concepts": [
-    "test d'hypothèse",
-    "loi normale",
-    "moyenne d'une loi normale",
+    "test d'hypothèse sur la moyenne",
+    "loi de Student",
     "risque de première espèce",
-    "puissance d'un test",
-    "hypothèse nulle",
-    "hypothèse alternative"
+    "risque de deuxième espèce",
+    "puissance du test",
+    "écart-type inconnu"
   ],
   "methods": [
-    "test de Student",
-    "calcul de la statistique de test",
-    "comparaison avec la valeur critique",
-    "analyse graphique de la puissance"
+    "construction de la statistique de test",
+    "détermination de la région critique",
+    "calcul de la probabilité de rejet sous l'hypothèse alternative",
+    "représentation graphique de la fonction de puissance"
   ],
   "objects": [
-    "échantillon de temps de trajet",
-    "moyenne empirique",
-    "écart-type empirique",
-    "valeur critique",
-    "puissance du test"
+    "échantillon de données numériques",
+    "statistique de Student",
+    "fonction de puissance",
+    "paramètre de non-centralité"
   ],
-  "content_hash": "c95bc4e4b10ad7eac7fc6f4619a8fd5fff4022374ce23c3170ec88dc65a6fad0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T12:30:10.321Z"
+  "content_hash": "93d3058e4081f72e7cb67e3ad453f82e291c0eca3785c5e46ec32603387d9ab2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:46:50.392Z"
 }

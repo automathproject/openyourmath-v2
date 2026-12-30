@@ -1,27 +1,28 @@
 {
   "uuid": "8BKY",
   "source_path": "exo7/2-L1/8BKY.tex",
-  "summary": "L'exercice demande de démontrer une approximation de la factorielle n! en utilisant une formule asymptotique précise.",
+  "summary": "Démontrer la formule de Stirling avec un terme d'erreur explicite d'ordre 1/n. L'exercice consiste à affiner l'asymptotique de la factorielle en déterminant la vitesse de convergence de la suite logarithmique associée.",
   "concepts": [
-    "approximation de Stirling",
+    "formule de Stirling",
     "développement asymptotique",
-    "factorielles",
-    "notation O",
-    "analyse asymptotique"
+    "convergence de suite",
+    "logarithme népérien",
+    "factorielle"
   ],
   "methods": [
-    "développement asymptotique",
-    "approximation de Stirling",
-    "analyse des restes"
+    "développement limité",
+    "somme de différences successives",
+    "comparaison avec une intégrale",
+    "exponentiation d'un développement asymptotique"
   ],
   "objects": [
-    "factorielles",
-    "développement asymptotique",
-    "notation O"
+    "suite numérique",
+    "factorielle",
+    "logarithme de la factorielle"
   ],
-  "content_hash": "f221ab91c4a20be41386f7e216d88fd22addd5e90a51452b81e806b74bc8b176",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:02:21.862Z",
+  "content_hash": "90426bec986ae0a68b92d0420708bdfd03c0bd915a24097c7417939d9b8c20a3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:41:37.119Z",
   "previous_content_hash": "a4a776f3afdc967da3385dee075430ecafcf7ef64c0660e7a04f2fb09166f919",
   "revalidated_at": "2026-09-01T13:56:28.260Z"
 }

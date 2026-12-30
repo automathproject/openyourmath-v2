@@ -1,0 +1,28 @@
+{
+  "uuid": "hSYy",
+  "source_path": "cours-sup/chap25/hSYy.tex",
+  "summary": "L'exercice porte sur l'étude d'un endomorphisme linéaire défini par un opérateur différentiel sur un sous-espace vectoriel engendré par des fonctions hyperboliques. Il s'agit de déterminer la dimension de cet espace, la matrice de l'endomorphisme dans une base donnée, de vérifier s'il s'agit d'un automorphisme et d'en déduire une solution particulière d'une équation différentielle linéaire.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "endomorphisme linéaire",
+    "matrice d'un endomorphisme",
+    "automorphisme",
+    "matrice inverse",
+    "équation différentielle linéaire"
+  ],
+  "methods": [
+    "vérification de la liberté par analyse de parité et asymptotique",
+    "calcul de la matrice par image des vecteurs de base",
+    "calcul de la matrice inverse",
+    "résolution par multiplication matricielle"
+  ],
+  "objects": [
+    "fonctions hyperboliques",
+    "sous-espace vectoriel de dimension 4",
+    "matrice carrée 4x4",
+    "opérateur différentiel"
+  ],
+  "content_hash": "a49e434f71b9eb21ab596df106ee073797d94711ebd2633648a26238f7f4ef07",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:38:09.414Z"
+}

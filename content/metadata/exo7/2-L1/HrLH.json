@@ -1,29 +1,29 @@
 {
   "uuid": "HrLH",
   "source_path": "exo7/2-L1/HrLH.tex",
-  "summary": "L'exercice étudie une suite définie par une relation de récurrence non linéaire et analyse la convergence de cette suite ainsi que celle de séries associées. On demande notamment de déterminer la limite de la suite et d'établir des inégalités sur ses termes.",
+  "summary": "Étude de la convergence et du comportement asymptotique d'une suite définie par une relation de récurrence non linéaire. L'exercice demande de déterminer la limite de la suite, d'analyser la nature de séries associées (convergence ou divergence) et d'établir l'équivalence de la suite avec l'inverse de l'indice.",
   "concepts": [
-    "suite numérique",
-    "convergence de suite",
-    "série numérique",
-    "équivalence asymptotique",
-    "relation de récurrence",
-    "inégalité de comparaison"
+    "convergence d'une suite",
+    "théorème de convergence monotone",
+    "convergence d'une série",
+    "série télescopique",
+    "équivalence de suites",
+    "récurrence"
   ],
   "methods": [
-    "étude de la monotonie",
-    "limite de suite",
-    "critère de convergence des séries",
-    "développement asymptotique",
-    "comparaison terme à terme"
+    "preuve par récurrence",
+    "analyse de la monotonie et des bornes",
+    "calcul de somme partielle",
+    "équivalence locale de fonctions",
+    "argument par l'absurde"
   ],
   "objects": [
-    "suite récurrente",
-    "série de terme général",
-    "limite de suite",
-    "inégalité"
+    "suite numérique définie par récurrence",
+    "série numérique",
+    "logarithme",
+    "équivalent asymptotique"
   ],
-  "content_hash": "dc686c947b7bc10267d6aabb94f7f208eaeaa6466184f0fecd40cc24b944a576",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:09:39.493Z"
+  "content_hash": "e6c64240e7b670847419276a5982cc2b610428536c61c70f463e72f8d6431997",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:43:36.162Z"
 }

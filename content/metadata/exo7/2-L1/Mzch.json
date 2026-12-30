@@ -1,23 +1,28 @@
 {
   "uuid": "Mzch",
   "source_path": "exo7/2-L1/Mzch.tex",
-  "summary": "Calculer les limites de quatre suites définies pour n ≥ 1, avec des expressions rationnelles différentes.",
+  "summary": "Calculer la limite à l'infini de quatre suites numériques définies par des expressions rationnelles en n. L'exercice vise à déterminer la convergence de ces suites en identifiant leur comportement asymptotique.",
   "concepts": [
-    "limite de suite",
-    "suite rationnelle",
-    "comparaison de suites"
+    "limite d'une suite",
+    "convergence d'une suite",
+    "équivalent asymptotique",
+    "suite négligeable",
+    "opérations sur les limites"
   ],
   "methods": [
-    "calcul de limite",
-    "simplification d'expression rationnelle"
+    "mise en évidence du terme dominant",
+    "changement de variable implicite par division par la plus haute puissance",
+    "encadrement et théorème des gendarmes",
+    "calcul de limite par forme indéterminée"
   ],
   "objects": [
     "suite numérique",
-    "expression rationnelle"
+    "fraction rationnelle",
+    "polynôme"
   ],
-  "content_hash": "b0e9d450a31bd58a6eb708ab478e3b159fcb75044ed784411fd2021f9c0c0360",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:14:48.207Z",
+  "content_hash": "8be0e81de0ad55bc38adcabb06fca92c0419e5994cca659a73918bffeb2ef62c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:07:18.442Z",
   "previous_content_hash": "652a771531c1d1922e1809455df64f76380a3120223ea868de37d1bafc035270",
   "revalidated_at": "2026-09-01T13:56:29.345Z"
 }

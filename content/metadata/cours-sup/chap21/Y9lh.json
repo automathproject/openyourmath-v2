@@ -1,0 +1,25 @@
+{
+  "uuid": "Y9lh",
+  "source_path": "cours-sup/chap21/Y9lh.tex",
+  "summary": "L'exercice demande de calculer une somme de valeurs d'un polynôme complexe évaluées aux racines de l'unité, pondérée par des puissances de ces racines. Il s'agit ensuite d'utiliser ce résultat pour établir une majoration des coefficients du polynôme par le maximum de son module sur le cercle unité.",
+  "concepts": [
+    "racines de l'unité",
+    "inégalité triangulaire",
+    "polynôme à coefficients complexes",
+    "supremum",
+    "orthogonalité des caractères"
+  ],
+  "methods": [
+    "interchange de la somme double",
+    "somme géométrique",
+    "majoration par le module"
+  ],
+  "objects": [
+    "polynôme",
+    "somme de valeurs",
+    "coefficient de polynôme"
+  ],
+  "content_hash": "a550c7b00c1bfbd65494b8af0c2394a227900443fe587306163f882a602baae9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:11:10.843Z"
+}

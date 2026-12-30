@@ -1,28 +1,30 @@
 {
   "uuid": "Fi5O",
   "source_path": "exo7/2-L1/Fi5O.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire avec condition initiale. On demande d'analyser son comportement.",
+  "summary": "Étude de la convergence d'une suite numérique définie par une relation de récurrence non linéaire. L'exercice demande de déterminer la limite de la suite et d'analyser son comportement asymptotique.",
   "concepts": [
     "suite définie par récurrence",
-    "convergence de suite",
     "point fixe",
-    "fonction exponentielle",
-    "analyse qualitative"
+    "contraction",
+    "inégalité des accroissements finis",
+    "convergence de suite",
+    "stabilité d'un intervalle"
   ],
   "methods": [
-    "recherche de point fixe",
-    "étude de la monotonie",
-    "limite de suite",
-    "comparaison avec une suite auxiliaire"
+    "étude de la monotonie des sous-suites",
+    "estimation de la norme de la dérivée",
+    "application de l'inégalité des accroissements finis",
+    "démonstration de la convergence géométrique"
   ],
   "objects": [
     "suite numérique",
-    "fonction récurrente",
-    "point fixe"
+    "fonction exponentielle",
+    "point fixe",
+    "intervalle borné"
   ],
-  "content_hash": "1e69286fd6241f8d538b46c12c41e6e11437f8ab7c9a82daf07089273db875b5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:09:08.140Z",
+  "content_hash": "3704d3e22f364526d529874d20eaef4063afaf79043353ab24fe966fe224801b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:59:44.584Z",
   "previous_content_hash": "6a76733ad4397ac78360af02f1b5acd3fa253447eff19822ed71bca5b5c0e42f",
   "revalidated_at": "2026-09-01T13:56:28.772Z"
 }

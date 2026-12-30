@@ -1,0 +1,29 @@
+{
+  "uuid": "f7Yd",
+  "source_path": "cours-sup/chap19/f7Yd.tex",
+  "summary": "Cet exercice explore les propriétés structurelles des anneaux réguliers, en démontrant notamment l'équivalence entre régularité et corps pour les anneaux intègres, ainsi que la stabilité de la régularité par passage au centre. Il applique ensuite ces notions à des cas concrets tels que les anneaux quotients de l'entier relatif et l'anneau des endomorphismes d'un espace vectoriel de dimension finie.",
+  "concepts": [
+    "anneau régulier",
+    "anneau intègre",
+    "corps",
+    "centre d'un anneau",
+    "sous-anneau",
+    "théorème des restes",
+    "anneau des endomorphismes"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-anneau",
+    "manipulation algébrique d'identités",
+    "construction de solution par théorème des restes",
+    "construction d'endomorphisme par base"
+  ],
+  "objects": [
+    "anneau abstrait",
+    "anneau quotient de l'entier relatif",
+    "anneau des endomorphismes",
+    "espace vectoriel de dimension finie"
+  ],
+  "content_hash": "43e8edb22c394238bd89907cda31e35c63899734daf3ad74140b6cb7fd647864",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:42:16.008Z"
+}

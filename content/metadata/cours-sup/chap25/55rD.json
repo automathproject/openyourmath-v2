@@ -1,0 +1,26 @@
+{
+  "uuid": "55rD",
+  "source_path": "cours-sup/chap25/55rD.tex",
+  "summary": "L'exercice demande de déterminer les matrices qui commutent avec toutes les autres matrices de l'algèbre matricielle. Il s'agit de caractériser le centre de l'algèbre des matrices carrées d'ordre n sur un corps K.",
+  "concepts": [
+    "matrice scalaire",
+    "matrice élémentaire",
+    "commutation",
+    "liberté d'une famille de vecteurs",
+    "décomposition en base canonique"
+  ],
+  "methods": [
+    "calcul du produit matriciel",
+    "utilisation de la propriété de linéarité",
+    "argument par contre-exemple",
+    "comparaison de coefficients"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice élémentaire",
+    "matrice scalaire"
+  ],
+  "content_hash": "6823ff0686287aba6f46bcb275729e551a0a48665bf6e7628681473ab7d3a6fc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:26:31.240Z"
+}

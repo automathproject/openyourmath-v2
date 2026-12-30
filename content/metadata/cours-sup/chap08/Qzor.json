@@ -1,0 +1,24 @@
+{
+  "uuid": "Qzor",
+  "source_path": "cours-sup/chap08/Qzor.tex",
+  "summary": "Résoudre une inéquation reliant une puissance entière et une factorielle pour tout entier naturel. L'exercice consiste à déterminer l'ensemble des valeurs de n satisfaisant la condition en étudiant le comportement asymptotique et les variations de la suite associée.",
+  "concepts": [
+    "suite numérique",
+    "monotonie d'une suite",
+    "factorielle",
+    "inéquation entière",
+    "comparaison de suites"
+  ],
+  "methods": [
+    "étude du rapport des termes consécutifs",
+    "analyse des variations d'une suite",
+    "calcul de termes explicites"
+  ],
+  "objects": [
+    "suite de terme général quotient d'une puissance par une factorielle",
+    "ensemble des entiers naturels"
+  ],
+  "content_hash": "2d6c9fc74ecf2bf8d45c89b3bd9ab502afc2c3ae8064ce5772a82693ae5a00ab",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:23:38.998Z"
+}

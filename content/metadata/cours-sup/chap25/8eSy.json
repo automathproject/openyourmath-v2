@@ -1,0 +1,28 @@
+{
+  "uuid": "8eSy",
+  "source_path": "cours-sup/chap25/8eSy.tex",
+  "summary": "L'exercice demande de démontrer qu'un sous-espace vectoriel de l'algèbre des matrices réelles 3x3, engendré par deux matrices spécifiques, forme un corps isomorphe au corps des nombres complexes. Il s'agit de vérifier les axiomes d'un corps (stabilité, commutativité, existence d'un neutre et d'un élément dont le carré est l'opposé du neutre) et de construire explicitement l'isomorphisme.",
+  "concepts": [
+    "corps",
+    "isomorphisme d'anneaux",
+    "matrice non inversible",
+    "élément neutre",
+    "structure algébrique",
+    "nombres complexes"
+  ],
+  "methods": [
+    "calcul de produits de matrices",
+    "recherche d'élément neutre par résolution d'équations",
+    "construction d'un élément dont le carré est l'opposé du neutre",
+    "vérification de la stabilité par multiplication"
+  ],
+  "objects": [
+    "sous-espace vectoriel de l'algèbre des matrices",
+    "matrices 3x3",
+    "corps des nombres complexes",
+    "application linéaire"
+  ],
+  "content_hash": "b500158c454c23976de1082d98845acc52ae3b80cdac3df7ed2ef47e355314fd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:34:40.147Z"
+}

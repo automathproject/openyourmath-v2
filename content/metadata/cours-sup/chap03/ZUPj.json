@@ -1,0 +1,26 @@
+{
+  "uuid": "ZUPj",
+  "source_path": "cours-sup/chap03/ZUPj.tex",
+  "summary": "Déterminer l'équation cartésienne d'un plan passant par deux points donnés et parallèle à une droite définie par l'intersection de deux plans. L'exercice s'appuie sur la construction d'un faisceau de plans issu de la droite reliant les deux points pour imposer la condition de parallélisme.",
+  "concepts": [
+    "faisceau de plans",
+    "parallélisme d'une droite et d'un plan",
+    "vecteur directeur",
+    "équation cartésienne d'un plan",
+    "géométrie vectorielle de l'espace"
+  ],
+  "methods": [
+    "construction d'un faisceau de plans",
+    "calcul d'un vecteur directeur par produit vectoriel",
+    "résolution d'une équation linéaire pour un paramètre"
+  ],
+  "objects": [
+    "plan",
+    "droite",
+    "vecteur directeur",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "10ee1c8b2429e2afd5d38cdb35540a122120731a880e45343961df52edcae1db",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:06:11.188Z"
+}

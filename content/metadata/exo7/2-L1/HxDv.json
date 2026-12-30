@@ -1,26 +1,28 @@
 {
   "uuid": "HxDv",
   "source_path": "exo7/2-L1/HxDv.tex",
-  "summary": "L'exercice demande de déterminer la limite d'une suite définie par la moyenne des parties entières de multiples d'un réel x, puis d'en déduire que les nombres rationnels sont denses dans les réels.",
+  "summary": "Calcul de la limite d'une suite définie par la somme des parties entières de multiples d'un réel, divisée par le carré de l'indice. L'exercice demande ensuite d'utiliser ce résultat pour démontrer la densité des nombres rationnels dans les réels.",
   "concepts": [
     "partie entière",
-    "suite numérique",
-    "densité dans ℝ",
-    "limite de suite",
-    "moyenne arithmétique"
+    "limite d'une suite",
+    "encadrement",
+    "théorème des gendarmes",
+    "densité des rationnels dans les réels",
+    "convergence de suite"
   ],
   "methods": [
-    "étude de la partie entière",
-    "calcul de limite",
-    "raisonnement par densité"
+    "encadrement par des sommes géométriques ou arithmétiques",
+    "somme de termes",
+    "division par n^2",
+    "passage à la limite"
   ],
   "objects": [
-    "suite u_n",
-    "partie entière E(x)",
-    "nombres rationnels ℚ",
-    "nombres réels ℝ"
+    "suite numérique",
+    "somme de parties entières",
+    "nombre réel",
+    "nombre rationnel"
   ],
-  "content_hash": "b7560ff0dbf7f441137d4cf1df7a1f6073d375feff9cc5399f53abe478698a53",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:11:13.135Z"
+  "content_hash": "9fd099ad98567884ec322ed45bd13745612467f3c57de13d169bf484a5e66ea8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:02:11.466Z"
 }

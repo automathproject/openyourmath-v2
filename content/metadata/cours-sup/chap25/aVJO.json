@@ -1,0 +1,27 @@
+{
+  "uuid": "aVJO",
+  "source_path": "cours-sup/chap25/aVJO.tex",
+  "summary": "Démontrer la condition nécessaire et suffisante pour l'inversibilité d'une matrice carrée de taille n structurée en blocs, où le bloc principal est une matrice inversible de taille n-1. L'exercice consiste à établir l'équivalence entre l'inversibilité de la matrice globale et l'annulation d'une expression scalaire impliquant les blocs et l'inverse du bloc principal.",
+  "concepts": [
+    "inversibilité d'une matrice",
+    "matrice par blocs",
+    "noyau d'une application linéaire",
+    "décomposition en blocs",
+    "matrice colonne"
+  ],
+  "methods": [
+    "analyse du noyau",
+    "résolution d'un système linéaire par blocs",
+    "construction d'un vecteur propre nul",
+    "utilisation de l'inverse d'un bloc"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice colonne",
+    "vecteur colonne",
+    "scalaire"
+  ],
+  "content_hash": "c210e2ecc3ec4b785f0dbc78634b50202a92dbdabdbfc99d97db51beb83033c7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:35:51.967Z"
+}

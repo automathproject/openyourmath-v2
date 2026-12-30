@@ -1,0 +1,24 @@
+{
+  "uuid": "fmz9",
+  "source_path": "cours-sup/chap01/fmz9.tex",
+  "summary": "Déterminer l'écriture complexe de la transformation du plan définie comme la composée d'une homothétie et d'une rotation de même centre. L'exercice consiste à identifier la nature de cette transformation comme une similitude directe et à calculer son expression analytique sous la forme z' = az + b.",
+  "concepts": [
+    "similitude directe",
+    "homothétie",
+    "rotation",
+    "composée de transformations géométriques",
+    "écriture complexe d'une transformation"
+  ],
+  "methods": [
+    "identification des paramètres de la similitude",
+    "détermination du terme constant par application au centre invariable"
+  ],
+  "objects": [
+    "point du plan complexe",
+    "transformation du plan",
+    "nombre complexe"
+  ],
+  "content_hash": "6986c2001892f590f97e32c2cd599f1075b4019c7b3b91ec4e4d730d7023eccc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:51:34.300Z"
+}

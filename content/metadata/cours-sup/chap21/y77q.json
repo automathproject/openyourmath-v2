@@ -1,0 +1,28 @@
+{
+  "uuid": "y77q",
+  "source_path": "cours-sup/chap21/y77q.tex",
+  "summary": "L'exercice demande de caractériser l'ensemble des polynômes réels qui s'écrivent comme somme de deux carrés de polynômes réels. Il s'agit de démontrer que cet ensemble est stable par multiplication et qu'il coïncide exactement avec l'ensemble des polynômes positifs sur les réels.",
+  "concepts": [
+    "polynôme positif",
+    "somme de deux carrés",
+    "stabilité par multiplication",
+    "décomposition en facteurs irréductibles",
+    "polynôme irréductible sur les réels",
+    "discriminant"
+  ],
+  "methods": [
+    "identité de Brahmagupta-Fibonacci",
+    "raisonnement par double inclusion",
+    "analyse de la parité des multiplicités des racines réelles",
+    "complétion du carré"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "polynôme irréductible de degré 1",
+    "polynôme irréductible de degré 2",
+    "ensemble de polynômes"
+  ],
+  "content_hash": "cb9e1b5023942f8922fa588d953548ee83bf1cfbeb9ad32bb0af4224e0cfab05",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:20:23.664Z"
+}

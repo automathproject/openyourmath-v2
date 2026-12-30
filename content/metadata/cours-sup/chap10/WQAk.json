@@ -1,0 +1,27 @@
+{
+  "uuid": "WQAk",
+  "source_path": "cours-sup/chap10/WQAk.tex",
+  "summary": "Étude de la convergence d'une suite définie par des radicaux emboîtés à l'infini. L'exercice demande de déterminer la limite de cette suite en l'interprétant comme une suite récurrente et en identifiant son point fixe.",
+  "concepts": [
+    "suite définie par récurrence",
+    "théorème de la limite monotone",
+    "point fixe",
+    "monotonie d'une suite",
+    "bornitude d'une suite",
+    "stabilité d'un intervalle"
+  ],
+  "methods": [
+    "identification de la relation de récurrence",
+    "étude de la monotonie par comparaison avec la fonction itérée",
+    "résolution de l'équation du point fixe",
+    "preuve de la bornitude par stabilité d'un intervalle"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction de la variable réelle",
+    "équation quadratique"
+  ],
+  "content_hash": "6f344ac67fb2512b681fabda151f7861a229ed7ee90211bcad112c7f5cf8d71c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:14:05.713Z"
+}

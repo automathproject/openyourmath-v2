@@ -1,27 +1,27 @@
 {
   "uuid": "VgF0",
   "source_path": "exo7/2-L1/VgF0.tex",
-  "summary": "Étudier la convergence d'une suite définie par une somme de termes inverses de coefficients binomiaux et calculer sa limite éventuelle.",
+  "summary": "Étude de la convergence et calcul de la limite d'une suite définie par la somme des inverses des coefficients binomiaux. L'exercice s'appuie sur l'encadrement des termes de la somme pour déterminer la valeur limite.",
   "concepts": [
-    "suite numérique",
-    "convergence de suite",
+    "convergence d'une suite",
     "coefficient binomial",
-    "somme finie",
-    "limite de suite"
+    "encadrement d'une suite",
+    "théorème des gendarmes",
+    "asymptotique"
   ],
   "methods": [
-    "étude de la convergence",
-    "calcul de limite",
+    "encadrement terme à terme",
+    "majoration par le terme minimal",
     "analyse asymptotique"
   ],
   "objects": [
-    "suite définie par une somme",
+    "somme finie",
     "coefficient binomial",
-    "terme général de suite"
+    "suite numérique"
   ],
-  "content_hash": "98cb6d8c06fc50a97e3809696a639a1a3e5d1e8a26f618fb5e16e5532cd0aade",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:20:09.693Z",
+  "content_hash": "d9a8e15f8644481d44b868dcd31e64f0ecbdfdff4ee3980ea665856cb8fe1829",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:12:58.716Z",
   "previous_content_hash": "596093f903d382d4724f7aa60ba039615d02e996868d9d13912dbf9047b8343c",
   "revalidated_at": "2026-09-01T13:56:30.025Z"
 }

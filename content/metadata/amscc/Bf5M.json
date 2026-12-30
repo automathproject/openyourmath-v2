@@ -1,25 +1,26 @@
 {
   "uuid": "Bf5M",
   "source_path": "amscc/Bf5M.tex",
-  "summary": "Un candidat répond au hasard à 10 questions à choix multiples avec une seule bonne réponse par question. On étudie la loi de la variable aléatoire X comptant le nombre de réponses exactes, son espérance, sa variance et la probabilité d'avoir moins de 8 bonnes réponses.",
+  "summary": "Déterminer la loi de probabilité d'une variable aléatoire comptant le nombre de succès dans une série d'épreuves indépendantes, puis calculer son espérance, sa variance et des probabilités d'événements spécifiques. Le contexte est celui d'un candidat répondant au hasard à un questionnaire à choix multiples.",
   "concepts": [
-    "variable aléatoire discrète",
     "loi binomiale",
-    "espérance d'une variable aléatoire",
-    "variance d'une variable aléatoire",
-    "probabilité conditionnelle"
+    "épreuve de Bernoulli",
+    "espérance mathématique",
+    "variance",
+    "variable aléatoire discrète"
   ],
   "methods": [
-    "calcul de l'espérance",
-    "calcul de la variance",
-    "calcul de probabilité par la loi binomiale"
+    "identification de la loi de probabilité",
+    "calcul de l'espérance et de la variance",
+    "utilisation de l'événement contraire",
+    "somme de probabilités"
   ],
   "objects": [
-    "variable aléatoire binomiale",
-    "nombre de succès",
-    "probabilité de réussite"
+    "variable aléatoire discrète",
+    "coefficient binomial",
+    "probabilité conditionnelle"
   ],
-  "content_hash": "a08b4f899516a99a171fb331a5bc69e14c176c52e4cf7089b0f6edee77f918f7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:20:11.765Z"
+  "content_hash": "d5181cc9d506808445aeeccab6a72e773c3e24cc2a668a109daca5ac599d20f7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:23:48.189Z"
 }

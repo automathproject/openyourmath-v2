@@ -1,0 +1,28 @@
+{
+  "uuid": "09iu",
+  "source_path": "cours-sup/chap02/09iu.tex",
+  "summary": "Démontrer qu'une droite construite à partir d'une configuration géométrique variable dans un triangle isocèle passe par un point fixe. L'exercice implique de déterminer l'équation de cette droite en fonction d'un paramètre et d'identifier le point d'intersection commun à la famille de droites.",
+  "concepts": [
+    "géométrie analytique du plan",
+    "famille de droites",
+    "point fixe",
+    "projection orthogonale",
+    "perpendiculaire à une droite",
+    "équation cartésienne d'une droite"
+  ],
+  "methods": [
+    "choix d'un repère orthonormé adapté",
+    "paramétrage de la droite par un paramètre réel",
+    "identification des coefficients d'un polynôme",
+    "résolution d'un système d'équations linéaires"
+  ],
+  "objects": [
+    "triangle isocèle",
+    "segment",
+    "famille de droites",
+    "point fixe"
+  ],
+  "content_hash": "024ebc76113dddc4aef996e7f71af394c8e62bf41c6d3c1f14e8ee412793bcaf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:08:36.900Z"
+}

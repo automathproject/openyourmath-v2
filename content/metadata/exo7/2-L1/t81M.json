@@ -1,27 +1,28 @@
 {
   "uuid": "t81M",
   "source_path": "exo7/2-L1/t81M.tex",
-  "summary": "On étudie une suite réelle $(u_n)$ telle que les séries $\\sum |u_n|$ et $\\sum n|u_n|$ convergent. On définit $v_n = \\sum_{k=n}^\\infty u_k$ et on demande de montrer que $nv_n \\to 0$ lorsque $n\\to\\infty$, puis que $\\sum_{n=1}^\\infty v_n = \\sum_{n=1}^\\infty nu_n$.",
+  "summary": "L'exercice demande de démontrer la convergence de la suite des restes pondérés par l'indice et d'établir l'égalité entre la somme des restes d'une série et la somme des termes de la série pondérés par leur rang. Le contexte est l'analyse des séries numériques à convergence absolue.",
   "concepts": [
-    "série absolument convergente",
-    "convergence de série",
-    "somme partielle",
-    "critère de convergence",
-    "limite de suite"
+    "convergence absolue",
+    "reste d'une série",
+    "convergence de suite",
+    "majoration de reste",
+    "série numérique"
   ],
   "methods": [
-    "comparaison de séries",
-    "manipulation algébrique de sommes infinies",
-    "passage à la limite"
+    "majoration par le reste d'une série convergente",
+    "somme de Riemann",
+    "passage à la limite",
+    "relation de récurrence entre termes et restes"
   ],
   "objects": [
     "suite réelle",
-    "série numérique",
-    "somme partielle"
+    "reste de série",
+    "série pondérée par l'indice"
   ],
-  "content_hash": "14c0a7ef1d8009dbf172a806dcbf50b18d30f127b4b55b2c852dfd85762f50cf",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:34:45.882Z",
+  "content_hash": "241c426bab949a7caed89cacc998241690f0bbc0883afa49bda4df092b027dee",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:51:08.522Z",
   "previous_content_hash": "22a739974883f3f27c2fbf159938e7e61822361c15065f2e062bff402704a6e9",
   "revalidated_at": "2026-09-01T13:56:32.587Z"
 }

@@ -1,0 +1,29 @@
+{
+  "uuid": "8tVp",
+  "source_path": "cours-sup/chap02/8tVp.tex",
+  "summary": "L'exercice demande de déterminer l'équation du cercle circonscrit à un triangle donné et de démontrer la propriété de la droite de Simson : les projections orthogonales d'un point sur les côtés du triangle sont alignées si et seulement si ce point appartient au cercle circonscrit. Le contexte est la géométrie analytique du plan avec des coordonnées explicites.",
+  "concepts": [
+    "cercle circonscrit",
+    "droite de Simson",
+    "projection orthogonale",
+    "alignement de points",
+    "géométrie analytique du plan",
+    "équation cartésienne d'une droite"
+  ],
+  "methods": [
+    "résolution de système d'équations",
+    "calcul de coordonnées par intersection de droites",
+    "calcul de déterminant pour l'alignement",
+    "utilisation de vecteurs normaux"
+  ],
+  "objects": [
+    "triangle",
+    "cercle",
+    "point du plan",
+    "vecteur normal",
+    "coordonnées de points"
+  ],
+  "content_hash": "72197d4464d518c99da5da2b37c3318b08e20f0e3dfcf6687e79317d56d2a135",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:49:57.961Z"
+}

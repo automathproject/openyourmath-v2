@@ -1,0 +1,25 @@
+{
+  "uuid": "iars",
+  "source_path": "cours-sup/chap10/iars.tex",
+  "summary": "Démontrer que deux suites réelles convergent vers zéro sous la condition que leur forme quadratique associée tend vers zéro. L'exercice s'inscrit dans l'étude de la convergence des suites numériques et de la manipulation d'inégalités.",
+  "concepts": [
+    "convergence de suite",
+    "théorème des gendarmes",
+    "forme quadratique",
+    "inégalité",
+    "limite de suite"
+  ],
+  "methods": [
+    "décomposition algébrique",
+    "encadrement",
+    "majoration"
+  ],
+  "objects": [
+    "suite réelle",
+    "forme quadratique",
+    "somme de carrés"
+  ],
+  "content_hash": "6560d7a44e276837cd97a93847af413dc3838a8c186065ef2c3db81f939af524",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:24:32.446Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "sBf8",
+  "source_path": "cours-sup/chap09/sBf8.tex",
+  "summary": "Démontrer l'existence de la borne supérieure de la réunion de deux parties non vides et majorées de l'ensemble des réels. Exprimer cette borne supérieure en fonction des bornes supérieures individuelles des deux ensembles.",
+  "concepts": [
+    "borne supérieure",
+    "propriété de caractérisation de la borne supérieure",
+    "majorant",
+    "réunion d'ensembles",
+    "complétude de l'ensemble des réels"
+  ],
+  "methods": [
+    "preuve par caractérisation de la borne supérieure",
+    "raisonnement par cas",
+    "construction d'un majorant commun"
+  ],
+  "objects": [
+    "partie de l'ensemble des réels",
+    "réunion de deux ensembles",
+    "borne supérieure"
+  ],
+  "content_hash": "1e816a6978c269d6aec7ba1c64fa04da94ce1feb58e1601101b456d6d3ec0e26",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:39:46.776Z"
+}

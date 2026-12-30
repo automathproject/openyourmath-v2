@@ -1,0 +1,27 @@
+{
+  "uuid": "W3rr",
+  "source_path": "cours-sup/chap22/W3rr.tex",
+  "summary": "Démontrer qu'un polynôme complexe de degré n admet au moins une racine de module supérieur ou égal à 1, sous la condition que le quotient de sa dérivée logarithmique évaluée en 1 est réel et inférieur ou égal à n/2. L'exercice s'inscrit dans l'étude des fractions rationnelles et des propriétés des racines complexes.",
+  "concepts": [
+    "dérivée logarithmique",
+    "décomposition en éléments simples",
+    "racines complexes",
+    "module d'un nombre complexe",
+    "partie réelle d'un nombre complexe",
+    "réciprocité"
+  ],
+  "methods": [
+    "décomposition en éléments simples",
+    "somme de fractions rationnelles",
+    "analyse de la partie réelle",
+    "raisonnement par contraposée"
+  ],
+  "objects": [
+    "polynôme complexe",
+    "fraction rationnelle",
+    "racines d'un polynôme"
+  ],
+  "content_hash": "3cc4b364660a0bffa249afdc3684fbb95fdc4cbe90852c1e8e46fab97a947e32",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:10:07.646Z"
+}

@@ -1,26 +1,26 @@
 {
   "uuid": "kxX0",
   "source_path": "exo7/2-L1/kxX0.tex",
-  "summary": "On considère trois séries réelles où deux convergent et la troisième est encadrée par les deux premières. On demande de prouver la convergence de cette série intermédiaire.",
+  "summary": "Démontrer la convergence d'une série réelle intercalée entre deux séries convergentes, en l'absence d'hypothèse de positivité des termes. L'exercice met en jeu la comparaison de séries à termes positifs appliquée à une série auxiliaire construite par différence.",
   "concepts": [
-    "séries numériques",
-    "convergence de séries",
-    "comparaison de séries",
-    "encadrement de suites",
-    "théorème de comparaison pour les séries"
+    "convergence des séries numériques",
+    "comparaison de séries à termes positifs",
+    "linéarité des séries convergentes",
+    "série auxiliaire"
   ],
   "methods": [
-    "raisonnement par encadrement",
-    "utilisation de la convergence des séries bornées"
+    "construction d'une série auxiliaire par différence",
+    "application du critère de comparaison",
+    "décomposition en somme de séries convergentes"
   ],
   "objects": [
-    "séries réelles",
-    "suites réelles",
-    "inégalités terme à terme"
+    "série numérique réelle",
+    "suite de réels",
+    "série à termes positifs"
   ],
-  "content_hash": "41a25aafd2b2d207c60f179c6f1a9584fc87646597c29941214b292e6df9dc0b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:31:45.347Z",
+  "content_hash": "8c1a124ec5c8830ccdeab994253c2c54c17c96774212135ef84238ded2ede226",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:50:11.029Z",
   "previous_content_hash": "7c6d00a77cf8ce5db9bb99998418c82fdd6b5384ac04414b22b73c4bc42f7c1c",
   "revalidated_at": "2026-09-01T13:56:31.857Z"
 }

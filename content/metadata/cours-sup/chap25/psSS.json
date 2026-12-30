@@ -1,0 +1,28 @@
+{
+  "uuid": "psSS",
+  "source_path": "cours-sup/chap25/psSS.tex",
+  "summary": "L'exercice demande de vérifier que l'application de multiplication à gauche par une matrice est un endomorphisme de l'espace des matrices carrées, de déterminer sa matrice associée dans la base canonique, et d'établir la relation entre son rang et celui de la matrice initiale.",
+  "concepts": [
+    "endomorphisme",
+    "matrice d'une application linéaire",
+    "rang d'une matrice",
+    "base canonique",
+    "indépendance linéaire",
+    "inversibilité d'une matrice"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "calcul de la matrice d'une application linéaire",
+    "analyse de la dépendance linéaire des colonnes",
+    "étude par cas selon le rang"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "application linéaire sur l'espace des matrices",
+    "matrice 4x4",
+    "base canonique de l'espace des matrices"
+  ],
+  "content_hash": "64d40608c54521c61cd835ba2121053391afa2ebbe1fefd410b72e14479f55d9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:40:56.291Z"
+}

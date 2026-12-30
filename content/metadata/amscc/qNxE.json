@@ -1,32 +1,29 @@
 {
   "uuid": "qNxE",
   "source_path": "amscc/qNxE.tex",
-  "summary": "L'exercice demande de calculer des probabilités conditionnelles pour des variables aléatoires Rademacher et uniforme, puis de déterminer la fonction de répartition d'une variable transformée U. Enfin, il s'agit de prouver que U suit une loi de Laplace et de simuler cette loi à partir d'une fonction de tirage aléatoire uniforme.",
+  "summary": "L'exercice demande de déterminer la fonction de répartition d'une variable aléatoire définie comme le produit d'une variable de Rademacher et du logarithme d'une variable uniforme, afin de démontrer qu'elle suit une loi de Laplace. Il s'agit ensuite d'exploiter ce résultat pour écrire un algorithme de simulation de cette loi à partir de générateurs aléatoires uniformes.",
   "concepts": [
-    "variable aléatoire discrète",
-    "variable aléatoire continue",
-    "loi de Rademacher",
-    "loi uniforme",
-    "loi de Laplace",
+    "indépendance de variables aléatoires",
     "fonction de répartition",
+    "densité de probabilité",
+    "loi de Laplace",
+    "loi de Rademacher",
     "théorème des probabilités totales",
-    "densité de probabilité"
-  ],
-  "methods": [
-    "calcul de probabilité conditionnelle",
-    "application du théorème des probabilités totales",
-    "détermination de la fonction de répartition",
-    "dérivation de la fonction de répartition",
     "simulation de loi"
   ],
-  "objects": [
-    "variable aléatoire Rademacher",
-    "variable aléatoire uniforme",
-    "variable aléatoire transformée",
-    "fonction de répartition",
-    "densité de probabilité"
+  "methods": [
+    "calcul de probabilités conditionnelles",
+    "dérivation de la fonction de répartition",
+    "reconnaissance de densité",
+    "algorithme de simulation"
   ],
-  "content_hash": "5d42752bf555d023f60ca65961175f8c91ae9e0a3c3c542afb268927e178abd8",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-08-25T12:28:17.467Z"
+  "objects": [
+    "variable aléatoire continue",
+    "produit de variables aléatoires",
+    "logarithme d'une variable aléatoire",
+    "programme de simulation"
+  ],
+  "content_hash": "dc45992fc031ed0296529dd8868df244b9246f4b7de4d41343fb7818c19c7a0b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:23:06.108Z"
 }

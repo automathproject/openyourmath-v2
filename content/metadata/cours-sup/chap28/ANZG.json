@@ -1,0 +1,28 @@
+{
+  "uuid": "ANZG",
+  "source_path": "cours-sup/chap28/ANZG.tex",
+  "summary": "L'exercice demande d'identifier la nature d'une application affine de l'espace euclidien à partir de sa forme matricielle et de déterminer ses éléments caractéristiques. Il s'agit de classer l'application comme un vissage, puis de calculer son axe, son angle de rotation et son vecteur de translation.",
+  "concepts": [
+    "application affine",
+    "déplacement de l'espace",
+    "vissage",
+    "groupe orthogonal",
+    "point fixe",
+    "rotation vectorielle"
+  ],
+  "methods": [
+    "décomposition en partie linéaire et translation",
+    "calcul du déterminant et de la transposée",
+    "détermination de l'axe par résolution de système",
+    "calcul de l'angle de rotation par la trace"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "vecteur colonne",
+    "droite affine",
+    "vecteur unitaire"
+  ],
+  "content_hash": "bb6c0de8fdbf628781708ee892cea8e201377146e05fd3ccf4181d53830a35a9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:55:16.736Z"
+}

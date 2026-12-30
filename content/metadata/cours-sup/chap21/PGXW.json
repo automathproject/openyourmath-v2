@@ -1,0 +1,28 @@
+{
+  "uuid": "PGXW",
+  "source_path": "cours-sup/chap21/PGXW.tex",
+  "summary": "Déterminer l'ensemble des polynômes réels vérifiant chacune de trois équations différentielles algébriques impliquant le polynôme, ses dérivées et des coefficients polynomiaux. L'exercice consiste à identifier les solutions exactes en exploitant les contraintes imposées par le degré du polynôme.",
+  "concepts": [
+    "polynôme",
+    "dérivation",
+    "degré d'un polynôme",
+    "équation différentielle",
+    "identification des coefficients",
+    "monôme dominant"
+  ],
+  "methods": [
+    "analyse du degré",
+    "comparaison des coefficients",
+    "résolution par cas selon le degré",
+    "substitution de forme générale"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "dérivée première",
+    "dérivée seconde",
+    "équation différentielle algébrique"
+  ],
+  "content_hash": "d8ee044b0f9a92a46fcc32b513aabeacc2952ea687fb0ba4ec46c258d884e238",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:05:16.722Z"
+}

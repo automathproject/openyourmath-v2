@@ -1,0 +1,27 @@
+{
+  "uuid": "7mz1",
+  "source_path": "cours-sup/chap08/7mz1.tex",
+  "summary": "Démontrer l'inégalité arithmético-géométrique pour un nombre arbitraire de réels positifs en utilisant une récurrence de Cauchy. L'exercice consiste à établir le résultat pour les puissances de deux puis à l'étendre au cas général en complétant la suite par des termes égaux à la moyenne arithmétique.",
+  "concepts": [
+    "inégalité arithmético-géométrique",
+    "récurrence",
+    "moyenne arithmétique",
+    "moyenne géométrique",
+    "propriété inductive"
+  ],
+  "methods": [
+    "récurrence sur les puissances de deux",
+    "complétion de la suite par la moyenne arithmétique",
+    "démonstration par le carré d'une différence",
+    "décomposition en sous-moyennes"
+  ],
+  "objects": [
+    "suite de réels positifs",
+    "moyenne arithmétique",
+    "produit de termes",
+    "entier naturel"
+  ],
+  "content_hash": "c60b65365c5a5bea6b085281fbb6e001aaf4b173a3eead41429d9deba84cf265",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:22:11.387Z"
+}

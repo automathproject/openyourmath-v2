@@ -1,0 +1,28 @@
+{
+  "uuid": "CWCT",
+  "source_path": "cours-sup/chap10/CWCT.tex",
+  "summary": "Déterminer des équivalents simples de six suites numériques lorsque l'indice tend vers l'infini. Les expressions impliquent des fonctions élémentaires (logarithme, exponentielle, trigonométriques), des factorielles et des racines carrées.",
+  "concepts": [
+    "équivalent de suite",
+    "croissances comparées",
+    "suite négligeable",
+    "convergence de suite",
+    "limites usuelles"
+  ],
+  "methods": [
+    "factorisation du terme dominant",
+    "utilisation des équivalents usuels",
+    "rationalisation",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "suite numérique",
+    "facteuriel",
+    "fonction logarithme",
+    "fonction exponentielle",
+    "racine carrée"
+  ],
+  "content_hash": "9089feb294fb97be0ae1854b59ce691a0dcb9812ffbc32376349a79cab11be96",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:57:04.408Z"
+}

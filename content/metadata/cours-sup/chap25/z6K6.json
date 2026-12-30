@@ -1,0 +1,32 @@
+{
+  "uuid": "z6K6",
+  "source_path": "cours-sup/chap25/z6K6.tex",
+  "summary": "L'exercice demande de caractériser plusieurs applications linéaires définies sur des espaces vectoriels variés (espaces euclidiens, espaces de polynômes, espaces de matrices) en vérifiant leur linéarité, en déterminant leur matrice associée dans les bases canoniques, en calculant leur rang et en déterminant leur application réciproque si elle existe. Il s'agit également de calculer l'image d'un vecteur donné en utilisant la multiplication matricielle.",
+  "concepts": [
+    "application linéaire",
+    "matrice d'une application linéaire",
+    "base canonique",
+    "rang d'une application linéaire",
+    "bijectivité",
+    "application réciproque",
+    "image d'un vecteur"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "construction de la matrice par image des vecteurs de base",
+    "calcul du rang par élimination de Gauss",
+    "calcul de la matrice inverse",
+    "multiplication matricielle"
+  ],
+  "objects": [
+    "application linéaire",
+    "matrice carrée",
+    "matrice rectangulaire",
+    "vecteur colonne",
+    "polynôme",
+    "matrice 2x2"
+  ],
+  "content_hash": "c4101542fe95a3e605d875c4a05ab03cea2c1e961a596609da72f282b13025ce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:44:06.908Z"
+}

@@ -1,34 +1,33 @@
 {
   "uuid": "azhC",
   "source_path": "exo7/2-L1/azhC.tex",
-  "summary": "L'exercice demande d'étudier la convergence de plusieurs séries numériques à termes positifs en discutant selon les valeurs des paramètres réels α et β. Les termes généraux des séries sont donnés sous différentes formes algébriques, trigonométriques, exponentielles et intégrales.",
+  "summary": "Étude de la convergence de douze séries numériques à termes positifs, dont certaines dépendent de paramètres réels. L'exercice exige de déterminer la nature de chaque série (convergence ou divergence) en discutant éventuellement selon les valeurs des paramètres.",
   "concepts": [
-    "série numérique",
-    "termes positifs",
-    "convergence de séries",
-    "comparaison de séries",
-    "critère de d'Alembert",
-    "critère de Cauchy",
-    "intégrale impropre",
-    "fonction exponentielle"
+    "convergence des séries numériques",
+    "équivalent asymptotique",
+    "règle de Cauchy",
+    "règle de D'Alembert",
+    "série de Bertrand",
+    "formule de Stirling",
+    "comparaison d'intégrales"
   ],
   "methods": [
-    "comparaison directe",
-    "équivalence de termes",
+    "multiplication par la quantité conjuguée",
+    "développement asymptotique",
     "changement de variable",
-    "intégration",
-    "étude de la limite du terme général"
+    "majoration par intégrale",
+    "analyse du comportement à l'infini"
   ],
   "objects": [
     "série numérique",
-    "termes généraux",
-    "paramètres réels",
-    "intégrales",
-    "fonctions exponentielles"
+    "paramètre réel",
+    "intégrale impropre",
+    "factielle",
+    "logarithme népérien"
   ],
-  "content_hash": "4d681ec329fc7519b02d1c8618f056215bfe5a4e15c5530191541f51017b3a3d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:23:12.233Z",
+  "content_hash": "2152380e4105a043909d20152cf716cda6f22f21e1f0d8d804a719cfecd8368e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:47:11.782Z",
   "previous_content_hash": "5f8853164e4c7e6965fd8432747c8e285eb0603add175a2b43f82c55cc622f3a",
   "revalidated_at": "2026-09-01T13:56:30.500Z"
 }

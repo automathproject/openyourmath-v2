@@ -1,0 +1,24 @@
+{
+  "uuid": "Biun",
+  "source_path": "cours-sup/chap25/Biun.tex",
+  "summary": "Démontrer que le produit de deux matrices carrées est semblable à son produit inverse lorsque l'une des matrices est inversible. Fournir un contre-exemple montrant que cette propriété n'est plus garantie si les deux matrices sont singulières.",
+  "concepts": [
+    "similarité de matrices",
+    "matrice inversible",
+    "rang d'une matrice",
+    "produit matriciel"
+  ],
+  "methods": [
+    "factorisation par une matrice inversible",
+    "construction d'un contre-exemple",
+    "comparaison de rangs"
+  ],
+  "objects": [
+    "matrices carrées",
+    "matrice inversible",
+    "matrice singulière"
+  ],
+  "content_hash": "adbf5633681370c4d6b37430b2650b573b4b5a00fd0c19dfdeb8e197ec9651b9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:28:36.484Z"
+}

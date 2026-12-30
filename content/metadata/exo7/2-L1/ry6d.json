@@ -1,26 +1,30 @@
 {
   "uuid": "ry6d",
   "source_path": "exo7/2-L1/ry6d.tex",
-  "summary": "L'exercice demande de fournir des exemples de suites divergentes avec des propriétés spécifiques : une suite bornée divergente, une suite divergente dont la différence tend vers 0, et une suite divergente avec une seule valeur d'adhérence.",
+  "summary": "L'exercice demande de construire des contre-exemples de suites divergentes satisfaisant des conditions de régularité spécifiques, telles que la convergence des différences d'indices fixes ou la convergence des sous-suites d'indices multiples. Il s'agit d'illustrer les limites des critères de convergence et la notion de valeur d'adhérence.",
   "concepts": [
+    "convergence d'une suite",
+    "divergence d'une suite",
     "suite bornée",
-    "suite divergente",
     "valeur d'adhérence",
-    "extraction de suite",
-    "convergence partielle"
+    "extraction de sous-suite",
+    "convergence locale"
   ],
   "methods": [
-    "construction d'exemples",
-    "analyse des propriétés de convergence"
+    "construction de contre-exemples",
+    "analyse asymptotique des différences",
+    "argument par bornitude",
+    "utilisation de propriétés arithmétiques des indices"
   ],
   "objects": [
     "suite numérique",
-    "extraction de suite",
-    "sous-suite"
+    "différence de termes successifs",
+    "sous-suite d'indices multiples",
+    "suite alternée"
   ],
-  "content_hash": "88b9de8c8c94f866c4d176c5b2e9dd5ea880ccfac643958c6313933ebf993ce5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:36:36.495Z",
+  "content_hash": "76b4ea4735d26e837c1aee30235e7beeab8540bb1dddd934050094af4a75e416",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:31:08.323Z",
   "previous_content_hash": "8f5862f028f1d30adaeb4acf3460d4d0ab02068692ea045e2dc9627a393ff93f",
   "revalidated_at": "2026-09-01T13:56:32.519Z"
 }

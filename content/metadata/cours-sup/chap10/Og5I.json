@@ -1,0 +1,27 @@
+{
+  "uuid": "Og5I",
+  "source_path": "cours-sup/chap10/Og5I.tex",
+  "summary": "Étude de la convergence d'une suite définie par un produit fini de termes de la forme (1+a^k) avec 0<a<1. L'exercice demande d'analyser les variations de la suite, de prouver l'inégalité fondamentale 1+x ≤ e^x, puis d'en déduire la convergence de la suite.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "monotonie d'une suite",
+    "majoration d'une suite",
+    "inégalité exponentielle",
+    "somme géométrique",
+    "convergence d'une suite"
+  ],
+  "methods": [
+    "étude des variations par le rapport des termes consécutifs",
+    "étude de fonction par dérivée",
+    "majoration par exponentielle",
+    "somme de série géométrique"
+  ],
+  "objects": [
+    "suite définie par un produit fini",
+    "fonction exponentielle",
+    "suite géométrique"
+  ],
+  "content_hash": "b7bd4b873f320d13d809add075228915e1e49a1a65819702d539211732370602",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:08:46.780Z"
+}

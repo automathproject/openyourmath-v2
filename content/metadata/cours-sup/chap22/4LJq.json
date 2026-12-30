@@ -1,0 +1,27 @@
+{
+  "uuid": "4LJq",
+  "source_path": "cours-sup/chap22/4LJq.tex",
+  "summary": "Décomposer une fraction rationnelle réelle en éléments simples, où le dénominateur présente un pôle réel d'ordre trois et un pôle complexe d'ordre deux. L'exercice implique la détermination des coefficients associés aux pôles réels et complexes, y compris les éléments de seconde espèce.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "pôle d'ordre supérieur",
+    "racines complexes",
+    "éléments de seconde espèce"
+  ],
+  "methods": [
+    "développement limité",
+    "identification des coefficients",
+    "évaluation en racine complexe",
+    "changement de variable"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme irréductible de degré deux",
+    "pôle triple",
+    "pôle double"
+  ],
+  "content_hash": "a1defd15d96180a1c68ffd5434f13b703951daff2e181b913b13397afb7b4129",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:57:02.766Z"
+}

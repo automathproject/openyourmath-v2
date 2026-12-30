@@ -1,0 +1,25 @@
+{
+  "uuid": "fSvd",
+  "source_path": "cours-sup/chap10/fSvd.tex",
+  "summary": "Démontrer que deux suites numériques définies par des sommes partielles et un terme correctif sont adjacentes. L'exercice consiste à vérifier les trois conditions de la définition des suites adjacentes : la croissance de la première, la décroissance de la seconde et la convergence de leur différence vers zéro.",
+  "concepts": [
+    "suites adjacentes",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "somme partielle",
+    "limite d'une suite"
+  ],
+  "methods": [
+    "analyse du signe de la différence des termes consécutifs",
+    "mise au même dénominateur",
+    "calcul de la limite d'une suite"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme de termes rationnels",
+    "différence de deux suites"
+  ],
+  "content_hash": "847ed93194471f030233ee99cc07058d425ab13f34dfd8a4f4d9e1303a13912c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:21:57.157Z"
+}

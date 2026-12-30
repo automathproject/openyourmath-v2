@@ -1,0 +1,27 @@
+{
+  "uuid": "gJva",
+  "source_path": "cours-sup/chap25/gJva.tex",
+  "summary": "L'exercice demande de déterminer si deux sous-ensembles spécifiques de l'ensemble des matrices carrées d'ordre 2 sur les réels forment un anneau ou un corps pour les opérations usuelles. Il s'agit de vérifier les axiomes algébriques, notamment l'existence d'un élément neutre pour la multiplication et l'inversibilité des éléments non nuls.",
+  "concepts": [
+    "anneau unitaire",
+    "corps commutatif",
+    "isomorphisme d'anneaux",
+    "élément neutre",
+    "élément inversible",
+    "matrice carrée"
+  ],
+  "methods": [
+    "vérification des axiomes algébriques",
+    "construction d'un isomorphisme",
+    "calcul de produit de matrices",
+    "recherche d'élément neutre"
+  ],
+  "objects": [
+    "sous-ensemble de matrices",
+    "matrice carrée d'ordre 2",
+    "paramètre réel"
+  ],
+  "content_hash": "dc449c7fbfe32801ce4af0c553bc13fbdee3a89a5c63c6a551a6d47b0b132704",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:43:09.246Z"
+}

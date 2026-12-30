@@ -1,29 +1,28 @@
 {
   "uuid": "7EqF",
   "source_path": "exo7/2-L1/7EqF.tex",
-  "summary": "L'exercice étudie deux suites de nombres réels (aₙ et bₙ) définies récursivement dans le plan, avec des relations algébriques entre leurs termes. On demande de prouver des propriétés monotones, d'établir une relation entre les écarts aₙ - bₙ, et d'analyser la convergence vers √2.",
+  "summary": "L'exercice étudie une méthode d'approximation de la racine carrée de 2 via deux suites récurrentes définies par une relation de moyenne arithmétique et une contrainte de produit constant. Il s'agit de démontrer la convergence de ces suites vers la même limite et d'analyser la vitesse de convergence, caractérisée par un doublement du nombre de décimales exactes à chaque itération.",
   "concepts": [
-    "suite récurrente",
-    "relation de récurrence",
-    "inégalité triangulaire",
-    "monotonie des suites",
-    "convergence des suites",
-    "borne supérieure",
-    "borne inférieure"
+    "suites numériques",
+    "monotonie",
+    "convergence",
+    "récurrence",
+    "approximation numérique",
+    "vitesse de convergence"
   ],
   "methods": [
-    "raisonnement par récurrence",
-    "calcul algébrique",
-    "analyse d'inégalités",
-    "estimation d'erreur"
+    "preuve par récurrence",
+    "analyse de la monotonie par différence de termes consécutifs",
+    "majoration d'erreur",
+    "calcul de termes successifs"
   ],
   "objects": [
-    "suite numérique",
-    "termes de suite",
-    "écart entre termes",
-    "nombre irrationnel"
+    "suites récurrentes",
+    "racine carrée",
+    "inégalité",
+    "décimales exactes"
   ],
-  "content_hash": "27363ce0668657ac03fe481fa8b5bc3e7ce3a48532c094b172efb18296916161",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T15:01:50.820Z"
+  "content_hash": "04d35abc370921bd3ed4cf816aa37fc08e5ace37376dd3d5ad07bfde771e6ec0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:28:46.979Z"
 }

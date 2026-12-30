@@ -1,0 +1,28 @@
+{
+  "uuid": "ZdBL",
+  "source_path": "cours-sup/chap03/ZdBL.tex",
+  "summary": "Déterminer les équations cartésiennes de deux plans passant par des points distincts et contenant une même droite donnée. Établir la condition nécessaire et suffisante sur les paramètres de la droite et des points pour que ces deux plans soient perpendiculaires.",
+  "concepts": [
+    "faisceau de plans",
+    "équation cartésienne d'un plan",
+    "perpendicularité de plans",
+    "vecteur normal",
+    "produit scalaire",
+    "géométrie affine de l'espace"
+  ],
+  "methods": [
+    "détermination d'un plan par un point et une droite",
+    "calcul de vecteur normal",
+    "condition d'orthogonalité de vecteurs",
+    "résolution d'équation paramétrique"
+  ],
+  "objects": [
+    "droite de l'espace",
+    "plan de l'espace",
+    "vecteur directeur",
+    "vecteur normal"
+  ],
+  "content_hash": "fa1aa85caf51d960e2ab280e4b41477cd5d6c7a8478e467c7d76f86234c24848",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:06:24.404Z"
+}

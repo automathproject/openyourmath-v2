@@ -1,25 +1,28 @@
 {
   "uuid": "iYFi",
   "source_path": "exo7/2-L1/iYFi.tex",
-  "summary": "L'exercice étudie les propriétés d'un sous-groupe additif non trivial H de ℝ. Il demande de prouver deux résultats selon que l'infimum α de H∩ℝ⁺* appartient ou non à H∩ℝ⁺*.",
+  "summary": "L'exercice demande de caractériser la structure d'un sous-groupe additif non trivial de l'ensemble des nombres réels en fonction de l'infimum de sa partie strictement positive. Il s'agit de démontrer que si cet infimum est atteint, le sous-groupe est discret et engendré par ce minimum, tandis que s'il n'est pas atteint, le sous-groupe est dense dans les réels.",
   "concepts": [
     "sous-groupe additif",
     "infimum",
-    "densité d'un ensemble",
-    "structure de groupe",
-    "propriétés de ℝ"
+    "densité dans un espace topologique",
+    "groupe cyclique",
+    "propriété de l'ordre total",
+    "partie entière"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de l'infimum",
-    "argument de densité"
+    "preuve par l'absurde",
+    "argument de division euclidienne",
+    "construction d'une contradiction avec l'infimum",
+    "approximation par des éléments du groupe"
   ],
   "objects": [
-    "sous-groupe additif de ℝ",
-    "infimum d'un ensemble",
-    "ensemble dense"
+    "sous-groupe de R",
+    "ensemble des éléments strictement positifs",
+    "infimum d'un ensemble borné",
+    "entier relatif"
   ],
-  "content_hash": "41cd57e5a4f6f03cfbdb03444dc757a831691844d57219bc699def2172a61710",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:00:50.254Z"
+  "content_hash": "39bb0b3f089da3d5fbfa3967b56e3d6ae7a422664056235a26fcc47e21c760d3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:37:51.150Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "JVK8",
+  "source_path": "cours-sup/chap10/JVK8.tex",
+  "summary": "L'exercice demande de déterminer la validité de l'affirmation selon laquelle la convergence de toutes les suites extraites de la forme (u_{kn}) pour k entier supérieur ou égal à 2 implique la convergence de la suite initiale (u_n). Il s'agit de construire un contre-exemple utilisant la distribution des nombres premiers pour réfuter cette propriété.",
+  "concepts": [
+    "convergence d'une suite",
+    "suite extraite",
+    "nombres premiers",
+    "infinité des nombres premiers",
+    "contre-exemple"
+  ],
+  "methods": [
+    "construction d'un contre-exemple",
+    "analyse de la parité et de la primalité des indices",
+    "argument par l'infinité des termes"
+  ],
+  "objects": [
+    "suite numérique",
+    "suite extraite",
+    "ensemble des nombres premiers"
+  ],
+  "content_hash": "4ac18b1c3bc71e62c4049c9c74632cdb87171d5f631dded504254d23176d4928",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:04:34.613Z"
+}

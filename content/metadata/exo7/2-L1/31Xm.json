@@ -1,25 +1,26 @@
 {
   "uuid": "31Xm",
   "source_path": "exo7/2-L1/31Xm.tex",
-  "summary": "L'exercice demande d'étudier la convergence absolue d'une série numérique et d'analyser la convergence d'une série en décomposant son terme général.",
+  "summary": "L'exercice demande d'étudier la convergence absolue et la convergence simple d'une série numérique à termes alternés dont le dénominateur combine une puissance de l'indice et une fonction trigonométrique. Il s'agit de déterminer si la série est absolument convergente, puis d'analyser sa convergence en utilisant une décomposition en une série de Riemann alternée et un reste.",
   "concepts": [
-    "série numérique",
     "convergence absolue",
-    "décomposition de termes",
-    "ordre de grandeur",
-    "convergence des séries"
+    "convergence simple",
+    "série de Riemann",
+    "équivalence de suites",
+    "série alternée",
+    "majoration asymptotique"
   ],
   "methods": [
-    "comparaison des ordres de grandeur",
-    "décomposition de termes",
-    "critère de convergence des séries"
+    "comparaison de séries à termes positifs",
+    "décomposition en somme de deux séries",
+    "analyse asymptotique du reste"
   ],
   "objects": [
     "série numérique",
-    "terme général",
-    "ordre de grandeur"
+    "suite de termes alternés",
+    "fonction trigonométrique"
   ],
-  "content_hash": "8b99654f62c2f29e602032402c58d8df6038bba6c74e35a1e6dbd1be2d4d8c70",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T14:59:25.855Z"
+  "content_hash": "f2fe2fbc1dafca96060753e312fc9e31ada0fa908b4fcbb061086f4ef6122ce5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:41:12.651Z"
 }

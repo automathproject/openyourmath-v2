@@ -1,27 +1,30 @@
 {
   "uuid": "iv5Y",
   "source_path": "exo7/2-L1/iv5Y.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire de degré 2. On demande d'analyser son comportement.",
+  "summary": "Étude de la convergence d'une suite numérique définie par une relation de récurrence non linéaire du second ordre. L'exercice demande de déterminer le comportement asymptotique de la suite, notamment l'existence d'une oscillation entre deux valeurs d'adhérence distinctes.",
   "concepts": [
-    "suite récurrente",
-    "récurrence non linéaire",
-    "convergence de suite",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité"
+    "stabilité d'un intervalle",
+    "convergence de sous-suites",
+    "monotonie",
+    "dérivabilité"
   ],
   "methods": [
-    "recherche de points fixes",
-    "analyse de la fonction de récurrence",
-    "étude de la stabilité"
+    "analyse de la fonction itérée",
+    "étude de la monotonie par composition",
+    "résolution d'équations algébriques",
+    "encadrement et convergence par majoration"
   ],
   "objects": [
     "suite numérique",
-    "fonction de récurrence",
-    "points fixes"
+    "polynôme du second degré",
+    "fonction de deux variables",
+    "intervalle borné"
   ],
-  "content_hash": "0a0d1d58d7c5439cf7f549c126ed1cceb7cab6cf975e56a8ae7b3c2d93e93451",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:30:05.949Z",
+  "content_hash": "d5a71b3926dc3700de250fccadeeb7626e90778d65829393962f114faab65465",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:24:46.628Z",
   "previous_content_hash": "7631852e86771a7d6c9fa4ad6c866a0a45dae3ef59a450deb38e811e30bb5933",
   "revalidated_at": "2026-09-01T13:56:31.568Z"
 }

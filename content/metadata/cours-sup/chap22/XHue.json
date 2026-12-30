@@ -1,0 +1,29 @@
+{
+  "uuid": "XHue",
+  "source_path": "cours-sup/chap22/XHue.tex",
+  "summary": "L'exercice demande d'établir la décomposition en éléments simples de fractions rationnelles de la forme X^n/P et 1/P^2, où P est un polynôme scindé à racines simples. Il s'agit ensuite d'en déduire des relations de récurrence pour la partie entière et des identités algébriques impliquant les dérivées du polynôme évaluées aux racines.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "polynôme scindé",
+    "racines simples",
+    "partie entière",
+    "développement limité",
+    "formule de Taylor"
+  ],
+  "methods": [
+    "calcul de la partie entière",
+    "récurrence",
+    "développement limité au voisinage d'un pôle",
+    "calcul de dérivées successives"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "somme sur les racines",
+    "partie entière"
+  ],
+  "content_hash": "98274f5e6880c73e1c781428190c730540909deac3e6188698da44e8b3c0ad7e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:10:44.736Z"
+}

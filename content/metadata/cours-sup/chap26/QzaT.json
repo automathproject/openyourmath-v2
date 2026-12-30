@@ -1,0 +1,25 @@
+{
+  "uuid": "QzaT",
+  "source_path": "cours-sup/chap26/QzaT.tex",
+  "summary": "Déterminer l'ensemble des permutations qui commutent avec une transposition donnée. L'exercice consiste à caractériser ces éléments du groupe symétrique en établissant l'équivalence entre la commutation et la stabilité de la paire d'indices échangés par la transposition.",
+  "concepts": [
+    "groupe de permutation",
+    "transposition",
+    "commutation",
+    "stabilité d'un sous-ensemble",
+    "bijection"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "analyse cas par cas",
+    "calcul d'image par composition"
+  ],
+  "objects": [
+    "permutation",
+    "transposition",
+    "paire d'indices"
+  ],
+  "content_hash": "61dcfa34414d885498a5448c262a76d8efbb95471740b297de33abdf3c0fd63d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:39:26.349Z"
+}

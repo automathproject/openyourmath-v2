@@ -1,0 +1,28 @@
+{
+  "uuid": "o1UA",
+  "source_path": "cours-sup/chap02/o1UA.tex",
+  "summary": "Déterminer la distance entre les points de contact de deux tangentes issues d'un point extérieur à un cercle donné par son équation. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "cercle",
+    "tangente",
+    "distance point-droite",
+    "orthogonalité",
+    "propriétés du carré"
+  ],
+  "methods": [
+    "détermination du centre et du rayon",
+    "équation paramétrique de droite",
+    "résolution d'équation du second degré",
+    "identification de la configuration géométrique"
+  ],
+  "objects": [
+    "cercle",
+    "droites tangentes",
+    "points de tangence",
+    "quadrilatère"
+  ],
+  "content_hash": "7a38fed4204d94f2ec02c102a16dea59b2d469de9189d6777956396bddb182f5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:00:20.452Z"
+}

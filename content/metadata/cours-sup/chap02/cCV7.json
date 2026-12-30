@@ -1,0 +1,27 @@
+{
+  "uuid": "cCV7",
+  "source_path": "cours-sup/chap02/cCV7.tex",
+  "summary": "Étude de l'ensemble des points du plan satisfaisant une condition de produit scalaire constant entre deux vecteurs issus de ce point vers deux points fixes. L'exercice demande de déterminer la nature géométrique de cet ensemble (cercle, point ou vide) selon la valeur du paramètre réel.",
+  "concepts": [
+    "produit scalaire",
+    "norme d'un vecteur",
+    "cercle",
+    "milieu d'un segment",
+    "linéarité du produit scalaire",
+    "géométrie métrique du plan"
+  ],
+  "methods": [
+    "décomposition vectorielle par un point intermédiaire",
+    "série d'équivalences algébriques",
+    "identification de l'équation d'un cercle"
+  ],
+  "objects": [
+    "ensemble de points",
+    "vecteurs du plan",
+    "paramètre réel",
+    "cercle"
+  ],
+  "content_hash": "b7f8dbaeb2cb1c980755a07a7d647ab90b09f16533fa0b47cb59ddf6bce97ca0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:11:31.478Z"
+}

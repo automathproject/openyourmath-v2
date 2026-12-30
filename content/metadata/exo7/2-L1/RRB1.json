@@ -1,24 +1,27 @@
 {
   "uuid": "RRB1",
   "source_path": "exo7/2-L1/RRB1.tex",
-  "summary": "On considère une fonction injective de l'ensemble des entiers naturels dans lui-même. On demande de montrer que sa limite en l'infini est infinie.",
+  "summary": "Démontrer qu'une application injective de l'ensemble des entiers naturels dans lui-même tend vers l'infini. L'exercice consiste à établir la croissance indéfinie de la suite définie par cette application en s'appuyant sur la propriété d'injectivité.",
   "concepts": [
-    "fonction injective",
-    "limite de suite",
-    "ensemble des entiers naturels",
-    "croissance des suites"
+    "injectivité",
+    "convergence vers l'infini",
+    "suite numérique",
+    "finitude d'un ensemble",
+    "application numérique"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la limite"
+    "preuve par contraposée",
+    "argument de cardinalité",
+    "majoration d'un ensemble fini"
   ],
   "objects": [
-    "fonction injective",
-    "suite d'entiers naturels"
+    "application injective",
+    "suite entière",
+    "ensemble fini"
   ],
-  "content_hash": "d6466fce05e0e0ba5157b8fd178379a204da3c340ff5c7dc35b571ea51c83183",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:17:43.442Z",
+  "content_hash": "a04b8bace2514aa5164ea605ad8c659215c90dfdff3efbace1c6611c8a985d37",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:10:32.554Z",
   "previous_content_hash": "86425afc18c762888b251f12f47fb8d2afe34199016a66ca7d9f9ea4b4316ec4",
   "revalidated_at": "2026-09-01T13:56:29.698Z"
 }

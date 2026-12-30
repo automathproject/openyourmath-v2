@@ -1,26 +1,27 @@
 {
   "uuid": "PKpy",
   "source_path": "exo7/2-L1/PKpy.tex",
-  "summary": "Étudier la convergence et le comportement asymptotique de deux suites définies par des relations de récurrence non linéaires.",
+  "summary": "Étude de la convergence de deux suites numériques définies par des relations de récurrence du premier ordre. L'exercice demande de déterminer le comportement asymptotique (convergence ou divergence) en fonction des conditions initiales, en identifiant les points fixes et en analysant la monotonie.",
   "concepts": [
     "suite définie par récurrence",
+    "monotonie d'une suite",
     "convergence d'une suite",
-    "limite d'une suite",
     "point fixe",
-    "fonction contractante"
+    "théorème des gendarmes",
+    "récurrence"
   ],
   "methods": [
-    "recherche de point fixe",
-    "étude de la monotonie",
-    "majoration/minoration",
-    "passage à la limite"
+    "analyse de la monotonie par différence",
+    "étude de la convergence par point fixe",
+    "démonstration par récurrence",
+    "analyse de cas selon la condition initiale"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence non linéaire",
-    "fonction associée à la récurrence"
+    "fonction de récurrence",
+    "limite de suite"
   ],
-  "content_hash": "9b5dd5e800e46a60370422fb966805818f8da95ea24ac7771a5a3c8696788033",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:16:16.167Z"
+  "content_hash": "f1212fc8f34aa954ed6e6ce69ae9e92d19b82ac9a9c031e0fb55119c82386a65",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:09:31.041Z"
 }

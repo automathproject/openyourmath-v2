@@ -1,27 +1,27 @@
 {
   "uuid": "G4bj",
   "source_path": "exo7/2-L1/G4bj.tex",
-  "summary": "Construire une suite produit (ou somme) de deux suites convergente, alors qu'au moins l'une des deux suites de départ diverge.",
+  "summary": "Construire des contre-exemples de suites numériques où le produit ou la somme de deux suites converge alors qu'au moins l'une des deux diverge. L'exercice vise à illustrer les limites des propriétés algébriques des suites convergentes dans le corps des réels.",
   "concepts": [
-    "suite numérique",
-    "convergence",
-    "divergence",
-    "suite produit",
-    "suite somme"
+    "convergence de suite",
+    "divergence de suite",
+    "propriétés algébriques des suites convergentes",
+    "contre-exemple"
   ],
   "methods": [
-    "construction explicite de suites",
-    "analyse de la limite"
+    "construction de contre-exemple",
+    "choix de suites géométriques",
+    "choix de suites polynomiales",
+    "argument par l'absurde"
   ],
   "objects": [
-    "suite convergente",
-    "suite divergente",
-    "suite produit",
-    "suite somme"
+    "suite numérique",
+    "produit de suites",
+    "somme de suites"
   ],
-  "content_hash": "1b95a424b2c7e914d0ad1c4a75cb81cbd4860fde9e7b2847a568b6cd71d0b1a4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:49:06.774Z",
+  "content_hash": "bc9ab891a19920f3df64ca917e19b28919c2aaaf1583918420c19602515f79d6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:30:23.643Z",
   "previous_content_hash": "c461719bb766f38fc6cf7d635b95a6c400189629b99bd0e9dbca79d54b27323d",
   "revalidated_at": "2026-09-01T13:56:28.799Z"
 }

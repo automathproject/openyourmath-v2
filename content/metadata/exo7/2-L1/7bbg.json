@@ -1,23 +1,27 @@
 {
   "uuid": "7bbg",
   "source_path": "exo7/2-L1/7bbg.tex",
-  "summary": "On étudie une fonction bijective de l'ensemble des entiers naturels vers lui-même, avec une limite donnée de son rapport à la fonction identité. On demande de calculer cette limite.",
+  "summary": "Déterminer la valeur de la limite du rapport entre une application bijective de l'ensemble des entiers naturels sur lui-même et son argument, lorsque cette limite existe. L'exercice s'appuie sur les propriétés combinatoires de la bijection pour contraindre le comportement asymptotique de la fonction.",
   "concepts": [
-    "fonction bijective",
-    "limite de suite",
-    "croissance des fonctions"
+    "limite d'une suite",
+    "bijection",
+    "comptabilité des ensembles finis",
+    "raisonnement par l'absurde",
+    "croissance asymptotique"
   ],
   "methods": [
-    "étude de la croissance",
-    "comparaison de suites"
+    "démonstration par l'absurde",
+    "encadrement par des constantes",
+    "argument de cardinalité"
   ],
   "objects": [
-    "fonction bijective",
-    "suite numérique"
+    "application bijective",
+    "suite numérique",
+    "ensemble des entiers naturels"
   ],
-  "content_hash": "b405432d09a19263662a7c156ec65f576745b087a20023396f8c4a383cd41d9b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:05:14.735Z",
+  "content_hash": "c499140c6e855d9a8759548d8e75635db6cc87141d3af8478fb3e3479f17136d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:53:44.017Z",
   "previous_content_hash": "405489597025f4b1313f841977d60bf979a448ceecc5e1b0dfc39e818bbc14db",
   "revalidated_at": "2026-09-01T13:56:28.224Z"
 }

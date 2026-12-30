@@ -1,0 +1,26 @@
+{
+  "uuid": "WeC0",
+  "source_path": "cours-sup/chap02/WeC0.tex",
+  "summary": "Déterminer l'équation d'un cercle tangent à deux droites parallèles données, sous la contrainte que son centre appartient à une troisième droite. L'exercice consiste à identifier les coordonnées du centre et le rayon en utilisant les propriétés de distance et de tangence dans le plan euclidien.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "distance d'un point à une droite",
+    "tangence d'un cercle à une droite",
+    "équation d'un cercle",
+    "droites parallèles"
+  ],
+  "methods": [
+    "paramétrage du centre sur une droite",
+    "résolution d'une équation linéaire",
+    "calcul de la distance point-droite"
+  ],
+  "objects": [
+    "cercle",
+    "droite",
+    "centre du cercle",
+    "rayon"
+  ],
+  "content_hash": "db8f1da84ea7c7f8035b3ea79d9bc1aa62d0a8706d15ebb6bdd6bae3062468ce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:57:39.213Z"
+}

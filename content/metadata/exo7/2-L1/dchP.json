@@ -1,24 +1,26 @@
 {
   "uuid": "dchP",
   "source_path": "exo7/2-L1/dchP.tex",
-  "summary": "On considère une suite réelle non nulle vérifiant une condition de limite sur le rapport de deux termes consécutifs. On demande de prouver que cette suite tend vers 0.",
+  "summary": "Démontrer qu'une suite réelle de termes non nuls converge vers zéro si le module du rapport de deux termes consécutifs tend vers zéro. L'exercice s'inscrit dans l'étude des suites numériques et de leurs propriétés de convergence.",
   "concepts": [
-    "limite de suite",
-    "suite réelle",
-    "condition nécessaire de convergence",
-    "comparaison de suites"
+    "convergence d'une suite",
+    "suite géométrique",
+    "majoration",
+    "critère de convergence par encadrement"
   ],
   "methods": [
-    "raisonnement par l'absurde",
+    "récurrence",
+    "majoration par une suite géométrique",
     "utilisation de la définition de la limite"
   ],
   "objects": [
     "suite réelle",
-    "rapport de termes consécutifs"
+    "rapport de deux termes consécutifs",
+    "suite géométrique"
   ],
-  "content_hash": "4c3de566ee23a8611eab928e8f878de2daab6bee561641cdb768d238662a5fe0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:26:52.882Z",
+  "content_hash": "ce9444bced1374ae747a1fc35bce57342455ec4ccf4cc1c0e28155e139936b74",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:21:00.762Z",
   "previous_content_hash": "733bcdc41da322c5bc48c85c07e1d88b6c17e71f7836ed085cddaab387c09c91",
   "revalidated_at": "2026-09-01T13:56:30.739Z"
 }

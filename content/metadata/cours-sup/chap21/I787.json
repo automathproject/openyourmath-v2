@@ -1,0 +1,25 @@
+{
+  "uuid": "I787",
+  "source_path": "cours-sup/chap21/I787.tex",
+  "summary": "Démontrer l'absence de solution réelle pour un système d'équations symétriques de degré deux en trois variables. L'exercice s'appuie sur la construction d'un polynôme dont les inconnues sont les racines et sur l'analyse de la dérivée de ce polynôme.",
+  "concepts": [
+    "relations coefficients-racines",
+    "théorème de Rolle",
+    "polynôme à coefficients réels",
+    "racine réelle",
+    "discriminant"
+  ],
+  "methods": [
+    "construction du polynôme associé",
+    "étude du signe de la dérivée",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "triplet de réels",
+    "polynôme du troisième degré",
+    "dérivée d'un polynôme"
+  ],
+  "content_hash": "8224f8495203fa68c93e34c70e7d9981921743cfe73394ba8efa8ea06f951ef0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:02:14.966Z"
+}

@@ -1,29 +1,30 @@
 {
   "uuid": "W1um",
   "source_path": "exo7/2-L1/W1um.tex",
-  "summary": "L'exercice demande de prouver une inégalité de Cauchy-Schwarz et une inégalité triangulaire pour des sommes de carrés de nombres réels, en utilisant les propriétés du discriminant d'une équation du second degré.",
+  "summary": "Démontrer l'inégalité de Cauchy-Schwarz et l'inégalité triangulaire (Minkowski) pour des suites réelles en utilisant la positivité d'un polynôme du second degré défini comme somme de carrés. L'exercice s'appuie sur l'analyse du discriminant de ce polynôme pour établir les bornes des sommes de produits et de normes.",
   "concepts": [
     "inégalité de Cauchy-Schwarz",
-    "inégalité triangulaire",
-    "discriminant d'une équation du second degré",
-    "somme de carrés",
-    "nombres réels",
-    "propriétés des inégalités"
+    "inégalité de Minkowski",
+    "discriminant d'un polynôme",
+    "positivité d'un polynôme",
+    "norme euclidienne",
+    "produit scalaire"
   ],
   "methods": [
-    "analyse du discriminant",
-    "développement algébrique",
-    "manipulation d'inégalités"
+    "développement de somme de carrés",
+    "analyse du signe du discriminant",
+    "majoration par inégalité connue",
+    "passage à la racine carrée"
   ],
   "objects": [
+    "polynôme du second degré",
+    "suites réelles",
     "somme de carrés",
-    "équation du second degré",
-    "discriminant",
-    "nombres réels"
+    "produit scalaire discret"
   ],
-  "content_hash": "e9471c17cd104310f052e750e90683d89dab00ab43c4e1a76339b62ecdb137fd",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:56:22.684Z",
+  "content_hash": "aa8d44cdb6d426da2fad164f883ece8ccfc6bc221f80fcf94db6a234594bf54d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:34:54.164Z",
   "previous_content_hash": "8e19367af2d81323a4e6e48e654ea24bd0f9e8159c206ca9683b5bdfc1434d8e",
   "revalidated_at": "2026-09-01T13:56:30.078Z"
 }

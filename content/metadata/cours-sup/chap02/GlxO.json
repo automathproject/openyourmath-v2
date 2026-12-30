@@ -1,0 +1,26 @@
+{
+  "uuid": "GlxO",
+  "source_path": "cours-sup/chap02/GlxO.tex",
+  "summary": "Déterminer le point fixe commun à une famille de droites définies comme les perpendiculaires à la diagonale d'un rectangle variable dans le plan. L'exercice consiste à identifier ce point invariant lorsque le paramètre géométrique varie.",
+  "concepts": [
+    "orthogonalité de vecteurs",
+    "équation cartésienne d'une droite",
+    "famille de droites",
+    "point fixe",
+    "produit scalaire"
+  ],
+  "methods": [
+    "calcul du produit scalaire",
+    "factorisation par rapport au paramètre",
+    "annulation des coefficients"
+  ],
+  "objects": [
+    "rectangle",
+    "droite",
+    "vecteur directeur",
+    "point du plan"
+  ],
+  "content_hash": "b7e8e790657f1ba210c8eb31d5f97d5323c58c52bd3a9da229d0776e5cae71d9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:09:54.273Z"
+}

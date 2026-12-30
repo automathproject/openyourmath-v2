@@ -1,0 +1,25 @@
+{
+  "uuid": "w1kq",
+  "source_path": "cours-sup/chap21/w1kq.tex",
+  "summary": "L'exercice demande de vérifier la divisibilité d'un polynôme par un polynôme de degré un et de déterminer le quotient correspondant. Il s'agit d'appliquer le schéma de Horner pour effectuer la division euclidienne dans différents corps (réels et complexes).",
+  "concepts": [
+    "division euclidienne des polynômes",
+    "divisibilité",
+    "racine d'un polynôme",
+    "polynôme de degré un",
+    "quotient de polynômes"
+  ],
+  "methods": [
+    "schéma de Horner",
+    "évaluation d'un polynôme",
+    "décomposition en facteurs"
+  ],
+  "objects": [
+    "polynôme",
+    "quotient",
+    "coefficient complexe"
+  ],
+  "content_hash": "a2fd1e2aa73d7cddea588baa3d50316bdc6a85eadad724fafebd4808209ce3c8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:19:56.122Z"
+}

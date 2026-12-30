@@ -1,0 +1,25 @@
+{
+  "uuid": "JS8Q",
+  "source_path": "cours-sup/chap25/JS8Q.tex",
+  "summary": "Démontrer que deux matrices carrées sont égales si la trace de leur produit avec n'importe quelle matrice est identique. L'exercice s'appuie sur la propriété de la trace et l'utilisation des matrices élémentaires pour isoler les coefficients.",
+  "concepts": [
+    "trace d'une matrice",
+    "matrice élémentaire",
+    "égalité de matrices",
+    "produit matriciel",
+    "coefficients d'une matrice"
+  ],
+  "methods": [
+    "développement du calcul de la trace",
+    "choix judicieux de la matrice test",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice élémentaire",
+    "trace"
+  ],
+  "content_hash": "31dc00edcdbaf090858e0bb7a6f5db9dc5dc15271754b542678037833ecf4587",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:30:32.164Z"
+}

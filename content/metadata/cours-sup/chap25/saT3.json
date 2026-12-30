@@ -1,0 +1,27 @@
+{
+  "uuid": "saT3",
+  "source_path": "cours-sup/chap25/saT3.tex",
+  "summary": "Démontrer l'équivalence entre la nilpotence d'ordre 2 d'un endomorphisme non nul d'un espace vectoriel de dimension 3 et l'existence d'une base adaptée dont la matrice est une matrice de Jordan réduite. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de l'étude des endomorphismes nilpotents.",
+  "concepts": [
+    "endomorphisme nilpotent",
+    "théorème du rang",
+    "image et noyau d'une application linéaire",
+    "base adaptée",
+    "matrice d'une application linéaire",
+    "dimension d'un sous-espace vectoriel"
+  ],
+  "methods": [
+    "analyse de la dimension de l'image et du noyau",
+    "construction d'une base adaptée par complétion",
+    "normalisation d'un vecteur pour ajuster les coefficients de la matrice"
+  ],
+  "objects": [
+    "endomorphisme",
+    "espace vectoriel de dimension 3",
+    "matrice carrée",
+    "base vectorielle"
+  ],
+  "content_hash": "65221ae1141fa394a8a41b859cd171355b6d6c3716463f6320f7708f3a514be6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:42:09.322Z"
+}

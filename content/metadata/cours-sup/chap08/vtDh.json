@@ -1,0 +1,27 @@
+{
+  "uuid": "vtDh",
+  "source_path": "cours-sup/chap08/vtDh.tex",
+  "summary": "Simplification de quatre sommes finies d'expressions polynomiales en l'indice de sommation. L'exercice demande de déterminer des formules fermées pour des sommes impliquant des produits d'entiers consécutifs ou des polynômes de degré inférieur ou égal à trois.",
+  "concepts": [
+    "somme finie",
+    "formule de somme des puissances",
+    "linéarité de la somme",
+    "polynôme en n",
+    "propriétés arithmétiques des entiers naturels"
+  ],
+  "methods": [
+    "développement du polynôme",
+    "linéarité de la somme",
+    "utilisation des formules de somme des puissances",
+    "factorisation du résultat"
+  ],
+  "objects": [
+    "somme de termes polynomiaux",
+    "produit d'entiers consécutifs",
+    "somme de carrés",
+    "somme de cubes"
+  ],
+  "content_hash": "d10cec5fee8d96647c6d496c4d7176884bd0f8f030679e594539de37fe2c739e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:41:34.439Z"
+}

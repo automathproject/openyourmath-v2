@@ -1,0 +1,25 @@
+{
+  "uuid": "Zmmb",
+  "source_path": "cours-sup/chap25/Zmmb.tex",
+  "summary": "L'exercice demande de démontrer la linéarité de l'application de dérivation seconde sur l'espace vectoriel des polynômes réels de degré au plus n, puis de déterminer sa matrice associée dans la base canonique.",
+  "concepts": [
+    "linéarité d'une application",
+    "matrice d'une application linéaire",
+    "base canonique",
+    "espace vectoriel des polynômes",
+    "dérivation"
+  ],
+  "methods": [
+    "vérification des axiomes de linéarité",
+    "calcul de l'image des vecteurs de base",
+    "construction de la matrice colonne par colonne"
+  ],
+  "objects": [
+    "application de dérivation seconde",
+    "polynôme",
+    "matrice carrée"
+  ],
+  "content_hash": "e38c0a35f9afcbcd8b30ca6dfc6ec9300653874cb9070574812f84d654d42fb9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:35:26.779Z"
+}

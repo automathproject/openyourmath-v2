@@ -1,0 +1,28 @@
+{
+  "uuid": "GZBR",
+  "source_path": "cours-sup/chap25/GZBR.tex",
+  "summary": "Calcul des puissances successives d'une matrice remplie de 1 et d'une matrice symétrique de dimension 3, ainsi que l'étude de leur inversibilité. L'exercice met en jeu la structure algébrique de ces matrices et l'application de la formule du binôme pour des matrices commutantes.",
+  "concepts": [
+    "puissance d'une matrice",
+    "inversibilité d'une matrice",
+    "commutation de matrices",
+    "formule du binôme",
+    "rang d'une matrice",
+    "matrice identité"
+  ],
+  "methods": [
+    "récurrence",
+    "décomposition en combinaison linéaire de la matrice identité et d'une autre matrice",
+    "somme de binôme de Newton",
+    "argument par l'absurde pour l'inversibilité"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice remplie de 1",
+    "matrice symétrique",
+    "matrice identité"
+  ],
+  "content_hash": "173a8d1855227eba42ab3f639b74e5b6b903a5c14ce663dc1d0852918a0254b2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:29:41.030Z"
+}

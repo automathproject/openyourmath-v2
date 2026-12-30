@@ -1,0 +1,25 @@
+{
+  "uuid": "ZDti",
+  "source_path": "cours-sup/chap18/ZDti.tex",
+  "summary": "Calcul de l'intégrale double de la fonction sin(x+y) sur un domaine triangulaire défini par des inégalités linéaires dans le premier quadrant. L'exercice met en œuvre le théorème de Fubini pour transformer l'intégrale multiple en intégrales itérées.",
+  "concepts": [
+    "intégrale double",
+    "théorème de Fubini",
+    "intégrale itérée",
+    "domaine d'intégration",
+    "fonction continue"
+  ],
+  "methods": [
+    "détermination des bornes d'intégration",
+    "intégration itérée",
+    "primitive de la fonction sinus"
+  ],
+  "objects": [
+    "intégrale double",
+    "domaine triangulaire",
+    "fonction sin(x+y)"
+  ],
+  "content_hash": "da2dde41ca3b5b44d358a47e7c70483a64810e98d23e1aecc465e66c17a561a9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:18:43.363Z"
+}

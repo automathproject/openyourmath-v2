@@ -1,0 +1,27 @@
+{
+  "uuid": "uYov",
+  "source_path": "cours-sup/chap01/uYov.tex",
+  "summary": "Déterminer les affixes des sommets manquants d'un triangle équilatéral et d'un carré construits sur un segment donné dans le plan complexe. L'exercice s'appuie sur la représentation géométrique des rotations par la multiplication par des nombres complexes de module 1.",
+  "concepts": [
+    "nombres complexes",
+    "rotation plane",
+    "affixe",
+    "triangle équilatéral",
+    "carré",
+    "géométrie analytique du plan complexe"
+  ],
+  "methods": [
+    "multiplication par un nombre complexe de module 1",
+    "formule de rotation autour d'un point",
+    "calcul vectoriel dans le plan complexe"
+  ],
+  "objects": [
+    "affixe d'un point",
+    "vecteur complexe",
+    "rotation d'angle donné",
+    "sommet de polygone régulier"
+  ],
+  "content_hash": "5592652e220afe0f03239d4cac0b4d09196771eae91450882543fb82d91de3ba",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:53:44.778Z"
+}

@@ -1,27 +1,29 @@
 {
   "uuid": "QRpd",
   "source_path": "exo7/2-L1/QRpd.tex",
-  "summary": "L'exercice demande de prouver une formule pour la série génératrice des nombres de décompositions d'une somme d'argent avec des pièces de différentes valeurs.",
+  "summary": "L'exercice demande de démontrer l'expression de la fonction génératrice de la suite comptant le nombre de façons de décomposer un entier en somme de pièces de valeurs fixes. Le contexte est celui du problème des pièces de monnaie, mais l'objet mathématique central est l'identification de la série formelle associée à une suite de comptage.",
   "concepts": [
-    "série génératrice",
-    "décomposition d'entiers",
-    "fonction rationnelle",
-    "séries formelles",
-    "produit infini"
+    "fonction génératrice",
+    "série entière",
+    "sommabilité",
+    "développement en série géométrique",
+    "combinatoire génératrice"
   ],
   "methods": [
-    "manipulation algébrique de séries",
-    "factorisation",
-    "séries entières"
+    "développement en série géométrique",
+    "produit de séries convergentes",
+    "regroupement des termes par degré",
+    "identification des coefficients"
   ],
   "objects": [
-    "somme de décompositions",
-    "série numérique",
-    "fonction rationnelle"
+    "suite de comptage",
+    "série entière",
+    "produit de fractions rationnelles",
+    "somme de variables entières"
   ],
-  "content_hash": "d9523472a34af853c1a0d11cd653c9860680d138776a9a0a47ee683ad2be5243",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:17:48.561Z",
+  "content_hash": "b9fe159a9bcf008c73484782a3fd2e02c22a0bdc80949dd06a354f341c41fb22",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:46:08.840Z",
   "previous_content_hash": "28f073c8da66273215c4b63c10962c9ae7de29e203d33a9fbc5a895f987e9f93",
   "revalidated_at": "2026-09-01T13:56:29.621Z"
 }

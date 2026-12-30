@@ -1,0 +1,28 @@
+{
+  "uuid": "7ZIo",
+  "source_path": "cours-sup/chap25/7ZIo.tex",
+  "summary": "Démontrer qu'un endomorphisme de rang 1 est idempotent à un facteur près, et établir l'équivalence entre le rang 1 d'une matrice carrée et sa décomposition en produit d'une matrice colonne et d'une matrice ligne. L'exercice relie la structure algébrique de l'image d'une application linéaire à la représentation matricielle des endomorphismes.",
+  "concepts": [
+    "rang d'une application linéaire",
+    "image d'un endomorphisme",
+    "endomorphisme",
+    "colinéarité de vecteurs",
+    "matrice colonne",
+    "matrice ligne"
+  ],
+  "methods": [
+    "génération de l'image par un vecteur",
+    "décomposition en produit de matrices",
+    "analyse des colonnes d'une matrice",
+    "calcul de l'image d'un endomorphisme"
+  ],
+  "objects": [
+    "endomorphisme de rang 1",
+    "matrice carrée",
+    "matrice colonne",
+    "matrice ligne"
+  ],
+  "content_hash": "023c33afc79a44581f8674b44dd2bd753b39397db6e87323519a74fe1d9882d9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:27:34.740Z"
+}

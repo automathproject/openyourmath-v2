@@ -1,27 +1,28 @@
 {
   "uuid": "IDmI",
   "source_path": "exo7/2-L1/IDmI.tex",
-  "summary": "On définit une suite $u_n$ comme la somme des inverses des factoriels de 0 à n. L'exercice demande de prouver la convergence de cette suite puis d'approcher numériquement sa limite, notée e.",
+  "summary": "L'exercice demande de démontrer la convergence de la suite définie par la somme des inverses des factorielles et de déterminer la valeur de sa limite, identifiée au nombre e, avec une précision de 10^-7. Le contexte est purement analytique, sans application concrète.",
   "concepts": [
-    "suite numérique",
-    "convergence",
-    "factorielle",
-    "limite infinie",
-    "approximation numérique"
+    "convergence d'une suite",
+    "critère de convergence des suites monotones",
+    "majoration d'erreur",
+    "série géométrique",
+    "factorielle"
   ],
   "methods": [
-    "étude de la monotonie",
-    "limite d'une suite",
-    "calcul itératif"
+    "étude de la monotonie par différence",
+    "majoration par une série géométrique",
+    "encadrement de la limite",
+    "calcul numérique"
   ],
   "objects": [
-    "suite définie par récurrence",
-    "nombre e",
-    "somme de termes"
+    "suite numérique",
+    "somme finie",
+    "nombre e"
   ],
-  "content_hash": "6e1b5dfafd00c247805045ed9f96250c3d4c439f5f50ba41a40c664229968c67",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:11:51.378Z",
+  "content_hash": "b1fb5f6cd3a8c657e6285b5aed75f3fbb832ae5995827eaac388abe445264974",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:02:47.827Z",
   "previous_content_hash": "4214c2d167e3ed5dc9b6ed3cbeb17b358b215e029bb62072ef98c372c1ead68f",
   "revalidated_at": "2026-09-01T13:56:28.956Z"
 }

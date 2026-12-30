@@ -1,26 +1,26 @@
 {
   "uuid": "yEfx",
   "source_path": "exo7/2-L1/yEfx.tex",
-  "summary": "L'exercice demande d'exprimer avec des quantificateurs les propriétés de bornes d'un ensemble A de réels, notamment les notions de majorant, minorant, bornes supérieure et inférieure.",
+  "summary": "L'exercice demande de formaliser à l'aide de quantificateurs logiques les définitions de majorant, minorant et ensemble borné pour un sous-ensemble de l'ensemble des réels. Il inclut également l'écriture des négations de ces propriétés, nécessitant la manipulation des quantificateurs universels et existentiels.",
   "concepts": [
+    "logique des prédicats",
+    "quantification",
     "majorant",
     "minorant",
-    "borne supérieure",
-    "borne inférieure",
     "ensemble borné",
-    "quantificateurs",
-    "logique mathématique"
+    "négation de quantificateurs"
   ],
   "methods": [
     "formalisation logique",
-    "utilisation des quantificateurs"
+    "négation de propositions quantifiées",
+    "manipulation des quantificateurs"
   ],
   "objects": [
-    "ensemble de réels",
-    "majorant",
-    "minorant"
+    "sous-ensemble de l'ensemble des réels",
+    "propriété d'ordre",
+    "quantificateurs universel et existentiel"
   ],
-  "content_hash": "ab1064d7f9b55f4d8f8b602599fafbd48add761f6f66c12a572c02f4bc81bd64",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:06:10.385Z"
+  "content_hash": "a5b488ae95f4a4c69da87fc847173ce08ca88338cde2764390ad545b4033556d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:42:14.083Z"
 }

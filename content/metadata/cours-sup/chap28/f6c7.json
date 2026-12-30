@@ -1,0 +1,28 @@
+{
+  "uuid": "f6c7",
+  "source_path": "cours-sup/chap28/f6c7.tex",
+  "summary": "L'exercice demande de démontrer la périodicité d'une construction géométrique itérative sur les côtés d'un triangle et l'égalité des aires de deux triangles formés par les points intermédiaires. Le contexte est la géométrie affine du plan, où l'on exploite les propriétés des projections obliques et des transformations affines.",
+  "concepts": [
+    "géométrie affine",
+    "transformation affine",
+    "projection oblique",
+    "invariance par transformation affine",
+    "propriété de Thalès",
+    "conservation du rapport des aires"
+  ],
+  "methods": [
+    "composition d'applications affines",
+    "identification par points fixes",
+    "réduction au cas particulier par transformation affine",
+    "utilisation de la symétrie orthogonale"
+  ],
+  "objects": [
+    "triangle",
+    "suite de points sur les côtés",
+    "droites parallèles",
+    "aire d'un triangle"
+  ],
+  "content_hash": "d06b466df169c0c86d6e2c9ff867fe4d6e0fba5b66ed99d8068b57e62452b868",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:52:54.373Z"
+}

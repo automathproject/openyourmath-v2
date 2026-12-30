@@ -1,0 +1,27 @@
+{
+  "uuid": "HYlw",
+  "source_path": "cours-sup/chap22/HYlw.tex",
+  "summary": "L'exercice demande de décomposer en éléments simples une fraction rationnelle spécifique et d'en déduire une identité combinatoire reliant les coefficients binomiaux alternés à la somme des inverses des entiers. Le contexte est purement algébrique, sans application concrète.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "fraction rationnelle",
+    "coefficient binomial",
+    "dérivée logarithmique",
+    "taux d'accroissement",
+    "limite d'une fonction"
+  ],
+  "methods": [
+    "calcul des résidus",
+    "identification de la dérivée par taux d'accroissement",
+    "logarithme d'une fonction produit",
+    "passage à la limite"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "somme alternée de coefficients binomiaux",
+    "somme harmonique tronquée"
+  ],
+  "content_hash": "ff82bef8c4189dd92876fde069f1c439052f98d465156e9184653df0f381c056",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:01:49.465Z"
+}

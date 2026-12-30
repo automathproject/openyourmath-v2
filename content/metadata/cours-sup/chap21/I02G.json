@@ -1,0 +1,28 @@
+{
+  "uuid": "I02G",
+  "source_path": "cours-sup/chap21/I02G.tex",
+  "summary": "Déterminer les polynômes à coefficients complexes ou réels dont la fonction associée est une surjection de l'ensemble des nombres complexes sur lui-même ou de l'ensemble des nombres réels sur lui-même. L'exercice demande de caractériser ces polynômes en fonction de leur degré et de la nature de leur domaine.",
+  "concepts": [
+    "surjection",
+    "théorème fondamental de l'algèbre",
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "comportement asymptotique",
+    "degré d'un polynôme"
+  ],
+  "methods": [
+    "étude des limites à l'infini",
+    "application du théorème des valeurs intermédiaires",
+    "application du théorème fondamental de l'algèbre",
+    "analyse par le degré"
+  ],
+  "objects": [
+    "polynôme",
+    "fonction polynôme",
+    "ensemble des nombres complexes",
+    "ensemble des nombres réels"
+  ],
+  "content_hash": "e3afc363e3b340e289dd6b9fbfa1b1fafe57016ec647cd7537631e3a70c114f3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:02:02.761Z"
+}

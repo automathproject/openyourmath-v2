@@ -1,31 +1,31 @@
 {
   "uuid": "4iSJ",
   "source_path": "amscc/4iSJ.tex",
-  "summary": "L'exercice demande d'estimer la variance d'une erreur de classification d'images et de tester des hypothèses sur cette variance. On travaille avec deux échantillons de 25 images, avec des erreurs supposées normalement distribuées.",
+  "summary": "L'exercice porte sur l'analyse statistique de la performance d'un algorithme de classification, en traitant les erreurs comme des variables aléatoires gaussiennes. Il s'agit de calculer des estimateurs de variance non biaisés, de tester l'hypothèse d'une espérance nulle et de comparer les variances de deux échantillons indépendants via un test de Fisher.",
   "concepts": [
-    "intervalle de confiance",
-    "test d'hypothèse",
-    "loi normale",
     "estimateur non biaisé",
-    "variance",
-    "espérance mathématique",
-    "loi du chi-deux"
+    "loi de Student",
+    "loi du khi-deux",
+    "loi de Fisher",
+    "test d'hypothèse bilatéral",
+    "test d'hypothèse unilatéral",
+    "théorème de Fisher"
   ],
   "methods": [
-    "estimation par intervalle de confiance",
-    "test de Student",
-    "calcul de l'estimateur de variance non biaisé",
-    "détermination de la loi d'une variable aléatoire",
-    "test de Fisher-Snedecor"
+    "correction de biais de l'estimateur de variance",
+    "construction du statistique de test",
+    "détermination de la loi asymptotique ou exacte du statistique",
+    "comparaison avec un quantile critique",
+    "calcul de la p-valeur"
   ],
   "objects": [
-    "erreur de classification",
-    "variance",
-    "échantillon",
-    "estimateur de variance non biaisé",
-    "quotient de variances"
+    "échantillon gaussien",
+    "variance empirique",
+    "moyenne empirique",
+    "quotient de variances",
+    "statistique de test"
   ],
-  "content_hash": "caeacce5f12c6200de8807ab15b50c01cc9a3f75dd8fb26ce57fce57908cb2e9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T12:31:31.290Z"
+  "content_hash": "0b6aad1b1bb5a676baceab8fd806c9cb6e4e7c99e43ae4425c3ce6fd463eb09f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:47:08.223Z"
 }

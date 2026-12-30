@@ -1,32 +1,32 @@
 {
   "uuid": "td27",
   "source_path": "amscc/td27.tex",
-  "summary": "L'exercice demande d'estimer la probabilité qu'aucune ampoule ne soit défaillante dans une chaîne de fabrication, en utilisant deux méthodes différentes. La première méthode est basée sur un estimateur empirique, tandis que la seconde suppose que les défaillances suivent une loi de Poisson.",
+  "summary": "L'exercice demande de comparer deux estimateurs de la probabilité d'absence de défaillance dans un processus de production : un estimateur non paramétrique basé sur la fréquence empirique et un estimateur paramétrique fondé sur la loi de Poisson. Il s'agit d'analyser leurs propriétés asymptotiques (biais, variance, risque quadratique) et de construire des intervalles de confiance associés.",
   "concepts": [
     "estimateur sans biais",
     "risque quadratique",
-    "loi limite",
-    "intervalle de confiance",
+    "théorème central limite",
     "loi de Poisson",
-    "biais d'un estimateur",
-    "variance d'un estimateur",
-    "équivalent asymptotique"
+    "convergence en loi",
+    "lemme de Slutsky",
+    "inégalité de Bienaymé-Tchebychev",
+    "développement asymptotique"
   ],
   "methods": [
-    "estimation empirique",
-    "calcul du biais",
-    "calcul de la variance",
-    "approximation asymptotique",
-    "construction d'intervalle de confiance"
+    "calcul de l'espérance et de la variance",
+    "standardisation",
+    "dérivation de la fonction génératrice",
+    "développement limité",
+    "construction d'intervalles de confiance asymptotiques"
   ],
   "objects": [
-    "variable aléatoire de Poisson",
-    "estimateur de probabilité",
+    "somme de variables aléatoires indépendantes",
     "moyenne empirique",
-    "risque quadratique",
-    "intervalle de confiance"
+    "fonction exponentielle",
+    "loi binomiale",
+    "loi de Poisson"
   ],
-  "content_hash": "845cef4a8088020a455466537d00428d0bbe9513b6cf053fa9016eae173dd8dd",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:35:57.795Z"
+  "content_hash": "2b827faeabc170cd8aae4a407930d0fe7d3a66cfe13fe363740f85a0faac16e0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:50:19.534Z"
 }

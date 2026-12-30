@@ -1,0 +1,25 @@
+{
+  "uuid": "xdoi",
+  "source_path": "cours-sup/chap01/xdoi.tex",
+  "summary": "Résoudre dans l'ensemble des nombres complexes une équation polynomiale de degré n dont les coefficients suivent une progression arithmétique symétrique. L'exercice consiste à identifier les racines de ce polynôme en exploitant sa structure algébrique spécifique.",
+  "concepts": [
+    "équation polynomiale",
+    "racines de l'unité",
+    "factorisation de polynôme",
+    "nombres complexes",
+    "réciprocité des coefficients"
+  ],
+  "methods": [
+    "multiplication par un facteur conjugué",
+    "factorisation par différence de puissances",
+    "résolution d'équations produit nul"
+  ],
+  "objects": [
+    "polynôme de degré n",
+    "somme géométrique",
+    "ensemble des solutions complexes"
+  ],
+  "content_hash": "e149423e9aa941a45ad3a9c4e8fd4bd2898f50b525920fc839df0c13d1b47b46",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:54:20.759Z"
+}

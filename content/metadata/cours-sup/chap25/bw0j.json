@@ -1,0 +1,29 @@
+{
+  "uuid": "bw0j",
+  "source_path": "cours-sup/chap25/bw0j.tex",
+  "summary": "L'exercice demande de démontrer qu'une application définie par une combinaison linéaire d'un polynôme et de sa dérivée est un endomorphisme de l'espace des polynômes de degré au plus 3. Il s'agit ensuite de déterminer sa matrice dans la base canonique, de prouver son inversibilité et de calculer l'image réciproque des éléments de la base.",
+  "concepts": [
+    "endomorphisme",
+    "linéarité",
+    "matrice d'une application linéaire",
+    "base canonique",
+    "matrice diagonale",
+    "inversibilité d'une matrice",
+    "bijection"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "calcul de l'image des vecteurs de base",
+    "construction de la matrice colonne",
+    "calcul de l'inverse d'une matrice diagonale"
+  ],
+  "objects": [
+    "espace vectoriel des polynômes de degré au plus 3",
+    "application linéaire",
+    "matrice carrée 4x4",
+    "polynôme"
+  ],
+  "content_hash": "674de6ffa16a5271f9ea45d0f2e7ef6fc93afa911faeabd52493f841abefba90",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:36:24.754Z"
+}

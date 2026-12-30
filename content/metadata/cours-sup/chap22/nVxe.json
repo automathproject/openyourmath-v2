@@ -1,0 +1,26 @@
+{
+  "uuid": "nVxe",
+  "source_path": "cours-sup/chap22/nVxe.tex",
+  "summary": "Décomposition en éléments simples de fractions rationnelles à coefficients complexes possédant des pôles multiples. L'exercice demande de déterminer les coefficients des termes polaires et la partie entière pour des dénominateurs factorisés.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "pôle multiple",
+    "développement limité",
+    "division euclidienne de polynômes"
+  ],
+  "methods": [
+    "détermination de la partie entière par division euclidienne",
+    "changement de variable localisé au pôle",
+    "calcul de développement limité",
+    "identification des coefficients par comparaison"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "développement limité"
+  ],
+  "content_hash": "e93da1b2ff25b77682be3f66311f3a0a232316b31b8f89bddd27044cafc8c655",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:17:10.326Z"
+}

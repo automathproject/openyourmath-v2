@@ -1,0 +1,25 @@
+{
+  "uuid": "xO8a",
+  "source_path": "cours-sup/chap10/xO8a.tex",
+  "summary": "Démontrer que deux suites numériques définies par des sommes partielles d'inverses de factorielles sont adjacentes. L'exercice consiste à vérifier la croissance de la première suite, la décroissance de la seconde et la convergence de leur différence vers zéro.",
+  "concepts": [
+    "suites adjacentes",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "factorielle",
+    "somme partielle"
+  ],
+  "methods": [
+    "calcul de la différence entre deux termes consécutifs",
+    "étude du signe d'une expression algébrique",
+    "passage à la limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme de termes factoriels",
+    "terme général"
+  ],
+  "content_hash": "601ba05303e7baf36d5473f350fbf456f627579eaaae79b25638f0ffa6d88d57",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:36:31.065Z"
+}

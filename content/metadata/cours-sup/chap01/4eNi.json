@@ -1,0 +1,28 @@
+{
+  "uuid": "4eNi",
+  "source_path": "cours-sup/chap01/4eNi.tex",
+  "summary": "Démontrer qu'un triangle formé par les milieux de segments reliant des sommets de trois triangles équilatéraux inscrits dans un cercle est lui-même équilatéral. L'exercice s'appuie sur la représentation des points du plan par des nombres complexes et l'utilisation de rotations pour exprimer les affixes des sommets.",
+  "concepts": [
+    "nombres complexes",
+    "affixe d'un point",
+    "rotation plane",
+    "racines cubiques de l'unité",
+    "critère d'équilatéralité par polynôme",
+    "milieu d'un segment"
+  ],
+  "methods": [
+    "expression des affixes par rotation",
+    "calcul de l'affixe du milieu",
+    "substitution dans un polynôme caractéristique",
+    "simplification algébrique de nombres complexes"
+  ],
+  "objects": [
+    "triangle équilatéral",
+    "cercle unité",
+    "polynôme du second degré",
+    "affixes de points"
+  ],
+  "content_hash": "d456ce23aa9bac0533735327c3318715d485e0f2121cca074ac7f3d97a35e50d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:45:53.202Z"
+}

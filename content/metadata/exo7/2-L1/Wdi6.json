@@ -1,27 +1,29 @@
 {
   "uuid": "Wdi6",
   "source_path": "exo7/2-L1/Wdi6.tex",
-  "summary": "L'exercice demande de démontrer qu'une borne supérieure d'un ensemble est la limite d'une suite d'éléments de cet ensemble, et sa réciproque.",
+  "summary": "Démontrer l'existence d'une suite d'éléments d'un ensemble majoré convergeant vers sa borne supérieure, et établir la réciproque sous l'hypothèse que la limite est un majorant de l'ensemble.",
   "concepts": [
     "borne supérieure",
-    "suite convergente",
-    "limite de suite",
-    "propriétés de R",
-    "supremum"
+    "convergence de suite",
+    "propriété d'Archimède",
+    "théorème des gendarmes",
+    "majorant",
+    "plus petit majorant"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "construction explicite de suite",
-    "utilisation de la définition de la limite"
+    "construction de suite par encadrement",
+    "passage à la limite",
+    "contre-exemple",
+    "raisonnement par l'absurde"
   ],
   "objects": [
-    "ensemble A",
-    "suite d'éléments de A",
-    "borne supérieure a"
+    "ensemble réel majoré",
+    "suite numérique",
+    "borne supérieure"
   ],
-  "content_hash": "1f84b7d14521fc10facf6e563ca958a35f789911b560b9f0e955eea4e6f83528",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:56:32.336Z",
+  "content_hash": "c5a4429b146db8a0f18d75ab49bf969bfce64c73cb366b6772c15d754a3b9385",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:35:06.140Z",
   "previous_content_hash": "9a5cce3817459e2e052dd3fe3642ddab1c2d92782b5e7ef967de6600d9f0fefd",
   "revalidated_at": "2026-09-01T13:56:30.146Z"
 }

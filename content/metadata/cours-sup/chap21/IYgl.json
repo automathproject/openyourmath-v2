@@ -1,0 +1,27 @@
+{
+  "uuid": "IYgl",
+  "source_path": "cours-sup/chap21/IYgl.tex",
+  "summary": "Déterminer l'ensemble des polynômes réels vérifiant l'équation fonctionnelle P(X²) = P(X)². L'exercice consiste à caractériser ces polynômes en analysant la structure de leurs racines complexes et en utilisant la finitude de l'ensemble des racines pour contraindre la forme du polynôme.",
+  "concepts": [
+    "équation fonctionnelle polynomiale",
+    "racine complexe",
+    "racine de l'unité",
+    "décomposition en facteurs irréductibles",
+    "finitude des racines d'un polynôme",
+    "polynôme monôme"
+  ],
+  "methods": [
+    "récurrence sur les puissances de la racine",
+    "argument par contradiction sur la finitude de l'ensemble des racines",
+    "identification des coefficients",
+    "analyse des racines sur le cercle unité"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "racine complexe",
+    "polynôme monôme"
+  ],
+  "content_hash": "25d8165b9a9a8e4e2b593e2eea282fa8ca1ea1188b9cf8e148ba6ba23f65107a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:02:29.758Z"
+}

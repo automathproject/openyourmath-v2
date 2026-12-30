@@ -1,0 +1,28 @@
+{
+  "uuid": "2Mgb",
+  "source_path": "cours-sup/chap03/2Mgb.tex",
+  "summary": "Déterminer la distance entre deux droites de l'espace euclidien et l'équation cartésienne de leur perpendiculaire commune. L'exercice impose d'utiliser deux méthodes distinctes : la formule vectorielle standard et la projection sur un plan parallèle à l'une des droites.",
+  "concepts": [
+    "perpendiculaire commune",
+    "distance entre deux droites",
+    "produit vectoriel",
+    "produit mixte",
+    "équation cartésienne d'un plan",
+    "géométrie de l'espace"
+  ],
+  "methods": [
+    "calcul du produit vectoriel",
+    "détermination d'un vecteur normal par double produit vectoriel",
+    "calcul du déterminant",
+    "distance point-plan"
+  ],
+  "objects": [
+    "droites de l'espace",
+    "vecteurs directeurs",
+    "plans",
+    "points de l'espace"
+  ],
+  "content_hash": "365e8c85098b49aaa08e6627d5debb7f9b75341e7b1c6293dae1176c027921c9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:03:05.302Z"
+}

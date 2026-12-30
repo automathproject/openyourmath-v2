@@ -1,0 +1,28 @@
+{
+  "uuid": "TKx0",
+  "source_path": "cours-sup/chap25/TKx0.tex",
+  "summary": "Déterminer l'ensemble des endomorphismes du plan euclidien dont le noyau et l'image sont des droites vectorielles données. L'exercice consiste à caractériser ces applications linéaires en utilisant les propriétés de leurs sous-espaces propres.",
+  "concepts": [
+    "endomorphisme",
+    "noyau d'une application linéaire",
+    "image d'une application linéaire",
+    "base d'un espace vectoriel",
+    "matrice d'une application linéaire",
+    "changement de base"
+  ],
+  "methods": [
+    "construction d'une base adaptée au noyau",
+    "détermination de la matrice dans une base non canonique",
+    "calcul de la matrice de passage",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "endomorphisme de R^2",
+    "droite vectorielle",
+    "matrice carrée 2x2",
+    "vecteur colonne"
+  ],
+  "content_hash": "a45dd83b426666fae89530fa6dd7b1625200c01aa244385e61712ee810af73e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:33:40.520Z"
+}

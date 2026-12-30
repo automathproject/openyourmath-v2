@@ -1,0 +1,26 @@
+{
+  "uuid": "HWdC",
+  "source_path": "cours-sup/chap08/HWdC.tex",
+  "summary": "Démontrer une inégalité stricte entre une somme finie des inverses des carrés des entiers naturels et une fraction rationnelle dépendant de l'indice supérieur. L'exercice s'inscrit dans le cadre de la logique mathématique et des raisonnements par récurrence.",
+  "concepts": [
+    "raisonnement par récurrence",
+    "inégalité numérique",
+    "somme finie",
+    "propriété inductive",
+    "théorème de récurrence"
+  ],
+  "methods": [
+    "vérification de l'initialisation",
+    "pas de récurrence",
+    "mise au même dénominateur",
+    "analyse du signe d'une expression rationnelle"
+  ],
+  "objects": [
+    "somme des inverses des carrés",
+    "fraction rationnelle",
+    "entier naturel"
+  ],
+  "content_hash": "f68127300268d4adee3bddcd54390718544308b348c2a64d9d991b6875c710cb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:22:46.221Z"
+}

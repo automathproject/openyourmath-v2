@@ -1,0 +1,28 @@
+{
+  "uuid": "s8gx",
+  "source_path": "cours-sup/chap26/s8gx.tex",
+  "summary": "Démontrer que la signature est l'unique morphisme de groupes non trivial du groupe symétrique vers le groupe multiplicatif des réels non nuls. L'exercice s'inscrit dans l'étude des groupes de permutation et de leurs homomorphismes.",
+  "concepts": [
+    "morphisme de groupes",
+    "groupe symétrique",
+    "signature",
+    "transposition",
+    "génération d'un groupe",
+    "ordre d'un élément"
+  ],
+  "methods": [
+    "décomposition en transpositions",
+    "analyse de l'image d'un morphisme",
+    "raisonnement par l'absurde",
+    "utilisation de la relation de cycle"
+  ],
+  "objects": [
+    "groupe symétrique",
+    "transposition",
+    "cycle",
+    "morphisme de groupes"
+  ],
+  "content_hash": "35b9d543f786c4efe632db8268feaa58383ab546bd3261091eeb89d087bad5d5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:46:49.276Z"
+}

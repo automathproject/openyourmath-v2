@@ -1,0 +1,25 @@
+{
+  "uuid": "Krob",
+  "source_path": "cours-sup/chap18/Krob.tex",
+  "summary": "Calcul de l'intégrale double de la fonction cosinus de la somme des carrés des coordonnées sur un disque centré à l'origine. L'exercice met en œuvre le passage en coordonnées polaires pour simplifier l'intégration sur un domaine circulaire.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "jacobien",
+    "symétrie radiale",
+    "intégrale définie"
+  ],
+  "methods": [
+    "changement de variables en coordonnées polaires",
+    "changement de variable dans l'intégrale",
+    "séparation des variables d'intégration"
+  ],
+  "objects": [
+    "disque",
+    "fonction de deux variables",
+    "intégrale multiple"
+  ],
+  "content_hash": "ad9ce521f06c3e40df5cd7d07dd215c3bd123792630f931065bc0dd393bcef43",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:17:17.982Z"
+}

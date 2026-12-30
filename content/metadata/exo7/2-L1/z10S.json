@@ -1,26 +1,27 @@
 {
   "uuid": "z10S",
   "source_path": "exo7/2-L1/z10S.tex",
-  "summary": "L'exercice demande de prouver qu'une suite monotone dont une suite extraite converge est elle-même convergente.",
+  "summary": "Démontrer la convergence d'une suite monotone à partir de la convergence d'une de ses suites extraites. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques réelles.",
   "concepts": [
-    "suite monotone",
+    "convergence d'une suite",
+    "monotonie",
     "suite extraite",
-    "convergence de suite",
-    "théorème de la suite extraite",
-    "propriété de Cauchy"
+    "borne supérieure",
+    "théorème de la limite monotone"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de Cauchy",
-    "analyse de la monotonie"
+    "rédaction par l'absurde",
+    "encadrement de termes",
+    "utilisation de la monotonie pour majorer"
   ],
   "objects": [
     "suite numérique",
-    "suite extraite"
+    "suite extraite",
+    "limite"
   ],
-  "content_hash": "89253021916acd6c4e4d958414e6dc35fe5cd8b2de930497a7a242dfaf9ee15b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:44:21.278Z",
+  "content_hash": "38e2734d66d74faedb7fcc792fc7c9c29a40d12024f530140ab7cc1726099378",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:38:48.305Z",
   "previous_content_hash": "ab9f12e6b4eedbc238ac9d9c6e1328b2be61c51a7108b0d585e8e13ec5017d0d",
   "revalidated_at": "2026-09-01T13:56:33.065Z"
 }

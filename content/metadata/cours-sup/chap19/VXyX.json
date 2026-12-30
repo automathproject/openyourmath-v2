@@ -1,0 +1,25 @@
+{
+  "uuid": "VXyX",
+  "source_path": "cours-sup/chap19/VXyX.tex",
+  "summary": "Démontrer qu'un ensemble de fonctions réelles, défini par la condition d'annulation sur les entiers relatifs, forme un groupe pour l'addition. L'exercice s'inscrit dans le cadre de l'algèbre abstraite, spécifiquement l'étude des sous-groupes et des noyaux de morphismes.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "morphisme de groupes",
+    "noyau d'un morphisme",
+    "groupe abélien"
+  ],
+  "methods": [
+    "identification d'un noyau",
+    "construction d'un morphisme de restriction",
+    "vérification des axiomes de groupe"
+  ],
+  "objects": [
+    "ensemble de fonctions",
+    "morphisme de groupes",
+    "noyau"
+  ],
+  "content_hash": "99fc620a063d1ce6b5d2ab2f8e06b50f73e475d877f209021de6cf1500dc2120",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:40:35.871Z"
+}

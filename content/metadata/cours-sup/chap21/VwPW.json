@@ -1,0 +1,27 @@
+{
+  "uuid": "VwPW",
+  "source_path": "cours-sup/chap21/VwPW.tex",
+  "summary": "Démontrer que deux polynômes complexes non nuls qui ont le même module en tout point du plan complexe sont égaux à un facteur constant de module unité près. L'exercice s'appuie sur l'analyse des racines et de leurs multiplicités pour établir la proportionnalité des polynômes.",
+  "concepts": [
+    "polynôme complexe",
+    "module d'un nombre complexe",
+    "racine d'un polynôme",
+    "multiplicité d'une racine",
+    "décomposition en facteurs irréductibles",
+    "scindage d'un polynôme"
+  ],
+  "methods": [
+    "comparaison des ensembles de racines",
+    "analyse asymptotique au voisinage d'une racine",
+    "décomposition en facteurs linéaires",
+    "argument par l'absurde"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "racine complexe",
+    "constante de proportionnalité"
+  ],
+  "content_hash": "fd15a25102c2d889da6534f608470125672249276ea897c188b52c876f39047d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:09:42.289Z"
+}

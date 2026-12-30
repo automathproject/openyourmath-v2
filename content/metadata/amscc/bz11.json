@@ -1,33 +1,30 @@
 {
   "uuid": "bz11",
   "source_path": "amscc/bz11.tex",
-  "summary": "L'exercice demande de tester l'adéquation d'une distribution observée de familles avec une loi binomiale, en utilisant un test d'hypothèses au seuil de 5%. Il fournit les effectifs de familles selon le nombre de garçons parmi 7 enfants.",
+  "summary": "L'exercice demande de tester l'adéquation d'une distribution d'effectifs observés à une loi binomiale, d'abord avec un paramètre fixé puis estimé, et de conclure sur la validité du modèle au risque de 5%. Le contexte est l'analyse des naissances dans des familles de sept enfants.",
   "concepts": [
-    "loi binomiale",
     "test d'adéquation",
-    "test du chi-deux",
-    "hypothèse nulle",
-    "risque d'erreur",
-    "intervalle de confiance",
-    "fréquence observée",
-    "fréquence théorique"
+    "loi du chi-deux",
+    "loi binomiale",
+    "estimation de paramètre",
+    "degrés de liberté",
+    "hypothèse nulle"
   ],
   "methods": [
-    "calcul des fréquences observées",
-    "calcul des fréquences théoriques",
-    "test du chi-deux d'adéquation",
-    "estimation du paramètre p"
+    "calcul de la statistique du chi-deux",
+    "comparaison avec le quantile critique",
+    "estimation par la proportion",
+    "ajustement des degrés de liberté"
   ],
   "objects": [
-    "tableau de fréquences",
-    "nombre de garçons",
-    "loi binomiale",
-    "effectifs observés",
-    "paramètre p"
+    "tableau d'effectifs observés",
+    "effectifs théoriques",
+    "statistique de test",
+    "paramètre de probabilité"
   ],
-  "content_hash": "aa76bc85b0c7bb839350a169dff4689aa0f3e870289c085bdef40f68baf3b79d",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-16T11:30:30.389Z",
+  "content_hash": "7fdf57b45d98f97a18385874b10005bf05bdc12c4c3239a4fca6c002237486c4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:48:18.412Z",
   "previous_content_hash": "e64d9f614990d555213692552c87d9d9674d71d9ff34605e2d3ce1fbf87c3eeb",
   "revalidated_at": "2026-11-08T17:04:10.996Z"
 }

@@ -1,26 +1,28 @@
 {
   "uuid": "HFX6",
   "source_path": "exo7/2-L1/HFX6.tex",
-  "summary": "L'exercice demande de démontrer la convergence de la suite des moyennes vers la limite d'une suite convergente et d'étudier la réciproque. Il propose aussi trois questions indépendantes sur des propriétés de convergence de suites.",
+  "summary": "L'exercice porte sur la convergence des moyennes arithmétiques d'une suite et ses applications. Il demande de démontrer le théorème de Cesàro, de l'appliquer au calcul de limites de sommes et à la détermination de la limite de la racine n-ième d'une suite à partir du rapport de deux termes consécutifs.",
   "concepts": [
+    "théorème de Cesàro",
     "convergence de suite",
-    "moyenne arithmétique",
     "limite de suite",
-    "relation de récurrence",
-    "croissance comparée"
+    "moyenne arithmétique",
+    "convergence en loi",
+    "continuité de l'exponentielle"
   ],
   "methods": [
-    "passage à la limite",
-    "utilisation de la définition de la convergence",
-    "comparaison de termes"
+    "démonstration par epsilon",
+    "factorisation de terme général",
+    "changement de variable logarithmique",
+    "majoration de somme"
   ],
   "objects": [
-    "suite numérique",
+    "suite de nombres réels",
     "moyenne arithmétique",
-    "différence de termes consécutifs",
-    "rapport de termes consécutifs"
+    "somme partielle",
+    "suite strictement positive"
   ],
-  "content_hash": "73abde88207ecfba364484e9089e1e9667f67171934996a69ad0eadd18732a86",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:10:40.673Z"
+  "content_hash": "990ddebb87ee0e5f9da86b0c75d97872627edae6bdb1ed52d0c78e58d8d55ab7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:01:19.958Z"
 }

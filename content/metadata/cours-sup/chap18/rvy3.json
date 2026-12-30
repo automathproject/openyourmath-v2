@@ -1,0 +1,26 @@
+{
+  "uuid": "rvy3",
+  "source_path": "cours-sup/chap18/rvy3.tex",
+  "summary": "Calcul de l'aire de l'intersection de deux ellipses centrées à l'origine et de demi-axes échangés. L'exercice demande d'évaluer l'intégrale double sur ce domaine symétrique en exploitant les propriétés géométriques de la figure.",
+  "concepts": [
+    "formule de Green-Riemann",
+    "aire d'un domaine plan",
+    "symétrie géométrique",
+    "paramétrisation d'une courbe",
+    "ellipse"
+  ],
+  "methods": [
+    "réduction par symétrie",
+    "paramétrisation de la frontière",
+    "calcul de circulation",
+    "intégration de forme différentielle"
+  ],
+  "objects": [
+    "intersection de deux ellipses",
+    "courbe paramétrée",
+    "intégrale double"
+  ],
+  "content_hash": "c08a54c495a0703fdfaa2b03b3d829a77042f32b6629dfe1ad2e9bd0e5db6880",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:20:23.365Z"
+}

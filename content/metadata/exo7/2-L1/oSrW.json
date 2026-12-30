@@ -1,30 +1,31 @@
 {
   "uuid": "oSrW",
   "source_path": "exo7/2-L1/oSrW.tex",
-  "summary": "On étudie la convergence d'une suite définie par récurrence non linéaire. La suite est donnée par u₁ = √2 et uₙ = √(2 - uₙ₋₁). L'objectif est de montrer sa convergence en analysant les sous-suites (u₂ₙ) et (u₂ₙ₊₁).",
+  "summary": "Démontrer la convergence d'une suite numérique définie par une relation de récurrence du premier ordre impliquant une fonction décroissante. L'exercice demande d'analyser séparément les sous-suites d'indices pairs et impairs pour établir la convergence, puis de déterminer la limite commune.",
   "concepts": [
-    "suite définie par récurrence",
-    "convergence de suite",
-    "sous-suite",
-    "limite de suite",
-    "suite monotone",
-    "suite bornée"
+    "convergence d'une suite numérique",
+    "suite récurrente",
+    "monotonie d'une suite",
+    "bornitude d'une suite",
+    "point fixe d'une fonction",
+    "composition de fonctions",
+    "parité des indices"
   ],
   "methods": [
-    "étude des sous-suites",
-    "théorème de la suite extraite",
-    "raisonnement par récurrence",
-    "analyse de la monotonie",
-    "recherche de bornes"
+    "étude de la monotonie des sous-suites",
+    "analyse de la composition de fonctions",
+    "estimation de l'écart à la limite",
+    "résolution d'une équation du second degré"
   ],
   "objects": [
     "suite numérique",
-    "sous-suite paire",
-    "sous-suite impaire"
+    "fonction racine carrée",
+    "sous-suite d'indices pairs",
+    "sous-suite d'indices impairs"
   ],
-  "content_hash": "764e658fa8d31b5c74e4eb9b1dc0ade4e91c7b3d1431a4afd2daf798cce27cc7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:34:51.563Z",
+  "content_hash": "1c4a620ce5bd376a26a882589a69e37a3534a7528b631ff66989c91a038dc7fc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:28:27.278Z",
   "previous_content_hash": "6e985549bcd6bae75c32f8bd78c68d8e8affd2d7e4bf92758ff6c7e4c5522cab",
   "revalidated_at": "2026-09-01T13:56:32.207Z"
 }

@@ -1,0 +1,26 @@
+{
+  "uuid": "SxPF",
+  "source_path": "cours-sup/chap01/SxPF.tex",
+  "summary": "Résolution d'équations trigonométriques impliquant des multiples de l'angle et des puissances de sinus et cosinus. L'exercice demande de déterminer les solutions dans l'intervalle [0, 2π) ou modulo 2π en utilisant des identités trigonométriques pour simplifier les expressions.",
+  "concepts": [
+    "formules de duplication",
+    "linéarisation",
+    "formules de multiplication",
+    "équation trigonométrique",
+    "périodicité des fonctions trigonométriques"
+  ],
+  "methods": [
+    "réduction à une équation polynomiale en cosinus",
+    "factorisation de polynôme",
+    "résolution d'équation du second degré",
+    "détermination des solutions modulo 2π"
+  ],
+  "objects": [
+    "équation trigonométrique",
+    "polynôme en cosinus",
+    "angle réel"
+  ],
+  "content_hash": "6cc36418f335a96dfd733bc3ecb49d7d02d1466df1c744c079b594cd64bf5aa7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:48:55.446Z"
+}

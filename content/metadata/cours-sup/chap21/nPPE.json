@@ -1,0 +1,25 @@
+{
+  "uuid": "nPPE",
+  "source_path": "cours-sup/chap21/nPPE.tex",
+  "summary": "Déterminer les conditions nécessaires et suffisantes sur les coefficients d'un polynôme de degré n+1 pour qu'il soit divisible par le carré d'un binôme de la forme (X-1)^2. L'exercice demande ensuite de déterminer explicitement le quotient de cette division euclidienne.",
+  "concepts": [
+    "divisibilité des polynômes",
+    "racine multiple",
+    "dérivée d'un polynôme",
+    "division euclidienne",
+    "critère de divisibilité par un carré"
+  ],
+  "methods": [
+    "résolution d'un système d'équations algébriques",
+    "factorisation par regroupement de termes",
+    "développement en série géométrique tronquée"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "binôme au carré",
+    "quotient de polynômes"
+  ],
+  "content_hash": "bff17978902bf1f3ec6a796efbedfe8d821c46248f2f9b35f31ca2daf1a0242e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:16:45.306Z"
+}

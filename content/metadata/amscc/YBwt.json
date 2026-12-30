@@ -1,29 +1,31 @@
 {
   "uuid": "YBwt",
   "source_path": "amscc/YBwt.tex",
-  "summary": "L'exercice demande de calculer une probabilité conjointe à partir d'un tableau de loi discrète, puis d'en déduire les lois marginales, de tester l'indépendance de deux variables aléatoires et de déterminer la loi, l'espérance et la variance de leur somme.",
+  "summary": "L'exercice porte sur l'analyse d'un couple de variables aléatoires discrètes à partir de leur tableau de loi conjointe. Il s'agit de déterminer la probabilité d'une valeur manquante, de calculer les lois marginales, de vérifier l'indépendance et de déduire les caractéristiques (loi, espérance, variance) de la somme des variables.",
   "concepts": [
     "loi de probabilité conjointe",
     "loi marginale",
     "indépendance de variables aléatoires",
-    "espérance",
+    "espérance mathématique",
     "variance",
-    "variable aléatoire discrète"
+    "linéarité de l'espérance",
+    "additivité de la variance pour variables indépendantes"
   ],
   "methods": [
-    "calcul de probabilité conjointe",
-    "sommation des probabilités marginales",
-    "test d'indépendance par factorisation",
-    "calcul de la loi d'une somme de variables aléatoires"
+    "complémentarité des probabilités",
+    "somme des probabilités par lignes et colonnes",
+    "vérification de l'indépendance par produit des marginales",
+    "calcul de la loi d'une somme de variables aléatoires",
+    "calcul de la variance par la formule E(X^2) - (E(X))^2"
   ],
   "objects": [
-    "tableau de loi conjointe",
-    "variables aléatoires discrètes",
+    "couple de variables aléatoires discrètes",
+    "tableau de probabilités",
     "somme de variables aléatoires"
   ],
-  "content_hash": "7ab7e7ada0bdc7a1cfbbbb87bfb3f2950dbde205cb66a7117e986655def88cd9",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-16T11:28:37.960Z",
+  "content_hash": "ea28543f2c19b13ec6cbdf9e5b56feefb3b7447cdd6248fd17f05e7771052e62",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:25:22.218Z",
   "previous_content_hash": "f48259d85edacdc5fa35698d9cd6f2652793e734b9e7515e37fe14c04575e27a",
   "revalidated_at": "2026-11-08T17:04:10.977Z"
 }

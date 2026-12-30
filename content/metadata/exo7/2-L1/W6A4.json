@@ -1,27 +1,29 @@
 {
   "uuid": "W6A4",
   "source_path": "exo7/2-L1/W6A4.tex",
-  "summary": "Étude de la suite définie par la relation de récurrence $u_{n+1}= (1-u_n)^2$ en fonction de la valeur initiale $u_0$.",
+  "summary": "Étude complète du comportement asymptotique d'une suite définie par une relation de récurrence non linéaire du second ordre, en fonction de la valeur initiale. L'exercice demande de déterminer les limites, la convergence ou la divergence de la suite selon les différents intervalles de définition de la variable initiale.",
   "concepts": [
-    "suite récurrente",
-    "convergence de suite",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité",
-    "analyse qualitative"
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "étude de signe d'une fonction",
+    "bijection"
   ],
   "methods": [
-    "étude de la convergence",
-    "recherche de points fixes",
-    "analyse des cas initiaux"
+    "analyse des points fixes",
+    "étude de la monotonie par comparaison avec la fonction identité",
+    "analyse du signe de la différence entre l'image et l'antécédent",
+    "étude de la composée de la fonction avec elle-même"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence non linéaire",
-    "valeur initiale"
+    "fonction polynomiale",
+    "intervalle réel"
   ],
-  "content_hash": "c83bd0e489424014ee55d9dd1d563f08356d292f833690cf36da7563e95821f6",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:21:07.336Z",
+  "content_hash": "2a6260bcd4aee5ded6ba43f6e04d5954eb000576c8a99ccd76eec121d3723646",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:13:51.944Z",
   "previous_content_hash": "837f73a74364ae053d2229d459e858a0e3778b6238a00fef5d2454dcfc71906e",
   "revalidated_at": "2026-09-01T13:56:30.086Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "ZIGS",
+  "source_path": "cours-sup/chap03/ZIGS.tex",
+  "summary": "Démontrer l'égalité entre la somme des produits vectoriels de toutes les paires de vecteurs d'une famille de somme nulle et la même somme restreinte aux n-1 premiers vecteurs. L'exercice s'inscrit dans le cadre de la géométrie vectorielle de l'espace, en exploitant les propriétés algébriques du produit vectoriel.",
+  "concepts": [
+    "produit vectoriel",
+    "bilinearité",
+    "antisymétrie",
+    "somme vectorielle",
+    "vecteurs de somme nulle"
+  ],
+  "methods": [
+    "décomposition de somme double",
+    "factorisation par bilinéarité",
+    "annulation par antisymétrie"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "somme double de produits vectoriels",
+    "produit vectoriel de deux vecteurs"
+  ],
+  "content_hash": "a8e50d0c3540bae5000974596f4b453b273c5fc1e3c8f9161f47bca3d38d39d9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:05:58.566Z"
+}

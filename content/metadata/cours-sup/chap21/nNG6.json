@@ -1,0 +1,28 @@
+{
+  "uuid": "nNG6",
+  "source_path": "cours-sup/chap21/nNG6.tex",
+  "summary": "Démontrer que le PGCD des polynômes $X^n-1$ et $X^m-1$ est $X^{\\text{pgcd}(n,m)}-1$ en utilisant l'algorithme d'Euclide et la divisibilité des racines. Appliquer ce résultat au calcul du PGCD d'entiers de la forme $a^n-1$ et $a^m-1$, ainsi qu'à une propriété de divisibilité pour des polynômes composés.",
+  "concepts": [
+    "PGCD de polynômes",
+    "algorithme d'Euclide",
+    "théorème de Gauss",
+    "racines complexes",
+    "divisibilité dans un anneau",
+    "division euclidienne"
+  ],
+  "methods": [
+    "factorisation de la différence de puissances",
+    "analyse des racines communes",
+    "application de l'algorithme d'Euclide",
+    "décomposition en facteurs premiers"
+  ],
+  "objects": [
+    "polynôme $X^n-1$",
+    "entiers naturels",
+    "polynôme composé",
+    "racines de l'unité"
+  ],
+  "content_hash": "007c21c8b8c0c2126c7cd59e5f6064b1eba6086f02f6f4035b70a4f257d9e391",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:16:31.698Z"
+}

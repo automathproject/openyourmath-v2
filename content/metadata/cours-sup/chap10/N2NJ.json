@@ -1,0 +1,26 @@
+{
+  "uuid": "N2NJ",
+  "source_path": "cours-sup/chap10/N2NJ.tex",
+  "summary": "Déterminer l'équivalent asymptotique d'une suite définie par une relation de récurrence homographique. L'exercice consiste à montrer que la suite converge vers zéro en étudiant la croissance de la suite inverse, qui s'avère être arithmétique.",
+  "concepts": [
+    "équivalent de suite",
+    "suite arithmétique",
+    "récurrence",
+    "convergence de suite",
+    "transformation de variable"
+  ],
+  "methods": [
+    "étude de la suite inverse",
+    "identification d'une suite arithmétique",
+    "récurrence",
+    "passage à l'inverse pour l'équivalent"
+  ],
+  "objects": [
+    "suite récurrente",
+    "suite inverse",
+    "relation de récurrence"
+  ],
+  "content_hash": "94ef57943b041eb1246aaeca1678ccb1d48d053420b6efb3aeaf1ef9fabd199e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:07:29.013Z"
+}

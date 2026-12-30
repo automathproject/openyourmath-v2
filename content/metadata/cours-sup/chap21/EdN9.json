@@ -1,0 +1,26 @@
+{
+  "uuid": "EdN9",
+  "source_path": "cours-sup/chap21/EdN9.tex",
+  "summary": "Résolution d'une équation polynomiale de degré 20 dont les coefficients sont partiellement connus et dont toutes les racines sont réelles et positives. L'exercice exploite les relations entre coefficients et racines ainsi que l'inégalité arithmético-géométrique pour déterminer l'unicité de la solution.",
+  "concepts": [
+    "relations coefficients-racines",
+    "inégalité arithmético-géométrique",
+    "cas d'égalité de l'inégalité arithmético-géométrique",
+    "polynôme à coefficients réels",
+    "racines réelles positives"
+  ],
+  "methods": [
+    "application de l'inégalité arithmético-géométrique",
+    "utilisation des relations de Viète",
+    "décomposition en facteurs irréductibles"
+  ],
+  "objects": [
+    "polynôme de degré 20",
+    "ensemble de racines réelles positives",
+    "somme des racines",
+    "produit des racines"
+  ],
+  "content_hash": "162c7bbb4ba7f852ff56417f9a944069cc99aa2e34a2d36f5c5d12a6bbf5853f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:01:13.290Z"
+}

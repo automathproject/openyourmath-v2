@@ -1,0 +1,29 @@
+{
+  "uuid": "bgb0",
+  "source_path": "cours-sup/chap03/bgb0.tex",
+  "summary": "Déterminer le lieu géométrique des centres des sphères passant par deux points fixes et tangentes à une droite donnée, dans le cas où la droite reliant les points est orthogonale à la droite de tangence mais non coplanaire. Le résultat est une parabole située dans le plan médiateur du segment reliant les deux points.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "plan médiateur",
+    "tangence sphère-droite",
+    "distance point-droite",
+    "parabole",
+    "lieu géométrique"
+  ],
+  "methods": [
+    "choix d'un repère orthonormé adapté",
+    "équation de la sphère",
+    "équation de la droite",
+    "équation de la distance point-droite",
+    "équation de la parabole"
+  ],
+  "objects": [
+    "sphère",
+    "droite",
+    "plan médiateur",
+    "parabole"
+  ],
+  "content_hash": "390bc48077cff811f109d899c04f054114c4a6210c299910eba0b72a070a7bca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:58:20.673Z"
+}

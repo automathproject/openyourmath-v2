@@ -1,0 +1,24 @@
+{
+  "uuid": "UEW7",
+  "source_path": "cours-sup/chap19/UEW7.tex",
+  "summary": "Démontrer que la composition de deux homomorphismes de groupes est elle-même un homomorphisme de groupes. L'exercice consiste à vérifier la préservation de la structure algébrique lors de la composition de deux applications entre groupes.",
+  "concepts": [
+    "homomorphisme de groupes",
+    "composition de fonctions",
+    "structure de groupe",
+    "propriété de compatibilité avec l'opération"
+  ],
+  "methods": [
+    "vérification de la définition",
+    "substitution dans la relation d'homomorphisme",
+    "chaînage d'égalités"
+  ],
+  "objects": [
+    "groupe",
+    "homomorphisme",
+    "composition de morphismes"
+  ],
+  "content_hash": "4224575d8828eb3401d46d8678b76a968e4cf3d4324f044bbdd57e076f021930",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:39:58.823Z"
+}

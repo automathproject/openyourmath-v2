@@ -1,0 +1,28 @@
+{
+  "uuid": "Q8PO",
+  "source_path": "cours-sup/chap12/Q8PO.tex",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence vers un point fixe unique d'une fonction. L'exercice demande de prouver la stabilité de l'intervalle, l'existence et l'unicité du point fixe, d'établir une estimation de l'erreur de convergence et d'en déduire une valeur approchée numérique.",
+  "concepts": [
+    "point fixe",
+    "stabilité d'un intervalle",
+    "théorème des valeurs intermédiaires",
+    "inégalité des accroissements finis",
+    "convergence de suite",
+    "monotonie d'une fonction"
+  ],
+  "methods": [
+    "récurrence",
+    "étude de signe de dérivée",
+    "majoration de la dérivée",
+    "résolution d'inéquation logarithmique"
+  ],
+  "objects": [
+    "suite récurrente",
+    "fonction dérivable",
+    "point fixe",
+    "valeur approchée"
+  ],
+  "content_hash": "448a1dc2db9a614a8ff92391e1d66ba795b55b5c4b554103dec90c224e8c3ef7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:10:07.705Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "EGHI",
+  "source_path": "cours-sup/chap25/EGHI.tex",
+  "summary": "Calculer la puissance n-ième d'une matrice carrée triangulaire supérieure de taille 3x3. L'exercice demande d'obtenir le résultat par deux méthodes distinctes : l'application de la formule du binôme sur une matrice nilpotente et la démonstration par récurrence.",
+  "concepts": [
+    "matrice nilpotente",
+    "formule du binôme",
+    "matrice triangulaire",
+    "matrice identité",
+    "récurrence"
+  ],
+  "methods": [
+    "décomposition en somme de matrices",
+    "application de la formule du binôme",
+    "démonstration par récurrence"
+  ],
+  "objects": [
+    "matrice carrée",
+    "puissance de matrice",
+    "matrice nilpotente"
+  ],
+  "content_hash": "9045b6f5ec0cdd94b1314e3b9fa413f2d1bf5ea8e10c120399284de4f78dbe74",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:29:26.855Z"
+}

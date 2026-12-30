@@ -1,0 +1,26 @@
+{
+  "uuid": "crfI",
+  "source_path": "cours-sup/chap18/crfI.tex",
+  "summary": "Calcul de l'intégrale double d'une fonction rationnelle sur un quart de disque unité situé dans le premier quadrant. L'exercice met en œuvre le passage aux coordonnées polaires pour simplifier la géométrie du domaine et l'intégrande.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "jacobien",
+    "domaine d'intégration",
+    "intégrale définie"
+  ],
+  "methods": [
+    "changement de variables en coordonnées polaires",
+    "simplification algébrique de l'intégrande",
+    "intégration immédiate",
+    "changement de variable trigonométrique"
+  ],
+  "objects": [
+    "quart de disque unité",
+    "fonction de deux variables",
+    "intégrale double"
+  ],
+  "content_hash": "516475946461085bdd720cdcb8c2ce506c4ae400dd1fb013d6dc0bd2f68d45b5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:19:06.608Z"
+}

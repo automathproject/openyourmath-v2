@@ -1,32 +1,31 @@
 {
   "uuid": "a7WJ",
   "source_path": "exo7/2-L1/a7WJ.tex",
-  "summary": "L'exercice demande de vérifier une égalité impliquant des intégrales de polynômes, puis d'en déduire une inégalité. Ensuite, il s'agit de prouver une inégalité pour des sommes doubles de produits de réels positifs, et enfin de montrer la sommabilité d'une suite double de complexes.",
+  "summary": "L'exercice établit une inégalité reliant l'intégrale d'un polynôme sur un segment réel à l'intégrale de son module au carré sur le cercle unité, puis applique ce résultat pour majorer une somme double de type Hilbert. Il conclut en démontrant la sommabilité d'une suite double définie par des coefficients de suites de carrés sommables.",
   "concepts": [
-    "intégrale de Riemann",
-    "polynôme",
-    "fonction complexe",
-    "sommabilité de suites",
     "inégalité de Cauchy-Schwarz",
-    "suite double"
+    "orthogonalité des fonctions exponentielles",
+    "sommabilité d'une suite double",
+    "intégrale de contour",
+    "polynôme à coefficients réels",
+    "majoration uniforme"
   ],
   "methods": [
-    "intégration complexe",
-    "manipulation algébrique",
-    "estimation d'intégrales",
-    "inégalité de Cauchy-Schwarz",
-    "sommabilité de suites"
+    "paramétrisation du cercle unité",
+    "développement en série de Fourier",
+    "application de l'inégalité de Cauchy-Schwarz",
+    "majoration terme à terme",
+    "calcul d'intégrales de primitives"
   ],
   "objects": [
-    "polynôme réel",
-    "intégrale complexe",
+    "polynôme",
     "somme double",
-    "suite complexe",
-    "suite double"
+    "suite de carrés sommables",
+    "intégrale définie"
   ],
-  "content_hash": "4994ef6e8c69f7d3fb06ce0a1fe02f1d48a3b65d23cc08d205b1a970276bd730",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:22:44.739Z",
+  "content_hash": "113c590209cd61f14a82bea1c1620f7ce07499873fb0e4d1d2782fd7a672012e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:46:56.778Z",
   "previous_content_hash": "506053f5d582d386dc46e08a33cd24c1fdfe83ca2e84d9556f8c68ff3b028b17",
   "revalidated_at": "2026-09-01T13:56:30.393Z"
 }

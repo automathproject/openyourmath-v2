@@ -1,0 +1,27 @@
+{
+  "uuid": "VCFt",
+  "source_path": "cours-sup/chap19/VCFt.tex",
+  "summary": "Analyse de la complexité algorithmique du calcul de puissances dans un anneau, en comparant la méthode itérative classique à l'algorithme d'exponentiation rapide par décomposition binaire. L'exercice demande de déterminer le nombre d'opérations de multiplication nécessaires et d'établir une relation de récurrence pour le coût de calcul.",
+  "concepts": [
+    "anneau",
+    "complexité algorithmique",
+    "récurrence",
+    "représentation binaire",
+    "exponentiation rapide"
+  ],
+  "methods": [
+    "résolution de relation de récurrence",
+    "décomposition en base 2",
+    "comptage d'opérations",
+    "analyse de complexité"
+  ],
+  "objects": [
+    "puissance d'un élément",
+    "relation de récurrence",
+    "entier naturel",
+    "algorithme"
+  ],
+  "content_hash": "b8d12819edeccfc0153ba71a1da1e338197cd313d97f04d6b3fa08c75e168000",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:40:25.380Z"
+}

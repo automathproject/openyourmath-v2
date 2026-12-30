@@ -1,0 +1,25 @@
+{
+  "uuid": "WwYT",
+  "source_path": "cours-sup/chap19/WwYT.tex",
+  "summary": "Démontrer que l'application d'inversion dans un groupe est un isomorphisme de groupes si et seulement si le groupe est commutatif. L'exercice consiste à établir l'équivalence entre la propriété de morphisme de cette application et la commutativité de la loi de composition.",
+  "concepts": [
+    "groupe",
+    "commutativité",
+    "morphisme de groupes",
+    "isomorphisme de groupes",
+    "élément inverse"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "vérification de la compatibilité avec la loi de composition",
+    "manipulation algébrique des inverses"
+  ],
+  "objects": [
+    "groupe",
+    "application d'inversion",
+    "éléments d'un groupe"
+  ],
+  "content_hash": "d21c5908607889541ddcc38bfb6ac795253b5640fc0a78881cfb4d17e9bdb330",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:40:46.343Z"
+}

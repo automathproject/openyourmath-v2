@@ -1,26 +1,27 @@
 {
   "uuid": "Zf0e",
   "source_path": "exo7/2-L1/Zf0e.tex",
-  "summary": "L'exercice demande de démontrer une inégalité sur la partie entière de la somme de deux réels et de calculer la somme de la partie entière d'un réel et de la partie entière de son opposé.",
+  "summary": "L'exercice demande de démontrer des propriétés fondamentales de la fonction partie entière, notamment une inégalité encadrant la partie entière d'une somme et une relation de symétrie avec l'opposé. Il inclut également la preuve d'une identité reliant la partie entière d'un réel à celle de son produit par un entier naturel.",
   "concepts": [
     "partie entière",
-    "inégalité",
-    "propriété arithmétique",
-    "fonction de la partie entière",
-    "nombre réel",
-    "nombre naturel"
+    "propriétés de l'ordre dans les réels",
+    "inégalité stricte",
+    "arithmétique des entiers",
+    "monotonicité"
   ],
   "methods": [
-    "démonstration par cas",
-    "utilisation de la définition de la partie entière",
-    "calcul direct"
+    "encadrement par des entiers",
+    "raisonnement par disjonction des cas",
+    "manipulation algébrique d'inégalités",
+    "division par un scalaire positif"
   ],
   "objects": [
-    "partie entière d'un réel",
+    "fonction partie entière",
     "somme de deux réels",
+    "produit d'un réel par un entier",
     "opposé d'un réel"
   ],
-  "content_hash": "852f0c8cea856348e63ade19430d5426cf4b9305acb71ff23852cba8e97b98e3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:57:43.440Z"
+  "content_hash": "7d8de9f308fb034d6c424b8534fbb20ad324ec3061e38a7641d871a0dfb6ef74",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:36:13.574Z"
 }

@@ -1,0 +1,26 @@
+{
+  "uuid": "GdV8",
+  "source_path": "cours-sup/annexeB/GdV8.tex",
+  "summary": "Démontrer qu'une sous-algèbre de l'algèbre des matrices carrées d'ordre n, qui contient toute matrice dont le carré lui appartient, est nécessairement égale à l'algèbre entière. L'exercice s'appuie sur la structure algébrique des matrices et la génération de l'espace vectoriel par la base canonique.",
+  "concepts": [
+    "sous-algèbre",
+    "algèbre de matrices",
+    "base canonique",
+    "matrice idempotente",
+    "matrice nilpotente",
+    "génération d'un sous-espace vectoriel"
+  ],
+  "methods": [
+    "analyse des matrices élémentaires",
+    "calcul de produits de matrices",
+    "utilisation des propriétés de stabilité par multiplication"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice élémentaire",
+    "sous-algèbre"
+  ],
+  "content_hash": "887a0eaac453f53b79d54215cf4d86af63aca4bb3b5596038a8ed18682ec122c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:29:54.210Z"
+}

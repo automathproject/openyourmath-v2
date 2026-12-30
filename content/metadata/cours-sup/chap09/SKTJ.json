@@ -1,0 +1,24 @@
+{
+  "uuid": "SKTJ",
+  "source_path": "cours-sup/chap09/SKTJ.tex",
+  "summary": "Démontrer l'inégalité de Cauchy-Schwarz sous la forme du produit d'une somme de réels positifs et de la somme de leurs inverses. L'exercice consiste à établir que ce produit est supérieur ou égal au carré du nombre de termes.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "propriétés des nombres réels",
+    "somme double",
+    "inégalité arithmético-géométrique"
+  ],
+  "methods": [
+    "développement du produit de sommes",
+    "majoration terme à terme",
+    "comptage de termes"
+  ],
+  "objects": [
+    "somme de réels positifs",
+    "somme des inverses",
+    "produit de sommes"
+  ],
+  "content_hash": "1b385b9890083fd502e12278ffca707baf1c0bb25d7741f0f5e0bb3ccbb8e4c9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:34:04.974Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "6yas",
+  "source_path": "cours-sup/chap22/6yas.tex",
+  "summary": "Calculer les dérivées successives de fonctions rationnelles (arctangente et fractions impliquant des racines complexes) en utilisant leur décomposition en éléments simples. L'exercice demande également de déterminer explicitement les zéros de ces dérivées en résolvant des équations algébriques liées aux racines de l'unité.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "dérivées successives",
+    "racines de l'unité",
+    "polynôme à coefficients réels",
+    "racines d'un polynôme",
+    "arithmétique complexe"
+  ],
+  "methods": [
+    "factorisation du dénominateur en racines complexes",
+    "différenciation itérée de fractions simples",
+    "résolution d'équations exponentielles",
+    "développement par la formule du binôme"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme de degré n",
+    "racines complexes conjuguées",
+    "suite de dérivées"
+  ],
+  "content_hash": "c53479c4bd592d3aae94b99ee5142008f2db599b4b5dba0e39b09c791302079e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:57:57.294Z"
+}

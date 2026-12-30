@@ -1,32 +1,33 @@
 {
   "uuid": "td25",
   "source_path": "amscc/td25.tex",
-  "summary": "L'exercice étudie les propriétés statistiques de l'estimateur du maximum d'un échantillon i.i.d. issu d'une loi uniforme dilatée sur [0,θ]. Il demande d'en déterminer la densité, les moments, la convergence en probabilité et la forte consistance, puis de construire un intervalle de confiance et un test d'hypothèse pour le paramètre θ.",
+  "summary": "L'exercice porte sur l'analyse statistique d'un échantillon i.i.d. tiré d'une loi continue paramétrée par un paramètre inconnu, en se concentrant sur la distribution de l'ordre statistique maximum. Il demande de calculer les moments, d'étudier la convergence (en probabilité et presque sûre) de cet estimateur, de le comparer à la moyenne empirique via le risque quadratique, et de construire un intervalle de confiance ainsi qu'un test d'hypothèse bilatéral.",
   "concepts": [
-    "loi uniforme dilatée",
-    "échantillon i.i.d.",
-    "estimateur du maximum",
+    "ordre statistique",
     "convergence en probabilité",
-    "consistance forte",
+    "convergence presque sûre",
+    "consistance d'un estimateur",
+    "risque quadratique",
     "intervalle de confiance",
-    "test d'hypothèses",
+    "test d'hypothèse bilatéral",
     "p-valeur"
   ],
   "methods": [
-    "calcul de la densité de la variable maximale",
-    "calcul des moments",
-    "étude de la convergence en probabilité",
-    "construction d'intervalle de confiance",
-    "calcul de la p-valeur"
+    "calcul de la fonction de répartition de l'ordre statistique",
+    "intégration pour le calcul des moments",
+    "application du lemme de Borel-Cantelli",
+    "application de la loi forte des grands nombres",
+    "construction d'un pivot statistique",
+    "détermination de la région critique"
   ],
   "objects": [
-    "variable aléatoire maximale",
-    "paramètre θ",
     "échantillon i.i.d.",
-    "intervalle de confiance",
-    "test statistique"
+    "maximum d'un échantillon",
+    "moyenne empirique",
+    "densité de probabilité",
+    "statistique d'ordre"
   ],
-  "content_hash": "e9b0f3c84c17ac53d85ced56e00d3ff9a98285f80aac23551c3753544e0764c7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:35:51.266Z"
+  "content_hash": "c32801747fa73ad6a58b5e53a84aec7e436ebe454350c705c43168b5d8cb1ba5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:49:48.360Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "uZ2a",
+  "source_path": "cours-sup/chap19/uZ2a.tex",
+  "summary": "Démontrer qu'un ensemble fini de fonctions définies sur les réels non nuls forme un groupe pour la composition. L'exercice consiste à vérifier les axiomes de groupe en s'appuyant sur la structure de sous-groupe du groupe des bijections.",
+  "concepts": [
+    "groupe",
+    "sous-groupe",
+    "composition de fonctions",
+    "bijection",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "critère de sous-groupe",
+    "calcul de compositions de fonctions"
+  ],
+  "objects": [
+    "ensemble de fonctions",
+    "fonction identité",
+    "fonction inverse",
+    "fonction opposée"
+  ],
+  "content_hash": "635afd22e2b1e6b092ffae0974220274cc0e7ba1997034e762db285664af2496",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:48:07.399Z"
+}

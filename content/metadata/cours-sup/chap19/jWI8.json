@@ -1,0 +1,27 @@
+{
+  "uuid": "jWI8",
+  "source_path": "cours-sup/chap19/jWI8.tex",
+  "summary": "Démontrer que l'ensemble des parties d'un ensemble muni de la différence symétrique forme un groupe. L'exercice s'appuie sur l'identification de cette structure avec un groupe de fonctions via la fonction indicatrice.",
+  "concepts": [
+    "groupe",
+    "transport de structure",
+    "fonction indicatrice",
+    "bijection",
+    "groupe abélien",
+    "loi de composition interne"
+  ],
+  "methods": [
+    "construction d'une bijection",
+    "vérification de la compatibilité de la loi de composition",
+    "transport de structure algébrique"
+  ],
+  "objects": [
+    "ensemble des parties",
+    "différence symétrique",
+    "fonction indicatrice",
+    "groupe de fonctions"
+  ],
+  "content_hash": "cbb123e524692d58bc44e281764db81d72ec58cb237140e752d8c8a3e7ebaab2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:44:06.704Z"
+}

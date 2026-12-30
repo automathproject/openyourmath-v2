@@ -1,0 +1,25 @@
+{
+  "uuid": "rDZo",
+  "source_path": "cours-sup/chap02/rDZo.tex",
+  "summary": "Déterminer l'équation cartésienne de la médiatrice d'un segment reliant deux points situés sur les axes de coordonnées et dépendant d'un paramètre. Démontrer que la famille de droites ainsi obtenue est concourante en identifiant un point fixe indépendant du paramètre.",
+  "concepts": [
+    "médiatrice d'un segment",
+    "équation cartésienne d'une droite",
+    "famille de droites",
+    "point fixe",
+    "distance euclidienne"
+  ],
+  "methods": [
+    "égalité des distances",
+    "développement algébrique",
+    "identification d'un point commun"
+  ],
+  "objects": [
+    "segment paramétré",
+    "droite du plan",
+    "point du plan"
+  ],
+  "content_hash": "1a05f0ef08e8988540e9b51ca030cb8133e3a061584dbe303b5ceb9949c0dfd6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:13:10.260Z"
+}

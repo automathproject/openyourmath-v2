@@ -1,26 +1,27 @@
 {
   "uuid": "6Ruo",
   "source_path": "exo7/2-L1/6Ruo.tex",
-  "summary": "On considère deux suites strictement positives et on donne une relation d'inégalité entre leurs rapports successifs. On demande de montrer que la convergence vers 0 de l'une implique celle de l'autre.",
+  "summary": "Démontrer la convergence vers zéro d'une suite strictement positive à partir de la comparaison des rapports successifs avec une autre suite convergente vers zéro. L'exercice s'inscrit dans l'étude des critères de convergence des suites numériques.",
   "concepts": [
-    "suite numérique",
-    "convergence de suite",
-    "inégalité",
-    "limite de suite",
-    "suite strictement positive"
+    "convergence des suites",
+    "monotonie des suites",
+    "encadrement",
+    "comparaison de suites",
+    "suite décroissante"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la limite"
+    "transformation de l'inégalité en monotonie",
+    "majoration par une suite connue",
+    "théorème des gendarmes"
   ],
   "objects": [
-    "suite (a_n)",
-    "suite (b_n)",
-    "rapport de termes consécutifs"
+    "suite de nombres réels strictement positifs",
+    "rapport de deux termes consécutifs",
+    "suite de quotients"
   ],
-  "content_hash": "fe71a6f4997a138a7af3c526109ec773622931afc3f045b63cd7be31dafcc83c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:04:31.969Z",
+  "content_hash": "5ec253ae4ac91475fd5e4913f6daa847e896e6fc7f3e898698585ec3511316ad",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:53:09.128Z",
   "previous_content_hash": "cb4675dabb3a3f6e94f416dcb1d685021fe7dfbf6373d7ea90bed7a5b60b6873",
   "revalidated_at": "2026-09-01T13:56:28.139Z"
 }

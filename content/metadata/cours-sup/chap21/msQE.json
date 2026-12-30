@@ -1,0 +1,30 @@
+{
+  "uuid": "msQE",
+  "source_path": "cours-sup/chap21/msQE.tex",
+  "summary": "L'exercice définit les polynômes réciproques par la symétrie de leurs coefficients et établit leurs propriétés algébriques fondamentales (caractérisation fonctionnelle, stabilité par produit, factorisation). Il applique ces résultats à la résolution d'une équation polynomiale de degré 5 en utilisant une substitution de type $x + 1/x$, puis démontre la réciprocité d'une suite de polynômes définie par une relation de récurrence.",
+  "concepts": [
+    "polynôme réciproque",
+    "symétrie des coefficients",
+    "racine de polynôme",
+    "factorisation de polynôme",
+    "équation polynomiale de degré 5",
+    "suite de polynômes",
+    "récurrence"
+  ],
+  "methods": [
+    "caractérisation par identité fonctionnelle",
+    "substitution $y = x + 1/x$",
+    "factorisation par $(x+1)$",
+    "démonstration par récurrence",
+    "dérivation de l'identité fonctionnelle"
+  ],
+  "objects": [
+    "polynôme",
+    "équation algébrique",
+    "suite de polynômes",
+    "racine complexe"
+  ],
+  "content_hash": "b5123408b97f98b4241ea889e9714e56eb54dbf934c66c1869f7b3bd76438832",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:16:14.349Z"
+}

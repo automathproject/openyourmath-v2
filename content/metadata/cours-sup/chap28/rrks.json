@@ -1,0 +1,28 @@
+{
+  "uuid": "rrks",
+  "source_path": "cours-sup/chap28/rrks.tex",
+  "summary": "Identifier la nature d'une application affine de l'espace euclidien à partir de sa représentation matricielle et de son vecteur de translation. L'exercice consiste à démontrer qu'il s'agit d'un vissage d'angle plat, à déterminer l'axe de ce vissage ainsi que son vecteur de translation.",
+  "concepts": [
+    "application affine",
+    "matrice orthogonale",
+    "rotation vectorielle",
+    "vissage",
+    "point fixe",
+    "angle de rotation"
+  ],
+  "methods": [
+    "calcul de la trace de la matrice",
+    "détermination du vecteur propre associé à la valeur propre 1",
+    "résolution de système d'équations linéaires",
+    "condition de colinéarité de vecteurs"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "vecteur de translation",
+    "droite affine",
+    "vecteur directeur"
+  ],
+  "content_hash": "c463364931cc52bcaaa88c8c593e3d3d035f4d82c9ed431c5f9631b2ea61f894",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:01:19.017Z"
+}

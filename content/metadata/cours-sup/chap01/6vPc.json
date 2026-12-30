@@ -1,0 +1,26 @@
+{
+  "uuid": "6vPc",
+  "source_path": "cours-sup/chap01/6vPc.tex",
+  "summary": "Démontrer que la composée de deux symétries centrales est une translation, que la composée d'une rotation et d'une translation est une rotation, et que la composée de deux rotations est soit une rotation, soit une translation. L'exercice s'inscrit dans le cadre de la géométrie du plan complexe et de l'étude des transformations affines.",
+  "concepts": [
+    "symétrie centrale",
+    "rotation",
+    "translation",
+    "composée de fonctions",
+    "isométrie du plan",
+    "écriture complexe d'une transformation"
+  ],
+  "methods": [
+    "calcul de la composée de fonctions",
+    "identification de la forme affine",
+    "analyse du coefficient multiplicatif"
+  ],
+  "objects": [
+    "application affine du plan complexe",
+    "nombre complexe",
+    "vecteur d'affixe"
+  ],
+  "content_hash": "a7db223d340063383aead84a5a30b80e72220e98b5d0454540083d343d2be438",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:46:19.274Z"
+}

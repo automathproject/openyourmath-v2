@@ -1,0 +1,27 @@
+{
+  "uuid": "U0my",
+  "source_path": "cours-sup/chap08/U0my.tex",
+  "summary": "Démontrer par récurrence que l'expression polynomiale n(n²+5) est divisible par 6 pour tout entier naturel n. L'exercice s'inscrit dans le cadre de la logique mathématique et des raisonnements sur les entiers.",
+  "concepts": [
+    "récurrence",
+    "divisibilité",
+    "arithmétique des entiers",
+    "parité",
+    "propriété inductive"
+  ],
+  "methods": [
+    "initialisation de la récurrence",
+    "hypothèse de récurrence",
+    "héritage de la récurrence",
+    "décomposition algébrique",
+    "argument de parité"
+  ],
+  "objects": [
+    "polynôme en n",
+    "entier naturel",
+    "diviseur"
+  ],
+  "content_hash": "a5adb558002ed417b5e973f1f2b619342debee8171bca7fc021fa0109174fbbd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:23:49.802Z"
+}

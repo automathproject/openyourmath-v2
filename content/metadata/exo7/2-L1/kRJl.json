@@ -1,26 +1,28 @@
 {
   "uuid": "kRJl",
   "source_path": "exo7/2-L1/kRJl.tex",
-  "summary": "On étudie la convergence de deux séries numériques à termes positifs, l'une étant la somme directe des termes d'une suite positive, l'autre étant la somme des termes de cette suite divisés par leur somme partielle.",
+  "summary": "L'exercice demande de comparer la convergence ou la divergence de la série des termes positifs d'une suite réelle avec celle de la série des rapports de ces termes par leurs sommes partielles. Il s'agit de démontrer que ces deux séries sont de même nature.",
   "concepts": [
-    "série numérique",
     "série à termes positifs",
-    "suite numérique",
+    "somme partielle",
     "convergence de série",
-    "critère de comparaison"
+    "équivalence asymptotique",
+    "critère de convergence par comparaison"
   ],
   "methods": [
+    "démonstration par l'absurde",
+    "analyse asymptotique",
     "comparaison de séries",
-    "étude de la convergence"
+    "utilisation de la fonction logarithme"
   ],
   "objects": [
     "suite réelle positive",
-    "somme partielle",
-    "série associée"
+    "série numérique",
+    "somme partielle"
   ],
-  "content_hash": "ff2988eef9c38395aa22a3f18164cd1b3c78f415d659fd54cc76f90f934b60fb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:31:09.272Z",
+  "content_hash": "965a3e5242c55a5030dcc7fdd7792ae62bed064bbeb13ad5334f2fa54bd28a18",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:50:00.675Z",
   "previous_content_hash": "5008b268e7ef4931aced3fb62bb889add83deb4172daf9966a15a475e0fa7c4b",
   "revalidated_at": "2026-09-01T13:56:31.786Z"
 }

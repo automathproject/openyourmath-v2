@@ -1,0 +1,27 @@
+{
+  "uuid": "hW6E",
+  "source_path": "cours-sup/chap18/hW6E.tex",
+  "summary": "Calcul d'une intégrale double sur un domaine défini par un carré privé d'un quart de disque. L'exercice exploite la symétrie du domaine et de la fonction intégrande pour simplifier le calcul avant de passer en coordonnées polaires.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "symétrie d'intégrale",
+    "jacobien",
+    "intégrale définie"
+  ],
+  "methods": [
+    "réduction par symétrie",
+    "changement de variables en coordonnées polaires",
+    "décomposition de fraction rationnelle",
+    "intégration directe"
+  ],
+  "objects": [
+    "intégrale double",
+    "domaine plan",
+    "fonction rationnelle",
+    "coordonnées polaires"
+  ],
+  "content_hash": "3392256e80c9f57ea2a4bfb99dc96d3bc4e8ac991be539debf95d051ce140b86",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:19:18.221Z"
+}

@@ -1,28 +1,27 @@
 {
   "uuid": "uBJE",
   "source_path": "exo7/2-L1/uBJE.tex",
-  "summary": "Montrer que l'ensemble des nombres dyadiques, définis comme les fractions de la forme a/2^k où a est un entier relatif et k un entier naturel, est dense dans l'ensemble des réels.",
+  "summary": "Démontrer que l'ensemble des nombres dyadiques est dense dans l'ensemble des nombres réels. L'exercice consiste à montrer que pour tout réel et toute précision donnée, il existe un nombre dyadique suffisamment proche.",
   "concepts": [
-    "densité d'un ensemble",
-    "nombres dyadiques",
-    "ensemble des réels",
-    "topologie de R",
-    "partie dense",
-    "propriété d'approximation"
+    "densité d'un sous-ensemble",
+    "propriété d'Archimède",
+    "partie entière",
+    "convergence de suite",
+    "approximation des réels"
   ],
   "methods": [
-    "approximation par les dyadiques",
-    "utilisation de la densité",
-    "construction explicite de suites"
+    "preuve par approximation",
+    "choix de la partie entière",
+    "majoration de l'écart"
   ],
   "objects": [
-    "nombres dyadiques",
-    "ensemble des réels",
-    "fractions binaires"
+    "ensemble des nombres dyadiques",
+    "nombres réels",
+    "nombres entiers"
   ],
-  "content_hash": "86a8068b0ed442aeedf96413ca82d389c29305491e9b8c08747ee15ba33a8276",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:04:47.818Z",
+  "content_hash": "f3efab22ba47866b77df2613b73caa89462a0b89deea1f9f5f4224095d152794",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:40:37.577Z",
   "previous_content_hash": "8ecf233c082ac01a0c6cf58144167b046b54c3b181a12fe169086a051db83ded",
   "revalidated_at": "2026-09-01T13:56:32.661Z"
 }

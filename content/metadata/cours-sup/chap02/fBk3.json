@@ -1,0 +1,28 @@
+{
+  "uuid": "fBk3",
+  "source_path": "cours-sup/chap02/fBk3.tex",
+  "summary": "Déterminer les équations normales des bissectrices de deux droites du plan non parallèles, données par leurs équations normales. Montrer que les vecteurs somme et différence des vecteurs directeurs unitaires des droites dirigent ces bissectrices, et prouver leur orthogonalité.",
+  "concepts": [
+    "équation normale d'une droite",
+    "bissectrice de deux droites",
+    "distance point-droite",
+    "vecteur unitaire",
+    "orthogonalité de vecteurs",
+    "formules de factorisation trigonométrique"
+  ],
+  "methods": [
+    "équivalence d'équations impliquant des valeurs absolues",
+    "simplification par formules de factorisation",
+    "calcul du produit scalaire",
+    "identification de vecteurs directeurs"
+  ],
+  "objects": [
+    "droites du plan",
+    "vecteurs unitaires",
+    "équations normales",
+    "bissectrices"
+  ],
+  "content_hash": "c31824484fee507999fbfedf1278e9ea95debd83830859732e62627bdd569130",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:11:46.599Z"
+}

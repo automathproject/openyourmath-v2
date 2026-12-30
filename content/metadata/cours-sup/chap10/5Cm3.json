@@ -1,0 +1,25 @@
+{
+  "uuid": "5Cm3",
+  "source_path": "cours-sup/chap10/5Cm3.tex",
+  "summary": "Étude de la convergence d'une suite définie comme le quotient d'une somme de carrés par une somme de termes, où les deux suites initiales convergent vers zéro. L'exercice vise à lever l'indétermination de type 0/0 en établissant une majoration adaptée.",
+  "concepts": [
+    "convergence de suite",
+    "théorème des gendarmes",
+    "forme indéterminée",
+    "majoration de suite",
+    "positivité des termes"
+  ],
+  "methods": [
+    "décomposition algébrique",
+    "majoration terme à terme",
+    "application du théorème des gendarmes"
+  ],
+  "objects": [
+    "suite de terme général fractionnaire",
+    "suite de limite nulle",
+    "somme de carrés"
+  ],
+  "content_hash": "0e54101fc34bf39cfab4b1f18c70e7d3ba97bb1f2a8c6db1d4a97768c2e38cb4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:52:31.249Z"
+}

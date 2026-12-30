@@ -1,29 +1,29 @@
 {
   "uuid": "NTQA",
   "source_path": "exo7/2-L1/NTQA.tex",
-  "summary": "L'exercice demande de montrer l'existence et la positivité stricte de la limite L(a) d'une suite définie par une relation de récurrence, en utilisant des outils d'analyse.",
+  "summary": "L'exercice demande de démontrer l'existence et la positivité de la limite d'un quotient impliquant un produit généralisé et la factorielle. Le contexte est l'analyse asymptotique de suites définies par récurrence, où la convergence est établie via l'étude d'une série logarithmique associée.",
   "concepts": [
-    "suite numérique",
-    "relation de récurrence",
-    "limite de suite",
-    "convergence de série",
+    "convergence de série numérique",
     "développement limité",
-    "fonction logarithme"
+    "produit fini",
+    "limite de suite",
+    "convergence absolue"
   ],
   "methods": [
-    "comparaison de séries",
-    "développement limité",
-    "analyse asymptotique",
-    "étude de la convergence"
+    "linéarisation par logarithme",
+    "développement limité en zéro",
+    "comparaison de sommes partielles",
+    "estimation d'ordre au sens de Landau"
   ],
   "objects": [
-    "suite P_n(a)",
-    "série de terme général u_n",
-    "limite L(a)"
+    "suite définie par récurrence",
+    "série de terme général logarithmique",
+    "facteurial",
+    "produit de termes arithmétiques"
   ],
-  "content_hash": "a2372a4b15af054605730787adcf8d46097046f233371533171d1308068cb27b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:14:08.531Z",
+  "content_hash": "17b5de55c6fd41e4113d146d12add414446bf2e11f7fd61f076f32428b5607b5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:45:11.836Z",
   "previous_content_hash": "a22a21957114283e1fdbe7d3a2072167c89a83ca3f7e15f79fee065faca95c85",
   "revalidated_at": "2026-09-01T13:56:29.376Z"
 }

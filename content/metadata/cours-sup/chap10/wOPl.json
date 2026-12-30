@@ -1,0 +1,27 @@
+{
+  "uuid": "wOPl",
+  "source_path": "cours-sup/chap10/wOPl.tex",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence logistique de paramètre 1/2, avec une condition initiale dans l'intervalle [0,1]. L'exercice demande de déterminer la limite de la suite en analysant les propriétés de la fonction associée.",
+  "concepts": [
+    "suite récurrente",
+    "point fixe",
+    "théorème de la limite monotone",
+    "stabilité d'un intervalle",
+    "monotonie d'une suite",
+    "dérivabilité"
+  ],
+  "methods": [
+    "étude des variations d'une fonction",
+    "analyse de la monotonie de la suite",
+    "identification des points fixes",
+    "démonstration par cas"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction polynomiale",
+    "intervalle borné"
+  ],
+  "content_hash": "a5b0d1fb4190dfb009ce4440a6d139dca45be5ea3cd974a43fd744cdca1fbdca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:35:42.859Z"
+}

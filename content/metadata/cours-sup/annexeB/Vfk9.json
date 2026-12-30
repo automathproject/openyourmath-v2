@@ -1,0 +1,25 @@
+{
+  "uuid": "Vfk9",
+  "source_path": "cours-sup/annexeB/Vfk9.tex",
+  "summary": "Démontrer que deux matrices carrées sont identiques si la trace de leur produit avec n'importe quelle matrice est égale. L'exercice s'appuie sur la propriété d'unicité de la représentation matricielle via la trace.",
+  "concepts": [
+    "trace d'une matrice",
+    "produit matriciel",
+    "matrices élémentaires",
+    "base canonique",
+    "égalité de matrices"
+  ],
+  "methods": [
+    "développement en coordonnées",
+    "choix judicieux de la matrice test",
+    "utilisation des symboles de Kronecker"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice élémentaire",
+    "somme double"
+  ],
+  "content_hash": "f88ed7f0f8ec036e3fb77caa9ffcef6a1b729f7b2abd9c9b96e174329e7d19b1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:34:27.718Z"
+}

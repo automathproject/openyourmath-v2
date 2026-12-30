@@ -1,0 +1,24 @@
+{
+  "uuid": "UU00",
+  "source_path": "cours-sup/chap21/UU00.tex",
+  "summary": "Démontrer que le polynôme de Taylor de l'exponentielle tronqué au degré n ne possède aucune racine multiple. L'exercice s'appuie sur l'analyse des conditions d'annulation simultanée du polynôme et de sa dérivée pour aboutir à une contradiction.",
+  "concepts": [
+    "racine multiple",
+    "polynôme de Taylor",
+    "dérivation des polynômes",
+    "critère d'annulation d'un polynôme"
+  ],
+  "methods": [
+    "rédaction à l'absurde",
+    "soustraction d'égalités",
+    "calcul de la dérivée d'un polynôme"
+  ],
+  "objects": [
+    "polynôme de degré n",
+    "dérivée d'un polynôme",
+    "racine complexe"
+  ],
+  "content_hash": "6b193477c0b6837bcc4ca9d92eb41411d00e1c447679625df4c4dec7531f0187",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:08:23.604Z"
+}

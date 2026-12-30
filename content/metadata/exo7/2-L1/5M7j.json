@@ -1,29 +1,30 @@
 {
   "uuid": "5M7j",
   "source_path": "exo7/2-L1/5M7j.tex",
-  "summary": "L'exercice demande de démontrer la convergence de plusieurs séries numériques et d'une intégrale impropre, puis de calculer leurs sommes en utilisant la somme connue de la série harmonique alternée. Il implique également la décomposition en éléments simples d'une fraction rationnelle.",
+  "summary": "L'exercice demande de démontrer la convergence et de calculer la somme de séries numériques liées à la série harmonique alternée, puis d'appliquer la décomposition en éléments simples d'une fraction rationnelle pour évaluer une série et une intégrale impropre associées.",
   "concepts": [
     "série numérique",
     "série alternée",
-    "convergence de série",
+    "convergence des séries",
     "décomposition en éléments simples",
     "intégrale impropre",
-    "somme de série"
+    "équivalence de suites"
   ],
   "methods": [
-    "critère de Leibniz",
+    "regroupement des termes",
     "décomposition en éléments simples",
-    "calcul de somme de série",
-    "intégration impropre"
+    "calcul de primitive",
+    "étude de convergence par comparaison"
   ],
   "objects": [
     "série harmonique alternée",
     "fraction rationnelle",
-    "intégrale impropre"
+    "intégrale impropre",
+    "somme de séries"
   ],
-  "content_hash": "fc99a5842abafc694a6bdd44246d6f3dc0d62f7905708301d8613e3757f615b6",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:00:57.333Z",
+  "content_hash": "662be5ec566406ce247e9d210d21427119e66b3ef3618e0301551e7994f1519b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:41:25.241Z",
   "previous_content_hash": "6d114256a8584d405218b7d9e6fb4b3c57b8163245ab96af87c6aac16c3e5291",
   "revalidated_at": "2026-09-01T13:56:28.072Z"
 }

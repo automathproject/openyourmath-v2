@@ -1,25 +1,27 @@
 {
   "uuid": "qAIw",
   "source_path": "amscc/qAIw.tex",
-  "summary": "Concevoir un réseau de neurones capable de représenter une fonction réelle à une variable définie par morceaux, avec des segments horizontaux et verticaux.",
+  "summary": "Concevoir l'architecture d'un réseau de neurones à une couche cachée capable de représenter une fonction réelle de la variable réelle qui vaut une constante sur un intervalle fermé et zéro ailleurs. L'exercice consiste à déterminer les poids, biais et fonctions d'activation nécessaires pour réaliser cette fonction de seuil.",
   "concepts": [
-    "réseau de neurones",
-    "fonction par morceaux",
+    "réseau de neurones artificiel",
+    "fonction d'activation",
+    "fonction de Heaviside",
     "propagation avant",
-    "architecture de réseau",
-    "fonction d'activation"
+    "représentation de fonctions",
+    "architecture de réseau"
   ],
   "methods": [
-    "conception de réseau",
-    "modélisation de fonction",
-    "réalisation de segments"
+    "décomposition en fonctions de seuil",
+    "calcul des poids et biais",
+    "composition de fonctions linéaires et non linéaires"
   ],
   "objects": [
-    "fonction réelle",
-    "réseau de neurones",
-    "segments de fonction"
+    "fonction réelle de la variable réelle",
+    "neurone",
+    "couche cachée",
+    "intervalle fermé"
   ],
-  "content_hash": "194640fe7e08b0692e4405ccbab751eac283b0252dec77010e017e5bdf80c036",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-10-21T18:14:36.554Z"
+  "content_hash": "2c83dcc28fa540ea54702bb7e5de5378ea9d616de3691cfc6286cfed2b612cd6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:44:37.069Z"
 }

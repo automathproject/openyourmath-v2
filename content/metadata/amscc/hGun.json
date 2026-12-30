@@ -1,31 +1,28 @@
 {
   "uuid": "hGun",
   "source_path": "amscc/hGun.tex",
-  "summary": "L'exercice demande de déterminer la loi de la somme de n variables exponentielles indépendantes et identiquement distribuées en utilisant la transformée de Laplace. Il s'agit de prouver une propriété de la transformée de Laplace pour la somme de deux variables, puis de l'appliquer pour caractériser la loi de la somme.",
+  "summary": "Déterminer la loi de la somme de variables aléatoires indépendantes suivant une loi exponentielle en utilisant la transformée de Laplace. L'exercice demande de vérifier que la densité candidate correspond à une loi gamma et de conclure à l'unicité de la loi via l'injectivité de la transformée.",
   "concepts": [
     "transformée de Laplace",
-    "variables aléatoires exponentielles",
-    "indépendance",
-    "identique distribution",
+    "loi exponentielle",
+    "loi gamma",
+    "indépendance de variables aléatoires",
+    "espérance mathématique",
     "densité de probabilité",
-    "fonction caractéristique",
-    "loi de la somme de variables aléatoires"
+    "unicité de la loi"
   ],
   "methods": [
-    "calcul de l'espérance",
-    "intégration",
+    "calcul de l'espérance d'un produit",
+    "intégration de fonctions exponentielles",
     "changement de variable",
-    "propriété de la transformée de Laplace pour la somme",
     "vérification de la normalisation d'une densité"
   ],
   "objects": [
-    "transformée de Laplace",
-    "somme de variables exponentielles",
-    "densité de probabilité",
-    "variable aléatoire exponentielle",
-    "variable aléatoire absolument continue"
+    "somme de variables aléatoires indépendantes",
+    "fonction de densité",
+    "intégrale impropre"
   ],
-  "content_hash": "3d2af1fbe0024e160d9a7b328e660fa918fb38587fec42b5ce338fa8e0ea10ae",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-16T11:27:43.100Z"
+  "content_hash": "6e21c5e2c50db3dba5de3ac247d48661430c94a28efe8e2e2839acbe3b48410e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:22:25.192Z"
 }

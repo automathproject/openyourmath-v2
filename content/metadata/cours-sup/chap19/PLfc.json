@@ -1,0 +1,26 @@
+{
+  "uuid": "PLfc",
+  "source_path": "cours-sup/chap19/PLfc.tex",
+  "summary": "L'exercice demande de démontrer que l'application exponentielle complexe, définie de l'addition sur les complexes vers la multiplication sur les complexes non nuls, est un morphisme de groupes. Il s'agit ensuite de déterminer explicitement le noyau et l'image de cette application.",
+  "concepts": [
+    "morphisme de groupes",
+    "exponentielle complexe",
+    "noyau d'une application",
+    "image d'une application",
+    "formule d'Euler",
+    "formules d'addition trigonométriques"
+  ],
+  "methods": [
+    "vérification de la compatibilité avec la loi de composition",
+    "développement trigonométrique",
+    "factorisation de l'expression complexe"
+  ],
+  "objects": [
+    "application entre groupes",
+    "nombre complexe",
+    "ensemble des complexes non nuls"
+  ],
+  "content_hash": "bdce44be2e51957a206db1ab9e6f2abc77dae9b4285f32fa5255e7fb386b8c49",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:39:00.852Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "hKH2",
+  "source_path": "cours-sup/chap21/hKH2.tex",
+  "summary": "Déterminer l'ensemble des polynômes réels dont la différence finie seconde est identiquement nulle. L'exercice consiste à caractériser les solutions d'une équation fonctionnelle aux différences finies sur l'anneau des polynômes.",
+  "concepts": [
+    "différence finie",
+    "formule de Taylor",
+    "polynôme",
+    "degré d'un polynôme",
+    "équation fonctionnelle"
+  ],
+  "methods": [
+    "développement en série de Taylor",
+    "analyse du terme dominant",
+    "récurrence sur le degré"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "dérivées successives",
+    "polynôme de degré au plus un"
+  ],
+  "content_hash": "e283329b87cc3a609af35f136c29e347b8858dba65d4f950b209bacb752ea4ec",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:14:16.268Z"
+}

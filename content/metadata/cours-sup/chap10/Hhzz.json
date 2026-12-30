@@ -1,0 +1,24 @@
+{
+  "uuid": "Hhzz",
+  "source_path": "cours-sup/chap10/Hhzz.tex",
+  "summary": "Étude de la convergence d'une suite définie par une somme finie de termes de la forme 1/(n+k). L'exercice demande de déterminer si cette suite admet une limite en analysant son comportement asymptotique.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "monotonie d'une suite",
+    "majoration d'une suite",
+    "convergence d'une suite numérique"
+  ],
+  "methods": [
+    "calcul de la différence entre deux termes consécutifs",
+    "majoration terme à terme",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "terme général"
+  ],
+  "content_hash": "c207e75fbbcd4bf5b531a9be117972b798fbe7b0df80c107b335ba5710ed3740",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:01:58.447Z"
+}

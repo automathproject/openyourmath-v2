@@ -1,0 +1,29 @@
+{
+  "uuid": "ClCc",
+  "source_path": "cours-sup/chap03/ClCc.tex",
+  "summary": "Déterminer la condition nécessaire et suffisante sur les paramètres pour que deux droites de l'espace, définies par des systèmes d'équations, soient concourantes. L'exercice demande également de vérifier qu'elles ne sont pas parallèles et de trouver l'équation cartésienne du plan contenant ces deux droites.",
+  "concepts": [
+    "droites de l'espace",
+    "concourance",
+    "vecteur directeur",
+    "colinéarité",
+    "déterminant",
+    "compatibilité d'un système linéaire",
+    "équation cartésienne d'un plan"
+  ],
+  "methods": [
+    "calcul du vecteur directeur par produit vectoriel",
+    "calcul du déterminant de trois vecteurs",
+    "résolution de système linéaire par élimination de Gauss",
+    "détermination d'un point de la droite"
+  ],
+  "objects": [
+    "droite définie par un système d'équations",
+    "vecteur directeur",
+    "paramètres réels",
+    "plan de l'espace"
+  ],
+  "content_hash": "20d24bd1e50093846f6cb3904ab59ab359c6fd8e3f94fd87d13654417229df53",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:04:02.910Z"
+}

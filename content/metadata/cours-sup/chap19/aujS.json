@@ -1,0 +1,26 @@
+{
+  "uuid": "aujS",
+  "source_path": "cours-sup/chap19/aujS.tex",
+  "summary": "L'exercice demande de démontrer l'équivalence entre le fait que le produit de deux sous-groupes soit un sous-groupe, que le produit inverse le soit, et l'égalité de ces deux produits. Il s'agit d'une étude structurelle des conditions de stabilité sous la multiplication pour les ensembles définis par le produit de sous-groupes.",
+  "concepts": [
+    "sous-groupe",
+    "produit de sous-groupes",
+    "critère de sous-groupe",
+    "élément inverse",
+    "commutativité partielle"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "critère de sous-groupe par l'inverse",
+    "manipulation algébrique des inverses",
+    "inclusion d'ensembles"
+  ],
+  "objects": [
+    "groupe",
+    "produit de deux sous-groupes",
+    "ensemble de produits"
+  ],
+  "content_hash": "f43a49d771fc0de6280228a2883601cc106de29ea6d54704a91de09ce1ec308d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:41:21.478Z"
+}

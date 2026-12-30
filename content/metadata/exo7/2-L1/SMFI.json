@@ -1,27 +1,30 @@
 {
   "uuid": "SMFI",
   "source_path": "exo7/2-L1/SMFI.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire de degré 2. On demande d'analyser son comportement asymptotique.",
+  "summary": "Étude de la convergence d'une suite numérique définie par une relation de récurrence non linéaire du second ordre. L'exercice demande de déterminer le comportement asymptotique de la suite, notamment l'existence de deux valeurs d'adhérence distinctes.",
   "concepts": [
-    "suite récurrente",
-    "convergence de suite",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité d'un point fixe",
-    "fonction rationnelle"
+    "stabilité d'un intervalle",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "continuité d'une fonction"
   ],
   "methods": [
+    "analyse de la monotonie de la fonction génératrice",
     "recherche de points fixes",
-    "analyse de la stabilité",
-    "étude de la limite"
+    "étude de la composition de fonctions",
+    "analyse des sous-suites"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence non linéaire",
-    "fonction de récurrence"
+    "fonction polynomiale",
+    "composition de fonctions",
+    "sous-suite"
   ],
-  "content_hash": "3a60ccc4244dc350ed40322735560987e5dde7609b3857ff3c1f6c799f45412c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:18:20.749Z",
+  "content_hash": "7c15147d5cfce932b9b20d1060ef3b417302c433ab26686a4461bb2480b42547",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:10:59.377Z",
   "previous_content_hash": "33621631db17a02f5e7df708467329307d6ffc4af63a6fe40848b54421995f01",
   "revalidated_at": "2026-09-01T13:56:29.760Z"
 }

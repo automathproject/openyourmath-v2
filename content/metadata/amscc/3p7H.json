@@ -1,28 +1,29 @@
 {
   "uuid": "3p7H",
   "source_path": "amscc/3p7H.tex",
-  "summary": "L'exercice demande de calculer le polynôme caractéristique, le spectre, les valeurs de paramètre pour lesquelles la matrice est diagonalisable, et le polynôme minimal d'une matrice dépendant d'un paramètre α.",
+  "summary": "Étude de la diagonalisabilité d'une matrice carrée de dimension 3 dépendant d'un paramètre réel. L'exercice demande de calculer le polynôme caractéristique, de déterminer le spectre, d'analyser la dimension des sous-espaces propres et de déterminer le polynôme minimal selon les valeurs du paramètre.",
   "concepts": [
     "polynôme caractéristique",
     "spectre d'une matrice",
-    "diagonalisation",
+    "diagonalisabilité",
     "polynôme minimal",
-    "valeurs propres",
-    "multiplicité algébrique"
+    "théorème de Cayley-Hamilton",
+    "théorème du rang",
+    "multiplicité algébrique et géométrique"
   ],
   "methods": [
-    "calcul de déterminant",
-    "factorisation de polynômes",
-    "critères de diagonalisation",
-    "division euclidienne de polynômes"
+    "calcul du déterminant d'une matrice triangulaire",
+    "analyse du rang d'une matrice",
+    "calcul de la dimension du noyau",
+    "détermination du polynôme minimal par élimination"
   ],
   "objects": [
-    "matrice carrée",
+    "matrice carrée paramétrée",
     "polynôme caractéristique",
-    "valeurs propres",
+    "sous-espace propre",
     "polynôme minimal"
   ],
-  "content_hash": "f33d9645dd1004f6d7eeb24aab824372c123aef1eee810cde3c859be36a0ac54",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:05:37.984Z"
+  "content_hash": "dda0d642accc8b2abc0876906f601ccc530d368f9361f6c924035f70ba4bab0f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:43:16.172Z"
 }

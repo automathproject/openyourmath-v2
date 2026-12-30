@@ -1,27 +1,28 @@
 {
   "uuid": "F3FV",
   "source_path": "exo7/2-L1/F3FV.tex",
-  "summary": "L'exercice demande de tracer les graphes des fonctions partie entière et partie décimale, puis de démontrer trois relations algébriques sur la partie entière, et enfin d'étudier les limites de ces fonctions en -1.",
+  "summary": "L'exercice demande de tracer les graphes de la partie entière et de la partie décimale, de démontrer trois propriétés algébriques fondamentales de la partie entière, et d'étudier l'existence des limites de ces fonctions au voisinage d'un entier.",
   "concepts": [
-    "fonction partie entière",
-    "fonction partie décimale",
-    "limite unilatérale",
-    "limite bilatérale",
-    "continuité",
-    "fonction périodique"
+    "partie entière",
+    "partie décimale",
+    "propriétés algébriques des fonctions",
+    "limites latérales",
+    "discontinuité",
+    "périodicité"
   ],
   "methods": [
-    "tracé de graphe",
-    "démonstration algébrique",
-    "étude de limite"
+    "utilisation de la définition de la partie entière",
+    "encadrement par des entiers",
+    "analyse par intervalles",
+    "comparaison de limites latérales"
   ],
   "objects": [
     "fonction partie entière",
     "fonction partie décimale",
-    "limite en un point",
-    "relations algébriques"
+    "entiers relatifs",
+    "limites en un point"
   ],
-  "content_hash": "14f2a3b65eea00c402c58c4bb4b361e9e6ecef8b5d543c0e37e40e32628de32d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:48:58.518Z"
+  "content_hash": "90bc0bf708eebe3d34a55b46c1b59061d0288acf77a2d3c3788791e622b89651",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:30:12.621Z"
 }

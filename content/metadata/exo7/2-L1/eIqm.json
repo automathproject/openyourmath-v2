@@ -1,28 +1,27 @@
 {
   "uuid": "eIqm",
   "source_path": "exo7/2-L1/eIqm.tex",
-  "summary": "Étudier la convergence et calculer la limite éventuelle d'une suite définie par une somme harmonique partielle corrigée par des termes en 1/n et 1/n². Le contexte mobilise une approximation asymptotique de la somme harmonique.",
+  "summary": "Étude de la convergence et calcul de la limite d'une suite définie par une combinaison de sommes harmoniques. L'exercice requiert l'utilisation de l'asymptotique de la somme harmonique pour déterminer la valeur limite, qui correspond à la constante d'Euler.",
   "concepts": [
-    "suite numérique",
     "somme harmonique",
-    "développement asymptotique",
+    "constante d'Euler",
     "convergence de suite",
-    "limite de suite",
-    "notation o petit"
+    "équivalent asymptotique",
+    "monotonie et bornitude"
   ],
   "methods": [
-    "approximation de la somme harmonique",
-    "analyse asymptotique",
-    "étude de la limite"
+    "encadrement par intégrale",
+    "développement asymptotique",
+    "linéarité des limites"
   ],
   "objects": [
-    "suite récurrente",
-    "somme harmonique partielle",
-    "termes correctifs"
+    "suite numérique",
+    "somme partielle",
+    "logarithme népérien"
   ],
-  "content_hash": "fff86eec616f5efd54233a54ef79546381a3214921f9e2c9cb4f495a38ea0863",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:27:16.870Z",
+  "content_hash": "7667fd7d8ef37e6f74058bea4543455e0678b7ac6bafc509dd305592449d2637",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:21:24.005Z",
   "previous_content_hash": "d76e356c82126d09b1c69807f75d6186dd16e9631935beb37d1bfa6ba2709009",
   "revalidated_at": "2026-09-01T13:56:30.858Z"
 }

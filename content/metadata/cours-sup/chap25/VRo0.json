@@ -1,0 +1,26 @@
+{
+  "uuid": "VRo0",
+  "source_path": "cours-sup/chap25/VRo0.tex",
+  "summary": "Calculer le produit d'une matrice carrée par une matrice de transvection définie comme une perturbation de l'identité, et interpréter géométriquement ou algébriquement l'effet de cette multiplication sur les lignes ou les colonnes de la matrice initiale.",
+  "concepts": [
+    "matrice élémentaire",
+    "transvection",
+    "opérations élémentaires sur les lignes",
+    "opérations élémentaires sur les colonnes",
+    "matrice identité",
+    "base canonique"
+  ],
+  "methods": [
+    "multiplication matricielle par action sur les vecteurs colonnes",
+    "analyse de l'action sur la base canonique",
+    "transposition de matrice"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice de transvection",
+    "vecteurs colonnes de la base canonique"
+  ],
+  "content_hash": "f4d969f304a909d65bba9e600126a9c8ada55381ed0ee11d37a0ac732e588eb3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:34:17.300Z"
+}

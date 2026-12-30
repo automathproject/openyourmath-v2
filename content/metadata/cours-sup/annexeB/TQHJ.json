@@ -1,0 +1,25 @@
+{
+  "uuid": "TQHJ",
+  "source_path": "cours-sup/annexeB/TQHJ.tex",
+  "summary": "Démontrer l'absence de solution réelle pour un système d'équations symétriques de degré deux en trois variables. L'exercice s'appuie sur la construction d'un polynôme dont les coefficients sont liés aux symétriques des variables et sur l'analyse de ses dérivées pour contredire l'existence de trois racines réelles.",
+  "concepts": [
+    "relations coefficients-racines",
+    "théorème de Rolle",
+    "polynôme scindé",
+    "discriminant du polynôme",
+    "racine multiple"
+  ],
+  "methods": [
+    "construction du polynôme associé aux racines",
+    "étude du signe du discriminant",
+    "analyse de la dérivée du polynôme"
+  ],
+  "objects": [
+    "polynôme de degré trois",
+    "système d'équations algébriques",
+    "dérivée d'un polynôme"
+  ],
+  "content_hash": "1d1732cd4af4aff17e5ed8004f168ac8aa0c8324d059e710106ed2034c671807",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:07:05.475Z"
+}

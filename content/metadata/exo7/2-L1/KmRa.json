@@ -1,25 +1,28 @@
 {
   "uuid": "KmRa",
   "source_path": "exo7/2-L1/KmRa.tex",
-  "summary": "L'exercice demande d'évaluer la véracité de cinq propositions sur les propriétés des suites réelles, notamment leur convergence, bornitude et comportement asymptotique.",
+  "summary": "L'exercice demande de déterminer la véracité de cinq affirmations concernant les propriétés topologiques et ordinales des suites numériques réelles. Il s'agit d'analyser les liens entre convergence, bornitude, stationnarité et comportement asymptotique, en fournissant des contre-exemples ou des justifications théoriques.",
   "concepts": [
-    "suite numérique",
-    "convergence de suite",
+    "convergence d'une suite",
     "suite bornée",
-    "suite majorée",
     "suite stationnaire",
-    "valeur d'adhérence"
+    "divergence vers l'infini",
+    "propriétés de l'ensemble des entiers",
+    "critère de Cauchy"
   ],
   "methods": [
-    "analyse de contre-exemple",
-    "utilisation de propriétés de base des suites"
+    "construction de contre-exemples",
+    "raisonnement par l'absurde",
+    "analyse de suites extraites",
+    "utilisation de la discrétion des entiers"
   ],
   "objects": [
-    "suite réelle",
+    "suite numérique",
     "suite d'entiers",
-    "suite positive"
+    "suite à valeurs finies",
+    "suite alternée"
   ],
-  "content_hash": "bc5bf06496e8acc97577d40496286cdd256374e77b86360ba8d9e27014ffd33c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:50:51.455Z"
+  "content_hash": "e288ba6fa53b575d771ef873b26d2b527c0d28eb3eb15309e939d7b6610fc94e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:32:44.283Z"
 }

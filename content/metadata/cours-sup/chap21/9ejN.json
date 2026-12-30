@@ -1,0 +1,27 @@
+{
+  "uuid": "9ejN",
+  "source_path": "cours-sup/chap21/9ejN.tex",
+  "summary": "Décomposer huit polynômes à coefficients réels en produit de polynômes irréductibles dans les anneaux C[X] et R[X]. L'exercice met en jeu la recherche des racines (racines de l'unité, solutions d'équations quadratiques) et la reconstruction des facteurs irréductibles sur les réels par appariement des racines complexes conjuguées.",
+  "concepts": [
+    "polynôme irréductible",
+    "racines de l'unité",
+    "théorème fondamental de l'algèbre",
+    "conjugaison complexe",
+    "discriminant",
+    "polynôme bicarré"
+  ],
+  "methods": [
+    "identification des racines complexes",
+    "appariement des racines conjuguées",
+    "factorisation par différence de carrés",
+    "résolution d'équations quadratiques"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "racine complexe",
+    "polynôme de degré 2"
+  ],
+  "content_hash": "f3d09ed3e53ee8c842a6a435eba63b27ffc73f89ffb96f0e42abb47383a91b59",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:59:14.984Z"
+}

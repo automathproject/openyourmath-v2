@@ -1,0 +1,28 @@
+{
+  "uuid": "rd4X",
+  "source_path": "cours-sup/chap03/rd4X.tex",
+  "summary": "Déterminer les coordonnées du projeté orthogonal d'un point sur une droite de l'espace et calculer la distance entre ce point et la droite. L'exercice demande de réaliser ce calcul par deux méthodes distinctes : l'intersection avec un plan normal et l'utilisation du produit vectoriel.",
+  "concepts": [
+    "projeté orthogonal",
+    "distance d'un point à une droite",
+    "produit vectoriel",
+    "équation paramétrique d'une droite",
+    "équation d'un plan",
+    "norme d'un vecteur"
+  ],
+  "methods": [
+    "résolution d'un système d'équations linéaires",
+    "calcul du produit vectoriel",
+    "calcul de la norme euclidienne",
+    "détermination de l'intersection d'une droite et d'un plan"
+  ],
+  "objects": [
+    "droite de l'espace",
+    "point de l'espace",
+    "vecteur directeur",
+    "plan normal"
+  ],
+  "content_hash": "f3e684672db98e165266e87a300ab8a7d3750804c3e3cfb48088260e1ba83698",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:07:39.553Z"
+}

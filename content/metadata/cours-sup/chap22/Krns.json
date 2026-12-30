@@ -1,0 +1,25 @@
+{
+  "uuid": "Krns",
+  "source_path": "cours-sup/chap22/Krns.tex",
+  "summary": "Décomposer en éléments simples des fractions rationnelles dont le dénominateur présente des pôles simples et multiples. L'exercice consiste à déterminer les coefficients des termes de la décomposition pour des polynômes de degré faible.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "pôle multiple",
+    "polynôme irréductible",
+    "développement limité"
+  ],
+  "methods": [
+    "détermination des coefficients par identification",
+    "utilisation des limites pour les pôles multiples",
+    "changement de variable localisé"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme du second degré",
+    "polynôme du troisième degré"
+  ],
+  "content_hash": "dfe1aab0e8e06b9053877ccf9b07cd531f38398137ea93369466261695e87252",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:03:38.170Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "JCBE",
+  "source_path": "cours-sup/chap10/JCBE.tex",
+  "summary": "Démontrer la convergence d'une suite numérique à partir de la convergence de trois suites extraites spécifiques (indices pairs, impairs et multiples de trois). L'exercice repose sur l'unicité de la limite pour identifier les limites communes de ces sous-suites.",
+  "concepts": [
+    "convergence d'une suite",
+    "suite extraite",
+    "unicité de la limite",
+    "convergence des suites extraites"
+  ],
+  "methods": [
+    "identification de suites extraites communes",
+    "argument par unicité de la limite",
+    "décomposition en parties paires et impaires"
+  ],
+  "objects": [
+    "suite numérique",
+    "suite extraite",
+    "limite"
+  ],
+  "content_hash": "2187b98b5f190e88a4cedfae5eda4b04cef25869c82b2b052821ca25b687eaed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:04:09.376Z"
+}

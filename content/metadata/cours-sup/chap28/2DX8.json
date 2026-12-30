@@ -1,0 +1,28 @@
+{
+  "uuid": "2DX8",
+  "source_path": "cours-sup/chap28/2DX8.tex",
+  "summary": "L'exercice étudie les propriétés géométriques d'une configuration dans un triangle rectangle en utilisant les similitudes directes. Il s'agit de démontrer que l'image d'un point par une similitude est déterminée par des intersections de droites, d'identifier une similitude fixe reliant des milieux de segments, et de déterminer les lieux géométriques décrits par ces points lorsque le point initial parcourt une droite.",
+  "concepts": [
+    "similitude directe",
+    "triangles semblables",
+    "lieu géométrique",
+    "commutativité des similitudes de même centre",
+    "homothétie",
+    "projeté orthogonal"
+  ],
+  "methods": [
+    "composition de transformations géométriques",
+    "calcul du rapport et de l'angle d'une similitude",
+    "image d'une droite par une similitude",
+    "utilisation des propriétés des milieux de segments"
+  ],
+  "objects": [
+    "triangle rectangle",
+    "droite",
+    "milieu de segment",
+    "rectangle"
+  ],
+  "content_hash": "534fb9d80356564415da774de8dccc3f84c4aaef800f51702e849fbe28d69fd0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:55:02.209Z"
+}

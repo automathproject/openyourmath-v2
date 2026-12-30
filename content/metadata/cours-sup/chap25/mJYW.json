@@ -1,0 +1,28 @@
+{
+  "uuid": "mJYW",
+  "source_path": "cours-sup/chap25/mJYW.tex",
+  "summary": "Calcul des puissances entières d'une matrice triangulaire supérieure et d'une matrice circulante. L'exercice s'appuie sur la décomposition de ces matrices en combinaison linéaire de la matrice identité et d'une matrice aux propriétés de puissance cyclique ou nilpotente.",
+  "concepts": [
+    "formule du binôme de Newton",
+    "matrice nilpotente",
+    "matrice circulante",
+    "racines de l'unité",
+    "matrice identité",
+    "décomposition spectrale"
+  ],
+  "methods": [
+    "décomposition en somme de matrices commutantes",
+    "calcul de puissances de matrices",
+    "système linéaire avec coefficients complexes",
+    "utilisation des racines cubiques de l'unité"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "matrice triangulaire supérieure",
+    "matrice circulante",
+    "puissance entière d'une matrice"
+  ],
+  "content_hash": "dca3374a8552c9272d5b817eda343a8022c8ac98e797d400c379cad3384ef383",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:40:04.566Z"
+}

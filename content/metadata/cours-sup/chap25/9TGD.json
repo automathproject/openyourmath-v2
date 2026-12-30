@@ -1,0 +1,27 @@
+{
+  "uuid": "9TGD",
+  "source_path": "cours-sup/chap25/9TGD.tex",
+  "summary": "Démontrer l'inversibilité d'une matrice triangulaire supérieure dont les éléments diagonaux sont non nuls. L'exercice demande de prouver que le noyau de l'application linéaire associée est réduit à zéro, en exploitant la structure triangulaire du système d'équations.",
+  "concepts": [
+    "matrice triangulaire supérieure",
+    "inversibilité d'une matrice",
+    "noyau d'une application linéaire",
+    "système d'équations linéaires",
+    "base de l'espace vectoriel",
+    "famille échelonnée"
+  ],
+  "methods": [
+    "résolution par substitution rétrograde",
+    "analyse du noyau",
+    "argument par échelonnement de la base"
+  ],
+  "objects": [
+    "matrice carrée",
+    "vecteur colonne",
+    "système triangulaire",
+    "endomorphisme"
+  ],
+  "content_hash": "a09f969a568ee5991b9e170f2789e5af636140605052d34d5010b16e0bf36f7a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:28:02.171Z"
+}

@@ -1,31 +1,29 @@
 {
   "uuid": "e2v0",
   "source_path": "exo7/2-L1/e2v0.tex",
-  "summary": "L'exercice étudie la convergence d'une série alternée réarrangée. On définit une permutation σ des entiers positifs avec des propriétés spécifiques et on analyse son effet sur la somme partielle de la série v_n = u(σ(n)) où u(n) = (-1)^n/n.",
+  "summary": "L'exercice étudie la convergence et la somme d'une série alternée dont les termes ont été réordonnés par une permutation spécifique des entiers naturels. Il demande de calculer explicitement la somme de la série réordonnée en fonction de la densité asymptotique des termes positifs, en utilisant la constante d'Euler et les propriétés des sommes harmoniques.",
   "concepts": [
     "série alternée",
-    "permutation",
-    "convergence absolue",
+    "théorème de Riemann sur la réarrangement des séries",
     "convergence conditionnelle",
     "constante d'Euler",
-    "limite de suite",
-    "somme partielle"
+    "somme harmonique",
+    "limite d'une suite",
+    "permutation des entiers naturels"
   ],
   "methods": [
-    "réarrangement de série",
-    "calcul de limite",
-    "décomposition en séries",
-    "utilisation de la constante d'Euler",
-    "récurrence"
+    "preuve par récurrence",
+    "décomposition en sommes de termes pairs et impairs",
+    "asymptotique des sommes harmoniques",
+    "calcul de limite"
   ],
   "objects": [
-    "permutation σ",
-    "suite u(n)",
-    "série v_n",
-    "somme partielle s_n",
-    "fonction f(n)"
+    "série numérique",
+    "permutation bijective",
+    "somme partielle",
+    "suite de densité asymptotique"
   ],
-  "content_hash": "8a510852fea3ac194d7a8ed44efff82c33f7458f8c39f87fb8ebfb11afb71d69",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:26:37.883Z"
+  "content_hash": "de20628278b5c220a91156c5172c7574ba8a1a28458a9df5c9b7ce15328efa76",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:48:40.495Z"
 }

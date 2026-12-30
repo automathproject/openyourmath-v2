@@ -1,25 +1,26 @@
 {
   "uuid": "c7zK",
   "source_path": "exo7/2-L1/c7zK.tex",
-  "summary": "On étudie la convergence d'une suite bornée dans ℝᵈ. L'exercice demande de montrer l'équivalence entre la convergence de la suite et le fait que son adhérence soit un singleton.",
+  "summary": "Démontrer l'équivalence entre la convergence d'une suite bornée dans un espace euclidien et le fait que son ensemble des valeurs d'adhérence soit un singleton. L'exercice s'appuie sur la caractérisation topologique de la convergence via les sous-suites et les points d'accumulation.",
   "concepts": [
+    "convergence d'une suite",
+    "valeur d'adhérence",
+    "théorème de Bolzano-Weierstrass",
     "suite bornée",
-    "convergence de suite",
-    "adhérence d'une suite",
-    "singleton",
     "espace vectoriel normé"
   ],
   "methods": [
-    "utilisation des valeurs d'adhérence",
-    "raisonnement par équivalence"
+    "preuve par l'absurde",
+    "extraction de sous-suite",
+    "argument topologique"
   ],
   "objects": [
-    "suite dans ℝᵈ",
-    "adhérence d'une suite"
+    "suite dans un espace euclidien",
+    "ensemble des valeurs d'adhérence"
   ],
-  "content_hash": "56969f05f634aa148dd5e08fae40232ad9540c5ac1f84a142c68aec158a5a828",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:25:01.654Z",
+  "content_hash": "da906822210ce55dda6a55cd7ef8cb8b8c75d8c55f219ee0dd72194f04f45ea5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:19:07.371Z",
   "previous_content_hash": "8ecb53b9f51e24da1fcb6d48861c37d0672fcf915d96d2faea5218925fba073f",
   "revalidated_at": "2026-09-01T13:56:30.591Z"
 }

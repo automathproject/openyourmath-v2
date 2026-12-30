@@ -1,0 +1,27 @@
+{
+  "uuid": "4mLh",
+  "source_path": "cours-sup/chap18/4mLh.tex",
+  "summary": "Calcul de la valeur exacte d'une intégrale définie impliquant le logarithme et une fonction rationnelle, en utilisant une représentation intégrale du logarithme. L'exercice consiste à transformer l'intégrale simple en intégrale double sur le carré unitaire, puis à exploiter la symétrie du domaine et de l'intégrande pour simplifier le calcul.",
+  "concepts": [
+    "théorème de Fubini",
+    "intégrale double",
+    "symétrie de l'intégrande",
+    "représentation intégrale du logarithme",
+    "séparabilité des variables"
+  ],
+  "methods": [
+    "changement de variable",
+    "application du théorème de Fubini",
+    "exploitation de la symétrie",
+    "factorisation de l'intégrale double"
+  ],
+  "objects": [
+    "intégrale définie",
+    "intégrale double sur un carré",
+    "fonction logarithmique",
+    "fonction rationnelle"
+  ],
+  "content_hash": "545d5670c0200a795bc302806fa25b2c812f8b90859da05946da4c77bb1812fd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:16:28.599Z"
+}

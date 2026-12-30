@@ -1,0 +1,25 @@
+{
+  "uuid": "3bUY",
+  "source_path": "cours-sup/chap08/3bUY.tex",
+  "summary": "Démontrer par récurrence que la suite définie par une relation de récurrence linéaire d'ordre 2 admet une expression explicite de la forme $2^n + 1$. L'exercice porte sur la vérification de la propriété aux deux premiers rangs et l'application du principe de récurrence pour établir la validité de la formule pour tout entier naturel.",
+  "concepts": [
+    "principe de récurrence",
+    "récurrence double",
+    "suite récurrente linéaire",
+    "expression explicite d'une suite"
+  ],
+  "methods": [
+    "vérification de l'initialisation",
+    "démonstration de l'hérédité",
+    "substitution dans la relation de récurrence",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "suite numérique",
+    "relation de récurrence d'ordre 2",
+    "entier naturel"
+  ],
+  "content_hash": "5c6eb686b44f4614d5c3a510c3b977adfbddb1e772c1123fb47d317ee1748ee4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:21:45.417Z"
+}

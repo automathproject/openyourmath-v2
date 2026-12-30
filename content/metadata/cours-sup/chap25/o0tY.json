@@ -1,0 +1,26 @@
+{
+  "uuid": "o0tY",
+  "source_path": "cours-sup/chap25/o0tY.tex",
+  "summary": "L'exercice demande de déterminer la matrice inverse d'une matrice carrée d'ordre 3. Il propose deux approches distinctes : la méthode des opérations élémentaires sur les lignes (pivot de Gauss) et la méthode de la comatrice.",
+  "concepts": [
+    "matrice inversible",
+    "pivot de Gauss",
+    "comatrice",
+    "déterminant",
+    "opérations élémentaires sur les lignes"
+  ],
+  "methods": [
+    "élimination de Gauss",
+    "calcul du déterminant",
+    "calcul de la comatrice",
+    "transposition de matrice"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "matrice identité",
+    "matrice inverse"
+  ],
+  "content_hash": "f14d7b6ceaf5fd637b654d93252365250ab0d8e2fae8460ba79eac804842fb33",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:40:28.849Z"
+}

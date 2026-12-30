@@ -1,0 +1,28 @@
+{
+  "uuid": "6OqW",
+  "source_path": "cours-sup/chap22/6OqW.tex",
+  "summary": "Résolution d'un système d'équations algébriques non linéaires à 2n inconnues en utilisant la méthode de Ramanujan. L'exercice consiste à construire une fraction rationnelle dont le développement limité en zéro correspond aux équations du système, puis à en extraire les solutions par décomposition en éléments simples.",
+  "concepts": [
+    "développement limité",
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "système d'équations algébriques",
+    "pôles simples",
+    "identification de coefficients"
+  ],
+  "methods": [
+    "construction de la fraction rationnelle",
+    "résolution de système linéaire",
+    "factorisation de polynôme",
+    "décomposition en éléments simples"
+  ],
+  "objects": [
+    "système polynomial",
+    "fraction rationnelle",
+    "polynôme",
+    "nombre complexe"
+  ],
+  "content_hash": "5e9459cdcad716cadd4bab01d4af877f54de48f86ad942e3b9969fc4ca4c992d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:57:40.177Z"
+}

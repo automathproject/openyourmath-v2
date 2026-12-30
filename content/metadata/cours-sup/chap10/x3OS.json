@@ -1,0 +1,25 @@
+{
+  "uuid": "x3OS",
+  "source_path": "cours-sup/chap10/x3OS.tex",
+  "summary": "Démontrer la convergence d'une suite définie par une somme finie d'inverses pondérés en utilisant le théorème de la limite monotone. L'exercice consiste à établir le caractère décroissant de la suite par l'étude du terme de différence et à vérifier sa minoration.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "convergence d'une suite",
+    "monotonie d'une suite",
+    "minoration d'une suite",
+    "somme partielle"
+  ],
+  "methods": [
+    "étude du terme de différence",
+    "majoration d'une somme",
+    "comparaison de fractions"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "inverses entiers"
+  ],
+  "content_hash": "5d295d08ebcee06082375b070d1a4cf9b848c6f5b713bb4ea3b4f51274183dc7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:36:19.198Z"
+}

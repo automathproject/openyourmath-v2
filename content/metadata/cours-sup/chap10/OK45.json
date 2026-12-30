@@ -1,0 +1,27 @@
+{
+  "uuid": "OK45",
+  "source_path": "cours-sup/chap10/OK45.tex",
+  "summary": "L'exercice porte sur l'étude d'une suite définie par une relation de récurrence impliquant la somme des termes précédents. Il s'agit de simplifier la relation de récurrence, de démontrer la croissance de la suite à partir d'un certain rang et d'établir sa divergence vers l'infini.",
+  "concepts": [
+    "suite définie par récurrence",
+    "monotonie d'une suite",
+    "divergence d'une suite",
+    "théorème de la limite monotone",
+    "point fixe d'une fonction",
+    "preuve par l'absurde"
+  ],
+  "methods": [
+    "simplification de la relation de récurrence",
+    "étude du signe de la différence de deux termes consécutifs",
+    "rationalisation de l'expression",
+    "analyse des points fixes"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme partielle",
+    "fonction réelle d'une variable réelle"
+  ],
+  "content_hash": "06de2f1000f31a4e49639946b8305a68d9514a8361ec0df354dc2762b19cdf9b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:08:17.006Z"
+}

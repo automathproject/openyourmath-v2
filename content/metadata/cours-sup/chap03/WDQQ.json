@@ -1,0 +1,25 @@
+{
+  "uuid": "WDQQ",
+  "source_path": "cours-sup/chap03/WDQQ.tex",
+  "summary": "Démontrer une identité vectorielle reliant le produit scalaire, le produit vectoriel et la norme dans l'espace euclidien. L'exercice consiste à établir l'égalité entre une somme de termes impliquant des produits mixtes et un terme scalaire.",
+  "concepts": [
+    "produit scalaire",
+    "produit vectoriel",
+    "produit mixte",
+    "double produit vectoriel",
+    "norme euclidienne",
+    "algèbre vectorielle"
+  ],
+  "methods": [
+    "développement du double produit vectoriel",
+    "propriétés du déterminant",
+    "linéarité du produit scalaire"
+  ],
+  "objects": [
+    "vecteurs de l'espace",
+    "identité vectorielle"
+  ],
+  "content_hash": "5fecec87ce03685f243537dff5ac4f55ec5823688f85ac969ab56d5db2992340",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:05:32.267Z"
+}

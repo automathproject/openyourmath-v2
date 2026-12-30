@@ -1,0 +1,27 @@
+{
+  "uuid": "cmCc",
+  "source_path": "cours-sup/chap21/cmCc.tex",
+  "summary": "Factorisation d'un polynôme de degré 2n sur les corps des nombres complexes et réels, en exploitant les racines n-ièmes de l'unité et les nombres complexes. L'exercice demande ensuite d'établir une identité trigonométrique reliant le carré du sinus d'un angle à un produit de sinus via la substitution de la valeur 1 dans la factorisation obtenue.",
+  "concepts": [
+    "racines n-ièmes de l'unité",
+    "factorisation de polynôme",
+    "irréductibilité sur les réels",
+    "représentation trigonométrique des nombres complexes",
+    "identité trigonométrique"
+  ],
+  "methods": [
+    "décomposition en facteurs linéaires",
+    "regroupement de conjugués complexes",
+    "substitution de valeur dans un polynôme",
+    "utilisation de la formule de l'angle double"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "nombres complexes",
+    "produit de sinus",
+    "paramètre réel"
+  ],
+  "content_hash": "d46143e3b53d00d25337fcf6ca919148e36d2c237895c70a82f749fd00eb06b3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:12:22.804Z"
+}

@@ -1,29 +1,27 @@
 {
   "uuid": "aOYg",
   "source_path": "amscc/aOYg.tex",
-  "summary": "L'exercice étudie une matrice pentadiagonale Aε et son système linéaire associé. Il demande d'implémenter des fonctions Python pour générer la matrice et le second membre, d'analyser la dominance diagonale, de calculer le conditionnement, et d'appliquer les méthodes itératives de Jacobi et Gauss-Seidel pour résoudre le système.",
+  "summary": "Étude de la convergence des méthodes itératives de Jacobi et de Gauss-Seidel appliquées à la résolution d'un système linéaire défini par une matrice pentadiagonale paramétrée par un petit paramètre. L'exercice demande de déterminer les conditions de convergence via le rayon spectral de la matrice d'itération et de comparer l'efficacité des deux méthodes.",
   "concepts": [
-    "matrice pentadiagonale",
     "diagonale strictement dominante",
     "rayon spectral",
-    "conditionnement d'une matrice",
     "convergence des méthodes itératives",
-    "méthode de Jacobi",
-    "méthode de Gauss-Seidel"
+    "matrice pentadiagonale",
+    "conditionnement d'une matrice"
   ],
   "methods": [
+    "décomposition de Jacobi",
+    "décomposition de Gauss-Seidel",
     "calcul du rayon spectral",
-    "analyse de la dominance diagonale",
-    "implémentation de méthodes itératives",
-    "résolution numérique de systèmes linéaires"
+    "analyse de la convergence"
   ],
   "objects": [
     "matrice pentadiagonale",
-    "système linéaire",
     "matrice d'itération",
-    "vecteur solution"
+    "système linéaire",
+    "vecteur colonne"
   ],
-  "content_hash": "1f84359cca06d15a9d27a22f377241ceefcb0af6435a7dffe151770d0150005c",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-28T08:41:17.297Z"
+  "content_hash": "d5f768f0ef58204b1bcec6c8a6b60adc227ed88f171ecb77e079a8ba89001b6a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:46:34.761Z"
 }

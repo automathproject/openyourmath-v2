@@ -1,0 +1,28 @@
+{
+  "uuid": "fX0p",
+  "source_path": "cours-sup/chap16/fX0p.tex",
+  "summary": "Démontrer que la suite des cosinus des carrés entiers n'est pas convergente. L'exercice s'appuie sur l'analyse des suites extraites et la structure algébrique des polynômes de Tchebychev pour identifier une contradiction potentielle avec la convergence de l'exponentielle complexe associée.",
+  "concepts": [
+    "convergence d'une suite",
+    "suite extraite",
+    "polynômes de Tchebychev",
+    "exponentielle complexe",
+    "racine commune de polynômes",
+    "argument de contradiction"
+  ],
+  "methods": [
+    "rédaction à l'absurde",
+    "utilisation des polynômes de Tchebychev",
+    "analyse des racines de polynômes",
+    "étude de la convergence de l'exponentielle complexe"
+  ],
+  "objects": [
+    "suite trigonométrique",
+    "polynôme de Tchebychev",
+    "exponentielle complexe",
+    "suite de nombres complexes"
+  ],
+  "content_hash": "73ee3672cab9d1ffd3db04cb468054f400ead2e9fb1dcc2f8490bc09f78fc25c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:22:12.554Z"
+}

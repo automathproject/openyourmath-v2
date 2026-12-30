@@ -1,0 +1,27 @@
+{
+  "uuid": "uH3e",
+  "source_path": "cours-sup/chap02/uH3e.tex",
+  "summary": "Déterminer le point d'intersection de deux droites du plan définies par leurs équations paramétriques. L'exercice implique de résoudre un système d'équations linéaires pour trouver les coordonnées du point commun.",
+  "concepts": [
+    "géométrie du plan",
+    "équation paramétrique d'une droite",
+    "équation cartésienne d'une droite",
+    "système d'équations linéaires",
+    "vecteur directeur",
+    "vecteur normal"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "identification du vecteur normal",
+    "substitution de coordonnées"
+  ],
+  "objects": [
+    "droite du plan",
+    "point d'intersection",
+    "vecteur directeur",
+    "vecteur normal"
+  ],
+  "content_hash": "32ccaf46ee85009b728a679e5ee27210f1c5c5cfa6109394bc3aa8ef0a022993",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:13:34.014Z"
+}

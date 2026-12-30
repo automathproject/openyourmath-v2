@@ -1,0 +1,27 @@
+{
+  "uuid": "XbSW",
+  "source_path": "cours-sup/chap18/XbSW.tex",
+  "summary": "Calcul de l'intégrale double de la somme des carrés des coordonnées sur un disque elliptique. L'exercice impose l'utilisation de la formule de Green-Riemann pour transformer cette intégrale de surface en une intégrale curviligne sur le bord de la région.",
+  "concepts": [
+    "formule de Green-Riemann",
+    "intégrale double",
+    "intégrale curviligne",
+    "dérivées partielles",
+    "paramétrisation de courbe"
+  ],
+  "methods": [
+    "recherche d'une forme différentielle exacte",
+    "paramétrisation trigonométrique",
+    "calcul d'intégrale trigonométrique",
+    "simplification par identités trigonométriques"
+  ],
+  "objects": [
+    "intégrale double sur un domaine borné",
+    "ellipse",
+    "courbe fermée paramétrée",
+    "polynôme homogène de degré deux"
+  ],
+  "content_hash": "4d756a50af60e0bf696edcb7bdc14c956937098045891f5886d7c4316ac88e10",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:18:32.213Z"
+}

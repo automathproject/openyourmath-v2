@@ -1,0 +1,27 @@
+{
+  "uuid": "rN9X",
+  "source_path": "cours-sup/chap04/rN9X.tex",
+  "summary": "Démontrer que le nombre de chiffres d'un entier naturel non nul en base 10 est égal à la partie entière de 1 plus le logarithme décimal de cet entier. L'exercice relie la structure de l'écriture décimale aux propriétés du logarithme et de la partie entière.",
+  "concepts": [
+    "logarithme décimal",
+    "partie entière",
+    "écriture décimale",
+    "propriétés des logarithmes",
+    "inégalités numériques"
+  ],
+  "methods": [
+    "décomposition en base 10",
+    "factorisation par la puissance dominante",
+    "encadrement de l'argument du logarithme",
+    "application de la partie entière"
+  ],
+  "objects": [
+    "entier naturel",
+    "logarithme décimal",
+    "partie entière",
+    "somme pondérée de puissances de 10"
+  ],
+  "content_hash": "879d7225296cfeb5ed3653c88e0c99d4a60111f32c923f040ff60fc69b3a0355",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:39:23.813Z"
+}

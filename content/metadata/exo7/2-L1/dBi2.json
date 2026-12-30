@@ -1,26 +1,29 @@
 {
   "uuid": "dBi2",
   "source_path": "exo7/2-L1/dBi2.tex",
-  "summary": "Étude d'une suite définie par une relation de récurrence non linéaire. On demande d'analyser son comportement à partir de la condition initiale u₀=0.",
+  "summary": "Étude de la convergence d'une suite numérique définie par une relation de récurrence du premier ordre. L'exercice demande d'analyser le comportement asymptotique de la suite en déterminant sa limite, dans un contexte purement mathématique.",
   "concepts": [
-    "suite récurrente",
-    "convergence",
+    "suite définie par récurrence",
     "point fixe",
-    "stabilité",
-    "fonction contractante"
+    "monotonie d'une suite",
+    "bornitude d'une suite",
+    "convergence d'une suite",
+    "stabilité d'un intervalle"
   ],
   "methods": [
-    "analyse de la récurrence",
-    "recherche de points fixes",
-    "étude de la stabilité"
+    "étude de la monotonie par composition de fonctions",
+    "résolution d'équations de points fixes",
+    "analyse de la stabilité d'un intervalle",
+    "théorème de convergence monotone"
   ],
   "objects": [
     "suite numérique",
-    "relation de récurrence non linéaire"
+    "fonction polynomiale",
+    "intervalle borné"
   ],
-  "content_hash": "ae48e76d84db78a60953974e0cf066d551dfa83c1e437e8824ebba8633db0b8b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:26:21.266Z",
+  "content_hash": "31f81e83a9d9cee01d79c8651939938d78b5fa03eb25e1334c5f4da2b5150e91",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:20:33.986Z",
   "previous_content_hash": "0179b61b606484a7e6590c8de30c1467430f31893147e43e8236cfed610fef08",
   "revalidated_at": "2026-09-01T13:56:30.676Z"
 }

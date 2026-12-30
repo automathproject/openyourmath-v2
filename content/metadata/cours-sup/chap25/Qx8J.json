@@ -1,0 +1,27 @@
+{
+  "uuid": "Qx8J",
+  "source_path": "cours-sup/chap25/Qx8J.tex",
+  "summary": "Vérifier si des ensembles de matrices définis par des conditions algébriques ou inégalités sur leurs coefficients constituent des sous-groupes du groupe linéaire général GL_2(R). L'exercice demande d'appliquer les critères de sous-groupe (fermeture, élément neutre, inverse) ou de produire des contre-exemples par calcul matriciel.",
+  "concepts": [
+    "sous-groupe",
+    "groupe linéaire général",
+    "matrice inversible",
+    "déterminant",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "vérification de la fermeture par la loi interne",
+    "construction de contre-exemple",
+    "calcul de l'inverse d'une matrice",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "ensemble de matrices",
+    "produit matriciel"
+  ],
+  "content_hash": "99d25ef7cbf268d7258ee7326dd91eb71de33362dc0f866d92505bb19ba28eb1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:39:15.500Z"
+}

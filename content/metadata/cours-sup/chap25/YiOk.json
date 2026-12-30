@@ -1,0 +1,25 @@
+{
+  "uuid": "YiOk",
+  "source_path": "cours-sup/chap25/YiOk.tex",
+  "summary": "Calculer la puissance n-ième d'une matrice carrée d'ordre 2 en utilisant sa décomposition en somme de l'identité et d'une matrice nilpotente. L'exercice s'appuie sur la commutativité des termes pour appliquer la formule du binôme.",
+  "concepts": [
+    "matrice nilpotente",
+    "formule du binôme",
+    "commutativité des matrices",
+    "puissance d'une matrice",
+    "matrice identité"
+  ],
+  "methods": [
+    "décomposition de matrice",
+    "application de la formule du binôme",
+    "vérification de la nilpotence"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "matrice identité",
+    "matrice nilpotente"
+  ],
+  "content_hash": "eb20751dc12fe437dd89905a96cb74f6924f96ea1f0548d780f30fcbe3a43619",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:35:15.963Z"
+}

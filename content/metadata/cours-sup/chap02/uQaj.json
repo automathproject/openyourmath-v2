@@ -1,0 +1,28 @@
+{
+  "uuid": "uQaj",
+  "source_path": "cours-sup/chap02/uQaj.tex",
+  "summary": "Déterminer le lieu géométrique des points d'intersection de deux droites variables dans un triangle, où une droite passant par le milieu d'un côté coupe les deux autres côtés. L'exercice s'inscrit dans le cadre de la géométrie analytique du plan.",
+  "concepts": [
+    "géométrie analytique",
+    "repère affine",
+    "équation cartésienne d'une droite",
+    "intersection de droites",
+    "lieu géométrique",
+    "paramétrisation"
+  ],
+  "methods": [
+    "choix d'un repère orthonormé ou affine",
+    "dérivation d'équations de droites à partir de coordonnées",
+    "résolution d'un système d'équations linéaires",
+    "analyse de la bijection d'une application rationnelle"
+  ],
+  "objects": [
+    "triangle",
+    "milieu d'un segment",
+    "droites variables",
+    "point d'intersection"
+  ],
+  "content_hash": "7320c1e751fb4be646076729d14de6d5ae1f3ae8f0c12cf075c3b74c14eddbb5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:13:48.190Z"
+}

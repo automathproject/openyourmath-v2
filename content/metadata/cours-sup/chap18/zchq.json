@@ -1,0 +1,28 @@
+{
+  "uuid": "zchq",
+  "source_path": "cours-sup/chap18/zchq.tex",
+  "summary": "Calcul du centre de gravité d'une plaque homogène délimitée par une cardioïde. L'exercice consiste à déterminer les coordonnées du point d'équilibre en évaluant des intégrales doubles sur un domaine défini par une courbe polaire.",
+  "concepts": [
+    "centre de gravité",
+    "intégrale double",
+    "coordonnées polaires",
+    "symétrie",
+    "intégrales de Wallis",
+    "densité massique"
+  ],
+  "methods": [
+    "changement de variables en coordonnées polaires",
+    "réduction par symétrie",
+    "utilisation de la relation de récurrence des intégrales de Wallis",
+    "calcul d'intégrales trigonométriques"
+  ],
+  "objects": [
+    "cardioïde",
+    "plaque homogène",
+    "intégrale de Wallis",
+    "coordonnées polaires"
+  ],
+  "content_hash": "674fc3d33ae81d13c8f72244260f9fef4fe063f5224906ca06f1d4aabea274ce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:21:33.076Z"
+}

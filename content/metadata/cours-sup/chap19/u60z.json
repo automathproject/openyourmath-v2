@@ -1,0 +1,28 @@
+{
+  "uuid": "u60z",
+  "source_path": "cours-sup/chap19/u60z.tex",
+  "summary": "L'exercice demande de démontrer qu'un ensemble défini par les puissances d'un produit de deux involutions et leurs combinaisons avec ces involutions constitue un sous-groupe d'un groupe non commutatif. Le contexte est celui de la structure algébrique des groupes, spécifiquement l'identification d'un sous-groupe engendré par des éléments d'ordre 2.",
+  "concepts": [
+    "sous-groupe",
+    "groupe diédral",
+    "élément d'ordre 2",
+    "générateur de groupe",
+    "élément inverse",
+    "stabilité par la loi interne"
+  ],
+  "methods": [
+    "réécriture des générateurs",
+    "vérification de la stabilité par la multiplication",
+    "vérification de la stabilité par l'inversion",
+    "calcul de l'inverse d'un produit"
+  ],
+  "objects": [
+    "groupe non commutatif",
+    "ensemble de transformations",
+    "puissances d'éléments",
+    "involution"
+  ],
+  "content_hash": "64cccc2e1c614fdf0e0ad4175635cd00e5bd1db808f07d7c01e3c54d0c14704a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:47:56.076Z"
+}

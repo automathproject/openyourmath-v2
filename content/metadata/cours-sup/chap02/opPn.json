@@ -1,0 +1,27 @@
+{
+  "uuid": "opPn",
+  "source_path": "cours-sup/chap02/opPn.tex",
+  "summary": "Déterminer l'équation cartésienne et l'équation paramétrique de droites du plan définies par des conditions géométriques variées (point et vecteur normal, point et vecteur directeur, deux points, parallélisme ou perpendicularité). L'exercice met en œuvre la conversion entre les différentes représentations analytiques d'une droite.",
+  "concepts": [
+    "équation cartésienne d'une droite",
+    "équation paramétrique d'une droite",
+    "vecteur directeur",
+    "vecteur normal",
+    "parallélisme de droites",
+    "perpendicularité de droites"
+  ],
+  "methods": [
+    "détermination du vecteur directeur à partir du vecteur normal",
+    "détermination du vecteur normal à partir du vecteur directeur",
+    "calcul du vecteur reliant deux points",
+    "dérivation de l'équation cartésienne à partir du vecteur normal et d'un point"
+  ],
+  "objects": [
+    "droite du plan",
+    "vecteur",
+    "point du plan"
+  ],
+  "content_hash": "eb00a8e2fc04ce8e08466cbf24a9e06171e04ddf810e8641c5ed6399815479d5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:12:43.424Z"
+}

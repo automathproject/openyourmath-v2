@@ -1,27 +1,29 @@
 {
   "uuid": "4HQo",
   "source_path": "exo7/2-L1/4HQo.tex",
-  "summary": "L'exercice demande d'analyser différents ensembles pour déterminer s'ils possèdent une borne supérieure, un plus grand élément, une borne inférieure ou un plus petit élément, dans les ensembles ℝ, ℚ et ℝ\\ℚ.",
+  "summary": "Déterminer l'existence et la valeur de la borne supérieure, de la borne inférieure, du plus grand élément et du plus petit élément pour cinq ensembles spécifiques. L'analyse est menée dans trois structures ordonnées distinctes : les nombres décimaux, les nombres rationnels et les nombres réels.",
   "concepts": [
     "borne supérieure",
     "borne inférieure",
     "plus grand élément",
     "plus petit élément",
-    "ensemble des rationnels",
-    "ensemble des réels",
-    "ensemble des irrationnels"
+    "densité de l'ensemble des rationnels",
+    "complétude de l'ensemble des réels",
+    "ordre total"
   ],
   "methods": [
-    "analyse des propriétés des ensembles",
-    "comparaison des éléments"
+    "vérification de l'existence d'un majorant",
+    "construction d'un élément intermédiaire",
+    "analyse de la convergence d'une suite",
+    "distinction entre borne et élément atteint"
   ],
   "objects": [
-    "ensemble d'intervalle",
-    "ensemble de rationnels",
-    "ensemble de réels",
-    "ensemble de fractions unitaires"
+    "intervalle semi-ouvert",
+    "union d'ensembles",
+    "ensemble des inverses des entiers naturels",
+    "ensemble des rationnels dont le carré est inférieur à 2"
   ],
-  "content_hash": "845b437e9d08fc121c013a9b00dc71f7bc6c06b085525cc1fb414e29f7ce359e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:46:38.192Z"
+  "content_hash": "394d7c2f618fa9e6e39369e3ffd456a2fadad8c6c8b0b002b186bbf3ccd42ca1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:27:56.257Z"
 }

@@ -1,25 +1,27 @@
 {
   "uuid": "KUIM",
   "source_path": "exo7/2-L1/KUIM.tex",
-  "summary": "On définit une suite (y_n) à partir d'une suite (x_n) et d'un paramètre α. L'exercice demande de prouver l'équivalence entre la convergence vers 0 de (x_n) et celle de (y_n).",
+  "summary": "Démontrer l'équivalence de la convergence vers zéro d'une suite réelle et de celle d'une suite définie par une relation de récurrence du premier ordre reliant les deux. L'exercice porte sur l'analyse de la convergence de suites numériques liées par une transformation linéaire.",
   "concepts": [
-    "suite numérique",
     "convergence de suite",
-    "relation d'équivalence",
-    "limite de suite"
+    "relation de récurrence",
+    "inégalité triangulaire",
+    "suite géométrique",
+    "convergence en valeur absolue"
   ],
   "methods": [
-    "raisonnement par implication double",
-    "analyse de la définition de la limite"
+    "démonstration par récurrence",
+    "majoration par une suite géométrique",
+    "estimation d'erreur"
   ],
   "objects": [
-    "suite (x_n)",
-    "suite (y_n)",
-    "paramètre α"
+    "suite réelle",
+    "relation de récurrence du premier ordre",
+    "paramètre scalaire"
   ],
-  "content_hash": "b6051f5fdcf3b04072dcdd1405d59e220d5f2d6c0e44d3ef63db8eafc600ae07",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:13:30.178Z",
+  "content_hash": "e3801a37fb9eae21a4cd2e4f4f3f09169ed48e4bb0546fb7229d35d6386f36b8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:05:18.659Z",
   "previous_content_hash": "5c30a1b0334e34700b019a8d8e0545fb4c11a9473d595ca624af9202eae0d6d7",
   "revalidated_at": "2026-09-01T13:56:29.106Z"
 }

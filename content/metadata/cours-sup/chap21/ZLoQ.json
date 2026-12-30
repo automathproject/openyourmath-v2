@@ -1,0 +1,26 @@
+{
+  "uuid": "ZLoQ",
+  "source_path": "cours-sup/chap21/ZLoQ.tex",
+  "summary": "Déterminer l'ensemble des polynômes à coefficients complexes qui prennent des valeurs réelles pour tout réel. L'exercice consiste à caractériser ces polynômes en démontrant que leurs coefficients sont nécessairement réels.",
+  "concepts": [
+    "polynôme conjugué",
+    "infinité de racines",
+    "polynôme nul",
+    "coefficients réels",
+    "conjugaison complexe"
+  ],
+  "methods": [
+    "construction du polynôme conjugué",
+    "soustraction de polynômes",
+    "argument par l'infinité de racines",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "polynôme conjugué",
+    "ensemble des réels"
+  ],
+  "content_hash": "c7a3ac0158a5b00e17bf50cfd87b9e41bf879003d70aa1c503a37b8d532af263",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:11:22.752Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "fFQu",
+  "source_path": "cours-sup/chap19/fFQu.tex",
+  "summary": "Démontrer qu'un anneau satisfaisant la condition (xy)² = x²y² pour tous ses éléments est nécessairement commutatif. L'exercice consiste à établir d'abord des relations d'associativité modifiée (xyx = x²y = yx²) puis à en déduire la commutativité du produit.",
+  "concepts": [
+    "anneau",
+    "commutativité",
+    "identité multiplicative",
+    "distributivité",
+    "calcul formel"
+  ],
+  "methods": [
+    "substitution astucieuse",
+    "développement de puissances",
+    "soustraction de relations",
+    "utilisation de l'élément neutre"
+  ],
+  "objects": [
+    "anneau",
+    "produit de deux éléments",
+    "puissance d'un élément"
+  ],
+  "content_hash": "0e1332e5618a0618d88c9cc2d9f31817bc642e06e6f1fbb665b811cc80399c08",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:42:28.739Z"
+}

@@ -1,0 +1,22 @@
+{
+  "uuid": "Py8q",
+  "source_path": "cours-sup/chap25/Py8q.tex",
+  "summary": "Déterminer s'il existe deux matrices carrées réelles dont le commutateur est égal à la matrice identité. L'exercice porte sur l'existence de telles matrices dans l'algèbre des matrices carrées.",
+  "concepts": [
+    "commutateur",
+    "trace d'une matrice",
+    "matrice identité",
+    "propriété cyclique de la trace"
+  ],
+  "methods": [
+    "calcul de la trace",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice identité"
+  ],
+  "content_hash": "74b655825847a22d84317db1148bf04b0bc4f187508a00f838449785d5c00aee",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:32:06.534Z"
+}

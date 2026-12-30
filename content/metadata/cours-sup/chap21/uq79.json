@@ -1,0 +1,25 @@
+{
+  "uuid": "uq79",
+  "source_path": "cours-sup/chap21/uq79.tex",
+  "summary": "Démontrer la divisibilité d'un polynôme par le produit de deux binômes et déterminer explicitement le quotient. L'exercice s'appuie sur la vérification des racines et la décomposition algébrique du polynôme initial.",
+  "concepts": [
+    "divisibilité de polynômes",
+    "racine d'un polynôme",
+    "copremier",
+    "division euclidienne",
+    "formule de factorisation de somme et différence de puissances"
+  ],
+  "methods": [
+    "évaluation du polynôme en ses racines",
+    "décomposition linéaire du polynôme",
+    "factorisation par somme et différence de puissances"
+  ],
+  "objects": [
+    "polynôme à coefficients entiers",
+    "binôme",
+    "quotient de division euclidienne"
+  ],
+  "content_hash": "13661f0ecb5a4f41bb779bacd44a531116a8135db84e46b79a7b5dbc33f962a8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:19:45.005Z"
+}

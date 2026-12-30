@@ -1,25 +1,25 @@
 {
   "uuid": "h1Q9",
   "source_path": "exo7/2-L1/h1Q9.tex",
-  "summary": "L'exercice demande d'étudier la convergence des suites $(v_{2n})$ et $(v_{2n+1})$ définies par une somme de termes $u_k$, et de montrer la convergence de $(v_n)$. Il faut ensuite calculer la limite $\\ell = \\lim_{n\\to\\infty} v_n$ avec une précision de $10^{-5}$.",
+  "summary": "Étude de la convergence d'une suite définie comme la somme partielle d'une série alternée à termes rationnels. L'exercice demande de démontrer la convergence en analysant les sous-suites de rangs pairs et impairs, puis de calculer la limite numérique avec une précision donnée.",
   "concepts": [
-    "convergence de suite",
-    "somme de termes",
-    "limite infinie",
-    "suite définie par récurrence",
-    "théorème de convergence des séries alternées"
+    "série alternée",
+    "critère d'adjacence",
+    "convergence des suites",
+    "monotonie des suites",
+    "borne d'erreur"
   ],
   "methods": [
-    "étude de la convergence par encadrement",
-    "calcul de limite",
-    "approximation numérique"
+    "analyse de la monotonie des sous-suites",
+    "estimation de l'erreur d'approximation",
+    "calcul numérique de la limite"
   ],
   "objects": [
     "suite numérique",
-    "somme de termes",
-    "limite infinie"
+    "somme partielle",
+    "terme général rationnel"
   ],
-  "content_hash": "0cbf61bed0af9e771dbaadf86c00b1103e7936956817dc6787a2d86c50005159",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:29:02.028Z"
+  "content_hash": "b9cbdb4b608643636d04aa4967ee6e08e42264e5463a98127050354287fb39f4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:23:20.900Z"
 }

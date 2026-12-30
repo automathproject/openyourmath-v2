@@ -1,29 +1,28 @@
 {
   "uuid": "PnGR",
   "source_path": "exo7/2-L1/PnGR.tex",
-  "summary": "L'exercice demande d'étudier la convergence d'une série de termes généraux définis à partir d'une suite factorielle exponentielle et de son logarithme, puis d'en déduire la convergence d'une suite vers une limite positive en utilisant la formule de Wallis.",
+  "summary": "L'exercice demande d'étudier la convergence d'une série de différences de logarithmes d'une suite liée à la factorielle, puis d'en déduire la convergence de la suite initiale vers une limite positive. Il s'agit ensuite de déterminer cette limite en utilisant la formule de Wallis afin d'obtenir l'équivalent asymptotique de la factorielle (formule de Stirling).",
   "concepts": [
-    "série numérique",
-    "série à termes positifs",
-    "convergence de suite",
-    "formule de Wallis",
+    "convergence des séries numériques",
     "équivalent asymptotique",
-    "limite de suite",
-    "croissance comparée"
+    "formule de Stirling",
+    "formule de Wallis",
+    "suite logarithmique",
+    "convergence des suites numériques"
   ],
   "methods": [
-    "étude de la convergence d'une série",
-    "utilisation de la formule de Wallis",
-    "développement asymptotique",
-    "comparaison de termes"
+    "développement limité",
+    "série télescopique",
+    "passage à la limite",
+    "substitution algébrique"
   ],
   "objects": [
-    "suite factorielle exponentielle",
-    "série de termes généraux",
-    "limite de suite",
-    "équivalent asymptotique"
+    "suite définie par une factorielle",
+    "série de différences",
+    "factorielle",
+    "limite d'une suite"
   ],
-  "content_hash": "c460e6b6dd1741d97288dc96e29b95064cdc43463b593cae66f1b75d52ba1dce",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:16:31.529Z"
+  "content_hash": "e3b83d6edb6445513feada1fbc2a712e68c6e7835038cc45f40b6ee09554a7b4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:45:54.051Z"
 }

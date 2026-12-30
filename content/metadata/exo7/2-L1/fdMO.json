@@ -1,30 +1,27 @@
 {
   "uuid": "fdMO",
   "source_path": "exo7/2-L1/fdMO.tex",
-  "summary": "Étude de la convergence de quatre séries à termes positifs, en utilisant la convergence de la série de référence ∑aₙ.",
+  "summary": "Étude de la convergence de quatre séries à termes positifs dérivées d'une suite de réels strictement positifs dont la série associée converge. L'exercice demande de déterminer le comportement asymptotique de ces séries en utilisant des majorations terme à terme.",
   "concepts": [
-    "série numérique",
-    "série à termes positifs",
-    "convergence absolue",
-    "comparaison de séries",
-    "critère de convergence de Cauchy"
+    "convergence des séries à termes positifs",
+    "critère de comparaison",
+    "convergence d'une série",
+    "majoration de suite",
+    "inégalité arithmético-géométrique"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "utilisation de la convergence de la série de référence",
-    "majoration",
-    "minoration"
+    "majoration terme à terme",
+    "utilisation de l'inégalité xy ≤ (x²+y²)/2",
+    "comparaison avec une série convergente connue"
   ],
   "objects": [
     "suite de réels strictement positifs",
-    "série ∑aₙ²",
-    "série ∑(aₙ/(1+aₙ))",
-    "série ∑aₙa_{2n}",
-    "série ∑(√aₙ/n)"
+    "série numérique",
+    "terme général d'une série"
   ],
-  "content_hash": "d784131fd693958a2e1096920b0469f409392fe9ccccbce80c84e34e27005cc8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:27:34.501Z",
+  "content_hash": "2e04572629d5b5c710cec8e0317624999aa7fb451b714c2753d98ebb91a706b2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:48:53.383Z",
   "previous_content_hash": "73226e4f3fbbd8e1ec4d4fe1f02bfd60c77f7c1913109191cb1902da3e9f18de",
   "revalidated_at": "2026-09-01T13:56:31.042Z"
 }

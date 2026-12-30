@@ -1,0 +1,26 @@
+{
+  "uuid": "AlzQ",
+  "source_path": "cours-sup/chap18/AlzQ.tex",
+  "summary": "Calcul de l'intégrale double de la norme au carré sur un domaine plan délimité par une parabole. L'exercice exploite la géométrie du domaine (foyer à l'origine) pour passer en coordonnées polaires et évaluer l'intégrale.",
+  "concepts": [
+    "intégrale double",
+    "coordonnées polaires",
+    "symétrie d'un domaine",
+    "équation polaire d'une conique",
+    "jacobien du changement de variables"
+  ],
+  "methods": [
+    "changement de variables en coordonnées polaires",
+    "réduction de l'intégrale par symétrie",
+    "changement de variable trigonométrique",
+    "intégration de polynôme"
+  ],
+  "objects": [
+    "domaine plan borné par une parabole",
+    "fonction de deux variables",
+    "intégrale itérée"
+  ],
+  "content_hash": "6709d30bffcd48e1dfab07f0ff8e3b9b7f29fe9ebf77bd3bf6bbc71ac8dbf955",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:16:56.494Z"
+}

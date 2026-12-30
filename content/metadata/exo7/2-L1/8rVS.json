@@ -1,27 +1,29 @@
 {
   "uuid": "8rVS",
   "source_path": "exo7/2-L1/8rVS.tex",
-  "summary": "Étudier la convergence d'une suite définie par un produit de termes et calculer sa limite éventuelle.",
+  "summary": "Étude de la convergence et calcul de la limite d'une suite définie par un produit fini de termes de la forme (1 + k/n²). L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de la manipulation de produits via les logarithmes.",
   "concepts": [
     "convergence de suite",
-    "produit de suites",
-    "limite de suite",
-    "suite définie par récurrence",
-    "suite de termes positifs"
+    "produit fini",
+    "logarithme népérien",
+    "encadrement",
+    "inégalité logarithmique",
+    "somme de Riemann"
   ],
   "methods": [
-    "étude de la limite d'un produit",
-    "comparaison avec des suites connues",
-    "utilisation de l'approximation logarithmique"
+    "linéarisation par logarithme",
+    "encadrement par inégalités",
+    "calcul de sommes partielles",
+    "théorème des gendarmes"
   ],
   "objects": [
-    "suite définie par produit",
-    "suite de termes (1 + k/n²)",
-    "suite de termes positifs"
+    "suite définie par un produit",
+    "somme de puissances",
+    "logarithme d'une suite"
   ],
-  "content_hash": "ef7ac803ab64eae4ff7b2cef80cff4ac5a631f429df8cdc3d693b3d4ea90c993",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:05:35.547Z",
+  "content_hash": "9597e3a9e2d0a9dbab1bc2a38d9c4282ae57efd402a0ecb91fe952995d46651f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:54:43.380Z",
   "previous_content_hash": "f74bed51c8f4d6974ef59e2032f4e627d42c681a5061e0fdd8ac2fa3c8a038a7",
   "revalidated_at": "2026-09-01T13:56:28.291Z"
 }

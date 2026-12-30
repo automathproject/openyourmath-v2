@@ -1,0 +1,30 @@
+{
+  "uuid": "tR0u",
+  "source_path": "cours-sup/chap10/tR0u.tex",
+  "summary": "Déterminer des équivalents simples de six suites numériques lorsque n tend vers l'infini, impliquant des expressions avec racines carrées, exponentielles, logarithmes, factorielles et coefficients binomiaux. L'exercice vise à identifier le terme dominant de chaque suite pour simplifier son comportement asymptotique.",
+  "concepts": [
+    "équivalent de suite",
+    "croissances comparées",
+    "développement asymptotique",
+    "convergence de suite",
+    "factorielle",
+    "coefficient binomial"
+  ],
+  "methods": [
+    "factorisation du terme dominant",
+    "utilisation de l'équivalent standard de la racine carrée",
+    "analyse de la partie exponentielle",
+    "simplification par division par le terme de plus haut degré",
+    "développement limité au premier ordre"
+  ],
+  "objects": [
+    "suite numérique",
+    "expression exponentielle",
+    "logarithme",
+    "facteur factoriel",
+    "polynôme en n"
+  ],
+  "content_hash": "da0e5fb174a23992c67d47fada4b71bfdc30e8c6e5c482cbe22e748550e03ed7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:33:03.218Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "ktiR",
+  "source_path": "cours-sup/chap25/ktiR.tex",
+  "summary": "Démontrer que la trace de toute puissance positive d'une matrice B est nulle, sous la condition que le commutateur de A et B soit égal à B. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et des propriétés des matrices carrées.",
+  "concepts": [
+    "trace d'une matrice",
+    "commutateur",
+    "récurrence",
+    "propriété cyclique de la trace",
+    "algèbre linéaire"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "manipulation algébrique des matrices",
+    "application de la trace"
+  ],
+  "objects": [
+    "matrice carrée",
+    "commutateur",
+    "puissance de matrice"
+  ],
+  "content_hash": "2e72ea8ccfc26065bc39b8b12ae8dafa3b913da8a5f5a0d60cadee75497a0c44",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:39:23.007Z"
+}

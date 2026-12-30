@@ -1,0 +1,27 @@
+{
+  "uuid": "Em8K",
+  "source_path": "cours-sup/chap10/Em8K.tex",
+  "summary": "L'exercice porte sur l'étude d'une suite définie implicitement comme la solution unique d'une équation impliquant un logarithme. Il s'agit de prouver l'existence et l'unicité de la solution, d'établir sa divergence vers l'infini et de déterminer son équivalent asymptotique.",
+  "concepts": [
+    "bijection",
+    "monotonie stricte",
+    "théorème des valeurs intermédiaires",
+    "équivalent asymptotique",
+    "croissance comparée",
+    "suite numérique"
+  ],
+  "methods": [
+    "étude de la dérivée",
+    "composition de suite et de fonction",
+    "manipulation algébrique pour l'équivalent",
+    "limite de quotient"
+  ],
+  "objects": [
+    "fonction logarithme",
+    "équation implicite",
+    "suite définie par une relation de récurrence implicite"
+  ],
+  "content_hash": "473d1c03e0ac1ec3cbe8ff6b714775fe08b006bd05447758a4b0211fa7642d3c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:58:18.954Z"
+}

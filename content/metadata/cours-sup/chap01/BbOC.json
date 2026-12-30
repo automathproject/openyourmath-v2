@@ -1,0 +1,25 @@
+{
+  "uuid": "BbOC",
+  "source_path": "cours-sup/chap01/BbOC.tex",
+  "summary": "L'exercice demande d'exprimer les fonctions trigonométriques cos(3x), sin(3x) et cos(4x) sous forme de polynômes en cos(x) ou sin(x). Il s'agit de délinéariser ces expressions trigonométriques pour les réécrire uniquement en puissances de la fonction de base.",
+  "concepts": [
+    "formule de Moivre",
+    "formule du binôme",
+    "délinéarisation",
+    "identité trigonométrique fondamentale",
+    "partie réelle et imaginaire"
+  ],
+  "methods": [
+    "développement par la formule du binôme",
+    "identification des parties réelle et imaginaire",
+    "substitution par l'identité trigonométrique"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "polynôme",
+    "nombre complexe"
+  ],
+  "content_hash": "ba42c398d1e30dc6347fd9e24b235e465f01cc64d8ee66848b0d1b97864fa07b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:47:41.292Z"
+}

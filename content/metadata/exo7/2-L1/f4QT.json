@@ -1,24 +1,24 @@
 {
   "uuid": "f4QT",
   "source_path": "exo7/2-L1/f4QT.tex",
-  "summary": "On étudie la convergence de deux suites bornées (uₙ) et (vₙ) dont le produit tend vers 1. L'exercice demande d'analyser le comportement de ces suites sous cette contrainte.",
+  "summary": "Déterminer la limite de deux suites bornées entre 0 et 1 dont le produit converge vers 1. L'exercice demande de conclure sur la convergence des suites individuelles à partir de la convergence de leur produit.",
   "concepts": [
-    "convergence de suites",
-    "bornes de suites",
-    "produit de suites",
-    "limite de produit de suites"
-  ],
-  "methods": [
-    "analyse de bornes",
-    "étude de la limite du produit"
-  ],
-  "objects": [
-    "suite bornée",
+    "convergence d'une suite",
+    "théorème des gendarmes",
+    "bornes d'une suite",
     "produit de suites"
   ],
-  "content_hash": "296b3b54f4dfa9a95f136533270108424957d51ff1c4c734583217e859d57387",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:27:35.504Z",
+  "methods": [
+    "encadrement",
+    "dérivation de la limite par inégalité"
+  ],
+  "objects": [
+    "suite numérique",
+    "produit de deux suites"
+  ],
+  "content_hash": "ac4d9b8dedc13bd4eaf8c315a686dde88449b6baf88537aca3d0ed9b17bfa163",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:21:45.238Z",
   "previous_content_hash": "7785de9efba779edf69fec96874e397b2e9ec58f2408eba7fbfc2464065ca562",
   "revalidated_at": "2026-09-01T13:56:30.933Z"
 }

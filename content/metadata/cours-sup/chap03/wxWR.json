@@ -1,0 +1,29 @@
+{
+  "uuid": "wxWR",
+  "source_path": "cours-sup/chap03/wxWR.tex",
+  "summary": "Démontrer l'identité de Jacobi pour le produit vectoriel ainsi que deux formules fondamentales reliant le produit vectoriel au produit scalaire et au déterminant (produit mixte). L'exercice se situe dans le cadre de la géométrie vectorielle de l'espace euclidien rapporté à une base orthonormale directe.",
+  "concepts": [
+    "produit vectoriel",
+    "produit scalaire",
+    "produit mixte",
+    "identité de Jacobi",
+    "formule du double produit vectoriel",
+    "bilinéarité",
+    "déterminant"
+  ],
+  "methods": [
+    "développement par la formule du double produit vectoriel",
+    "utilisation de la bilinéarité du produit scalaire",
+    "propriétés de permutation du déterminant",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "vecteurs de l'espace",
+    "produit vectoriel de deux vecteurs",
+    "déterminant de trois vecteurs",
+    "matrice de produits scalaires"
+  ],
+  "content_hash": "6baaebf038227be2a08ade36afc6f238fb9085392b9eb4b137f513e97237b34e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:08:21.201Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "VCWJ",
+  "source_path": "cours-sup/chap25/VCWJ.tex",
+  "summary": "Déterminer les matrices dans la base canonique de la projection sur un sous-espace vectoriel parallèlement à un supplémentaire, de la projection sur le supplémentaire, et de la symétrie associée, dans l'espace vectoriel R^3. L'exercice s'appuie sur la vérification de la supplémentarité de deux sous-espaces et l'utilisation d'une base adaptée.",
+  "concepts": [
+    "projection vectorielle",
+    "symétrie vectorielle",
+    "sous-espaces supplémentaires",
+    "changement de base",
+    "matrice de passage",
+    "base adaptée"
+  ],
+  "methods": [
+    "calcul du déterminant pour vérifier l'indépendance linéaire",
+    "conjugaison de matrice par la matrice de passage",
+    "relation algébrique entre projection et symétrie",
+    "relation algébrique entre projections complémentaires"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "famille de vecteurs",
+    "sous-espace vectoriel",
+    "application linéaire"
+  ],
+  "content_hash": "d70eb848a13918f330785759e873059158aeae1cc9592101bc85815fbd608908",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:34:05.960Z"
+}

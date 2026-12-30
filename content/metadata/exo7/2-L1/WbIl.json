@@ -1,25 +1,25 @@
 {
   "uuid": "WbIl",
   "source_path": "exo7/2-L1/WbIl.tex",
-  "summary": "Montrer la réciproque du théorème de Césaro, c'est-à-dire que la limite d'une suite (uₙ) est l lorsque la suite (vₙ) converge vers l et que la différence uₙ₊₁ - uₙ est O(1/n), dans le cas où (uₙ) est croissante.",
+  "summary": "Démontrer la réciproque du théorème de Césaro dans deux cas spécifiques : lorsque la différence entre les termes consécutifs est bornée par l'inverse de l'indice, et lorsque la suite est croissante. L'exercice vise à établir la convergence de la suite initiale à partir de celle de sa moyenne arithmétique.",
   "concepts": [
     "théorème de Césaro",
-    "convergence de suites",
-    "croissance d'une suite",
-    "notation O",
-    "limite de suites"
+    "convergence de suite",
+    "notation grand O",
+    "monotonie",
+    "unicité de la limite"
   ],
   "methods": [
-    "analyse asymptotique",
-    "comparaison de suites",
-    "utilisation de la croissance"
+    "estimation des sommes partielles",
+    "majoration par epsilon-delta",
+    "argument par l'unicité de la limite"
   ],
   "objects": [
     "suite numérique",
-    "suite récurrente",
-    "différence de suites"
+    "moyenne arithmétique",
+    "différence finie"
   ],
-  "content_hash": "0edfac64fc99accb9ca9b64de82bbd9955a8099a9180611f1b1eb8c3adcaf6f0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:21:19.915Z"
+  "content_hash": "8914d40bba392adc8304bc63832dd85a3e1343c7b84e0e472f517718bf7a8bd0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:14:18.620Z"
 }

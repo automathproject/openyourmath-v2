@@ -1,0 +1,29 @@
+{
+  "uuid": "ULnh",
+  "source_path": "cours-sup/chap19/ULnh.tex",
+  "summary": "Construction explicite d'un corps fini à quatre éléments en déterminant ses tables d'addition et de multiplication à partir des axiomes algébriques. L'exercice demande de déduire les relations entre les éléments non nuls et de vérifier la distributivité pour confirmer la structure de corps.",
+  "concepts": [
+    "corps fini",
+    "groupe cyclique",
+    "intégrité d'un anneau",
+    "distributivité",
+    "élément d'ordre fini",
+    "bijection"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "élimination des cas",
+    "vérification de la distributivité",
+    "construction de table de groupe"
+  ],
+  "objects": [
+    "corps à quatre éléments",
+    "groupe multiplicatif",
+    "groupe additif",
+    "table de multiplication",
+    "table d'addition"
+  ],
+  "content_hash": "b76b4b78cb15922158e44023f2f547c3b507e2bca04ec8ed5a59bbc5df787d39",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:40:12.554Z"
+}

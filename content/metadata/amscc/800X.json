@@ -1,28 +1,28 @@
 {
   "uuid": "800X",
   "source_path": "amscc/800X.tex",
-  "summary": "L'exercice demande d'étudier une série entière d'une variable réelle. Il s'agit de déterminer un équivalent de sin(1/√n) quand n tend vers l'infini, puis de trouver le rayon de convergence R de la série et d'analyser sa convergence aux bornes du disque de convergence.",
+  "summary": "Étude de la convergence d'une série entière dont les coefficients impliquent une fonction trigonométrique. L'exercice demande de déterminer le rayon de convergence, d'analyser la convergence aux bornes du disque de convergence et d'en déduire le domaine de convergence.",
   "concepts": [
     "série entière",
     "rayon de convergence",
-    "convergence d'une série",
     "équivalent asymptotique",
-    "fonction trigonométrique",
-    "domaine de convergence"
+    "série de Riemann",
+    "série alternée",
+    "convergence aux bornes"
   ],
   "methods": [
     "développement limité",
-    "critère de d'Alembert",
-    "critère de Cauchy",
-    "analyse de la convergence aux bornes"
+    "règle de d'Alembert",
+    "critère de comparaison",
+    "critère des séries alternées"
   ],
   "objects": [
     "série entière",
-    "fonction sin(1/√n)",
-    "rayon de convergence R",
-    "disque de convergence"
+    "coefficient de série",
+    "fonction sinus",
+    "suite numérique"
   ],
-  "content_hash": "6380e4a4bb076ed33532e7af7f33129a885fc69f4935a43e7295ef010a708ba0",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-08-25T12:30:29.297Z"
+  "content_hash": "592d0e429f49df0d0b2e96cbc6c4176959c0c7535091dd59a953c87f9f29c56e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:40:12.300Z"
 }

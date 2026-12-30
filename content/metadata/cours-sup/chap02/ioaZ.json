@@ -1,0 +1,28 @@
+{
+  "uuid": "ioaZ",
+  "source_path": "cours-sup/chap02/ioaZ.tex",
+  "summary": "L'exercice demande de caractériser un quadrilatère comme un trapèze, de déterminer l'intersection de ses diagonales, de vérifier leur orthogonalité et de calculer son aire. Le contexte est la géométrie analytique du plan avec des points définis par leurs coordonnées.",
+  "concepts": [
+    "colinéarité de vecteurs",
+    "équation cartésienne d'une droite",
+    "orthogonalité de droites",
+    "produit scalaire",
+    "distance point-droite",
+    "déterminant"
+  ],
+  "methods": [
+    "vérification de la colinéarité",
+    "détermination d'équations de droites",
+    "calcul de produit scalaire",
+    "formule de la distance point-droite"
+  ],
+  "objects": [
+    "quadrilatère",
+    "vecteurs du plan",
+    "droites",
+    "aire"
+  ],
+  "content_hash": "205ae0142906e959d945653192f5387d850957e0c0ad23ec8a42e7ffb5af30ab",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:12:27.831Z"
+}

@@ -1,24 +1,30 @@
 {
   "uuid": "L6EK",
   "source_path": "exo7/2-L1/L6EK.tex",
-  "summary": "L'exercice demande de déterminer laquelle des deux séries numériques données diverge, en justifiant la réponse.",
+  "summary": "L'exercice demande de déterminer la convergence ou la divergence de deux séries numériques réciproques impliquant des coefficients binomiaux. Il s'agit d'identifier laquelle des deux séries diverge en utilisant des critères de convergence et des équivalents asymptotiques.",
   "concepts": [
-    "série numérique",
-    "convergence de série",
-    "comparaison de séries",
-    "croissance des termes généraux"
+    "convergence des séries numériques",
+    "critère de divergence",
+    "équivalent asymptotique",
+    "formule de Stirling",
+    "série de Riemann",
+    "coefficient binomial"
   ],
   "methods": [
-    "comparaison terme à terme",
-    "analyse de la croissance des termes"
+    "analyse du produit des termes généraux",
+    "majoration par la somme des coefficients binomiaux",
+    "utilisation de l'équivalent asymptotique",
+    "comparaison avec une série de Riemann"
   ],
   "objects": [
     "série numérique",
-    "termes généraux"
+    "terme général",
+    "coefficient binomial",
+    "série de Riemann"
   ],
-  "content_hash": "5538f1cd423ae781e16b8ba643ddd70fd01095d03122b80f841266948872ca91",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:12:22.745Z",
+  "content_hash": "1a70e4fce843991c410a2ef9d3d52c3260f22d583a80052fea757fa51f18cd56",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:44:56.819Z",
   "previous_content_hash": "51d62614a0ddd3833cb5a290d88d4c6d8abc5ab65a1afd602953ca9e10d51011",
   "revalidated_at": "2026-09-01T13:56:29.166Z"
 }

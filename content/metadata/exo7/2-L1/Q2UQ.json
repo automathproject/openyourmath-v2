@@ -1,26 +1,28 @@
 {
   "uuid": "Q2UQ",
   "source_path": "exo7/2-L1/Q2UQ.tex",
-  "summary": "L'exercice demande de montrer qu'un ensemble I défini par une inégalité est la réunion de deux intervalles et de déterminer ses propriétés d'extrémum (majorants, minorants, bornes supérieures/inférieures, plus grand/plus petit éléments).",
+  "summary": "L'exercice demande de déterminer la structure d'un ensemble défini par une inégalité impliquant une fonction rationnelle, en montrant qu'il s'agit de la réunion de deux intervalles. Il s'agit ensuite d'identifier les majorants, minorants, bornes supérieures et inférieures, ainsi que l'existence éventuelle d'un plus grand ou d'un plus petit élément.",
   "concepts": [
     "bornes supérieures et inférieures",
     "majorants et minorants",
-    "extrémums",
-    "intervalles réels",
-    "inégalités",
-    "ensemble défini par une condition"
+    "plus grand et plus petit élément",
+    "propriétés de l'ensemble des réels",
+    "inégalités algébriques",
+    "analyse de signe"
   ],
   "methods": [
-    "résolution d'inégalités",
-    "analyse des extrémums",
-    "détermination des bornes"
+    "étude de signe par cas",
+    "résolution d'inéquations du second degré",
+    "multiplication par un facteur dont le signe est connu",
+    "identification des extrémités d'intervalles"
   ],
   "objects": [
-    "ensemble I",
-    "intervalle réel",
-    "inégalité"
+    "ensemble défini par une inégalité",
+    "fonction rationnelle",
+    "polynôme du second degré",
+    "intervalles"
   ],
-  "content_hash": "a5c65eda0beb4ae483cdee2e636c910317d356cdf26986b1110fcbcb5d5137fa",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:53:02.570Z"
+  "content_hash": "4955daf44368e490d4ddd42927ca767c5a7f3ccf3923b423f9519f3d701c8bac",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:33:42.530Z"
 }

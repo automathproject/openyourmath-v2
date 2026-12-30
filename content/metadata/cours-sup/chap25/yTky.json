@@ -1,0 +1,28 @@
+{
+  "uuid": "yTky",
+  "source_path": "cours-sup/chap25/yTky.tex",
+  "summary": "L'exercice demande de déterminer la matrice inverse d'une matrice carrée d'ordre 6 présentant une structure circulante. Il s'agit de résoudre un système linéaire pour identifier les coefficients de l'inverse, en exploitant la symétrie de la matrice et les propriétés algébriques des racines de l'unité.",
+  "concepts": [
+    "matrice circulante",
+    "matrice inversible",
+    "racines de l'unité",
+    "système linéaire",
+    "diagonalisation par la transformée de Fourier discrète",
+    "polynôme cyclotomique"
+  ],
+  "methods": [
+    "exploitation de la symétrie circulante",
+    "projection sur les vecteurs propres via les racines de l'unité",
+    "résolution de système linéaire par combinaison linéaire",
+    "calcul de dérivée de polynôme"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 6",
+    "matrice identité",
+    "racine primitive de l'unité",
+    "polynôme"
+  ],
+  "content_hash": "db4dd8f1b5cd3ca9f7c768c55ea5a778309f9e97416c8557661c7be7eeb03710",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:43:34.086Z"
+}

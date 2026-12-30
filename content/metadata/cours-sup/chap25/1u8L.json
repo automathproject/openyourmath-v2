@@ -1,0 +1,25 @@
+{
+  "uuid": "1u8L",
+  "source_path": "cours-sup/chap25/1u8L.tex",
+  "summary": "Démontrer que si le produit matriciel ACB est nul pour toute matrice intermédiaire C, alors au moins l'une des matrices A ou B est nulle. L'exercice se situe dans le cadre de l'algèbre linéaire et des propriétés du produit matriciel.",
+  "concepts": [
+    "produit matriciel",
+    "endomorphisme",
+    "composition d'applications linéaires",
+    "matrice nulle",
+    "argument par contraposée"
+  ],
+  "methods": [
+    "traduction en termes d'endomorphismes",
+    "construction d'un contre-exemple",
+    "raisonnement par l'absurde"
+  ],
+  "objects": [
+    "matrice carrée",
+    "endomorphisme de l'espace vectoriel",
+    "application linéaire"
+  ],
+  "content_hash": "dbab9af17d7b6b99e60e96527171c33b980a1c0faa117278fea150dd20181202",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:25:53.251Z"
+}

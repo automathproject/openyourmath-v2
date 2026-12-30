@@ -1,0 +1,28 @@
+{
+  "uuid": "Mymp",
+  "source_path": "cours-sup/chap21/Mymp.tex",
+  "summary": "Étude d'une suite de polynômes définie par une relation de récurrence linéaire d'ordre 2, analogue aux polynômes de Tchebychev. L'exercice demande de déterminer le degré et le coefficient dominant, d'établir une identité algébrique reliant les polynômes aux puissances de variables complexes, puis d'en déduire les racines réelles et la factorisation complète.",
+  "concepts": [
+    "polynômes de Tchebychev",
+    "récurrence linéaire",
+    "relations d'Euler",
+    "factorisation de polynôme",
+    "racines réelles",
+    "coefficient dominant"
+  ],
+  "methods": [
+    "récurrence",
+    "substitution trigonométrique",
+    "identification des racines",
+    "calcul de degré"
+  ],
+  "objects": [
+    "suite de polynômes",
+    "polynôme unitaire",
+    "racines trigonométriques",
+    "produit de facteurs linéaires"
+  ],
+  "content_hash": "b16cc9af5ebf36988150409474ab1d7f41bd35a6f104a7cda247a46e6e9535cc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:04:37.873Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "ZYAI",
+  "source_path": "cours-sup/chap08/ZYAI.tex",
+  "summary": "Simplification de quatre sommes finies en identifiant le terme général comme une différence de deux termes consécutifs. L'exercice met en jeu des expressions impliquant des fractions, des logarithmes et des factorielles.",
+  "concepts": [
+    "somme télescopique",
+    "propriétés de la factorielle",
+    "propriétés du logarithme",
+    "algèbre des fractions"
+  ],
+  "methods": [
+    "décomposition en différence de deux termes consécutifs",
+    "factorisation du terme général",
+    "transformation de somme en produit",
+    "simplification par annulation des termes intermédiaires"
+  ],
+  "objects": [
+    "somme finie",
+    "terme général",
+    "factorielle",
+    "logarithme népérien"
+  ],
+  "content_hash": "5e341cb66043c5dabeb6751a877ab7bf15f7f1c670c8545408e38fca6e75d40f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:35:58.267Z"
+}

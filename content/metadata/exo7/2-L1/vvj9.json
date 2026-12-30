@@ -1,25 +1,27 @@
 {
   "uuid": "vvj9",
   "source_path": "exo7/2-L1/vvj9.tex",
-  "summary": "L'exercice demande de montrer que la partie entière de la suite x_n = (√3 + 1)^(2n+1) est égale à x_n - y_n, où y_n = (√3 - 1)^(2n+1), puis d'en déduire que 2^(n+1) divise cette partie entière.",
+  "summary": "L'exercice demande de démontrer l'égalité entre une partie entière d'une expression irrationnelle et la différence de deux conjugués algébriques, puis d'établir une propriété de divisibilité par une puissance de 2. Le contexte est l'analyse des suites définies par des puissances de nombres algébriques.",
   "concepts": [
-    "suite récurrente linéaire",
     "partie entière",
-    "convergence",
+    "binôme de Newton",
+    "conjugués algébriques",
     "divisibilité",
-    "propriétés des nombres irrationnels"
+    "corps quadratique",
+    "suites numériques"
   ],
   "methods": [
-    "manipulation algébrique",
-    "analyse de la croissance des suites",
-    "utilisation des propriétés des nombres conjugués"
+    "développement par le binôme de Newton",
+    "analyse de la parité des indices",
+    "factorisation par extraction d'un facteur commun",
+    "écriture dans une base de corps quadratique"
   ],
   "objects": [
-    "suite numérique",
-    "partie entière d'une suite",
-    "nombre irrationnel"
+    "puissances de nombres algébriques",
+    "entiers",
+    "suites définies par récurrence implicite"
   ],
-  "content_hash": "8281ec18f4ddc9546d9f91027a891ca6f3ad0b252ff891c1043c67b12558e6c4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:40:41.702Z"
+  "content_hash": "a07ee5e30e846b357606acc475eb980c3f89460aa5b81e9ed722f8d633bca54e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:35:01.865Z"
 }

@@ -1,0 +1,28 @@
+{
+  "uuid": "lxlT",
+  "source_path": "cours-sup/chap01/lxlT.tex",
+  "summary": "Calcul de quatre sommes trigonométriques finies impliquant des coefficients binomiaux ou des puissances de cosinus, en utilisant la représentation complexe des fonctions trigonométriques. L'exercice demande d'exprimer les parties réelle et imaginaire de sommes géométriques ou de développements binomiaux pour obtenir des formules fermées.",
+  "concepts": [
+    "formule du binôme de Newton",
+    "somme géométrique",
+    "représentation complexe des nombres",
+    "partie réelle et partie imaginaire",
+    "formules d'Euler",
+    "angles moitiés"
+  ],
+  "methods": [
+    "passage aux nombres complexes",
+    "factorisation par les angles moitiés",
+    "reconnaissance de somme géométrique",
+    "extraction de la partie réelle et imaginaire"
+  ],
+  "objects": [
+    "somme finie",
+    "coefficient binomial",
+    "fonction trigonométrique",
+    "nombre complexe"
+  ],
+  "content_hash": "d53385bb3daa1824d66406e10713f7a148f73b81de99445b209f275b62969095",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:52:37.290Z"
+}

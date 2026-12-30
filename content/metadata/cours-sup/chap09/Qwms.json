@@ -1,0 +1,24 @@
+{
+  "uuid": "Qwms",
+  "source_path": "cours-sup/chap09/Qwms.tex",
+  "summary": "Démontrer l'existence d'un élément strictement positif dans une partie non vide et majorée de l'ensemble des réels, sous l'hypothèse que sa borne supérieure est strictement positive. L'exercice s'inscrit dans l'étude des propriétés de l'ensemble des réels et de la caractérisation de la borne supérieure.",
+  "concepts": [
+    "borne supérieure",
+    "propriété de caractérisation de la borne supérieure",
+    "ensemble des réels",
+    "majoration"
+  ],
+  "methods": [
+    "choix d'un epsilon adapté",
+    "raisonnement par contradiction implicite via la densité relative",
+    "application de la définition de la borne supérieure"
+  ],
+  "objects": [
+    "partie de l'ensemble des réels",
+    "borne supérieure",
+    "élément strictement positif"
+  ],
+  "content_hash": "a7569e597b235b31b1b9e99260203c218156c265afeba8c59be453b3f27b9dfe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:33:53.617Z"
+}

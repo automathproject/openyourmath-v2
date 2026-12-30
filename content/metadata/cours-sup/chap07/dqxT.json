@@ -1,0 +1,26 @@
+{
+  "uuid": "dqxT",
+  "source_path": "cours-sup/chap07/dqxT.tex",
+  "summary": "Identifier la nature géométrique d'une courbe définie par une équation du second degré dans le plan euclidien. Déterminer les caractéristiques géométriques principales (centre et rayon) de cette courbe, qui s'avère être un cercle.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "équation du second degré",
+    "cercle",
+    "changement de repère",
+    "translation d'origine"
+  ],
+  "methods": [
+    "complétion du carré",
+    "élimination des termes linéaires",
+    "calcul du discriminant"
+  ],
+  "objects": [
+    "courbe algébrique",
+    "repère orthonormé",
+    "centre",
+    "rayon"
+  ],
+  "content_hash": "9b8efd69fc1ccf880a4d1141b96b49791305552d32ab519f0e3ab72c15169d47",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:58:59.009Z"
+}

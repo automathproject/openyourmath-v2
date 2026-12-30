@@ -1,0 +1,27 @@
+{
+  "uuid": "KvqP",
+  "source_path": "cours-sup/chap10/KvqP.tex",
+  "summary": "L'exercice demande d'analyser la validité de la réciproque du théorème de Cesàro pour une suite réelle, en fournissant d'abord un contre-exemple général puis en démontrant l'équivalence de convergence sous l'hypothèse de monotonie croissante.",
+  "concepts": [
+    "théorème de Cesàro",
+    "théorème de la limite monotone",
+    "convergence de suite",
+    "monotonie",
+    "unicité de la limite",
+    "divergence vers l'infini"
+  ],
+  "methods": [
+    "construction d'un contre-exemple",
+    "raisonnement par l'absurde",
+    "comparaison de suites",
+    "démonstration par équivalence"
+  ],
+  "objects": [
+    "suite réelle",
+    "moyenne de Cesàro",
+    "suite croissante"
+  ],
+  "content_hash": "ea23b0b4c21357a3e9cd6d20974365085ee477b884ab61f6f5e5da5048979996",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:05:30.831Z"
+}

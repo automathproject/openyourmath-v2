@@ -1,0 +1,25 @@
+{
+  "uuid": "tfxr",
+  "source_path": "cours-sup/chap10/tfxr.tex",
+  "summary": "Étude de la convergence de la suite définie par la somme partielle alternée des inverses de factorielles. L'exercice demande de déterminer le comportement asymptotique de cette suite numérique en s'appuyant sur l'analyse de ses termes pairs et impairs.",
+  "concepts": [
+    "convergence d'une suite",
+    "suites adjacentes",
+    "suites extraites",
+    "monotonie d'une suite",
+    "somme alternée"
+  ],
+  "methods": [
+    "étude de la monotonie par différence de deux termes consécutifs",
+    "démonstration de l'adjacence de deux suites",
+    "analyse de la limite de la différence entre deux suites extraites"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "factielle"
+  ],
+  "content_hash": "6b27d7f7c88be9bdc18c97b5dcf5db80ee5a1ebaa558256251d4ceca8c898d38",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:33:30.214Z"
+}

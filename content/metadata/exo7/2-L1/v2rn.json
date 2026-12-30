@@ -1,29 +1,30 @@
 {
   "uuid": "v2rn",
   "source_path": "exo7/2-L1/v2rn.tex",
-  "summary": "L'exercice demande de prouver la convergence d'une série numérique de terme général 1/(n ln² n), puis d'estimer l'erreur de troncature et de déterminer le nombre de termes nécessaires pour une approximation précise à 10⁻³ près.",
+  "summary": "L'exercice demande de prouver la convergence de la série de terme général 1/(n ln² n) et d'établir une estimation précise du reste de la série. Il s'agit ensuite d'évaluer la faisabilité numérique du calcul de la somme et de fournir une valeur approchée à 10^-3 près.",
   "concepts": [
-    "série numérique",
-    "convergence d'une série",
-    "erreur de troncature",
-    "approximation numérique",
-    "comparaison de séries"
+    "convergence des séries numériques",
+    "comparaison série-intégrale",
+    "estimation du reste d'une série",
+    "fonction décroissante",
+    "primitive d'une fonction",
+    "précision numérique"
   ],
   "methods": [
-    "comparaison à une intégrale",
-    "estimation d'erreur",
-    "calcul de somme partielle",
-    "approximation par encadrement"
+    "test de convergence par comparaison avec une intégrale",
+    "encadrement du reste par des intégrales",
+    "résolution d'inéquations logarithmiques",
+    "calcul de bornes numériques"
   ],
   "objects": [
-    "série de terme général 1/(n ln² n)",
-    "somme partielle Sₙ",
-    "somme infinie S",
-    "erreur de troncature"
+    "série numérique",
+    "somme partielle",
+    "reste de la série",
+    "fonction réelle d'une variable"
   ],
-  "content_hash": "471f6ea65e4181762db66fc27856e03ec28339c3613c26b6d791895546121311",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:36:50.961Z",
+  "content_hash": "de25b1d2caf614ab48b2506764822d9e24cc42a8b4430b77de08a1b6b60e726a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:51:48.671Z",
   "previous_content_hash": "ff01421a447eba3dbabbee56886447fdb327c74e5b1b4df2e6cb371bdaeb7c1c",
   "revalidated_at": "2026-09-01T13:56:32.725Z"
 }

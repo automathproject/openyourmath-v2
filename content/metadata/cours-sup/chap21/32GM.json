@@ -1,0 +1,26 @@
+{
+  "uuid": "32GM",
+  "source_path": "cours-sup/chap21/32GM.tex",
+  "summary": "Factoriser sur les réels un polynôme défini comme une somme alternée de produits de termes successifs divisés par des factorielles. L'exercice consiste à identifier les racines entières du polynôme pour en déduire sa décomposition en facteurs irréductibles.",
+  "concepts": [
+    "factorisation de polynôme",
+    "racine entière",
+    "formule du binôme",
+    "coefficient binomial",
+    "degré d'un polynôme",
+    "polynôme de Hilbert"
+  ],
+  "methods": [
+    "identification des racines par évaluation",
+    "reconnaissance de la formule du binôme",
+    "décomposition en facteurs irréductibles"
+  ],
+  "objects": [
+    "polynôme à coefficients réels",
+    "somme alternée",
+    "produit de termes successifs"
+  ],
+  "content_hash": "3dc70f89ccfd676e6ae2de01bb41be6428d9070e893d2fe4ff7fcc71207ece8c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:56:38.319Z"
+}

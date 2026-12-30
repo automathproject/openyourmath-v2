@@ -1,0 +1,27 @@
+{
+  "uuid": "VzGH",
+  "source_path": "cours-sup/chap10/VzGH.tex",
+  "summary": "Démontrer la convergence d'une série alternée de terme général en inverse de racine carrée en utilisant le critère des suites adjacentes. Déterminer ensuite le nombre de termes nécessaires pour obtenir une valeur approchée de la limite avec une précision donnée.",
+  "concepts": [
+    "convergence d'une suite",
+    "suites adjacentes",
+    "suites extraites",
+    "monotonie",
+    "valeur approchée",
+    "série alternée"
+  ],
+  "methods": [
+    "étude de la monotonie des suites extraites",
+    "calcul de la différence entre deux termes consécutifs",
+    "encadrement de l'erreur d'approximation",
+    "résolution d'inéquation pour déterminer l'indice"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme partielle",
+    "limite finie"
+  ],
+  "content_hash": "195b34ee7a9838bd059557d3e1cef9a3d2baf78549d81e065e875ee8bbbd53aa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:13:11.427Z"
+}

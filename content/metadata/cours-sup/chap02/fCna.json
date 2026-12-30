@@ -1,0 +1,28 @@
+{
+  "uuid": "fCna",
+  "source_path": "cours-sup/chap02/fCna.tex",
+  "summary": "Démontrer que deux droites définies par des constructions géométriques impliquant des parallèles et des intersections dans un triangle sont parallèles. L'exercice se situe dans le cadre de la géométrie affine du plan, où la configuration est analysée via un repère adapté.",
+  "concepts": [
+    "géométrie affine",
+    "repère affine",
+    "équation cartésienne d'une droite",
+    "parallélisme de droites",
+    "déterminant de deux vecteurs",
+    "colinéarité"
+  ],
+  "methods": [
+    "choix d'un repère affine adapté",
+    "calcul de coordonnées par résolution de système linéaire",
+    "calcul de déterminant pour vérifier le parallélisme",
+    "paramétrage de droites"
+  ],
+  "objects": [
+    "triangle",
+    "droites sécantes",
+    "vecteurs",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "a57b050d78d43b9d956543f6f5eea178abdaedb2b82ee4a200914862c25509e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:12:01.325Z"
+}

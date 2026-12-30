@@ -1,0 +1,30 @@
+{
+  "uuid": "BEcP",
+  "source_path": "cours-sup/chap03/BEcP.tex",
+  "summary": "Calcul de quatre distances géométriques dans l'espace euclidien : distance d'un point à un plan, distance d'un point à une droite (donnée paramétriquement ou par équations cartésiennes) et distance entre deux droites sécantes ou non. L'exercice met en œuvre les formules vectorielles standard pour ces grandeurs.",
+  "concepts": [
+    "distance d'un point à un plan",
+    "distance d'un point à une droite",
+    "distance entre deux droites",
+    "produit vectoriel",
+    "produit mixte",
+    "vecteur directeur",
+    "norme euclidienne"
+  ],
+  "methods": [
+    "formule de la distance point-plan",
+    "calcul de la norme du produit vectoriel",
+    "détermination du vecteur directeur par produit vectoriel de normales",
+    "calcul du déterminant (produit mixte)"
+  ],
+  "objects": [
+    "point de l'espace",
+    "plan de l'espace",
+    "droite de l'espace",
+    "vecteur directeur",
+    "vecteur reliant deux points"
+  ],
+  "content_hash": "4c117144cb71f0780f87248090c8331bcb85db8afa59f04ea3ee7742485f84b6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:03:34.621Z"
+}

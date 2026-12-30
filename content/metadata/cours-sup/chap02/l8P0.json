@@ -1,0 +1,26 @@
+{
+  "uuid": "l8P0",
+  "source_path": "cours-sup/chap02/l8P0.tex",
+  "summary": "Déterminer l'équation cartésienne du diamètre d'un cercle donné qui est perpendiculaire à une droite d'équation connue. L'exercice s'inscrit dans le cadre de la géométrie affine euclidienne du plan.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "cercle",
+    "diamètre",
+    "perpendiculaire",
+    "vecteur normal",
+    "produit scalaire"
+  ],
+  "methods": [
+    "détermination du centre d'un cercle",
+    "équation de droite passant par un point",
+    "condition d'orthogonalité par produit scalaire"
+  ],
+  "objects": [
+    "cercle",
+    "droite",
+    "vecteur normal"
+  ],
+  "content_hash": "08830e643758e7c102cf7a8591c9876fa4a0fd8a7cc4ffb242d4be4fb955a16e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:00:08.190Z"
+}

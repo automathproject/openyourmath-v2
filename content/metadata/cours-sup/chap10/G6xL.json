@@ -1,0 +1,25 @@
+{
+  "uuid": "G6xL",
+  "source_path": "cours-sup/chap10/G6xL.tex",
+  "summary": "Démontrer qu'une suite de nombres entiers qui converge est nécessairement stationnaire, c'est-à-dire constante à partir d'un certain rang. L'exercice s'appuie sur la définition de la limite pour contraindre les différences successives des termes.",
+  "concepts": [
+    "convergence d'une suite",
+    "définition epsilon de la limite",
+    "suite stationnaire",
+    "discrétisation des entiers",
+    "propriété d'ordre des entiers"
+  ],
+  "methods": [
+    "étude de la suite des différences successives",
+    "application de la définition de la convergence avec epsilon",
+    "argument par contrainte arithmétique"
+  ],
+  "objects": [
+    "suite réelle d'entiers",
+    "suite des différences successives",
+    "rang de stationnarité"
+  ],
+  "content_hash": "fa4f6fde962dc2a22275f9a2b34aa81f1e1cc3e70ba394d251d5644add437f4f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:00:09.792Z"
+}

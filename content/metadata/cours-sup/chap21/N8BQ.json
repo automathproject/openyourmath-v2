@@ -1,0 +1,27 @@
+{
+  "uuid": "N8BQ",
+  "source_path": "cours-sup/chap21/N8BQ.tex",
+  "summary": "Déterminer la valeur d'un paramètre d'un polynôme cubique afin que le carré d'une de ses racines soit égal à la somme des carrés des deux autres. L'exercice s'appuie sur l'analyse des relations entre les coefficients du polynôme et ses racines dans le corps des nombres complexes.",
+  "concepts": [
+    "relations coefficients-racines",
+    "polynôme de degré 3",
+    "racines complexes",
+    "symétrisation",
+    "paramètre d'un polynôme"
+  ],
+  "methods": [
+    "utilisation des relations de Viète",
+    "expression de la somme des carrés des racines",
+    "résolution d'une équation polynomiale",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "polynôme à coefficients complexes",
+    "paramètre réel",
+    "racines d'un polynôme",
+    "somme de carrés"
+  ],
+  "content_hash": "3c9483cefb1638e6b489d229a40a0597b715dfaa7ff3866a6249290372bb1fd7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:04:51.354Z"
+}

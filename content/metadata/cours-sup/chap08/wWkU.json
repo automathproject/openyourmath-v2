@@ -1,0 +1,25 @@
+{
+  "uuid": "wWkU",
+  "source_path": "cours-sup/chap08/wWkU.tex",
+  "summary": "Démontrer par récurrence l'égalité entre la somme des cubes des entiers naturels de 1 à n et le carré de la somme des entiers naturels de 1 à n. L'exercice porte sur la validation d'une formule de somme finie pour une suite de puissances.",
+  "concepts": [
+    "raisonnement par récurrence",
+    "somme finie",
+    "propriété de la suite",
+    "algèbre élémentaire"
+  ],
+  "methods": [
+    "vérification de l'initialisation",
+    "pas de récurrence",
+    "factorisation d'expression polynomiale",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "somme des cubes",
+    "suite numérique",
+    "entier naturel"
+  ],
+  "content_hash": "cbf431e3b7bd04e570304534a85d3ba78b55f529b3b23b480af145b86c3b4e5a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:25:22.761Z"
+}

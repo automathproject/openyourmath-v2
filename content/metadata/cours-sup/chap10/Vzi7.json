@@ -1,0 +1,27 @@
+{
+  "uuid": "Vzi7",
+  "source_path": "cours-sup/chap10/Vzi7.tex",
+  "summary": "Démontrer que si deux suites de termes strictement positifs sont équivalentes et que la série associée à l'une d'elles diverge, alors leurs sommes partielles sont également équivalentes. L'exercice s'inscrit dans l'étude des suites numériques et des séries divergentes.",
+  "concepts": [
+    "équivalence de suites",
+    "série divergente",
+    "somme partielle",
+    "convergence en loi",
+    "limite d'une suite",
+    "majoration par encadrement"
+  ],
+  "methods": [
+    "preuve par encadrement",
+    "estimation asymptotique",
+    "changement de variable dans la somme",
+    "utilisation de la divergence pour annuler les termes constants"
+  ],
+  "objects": [
+    "suite de termes positifs",
+    "somme partielle",
+    "série numérique"
+  ],
+  "content_hash": "69aa6917eabda067d9061e1e11470b6c3c6d88c330f2bf3426da16aa15b1c97b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:13:24.734Z"
+}

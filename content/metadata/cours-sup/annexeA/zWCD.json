@@ -1,0 +1,24 @@
+{
+  "uuid": "zWCD",
+  "source_path": "cours-sup/annexeA/zWCD.tex",
+  "summary": "Démontrer que si les composées successives de trois applications sont bijectives, alors chacune des trois applications est bijective. L'exercice porte sur la propagation des propriétés d'injection et de surjection à travers la composition de fonctions.",
+  "concepts": [
+    "bijection",
+    "injection",
+    "surjection",
+    "composée d'applications",
+    "application réciproque"
+  ],
+  "methods": [
+    "décomposition de la composée",
+    "utilisation de la bijection réciproque",
+    "inférence des propriétés par composition"
+  ],
+  "objects": [
+    "application entre ensembles",
+    "composée de fonctions"
+  ],
+  "content_hash": "4bfb486c75f770f4503c197bc33b56c1b1ff6c5a33c257dfdf39be8cc1be412e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:15:15.740Z"
+}

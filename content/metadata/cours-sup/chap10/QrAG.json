@@ -1,0 +1,26 @@
+{
+  "uuid": "QrAG",
+  "source_path": "cours-sup/chap10/QrAG.tex",
+  "summary": "Étude de la convergence d'une suite définie par une somme de convolution entre une suite convergente et une suite géométrique de raison strictement comprise entre 0 et 1. L'exercice demande de déterminer la limite de cette suite en exploitant la structure de la somme et les propriétés de la suite géométrique.",
+  "concepts": [
+    "convergence de suite",
+    "suite géométrique",
+    "somme de convolution",
+    "majoration de somme",
+    "critère epsilon-N"
+  ],
+  "methods": [
+    "découpage de somme",
+    "majoration terme à terme",
+    "utilisation de la convergence de la suite géométrique",
+    "décomposition en partie constante et partie tendant vers zéro"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "suite géométrique"
+  ],
+  "content_hash": "c981958346bd3b43033146a3cce992b284f6ace85e4a4c4134794a9f29fc0aaf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:10:21.411Z"
+}

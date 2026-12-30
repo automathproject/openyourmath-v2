@@ -1,0 +1,27 @@
+{
+  "uuid": "SkaI",
+  "source_path": "cours-sup/chap02/SkaI.tex",
+  "summary": "L'exercice demande de déterminer l'équation cartésienne d'une famille de cercles passant par deux points fixes, puis de calculer les coordonnées de la projection orthogonale d'un point fixe sur la tangente à ces cercles en un point variable. Il s'agit enfin de reconnaître le lieu géométrique décrit par cette projection lorsque le paramètre de la famille varie.",
+  "concepts": [
+    "équation cartésienne d'un cercle",
+    "tangente à un cercle",
+    "projection orthogonale",
+    "lieu géométrique",
+    "géométrie affine euclidienne"
+  ],
+  "methods": [
+    "détermination des coefficients par conditions d'appartenance",
+    "calcul de l'équation de la tangente par orthogonalité",
+    "résolution d'un système d'équations linéaires",
+    "identification d'une droite par élimination du paramètre"
+  ],
+  "objects": [
+    "famille de cercles paramétrée",
+    "tangente à un cercle",
+    "projection orthogonale d'un point sur une droite",
+    "droite"
+  ],
+  "content_hash": "b5c5c21a002ed646eea07d318cacad115302cade2d77cc165568bd0741faffe3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:57:12.785Z"
+}

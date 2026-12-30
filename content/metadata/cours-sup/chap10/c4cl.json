@@ -1,0 +1,28 @@
+{
+  "uuid": "c4cl",
+  "source_path": "cours-sup/chap10/c4cl.tex",
+  "summary": "Déterminer un équivalent simple de la suite de terme général défini par la puissance n-ième de la tangente d'un angle dépendant de n. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de l'étude de leur comportement asymptotique.",
+  "concepts": [
+    "équivalent de suite",
+    "limite de suite",
+    "formules d'addition trigonométriques",
+    "équivalents usuels",
+    "continuité de la fonction exponentielle",
+    "composition de limites"
+  ],
+  "methods": [
+    "mise sous forme exponentielle",
+    "développement asymptotique",
+    "utilisation des équivalents usuels",
+    "calcul de limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction tangente",
+    "fonction logarithme",
+    "fonction exponentielle"
+  ],
+  "content_hash": "7cbe295e845ff159e4f6572be3cf14b984201c811e039ff035c362a4bc7f78fc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:18:55.848Z"
+}

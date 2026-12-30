@@ -1,27 +1,28 @@
 {
   "uuid": "FIgO",
   "source_path": "amscc/FIgO.tex",
-  "summary": "L'exercice étudie la distribution du nombre de clients à un comptoir spécifique dans un fast food avec N comptoirs, où les clients choisissent un comptoir au hasard. On demande la loi du nombre de clients à un comptoir donné et le coefficient de corrélation entre deux comptoirs distincts.",
+  "summary": "Déterminer la loi marginale du nombre de clients se présentant à un comptoir spécifique dans un modèle de répartition aléatoire de clients suivant une loi de Poisson. Calculer ensuite le coefficient de corrélation linéaire entre les nombres de clients de deux comptoirs distincts.",
   "concepts": [
     "loi de Poisson",
     "loi binomiale",
     "loi conditionnelle",
-    "loi conjointe",
-    "indépendance statistique",
-    "coefficient de corrélation linéaire"
+    "formule des probabilités totales",
+    "covariance",
+    "coefficient de corrélation linéaire",
+    "indépendance"
   ],
   "methods": [
-    "conditionnement",
-    "calcul de loi conjointe",
-    "calcul d'espérance conditionnelle",
-    "calcul de covariance"
+    "décomposition par la formule des probabilités totales",
+    "identification de la loi conditionnelle",
+    "calcul de la variance d'une somme de variables aléatoires",
+    "utilisation de la propriété de la variance pour déduire la covariance"
   ],
   "objects": [
-    "variable aléatoire de Poisson",
-    "variable aléatoire binomiale",
-    "coefficient de corrélation"
+    "variable aléatoire discrète",
+    "couple de variables aléatoires",
+    "somme de variables aléatoires"
   ],
-  "content_hash": "af8e013afc561f7f00a66dbbc0ee74f7b02564bcb461c641e42f5aaa80ea8f41",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:21:53.708Z"
+  "content_hash": "3070b77f5b92aa97c8dd45def717e8b4d4157c233cca5bd79b6c00a466662354",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:24:03.018Z"
 }

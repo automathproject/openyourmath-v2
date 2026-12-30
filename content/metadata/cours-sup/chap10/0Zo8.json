@@ -1,0 +1,28 @@
+{
+  "uuid": "0Zo8",
+  "source_path": "cours-sup/chap10/0Zo8.tex",
+  "summary": "L'exercice porte sur l'étude de la divergence de la série harmonique et la détermination de son développement asymptotique au premier ordre. Il s'agit de démontrer l'existence de la constante d'Euler en utilisant la méthode des suites adjacentes pour encadrer la différence entre la somme harmonique et le logarithme naturel.",
+  "concepts": [
+    "série harmonique",
+    "suites adjacentes",
+    "convergence de suites",
+    "développement asymptotique",
+    "inégalité logarithmique",
+    "constante d'Euler"
+  ],
+  "methods": [
+    "encadrement par des termes minimaux",
+    "étude de la monotonie par différence",
+    "étude de la fonction logarithme",
+    "théorème des gendarmes"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme partielle",
+    "fonction logarithme",
+    "constante réelle"
+  ],
+  "content_hash": "c90c0afa4e947c884e5c1f2f9d4ccd8a8d2ce3b2c3d1ece64caedb9ad4f1b8af",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:51:03.465Z"
+}

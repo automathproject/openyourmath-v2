@@ -1,0 +1,26 @@
+{
+  "uuid": "mdMT",
+  "source_path": "cours-sup/chap02/mdMT.tex",
+  "summary": "Démontrer que l'isobarycentre d'un triangle appartient à chacune de ses médianes en établissant la relation vectorielle reliant le sommet au centre de gravité et au milieu du côté opposé. En déduire la concourance des trois médianes du triangle.",
+  "concepts": [
+    "isobarycentre",
+    "relation de Chasles",
+    "colinéarité de vecteurs",
+    "géométrie affine",
+    "concourance de droites"
+  ],
+  "methods": [
+    "décomposition vectorielle",
+    "calcul vectoriel",
+    "symétrie des arguments"
+  ],
+  "objects": [
+    "vecteurs",
+    "médiane",
+    "triangle",
+    "milieu d'un segment"
+  ],
+  "content_hash": "4ca3a6a833c6669e2b59a6f73f96b4a8ca6bff1a8066b55a89fbcbd2d8bda515",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:53:32.509Z"
+}

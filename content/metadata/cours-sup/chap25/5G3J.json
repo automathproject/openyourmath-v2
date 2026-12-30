@@ -1,0 +1,28 @@
+{
+  "uuid": "5G3J",
+  "source_path": "cours-sup/chap25/5G3J.tex",
+  "summary": "L'exercice porte sur la représentation matricielle d'un endomorphisme de l'espace vectoriel R² et le passage d'une base canonique à une base non canonique. Il s'agit de déterminer la matrice de l'endomorphisme dans les deux bases, de calculer les matrices de passage associées et d'exprimer l'image des vecteurs de la nouvelle base.",
+  "concepts": [
+    "endomorphisme",
+    "matrice de passage",
+    "changement de base",
+    "représentation matricielle d'un endomorphisme",
+    "linéarité",
+    "inversibilité d'une matrice"
+  ],
+  "methods": [
+    "construction de la matrice d'un endomorphisme",
+    "calcul de l'inverse d'une matrice",
+    "formule de conjugaison matricielle",
+    "vérification de l'indépendance linéaire par déterminant"
+  ],
+  "objects": [
+    "endomorphisme de R²",
+    "matrice carrée 2x2",
+    "base vectorielle",
+    "vecteur colonne"
+  ],
+  "content_hash": "b83544f3006627b7aa8cb5cf02a6e4de42c40071ccbf86eba8bb33d48d43534d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:26:46.497Z"
+}

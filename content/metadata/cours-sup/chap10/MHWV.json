@@ -1,0 +1,30 @@
+{
+  "uuid": "MHWV",
+  "source_path": "cours-sup/chap10/MHWV.tex",
+  "summary": "Étude de la convergence d'une suite définie par une relation de récurrence du premier ordre où le terme suivant est une fraction rationnelle du terme précédent. L'exercice demande de déterminer la limite de la suite en fonction de la valeur initiale, en s'appuyant sur l'analyse des points fixes et des intervalles stables.",
+  "concepts": [
+    "suite récurrente",
+    "point fixe",
+    "monotonie d'une suite",
+    "bornitude d'une suite",
+    "théorème de la limite monotone",
+    "stabilité d'un intervalle",
+    "fraction rationnelle"
+  ],
+  "methods": [
+    "calcul de la dérivée pour étudier la monotonie de la fonction",
+    "résolution de l'équation des points fixes",
+    "analyse du signe de la différence entre l'image et l'antécédent",
+    "identification des intervalles stables",
+    "application du théorème de la limite monotone"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction rationnelle",
+    "intervalle stable",
+    "point fixe"
+  ],
+  "content_hash": "b673102d96169b8b0a2ca6be06303d20345da0d446f7480a6757cd9f1f820d8b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:06:32.376Z"
+}

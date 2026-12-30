@@ -1,29 +1,28 @@
 {
   "uuid": "td26",
   "source_path": "amscc/td26.tex",
-  "summary": "L'exercice étudie une variable aléatoire exponentielle translatée de paramètre inconnu θ. Il demande de transformer cette variable, d'en déterminer la fonction de répartition du minimum d'un échantillon, d'étudier sa convergence en moyenne quadratique, et de construire un intervalle de confiance pour θ.",
+  "summary": "L'exercice porte sur l'analyse statistique d'un échantillon i.i.d. suivant une loi exponentielle translatée, en utilisant le minimum de l'échantillon comme estimateur. Il demande de déterminer la loi de cet estimateur, d'étudier sa convergence en moyenne quadratique et de construire un intervalle de confiance pour le paramètre de translation.",
   "concepts": [
     "loi exponentielle",
-    "variable aléatoire",
-    "échantillon i.i.d.",
-    "fonction de répartition",
+    "statistique d'ordre",
     "convergence en moyenne quadratique",
     "intervalle de confiance",
-    "paramètre inconnu"
+    "pivot statistique",
+    "fonction de répartition"
   ],
   "methods": [
-    "transformation de variable",
-    "calcul de fonction de répartition",
-    "étude de convergence",
-    "construction d'intervalle de confiance"
+    "changement de variable",
+    "calcul de la fonction de répartition par indépendance",
+    "calcul de moments",
+    "inversion de la loi d'une statistique"
   ],
   "objects": [
-    "variable aléatoire exponentielle",
-    "minimum d'échantillon",
-    "paramètre θ",
-    "intervalle de confiance"
+    "échantillon i.i.d.",
+    "minimum de l'échantillon",
+    "densité de probabilité",
+    "paramètre inconnu"
   ],
-  "content_hash": "e5c7c8d9126df19874e6fb716ba166b06d71092427eed82670236275f880b157",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:35:54.356Z"
+  "content_hash": "353df86b891c14c4f2c0b63a885af3974ec20a48c3d218e30c4e6e9617e375f7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:50:02.141Z"
 }

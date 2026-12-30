@@ -1,0 +1,25 @@
+{
+  "uuid": "BufA",
+  "source_path": "cours-sup/chap10/BufA.tex",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité de la solution positive de l'équation $xe^x = n$ pour tout entier naturel $n$, puis de déterminer la limite de la suite des solutions ainsi définie. Le contexte est l'analyse des suites implicites définies par une équation transcendante.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "monotonie stricte",
+    "bijection",
+    "limite d'une suite",
+    "continuité"
+  ],
+  "methods": [
+    "étude de la dérivée",
+    "analyse du comportement asymptotique",
+    "composition d'une suite par une fonction"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction exponentielle",
+    "équation transcendante"
+  ],
+  "content_hash": "779a4478e247d8d34dc62479a8a4d467981e49ab1f2d79f7041fb2a4b83f04ad",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:56:39.464Z"
+}

@@ -1,24 +1,28 @@
 {
   "uuid": "9HPW",
   "source_path": "exo7/2-L1/9HPW.tex",
-  "summary": "On considère deux suites réelles dont les séries des carrés convergent. On demande de prouver la convergence de la série produit et d'une inégalité pour la série des carrés de la somme.",
+  "summary": "Démontrer la convergence de la série des produits terme à terme de deux suites dont les carrés sont sommables, puis établir l'inégalité triangulaire pour la norme l2 associée aux séries. L'exercice se situe dans le cadre de l'analyse des séries numériques et des espaces de Hilbert discrets.",
   "concepts": [
-    "série numérique",
-    "convergence de série",
+    "convergence absolue",
     "inégalité de Cauchy-Schwarz",
-    "séries à termes positifs"
+    "inégalité triangulaire",
+    "norme l2",
+    "série numérique",
+    "majoration de série"
   ],
   "methods": [
-    "comparaison de séries",
-    "inégalité de Cauchy-Schwarz",
-    "manipulation algébrique"
+    "majoration terme à terme",
+    "développement du carré d'une somme",
+    "passage à la limite",
+    "linéarité de la convergence des séries"
   ],
   "objects": [
     "suite réelle",
-    "série numérique",
-    "série des carrés"
+    "série de carrés",
+    "produit de suites",
+    "somme de suites"
   ],
-  "content_hash": "ec71b3ae614ffd9d9831295456586f669bca6a38fb863689922a41f6a6187dba",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T15:03:07.597Z"
+  "content_hash": "64e68715319ba3306d600dec7ab3d5e7837df74b0e4893d1830bff7cc8a0a2a3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:42:09.133Z"
 }

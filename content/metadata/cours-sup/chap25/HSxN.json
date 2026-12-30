@@ -1,0 +1,27 @@
+{
+  "uuid": "HSxN",
+  "source_path": "cours-sup/chap25/HSxN.tex",
+  "summary": "L'exercice demande d'identifier l'action d'un endomorphisme de l'espace des polynômes dont la matrice est constituée de coefficients binomiaux, puis d'en déduire l'inversibilité de la matrice et le calcul de ses puissances. Le contexte est l'algèbre linéaire appliquée à l'espace vectoriel des polynômes de degré inférieur ou égal à n.",
+  "concepts": [
+    "matrice d'une application linéaire",
+    "endomorphisme",
+    "coefficients binomiaux",
+    "formule du binôme de Newton",
+    "automorphisme",
+    "puissance d'une matrice"
+  ],
+  "methods": [
+    "identification de l'application linéaire par changement de variable",
+    "calcul de la matrice inverse par dualité de l'application",
+    "généralisation par itération de l'endomorphisme"
+  ],
+  "objects": [
+    "matrice carrée",
+    "polynôme",
+    "endomorphisme de l'espace des polynômes",
+    "puissance entière d'une matrice"
+  ],
+  "content_hash": "58c42b3d6cae18724e7a143c6a20d8f0376927af5b9f19f6c9822f277452adb3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:30:21.496Z"
+}

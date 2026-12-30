@@ -1,0 +1,29 @@
+{
+  "uuid": "IIFL",
+  "source_path": "cours-sup/chap03/IIFL.tex",
+  "summary": "Déterminer l'équation cartésienne et une paramétrisation pour des plans de l'espace définis par diverses conditions géométriques (points, vecteurs normaux, droites, ou autres plans). L'exercice couvre les cas de plans passant par un point avec un vecteur normal donné, engendrés par deux vecteurs, parallèles ou perpendiculaires à d'autres objets géométriques.",
+  "concepts": [
+    "équation cartésienne d'un plan",
+    "équation paramétrique d'un plan",
+    "vecteur normal",
+    "produit vectoriel",
+    "plan vectoriel",
+    "orthogonalité",
+    "parallélisme"
+  ],
+  "methods": [
+    "calcul du produit vectoriel",
+    "détermination d'une base du plan vectoriel",
+    "résolution d'un système d'équations linéaires",
+    "identification d'un vecteur directeur"
+  ],
+  "objects": [
+    "plan",
+    "vecteur",
+    "point",
+    "droite"
+  ],
+  "content_hash": "e6b325bb010c034f2284be1827f60e4e8b4d138ff924b3d434629546106fa0c1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:04:21.913Z"
+}

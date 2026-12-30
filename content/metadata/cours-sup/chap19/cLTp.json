@@ -1,0 +1,27 @@
+{
+  "uuid": "cLTp",
+  "source_path": "cours-sup/chap19/cLTp.tex",
+  "summary": "L'exercice porte sur les propriétés des éléments nilpotents dans un anneau, notamment l'inversibilité de 1-a et la stabilité de la nilpotence sous addition et multiplication pour des éléments commutatifs. Il inclut également le calcul explicite des puissances de l'endomorphisme de commutateur associé à un élément nilpotent.",
+  "concepts": [
+    "élément nilpotent",
+    "inversibilité dans un anneau",
+    "commutativité",
+    "endomorphisme de groupe",
+    "formule du binôme"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "application de la formule du binôme",
+    "calcul de somme géométrique",
+    "analyse de la nullité des termes d'une somme"
+  ],
+  "objects": [
+    "anneau",
+    "élément nilpotent",
+    "endomorphisme de commutateur",
+    "somme de puissances"
+  ],
+  "content_hash": "da301062ef4a3a1375e65638328a12f06d0fc70c8fd0141fbfca7009dfd4eab4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:41:45.295Z"
+}

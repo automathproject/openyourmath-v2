@@ -1,0 +1,25 @@
+{
+  "uuid": "UDXJ",
+  "source_path": "cours-sup/chap21/UDXJ.tex",
+  "summary": "Démontrer des implications de divisibilité pour des polynômes à coefficients réels, en reliant la divisibilité par $X-1$ de compositions polynomiales (comme $P(X^k)$) à celle du polynôme initial. La seconde partie implique l'utilisation des racines cubiques de l'unité pour déduire la divisibilité de deux polynômes distincts à partir d'une combinaison linéaire de leurs compositions au cube.",
+  "concepts": [
+    "divisibilité de polynômes",
+    "racines cubiques de l'unité",
+    "théorème des restes",
+    "polynôme à coefficients réels",
+    "composition de polynômes"
+  ],
+  "methods": [
+    "évaluation en un point",
+    "factorisation en racines complexes",
+    "résolution de système linéaire"
+  ],
+  "objects": [
+    "polynôme",
+    "composition polynomiale",
+    "racine complexe"
+  ],
+  "content_hash": "dba41b024916833ac8ef981830b3ee25e1f97066b0369db3ebe19488cf01c446",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:08:12.379Z"
+}

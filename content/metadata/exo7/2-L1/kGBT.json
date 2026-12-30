@@ -1,25 +1,28 @@
 {
   "uuid": "kGBT",
   "source_path": "exo7/2-L1/kGBT.tex",
-  "summary": "L'exercice étudie deux suites définies par des relations de récurrence imbriquées, l'une avec des racines carrées de termes croissants jusqu'à n, l'autre similaire mais avec 2n au lieu de n. On demande de prouver leur convergence et d'établir une inégalité entre la limite et le terme général.",
+  "summary": "L'exercice demande de démontrer la convergence de deux suites définies par des radicaux emboîtés et d'établir une majoration précise de l'erreur d'approximation entre la limite et le terme général de la première suite. Le contexte est purement analytique, sans application concrète.",
   "concepts": [
-    "suite définie par récurrence",
-    "convergence de suite",
-    "limite de suite",
-    "inégalité de suite",
-    "racine carrée imbriquée"
+    "convergence des suites",
+    "monotonie",
+    "bornitude",
+    "radicaux emboîtés",
+    "majoration d'erreur",
+    "inégalité triangulaire"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "majoration de terme",
-    "utilisation de l'indication algébrique"
+    "comparaison de suites",
+    "récurrence sur les radicaux",
+    "factorisation de la différence de racines carrées",
+    "produit de majorations"
   ],
   "objects": [
-    "suite u_n",
-    "suite v_n",
-    "limite λ"
+    "suite définie par récurrence",
+    "radicaux emboîtés",
+    "factielle",
+    "limite"
   ],
-  "content_hash": "b21902c834517376dcdca33ff8e529eb45ada777027fd152461aff692a3b2bd3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:31:14.822Z"
+  "content_hash": "7d02cb7a2c695320ddd6ac62c34d70975cfa2b15226dd1c06b1b8e05f707e9f4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:25:49.376Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "CKj7",
+  "source_path": "cours-sup/chap22/CKj7.tex",
+  "summary": "Déterminer les coefficients de la partie principale d'une fraction rationnelle au voisinage d'un pôle double, sans effectuer de division polynomiale. L'exercice demande d'exprimer ces coefficients en fonction des dérivées de la numératrice et du dénominateur évaluées au pôle.",
+  "concepts": [
+    "décomposition en éléments simples",
+    "pôle double",
+    "développement de Taylor",
+    "fraction rationnelle",
+    "divisibilité des polynômes"
+  ],
+  "methods": [
+    "développement de Taylor au second ordre",
+    "identification des coefficients",
+    "multiplication par le dénominateur local",
+    "calcul de dérivées successives"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "coefficient de la partie principale",
+    "dérivées d'ordre supérieur"
+  ],
+  "content_hash": "42f724f71aa20f7e757b80123b97a9762131a92b33d1fc4795fb63d2bd0f1ccd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:00:25.200Z"
+}

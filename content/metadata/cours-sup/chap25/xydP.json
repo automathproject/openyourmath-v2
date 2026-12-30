@@ -1,0 +1,25 @@
+{
+  "uuid": "xydP",
+  "source_path": "cours-sup/chap25/xydP.tex",
+  "summary": "Calculer la puissance n-ième de quatre matrices carrées d'ordre 2 spécifiques, incluant des matrices triangulaires et symétriques. L'exercice vise à déterminer une formule explicite pour A^n en fonction de n pour chaque cas.",
+  "concepts": [
+    "puissance d'une matrice",
+    "matrice triangulaire",
+    "matrice symétrique",
+    "matrice carrée d'ordre 2",
+    "matrice identité"
+  ],
+  "methods": [
+    "récurrence",
+    "calcul direct de la puissance",
+    "factorisation par un scalaire"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "matrice triangulaire supérieure",
+    "matrice symétrique"
+  ],
+  "content_hash": "7a40bda46284721aedd23b23193d9fcdc27a639091fff63592b2aa40e0e346fa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:43:18.002Z"
+}

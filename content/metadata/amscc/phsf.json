@@ -1,28 +1,27 @@
 {
   "uuid": "phsf",
   "source_path": "amscc/phsf.tex",
-  "summary": "L'exercice demande de modéliser une expérience aléatoire avec un dé à 6 faces en définissant l'univers des résultats possibles, puis d'analyser les probabilités des événements associés. On étudie notamment la probabilité de résultats impairs, de résultats supérieurs ou égaux à 3, et la compatibilité d'événements.",
+  "summary": "Modélisation d'une expérience aléatoire discrète par la définition d'un espace probabilisé et le calcul des probabilités d'événements définis par des propriétés numériques. L'exercice implique la vérification de la cohérence de la mesure de probabilité, l'application des formules d'inclusion-exclusion et la manipulation des compléments et d'événements incompatibles.",
   "concepts": [
-    "probabilité discrète",
-    "événement",
-    "univers d'une expérience aléatoire",
+    "espace probabilisé",
+    "mesure de probabilité",
+    "complément d'un événement",
     "événements incompatibles",
-    "probabilité conditionnelle",
-    "loi de probabilité"
+    "formule d'inclusion-exclusion",
+    "probabilité discrète"
   ],
   "methods": [
-    "calcul de probabilité élémentaire",
-    "utilisation des propriétés des événements",
-    "calcul de probabilité d'union",
-    "calcul de probabilité d'intersection"
+    "détermination de la probabilité par somme des issues",
+    "calcul par complémentarité",
+    "application de la formule des probabilités totales",
+    "vérification de la normalisation de la mesure"
   ],
   "objects": [
-    "dé à 6 faces",
-    "événements A et B",
-    "événements C et D incompatibles",
-    "probabilités des résultats"
+    "espace échantillonnai fini",
+    "événements définis par des conditions numériques",
+    "mesure de probabilité sur un ensemble fini"
   ],
-  "content_hash": "c98f12c26a7caa154dda04effba6137d0cbd20bb922b6b9e8262dcc8a9a3029a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T09:39:36.657Z"
+  "content_hash": "837ecf4b1328d1005bb58cd12dce839a78721101f0a2dd2758e77a3354bd712b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:26:31.404Z"
 }

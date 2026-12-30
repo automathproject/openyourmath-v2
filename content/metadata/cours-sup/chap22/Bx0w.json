@@ -1,0 +1,26 @@
+{
+  "uuid": "Bx0w",
+  "source_path": "cours-sup/chap22/Bx0w.tex",
+  "summary": "Décomposer en éléments simples sur le corps des réels une fraction rationnelle possédant un pôle multiple d'ordre 4 et un pôle simple complexe conjugué. L'exercice consiste à déterminer les coefficients de la décomposition en utilisant le développement limité pour isoler les termes associés au pôle multiple et des conditions aux limites pour les autres coefficients.",
+  "concepts": [
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "pôle multiple",
+    "développement limité",
+    "polynôme irréductible"
+  ],
+  "methods": [
+    "développement limité au voisinage d'un pôle",
+    "changement de variable",
+    "identification des coefficients",
+    "limite à l'infini"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "pôle d'ordre 4",
+    "polynôme de degré 2"
+  ],
+  "content_hash": "bb69139c896e69749f0462d00015ba1eeaf4ec8ada38e18f1eeaaf0cc2942cd2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:00:12.529Z"
+}

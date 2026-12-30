@@ -1,0 +1,25 @@
+{
+  "uuid": "Qp8F",
+  "source_path": "cours-sup/chap25/Qp8F.tex",
+  "summary": "Calcul des puissances successives d'une matrice carrée de dimension 3 et détermination de l'expression générale de la puissance n-ième. L'exercice met en évidence le caractère périodique des puissances de cette matrice de permutation.",
+  "concepts": [
+    "matrice de permutation",
+    "puissance d'une matrice",
+    "matrice identité",
+    "division euclidienne",
+    "périodicité"
+  ],
+  "methods": [
+    "multiplication de matrices",
+    "analyse de la périodicité",
+    "cas d'après le reste de la division euclidienne"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "matrice identité",
+    "entier naturel"
+  ],
+  "content_hash": "675f11bcc41c1c3aad83b9236d3185cc5a071587c938c85b52f0d7abccf73848",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:32:32.032Z"
+}

@@ -1,33 +1,32 @@
 {
   "uuid": "X7o5",
   "source_path": "amscc/X7o5.tex",
-  "summary": "Calculer l'espérance d'une variable aléatoire de Pareto, puis estimer son paramètre par la méthode du maximum de vraisemblance. Étudier les propriétés asymptotiques de l'estimateur.",
+  "summary": "Cet exercice porte sur l'estimation du paramètre de forme d'une loi de Pareto à partir d'un échantillon indépendant. Il demande de déterminer l'estimateur du maximum de vraisemblance, d'analyser ses propriétés asymptotiques (convergence presque sûre et en loi) et de construire un intervalle de confiance asymptotique.",
   "concepts": [
     "loi de Pareto",
-    "espérance d'une variable aléatoire",
-    "maximum de vraisemblance",
+    "méthode du maximum de vraisemblance",
     "loi exponentielle",
     "loi forte des grands nombres",
+    "théorème central limite",
+    "convergence presque sûre",
     "convergence en loi",
-    "loi normale centrée réduite",
-    "intervalle de confiance"
+    "intervalle de confiance asymptotique"
   ],
   "methods": [
-    "calcul d'espérance par intégration",
-    "détermination de l'estimateur du maximum de vraisemblance",
+    "calcul de la fonction de vraisemblance",
     "transformation de variable aléatoire",
-    "linéarité de l'espérance",
-    "calcul de variance",
-    "théorème central limite"
+    "linéarité de l'espérance et de la variance",
+    "standardisation de la moyenne empirique",
+    "approximation gaussienne"
   ],
   "objects": [
-    "variable aléatoire de Pareto",
-    "estimateur de maximum de vraisemblance",
-    "variable aléatoire exponentielle",
-    "suite de variables aléatoires",
-    "intervalle de confiance"
+    "variable aléatoire à densité",
+    "suite de variables aléatoires indépendantes",
+    "estimateur",
+    "moyenne empirique",
+    "loi normale centrée réduite"
   ],
-  "content_hash": "92b064f1ca6c7508a67ad8d35a730f3727fc64e95bd1de2713a482126345dc96",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T08:52:50.517Z"
+  "content_hash": "49642a788d42e082649e8487e40da9db621884db277bcde3fd24f415decce190",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:22:11.147Z"
 }

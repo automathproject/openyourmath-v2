@@ -1,0 +1,28 @@
+{
+  "uuid": "L7Nz",
+  "source_path": "cours-sup/chap03/L7Nz.tex",
+  "summary": "Déterminer l'existence et l'unicité d'une sphère passant par deux cercles définis comme intersection de plans et de sphères, en calculant son centre et son rayon. L'exercice s'appuie sur la géométrie euclidienne de l'espace pour relier les propriétés des cercles aux coordonnées du centre de la sphère.",
+  "concepts": [
+    "géométrie affine euclidienne",
+    "sphère",
+    "cercle de l'espace",
+    "intersection d'une sphère et d'un plan",
+    "unicité d'une sphère",
+    "distance point-plan"
+  ],
+  "methods": [
+    "complétion du carré",
+    "détermination du centre par intersection de droites perpendiculaires",
+    "calcul de la norme d'un vecteur",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "cercle défini par équations cartésiennes",
+    "plan affine",
+    "centre de sphère",
+    "rayon de sphère"
+  ],
+  "content_hash": "d983b410cf96e1b210f7c02b81573df8645c85ceb967d4e8190875cf0e806425",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:56:48.985Z"
+}

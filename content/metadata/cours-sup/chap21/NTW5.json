@@ -1,0 +1,25 @@
+{
+  "uuid": "NTW5",
+  "source_path": "cours-sup/chap21/NTW5.tex",
+  "summary": "Démontrer que l'image par un morphisme d'anneaux du plus grand commun diviseur de deux entiers est un plus grand commun diviseur de leurs images dans l'anneau des polynômes. L'exercice s'inscrit dans l'étude des propriétés arithmétiques préservées par les homomorphismes d'anneaux.",
+  "concepts": [
+    "morphisme d'anneaux",
+    "plus grand commun diviseur",
+    "théorème de Bézout",
+    "copremiers",
+    "anneau des polynômes"
+  ],
+  "methods": [
+    "factorisation par le PGCD",
+    "application du morphisme à une identité de Bézout",
+    "décomposition en facteurs premiers entre eux"
+  ],
+  "objects": [
+    "entiers relatifs",
+    "polynômes",
+    "morphisme d'anneaux"
+  ],
+  "content_hash": "64bb12f56da729fbc8645c5dd0bd3b633b3d3e465e2d48baad385327c7ed372e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:05:03.300Z"
+}

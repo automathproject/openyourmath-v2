@@ -1,0 +1,28 @@
+{
+  "uuid": "z2kM",
+  "source_path": "cours-sup/chap25/z2kM.tex",
+  "summary": "L'exercice demande de déterminer les matrices dans la base canonique de la projection sur un sous-espace vectoriel parallèlement à un supplémentaire, ainsi que celles de la symétrie associée et de la projection sur le supplémentaire. Le contexte est l'espace vectoriel R^3 avec des sous-espaces définis par des vecteurs non orthogonaux.",
+  "concepts": [
+    "projection vectorielle",
+    "symétrie vectorielle",
+    "somme directe",
+    "changement de base",
+    "matrice de passage",
+    "base vectorielle"
+  ],
+  "methods": [
+    "vérification de l'indépendance linéaire par le déterminant",
+    "formule de changement de base pour les endomorphismes",
+    "calcul matriciel",
+    "relation algébrique entre projection et symétrie"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "sous-espace vectoriel",
+    "endomorphisme",
+    "famille de vecteurs"
+  ],
+  "content_hash": "57c08d6c458fc0b040f4ff2af998ce2adb2ee9de6b2f428a3742db4bc806f149",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:43:48.433Z"
+}

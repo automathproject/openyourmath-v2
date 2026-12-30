@@ -1,26 +1,28 @@
 {
   "uuid": "gw72",
   "source_path": "exo7/2-L1/gw72.tex",
-  "summary": "L'exercice demande d'étudier si le produit et la somme de deux parties denses de ℝ sont denses, ainsi que la réciproque de cette propriété.",
+  "summary": "L'exercice demande de déterminer si la somme ou le produit de deux parties denses de l'ensemble des réels est nécessairement dense, puis d'étudier la validité de la réciproque. Il s'agit de vérifier la densité de l'ensemble des sommes ou des produits à partir de la densité des ensembles initiaux et de fournir des contre-exemples si la réciproque est fausse.",
   "concepts": [
-    "densité d'un ensemble",
-    "partie dense de ℝ",
-    "produit d'ensembles",
-    "somme d'ensembles",
-    "propriétés topologiques de ℝ"
+    "densité d'un sous-ensemble",
+    "propriétés algébriques des ensembles réels",
+    "réciproque d'une proposition",
+    "contre-exemple"
   ],
   "methods": [
-    "étude de la densité",
-    "analyse des propriétés topologiques"
+    "démonstration par l'absurde",
+    "construction d'un contre-exemple",
+    "argumentation par inclusion d'intervalles",
+    "décomposition d'un réel"
   ],
   "objects": [
-    "parties denses de ℝ",
-    "produit AB",
-    "somme A+B"
+    "partie dense de R",
+    "somme de deux ensembles",
+    "produit de deux ensembles",
+    "intervalle ouvert"
   ],
-  "content_hash": "3bf92c0ef504676d7a7f0fab6d0189e4873b7ac913d08f0be8408f1855040928",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T10:00:13.669Z",
+  "content_hash": "2e8a431385790b73d316f4804370a846b9fe9ed5ddbdc1cdf9b1275486d71a87",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:37:23.001Z",
   "previous_content_hash": "f0cbaa0c5d43bfe411236947a1736762e98221d2f45a086524be89c43fc60edc",
   "revalidated_at": "2026-09-01T13:56:31.241Z"
 }

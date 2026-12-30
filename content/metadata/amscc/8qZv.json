@@ -1,30 +1,28 @@
 {
   "uuid": "8qZv",
   "source_path": "amscc/8qZv.tex",
-  "summary": "L'exercice demande d'estimer la moyenne et l'écart-type d'un temps de trajet supposé normalement distribué, puis de tester une hypothèse sur cette moyenne à l'aide d'un test statistique.",
+  "summary": "L'exercice porte sur l'estimation ponctuelle de la moyenne et de l'écart-type d'une variable aléatoire gaussienne à partir d'un petit échantillon, suivie d'un test d'hypothèse unilatéral sur la moyenne lorsque la variance est inconnue. Le contexte est une estimation du temps de trajet moyen pour un coursier.",
   "concepts": [
-    "loi normale",
     "estimation ponctuelle",
-    "écart-type",
-    "hypothèse nulle",
-    "hypothèse alternative",
-    "test d'hypothèse",
-    "région critique",
-    "risque de première espèce"
+    "estimateur sans biais",
+    "loi de Student",
+    "test d'hypothèse unilatéral",
+    "risque de première espèce",
+    "région critique"
   ],
   "methods": [
     "calcul de la moyenne empirique",
-    "calcul de l'écart-type empirique",
-    "test de Student",
-    "détermination de la région critique"
+    "calcul de la variance empirique corrigée",
+    "construction de la variable de décision",
+    "détermination du quantile de la loi de Student"
   ],
   "objects": [
-    "échantillon de temps de trajet",
-    "moyenne $\\mu$",
-    "écart-type $s$",
-    "variable de décision"
+    "échantillon gaussien",
+    "moyenne empirique",
+    "écart-type empirique",
+    "statistique de test"
   ],
-  "content_hash": "7775c44c130753ec9586fd765dc32c9f302c18813a5dd06f6a43b0fdc73fd366",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T12:34:51.362Z"
+  "content_hash": "22222b92c22f8ee5fcadaad31deb7141f3ba752ea2393b622f110b8b9573239b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:47:21.647Z"
 }

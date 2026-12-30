@@ -1,0 +1,29 @@
+{
+  "uuid": "8H2l",
+  "source_path": "cours-sup/chap01/8H2l.tex",
+  "summary": "Identifier la nature géométrique (translation, rotation, homothétie, similitude ou symétrie) de huit transformations du plan complexe définies par des fonctions affines ou anti-affines. L'exercice demande de déterminer les paramètres associés tels que le vecteur de translation, l'angle de rotation, le rapport d'homothétie et le centre de la transformation.",
+  "concepts": [
+    "transformations du plan complexe",
+    "translation",
+    "rotation",
+    "homothétie",
+    "similitude directe",
+    "symétrie axiale",
+    "point fixe"
+  ],
+  "methods": [
+    "identification de la forme affine",
+    "résolution de l'équation du point fixe",
+    "écriture exponentielle des nombres complexes",
+    "décomposition en homothétie et rotation"
+  ],
+  "objects": [
+    "fonction affine complexe",
+    "nombre complexe",
+    "vecteur d'affixe",
+    "centre de transformation"
+  ],
+  "content_hash": "83b91bb9ba83db66c7a00bae8f5f821c2cbef3e0d9649d3db5a6da626193df8c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:47:02.636Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "fZYP",
+  "source_path": "cours-sup/chap19/fZYP.tex",
+  "summary": "Démontrer l'équivalence entre le fait qu'une application entre deux groupes soit un morphisme et le fait que son graphe constitue un sous-groupe du produit direct. L'exercice s'inscrit dans le cadre de l'algèbre abstraite de niveau L1, en reliant la structure des morphismes à celle des sous-groupes.",
+  "concepts": [
+    "morphisme de groupes",
+    "sous-groupe",
+    "groupe produit",
+    "graphe d'une application",
+    "critère de sous-groupe"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "vérification de la stabilité par la loi interne",
+    "utilisation de la propriété de l'inverse dans un morphisme",
+    "argument par définition du graphe"
+  ],
+  "objects": [
+    "graphe d'une application",
+    "groupe produit",
+    "élément du graphe"
+  ],
+  "content_hash": "13c98698250586692187df03174eb61bebb04488ff19f57a3e5a262be26d759f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:42:42.380Z"
+}

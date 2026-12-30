@@ -1,28 +1,29 @@
 {
   "uuid": "HMrd",
   "source_path": "exo7/2-L1/HMrd.tex",
-  "summary": "Étude de la convergence d'une suite complexe définie par une fonction itérative. La suite est définie par une relation de récurrence impliquant une fonction complexe.",
+  "summary": "Étude de la convergence d'une suite complexe définie par une récurrence impliquant la partie réelle du terme précédent. L'exercice demande de déterminer la limite de la suite en utilisant la représentation trigonométrique et une formule de produit trigonométrique.",
   "concepts": [
-    "suite complexe",
-    "convergence de suite",
-    "module d'un nombre complexe",
-    "argument d'un nombre complexe",
-    "fonction itérative"
+    "convergence de suite complexe",
+    "représentation trigonométrique des nombres complexes",
+    "produit trigonométrique",
+    "limite de suite",
+    "récurrence"
   ],
   "methods": [
-    "décomposition polaire",
-    "analyse de la limite",
-    "récurrence"
+    "écriture en forme trigonométrique",
+    "décomposition en module et argument",
+    "utilisation d'identité trigonométrique",
+    "calcul de produit infini"
   ],
   "objects": [
     "suite complexe",
-    "fonction complexe",
-    "module",
-    "argument"
+    "module et argument",
+    "produit de cosinus",
+    "limite réelle"
   ],
-  "content_hash": "175e61c194e66f54cd3c3b5e6e3e7296c3a716ad0f903275c280190027a5ffd2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:10:50.224Z",
+  "content_hash": "6b71c3e0a34fe35b8b968f34723bad545287d6ed457bb51d91952767ebcd7ee5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:01:33.198Z",
   "previous_content_hash": "8c169f1422eb5e2898ed6d2828411d58847cde4ce3527717230dbf05524354f0",
   "revalidated_at": "2026-09-01T13:56:28.913Z"
 }

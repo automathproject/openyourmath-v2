@@ -1,32 +1,30 @@
 {
   "uuid": "oyub",
   "source_path": "amscc/oyub.tex",
-  "summary": "L'exercice demande de déterminer si l'écart de consommation de chauffage entre deux régions est statistiquement significatif à 5 % près, en comparant deux échantillons issus de lois normales.",
+  "summary": "L'exercice demande de déterminer si la différence de moyenne de consommation entre deux régions est statistiquement significative au seuil de 5 %. Il s'agit de réaliser un test d'hypothèse bilatéral sur la différence de deux moyennes d'échantillons indépendants, en tenant compte de variances inégales.",
   "concepts": [
-    "test d'hypothèses",
+    "test d'hypothèse bilatéral",
+    "différence de deux moyennes",
+    "échantillons indépendants",
+    "variances inégales",
     "loi normale",
-    "variance échantillonnale",
-    "niveau de signification",
-    "comparaison de moyennes",
-    "intervalle de confiance",
-    "hypothèse nulle",
-    "puissance d'un test"
+    "niveau de signification"
   ],
   "methods": [
-    "test de Student",
-    "calcul de statistique de test",
-    "comparaison de moyennes",
-    "calcul de p-valeur"
+    "construction de la statistique de test",
+    "standardisation de la différence de moyennes",
+    "comparaison avec la valeur critique",
+    "calcul de la p-valeur"
   ],
   "objects": [
-    "échantillon aléatoire",
-    "moyenne échantillonnale",
-    "variance échantillonnale",
-    "niveau de confiance"
+    "moyenne d'échantillon",
+    "variance d'échantillon",
+    "statistique de test",
+    "valeur critique"
   ],
-  "content_hash": "69a868009fdc09a55bd5e54757b11002a08f44be2656d53b3d032de0e3a8c7c1",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-08-25T12:29:43.795Z",
+  "content_hash": "30d418f287d54b6986a2a4fa5bd48a9fe9defc8a89bf1e11eb4fbbc76985e098",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:49:14.760Z",
   "previous_content_hash": "387590803c65c544d432c301d9edc12e4239880491918cb8f2a2baa2e2e5c7c2",
   "revalidated_at": "2026-11-24T20:54:44.871Z"
 }

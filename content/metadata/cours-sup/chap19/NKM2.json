@@ -1,0 +1,27 @@
+{
+  "uuid": "NKM2",
+  "source_path": "cours-sup/chap19/NKM2.tex",
+  "summary": "L'exercice demande de démontrer que l'application de conjugaison par un élément d'un groupe est un automorphisme, de caractériser la composition de ces applications et de prouver que l'ensemble des automorphismes intérieurs forme un groupe. Le contexte est purement algébrique, centré sur la structure des groupes et leurs morphismes.",
+  "concepts": [
+    "automorphisme de groupe",
+    "endomorphisme de groupe",
+    "conjugaison",
+    "bijectivité",
+    "groupe des automorphismes",
+    "sous-groupe"
+  ],
+  "methods": [
+    "vérification de la compatibilité avec la loi de composition",
+    "calcul de la composition d'applications",
+    "détermination de l'application réciproque",
+    "démonstration de la structure de groupe"
+  ],
+  "objects": [
+    "groupe abstrait",
+    "application de conjugaison",
+    "ensemble des automorphismes intérieurs"
+  ],
+  "content_hash": "780b578462e7f0cbdc07642a370c025e67b53689dc2599d57e57c5a893e1bbc0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:38:24.450Z"
+}

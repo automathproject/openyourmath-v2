@@ -1,0 +1,31 @@
+{
+  "uuid": "m0ej",
+  "source_path": "cours-sup/chap19/m0ej.tex",
+  "summary": "L'exercice étudie la structure algébrique de l'ensemble des matrices réelles de la forme [[a, -b], [b, a]] et son lien avec les nombres complexes. Il s'agit de démontrer que cet ensemble forme un sous-groupe additif et multiplicatif, d'établir un isomorphisme avec le corps des complexes, et d'identifier un sous-groupe distingué via un morphisme de groupes.",
+  "concepts": [
+    "sous-groupe",
+    "isomorphisme de groupes",
+    "homomorphisme de groupes",
+    "noyau d'un morphisme",
+    "sous-groupe distingué",
+    "groupe abélien",
+    "matrice inversible"
+  ],
+  "methods": [
+    "vérification de la stabilité par l'opération",
+    "vérification de la stabilité par l'inverse",
+    "calcul du déterminant",
+    "développement algébrique",
+    "identification du noyau"
+  ],
+  "objects": [
+    "matrice carrée 2x2",
+    "ensemble de matrices",
+    "application entre groupes",
+    "groupe multiplicatif des complexes",
+    "groupe additif des complexes"
+  ],
+  "content_hash": "9935ab0ca68a98a3f0f1ea12511440c30d434fd7727ff8cab00ff51cfb50eaeb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:45:12.229Z"
+}

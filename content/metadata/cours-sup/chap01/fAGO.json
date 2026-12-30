@@ -1,0 +1,27 @@
+{
+  "uuid": "fAGO",
+  "source_path": "cours-sup/chap01/fAGO.tex",
+  "summary": "Résolution d'équations algébriques complexes de degré supérieur en utilisant la substitution d'une fraction linéaire pour réduire le problème à la recherche des racines de l'unité. L'exercice demande d'exprimer les solutions sous forme de nombres réels, notamment via la fonction cotangente.",
+  "concepts": [
+    "racines de l'unité",
+    "équation polynomiale",
+    "fraction linéaire",
+    "formule de Moivre",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "changement de variable",
+    "factorisation de somme géométrique",
+    "factorisation par l'angle moitié",
+    "expression trigonométrique des racines"
+  ],
+  "objects": [
+    "équation complexe",
+    "fraction rationnelle",
+    "racine n-ième de l'unité",
+    "cotangente"
+  ],
+  "content_hash": "e332aaa7d05c77354dbf971cf34e47a9decf332a156861b72955ac1bb9fb1050",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:51:08.674Z"
+}

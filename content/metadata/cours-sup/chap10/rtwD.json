@@ -1,0 +1,29 @@
+{
+  "uuid": "rtwD",
+  "source_path": "cours-sup/chap10/rtwD.tex",
+  "summary": "Étude de la convergence de six suites numériques à l'aide d'équivalents asymptotiques et de croissances comparées. Les expressions impliquent des fonctions exponentielles, logarithmiques, trigonométriques et des racines, nécessitant l'identification du terme dominant ou la résolution d'indéterminations.",
+  "concepts": [
+    "équivalent asymptotique",
+    "croissances comparées",
+    "convergence de suite",
+    "limite en l'infini",
+    "théorème des gendarmes",
+    "développement limité"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "conjugaison algébrique",
+    "linéarisation par logarithme",
+    "analyse de l'exposant"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction exponentielle",
+    "fonction logarithmique",
+    "fonction trigonométrique",
+    "racine carrée"
+  ],
+  "content_hash": "84b407132584ba6b3822d399f720b689be6bd5eb2e63dab2e8872164b7aef869",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:30:54.203Z"
+}

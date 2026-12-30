@@ -1,0 +1,25 @@
+{
+  "uuid": "3Q7C",
+  "source_path": "cours-sup/chap25/3Q7C.tex",
+  "summary": "Déterminer quelles matrices élémentaires de la base canonique de l'espace des matrices carrées sont semblables à une matrice diagonale. L'exercice s'appuie sur les propriétés invariantes de la similarité pour caractériser ces matrices.",
+  "concepts": [
+    "similarité de matrices",
+    "matrice diagonale",
+    "matrice élémentaire",
+    "rang d'une matrice",
+    "invariants de similarité"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation des invariants de similarité",
+    "calcul du rang"
+  ],
+  "objects": [
+    "matrice élémentaire",
+    "matrice diagonale",
+    "matrice carrée"
+  ],
+  "content_hash": "f4524f818e7399fbe48b2bf142f471e3b72ef89ce8b9ed4470350b2059e0938a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:26:02.665Z"
+}

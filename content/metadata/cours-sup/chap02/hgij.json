@@ -1,0 +1,29 @@
+{
+  "uuid": "hgij",
+  "source_path": "cours-sup/chap02/hgij.tex",
+  "summary": "Démontrer la colinéarité de l'orthocentre, du centre de gravité et du centre du cercle circonscrit d'un triangle, ce qui définit la droite d'Euler. L'exercice demande d'exprimer les vecteurs associés à ces points et de prouver leur alignement via l'orthogonalité ou le calcul de déterminant.",
+  "concepts": [
+    "droite d'Euler",
+    "orthocentre",
+    "centre de gravité",
+    "cercle circonscrit",
+    "produit scalaire",
+    "colinéarité de vecteurs",
+    "géométrie affine"
+  ],
+  "methods": [
+    "relation de Chasles",
+    "calcul vectoriel",
+    "démonstration par orthogonalité",
+    "calcul de déterminant"
+  ],
+  "objects": [
+    "triangle",
+    "vecteurs",
+    "hauteurs",
+    "médiatrices"
+  ],
+  "content_hash": "88ab853349fd59318f7881d48ff637413041e832cfe7373ec022ffa942e04a9e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:53:07.973Z"
+}

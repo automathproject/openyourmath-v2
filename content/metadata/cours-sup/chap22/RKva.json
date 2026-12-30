@@ -1,0 +1,27 @@
+{
+  "uuid": "RKva",
+  "source_path": "cours-sup/chap22/RKva.tex",
+  "summary": "Démontrer que l'ensemble des pôles d'une fraction rationnelle satisfaisant une équation algébrique à coefficients rationnels est inclus dans la réunion des ensembles des pôles de ces coefficients. L'exercice porte sur la localisation des singularités d'une fonction rationnelle définie implicitement par une relation polynomiale.",
+  "concepts": [
+    "fraction rationnelle",
+    "pôle",
+    "premier entre eux",
+    "plus petit commun multiple",
+    "équation algébrique",
+    "polynôme"
+  ],
+  "methods": [
+    "changement de variable",
+    "chasse des dénominateurs",
+    "argument par l'absurde",
+    "utilisation du plus petit commun multiple"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "ensemble de pôles"
+  ],
+  "content_hash": "72ea64c56b2c285e8f81290e4e21d5fdd44c85622e12ccb7028a1b8ee44e98d9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T16:05:55.219Z"
+}

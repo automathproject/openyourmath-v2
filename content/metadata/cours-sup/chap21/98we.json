@@ -1,0 +1,26 @@
+{
+  "uuid": "98we",
+  "source_path": "cours-sup/chap21/98we.tex",
+  "summary": "Démontrer qu'un polynôme d'interpolation de Lagrange spécifique, prenant la valeur 1 en trois points distincts, peut s'exprimer sous la forme d'une constante multipliant le produit des facteurs linéaires associés à ces points, plus 1. Déterminer ensuite la valeur de cette constante en utilisant les propriétés du polynôme.",
+  "concepts": [
+    "interpolation de Lagrange",
+    "division euclidienne des polynômes",
+    "théorème des racines",
+    "degré d'un polynôme",
+    "coefficient dominant"
+  ],
+  "methods": [
+    "division euclidienne",
+    "argument par le degré",
+    "évaluation en un point",
+    "comparaison de coefficients"
+  ],
+  "objects": [
+    "polynôme de degré 3",
+    "polynôme de degré inférieur ou égal à 2",
+    "constante scalaire"
+  ],
+  "content_hash": "5522d49f265449ae9ea0390f6341ad13f59fa13967d76f2cc792245464c43028",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:58:36.989Z"
+}

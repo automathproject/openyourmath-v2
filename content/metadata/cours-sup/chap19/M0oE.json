@@ -1,0 +1,28 @@
+{
+  "uuid": "M0oE",
+  "source_path": "cours-sup/chap19/M0oE.tex",
+  "summary": "Étude des propriétés algébriques (commutativité, associativité, élément neutre, symétrisabilité) d'une loi de composition interne définie sur les entiers relatifs par la formule p + q + pq. L'exercice demande de déterminer si la structure forme un groupe et d'analyser le cas particulier des réels privés de -1.",
+  "concepts": [
+    "loi de composition interne",
+    "commutativité",
+    "associativité",
+    "élément neutre",
+    "élément symétrisable",
+    "élément régulier",
+    "groupe"
+  ],
+  "methods": [
+    "développement algébrique",
+    "factorisation",
+    "résolution d'équation",
+    "vérification des axiomes de groupe"
+  ],
+  "objects": [
+    "ensemble des entiers relatifs",
+    "ensemble des réels privés de -1",
+    "loi de composition interne"
+  ],
+  "content_hash": "9b9067b70b1671ab90263f69f7e66493ceef9350039f7ffa4a8b8ef084ee0332",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:38:11.530Z"
+}

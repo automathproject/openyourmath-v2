@@ -1,25 +1,25 @@
 {
   "uuid": "s2L1",
   "source_path": "exo7/2-L1/s2L1.tex",
-  "summary": "L'exercice demande de déterminer le nombre d'entiers naturels à n chiffres exactement ne contenant pas la séquence '13' dans leur écriture décimale. Il s'agit ensuite d'exprimer cette quantité Tn en fonction de n.",
+  "summary": "Déterminer le nombre d'entiers naturels de n chiffres ne contenant pas une séquence décimale spécifique. L'exercice demande d'établir la relation de récurrence linéaire d'ordre 2 satisfaite par cette suite et d'en déduire l'expression explicite du terme général.",
   "concepts": [
     "suite récurrente linéaire",
-    "relation de récurrence",
-    "solution d'une équation de récurrence",
-    "racines caractéristiques",
-    "formule explicite"
+    "relation de récurrence d'ordre 2",
+    "combinatoire",
+    "équation caractéristique",
+    "racines réelles distinctes"
   ],
   "methods": [
-    "résolution d'équation de récurrence linéaire",
-    "calcul des racines caractéristiques",
-    "méthode de résolution par cas d'équation de récurrence"
+    "dénombrement par récurrence",
+    "résolution d'équation caractéristique",
+    "formule explicite d'une suite récurrente"
   ],
   "objects": [
-    "suite récurrente",
-    "équation de récurrence linéaire",
-    "solution générale"
+    "suite numérique",
+    "relation de récurrence",
+    "polynôme caractéristique"
   ],
-  "content_hash": "48b39e48f6a51b8d904fd698caf37f753183b27ce095fb70f0025124deee4889",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T13:36:49.073Z"
+  "content_hash": "68c9cf32c3630ffbb3bb395d7f1d3dbce824a3a98c37be1ade0f85de8c230375",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:31:20.327Z"
 }

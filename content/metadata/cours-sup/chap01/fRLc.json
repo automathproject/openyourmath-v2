@@ -1,0 +1,26 @@
+{
+  "uuid": "fRLc",
+  "source_path": "cours-sup/chap01/fRLc.tex",
+  "summary": "L'exercice demande de transformer des expressions trigonométriques impliquant des puissances de sinus et cosinus, ainsi que des produits de fonctions trigonométriques, en sommes de fonctions trigonométriques de multiples angles. Il s'agit de linéariser ces expressions pour les simplifier ou les intégrer.",
+  "concepts": [
+    "formules d'Euler",
+    "linéarisation",
+    "formule du binôme",
+    "identités trigonométriques",
+    "nombres complexes"
+  ],
+  "methods": [
+    "développement par la formule du binôme",
+    "regroupement des termes conjugués",
+    "utilisation des formules de double angle"
+  ],
+  "objects": [
+    "puissances de sinus",
+    "puissances de cosinus",
+    "produits de fonctions trigonométriques",
+    "sommes de cosinus"
+  ],
+  "content_hash": "485f9f1afcd4b8694f71e19637ef004bb285f79f56ea7c0b01d3d39fc85c3359",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:51:21.825Z"
+}

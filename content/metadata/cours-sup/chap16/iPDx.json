@@ -1,0 +1,28 @@
+{
+  "uuid": "iPDx",
+  "source_path": "cours-sup/chap16/iPDx.tex",
+  "summary": "Démontrer que la suite complexe définie par la puissance n-ième de (1 + z/n) converge vers l'exponentielle complexe de z. L'exercice s'inscrit dans l'étude des limites de suites complexes et de la définition de l'exponentielle via les limites.",
+  "concepts": [
+    "convergence de suite complexe",
+    "exponentielle complexe",
+    "module et argument",
+    "équivalents",
+    "logarithme complexe",
+    "formule de Moivre"
+  ],
+  "methods": [
+    "décomposition en module et argument",
+    "utilisation d'équivalents",
+    "changement de variable logarithmique",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "suite complexe",
+    "nombre complexe",
+    "argument principal",
+    "module"
+  ],
+  "content_hash": "8718377eb2171f12dce689e9dc84d0860275429fc7096773b708e56297864ac6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:24:12.923Z"
+}

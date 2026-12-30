@@ -1,0 +1,25 @@
+{
+  "uuid": "tA1F",
+  "source_path": "cours-sup/chap10/tA1F.tex",
+  "summary": "Démontrer la convergence d'une suite réelle bornée inférieurement par zéro et majorée par une expression dépendant d'un paramètre entier arbitraire. L'exercice consiste à déterminer la limite de la suite en optimisant le choix de ce paramètre pour obtenir une majoration tendant vers zéro.",
+  "concepts": [
+    "théorème des gendarmes",
+    "partie entière",
+    "convergence de suite",
+    "majoration",
+    "encadrement"
+  ],
+  "methods": [
+    "choix optimal d'un paramètre",
+    "encadrement par des expressions équivalentes",
+    "estimation asymptotique"
+  ],
+  "objects": [
+    "suite numérique",
+    "paramètre entier",
+    "majorant dépendant d'un paramètre"
+  ],
+  "content_hash": "f709d3ca0f96671ab0fcd270f1669394cedf72768de29195655d9429b98d08e7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T17:32:48.438Z"
+}

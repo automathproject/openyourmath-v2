@@ -1,0 +1,27 @@
+{
+  "uuid": "1QCQ",
+  "source_path": "cours-sup/chap21/1QCQ.tex",
+  "summary": "Résoudre un système d'équations dans l'ensemble des nombres complexes impliquant trois variables de module unitaire, dont la somme est nulle et le produit est égal à un. L'exercice met en relation les propriétés algébriques des racines cubiques de l'unité avec leur interprétation géométrique comme sommets d'un triangle équilatéral inscrit dans le cercle unité.",
+  "concepts": [
+    "racines cubiques de l'unité",
+    "relations entre coefficients et racines",
+    "conjugaison complexe",
+    "polynôme à coefficients complexes",
+    "géométrie du plan complexe"
+  ],
+  "methods": [
+    "construction du polynôme dont les inconnues sont les racines",
+    "utilisation de la conjugaison pour simplifier les sommes symétriques",
+    "identification des racines d'un polynôme",
+    "interprétation géométrique par le centre de gravité"
+  ],
+  "objects": [
+    "système d'équations algébriques",
+    "polynôme du troisième degré",
+    "nombres complexes de module un",
+    "triangle équilatéral"
+  ],
+  "content_hash": "1eace199ac7f0262cd5384e985dd5f3e95c30868d7a8f16af70e1f1aef2bcdf1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T15:55:46.239Z"
+}
