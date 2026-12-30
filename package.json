@@ -36,6 +36,7 @@
     "fix:tex:ollama": "node scripts/quality/fix-exercise-sources-with-ollama.js",
     "test:tex:ollama": "vitest run tests/build/fix-exercise-sources-with-ollama.test.js",
     "build:content:full": "pnpm build:cache:full && pnpm build:qcm:full && pnpm build:tikz && pnpm build:db && pnpm build:fiches && pnpm build:referentiel-cpge",
+    "build:maths:jeu": "node scripts/build-maths-jeu.js",
     "build:app": "PUBLIC_APP_VERSION=$npm_package_version vite build",
     "build": "pnpm build:content && pnpm build:app",
     "preview": "PUBLIC_APP_VERSION=$npm_package_version vite preview",
@@ -79,6 +80,7 @@
   "devDependencies": {
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.43.13",
+    "@cortex-js/compute-engine": "0.238.0",
     "@playwright/test": "^1.63.0",
     "@sveltejs/adapter-node": "^5.5.7",
     "@sveltejs/kit": "^2.70.3",
@@ -89,6 +91,7 @@
     "codemirror": "^6.0.2",
     "codemirror-lang-latex": "^0.6.1",
     "dotenv": "^18.0.2",
+    "mathlive": "0.111.4",
     "pdfjs-dist": "^6.3.289",
     "postcss": "^8.5.28",
     "prettier": "^3.9.8",
