@@ -25,6 +25,7 @@ import { surfaceFromTikz } from './utils/pgfplots-surface.js';
 import { expandInsertNotebook } from '../src/lib/notebooks.js';
 import { replaceAnimationsWithPlaceholders } from '../src/lib/animations.js';
 import { parseIaContribution } from '../src/lib/iaContributions.js';
+import { licenseUrl } from '../src/lib/qcm/source.js';
 import { CacheManager } from './utils/cache-manager.js';
 import { generatePreview } from './utils/previewUtils.js';
 import {
@@ -95,6 +96,8 @@ const CONFIG = {
     { name: 'auteur', jsonKey: 'author', isContent: false },
     // \ia{modèle ; rôle ; date}, répétable (exobase#4) : liste ai_contributions.
     { name: 'ia', jsonKey: 'ai_contributions', isContent: false },
+    // Licence propre à l'exercice, quand elle ne se déduit pas de ses auteurs.
+    { name: 'licence', jsonKey: 'license_code', isContent: false },
     { name: 'organisation', jsonKey: 'organization', isContent: false },
     { name: 'video', jsonKey: 'video_id', isContent: false },
     { name: 'datecreate', jsonKey: 'created_at', isContent: false },
@@ -453,6 +456,11 @@ async function parseLatexFile(filePath) {
         mainData.artifacts.video = processedContent;
       } else if (commandObj.jsonKey === 'module') {
         mainData[commandObj.jsonKey] = processedContent;
+      } else if (commandObj.jsonKey === 'license_code') {
+        if (processedContent) {
+          mainData.license_code = processedContent;
+          mainData.license_url = licenseUrl(processedContent);
+        }
       } else if (commandObj.jsonKey === 'ai_contributions') {
         // Le texte brut, sans preprocessLatex : modèle, rôle et date ne sont pas du LaTeX.
         const contribution = parseIaContribution(finalContent);
@@ -495,6 +503,7 @@ async function parseLatexFile(filePath) {
     difficulty: mainData.difficulty,
     module: mainData.module,
     author: mainData.author,
+    ...(mainData.license_code && { license_code: mainData.license_code, license_url: mainData.license_url }),
     ai_contributions: mainData.ai_contributions,
     organization: mainData.organization,
     video_id: mainData.video_id,

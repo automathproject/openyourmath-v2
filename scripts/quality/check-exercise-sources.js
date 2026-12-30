@@ -31,6 +31,8 @@ const TOP_LEVEL_COMMANDS = new Set([
   'auteur',
   // Contribution d'une IA, répétable : \ia{modèle ; rôle ; date} (exobase#4).
   'ia',
+  // Licence propre à l'exercice, si elle ne se déduit pas de ses auteurs.
+  'licence',
   'organisation',
   'video',
   // Durée estimée en minutes (content/FORMAT.md d'exobase).
@@ -48,8 +50,8 @@ const TOP_LEVEL_COMMANDS = new Set([
 
 const CONTENT_COMMANDS = new Set(['texte', 'question', 'indication', 'reponse']);
 
-// En-tête d'un qcm : celui des exercices, plus trois champs propres aux qcm.
-const QCM_TOP_LEVEL_COMMANDS = new Set([...TOP_LEVEL_COMMANDS, 'licence', 'serie', 'exo7qcmid']);
+// En-tête d'un qcm : celui des exercices, plus deux champs propres aux qcm.
+const QCM_TOP_LEVEL_COMMANDS = new Set([...TOP_LEVEL_COMMANDS, 'serie', 'exo7qcmid']);
 const QCM_REQUIRED_METADATA = ['uuid', 'titre', 'auteur', 'organisation', 'datecreate', 'niveau', 'module', 'chapitre'];
 
 const IGNORED_CONTENT_ENVIRONMENTS = new Set([
