@@ -4,7 +4,7 @@ Chaque version correspond à une image `enquete-base:<version>` installée sur l
 
 Pour une nouvelle version, ajouter une entrée en tête de ce fichier et mettre à jour la date du pied de page dans [public/ui.js](public/ui.js). Garder dans le [README](README.md) la description du fonctionnement actuel. Ce fichier ne garde que ce qui a changé et les précautions de livraison.
 
-## Prochaine version, non livrée
+## 2026.12.30-1, 30 décembre 2026
 
 **Les dossiers se jouent dans la base.** Plus de décor séparé : la place d’armes, le stand et la station radar de la patrouille accueillent les témoins et objets de chaque dossier. En parlant au sergent, à la caisse Dumont ou à l’analyste, la caméra glisse des yeux du joueur au cadrage du lieu, puis l’écran du dossier s’ouvre sur la même image ; « Base » ramène la caméra aux yeux du joueur. Le bureau de la colonelle s’ouvre en fondu. Le sergent attend au lieu du dossier en cours. Le stand se joue désormais de nuit. Voir la décision D20.
 
