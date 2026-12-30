@@ -1,27 +1,28 @@
 {
   "uuid": "2QlX",
   "source_path": "exo7/2-L1/2QlX.tex",
-  "summary": "Calculer l'intégrale I = ∫[0,2π] ln|x - e^(it)| dt pour x réel différent de ±1 en utilisant les sommes de Riemann.",
+  "summary": "L'exercice demande le calcul de l'intégrale définie de la fonction $t \\mapsto \\ln|x-e^{it}|$ sur l'intervalle $[0, 2\\pi]$. Le résultat doit être déterminé en fonction de la valeur absolue de $x$, avec $x$ différent de $\\pm 1$.",
   "concepts": [
-    "intégrale de Riemann",
     "somme de Riemann",
-    "fonction complexe",
-    "logarithme complexe",
-    "intégration sur un intervalle"
+    "intégrale définie",
+    "racines n-ièmes de l'unité",
+    "limite de suite",
+    "continuité"
   ],
   "methods": [
-    "approximation par sommes de Riemann",
-    "linéarisation de l'intégrande",
-    "intégration par parties"
+    "calcul de produit",
+    "étude de cas",
+    "passage à la limite"
   ],
   "objects": [
+    "intégrale",
     "fonction logarithme",
-    "fonction exponentielle complexe",
-    "intégrale définie"
+    "nombre complexe",
+    "somme de Riemann"
   ],
-  "content_hash": "ad3b946b8b363a05a12f7d17d60465f4fd110e3ad54f6af48758bd1bbea69e54",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:28:25.111Z",
+  "content_hash": "8d0ca69b74f02b4dfae16fdad1de8c5fd0dcc85079d9fae233d2b83660decca8",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:29:43.095Z",
   "previous_content_hash": "26d6d4f115840b2cfa659d11365bf4fd4c14db9fd7c50e2d17e50631297beddb",
   "revalidated_at": "2026-09-01T13:56:27.854Z"
 }

@@ -1,0 +1,24 @@
+{
+  "uuid": "c2ZX",
+  "source_path": "cours-sup/chap11/c2ZX.tex",
+  "summary": "Démontrer qu'une fonction réelle continue et périodique est nécessairement bornée sur l'ensemble des réels. L'exercice s'appuie sur la restriction de la fonction à un intervalle de périodicité pour établir la majoration globale.",
+  "concepts": [
+    "continuité sur un segment",
+    "théorème des valeurs extrêmes",
+    "fonction périodique",
+    "fonction bornée"
+  ],
+  "methods": [
+    "restriction à un intervalle compact",
+    "décomposition par la partie entière",
+    "utilisation de la périodicité"
+  ],
+  "objects": [
+    "fonction réelle",
+    "segment",
+    "période"
+  ],
+  "content_hash": "f8e74b4d2d0de5eddd3667938916252573c13b9105c44bdaa6910328b5f925de",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:36:31.809Z"
+}

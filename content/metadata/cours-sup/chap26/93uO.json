@@ -1,0 +1,25 @@
+{
+  "uuid": "93uO",
+  "source_path": "cours-sup/chap26/93uO.tex",
+  "summary": "Calcul du déterminant d'une matrice tridiagonale d'ordre n, caractérisée par des coefficients constants sur la diagonale principale et les diagonales adjacentes. L'exercice consiste à déterminer une formule explicite pour ce déterminant en fonction de l'ordre n et des paramètres de la matrice.",
+  "concepts": [
+    "déterminant",
+    "matrice tridiagonale",
+    "suite récurrente linéaire",
+    "équation caractéristique",
+    "développement de Laplace"
+  ],
+  "methods": [
+    "développement par rapport à une colonne",
+    "résolution de récurrence linéaire",
+    "analyse du cas racines distinctes et racines doubles"
+  ],
+  "objects": [
+    "matrice tridiagonale",
+    "déterminant d'ordre n",
+    "suite numérique"
+  ],
+  "content_hash": "4aef2183906aca80b38d20257f396ecd936dfeba2c2a6055472294fd2093488d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:48:52.936Z"
+}

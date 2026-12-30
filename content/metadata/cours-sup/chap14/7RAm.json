@@ -1,0 +1,29 @@
+{
+  "uuid": "7RAm",
+  "source_path": "cours-sup/chap14/7RAm.tex",
+  "summary": "Déterminer la limite en zéro d'un quotient de fonctions impliquant le logarithme et la racine carrée du cosinus hyperbolique et du cosinus. L'exercice relève de l'analyse de la forme indéterminée 0/0 via l'analyse asymptotique.",
+  "concepts": [
+    "développement limité",
+    "limite d'une fonction",
+    "forme indéterminée",
+    "asymptotique",
+    "fonctions trigonométriques",
+    "fonctions hyperboliques"
+  ],
+  "methods": [
+    "calcul de développement limité",
+    "opérations sur les développements limités",
+    "annulation des termes dominants",
+    "quotient des coefficients asymptotiques"
+  ],
+  "objects": [
+    "quotient de fonctions",
+    "logarithme",
+    "racine carrée",
+    "cosinus hyperbolique",
+    "cosinus"
+  ],
+  "content_hash": "017f775ac9c4d3e4fe957839c73b5ad9503b8029aa536936399638d7c967fcf0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:03:38.791Z"
+}

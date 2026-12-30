@@ -1,0 +1,29 @@
+{
+  "uuid": "r4H1",
+  "source_path": "cours-sup/chap24/r4H1.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des suites réelles périodiques de période p est un sous-espace vectoriel de l'espace des suites réelles et de déterminer sa dimension. Il s'agit de caractériser la structure vectorielle de cet ensemble et d'en calculer la dimension finie.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "base d'un espace vectoriel",
+    "liberté d'une famille de vecteurs",
+    "génération d'un espace vectoriel",
+    "isomorphisme d'espaces vectoriels"
+  ],
+  "methods": [
+    "vérification des axiomes d'un sous-espace vectoriel",
+    "construction d'une base",
+    "démonstration de la liberté d'une famille",
+    "démonstration de la génération d'un espace",
+    "construction d'un isomorphisme"
+  ],
+  "objects": [
+    "suite périodique",
+    "famille de suites",
+    "espace vectoriel des suites réelles",
+    "espace vectoriel de dimension finie"
+  ],
+  "content_hash": "4c44f27543bc1bff0a3cf34472f77b9e6b591d295c691efb1c0131de74250053",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:05:31.877Z"
+}

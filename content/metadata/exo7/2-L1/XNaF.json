@@ -1,27 +1,27 @@
 {
   "uuid": "XNaF",
   "source_path": "exo7/2-L1/XNaF.tex",
-  "summary": "On considère un polynôme réel non négatif et on définit un nouveau polynôme Q comme la somme du polynôme et de toutes ses dérivées. L'exercice demande de prouver que Q est également non négatif.",
+  "summary": "Démontrer que la somme d'un polynôme réel de degré n et de ses dérivées successives est positive sur tout l'ensemble des réels, sachant que le polynôme initial est positif. L'exercice s'inscrit dans le cadre de l'analyse des propriétés de signe des polynômes et de leurs dérivées.",
   "concepts": [
     "polynôme réel",
-    "dérivée d'un polynôme",
-    "inégalité polynomiale",
-    "somme de polynômes",
-    "non-négativité"
+    "dérivées successives",
+    "monotonie d'une fonction",
+    "limite en l'infini",
+    "croissances comparées"
   ],
   "methods": [
-    "analyse des dérivées",
-    "somme de polynômes",
-    "preuve par contradiction"
+    "construction d'une fonction auxiliaire",
+    "étude du signe de la dérivée",
+    "analyse asymptotique"
   ],
   "objects": [
-    "polynôme P",
-    "polynôme Q",
-    "dérivées successives"
+    "polynôme de degré n",
+    "somme de dérivées",
+    "fonction exponentielle"
   ],
-  "content_hash": "76dce8497a5c7a99ed9531cb120608578b19b9113909d252071a5955c1bc2661",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:32:59.311Z",
+  "content_hash": "ba37be8df2ed7798a6450d01843b87aaefda744cc31ac446aefe8c8a2c8f032b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:12:55.835Z",
   "previous_content_hash": "69ab8ecacb6b828813364100dbad225a7b67f85f8ca2d87d48eb46098083f245",
   "revalidated_at": "2026-09-01T13:56:30.192Z"
 }

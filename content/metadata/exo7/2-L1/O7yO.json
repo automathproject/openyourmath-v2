@@ -1,30 +1,31 @@
 {
   "uuid": "O7yO",
   "source_path": "exo7/2-L1/O7yO.tex",
-  "summary": "L'exercice demande de déterminer les intervalles d'étude et de calculer les primitives de six fonctions différentes, dont certaines impliquent des fonctions trigonométriques, des polynômes et des fractions rationnelles.",
+  "summary": "L'exercice demande de déterminer les domaines de définition et de calculer les primitives de plusieurs fonctions réelles, incluant des produits de fonctions trigonométriques, hyperboliques et des fractions rationnelles avec racines carrées.",
   "concepts": [
-    "primitive de fonction",
-    "fonction trigonométrique",
-    "fonction rationnelle",
-    "intégration par parties",
-    "intégration complexe",
-    "domaine de définition"
+    "primitive",
+    "domaine de définition",
+    "fonctions trigonométriques",
+    "fonctions hyperboliques",
+    "nombres complexes",
+    "décomposition en éléments simples"
   ],
   "methods": [
     "intégration par parties",
+    "linéarisation",
     "changement de variable",
-    "intégration complexe",
-    "décomposition en éléments simples"
+    "extraction de parties réelle et imaginaire",
+    "dérivation de fractions rationnelles"
   ],
   "objects": [
-    "fonction trigonométrique",
-    "polynôme",
+    "fonction réelle",
     "fraction rationnelle",
-    "fonction complexe"
+    "expression trigonométrique",
+    "expression hyperbolique"
   ],
-  "content_hash": "bb87a683fa81afc3fff0103b835482a2236c572e367214c4f64aeb79c464287b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:36:59.053Z",
+  "content_hash": "18c26a61a05b54c4f18ba4ca6a6ab153cd0ce30efab22d0f94043fd5c67fa6a9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:38:23.391Z",
   "previous_content_hash": "a7daeddc5a60d066f5412c6d0011cae275b5c8490f0b9ca53964afb7c020481b",
   "revalidated_at": "2026-09-01T13:56:29.426Z"
 }

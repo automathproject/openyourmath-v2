@@ -1,0 +1,27 @@
+{
+  "uuid": "WXgv",
+  "source_path": "cours-sup/chap27/WXgv.tex",
+  "summary": "Démontrer une majoration de la norme d'une combinaison linéaire de vecteurs dans un espace euclidien par le produit des normes des coefficients et des vecteurs. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et des espaces normés, en exploitant les propriétés du produit scalaire.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "produit scalaire",
+    "norme euclidienne",
+    "combinaison linéaire",
+    "espace euclidien"
+  ],
+  "methods": [
+    "développement du carré de la norme via le produit scalaire",
+    "majoration terme à terme",
+    "application de l'inégalité de Cauchy-Schwarz dans un espace de dimension finie",
+    "réécriture de la somme double comme produit scalaire"
+  ],
+  "objects": [
+    "vecteurs d'un espace euclidien",
+    "coefficients réels",
+    "somme double indexée",
+    "norme d'une combinaison linéaire"
+  ],
+  "content_hash": "7e0e1e7828c6794b1d462993acbda697bee4352e8adc9b9b7c75341f2f329280",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:41:56.637Z"
+}

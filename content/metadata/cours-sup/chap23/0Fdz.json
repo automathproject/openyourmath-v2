@@ -1,0 +1,25 @@
+{
+  "uuid": "0Fdz",
+  "source_path": "cours-sup/chap23/0Fdz.tex",
+  "summary": "Démontrer que deux droites vectoriales du plan, définies par des équations linéaires, forment une somme directe de l'espace vectoriel R². L'exercice consiste à vérifier que leur intersection est réduite au vecteur nul et que toute combinaison de leurs vecteurs engendre l'espace entier.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "intersection de sous-espaces",
+    "générateur d'un sous-espace",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "vérification de l'unicité de la décomposition",
+    "résolution de système linéaire",
+    "identification de la base d'une droite vectorielle"
+  ],
+  "objects": [
+    "droite vectorielle",
+    "espace vectoriel R²",
+    "vecteur"
+  ],
+  "content_hash": "3e7c34b748474a5b133eaf6040b077c184a7e260218ee3b326291b62b713fe40",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:45:19.846Z"
+}

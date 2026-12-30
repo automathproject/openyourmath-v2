@@ -1,26 +1,28 @@
 {
   "uuid": "P0Q5",
   "source_path": "exo7/2-L1/P0Q5.tex",
-  "summary": "On considère une fonction dérivable sur un intervalle [a, b] avec des dérivées égales aux bornes. On demande de prouver l'existence d'un point c dans l'intervalle ouvert où la dérivée en c est égale à la pente de la sécante entre (a, f(a)) et (c, f(c)).",
+  "summary": "Démontrer l'existence d'un point critique pour une fonction auxiliaire construite à partir d'une fonction dérivable dont les dérivées aux bornes sont égales. L'exercice consiste à prouver qu'il existe un point intérieur où la dérivée est égale au taux d'accroissement moyen entre ce point et l'une des bornes.",
   "concepts": [
+    "théorème de Rolle",
+    "théorème des valeurs extrêmes",
     "dérivabilité",
-    "théorème des accroissements finis",
-    "fonction continue",
-    "fonction dérivable",
-    "pente de sécante"
+    "continuité",
+    "taux d'accroissement"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "application du théorème des accroissements finis"
+    "construction d'une fonction auxiliaire",
+    "étude du signe de la dérivée",
+    "argument par l'absurde",
+    "symétrie par changement de signe"
   ],
   "objects": [
-    "fonction réelle",
+    "fonction réelle d'une variable",
     "intervalle fermé borné",
-    "point critique"
+    "dérivée première"
   ],
-  "content_hash": "d0c1f3d2a0e5b1e625a26a08035f4df53ac41b0273199a5b46f1d2048dbba3ee",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:07:11.274Z",
+  "content_hash": "57abf1a26f66682bba7b95a8930cf416af39ec0456c65057771453ca46c14fb1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:24:53.097Z",
   "previous_content_hash": "ac83d148b24b8a7c2b40e9066ddbdc3e0f8a918b878a586f99ffac1477371e65",
   "revalidated_at": "2026-09-01T13:56:29.500Z"
 }

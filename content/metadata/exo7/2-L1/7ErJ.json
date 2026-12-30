@@ -1,27 +1,28 @@
 {
   "uuid": "7ErJ",
   "source_path": "exo7/2-L1/7ErJ.tex",
-  "summary": "Montrer que l'égalité (x+y)^n = x^n + y^n est vérifiée si et seulement si x=0, pour y réel positif et n entier naturel pair. Étudier le cas où n est impair.",
+  "summary": "Démontrer que l'égalité $(x+y)^n = x^n + y^n$ est vérifiée si et seulement si $x=0$ pour un entier naturel pair $n$ et un réel positif $y$, puis étudier le cas où $n$ est impair. L'exercice porte sur l'analyse des solutions d'une équation algébrique via l'étude de la monotonie d'une fonction associée.",
   "concepts": [
-    "développement binomial",
-    "puissance d'un nombre",
-    "égalité algébrique",
-    "condition nécessaire et suffisante",
-    "parité d'un entier"
+    "dérivabilité",
+    "monotonie d'une fonction",
+    "étude de signe de la dérivée",
+    "propriété des puissances entières",
+    "équation algébrique"
   ],
   "methods": [
-    "développement binomial",
-    "analyse de cas",
-    "comparaison terme à terme"
+    "construction d'une fonction auxiliaire",
+    "calcul de la dérivée",
+    "analyse du signe de la dérivée",
+    "étude de la monotonie"
   ],
   "objects": [
-    "expression polynomiale",
+    "fonction polynomiale",
     "entier naturel",
     "réel positif"
   ],
-  "content_hash": "64b0ef49cab4343dad247013c7796d946b9c6beacbedacfe9ba03045afaaff25",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:57:33.838Z",
+  "content_hash": "e0051689c7a4893275ad43c1683728d3bc71fff98401da0c314f3198e8c37ab7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:14:22.467Z",
   "previous_content_hash": "878fd5c512ada4816760356d5f5ca2d761e77478e0cf7e2064c8c7e4896a5747",
   "revalidated_at": "2026-09-01T13:56:28.194Z"
 }

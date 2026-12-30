@@ -1,0 +1,28 @@
+{
+  "uuid": "0M5C",
+  "source_path": "cours-sup/chap24/0M5C.tex",
+  "summary": "Vérifier que l'ensemble des réels est un espace vectoriel sur le corps des rationnels, puis démontrer qu'un sous-ensemble spécifique généré par des racines carrées est un sous-espace vectoriel. L'exercice demande ensuite de déterminer une base de cet espace en prouvant l'indépendance linéaire d'une famille de vecteurs.",
+  "concepts": [
+    "espace vectoriel",
+    "sous-espace vectoriel",
+    "indépendance linéaire",
+    "base d'un espace vectoriel",
+    "irrationalité des nombres algébriques",
+    "corps des nombres rationnels"
+  ],
+  "methods": [
+    "vérification des axiomes d'espace vectoriel",
+    "critère de sous-espace vectoriel",
+    "démonstration par l'absurde",
+    "analyse de l'indépendance linéaire par contradiction"
+  ],
+  "objects": [
+    "ensemble des nombres réels",
+    "famille de vecteurs",
+    "combinaison linéaire",
+    "racines carrées de nombres entiers"
+  ],
+  "content_hash": "9f789bb059ea440bebcca8c438ff56bc567de51f7c979d49997083db22235aa8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:45:48.608Z"
+}

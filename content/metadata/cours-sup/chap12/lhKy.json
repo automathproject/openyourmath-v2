@@ -1,0 +1,27 @@
+{
+  "uuid": "lhKy",
+  "source_path": "cours-sup/chap12/lhKy.tex",
+  "summary": "Déterminer l'ensemble des fonctions de classe C1 sur R satisfaisant l'équation fonctionnelle f(2x) = 2f(x). Construire ensuite un contre-exemple non dérivable vérifiant la même propriété.",
+  "concepts": [
+    "équation fonctionnelle",
+    "dérivabilité",
+    "continuité",
+    "fonction linéaire",
+    "récurrence",
+    "limite d'une suite"
+  ],
+  "methods": [
+    "dérivation de l'équation fonctionnelle",
+    "récurrence sur la dérivée",
+    "passage à la limite",
+    "construction d'un contre-exemple"
+  ],
+  "objects": [
+    "fonction réelle de classe C1",
+    "fonction non dérivable",
+    "fonction linéaire"
+  ],
+  "content_hash": "df7ddcd6192d8f18c56c6e51a715d993bfa2df3286443bd18291fd8ad43eafb4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:37:57.714Z"
+}

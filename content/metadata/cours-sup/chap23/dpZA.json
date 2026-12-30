@@ -1,0 +1,26 @@
+{
+  "uuid": "dpZA",
+  "source_path": "cours-sup/chap23/dpZA.tex",
+  "summary": "L'exercice demande de démontrer qu'une application linéaire définie comme la combinaison de deux projecteurs $p$ et $q$ vérifiant $p \\circ q = 0$ est elle-même un projecteur. Il s'agit ensuite de caractériser son noyau et son image en fonction de ceux de $p$ et $q$.",
+  "concepts": [
+    "projecteur",
+    "noyau",
+    "image",
+    "somme directe",
+    "composition d'applications linéaires",
+    "espace vectoriel"
+  ],
+  "methods": [
+    "calcul algébrique",
+    "double inclusion",
+    "caractérisation des éléments de l'image d'un projecteur"
+  ],
+  "objects": [
+    "application linéaire",
+    "endomorphisme",
+    "intersection de sous-espaces vectoriels"
+  ],
+  "content_hash": "cd76bd74069106740c811b24ea917f4c6dad058553224a886dd941e153f1e393",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:23:21.639Z"
+}

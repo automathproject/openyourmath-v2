@@ -1,0 +1,24 @@
+{
+  "uuid": "pMGS",
+  "source_path": "cours-sup/chap12/pMGS.tex",
+  "summary": "L'exercice demande de majorer l'erreur absolue commise en utilisant 100 comme approximation de la racine carrée de 10001. Il s'agit d'appliquer le théorème des accroissements finis à la fonction racine carrée sur un intervalle restreint pour obtenir une borne supérieure de l'écart entre la valeur exacte et la valeur approchée.",
+  "concepts": [
+    "théorème des accroissements finis",
+    "dérivabilité",
+    "majoration d'erreur",
+    "valeur approchée"
+  ],
+  "methods": [
+    "application du théorème des accroissements finis",
+    "estimation de la dérivée sur un intervalle",
+    "calcul de la dérivée de la fonction racine carrée"
+  ],
+  "objects": [
+    "fonction racine carrée",
+    "intervalle fermé borné",
+    "erreur absolue"
+  ],
+  "content_hash": "c5ff7b528f25e2b88a8b9b81de1e6aa55418f336eb2ad4655612957da1d91d8d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:40:26.108Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "OGsl",
+  "source_path": "cours-sup/chap11/OGsl.tex",
+  "summary": "Déterminer un équivalent simple de fonctions réelles composées impliquant des logarithmes, des sinus et des racines carrées, au voisinage de points singuliers ou à l'infini. L'exercice porte sur l'analyse asymptotique de ces expressions pour identifier leur comportement dominant.",
+  "concepts": [
+    "équivalent de fonction",
+    "limites en un point",
+    "limites à l'infini",
+    "fonctions usuelles",
+    "asymptotique"
+  ],
+  "methods": [
+    "changement de variable",
+    "composition d'équivalents",
+    "linéarisation locale",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "logarithme népérien",
+    "fonction sinus",
+    "racine carrée",
+    "fraction rationnelle"
+  ],
+  "content_hash": "3692a2fe4cc44c3df395d6fe8db9334554feafdffcceb7083dff3e881f39607c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:39:19.243Z"
+}

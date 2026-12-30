@@ -1,0 +1,25 @@
+{
+  "uuid": "5Xu6",
+  "source_path": "cours-sup/chap23/5Xu6.tex",
+  "summary": "L'exercice demande de déterminer si deux plans vectoriels de l'espace R^3, définis par des équations cartésiennes, sont en somme directe. Il s'agit de vérifier si leur intersection est réduite à l'origine.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "plan vectoriel",
+    "intersection de sous-espaces",
+    "générateur d'un sous-espace"
+  ],
+  "methods": [
+    "détermination d'une base",
+    "résolution d'un système d'équations linéaires",
+    "analyse de la dimension de l'intersection"
+  ],
+  "objects": [
+    "plan vectoriel",
+    "système d'équations linéaires",
+    "vecteurs de R^3"
+  ],
+  "content_hash": "d2b42f1772ab491e616d009371267eb5b7a6c00e686e396d2d1c5368b92e7e78",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:47:13.748Z"
+}

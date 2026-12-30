@@ -1,28 +1,28 @@
 {
   "uuid": "oiv8",
   "source_path": "exo7/2-L1/oiv8.tex",
-  "summary": "On considère une fonction continue positive sur un intervalle [a, b] et on étudie le comportement asymptotique de l'intégrale de la puissance n-ième de cette fonction.",
+  "summary": "L'exercice demande de démontrer que la limite, quand $n$ tend vers l'infini, de la racine $n$-ième de l'intégrale de la puissance $n$-ième d'une fonction continue positive sur un segment est égale au supremum de cette fonction.",
   "concepts": [
+    "intégrale de Riemann",
+    "continuité",
+    "supremum",
     "limite de suite",
-    "intégrale de fonction continue",
-    "supremum d'une fonction",
-    "fonction positive",
-    "convergence uniforme"
+    "théorème des valeurs extrêmes"
   ],
   "methods": [
-    "étude asymptotique",
-    "comparaison de termes dominants",
-    "utilisation de la continuité"
+    "encadrement",
+    "majoration",
+    "minoration"
   ],
   "objects": [
     "fonction continue positive",
-    "intégrale sur un intervalle",
-    "puissance d'une fonction",
-    "supremum"
+    "intégrale d'une puissance",
+    "suite numérique",
+    "segment"
   ],
-  "content_hash": "f3240519c108234ce36a939cf5cf6d14b2ddc7ecc43b149f4cd9b9b7a123e406",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:47:23.060Z",
+  "content_hash": "3334a1a602e38ffbaaf508a8420aee88875172d0c84963053e09e830776b2543",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:46:32.574Z",
   "previous_content_hash": "a14c026a273595a9c31739ed50aa64cbcdee57835cf4b0cc503525b094bc074b",
   "revalidated_at": "2026-09-01T13:56:32.244Z"
 }

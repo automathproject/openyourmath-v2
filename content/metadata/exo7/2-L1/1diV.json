@@ -1,27 +1,28 @@
 {
   "uuid": "1diV",
   "source_path": "exo7/2-L1/1diV.tex",
-  "summary": "On étudie la convergence uniforme d'une suite de fonctions convexes vers une fonction continue. L'exercice demande de montrer l'existence d'un entier p tel que la fonction limite f satisfait une condition de Lipschitz uniforme, puis d'utiliser la convexité pour encadrer les fonctions de la suite.",
+  "summary": "Démontrer la convergence uniforme d'une suite de fonctions convexes sur un segment compact vers une fonction continue, à partir de la convergence simple. L'exercice s'appuie sur la construction d'une subdivision adaptée et l'encadrement des valeurs des fonctions convexes par des fonctions affines.",
   "concepts": [
+    "convexité des fonctions",
     "convergence uniforme",
-    "fonction convexe",
-    "continuité",
-    "subdivision d'un intervalle",
-    "inégalité de Lipschitz"
+    "convergence simple",
+    "continuité uniforme",
+    "théorème de Heine",
+    "croissance des pentes"
   ],
   "methods": [
+    "choix d'une subdivision régulière",
     "encadrement par des fonctions affines",
-    "utilisation de la définition de la convexité",
-    "preuve par l'absurde",
-    "passage à la limite"
+    "majoration et minoration sur un intervalle",
+    "contrôle du supréumum de l'écart"
   ],
   "objects": [
-    "suite de fonctions",
-    "fonction limite",
-    "subdivision de l'intervalle",
-    "fonctions affines"
+    "suite de fonctions convexes",
+    "fonction continue",
+    "segment compact",
+    "subdivision régulière"
   ],
-  "content_hash": "0af9f284afb9b75640605d3e7b8d444d5407a152c2c9a2790235bed113fa1592",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:55:10.556Z"
+  "content_hash": "3f44eb9c9beedb8838329cfa58f1c70653f49e753774831d0834be6d0585b373",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:12:07.161Z"
 }

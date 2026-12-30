@@ -1,0 +1,27 @@
+{
+  "uuid": "tUqX",
+  "source_path": "cours-sup/chap27/tUqX.tex",
+  "summary": "Déterminer les coefficients d'une combinaison linéaire de fonctions trigonométriques qui minimise l'erreur quadratique moyenne par rapport à la fonction exponentielle sur un intervalle donné. L'exercice s'inscrit dans le cadre de l'approximation par les moindres carrés dans un espace de fonctions continues.",
+  "concepts": [
+    "projection orthogonale",
+    "produit scalaire",
+    "famille orthogonale",
+    "espace euclidien",
+    "approximation par les moindres carrés",
+    "orthogonalité"
+  ],
+  "methods": [
+    "calcul de produits scalaires",
+    "résolution d'un système d'équations linéaires",
+    "intégration de fonctions exponentielles complexes"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "fonctions trigonométriques",
+    "sous-espace vectoriel",
+    "intégrale définie"
+  ],
+  "content_hash": "c48d306f7c850c5714e0ddfdf0ee31398d66440e11cb5e6b24cac19ba298ac10",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:44:31.473Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "waD8",
+  "source_path": "cours-sup/chap26/waD8.tex",
+  "summary": "Déterminer l'ensemble des formes p-linéaires alternées définies sur un espace vectoriel de dimension n lorsque le nombre de variables p est strictement supérieur à n. L'exercice vise à démontrer que toute telle forme est nécessairement nulle.",
+  "concepts": [
+    "forme multilinéaire alternée",
+    "principe des tiroirs",
+    "base canonique",
+    "espace vectoriel de dimension finie"
+  ],
+  "methods": [
+    "évaluation sur la base canonique",
+    "argument combinatoire par le principe des tiroirs",
+    "déduction par multilinéarité"
+  ],
+  "objects": [
+    "forme p-linéaire",
+    "espace vectoriel de dimension n",
+    "application entre ensembles finis"
+  ],
+  "content_hash": "77d0c7be0f883d52e73cad601cdae5ccacf4461d95e7d21a2f9cf50586882ae6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:00:21.095Z"
+}

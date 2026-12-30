@@ -1,30 +1,29 @@
 {
   "uuid": "ZVRW",
   "source_path": "exo7/2-L1/ZVRW.tex",
-  "summary": "L'exercice demande d'abord de prouver une inégalité encadrant la fonction logarithme naturel par des expressions polynomiales. Ensuite, il s'agit de calculer la limite d'un produit infini de termes exponentiels, en exploitant la première inégalité.",
+  "summary": "L'exercice demande d'abord d'établir un encadrement de la fonction logarithme népérien pour x positif. Il s'agit ensuite de déterminer la limite d'un produit dont les termes dépendent de n.",
   "concepts": [
-    "inégalité de Taylor",
-    "fonction logarithme",
-    "limite de suites",
-    "produit infini",
-    "fonction exponentielle",
-    "somme de Riemann"
+    "encadrement",
+    "croissance d'une fonction",
+    "limite de suite",
+    "somme de Riemann",
+    "logarithme népérien",
+    "exponentielle"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de termes",
-    "passage à la limite",
-    "approximation exponentielle"
+    "étude de fonction",
+    "calcul de dérivée",
+    "passage au logarithme",
+    "approximation d'une intégrale"
   ],
   "objects": [
-    "fonction ln(1+x)",
-    "produit de termes exponentiels",
-    "suite numérique",
-    "inégalité"
+    "fonction logarithme",
+    "produit fini",
+    "suite numérique"
   ],
-  "content_hash": "dbd8839a90542fe5173df4b2eb45c642fac4dc906d80e941b3a62c6d3e4c1335",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:33:46.699Z",
+  "content_hash": "01e4178fc08960466dfd94ab8681f0f92703b857195cb1aa7b3835fb7ecc7cf6",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:42:15.267Z",
   "previous_content_hash": "13980bb3e4f615cc00e0b3d9ad59e5f9173f6bff4d642260d4a02d2409c768a9",
   "revalidated_at": "2026-09-01T13:56:30.365Z"
 }

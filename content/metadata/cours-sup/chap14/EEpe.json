@@ -1,0 +1,26 @@
+{
+  "uuid": "EEpe",
+  "source_path": "cours-sup/chap14/EEpe.tex",
+  "summary": "L'exercice demande de démontrer que la fonction x/(exp(x) - 1) admet un prolongement de classe C¹ sur R, en déterminant explicitement la valeur et la dérivée en zéro. Il s'agit ensuite d'établir l'équation de la tangente au graphe en l'origine et d'analyser la position relative de la courbe par rapport à cette droite.",
+  "concepts": [
+    "développement limité",
+    "prolongement de classe C¹",
+    "dérivabilité en un point",
+    "tangente au graphe",
+    "position relative d'une courbe et d'une droite"
+  ],
+  "methods": [
+    "calcul de développement limité à l'ordre 2",
+    "division de séries entières",
+    "analyse asymptotique",
+    "étude du signe d'une fonction par développement limité"
+  ],
+  "objects": [
+    "fonction rationnelle exponentielle",
+    "tangente",
+    "graphe d'une fonction"
+  ],
+  "content_hash": "dcbee8271a576cddb5654e2a62b20b8a1e725f0ffb88d24b33d9b9ed1c7ff398",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:06:04.209Z"
+}

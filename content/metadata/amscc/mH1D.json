@@ -1,27 +1,31 @@
 {
   "uuid": "mH1D",
   "source_path": "amscc/mH1D.tex",
-  "summary": "L'exercice demande d'associer six fonctions de deux variables à leurs surfaces représentatives correspondantes. Les fonctions incluent des expressions polynomiales, trigonométriques et rationnelles.",
+  "summary": "Associer six fonctions de deux variables à leurs surfaces représentatives correspondantes parmi six graphiques proposés. L'exercice vise à identifier la géométrie de la surface (symétries, singularités, comportement asymptotique) à partir de l'expression analytique de la fonction.",
   "concepts": [
-    "fonction de deux variables",
+    "fonction de plusieurs variables",
     "surface représentative",
-    "fonction polynomiale",
-    "fonction trigonométrique",
-    "fonction rationnelle",
-    "valeur absolue"
+    "symétrie",
+    "signe d'une fonction",
+    "ensemble des zéros",
+    "surface de révolution"
   ],
   "methods": [
-    "représentation graphique",
-    "analyse de symétrie",
-    "identification de points critiques"
+    "analyse du signe",
+    "identification des symétries",
+    "détermination des ensembles de zéros",
+    "analyse du comportement local et asymptotique"
   ],
   "objects": [
     "fonction de deux variables",
-    "surface dans l'espace 3D"
+    "surface représentative",
+    "valeurs absolues",
+    "polynôme",
+    "fonction trigonométrique"
   ],
-  "content_hash": "f75a12fe9dbf59cf6eae10b6b605c9c1cd56c526814142acece7f8af799c8fa7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-08-25T12:25:02.945Z",
+  "content_hash": "f10740e037b7477827e84207f95d2924c70a778d80c8dac070a9b96a26089e6f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:16:38.646Z",
   "previous_content_hash": "ce58faca7bdb62d86181aed1c9e53427c33d9fe42e7b6c6794443a43adb137f3",
   "revalidated_at": "2026-11-08T17:04:11.040Z"
 }

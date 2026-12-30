@@ -1,0 +1,25 @@
+{
+  "uuid": "LofS",
+  "source_path": "cours-sup/chap04/LofS.tex",
+  "summary": "Démontrer deux inégalités fondamentales impliquant les fonctions sinus hyperbolique et cosinus hyperbolique. L'exercice consiste à établir que sh(x) est majoré par x pour x positif et que ch(x) est minoré par 1 plus x au carré divisé par 2 pour tout réel.",
+  "concepts": [
+    "fonctions hyperboliques",
+    "étude de fonction",
+    "monotonie",
+    "dérivabilité",
+    "inégalité"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "analyse du signe de la dérivée",
+    "étude des variations"
+  ],
+  "objects": [
+    "fonction sinus hyperbolique",
+    "fonction cosinus hyperbolique",
+    "polynôme du second degré"
+  ],
+  "content_hash": "af0647b3520ee40b79325395e5262964526ac88f173a4a9435223e0d6b18185e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:23:47.196Z"
+}

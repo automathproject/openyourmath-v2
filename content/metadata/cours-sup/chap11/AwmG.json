@@ -1,0 +1,25 @@
+{
+  "uuid": "AwmG",
+  "source_path": "cours-sup/chap11/AwmG.tex",
+  "summary": "Démontrer qu'une fonction réelle croissante, admettant une limite finie à l'infini et dont le taux d'accroissement est croissant, est nécessairement constante. L'exercice s'inscrit dans l'étude des propriétés de continuité et de croissance des fonctions réelles.",
+  "concepts": [
+    "croissance d'une fonction",
+    "limite finie à l'infini",
+    "taux d'accroissement",
+    "raisonnement par l'absurde",
+    "monotonie"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "majoration par une fonction affine",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "taux d'accroissement",
+    "limite"
+  ],
+  "content_hash": "031abb4856bc0ba160085b1a5ca699b1a8c7648b1d1454129943fa463e74c2c9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:08:15.133Z"
+}

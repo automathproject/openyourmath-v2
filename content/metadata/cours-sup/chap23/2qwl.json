@@ -1,0 +1,25 @@
+{
+  "uuid": "2qwl",
+  "source_path": "cours-sup/chap23/2qwl.tex",
+  "summary": "Démontrer que deux sous-espaces vectoriels de dimension un, définis par les axes coordonnés du plan, forment une somme directe égale à l'espace vectoriel entier. L'exercice consiste à vérifier les conditions de la somme directe : l'intersection réduite au vecteur nul et la génération de l'espace total par la somme des deux sous-espaces.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "intersection de sous-espaces",
+    "génération d'un espace vectoriel",
+    "base canonique"
+  ],
+  "methods": [
+    "vérification de l'intersection triviale",
+    "décomposition d'un vecteur générique",
+    "identification de la base"
+  ],
+  "objects": [
+    "sous-espaces vectoriels de dimension un",
+    "espace vectoriel de dimension deux",
+    "vecteurs de base"
+  ],
+  "content_hash": "5204e1306a24d5a1b1f8034b761812022db4d6e841b81bca6124489a928bb68d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:46:34.544Z"
+}

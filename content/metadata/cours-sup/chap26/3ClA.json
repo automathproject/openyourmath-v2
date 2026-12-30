@@ -1,0 +1,27 @@
+{
+  "uuid": "3ClA",
+  "source_path": "cours-sup/chap26/3ClA.tex",
+  "summary": "L'exercice demande d'exprimer le déterminant d'une matrice B, dont les colonnes sont les sommes des colonnes d'une matrice A excluant la colonne correspondante, en fonction du déterminant de A. Il s'agit de déterminer la relation algébrique entre les deux déterminants via les propriétés des opérations sur les colonnes.",
+  "concepts": [
+    "déterminant",
+    "multilinearité",
+    "produit matriciel",
+    "polynôme",
+    "matrice identité",
+    "matrice de tous les uns"
+  ],
+  "methods": [
+    "factorisation matricielle",
+    "calcul de déterminant par opérations sur les colonnes",
+    "interpolation polynomiale",
+    "limite"
+  ],
+  "objects": [
+    "matrice carrée",
+    "vecteurs colonnes",
+    "matrice de changement de base"
+  ],
+  "content_hash": "3f27b1cb4cd2b06e466f5e44b8614b6315fecc115e1ddad2a0a8e53458a66dfc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:47:23.273Z"
+}

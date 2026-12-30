@@ -1,27 +1,28 @@
 {
   "uuid": "U3cX",
   "source_path": "exo7/2-L1/U3cX.tex",
-  "summary": "On définit une fonction φ(x,y) sur un ensemble E de couples d'éléments de [a,b] avec x < y. On demande de montrer que l'image de E par φ est un intervalle, puis d'en déduire que l'image de la dérivée de f sur [a,b] est un intervalle.",
+  "summary": "Démontrer que l'image d'un ensemble convexe par la fonction des taux d'accroissement d'une fonction dérivable est un intervalle, en utilisant la continuité et le théorème des valeurs intermédiaires. En déduire que l'image de l'intervalle par la dérivée est également un intervalle, en s'appuyant sur le théorème des accroissements finis et la définition de la dérivée comme limite des taux d'accroissement.",
   "concepts": [
+    "théorème des valeurs intermédiaires",
+    "théorème des accroissements finis",
+    "convexité",
     "dérivabilité",
-    "image d'un ensemble",
-    "intervalle",
-    "fonction de deux variables",
-    "continuité",
-    "théorème des valeurs intermédiaires"
+    "taux d'accroissement",
+    "propriété de l'intervalle"
   ],
   "methods": [
-    "étude de la continuité",
-    "application du théorème des valeurs intermédiaires",
-    "analyse de l'image d'une fonction"
+    "paramétrisation de segment",
+    "argument de continuité",
+    "inclusion d'ensembles",
+    "limite de taux d'accroissement"
   ],
   "objects": [
-    "fonction dérivable",
-    "ensemble de couples",
-    "fonction de deux variables",
-    "image d'un ensemble"
+    "fonction réelle dérivable",
+    "ensemble convexe",
+    "image d'un ensemble",
+    "taux d'accroissement"
   ],
-  "content_hash": "cd118ddf3d80f53110f46b282e10441de875c9db89088e7cb0957e9246ccba64",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:10:07.179Z"
+  "content_hash": "d797048a7661b2f473707126b20c24d441104f9dbff93a5b2f7bf6302b135a04",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:28:45.247Z"
 }

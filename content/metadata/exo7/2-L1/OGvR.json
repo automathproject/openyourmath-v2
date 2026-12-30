@@ -1,27 +1,28 @@
 {
   "uuid": "OGvR",
   "source_path": "exo7/2-L1/OGvR.tex",
-  "summary": "Montrer l'existence d'un angle θ dans l'intervalle ]0, π/2[ tel que pour tout réel α, les trois termes sin²(θ-α), sin²θ, sin²(θ+α) forment une suite arithmétique.",
+  "summary": "Démontrer l'existence d'un angle réel dans l'intervalle ouvert ]0, pi/2[ tel que les carrés des sinus de trois angles formant une suite arithmétique soient eux-mêmes en progression arithmétique, indépendamment de la valeur d'un paramètre angulaire.",
   "concepts": [
     "progression arithmétique",
-    "fonction sinus",
-    "limite de fonction",
-    "continuité",
-    "valeur intermédiaire"
+    "identités trigonométriques",
+    "formules de transformation de somme en produit",
+    "équation trigonométrique",
+    "propriété de symétrie"
   ],
   "methods": [
-    "manipulation trigonométrique",
-    "résolution d'équation",
-    "utilisation de la continuité"
+    "utilisation de la condition d'arithméticité",
+    "simplification par identités trigonométriques",
+    "factorisation de l'expression trigonométrique",
+    "résolution d'équation trigonométrique"
   ],
   "objects": [
-    "fonction trigonométrique",
-    "suite arithmétique",
-    "angle réel"
+    "fonction sinus",
+    "angle réel",
+    "suite de nombres réels"
   ],
-  "content_hash": "85fd0d25aafd698c0c1294009889a40ab2599ba5a7ffe2e2a93d41c0142bfd1f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:17:49.604Z",
+  "content_hash": "e3a065263e06e55a0360ee89a683606c921ebeed021ea484e875c188394003d8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:42:27.524Z",
   "previous_content_hash": "140bccc5c4725cf7949f6a39517b48daa63da51d511e3cf46e4d2b1246961388",
   "revalidated_at": "2026-09-01T13:56:29.442Z"
 }

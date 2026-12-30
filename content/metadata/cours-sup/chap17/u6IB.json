@@ -1,0 +1,23 @@
+{
+  "uuid": "u6IB",
+  "source_path": "cours-sup/chap17/u6IB.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction de deux variables admet une dérivée directionnelle en un point singulier pour tout vecteur directeur, tout en montrant que cette fonction n'est pas continue en ce même point. Il s'agit de construire un contre-exemple illustrant l'indépendance entre l'existence des dérivées directionnelles et la continuité.",
+  "concepts": [
+    "dérivée directionnelle",
+    "continuité d'une fonction de plusieurs variables",
+    "contre-exemple",
+    "limite d'une fonction de deux variables"
+  ],
+  "methods": [
+    "calcul de la limite du taux d'accroissement",
+    "recherche de chemins de limites divergents"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "vecteur directeur",
+    "point singulier"
+  ],
+  "content_hash": "9d8e2e41f48e42618d5ea0c7bfdcd3d061cb3c59fb8abd2b98c301e6c5ab86cf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:18:03.243Z"
+}

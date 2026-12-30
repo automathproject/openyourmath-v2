@@ -1,0 +1,27 @@
+{
+  "uuid": "q5oI",
+  "source_path": "cours-sup/chap12/q5oI.tex",
+  "summary": "Démontrer une inégalité impliquant le logarithme naturel de la moyenne arithmétique de deux réels strictement supérieurs à 1, en l'exprimant sous forme de moyenne géométrique des logarithmes. L'exercice s'appuie sur l'étude de la concavité de la fonction composée logarithme de logarithme.",
+  "concepts": [
+    "concavité",
+    "dérivabilité",
+    "inégalité de Jensen",
+    "monotonie de la fonction exponentielle",
+    "propriétés du logarithme"
+  ],
+  "methods": [
+    "calcul de la dérivée seconde",
+    "application de la définition de la concavité",
+    "choix du paramètre de convexité",
+    "utilisation de la croissance de l'exponentielle"
+  ],
+  "objects": [
+    "fonction composée logarithme de logarithme",
+    "moyenne arithmétique",
+    "moyenne géométrique",
+    "réels strictement positifs"
+  ],
+  "content_hash": "40a733abc779b7a0dc76d6e8169652a5f362a715d4df2333280c6c578a6b86e6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:41:50.974Z"
+}

@@ -1,25 +1,27 @@
 {
   "uuid": "Da0L",
   "source_path": "exo7/2-L1/Da0L.tex",
-  "summary": "L'exercice demande de prouver que les dérivées d'ordre k < n de la fonction f(t) = (t² - 1)ⁿ s'annulent en t = ±1, puis de calculer la dérivée d'ordre n en ces points. Enfin, il faut montrer que cette dérivée d'ordre n s'annule au moins n fois dans l'intervalle ]-1,1[.",
+  "summary": "L'exercice porte sur l'étude des dérivées successives d'un polynôme de la forme $(t^2-1)^n$ aux points $1$ et $-1$, ainsi que sur le nombre de racines de sa $n$-ième dérivée dans l'intervalle ouvert $]-1,1[$. Il s'agit de déterminer les valeurs des dérivées aux points singuliers et de prouver une propriété de multiplicité des zéros de la dérivée d'ordre maximal.",
   "concepts": [
-    "dérivée d'ordre n",
-    "fonction polynomiale",
+    "multiplicité d'une racine",
     "théorème de Rolle",
-    "dérivation successive",
-    "annulation de dérivées"
+    "dérivabilité des fonctions polynomiales",
+    "formule de Leibniz",
+    "récurrence"
   ],
   "methods": [
-    "calcul de dérivées successives",
-    "application du théorème de Rolle",
-    "développement par récurrence"
+    "factorisation du polynôme",
+    "application de la formule de Leibniz",
+    "raisonnement par récurrence",
+    "application du théorème de Rolle"
   ],
   "objects": [
-    "fonction polynomiale",
-    "dérivées d'ordre k",
-    "intervalle ]-1,1["
+    "polynôme",
+    "dérivées successives",
+    "racines d'un polynôme",
+    "intervalle ouvert"
   ],
-  "content_hash": "1af09494e28c40f9827b694b80fdeeba6edfc0d7c36b029aec8a42b5cf7fe336",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:00:56.769Z"
+  "content_hash": "317621d0a54c8f874befe80f288f9f41e617627dd350902808ff9ef47461b748",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:18:22.817Z"
 }

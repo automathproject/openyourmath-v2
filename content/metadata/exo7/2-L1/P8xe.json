@@ -1,25 +1,29 @@
 {
   "uuid": "P8xe",
   "source_path": "exo7/2-L1/P8xe.tex",
-  "summary": "On considère une fonction de classe C² vérifiant une inégalité fonctionnelle. On demande de prouver une inégalité impliquant la fonction, sa dérivée première et sa dérivée seconde.",
+  "summary": "Démontrer une inégalité différentielle impliquant la fonction, sa dérivée première et sa dérivée seconde, à partir d'une hypothèse d'inégalité fonctionnelle sur le produit de valeurs symétriques. L'exercice se situe dans le cadre de l'analyse réelle et de l'étude locale des fonctions de classe C2.",
   "concepts": [
-    "fonction de classe C²",
-    "inégalité fonctionnelle",
-    "dérivée première",
-    "dérivée seconde",
-    "développement limité"
+    "développement limité",
+    "formule de Taylor-Young",
+    "dérivabilité",
+    "inégalité différentielle",
+    "limite locale"
   ],
   "methods": [
-    "manipulation d'inégalités",
-    "utilisation des dérivées"
+    "développement limité au voisinage d'un point",
+    "produit de développements limités",
+    "passage à la limite",
+    "analyse asymptotique"
   ],
   "objects": [
-    "fonction réelle",
-    "dérivées premières et secondes"
+    "fonction de classe C2",
+    "dérivée seconde",
+    "dérivée première",
+    "produit de valeurs de fonction"
   ],
-  "content_hash": "902e9cca9d4d32b0567de3894dffd5ac31e868ec770554b8204e830ccc93cd66",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:30:14.169Z",
+  "content_hash": "02073b833429559b192ab41e4968794903126b4d3549563e5533a009077a80e1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:10:16.148Z",
   "previous_content_hash": "ef60ab5753c46689b978ec07251eeac930af81bd8768c1185d47eb591bcd9ffd",
   "revalidated_at": "2026-09-01T13:56:29.511Z"
 }

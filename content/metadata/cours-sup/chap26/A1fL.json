@@ -1,0 +1,28 @@
+{
+  "uuid": "A1fL",
+  "source_path": "cours-sup/chap26/A1fL.tex",
+  "summary": "Démontrer l'équivalence entre l'inversibilité d'une matrice à coefficients entiers avec une inverse à coefficients entiers et le fait que son déterminant soit égal à 1 ou -1. Montrer ensuite que l'ensemble de ces matrices forme un sous-groupe du groupe des matrices inversibles sur les réels.",
+  "concepts": [
+    "matrice inversible",
+    "déterminant",
+    "comatrice",
+    "sous-groupe",
+    "généralité linéaire",
+    "propriété multiplicative du déterminant"
+  ],
+  "methods": [
+    "utilisation de la formule de l'inverse par la comatrice",
+    "argument d'intégrité des coefficients",
+    "vérification des axiomes de sous-groupe",
+    "calcul du déterminant d'un produit"
+  ],
+  "objects": [
+    "matrice carrée à coefficients entiers",
+    "matrice inverse",
+    "groupe des matrices inversibles",
+    "ensemble des matrices à déterminant unitaire"
+  ],
+  "content_hash": "d7ebf93a6048755a0a40905049d13158ab9fbc01e7b9c77a66685e88f2ba2383",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:49:41.237Z"
+}

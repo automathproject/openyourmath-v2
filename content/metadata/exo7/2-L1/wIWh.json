@@ -1,25 +1,28 @@
 {
   "uuid": "wIWh",
   "source_path": "exo7/2-L1/wIWh.tex",
-  "summary": "Calculer la limite d'une somme de Riemann pour deux fonctions continues sur l'intervalle [0,1].",
+  "summary": "L'exercice demande de calculer la limite d'une somme impliquant deux fonctions continues $f$ et $g$ sur l'intervalle $[0,1]$. Il s'agit de déterminer la valeur de la limite d'une expression proche d'une somme de Riemann.",
   "concepts": [
+    "somme de Riemann",
+    "continuité uniforme",
     "intégrale de Riemann",
-    "fonction continue",
-    "limite de suite",
-    "somme de Riemann"
+    "convergence de suite",
+    "majorant"
   ],
   "methods": [
-    "approximation par des sommes de Riemann",
-    "passage à la limite"
+    "comparaison de sommes",
+    "majoration d'erreur",
+    "utilisation de la définition de la continuité uniforme"
   ],
   "objects": [
     "fonction continue",
-    "somme de Riemann",
-    "limite de suite"
+    "somme finie",
+    "limite de suite numérique",
+    "intégrale définie"
   ],
-  "content_hash": "407f7174a978b8ac5a0d189af8a93494ef6cc261bef2d3329520c36bd57ae464",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:51:50.419Z",
+  "content_hash": "f67a1e845f916fc55a34fc7a23dbd68736b1af2e2bbe499e5802c5b780207fba",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:27.557Z",
   "previous_content_hash": "205fe83d88811bb9c8fbb338544f187455f9e76ac9f548104fb47c3e153e1848",
   "revalidated_at": "2026-09-01T13:56:32.812Z"
 }

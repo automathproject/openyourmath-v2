@@ -1,26 +1,26 @@
 {
   "uuid": "skQK",
   "source_path": "exo7/2-L1/skQK.tex",
-  "summary": "L'exercice demande d'étudier la lipschitzianité de la fonction 1/x sur deux intervalles différents : ]0, +∞[ et [1, +∞[.",
+  "summary": "Déterminer si la fonction inverse est lipschitzienne sur l'intervalle ouvert ]0, +∞[ et sur l'intervalle fermé [1, +∞[. L'exercice consiste à vérifier l'existence d'une constante de Lipschitz en étudiant le comportement du rapport des différences sur ces domaines.",
   "concepts": [
-    "lipschitzianité",
-    "fonction continue",
-    "dérivée",
-    "limite",
-    "intervalle"
+    "condition de Lipschitz",
+    "bornitude",
+    "limite en un point",
+    "fonction inverse"
   ],
   "methods": [
-    "étude de la dérivée",
-    "comparaison des bornes"
+    "calcul du rapport des différences",
+    "étude de bornitude",
+    "contre-exemple par choix de points"
   ],
   "objects": [
-    "fonction 1/x",
-    "intervalle ]0, +∞[",
-    "intervalle [1, +∞["
+    "fonction réelle d'une variable",
+    "intervalle ouvert",
+    "intervalle fermé"
   ],
-  "content_hash": "64a5212f6109f5ada40ee60805259f97d1a405147446bd6e379586176f5a9d93",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:26:31.211Z",
+  "content_hash": "068249d40e77f2f8033fc98ce5defe38545fda01d6d733d502084a076fe0794d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:51:49.095Z",
   "previous_content_hash": "1361d0646169d53e4d3d8da0e53faf14ffc40f2e4abfbc05322caf0540b3fafe",
   "revalidated_at": "2026-09-01T13:56:32.561Z"
 }

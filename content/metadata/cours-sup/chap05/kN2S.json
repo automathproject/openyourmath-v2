@@ -1,0 +1,27 @@
+{
+  "uuid": "kN2S",
+  "source_path": "cours-sup/chap05/kN2S.tex",
+  "summary": "Démontrer l'existence et l'unicité d'un réel alpha tel que la fonction obtenue par multiplication d'une solution non nulle de l'équation différentielle y' - a(x)y = 0 par e^(-alpha x) soit T-périodique, où a est une fonction continue et T-périodique.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "fonction périodique",
+    "théorème fondamental de l'analyse",
+    "existence et unicité de solution",
+    "intégrale définie"
+  ],
+  "methods": [
+    "résolution par séparation des variables",
+    "étude de la périodicité par rapport au décalage T",
+    "dérivation d'une intégrale à bornes variables",
+    "calcul de la moyenne d'une fonction périodique"
+  ],
+  "objects": [
+    "solution de l'équation différentielle",
+    "fonction continue périodique",
+    "intégrale sur une période",
+    "fonction exponentielle"
+  ],
+  "content_hash": "6552dd5bfd5aa1c3d53807c7dfc2a038777e734098529161e0c9bdb986702e51",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:35:33.767Z"
+}

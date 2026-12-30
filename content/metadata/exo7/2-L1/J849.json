@@ -1,28 +1,26 @@
 {
   "uuid": "J849",
   "source_path": "exo7/2-L1/J849.tex",
-  "summary": "Calculer une intégrale dépendant de deux variables x et y, impliquant une fonction logarithme. Étudier les limites de cette intégrale lorsque x tend vers 0 puis lorsque y tend vers l'infini.",
+  "summary": "L'exercice demande le calcul d'une intégrale définie dépendant de deux paramètres, puis l'étude de ses limites successives lorsque la borne inférieure tend vers zéro et la borne supérieure vers l'infini.",
   "concepts": [
     "intégrale définie",
     "limite de fonction",
-    "fonction logarithme",
+    "croissance comparée",
     "intégrale impropre",
-    "continuité",
-    "théorème fondamental de l'analyse"
+    "continuité"
   ],
   "methods": [
-    "changement de variable",
     "intégration par parties",
-    "passage à la limite sous le signe intégrale",
-    "développement limité"
+    "calcul de primitive",
+    "développement limité",
+    "encadrement"
   ],
   "objects": [
-    "fonction de deux variables",
-    "intégrale impropre",
-    "limite de fonction",
-    "fonction logarithme"
+    "fonction logarithme",
+    "fonction arc tangente",
+    "intégrale à paramètres"
   ],
-  "content_hash": "0c19f6332cf165754eec7c90d775dd3d44667856801de65948f02d92f341d8f5",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:32:05.080Z"
+  "content_hash": "cae46c4d61ab541e9a87e74e2a599a063d71401bad67c14821356883cb364c4a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:36:49.016Z"
 }

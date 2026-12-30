@@ -1,0 +1,26 @@
+{
+  "uuid": "srvH",
+  "source_path": "cours-sup/chap11/srvH.tex",
+  "summary": "Étude de la continuité sur l'ensemble des réels de deux fonctions combinant la partie entière et des opérations algébriques (racine carrée, carré). L'exercice demande de vérifier la continuité en distinguant les points entiers des autres points réels.",
+  "concepts": [
+    "continuité d'une fonction",
+    "partie entière",
+    "limite à gauche",
+    "limite à droite",
+    "voisinage d'un point"
+  ],
+  "methods": [
+    "analyse par cas",
+    "calcul de limites unilatérales",
+    "restriction locale de la fonction"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "partie entière",
+    "racine carrée",
+    "polynôme"
+  ],
+  "content_hash": "a6b91f3bbb9e38da63a0e4acba84d6b7446c52782f03c6236d144423a777f32d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:52:00.785Z"
+}

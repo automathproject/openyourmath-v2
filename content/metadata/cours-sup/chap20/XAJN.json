@@ -1,0 +1,24 @@
+{
+  "uuid": "XAJN",
+  "source_path": "cours-sup/chap20/XAJN.tex",
+  "summary": "L'exercice demande de démontrer que si un nombre de la forme $a^n+1$ est premier, alors l'exposant $n$ doit être une puissance de 2. Il aborde également la validité de la conjecture sur la primalité des nombres de Fermat.",
+  "concepts": [
+    "nombre premier",
+    "divisibilité",
+    "nombre de Fermat",
+    "raisonnement par contraposée"
+  ],
+  "methods": [
+    "factorisation",
+    "somme télescopique",
+    "recherche de contre-exemple"
+  ],
+  "objects": [
+    "entier naturel",
+    "puissance de 2",
+    "polynôme"
+  ],
+  "content_hash": "aa977c6843790053ab2c4b1234a97b611d35b9e66267415fd39f01e164633d53",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:28:21.600Z"
+}

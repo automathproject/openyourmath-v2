@@ -1,0 +1,25 @@
+{
+  "uuid": "NVZG",
+  "source_path": "cours-sup/chap11/NVZG.tex",
+  "summary": "Démontrer qu'une fonction réelle continue et périodique est uniformément continue sur l'ensemble des réels. L'exercice s'appuie sur la réduction du problème à un intervalle compact grâce à la périodicité.",
+  "concepts": [
+    "continuité uniforme",
+    "théorème de Heine",
+    "périodicité",
+    "continuité",
+    "compacité"
+  ],
+  "methods": [
+    "réduction à un intervalle compact",
+    "translation par la période",
+    "choix du pas de discrétisation"
+  ],
+  "objects": [
+    "fonction réelle",
+    "intervalle compact",
+    "période"
+  ],
+  "content_hash": "f9a6c9286814bac8102fc7f97b9a4c3abeeba70e3fa5091ad0d1fc34c8052c22",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:36:48.730Z"
+}

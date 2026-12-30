@@ -1,0 +1,28 @@
+{
+  "uuid": "TtEa",
+  "source_path": "cours-sup/chap12/TtEa.tex",
+  "summary": "Déterminer l'ensemble des solutions d'une équation différentielle linéaire du premier ordre sur un intervalle ouvert, puis étudier l'existence d'une solution prolongeable par dérivation sur un intervalle fermé. L'exercice implique l'analyse du comportement asymptotique de la dérivée à la frontière de l'intervalle pour garantir la régularité de la solution.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "solution générale",
+    "théorème de la limite de la dérivée",
+    "dérivabilité",
+    "équivalent asymptotique",
+    "prolongement par continuité"
+  ],
+  "methods": [
+    "variation de la constante",
+    "analyse de la limite de la dérivée",
+    "utilisation d'équivalents",
+    "résolution de l'équation homogène"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction arcsinus",
+    "intervalle ouvert",
+    "intervalle fermé"
+  ],
+  "content_hash": "aafa4e7e593c1aa652f466dd3fc01f5439f758d1ef459b35c03e5dd2807dc819",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:30:45.656Z"
+}

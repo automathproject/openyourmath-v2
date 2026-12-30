@@ -1,0 +1,25 @@
+{
+  "uuid": "6PPX",
+  "source_path": "cours-sup/chap26/6PPX.tex",
+  "summary": "Démontrer qu'une matrice antisymétrique d'ordre impair n'est pas inversible. L'exercice s'appuie sur les propriétés algébriques du déterminant pour établir l'annulation de celui-ci.",
+  "concepts": [
+    "matrice antisymétrique",
+    "déterminant",
+    "inversibilité",
+    "transposée d'une matrice",
+    "propriétés multiplicatives du déterminant"
+  ],
+  "methods": [
+    "utilisation de la relation det(A) = det(tA)",
+    "linéarité du déterminant par rapport aux colonnes",
+    "démonstration par l'absurde"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant",
+    "matrice transposée"
+  ],
+  "content_hash": "6ec8a26e51fdd07b1d638d59de4c6f6c3bed5a9548b09d3941e69c95708673e1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:47:33.740Z"
+}

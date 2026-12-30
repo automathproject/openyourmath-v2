@@ -1,0 +1,27 @@
+{
+  "uuid": "ISol",
+  "source_path": "cours-sup/chap12/ISol.tex",
+  "summary": "L'exercice demande d'étudier la dérivabilité et la monotonie de la fonction $x \\mapsto \\frac{1}{x \\ln x}$, puis d'établir une inégalité encadrant les accroissements de la fonction composée $\\ln(\\ln x)$ sur des intervalles entiers. L'objectif final est de démontrer la divergence vers l'infini de la suite des sommes partielles de la série harmonique logarithmique.",
+  "concepts": [
+    "dérivabilité",
+    "monotonie d'une fonction",
+    "inégalité des accroissements finis",
+    "divergence d'une suite",
+    "série harmonique logarithmique"
+  ],
+  "methods": [
+    "calcul de dérivée",
+    "application de l'inégalité des accroissements finis",
+    "somme télescopique",
+    "comparaison de suites"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "suite numérique",
+    "somme de termes",
+    "logarithme composé"
+  ],
+  "content_hash": "de596ed459ca6649c760f376b40c3a374f6a1509e08e455c73870273ea0b537c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:21:00.509Z"
+}

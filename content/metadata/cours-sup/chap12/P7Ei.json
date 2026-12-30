@@ -1,0 +1,26 @@
+{
+  "uuid": "P7Ei",
+  "source_path": "cours-sup/chap12/P7Ei.tex",
+  "summary": "Démontrer qu'une fonction réelle définie sur un intervalle est constante sous l'hypothèse qu'elle satisfait une condition de Hölder avec un exposant strictement supérieur à 1. L'exercice relie la régularité de la fonction à sa dérivabilité et à la nullité de sa dérivée.",
+  "concepts": [
+    "condition de Hölder",
+    "dérivabilité",
+    "taux d'accroissement",
+    "théorème de majoration",
+    "dérivée nulle",
+    "fonction constante"
+  ],
+  "methods": [
+    "estimation du taux d'accroissement",
+    "passage à la limite",
+    "application du théorème de majoration"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "intervalle ouvert",
+    "taux d'accroissement"
+  ],
+  "content_hash": "51f6ba82efc2e3c9a5bc29afea89eb1211ad75586d70599400d476bb3a37f285",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:25:04.972Z"
+}

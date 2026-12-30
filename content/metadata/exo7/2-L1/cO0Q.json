@@ -1,28 +1,27 @@
 {
   "uuid": "cO0Q",
   "source_path": "exo7/2-L1/cO0Q.tex",
-  "summary": "L'exercice demande de démontrer que l'ensemble des fonctions continues affines par morceaux est dense dans l'ensemble des fonctions continues sur un intervalle borné [a, b].",
+  "summary": "Démontrer que l'ensemble des fonctions continues affines par morceaux est dense dans l'ensemble des fonctions continues sur un intervalle compact. L'exercice consiste à construire, pour toute fonction continue donnée et toute précision positive, une fonction affine par morceaux qui l'approxime uniformément.",
   "concepts": [
     "densité d'un ensemble de fonctions",
-    "fonction continue affine par morceaux",
-    "fonction continue",
-    "intervalle borné",
-    "approximation uniforme"
+    "continuité uniforme",
+    "théorème de Heine",
+    "approximation uniforme",
+    "fonction continue par morceaux"
   ],
   "methods": [
-    "approximation par des fonctions affines",
-    "utilisation de la densité",
-    "construction explicite de fonctions affines"
+    "construction d'une subdivision",
+    "interpolation linéaire",
+    "estimation d'erreur par convexité"
   ],
   "objects": [
-    "ensemble de fonctions",
-    "intervalle [a, b]",
-    "fonction continue affine par morceaux",
-    "fonction continue"
+    "fonction continue",
+    "fonction affine par morceaux",
+    "intervalle compact"
   ],
-  "content_hash": "0e485b9e7ba023909b0d7ec7e0d000a3eb840e75458f028dbe4731d1a1701ee3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:21:08.774Z",
+  "content_hash": "f84478aaffeba0d52d197429f7c957cd25a5b6ef5b369980bb75bd30fc3a6ab6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:41:57.789Z",
   "previous_content_hash": "2c092a1fc94a21b652445a0f386e9ee88cf1b373e50249015b040a64b753ab71",
   "revalidated_at": "2026-09-01T13:56:30.615Z"
 }

@@ -1,0 +1,26 @@
+{
+  "uuid": "BJ8o",
+  "source_path": "cours-sup/chap14/BJ8o.tex",
+  "summary": "Détermination des branches infinies et des asymptotes obliques de la fonction définie par le produit d'un terme polynomial et d'une arctangente. L'exercice consiste à analyser le comportement asymptotique de la courbe aux bornes infinies en identifiant la droite asymptote et la position relative de la courbe.",
+  "concepts": [
+    "développement limité",
+    "asymptote oblique",
+    "branche infinie",
+    "comportement asymptotique",
+    "continuité"
+  ],
+  "methods": [
+    "changement de variable",
+    "développement limité de l'arctangente",
+    "composition de développements limités",
+    "analyse du signe du reste"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "produit de fonctions",
+    "droite asymptote"
+  ],
+  "content_hash": "3a6b3b0e5d9202b6abd060b3ce58afd2582668445dd5e69bb2d1f68036149443",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:05:12.457Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "77xg",
+  "source_path": "cours-sup/chap27/77xg.tex",
+  "summary": "Démontrer l'inégalité de Bessel pour une famille orthonormale dans un espace préhilbertien réel. L'exercice consiste à montrer que la somme des carrés des coefficients de Fourier d'un vecteur est majorée par le carré de sa norme.",
+  "concepts": [
+    "espace préhilbertien",
+    "famille orthonormale",
+    "projection orthogonale",
+    "orthogonalité",
+    "inégalité de Bessel"
+  ],
+  "methods": [
+    "décomposition orthogonale",
+    "calcul de norme par orthogonalité",
+    "projection sur un sous-espace vectoriel"
+  ],
+  "objects": [
+    "vecteur",
+    "famille orthonormale",
+    "sous-espace vectoriel engendré par une famille finie"
+  ],
+  "content_hash": "e019faae6bb9bcfed2907d79a8b2944ff5a10c1cbe9b32269950774ba2a39891",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:38:10.711Z"
+}

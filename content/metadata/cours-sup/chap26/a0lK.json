@@ -1,0 +1,26 @@
+{
+  "uuid": "a0lK",
+  "source_path": "cours-sup/chap26/a0lK.tex",
+  "summary": "Calcul du déterminant d'une matrice carrée dont les diagonales sont nulles et les autres coefficients égaux à un. L'exercice exploite ensuite ce résultat pour comparer le nombre de dérangements pairs et impairs dans le groupe symétrique.",
+  "concepts": [
+    "déterminant",
+    "signature d'une permutation",
+    "dérangement",
+    "groupe symétrique",
+    "propriétés multilinéaires du déterminant"
+  ],
+  "methods": [
+    "combinaisons linéaires de colonnes",
+    "factorisation de déterminant",
+    "développement par la formule du déterminant",
+    "analyse de parité"
+  ],
+  "objects": [
+    "matrice carrée",
+    "permutation",
+    "ensemble des dérangements"
+  ],
+  "content_hash": "7059b270e768036ec14a62a2053e14dfddc0c1748a593b72fdfd2710abec3dc5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:55:04.779Z"
+}

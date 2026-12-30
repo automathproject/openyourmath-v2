@@ -1,0 +1,27 @@
+{
+  "uuid": "3NRG",
+  "source_path": "cours-sup/chap27/3NRG.tex",
+  "summary": "L'exercice demande de caractériser les bases orthonormales dans un espace euclidien via la notion de famille presque orthogonale et de démontrer la liberté linéaire de toute famille satisfaisant cette condition. Il s'agit de relier les propriétés métriques de la norme aux propriétés algébriques de la famille de vecteurs.",
+  "concepts": [
+    "espace euclidien",
+    "produit scalaire",
+    "norme euclidienne",
+    "famille libre",
+    "base orthonormale",
+    "orthogonalité"
+  ],
+  "methods": [
+    "identité du polynôme",
+    "équivalence par double implication",
+    "analyse de combinaison linéaire nulle",
+    "utilisation des inégalités de norme"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "combinaison linéaire",
+    "norme d'un vecteur"
+  ],
+  "content_hash": "6e9ec6ef73731385572bba963720b5128acf5d7cad7bd944150250327e4e82a0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:37:44.281Z"
+}

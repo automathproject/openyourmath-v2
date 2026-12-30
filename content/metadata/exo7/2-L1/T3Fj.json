@@ -1,28 +1,28 @@
 {
   "uuid": "T3Fj",
   "source_path": "exo7/2-L1/T3Fj.tex",
-  "summary": "L'exercice demande de calculer l'aire d'une courbe paramétrée en deux façons : par intégration directe et en exploitant sa nature géométrique. La courbe est définie par des fonctions trigonométriques avec un paramètre λ.",
+  "summary": "L'exercice demande de construire une courbe paramétrée et de calculer l'aire de la région qu'elle délimite. Le calcul doit être effectué via une intégrale et par une approche géométrique.",
   "concepts": [
     "courbe paramétrée",
-    "aire sous une courbe",
-    "intégrale paramétrique",
-    "changement de variable",
-    "paramétrisation cartésienne",
-    "géométrie différentielle"
+    "aire d'une région plane",
+    "coordonnées polaires",
+    "conique",
+    "ellipse",
+    "excentricité"
   ],
   "methods": [
-    "intégration paramétrique",
-    "changement de variable trigonométrique",
-    "calcul d'aire par paramétrisation",
-    "reconnaissance de conique"
+    "formule de l'aire pour une courbe paramétrée",
+    "changement de variable",
+    "substitution trigonométrique",
+    "intégration de fonctions rationnelles"
   ],
   "objects": [
-    "courbe paramétrée",
+    "courbe fermée",
     "intégrale définie",
-    "paramètre λ",
-    "aire plane"
+    "paramètre réel",
+    "équation polaire"
   ],
-  "content_hash": "abd9d67c92400c082fcfb1c62c46edf2427fc1a1ce0738fcf883e654de5e9ed1",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-28T08:39:28.010Z"
+  "content_hash": "6397d226a8bfc18901a56fa98a016aaf741bb0723af70cd765d040abc77f603a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:34.381Z"
 }

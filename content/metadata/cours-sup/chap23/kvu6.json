@@ -1,0 +1,26 @@
+{
+  "uuid": "kvu6",
+  "source_path": "cours-sup/chap23/kvu6.tex",
+  "summary": "Démontrer que l'ensemble complémentaire d'un sous-espace vectoriel strict est stable par addition avec les vecteurs du sous-espace. En déduire que le sous-espace engendré par ce complémentaire est l'espace vectoriel entier.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "sous-espace engendré",
+    "complémentaire d'un sous-espace",
+    "combinaison linéaire",
+    "stabilité par addition"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "décomposition en combinaison linéaire",
+    "inclusion d'ensembles"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "sous-espace vectoriel",
+    "ensemble complémentaire",
+    "vecteur"
+  ],
+  "content_hash": "b680a6c269ed0fc79af988b0a18207a9c500cba18e60d806808c6004608997ce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:02:19.792Z"
+}

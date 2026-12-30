@@ -1,26 +1,27 @@
 {
   "uuid": "9XMd",
   "source_path": "exo7/2-L1/9XMd.tex",
-  "summary": "Calcul de la dérivée n-ième d'une fonction polynomiale et utilisation de cette dérivée pour déterminer la somme des carrés des coefficients binomiaux.",
+  "summary": "Calculer la dérivée n-ième d'une fonction polynomiale définie comme le produit de deux puissances de binômes, puis utiliser ce résultat pour déterminer la valeur d'une somme de carrés de coefficients binomiaux.",
   "concepts": [
-    "dérivation",
+    "formule de Leibniz",
+    "dérivabilité des fonctions polynomiales",
     "coefficient binomial",
-    "polynôme",
-    "somme des carrés"
+    "identité combinatoire"
   ],
   "methods": [
-    "développement en série",
-    "calcul de dérivée",
-    "utilisation de la formule du binôme"
+    "application de la formule de Leibniz",
+    "calcul de dérivées successives",
+    "comparaison de coefficients",
+    "substitution de paramètres"
   ],
   "objects": [
-    "fonction polynomiale",
-    "dérivée n-ième",
-    "coefficient binomial"
+    "polynôme",
+    "somme de carrés de coefficients binomiaux",
+    "dérivée d'ordre n"
   ],
-  "content_hash": "fbd132bbff8e9c0191b1519879a0473801e45bfa8a08f61777354519c1ea7f7c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:58:32.328Z",
+  "content_hash": "1805043419c4da3823ad9edd833baa06d7602f2c33b4e4b91af9b28ef95ac587",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:15:36.745Z",
   "previous_content_hash": "4f40cbdd745c11df9f2d41626ecd97e452030a91e50c49e38fa511d5aa451625",
   "revalidated_at": "2026-09-01T13:56:28.333Z"
 }

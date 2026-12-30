@@ -1,0 +1,25 @@
+{
+  "uuid": "JyWr",
+  "source_path": "cours-sup/chap27/JyWr.tex",
+  "summary": "Démontrer une inégalité entre une somme pondérée par une injection des entiers naturels et la somme des premiers termes de la série harmonique. En déduire la divergence de la série associée à l'image de l'injection.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "série harmonique",
+    "injection",
+    "divergence de série",
+    "majoration de somme"
+  ],
+  "methods": [
+    "application de l'inégalité de Cauchy-Schwarz",
+    "majoration par réarrangement",
+    "comparaison avec le logarithme"
+  ],
+  "objects": [
+    "somme finie",
+    "suite d'entiers naturels",
+    "injection"
+  ],
+  "content_hash": "4ad908e6aa3688f5eddb36de1493045a13261eb822d88b9aba40e36c0e717f41",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:40:03.511Z"
+}

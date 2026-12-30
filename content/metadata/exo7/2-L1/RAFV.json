@@ -1,28 +1,27 @@
 {
   "uuid": "RAFV",
   "source_path": "exo7/2-L1/RAFV.tex",
-  "summary": "L'exercice demande de démontrer une borne supérieure sur le nombre de racines réelles distinctes d'un polynôme de degré n selon que n est pair ou impair.",
+  "summary": "Démontrer une borne supérieure sur le nombre de racines réelles distinctes d'un polynôme de degré n de la forme x^n + ax + b, en distinguant les cas où n est pair ou impair. L'exercice s'inscrit dans l'étude de la dérivabilité et des propriétés des fonctions polynomiales.",
   "concepts": [
-    "polynôme",
-    "racine réelle",
-    "fonction dérivée",
-    "théorème des valeurs intermédiaires",
     "théorème de Rolle",
-    "nombre de racines d'un polynôme"
+    "dérivabilité",
+    "monotonie stricte",
+    "polynôme",
+    "racine réelle"
   ],
   "methods": [
-    "analyse des variations",
-    "étude du signe de la dérivée",
-    "comparaison des racines"
+    "analyse du signe de la dérivée",
+    "étude de la monotonie",
+    "résolution d'équation algébrique"
   ],
   "objects": [
     "polynôme de degré n",
-    "fonction dérivée",
-    "racines réelles distinctes"
+    "dérivée première",
+    "ensemble des racines réelles"
   ],
-  "content_hash": "956897f35dfb4176b9cfbafc58a616aa35d2e888f689b5d0de1f4d716e2c27c7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:08:55.453Z",
+  "content_hash": "9b0d54d9dbed6653948b587e8bf0aa3bb05e18179120a9a7452e7dd0d3a7bc47",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:27:03.673Z",
   "previous_content_hash": "6e6553a13c35ec7a6126bb687cc15a1c314de7196b1a3e894f901ad25f89f5b2",
   "revalidated_at": "2026-09-01T13:56:29.680Z"
 }

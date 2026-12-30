@@ -1,0 +1,25 @@
+{
+  "uuid": "H4lh",
+  "source_path": "cours-sup/chap23/H4lh.tex",
+  "summary": "L'exercice demande de vérifier si deux sous-espaces vectoriels de l'espace vectoriel R^3 sont supplémentaires. Il s'agit de déterminer si leur intersection est réduite à l'origine et si leur somme couvre tout l'espace, en s'appuyant sur la dimension des sous-espaces.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "intersection de sous-espaces",
+    "dimension d'un sous-espace",
+    "droite vectorielle"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "calcul de l'intersection",
+    "analyse dimensionnelle"
+  ],
+  "objects": [
+    "sous-espace vectoriel de dimension 1",
+    "espace vectoriel R^3",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "d8882dc65b409a7a0615217c8021b67f7fee7cf574ac27496c39e0f332ac7e7c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:51:03.500Z"
+}

@@ -1,28 +1,28 @@
 {
   "uuid": "tiFE",
   "source_path": "exo7/2-L1/tiFE.tex",
-  "summary": "L'exercice demande de démontrer l'existence d'un point c dans un intervalle ouvert où le rapport des dérivées de deux fonctions est égal au rapport des variations de ces fonctions. Il s'agit ensuite d'appliquer ce résultat pour établir une limite à l'aide de la règle de l'Hôpital.",
+  "summary": "Démonstration du théorème des accroissements finis généralisé (forme de Cauchy) à l'aide du théorème de Rolle, puis déduction de la règle de l'Hospital pour les limites indéterminées. L'exercice se conclut par l'application de cette règle au calcul d'une limite impliquant des fonctions trigonométriques et exponentielles.",
   "concepts": [
     "théorème de Rolle",
-    "règle de l'Hôpital",
+    "théorème des accroissements finis généralisé",
+    "règle de l'Hospital",
     "dérivabilité",
-    "limite de fonction",
-    "continuité",
-    "théorème des accroissements finis"
+    "limite d'une fonction",
+    "forme indéterminée"
   ],
   "methods": [
-    "application du théorème de Rolle",
-    "choix d'un paramètre λ",
-    "calcul de limite",
-    "utilisation de la règle de l'Hôpital"
+    "construction d'une fonction auxiliaire",
+    "choix d'un paramètre pour annuler une valeur",
+    "encadrement de la variable intermédiaire",
+    "calcul de dérivées"
   ],
   "objects": [
-    "fonctions dérivables",
-    "rapport de variations",
-    "limite de rapport de dérivées",
-    "point d'application du théorème de Rolle"
+    "fonctions réelles dérivables",
+    "quotient de dérivées",
+    "limite en un point",
+    "fonctions trigonométriques et exponentielles"
   ],
-  "content_hash": "83f7ebcf5f68bcb3aa88d50b6c909193192feb82623cb86d94f872bc95d9a384",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:22:03.997Z"
+  "content_hash": "eae7c1796b5ec2375ad4bcf92758e11073324772f84ef2966c49321352297d9d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:43:19.186Z"
 }

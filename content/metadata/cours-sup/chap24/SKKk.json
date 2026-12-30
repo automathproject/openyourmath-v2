@@ -1,0 +1,27 @@
+{
+  "uuid": "SKKk",
+  "source_path": "cours-sup/chap24/SKKk.tex",
+  "summary": "Déterminer si des familles de fonctions (exponentielles, polynômes, mélange polynôme-exponentielle) sont linéairement libres ou liées dans l'espace vectoriel des fonctions de R dans R. L'exercice implique d'analyser l'existence de combinaisons linéaires triviales ou non triviales s'annulant sur tout le domaine.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "lien d'une famille de vecteurs",
+    "espace vectoriel des fonctions",
+    "combinaison linéaire",
+    "polynôme nul",
+    "comportement asymptotique"
+  ],
+  "methods": [
+    "recherche de relation de dépendance linéaire",
+    "identification des coefficients d'un polynôme nul",
+    "passage à la limite",
+    "factorisation pour l'analyse asymptotique"
+  ],
+  "objects": [
+    "famille de fonctions exponentielles",
+    "famille de polynômes du second degré",
+    "famille mixte polynôme et exponentielle"
+  ],
+  "content_hash": "871dafd885245fa3285cb222b8033c17499563e31998663d99eafde1ed07972a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:55:39.584Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "VspZ",
+  "source_path": "cours-sup/chap14/VspZ.tex",
+  "summary": "Calculer le développement limité à l'ordre 4 en 0 d'une fonction définie par une composition de racines carrées imbriquées. L'exercice consiste à déterminer les coefficients du polynôme de Taylor de cette expression analytique.",
+  "concepts": [
+    "développement limité",
+    "composition de fonctions",
+    "développement limité de la racine carrée",
+    "asymptotique",
+    "fonction analytique"
+  ],
+  "methods": [
+    "composition de développements limités",
+    "factorisation pour appliquer le développement standard",
+    "truncation des termes d'ordre supérieur"
+  ],
+  "objects": [
+    "fonction composée",
+    "racine carrée",
+    "polynôme de Taylor"
+  ],
+  "content_hash": "0e8e45c0fddc733a88e4647c30d088d26791689634916e95e6bb54290efd2576",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:11:56.747Z"
+}

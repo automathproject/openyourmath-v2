@@ -1,0 +1,26 @@
+{
+  "uuid": "MuXO",
+  "source_path": "cours-sup/chap14/MuXO.tex",
+  "summary": "Déterminer la limite à l'infini d'une fonction définie par une expression de type indéterminé impliquant une puissance variable. L'exercice s'inscrit dans le cadre de l'analyse des limites et des croissances comparées.",
+  "concepts": [
+    "développement limité",
+    "limite d'une fonction",
+    "croissances comparées",
+    "fonction exponentielle",
+    "logarithme népérien"
+  ],
+  "methods": [
+    "linéarisation par logarithme",
+    "opérations sur les développements limités",
+    "changement de variable",
+    "équivalent asymptotique"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "expression de type indéterminé",
+    "suite numérique"
+  ],
+  "content_hash": "0027a87f02a4b102980d805ebb49292bff640ff60f88e41e0ddaa52adda1bd31",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:08:49.382Z"
+}

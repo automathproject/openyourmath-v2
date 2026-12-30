@@ -1,27 +1,26 @@
 {
   "uuid": "hoeJ",
   "source_path": "exo7/2-L1/hoeJ.tex",
-  "summary": "Calculer l'intégrale I = ∫₀ᵗᵐ√(eˣ−1) dx en utilisant un changement de variable u = √(eˣ−1).",
+  "summary": "L'exercice demande le calcul de la valeur d'une intégrale définie dont l'intégrande contient une racine carrée d'une fonction exponentielle. Le calcul doit être effectué en utilisant un changement de variable spécifique.",
   "concepts": [
-    "changement de variable",
     "intégrale définie",
+    "changement de variable",
+    "primitive",
     "fonction exponentielle",
-    "fonction composée",
-    "primitive"
+    "fonction arctangente"
   ],
   "methods": [
-    "changement de variable",
-    "intégration directe",
-    "calcul de primitive"
+    "substitution",
+    "décomposition de fraction rationnelle",
+    "calcul d'intégrale"
   ],
   "objects": [
-    "intégrale définie",
-    "fonction √(eˣ−1)",
-    "variable de substitution"
+    "intégrale simple",
+    "fonction rationnelle"
   ],
-  "content_hash": "57c214a0149602760475cbf2e21454c5845da021fb7f6553f6e4b7764fa5c5fe",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:44:01.920Z",
+  "content_hash": "a2392ec2de6cb987b91244628f8b0a16035ced2db963517200271f1a3e7a47dd",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:34.977Z",
   "previous_content_hash": "6b7a678f2977b225628a54230cabb900d6196624ec6f1e4b11f8717f308ebab3",
   "revalidated_at": "2026-09-01T13:56:31.397Z"
 }

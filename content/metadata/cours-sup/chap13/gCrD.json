@@ -1,0 +1,24 @@
+{
+  "uuid": "gCrD",
+  "source_path": "cours-sup/chap13/gCrD.tex",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité d'une primitive d'une fonction continue sur l'intervalle [0, 1] dont l'intégrale sur ce même intervalle est nulle.",
+  "concepts": [
+    "primitive",
+    "fonction continue",
+    "intégrale de Riemann",
+    "théorème fondamental de l'analyse",
+    "unicité à une constante près"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "construction explicite",
+    "linéarité de l'intégrale"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "intervalle fermé borné"
+  ],
+  "content_hash": "20c9530b486dee0f4cace0627d2e07092c0b6ad988589441e418ac6291e4ce02",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:17.042Z"
+}

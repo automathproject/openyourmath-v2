@@ -1,0 +1,29 @@
+{
+  "uuid": "SFse",
+  "source_path": "cours-sup/chap23/SFse.tex",
+  "summary": "L'exercice demande de démontrer que l'application qui associe à un polynôme de degré inférieur ou égal à 2 ses valeurs en 0, 1 et 2 est un isomorphisme entre l'espace des polynômes et l'espace vectoriel $\\mathbb{R}^3$.",
+  "concepts": [
+    "application linéaire",
+    "injectivité",
+    "surjectivité",
+    "isomorphisme",
+    "noyau",
+    "image",
+    "théorème du rang",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "caractérisation du noyau",
+    "résolution de système linéaire",
+    "étude du nombre de racines d'un polynôme",
+    "calcul de dimension"
+  ],
+  "objects": [
+    "espace des polynômes de degré inférieur ou égal à 2",
+    "espace vectoriel $\\mathbb{R}^3$",
+    "application linéaire"
+  ],
+  "content_hash": "d1096676ff2896744139f9ec28681a8dee08f33c22d49860ef4d0768a6f92c93",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:21:36.813Z"
+}

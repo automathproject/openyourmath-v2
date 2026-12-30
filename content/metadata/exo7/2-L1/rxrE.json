@@ -1,23 +1,25 @@
 {
   "uuid": "rxrE",
   "source_path": "exo7/2-L1/rxrE.tex",
-  "summary": "Calculer une intégrale dépendant d'un paramètre entier naturel n par récurrence.",
+  "summary": "L'exercice demande le calcul d'une suite d'intégrales définies $I_n$ dont l'intégrande est l'inverse de la puissance $n$-ième du cosinus. La résolution doit être effectuée par récurrence.",
   "concepts": [
-    "intégrale dépendant d'un paramètre",
-    "récurrence",
-    "intégration par parties"
+    "intégrale définie",
+    "suite numérique",
+    "raisonnement par récurrence",
+    "formule d'intégration par parties"
   ],
   "methods": [
-    "récurrence forte",
-    "intégration par parties"
+    "intégration par parties",
+    "établissement d'une relation de récurrence",
+    "calcul de primitives"
   ],
   "objects": [
-    "intégrale impropre",
+    "intégrale paramétrée par un entier",
     "fonction trigonométrique"
   ],
-  "content_hash": "523f9761e8250c8801f57ef26f7f60b294e203193f172ac51497b4d0c7ed4e46",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:49:03.239Z",
+  "content_hash": "03a6bf8e15c2094bfd2366f9236ca1cf4e2a6f2b15e5ef0f46c97c1926d14c36",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:44.337Z",
   "previous_content_hash": "17fa4a25bcb8b7928040f8f5d7e84f3d48f416fb4e6e364cf2dd8fcb02ade978",
   "revalidated_at": "2026-09-01T13:56:32.518Z"
 }

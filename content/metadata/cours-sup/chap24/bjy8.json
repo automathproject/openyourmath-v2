@@ -1,0 +1,26 @@
+{
+  "uuid": "bjy8",
+  "source_path": "cours-sup/chap24/bjy8.tex",
+  "summary": "Démontrer que l'intersection de deux sous-espaces vectoriels d'un espace de dimension finie est non triviale lorsque la somme de leurs dimensions excède la dimension de l'espace ambiant. L'exercice s'inscrit dans le cadre de l'algèbre linéaire de niveau L1, en lien direct avec la formule de Grassmann.",
+  "concepts": [
+    "formule de Grassmann",
+    "dimension d'un espace vectoriel",
+    "sous-espace vectoriel",
+    "somme de sous-espaces",
+    "intersection de sous-espaces"
+  ],
+  "methods": [
+    "application de la formule de Grassmann",
+    "majoration de dimension",
+    "raisonnement par l'absurde implicite via l'inégalité stricte"
+  ],
+  "objects": [
+    "espace vectoriel de dimension finie",
+    "sous-espaces vectoriels",
+    "somme de sous-espaces",
+    "intersection de sous-espaces"
+  ],
+  "content_hash": "c325cb382f9facef272ef1c84f780fb80b2a3a35ef1884e84234d80bdb7b5e98",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:58:23.646Z"
+}

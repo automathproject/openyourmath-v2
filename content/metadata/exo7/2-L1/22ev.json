@@ -1,27 +1,26 @@
 {
   "uuid": "22ev",
   "source_path": "exo7/2-L1/22ev.tex",
-  "summary": "Montrer la convergence d'une intégrale dépendant d'un paramètre n vers une intégrale indépendante de n, en utilisant un changement de variable.",
+  "summary": "L'exercice demande de démontrer l'égalité entre la limite d'une suite d'intégrales dépendant de $n$ et l'intégrale d'une fonction continue $f$ sur l'intervalle $[0,1]$.",
   "concepts": [
-    "intégrale dépendant d'un paramètre",
-    "convergence d'intégrales",
-    "changement de variable",
-    "fonction continue",
-    "limite d'intégrales"
+    "continuité",
+    "convergence de suites d'intégrales",
+    "majorant",
+    "intégrale de Riemann"
   ],
   "methods": [
     "changement de variable",
-    "intégration par parties",
-    "analyse de la limite"
+    "majoration",
+    "calcul de limite"
   ],
   "objects": [
     "fonction continue",
-    "intégrale sur [0,1]",
-    "limite lorsque n tend vers l'infini"
+    "intégrale définie",
+    "suite numérique"
   ],
-  "content_hash": "8cfdee30412aa350cfe15e298d09cac9140fabecf7245e4b0722aa9deda78e74",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:27:51.309Z",
+  "content_hash": "64b60ce1c6f7534e2abe1393144d9c57e2e0fd0c9250ca8f5bd4e9a0bda1f6a6",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:29:25.796Z",
   "previous_content_hash": "a62bf1aeda148aad132257970be251778a7085b388b5ff69d02a85a4d3f197d8",
   "revalidated_at": "2026-09-01T13:56:27.836Z"
 }

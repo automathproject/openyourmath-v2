@@ -1,0 +1,25 @@
+{
+  "uuid": "r83a",
+  "source_path": "cours-sup/chap11/r83a.tex",
+  "summary": "Démontrer que la fonction indicatrice de l'ensemble des nombres rationnels est discontinue en tout point de son domaine. L'exercice s'appuie sur la construction de suites convergentes issues de la densité des rationnels et des irrationnels pour aboutir à une contradiction sur la valeur de la fonction.",
+  "concepts": [
+    "discontinuité d'une fonction",
+    "densité des nombres rationnels dans les réels",
+    "densité des nombres irrationnels dans les réels",
+    "convergence d'une suite",
+    "caractérisation séquentielle de la continuité"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "construction de suites convergentes",
+    "utilisation de la densité pour extraire des éléments arbitrairement proches"
+  ],
+  "objects": [
+    "fonction indicatrice",
+    "suite de nombres rationnels",
+    "suite de nombres irrationnels"
+  ],
+  "content_hash": "6351360f5ce25865a2a34dd953b2121f28909459a8c9e08b998c67e53efaffbd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:50:36.556Z"
+}

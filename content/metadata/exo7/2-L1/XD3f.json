@@ -1,26 +1,27 @@
 {
   "uuid": "XD3f",
   "source_path": "exo7/2-L1/XD3f.tex",
-  "summary": "On considère une fonction f croissante définie sur l'intervalle ]0, +∞[. On suppose que la fonction g, définie comme le quotient de f par x, est décroissante. On demande de montrer que f est continue.",
+  "summary": "Démontrer la continuité d'une fonction réelle croissante sur l'intervalle ]0, +infini[ sous la contrainte que le rapport de cette fonction par la variable est décroissant. L'exercice consiste à établir la continuité en un point arbitraire en utilisant les propriétés de monotonie pour encadrer la fonction.",
   "concepts": [
-    "continuité",
-    "fonction croissante",
-    "fonction décroissante",
-    "limite de fonction",
-    "théorème des gendarmes"
+    "continuité d'une fonction",
+    "monotonie",
+    "théorème des gendarmes",
+    "limite d'une fonction",
+    "fonction réelle d'une variable réelle"
   ],
   "methods": [
-    "étude de la monotonie",
-    "comparaison de fonctions",
-    "limite en un point"
+    "encadrement",
+    "analyse des limites à gauche et à droite",
+    "utilisation des propriétés de croissance et de décroissance"
   ],
   "objects": [
     "fonction réelle",
-    "fonction quotient"
+    "rapport fonction par variable",
+    "point d'accumulation"
   ],
-  "content_hash": "b8be30edb852f4a3dfe70caa8ffebb130303778b4463c4190387dc3c895572a3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:19:43.021Z",
+  "content_hash": "a6eeae2664689528e1640b3f3f6e4a36a80c8dcb0959e2f1db16da6f11210a5d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:46:22.215Z",
   "previous_content_hash": "b1e6fe25dd77d1b324e0f65cf7e4a4d3e404d83bb31739a2bb1fc6d8f80deb72",
   "revalidated_at": "2026-09-01T13:56:30.184Z"
 }

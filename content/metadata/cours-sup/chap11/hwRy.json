@@ -1,0 +1,25 @@
+{
+  "uuid": "hwRy",
+  "source_path": "cours-sup/chap11/hwRy.tex",
+  "summary": "Déterminer un équivalent simple d'une fonction définie par la somme de deux logarithmes lorsque la variable tend vers l'infini. L'exercice s'inscrit dans l'étude des croissances comparées et des fonctions équivalentes en analyse réelle.",
+  "concepts": [
+    "équivalent de fonction",
+    "croissances comparées",
+    "limite en l'infini",
+    "propriété logarithmique",
+    "négligeabilité"
+  ],
+  "methods": [
+    "factorisation du terme dominant",
+    "additivité du logarithme",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "somme de logarithmes",
+    "fonction exponentielle",
+    "polynôme"
+  ],
+  "content_hash": "4eabf7f9d92460512ba4e0b01c43217d0b69dd8cee87120c0d4b8103df632f22",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:43:05.935Z"
+}

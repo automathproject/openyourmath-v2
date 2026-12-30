@@ -1,0 +1,26 @@
+{
+  "uuid": "8rYW",
+  "source_path": "cours-sup/chap27/8rYW.tex",
+  "summary": "Déterminer le paramètre réel qui minimise l'intégrale du carré de l'écart entre la fonction logarithme et une fonction linéaire sur un intervalle donné. L'exercice s'inscrit dans le cadre de l'approximation au sens des moindres carrés dans un espace de Hilbert.",
+  "concepts": [
+    "approximation au sens des moindres carrés",
+    "espace de Hilbert",
+    "projection orthogonale",
+    "produit scalaire intégral",
+    "optimisation de fonction convexe"
+  ],
+  "methods": [
+    "développement de l'intégrale quadratique",
+    "intégration par parties",
+    "minimisation de polynôme du second degré"
+  ],
+  "objects": [
+    "intégrale définie",
+    "fonction logarithme",
+    "fonction affine",
+    "polynôme du second degré"
+  ],
+  "content_hash": "a8d137f4acf0113cb35fdca9243230315488093f30cf16bfd4e95b0603a023b9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:38:22.819Z"
+}

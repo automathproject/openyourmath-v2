@@ -1,0 +1,26 @@
+{
+  "uuid": "m5En",
+  "source_path": "cours-sup/chap08/m5En.tex",
+  "summary": "Démontrer l'identité combinatoire reliant la somme des coefficients binomiaux sur une colonne du triangle de Pascal à un coefficient spécifique de la ligne suivante. L'exercice demande également d'interpréter géométriquement cette relation dans le triangle de Pascal.",
+  "concepts": [
+    "coefficients binomiaux",
+    "relation de Pascal",
+    "triangle de Pascal",
+    "preuve par récurrence",
+    "identité combinatoire"
+  ],
+  "methods": [
+    "récurrence sur l'indice supérieur",
+    "application de la relation de Pascal",
+    "vérification de l'initialisation",
+    "interprétation géométrique dans le triangle de Pascal"
+  ],
+  "objects": [
+    "somme de coefficients binomiaux",
+    "colonne du triangle de Pascal",
+    "entiers naturels"
+  ],
+  "content_hash": "482d8b9a51d44914bca89d7e812112ea385f4e56dbc432fe56cd0967d5e2d536",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:10:06.063Z"
+}

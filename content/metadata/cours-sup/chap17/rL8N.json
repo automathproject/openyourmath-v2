@@ -1,0 +1,26 @@
+{
+  "uuid": "rL8N",
+  "source_path": "cours-sup/chap17/rL8N.tex",
+  "summary": "Étude de la continuité, de l'existence et de la continuité des dérivées partielles d'une fonction de deux variables définie par une expression rationnelle impliquant des fonctions trigonométriques, avec une valeur spécifique à l'origine. L'exercice vise à déterminer si la fonction est de classe C¹ sur tout le plan.",
+  "concepts": [
+    "continuité d'une fonction de plusieurs variables",
+    "dérivées partielles",
+    "classe C¹",
+    "développement limité",
+    "coordonnées polaires"
+  ],
+  "methods": [
+    "développement limité au voisinage de l'origine",
+    "majoration par des normes",
+    "changement de coordonnées polaires",
+    "calcul direct des dérivées partielles"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivées partielles",
+    "expression rationnelle"
+  ],
+  "content_hash": "664467eb89a61d03906085cafbe8c6c39d81319721d57dbda264963ace77d2d4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:17:21.051Z"
+}

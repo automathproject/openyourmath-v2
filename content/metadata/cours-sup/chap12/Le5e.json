@@ -1,0 +1,25 @@
+{
+  "uuid": "Le5e",
+  "source_path": "cours-sup/chap12/Le5e.tex",
+  "summary": "L'exercice demande de démontrer la convexité de la fonction logarithme de l'exponentielle, puis d'appliquer l'inégalité de Jensen pour établir une inégalité reliant la moyenne géométrique et un produit de termes de la forme (1+x).",
+  "concepts": [
+    "convexité",
+    "inégalité de Jensen",
+    "dérivabilité",
+    "moyenne géométrique",
+    "croissance de la fonction exponentielle"
+  ],
+  "methods": [
+    "calcul de la dérivée seconde",
+    "changement de variable logarithmique",
+    "application de l'inégalité de convexité généralisée"
+  ],
+  "objects": [
+    "fonction réelle de variable réelle",
+    "n-uplet de réels positifs",
+    "produit de termes"
+  ],
+  "content_hash": "219168e912677d832c94e54c0d75102244f15da952a88383334d0d6333e31132",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:23:08.500Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "w27A",
+  "source_path": "cours-sup/chap08/w27A.tex",
+  "summary": "L'exercice demande d'établir des encadrements asymptotiques du coefficient binomial central en utilisant des relations de récurrence et des inégalités algébriques. Il s'agit ensuite de déterminer la limite de la suite formée par le rapport du coefficient binomial central à la puissance de 4 correspondante.",
+  "concepts": [
+    "coefficient binomial",
+    "récurrence",
+    "théorème des gendarmes",
+    "convergence de suite",
+    "inégalité algébrique"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "manipulation d'inégalités",
+    "simplification de fractions factorielles",
+    "encadrement de suite"
+  ],
+  "objects": [
+    "coefficient binomial central",
+    "suite numérique",
+    "inégalité"
+  ],
+  "content_hash": "0c6494d1725cb46dddc2b7416e495066eab960309384df8dc33ce5c124603bce",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:11:05.977Z"
+}

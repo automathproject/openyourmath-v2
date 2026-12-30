@@ -1,30 +1,28 @@
 {
   "uuid": "aqKk",
   "source_path": "exo7/2-L1/aqKk.tex",
-  "summary": "L'exercice demande de démontrer des limites de fonctions impliquant des racines carrées en 0, en utilisant des techniques algébriques. Il s'agit d'étudier le comportement de fractions rationnelles avec des radicaux lorsque x tend vers 0.",
+  "summary": "Calcul de limites de fonctions réelles impliquant des racines carrées au numérateur, en particulier des formes indéterminées de type 0/0. L'exercice demande de déterminer la valeur de la limite ou d'étudier son existence selon des paramètres entiers, en s'appuyant sur la manipulation algébrique des expressions radicales.",
   "concepts": [
     "limite de fonction",
-    "expression conjuguée",
-    "identité remarquable",
-    "comparaison de puissances",
-    "limite infinie",
-    "limite unilatérale"
+    "forme indéterminée",
+    "continuité",
+    "limites à gauche et à droite",
+    "divergence"
   ],
   "methods": [
-    "rationalisation",
+    "multiplication par l'expression conjuguée",
     "simplification algébrique",
-    "analyse de cas",
-    "comparaison de termes dominants"
+    "analyse de cas selon les exposants",
+    "étude du signe de la fonction"
   ],
   "objects": [
-    "fonction rationnelle",
-    "racine carrée",
-    "puissance de variable",
-    "limite en 0"
+    "fraction rationnelle avec racines carrées",
+    "paramètres entiers positifs",
+    "fonction de la variable réelle"
   ],
-  "content_hash": "6043a9b43d19b54703d9de3c4aedf49b37f657442438b5025fdef273bc9fc575",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:46:26.363Z",
+  "content_hash": "72e810fb2fd1619e8fa7eb7a31577fc0fd75cd5620566f9a5a6fe3db1c4250e8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:27:46.893Z",
   "previous_content_hash": "0684f5ecbf77dcab79b4dc5d5c08c7d3a2be92ca08947daaf8558e109624044d",
   "revalidated_at": "2026-09-01T13:56:30.469Z"
 }

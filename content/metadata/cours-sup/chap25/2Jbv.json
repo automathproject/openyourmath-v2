@@ -1,0 +1,27 @@
+{
+  "uuid": "2Jbv",
+  "source_path": "cours-sup/chap25/2Jbv.tex",
+  "summary": "Démontrer qu'un sous-ensemble spécifique de l'ensemble des matrices carrées d'ordre 2, défini par une structure paramétrique, forme un groupe abélien pour la multiplication matricielle. L'exercice consiste à vérifier les axiomes de groupe (stabilité, associativité, élément neutre, inversibilité) et la commutativité dans ce contexte algébrique.",
+  "concepts": [
+    "groupe abélien",
+    "matrice carrée",
+    "élément neutre",
+    "élément inversible",
+    "stabilité par l'opération",
+    "commutativité"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "calcul matriciel",
+    "détermination de l'élément neutre",
+    "construction de l'inverse"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "ensemble paramétré",
+    "produit matriciel"
+  ],
+  "content_hash": "5b1c0374fe92fbce1af19a6944bd582f69c4adde81855e934d7edcaeee8b10e7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:33:21.459Z"
+}

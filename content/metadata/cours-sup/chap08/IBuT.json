@@ -1,0 +1,25 @@
+{
+  "uuid": "IBuT",
+  "source_path": "cours-sup/chap08/IBuT.tex",
+  "summary": "Déterminer le nombre de chemins possibles sur un quadrillage reliant deux points, en imposant une contrainte de passage par un axe de symétrie qui structure la séquence des déplacements verticaux. L'exercice s'inscrit dans le cadre du dénombrement combinatoire appliqué aux chemins sur grille.",
+  "concepts": [
+    "dénombrement",
+    "coefficient binomial",
+    "chemins sur quadrillage",
+    "combinatoire",
+    "identité combinatoire"
+  ],
+  "methods": [
+    "choix de positions dans une séquence",
+    "décomposition en cas disjoints",
+    "somme de coefficients binomiaux"
+  ],
+  "objects": [
+    "chemin sur grille",
+    "coefficient binomial",
+    "somme de produits de coefficients binomiaux"
+  ],
+  "content_hash": "1ab47c2e3e724eabd4806100052cf6505ebd2657482f927e0c3019d65ef2427d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:06:38.090Z"
+}

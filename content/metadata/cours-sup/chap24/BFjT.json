@@ -1,0 +1,28 @@
+{
+  "uuid": "BFjT",
+  "source_path": "cours-sup/chap24/BFjT.tex",
+  "summary": "L'exercice porte sur l'étude d'une application qui associe à un polynôme le reste de sa division euclidienne par un polynôme fixé. Il s'agit de démontrer que cette application est un endomorphisme et un projecteur, puis d'en déterminer le noyau et l'image.",
+  "concepts": [
+    "application linéaire",
+    "endomorphisme",
+    "projecteur",
+    "division euclidienne de polynômes",
+    "noyau",
+    "image",
+    "espace vectoriel des polynômes"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "composition d'applications",
+    "caractérisation du noyau",
+    "caractérisation de l'image"
+  ],
+  "objects": [
+    "polynôme",
+    "espace vectoriel de dimension finie",
+    "reste de division euclidienne"
+  ],
+  "content_hash": "ba4a74b177d8e971802c8206da21a75533f3c4485de3eb1f2fe82778e15a1ce4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:18:56.548Z"
+}

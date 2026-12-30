@@ -1,0 +1,24 @@
+{
+  "uuid": "0elw",
+  "source_path": "cours-sup/chap20/0elw.tex",
+  "summary": "L'exercice demande de déterminer l'ensemble de tous les couples d'entiers $(u, v)$ satisfaisant l'identité de Bézout pour deux entiers donnés $a$ et $b$ premiers entre eux, à partir d'un couple de solutions particulier $(u_0, v_0)$.",
+  "concepts": [
+    "identité de Bézout",
+    "nombres premiers entre eux",
+    "lemme de Gauss",
+    "divisibilité dans Z",
+    "équation diophantienne linéaire"
+  ],
+  "methods": [
+    "résolution d'équation linéaire",
+    "caractérisation des solutions",
+    "preuve par double implication"
+  ],
+  "objects": [
+    "couple d'entiers",
+    "entiers relatifs"
+  ],
+  "content_hash": "65a8cc4fb41d84cd3209c2392a80b515da06337f7327b40d1f9be3f511f96108",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:26:45.978Z"
+}

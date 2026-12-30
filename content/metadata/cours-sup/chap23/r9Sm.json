@@ -1,0 +1,25 @@
+{
+  "uuid": "r9Sm",
+  "source_path": "cours-sup/chap23/r9Sm.tex",
+  "summary": "L'exercice demande de démontrer l'équivalence entre l'injectivité, la surjectivité et la condition $V=E$ pour l'application qui associe à tout sous-espace vectoriel son intersection avec un sous-espace fixé $V$. Le contexte est l'étude des propriétés structurelles des ensembles de sous-espaces vectoriels.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "intersection de sous-espaces",
+    "injectivité",
+    "surjectivité",
+    "application identité"
+  ],
+  "methods": [
+    "contre-exemple par choix de sous-espaces",
+    "raisonnement par l'existence d'un antécédent",
+    "identification avec l'application identité"
+  ],
+  "objects": [
+    "ensemble des sous-espaces vectoriels",
+    "application définie par intersection",
+    "sous-espace vectoriel fixé"
+  ],
+  "content_hash": "7ff60f72207d3aedcb113c648d9b716a6ba9978c35923b46bdf683872240cb0c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:05:58.392Z"
+}

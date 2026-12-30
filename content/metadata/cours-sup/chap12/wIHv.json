@@ -1,0 +1,25 @@
+{
+  "uuid": "wIHv",
+  "source_path": "cours-sup/chap12/wIHv.tex",
+  "summary": "Démontrer que si la dérivée d'une fonction dérivable tend vers l'infini, alors la fonction elle-même tend vers l'infini. L'exercice demande également de discuter la validité de la réciproque en fournissant un contre-exemple.",
+  "concepts": [
+    "théorème des accroissements finis",
+    "dérivabilité",
+    "limite de fonction",
+    "comparaison de suites ou de fonctions",
+    "contre-exemple"
+  ],
+  "methods": [
+    "application du théorème des accroissements finis",
+    "minoration par comparaison",
+    "construction d'un contre-exemple"
+  ],
+  "objects": [
+    "fonction réelle dérivable",
+    "dérivée première",
+    "limite à l'infini"
+  ],
+  "content_hash": "42bceaa14e6fbd62ca855e9debeb992504032f8e556aa7206a89d5fdbfcff73b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:45:25.713Z"
+}

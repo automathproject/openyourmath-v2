@@ -1,0 +1,24 @@
+{
+  "uuid": "CF8e",
+  "source_path": "cours-sup/chap26/CF8e.tex",
+  "summary": "Calcul du déterminant d'une matrice carrée d'ordre n dont les coefficients sont définis par une expression linéaire des indices de ligne et de colonne. L'exercice vise à déterminer la valeur exacte de ce déterminant en fonction des paramètres réels a et b.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "matrice carrée",
+    "colonne de matrice"
+  ],
+  "methods": [
+    "opérations élémentaires sur les colonnes",
+    "soustraction de colonnes",
+    "développement par les colonnes"
+  ],
+  "objects": [
+    "matrice d'ordre n",
+    "coefficients linéaires en indices",
+    "paramètres réels"
+  ],
+  "content_hash": "28f69e74cc2595e5302a4786a1991689cda72e54ef9c640ad523fa0f8aab3f44",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:50:17.803Z"
+}

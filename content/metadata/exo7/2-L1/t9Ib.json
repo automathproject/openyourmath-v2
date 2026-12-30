@@ -1,31 +1,26 @@
 {
   "uuid": "t9Ib",
   "source_path": "exo7/2-L1/t9Ib.tex",
-  "summary": "Calculer quatre intégrales définies impliquant des fonctions rationnelles, trigonométriques et composées. Les intégrales couvrent des cas variés nécessitant des techniques spécifiques.",
+  "summary": "L'exercice demande le calcul de quatre intégrales définies involving des fonctions rationnelles, trigonométriques et radicales.",
   "concepts": [
     "intégrale définie",
-    "fonction composée",
-    "fonction rationnelle",
-    "fonction trigonométrique",
-    "changement de variable",
+    "primitive",
+    "linéarisation du cosinus",
     "intégration par parties"
   ],
   "methods": [
-    "intégration par parties",
     "changement de variable",
-    "substitution trigonométrique",
-    "intégration de fonctions rationnelles"
+    "intégration par parties",
+    "recherche de primitive immédiate"
   ],
   "objects": [
-    "intégrale définie",
-    "fonction polynomiale",
-    "fonction racine carrée",
-    "fonction sinus",
-    "fonction cosinus"
+    "fonction rationnelle",
+    "fonction trigonométrique",
+    "fonction composée"
   ],
-  "content_hash": "0a67e28eb3a4b4810112743091556bb93fc270ed8f9d77d371271cb996b879f5",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:36:26.360Z",
+  "content_hash": "177b40eff3cfe5d379be746781b2323f1a3fa4c8ae6bc29707f0eac4e479af8a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:58.020Z",
   "previous_content_hash": "44c93743fdac62ceea21bd89573f52b302af98c8438dea832be6ccb9e5690253",
   "revalidated_at": "2026-09-01T13:56:32.590Z"
 }

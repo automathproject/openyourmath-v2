@@ -1,0 +1,26 @@
+{
+  "uuid": "jklX",
+  "source_path": "cours-sup/chap25/jklX.tex",
+  "summary": "Calcul de sept déterminants d'ordre 3 à trois variables, dont certains impliquent des fonctions trigonométriques, en obtenant une forme factorisée. L'exercice couvre des structures spécifiques comme le déterminant de Vandermonde et des matrices symétriques ou circulantes.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "déterminant de Vandermonde",
+    "factorisation de polynômes",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "combinaisons linéaires de lignes et de colonnes",
+    "développement par la règle de Sarrus",
+    "reconnaissance de structures algébriques",
+    "simplification par identités trigonométriques"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 3",
+    "polynôme homogène",
+    "fonctions trigonométriques"
+  ],
+  "content_hash": "1f8ccba2990f15e08303f56642bec4194c8aff07873cc515fef87693a3c59f94",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:57:50.773Z"
+}

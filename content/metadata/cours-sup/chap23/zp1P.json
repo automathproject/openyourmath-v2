@@ -1,0 +1,27 @@
+{
+  "uuid": "zp1P",
+  "source_path": "cours-sup/chap23/zp1P.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des endomorphismes $g$ vérifiant $f \\circ g \\circ f = 0$ forme un sous-espace vectoriel. Il s'agit ensuite de caractériser cet ensemble selon que l'endomorphisme $f$ est injectif ou surjectif.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "endomorphisme",
+    "noyau",
+    "image",
+    "injectivité",
+    "surjectivité",
+    "composition d'applications linéaires"
+  ],
+  "methods": [
+    "vérification de la stabilité par combinaison linéaire",
+    "double inclusion",
+    "caractérisation par l'image et le noyau"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "application linéaire",
+    "ensemble d'endomorphismes"
+  ],
+  "content_hash": "dcd6485dfdad7c8fe9a0c76ac4f807343057c5a3a81e1e6a2e8906b77fa5efd2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:26:41.708Z"
+}

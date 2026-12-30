@@ -1,0 +1,29 @@
+{
+  "uuid": "5lna",
+  "source_path": "cours-sup/chap04/5lna.tex",
+  "summary": "L'exercice demande de démontrer que la fonction définie par le logarithme népérien de la tangente d'une expression trigonométrique est bien définie sur un intervalle ouvert. Il s'agit ensuite d'établir des identités reliant les valeurs des fonctions hyperboliques (tangente, sinus, cosinus, tangente hyperbolique) appliquées à cette fonction aux fonctions trigonométriques usuelles de la variable.",
+  "concepts": [
+    "fonctions hyperboliques",
+    "fonctions trigonométriques",
+    "logarithme népérien",
+    "formules d'addition trigonométriques",
+    "formules de double angle",
+    "domaine de définition"
+  ],
+  "methods": [
+    "substitution dans les définitions exponentielles des fonctions hyperboliques",
+    "simplification algébrique d'expressions rationnelles",
+    "utilisation des formules de transformation trigonométriques",
+    "analyse du signe pour la définition de la fonction"
+  ],
+  "objects": [
+    "fonction composée logarithme-tangente",
+    "tangente hyperbolique",
+    "cosinus hyperbolique",
+    "sinus hyperbolique",
+    "tangente trigonométrique"
+  ],
+  "content_hash": "c32775d0e48ebc096c859ca4f98a7f7e88bc629c6e9df2ff254dde881b6a8051",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:20:07.554Z"
+}

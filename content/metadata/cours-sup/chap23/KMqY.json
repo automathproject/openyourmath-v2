@@ -1,0 +1,27 @@
+{
+  "uuid": "KMqY",
+  "source_path": "cours-sup/chap23/KMqY.tex",
+  "summary": "L'exercice demande de démontrer que l'endomorphisme défini par la différence entre un projecteur $p$ et un multiple de l'identité $\\lambda \\mathrm{id}$ est inversible pour tout scalaire $\\lambda$ différent de 0 et 1.",
+  "concepts": [
+    "projecteur",
+    "automorphisme",
+    "polynôme annulateur",
+    "somme directe",
+    "noyau",
+    "image",
+    "bijectivité"
+  ],
+  "methods": [
+    "recherche d'inverse explicite",
+    "décomposition selon des sous-espaces supplémentaires",
+    "résolution d'équation linéaire"
+  ],
+  "objects": [
+    "endomorphisme",
+    "espace vectoriel",
+    "scalaire"
+  ],
+  "content_hash": "caf69f73cb051a66648d15ba39be2fb1738cc1bbfe4f11cb0dec3ccc3e8f3c30",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:20:14.253Z"
+}

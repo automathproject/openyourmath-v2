@@ -1,30 +1,29 @@
 {
   "uuid": "KfO9",
   "source_path": "exo7/2-L1/KfO9.tex",
-  "summary": "L'exercice demande de démontrer deux propriétés des différences finies d'une fonction infiniment dérivable. La première question établit une relation entre la différence finie et la dérivée en un point voisin. La seconde question affine cette relation en utilisant un développement limité.",
+  "summary": "L'exercice demande d'exprimer la différence finie centrée d'une fonction de classe C^infini à l'aide de sa dérivée première, puis d'en obtenir un développement asymptotique précis incluant un terme d'erreur de l'ordre du carré du pas. Le contexte est l'analyse numérique et l'étude des approximations dérivées.",
   "concepts": [
-    "développement limité",
-    "formule de Taylor",
-    "différence finie",
-    "dérivée",
     "théorème des accroissements finis",
-    "fonction de classe C^∞",
-    "approximation locale"
+    "formule de Taylor-Lagrange",
+    "théorème des valeurs intermédiaires",
+    "différences finies",
+    "dérivabilité"
   ],
   "methods": [
-    "développement de Taylor",
     "application du théorème des accroissements finis",
-    "manipulation algébrique de différences finies"
+    "développement de Taylor à l'ordre 3",
+    "combinaison linéaire de développements",
+    "argument de valeur intermédiaire"
   ],
   "objects": [
-    "fonction infiniment dérivable",
-    "différence finie",
+    "fonction de classe C^infini",
+    "différence finie centrée",
     "dérivée première",
     "dérivée troisième"
   ],
-  "content_hash": "bfde77778ec0d9095d5eac3b4d4dc0f097eb26f24bb9854dde0931c444c778b7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:26:56.787Z",
+  "content_hash": "f3bfbfdb753f4e859db7f8cfcffec4aa7258443d28e68b2cf3a225cde5ea3b01",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:08:08.987Z",
   "previous_content_hash": "b422f776ced0a03c9372a343295c848b3799527a6ef5ddf1a24870dd0d9639a5",
   "revalidated_at": "2026-11-08T17:04:10.910Z"
 }

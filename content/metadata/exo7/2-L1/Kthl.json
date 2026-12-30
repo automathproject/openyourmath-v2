@@ -1,27 +1,26 @@
 {
   "uuid": "Kthl",
   "source_path": "exo7/2-L1/Kthl.tex",
-  "summary": "L'exercice demande de prouver l'inégalité sin(x) ≤ x pour tout x réel positif. Il s'agit d'une question classique de dérivabilité et de croissance des fonctions.",
+  "summary": "Démontrer l'inégalité sin(x) ≤ x pour tout réel positif. L'exercice s'inscrit dans le cadre de l'étude de la dérivabilité et de la monotonie des fonctions réelles.",
   "concepts": [
     "dérivabilité",
-    "fonction croissante",
+    "monotonie d'une fonction",
     "inégalité trigonométrique",
-    "limite",
-    "fonction sinus"
+    "dérivée première"
   ],
   "methods": [
-    "étude de la dérivée",
-    "comparaison de fonctions",
-    "utilisation de la limite"
+    "étude du signe de la dérivée",
+    "construction d'une fonction auxiliaire",
+    "analyse de la croissance"
   ],
   "objects": [
-    "fonction sinus",
+    "fonction sinusoïdale",
     "fonction identité",
-    "réels positifs"
+    "fonction réelle d'une variable"
   ],
-  "content_hash": "8e2615328fbee0f58d71b3ce66be4a1ae58bc6cf3ef5ea67441e807193aae949",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:04:38.124Z",
+  "content_hash": "1345a77a137fcf07e10bfb285f624a233c4f1350cb814a65d064da939390818e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:22:38.955Z",
   "previous_content_hash": "eaccd4489e9de12f1b425633e3a2ee15c9f41ced58bcd3d38a3d3a3c4f656892",
   "revalidated_at": "2026-09-01T13:56:29.142Z"
 }

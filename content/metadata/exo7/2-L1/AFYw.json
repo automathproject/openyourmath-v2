@@ -1,27 +1,29 @@
 {
   "uuid": "AFYw",
   "source_path": "exo7/2-L1/AFYw.tex",
-  "summary": "Résoudre l'équation x^√x = √x^x et le système xy = a² et ln²x + ln²y = (5/2)ln²a. L'énoncé demande de trouver les valeurs de x et y satisfaisant ces conditions.",
+  "summary": "Résolution d'une équation exponentielle et d'un système d'équations impliquant des logarithmes et des puissances. L'exercice demande de déterminer les valeurs réelles positives satisfaisant ces relations algébriques.",
   "concepts": [
-    "fonctions exponentielles",
-    "fonctions logarithmiques",
-    "équations exponentielles",
-    "systèmes d'équations non linéaires",
-    "changement de variable"
-  ],
-  "methods": [
-    "substitution",
-    "linéarisation",
-    "résolution d'équations exponentielles"
-  ],
-  "objects": [
     "équation exponentielle",
     "système d'équations",
-    "variable logarithmique"
+    "logarithme népérien",
+    "propriétés des puissances",
+    "polynôme du second degré",
+    "relations entre racines et coefficients"
   ],
-  "content_hash": "915368461c7ed3231dd18a93b507808fb774827b071ce16fd269fce2fa1a70ba",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:55:55.965Z",
+  "methods": [
+    "linéarisation par logarithme",
+    "factorisation",
+    "changement de variable",
+    "résolution par somme et produit des racines"
+  ],
+  "objects": [
+    "équation à une inconnue",
+    "système à deux inconnues",
+    "polynôme quadratique"
+  ],
+  "content_hash": "344e4da26cc20c02dcdeac9f67ed285cc2a5b7a9a372cee808a6d96357826aad",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:20:20.276Z",
   "previous_content_hash": "4ea78c72d05a1e5aee88bd695adfb5c84a05f4adcc64ba7f2e74b8fdf292a1f2",
   "revalidated_at": "2026-09-01T13:56:28.370Z"
 }

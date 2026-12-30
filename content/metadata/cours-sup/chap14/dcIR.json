@@ -1,0 +1,27 @@
+{
+  "uuid": "dcIR",
+  "source_path": "cours-sup/chap14/dcIR.tex",
+  "summary": "Calcul des développements limités en zéro de six fonctions trigonométriques, exponentielles et logarithmiques à des ordres spécifiques. L'exercice met en œuvre les opérations algébriques sur les séries (produit, quotient, composition) ainsi que la primitivation pour déterminer les coefficients des termes successifs.",
+  "concepts": [
+    "développement limité",
+    "fonctions usuelles",
+    "asymptotique",
+    "primitivation",
+    "composition de fonctions"
+  ],
+  "methods": [
+    "produit de développements limités",
+    "quotient de développements limités",
+    "composition de développements limités",
+    "primitivation terme à terme"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "fonction logarithme népérien",
+    "fonctions trigonométriques",
+    "fonction arc sinus"
+  ],
+  "content_hash": "eb88d6ab94779cfbe8cfe5861b47ed904c4bab88eb2f7afae761dc6959ce773d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:15:01.569Z"
+}

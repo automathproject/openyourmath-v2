@@ -1,27 +1,24 @@
 {
   "uuid": "n6kf",
   "source_path": "amscc/n6kf.tex",
-  "summary": "Calcul de quatre intégrales définies impliquant des polynômes, des puissances rationnelles et des fractions rationnelles.",
+  "summary": "L'exercice demande le calcul de quatre intégrales définies portant sur des fonctions puissances et des fractions rationnelles simples.",
   "concepts": [
-    "intégrale de Riemann",
-    "fonction continue",
+    "intégrale définie",
     "primitive",
-    "intégration de fonctions rationnelles",
-    "changement de variable"
+    "parité d'une fonction",
+    "fonction puissance"
   ],
   "methods": [
-    "linéarité de l'intégrale",
-    "intégration de puissances",
-    "simplification d'expression algébrique",
-    "intégration par parties"
+    "théorème fondamental de l'analyse",
+    "simplification d'expressions algébriques",
+    "utilisation de la parité"
   ],
   "objects": [
-    "polynôme",
-    "puissance rationnelle",
-    "fraction rationnelle",
-    "intégrale définie"
+    "intégrale de Riemann",
+    "fonction rationnelle",
+    "puissance réelle"
   ],
-  "content_hash": "d1398973f2545e28ff2122df1a098b3a9bcfa7315bf73ba2ba091492a9d8862a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T04:48:16.987Z"
+  "content_hash": "a68a4b374621d77ddb55283dda207c54d94522d5516a715e249d40a9b3cec82a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:45:54.603Z"
 }

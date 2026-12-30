@@ -1,30 +1,29 @@
 {
   "uuid": "3Kjf",
   "source_path": "exo7/2-L1/3Kjf.tex",
-  "summary": "Résolution d'équations trigonométriques impliquant des combinaisons de fonctions sinus et cosinus, avec des cas particuliers comme des sommes de termes trigonométriques ou des équations impliquant des angles multiples.",
+  "summary": "L'exercice propose de résoudre une série d'équations et d'un système d'équations impliquant des fonctions trigonométriques. Il s'agit de déterminer les valeurs des variables, généralement modulo $2\\pi$ ou $\\pi$, satisfaisant ces égalités.",
   "concepts": [
     "équation trigonométrique",
-    "identités trigonométriques",
-    "angles multiples",
-    "résolution d'équations",
-    "formules de trigonométrie",
-    "équations trigonométriques linéaires"
+    "formules d'addition",
+    "formules de duplication",
+    "formules de linéarisation",
+    "formules de Simpson",
+    "périodicité des fonctions trigonométriques"
   ],
   "methods": [
+    "transformation trigonométrique",
     "factorisation",
-    "identités trigonométriques",
-    "changement d'angle",
-    "résolution d'équations du second degré",
-    "utilisation des formules d'addition"
+    "résolution d'équation du second degré",
+    "substitution",
+    "utilisation du cercle trigonométrique"
   ],
   "objects": [
     "fonction sinus",
     "fonction cosinus",
-    "angle",
-    "équation trigonométrique",
+    "fonction tangente",
     "système d'équations"
   ],
-  "content_hash": "1037198ed517d32b1415c8e4413ff71f19494ebfc01a23a13ee66d03214105ed",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:25:03.394Z"
+  "content_hash": "2d2cbcaae1a73e40e49f85854f83af57d50ba024ff6a22046f47815ecf63a998",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:53:23.368Z"
 }

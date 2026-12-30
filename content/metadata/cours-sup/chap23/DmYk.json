@@ -1,0 +1,28 @@
+{
+  "uuid": "DmYk",
+  "source_path": "cours-sup/chap23/DmYk.tex",
+  "summary": "Vérifier si quatre ensembles de fonctions définies sur un segment sont des sous-espaces vectoriels de l'espace des fonctions réelles. Les critères portent sur la stabilité par combinaison linéaire, la présence de la fonction nulle et la linéarité des conditions imposées (dérivées, intégrales, positivité).",
+  "concepts": [
+    "sous-espace vectoriel",
+    "stabilité par combinaison linéaire",
+    "linéarité de l'intégrale",
+    "espace vectoriel des fonctions",
+    "fonctions dérivables",
+    "fonctions continues"
+  ],
+  "methods": [
+    "vérification de la stabilité par combinaison linéaire",
+    "recherche de contre-exemple",
+    "utilisation de la linéarité de l'intégrale",
+    "vérification de la présence de la fonction nulle"
+  ],
+  "objects": [
+    "ensemble de fonctions",
+    "fonction nulle",
+    "intégrale définie",
+    "dérivée"
+  ],
+  "content_hash": "fbc1ca7dd7f99427e07a8ec1a272b666c0469d15745f73421be79b9c97e6ddb4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:50:03.086Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "oWdD",
+  "source_path": "cours-sup/chap26/oWdD.tex",
+  "summary": "Calculer le déterminant d'une matrice tridiagonale symétrique d'ordre n à coefficients dépendant d'un paramètre réel. L'exercice consiste à déterminer une formule explicite pour ce déterminant en fonction de n et du paramètre.",
+  "concepts": [
+    "déterminant tridiagonal",
+    "suite récurrente linéaire",
+    "équation caractéristique",
+    "développement par rapport à une ligne ou une colonne",
+    "racine double"
+  ],
+  "methods": [
+    "développement de Laplace",
+    "résolution de récurrence linéaire d'ordre 2",
+    "analyse de cas selon les racines de l'équation caractéristique"
+  ],
+  "objects": [
+    "matrice tridiagonale",
+    "déterminant",
+    "suite numérique"
+  ],
+  "content_hash": "357082aa7d39a78f0a37ee7a12da8dd1df68b54fa9153d8d1dce2dbdeb00e82d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:58:38.359Z"
+}

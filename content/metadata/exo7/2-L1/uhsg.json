@@ -1,27 +1,25 @@
 {
   "uuid": "uhsg",
   "source_path": "exo7/2-L1/uhsg.tex",
-  "summary": "On considère une fonction positive et continue sur [1, ∞[ dont l'intégrale impropre converge. On demande de prouver que la limite d'une certaine moyenne pondérée tend vers 0 en l'infini.",
+  "summary": "L'exercice demande de démontrer que la limite en l'infini de la moyenne pondérée $\\frac{1}{x}\\int_{1}^{x}tf(t)dt$ est nulle, sachant que la fonction $f$ est positive, continue et que son intégrale impropre converge sur $[1, \\infty[$.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
     "limite de fonction",
-    "fonction continue",
-    "fonction positive"
+    "critère de convergence"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "changement de variable",
-    "analyse asymptotique"
+    "majoration",
+    "décomposition d'intégrale",
+    "utilisation d'un epsilon"
   ],
   "objects": [
-    "fonction définie sur un intervalle infini",
-    "intégrale impropre",
-    "limite en l'infini"
+    "fonction continue positive",
+    "intégrale généralisée"
   ],
-  "content_hash": "52a5361435080f99735aec81eba68b11500d09c04957a80a6d9cd3cfb057e911",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:50:51.059Z",
+  "content_hash": "c8945230f2a64576a2f3b62c1a214ace30186346a84af4a9a150f6a033e9d153",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:49.804Z",
   "previous_content_hash": "1d391cb198fdc8d0940192bdda08ce7a19ddb26c63526008157b829c25ba211e",
   "revalidated_at": "2026-09-01T13:56:32.700Z"
 }

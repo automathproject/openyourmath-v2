@@ -1,0 +1,28 @@
+{
+  "uuid": "HqC2",
+  "source_path": "cours-sup/chap06/HqC2.tex",
+  "summary": "Étude d'une famille de courbes paramétrées dépendant d'un paramètre réel, incluant l'analyse de la courbe particulière correspondant à m=0 (l'astroïde). L'exercice demande de déterminer les valeurs du paramètre pour lesquelles des points stationnaires existent, puis de trouver l'équation paramétrique et de représenter le lieu géométrique de ces points.",
+  "concepts": [
+    "courbe paramétrée",
+    "point stationnaire",
+    "point de rebroussement",
+    "symétrie de courbe",
+    "périodicité",
+    "lieu géométrique"
+  ],
+  "methods": [
+    "calcul de dérivées premières et secondes",
+    "analyse de symétries par changement de paramètre",
+    "construction de tableau de variations",
+    "double inclusion pour caractériser un ensemble"
+  ],
+  "objects": [
+    "famille de courbes paramétrées",
+    "astroïde",
+    "paramètre réel",
+    "ensemble des points stationnaires"
+  ],
+  "content_hash": "3bd343f6e3a1da4dd4d710f6d00229d3f537e64fb4746c799b95e30f904440a3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:58:14.818Z"
+}

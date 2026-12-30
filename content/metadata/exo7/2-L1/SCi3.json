@@ -1,23 +1,29 @@
 {
   "uuid": "SCi3",
   "source_path": "exo7/2-L1/SCi3.tex",
-  "summary": "L'exercice demande d'exprimer les fonctions hyperboliques inverses Argch(1/x) et Argsh(1/x) en utilisant la fonction logarithme.",
+  "summary": "L'exercice demande d'exprimer les fonctions hyperboliques inverses réciproques, argch(1/x) et argsh(1/x), sous forme de logarithmes népériens. Il s'agit de déterminer les domaines de définition et de simplifier les expressions algébriques impliquant des racines carrées pour obtenir des formes explicites en fonction de x.",
   "concepts": [
-    "fonction hyperbolique inverse",
-    "fonction logarithme",
-    "fonction Argch",
-    "fonction Argsh"
+    "fonctions hyperboliques inverses",
+    "logarithme népérien",
+    "domaine de définition",
+    "propriétés algébriques des racines carrées",
+    "valeurs absolues"
   ],
   "methods": [
-    "expression en termes de logarithme"
+    "substitution dans la définition logarithmique",
+    "simplification d'expressions radicales",
+    "analyse de signe pour la simplification des valeurs absolues",
+    "discussion de cas selon le signe de la variable"
   ],
   "objects": [
-    "fonction Argch(1/x)",
-    "fonction Argsh(1/x)"
+    "fonction argch",
+    "fonction argsh",
+    "expression logarithmique",
+    "racine carrée"
   ],
-  "content_hash": "5e30c6d7db292c958247624159432b6199ca7dae6f71293f10bf2eed5dbb319d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:00:03.609Z",
+  "content_hash": "a974a637f48b9212549114ef3c642a85712a2224abf3b4d4d55dff50af681976",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:24:42.746Z",
   "previous_content_hash": "8fd0c0f78eed4da13a71541de61e985d177b2bec3c0e81d9446bca3ca77eded5",
   "revalidated_at": "2026-09-01T13:56:29.748Z"
 }

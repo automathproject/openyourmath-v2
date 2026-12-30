@@ -1,0 +1,28 @@
+{
+  "uuid": "uE4n",
+  "source_path": "cours-sup/chap15/uE4n.tex",
+  "summary": "Déterminer l'équation paramétrique de la développée d'une cardioïde définie par son équation polaire. L'exercice consiste à calculer l'ensemble des centres de courbure de la courbe pour identifier la nature géométrique de cette enveloppe.",
+  "concepts": [
+    "développée",
+    "centre de courbure",
+    "rayon de courbure",
+    "courbe polaire",
+    "vecteur tangent unitaire",
+    "vecteur normal unitaire"
+  ],
+  "methods": [
+    "calcul du rayon de courbure par la dérivée de l'arc par rapport à l'angle tangent",
+    "expression du centre de courbure en coordonnées polaires",
+    "simplification trigonométrique",
+    "identification de la courbe par son équation polaire"
+  ],
+  "objects": [
+    "cardioïde",
+    "vecteur position",
+    "vecteur tangent",
+    "vecteur normal"
+  ],
+  "content_hash": "0012088ff695bd5acf04c240b0baa61bc8cfb7c5ddd6207348df7e234ee24124",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:03:27.596Z"
+}

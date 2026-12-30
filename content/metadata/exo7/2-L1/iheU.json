@@ -1,28 +1,26 @@
 {
   "uuid": "iheU",
   "source_path": "exo7/2-L1/iheU.tex",
-  "summary": "L'exercice demande de montrer la convergence de l'intégrale impropre I_n = ∫₀∞ tⁿ exp(-t²) dt pour un entier n ≥ 0, puis de la calculer en fonction de n, en utilisant la valeur connue I₀ = √π/2.",
+  "summary": "L'exercice demande de démontrer la convergence d'une intégrale impropre généralisée sur un intervalle semi-infini et d'en exprimer la valeur en fonction de l'entier n.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
-    "fonction exponentielle",
-    "fonction polynomiale",
-    "intégration par parties",
-    "changement de variable"
+    "croissance comparée",
+    "relation de récurrence"
   ],
   "methods": [
     "intégration par parties",
-    "changement de variable",
-    "calcul de primitive"
+    "raisonnement par récurrence",
+    "critère de comparaison"
   ],
   "objects": [
-    "intégrale impropre",
-    "fonction polynomiale",
-    "fonction exponentielle"
+    "intégrale généralisée",
+    "fonction exponentielle",
+    "suite numérique"
   ],
-  "content_hash": "ac2224cf39d8d6457da55ca8ced8de4f14e288d8e31865c68d61267b6febbdd3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:44:23.610Z",
+  "content_hash": "a78096de07fa2e8c8e15e2a5830f4a338f526ff8ea0da022a573745cc48649de",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:48.010Z",
   "previous_content_hash": "08acfa9d3214a39859a10f709232b9a9fcd67e1e1591f930b3006f18cc2e66c4",
   "revalidated_at": "2026-09-01T13:56:31.531Z"
 }

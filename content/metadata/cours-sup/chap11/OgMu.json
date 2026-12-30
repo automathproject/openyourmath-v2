@@ -1,0 +1,28 @@
+{
+  "uuid": "OgMu",
+  "source_path": "cours-sup/chap11/OgMu.tex",
+  "summary": "L'exercice porte sur l'existence d'un point fixe commun à deux fonctions continues qui commutent sur un intervalle compact. Il demande de démontrer la stabilité de l'ensemble des points fixes par la seconde fonction, d'établir l'existence d'un plus petit élément via la borne inférieure, et de prouver la convergence d'une suite récurrente vers ce point fixe commun.",
+  "concepts": [
+    "point fixe",
+    "commutation de fonctions",
+    "théorème des valeurs intermédiaires",
+    "propriété de caractérisation de la borne inférieure",
+    "théorème de la limite monotone",
+    "continuité"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "passage à la limite",
+    "construction d'une suite convergente",
+    "étude de la monotonie et de la majoration"
+  ],
+  "objects": [
+    "fonctions continues",
+    "ensemble des points fixes",
+    "suite récurrente",
+    "intervalle compact"
+  ],
+  "content_hash": "e3a43b53cc63564d089ba4d35c99af811d0b59c4707339b23a9a1add3491aac3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:45:32.276Z"
+}

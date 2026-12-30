@@ -1,26 +1,27 @@
 {
   "uuid": "JZd3",
   "source_path": "exo7/2-L1/JZd3.tex",
-  "summary": "On considère une fonction continue et décroissante de ℝ dans ℝ. On demande de prouver l'existence et l'unicité d'un point fixe pour cette fonction.",
+  "summary": "Démontrer l'existence et l'unicité d'un point fixe pour une fonction continue et décroissante de l'ensemble des réels dans lui-même. L'exercice s'appuie sur l'étude des propriétés de continuité et de monotonie pour caractériser le comportement asymptotique de la fonction.",
   "concepts": [
-    "continuité",
-    "fonction décroissante",
     "point fixe",
+    "continuité",
+    "monotonie",
     "théorème des valeurs intermédiaires",
-    "unicité de la solution"
+    "bijection",
+    "limite à l'infini"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "application du théorème des valeurs intermédiaires",
-    "utilisation de la décroissance"
+    "construction d'une fonction auxiliaire",
+    "étude des limites aux bornes",
+    "démonstration de la bijectivité"
   ],
   "objects": [
-    "fonction réelle",
-    "point fixe"
+    "fonction réelle d'une variable",
+    "ensemble des nombres réels"
   ],
-  "content_hash": "fa634a99afdfe0491f92f0336723526312091ccfa368e9782d5f9049e0f2fe13",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:17:29.020Z",
+  "content_hash": "f7b6c97e5923500c7ad52fd8c3e27c69e94f0135037c5e85add6f942e00b7c0a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:34:22.471Z",
   "previous_content_hash": "13a25be026165246a42c192c3134bbf7d770b9bfa2ed78c0389e7cf08ad0c272",
   "revalidated_at": "2026-09-01T13:56:29.042Z"
 }

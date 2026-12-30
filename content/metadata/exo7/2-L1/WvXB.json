@@ -1,26 +1,28 @@
 {
   "uuid": "WvXB",
   "source_path": "exo7/2-L1/WvXB.tex",
-  "summary": "Calculer deux limites en 0 en appliquant la règle de l'Hôpital à des fonctions rationnelles impliquant des fonctions trigonométriques.",
+  "summary": "Calcul de deux limites de fonctions trigonométriques en zéro, présentant des formes indéterminées. L'exercice demande de déterminer la valeur de ces limites en manipulant les expressions pour les ramener à une forme amenable à la dérivation.",
   "concepts": [
     "règle de l'Hôpital",
-    "limite de fonction",
-    "fonction trigonométrique",
-    "forme indéterminée"
+    "forme indéterminée",
+    "limites de fonctions",
+    "dérivabilité",
+    "fonctions trigonométriques"
   ],
   "methods": [
-    "règle de l'Hôpital",
-    "développement limité",
+    "mise sous forme de quotient",
+    "application itérée de la règle de l'Hôpital",
+    "calcul de dérivées successives",
     "simplification algébrique"
   ],
   "objects": [
     "limite de fonction",
-    "fonction rationnelle",
-    "fonction trigonométrique"
+    "expression trigonométrique",
+    "quotient de fonctions"
   ],
-  "content_hash": "ba902dc4c9f65acd64d7c5f23d64ded7f73d95f3c931f35296ebe1a27a76241e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:11:17.312Z",
+  "content_hash": "12c7d9f2bdc49ad8767119fcdae422296708f7ccc282f7eb6e02865c4ef6b4f5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:29:33.853Z",
   "previous_content_hash": "2c863a87264a6af13e97d0f8372b99148c31ca54f291f66d758f848e47ce5c25",
   "revalidated_at": "2026-09-01T13:56:30.167Z"
 }

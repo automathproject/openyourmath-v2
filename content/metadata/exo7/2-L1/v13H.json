@@ -1,26 +1,29 @@
 {
   "uuid": "v13H",
   "source_path": "exo7/2-L1/v13H.tex",
-  "summary": "Montrer l'existence d'un point c dans un intervalle ouvert où la formule de Taylor-Lagrange d'ordre 3 pour une fonction trois fois dérivable s'applique.",
+  "summary": "Démontrer l'existence d'un point c dans l'intervalle ]a, b[ tel que la valeur de la fonction en b s'exprime par un développement limité centré au milieu de l'intervalle, incluant un terme d'erreur de l'ordre trois. L'exercice s'appuie sur l'application de la formule de Taylor-Lagrange à l'ordre 3 sur deux sous-intervalles symétriques.",
   "concepts": [
     "formule de Taylor-Lagrange",
-    "développement limité",
+    "théorème des valeurs intermédiaires",
     "continuité",
-    "dérivabilité",
-    "théorème des accroissements finis"
+    "développement limité",
+    "dérivabilité"
   ],
   "methods": [
-    "développement de Taylor",
-    "application du théorème de Taylor-Lagrange"
+    "développement de Taylor à l'ordre 3",
+    "symétrie par rapport au milieu de l'intervalle",
+    "combinaison linéaire de développements",
+    "application du théorème des valeurs intermédiaires"
   ],
   "objects": [
-    "fonction trois fois dérivable",
-    "intervalle réel",
-    "point d'application du théorème"
+    "fonction de classe C3",
+    "intervalle fermé",
+    "dérivées successives",
+    "milieu d'un intervalle"
   ],
-  "content_hash": "e65c548b98388ab78921b12f27c1e4fc0e62649e00fd0616cab2c22ab0fd5bb8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:43:16.849Z",
+  "content_hash": "aa61f2b6626e31b31989557966d6e3fecaf5afd9e95d7e16cdd85880fe61ac9d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:21:31.475Z",
   "previous_content_hash": "35757f716051ddb11b1049eb1c98a9b4b6f2ab47b305b1f6a888ca1051cc45f1",
   "revalidated_at": "2026-09-01T13:56:32.724Z"
 }

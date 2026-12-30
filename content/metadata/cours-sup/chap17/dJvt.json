@@ -1,0 +1,25 @@
+{
+  "uuid": "dJvt",
+  "source_path": "cours-sup/chap17/dJvt.tex",
+  "summary": "Déterminer la limite en l'origine d'une fonction de deux variables définie par le rapport d'une fonction trigonométrique et d'une norme euclidienne. L'exercice s'inscrit dans le cadre de l'analyse des fonctions de plusieurs variables.",
+  "concepts": [
+    "limite d'une fonction de plusieurs variables",
+    "coordonnées polaires",
+    "majoration",
+    "théorème des gendarmes",
+    "inégalité trigonométrique"
+  ],
+  "methods": [
+    "changement de variable en coordonnées polaires",
+    "encadrement par une fonction tendant vers zéro",
+    "utilisation de l'inégalité |sin u| ≤ |u|"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "expression trigonométrique",
+    "norme euclidienne"
+  ],
+  "content_hash": "1a416e225cfb018d4e2e6e6168fd0f07a06216155c9ec394fafd91cf181540e7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:14:54.814Z"
+}

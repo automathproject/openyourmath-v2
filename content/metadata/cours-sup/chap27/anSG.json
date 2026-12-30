@@ -1,0 +1,26 @@
+{
+  "uuid": "anSG",
+  "source_path": "cours-sup/chap27/anSG.tex",
+  "summary": "Démontrer qu'une application d'un espace préhilbertien réel qui préserve les distances et l'origine est une isométrie linéaire. L'exercice consiste à établir la conservation de la norme et du produit scalaire, puis à en déduire la linéarité de l'application.",
+  "concepts": [
+    "espace préhilbertien",
+    "isométrie",
+    "identité de polarisation",
+    "produit scalaire",
+    "linéarité",
+    "norme"
+  ],
+  "methods": [
+    "substitution de valeurs particulières",
+    "développement de la norme au carré",
+    "utilisation de l'identité de polarisation"
+  ],
+  "objects": [
+    "application entre espaces vectoriels",
+    "produit scalaire",
+    "norme euclidienne"
+  ],
+  "content_hash": "edf5e0df84c358f643ce37bae1125da528bded7ecd42c6327723b25ca0b639a6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:25:23.991Z"
+}

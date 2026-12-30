@@ -1,0 +1,26 @@
+{
+  "uuid": "33xt",
+  "source_path": "cours-sup/chap23/33xt.tex",
+  "summary": "L'exercice demande de déterminer l'expression analytique d'un projecteur défini sur l'espace $\\mathbb{R}^3$. Ce projecteur est défini par sa projection sur un sous-espace $E_2$ parallèlement à un sous-espace $E_1$.",
+  "concepts": [
+    "projecteur",
+    "sous-espace vectoriel",
+    "supplémentarité",
+    "base",
+    "application linéaire",
+    "coordonnées"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "changement de base",
+    "décomposition d'un vecteur"
+  ],
+  "objects": [
+    "espace vectoriel de dimension 3",
+    "famille libre",
+    "matrice de passage"
+  ],
+  "content_hash": "124f2ce60a09c5d8468511860b41b8b23f3a1e3c29df17282b8c40d5a4f466f3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:17:23.926Z"
+}

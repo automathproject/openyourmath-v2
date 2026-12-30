@@ -1,27 +1,25 @@
 {
   "uuid": "7qJO",
   "source_path": "exo7/2-L1/7qJO.tex",
-  "summary": "On étudie la convergence d'une intégrale impropre en lien avec une fonction continue. L'exercice demande de montrer qu'une intégrale convergeante implique la convergence d'une autre intégrale modifiée.",
+  "summary": "L'exercice demande de démontrer que la convergence de l'intégrale de $f$ sur $[1, +\\infty[$ implique la convergence de l'intégrale de $f(t)/t$ sur le même intervalle.",
   "concepts": [
     "intégrale impropre",
-    "convergence d'intégrale",
-    "fonction continue",
-    "fonction intégrale",
-    "comparaison d'intégrales"
+    "convergence absolue",
+    "fonction primitive",
+    "bornitude d'une fonction continue"
   ],
   "methods": [
-    "comparaison d'intégrales",
     "intégration par parties",
-    "étude de la convergence"
+    "critère de comparaison",
+    "étude de la limite"
   ],
   "objects": [
     "fonction continue",
-    "intégrale impropre",
-    "fonction intégrale"
+    "intégrale généralisée"
   ],
-  "content_hash": "87ac172cdb92b686a6223961f83c42314230e43e4084f809e51b9e38bc42865b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:30:07.755Z",
+  "content_hash": "9e582f6a1194f4138614458f797d9589bd017d2268d5f2d7c49a83561a6dd2cc",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:32:13.964Z",
   "previous_content_hash": "8dd646a9999b832be1ae34b439e1edafec0f21d50e6fa6e9d0e67cb999a2109f",
   "revalidated_at": "2026-09-01T13:56:28.241Z"
 }

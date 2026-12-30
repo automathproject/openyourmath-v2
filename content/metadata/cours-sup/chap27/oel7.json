@@ -1,0 +1,27 @@
+{
+  "uuid": "oel7",
+  "source_path": "cours-sup/chap27/oel7.tex",
+  "summary": "L'exercice demande de démontrer qu'un système de vecteurs unitaires satisfaisant une condition de reconstruction de tout vecteur de l'espace est nécessairement orthogonal, puis de conclure qu'il s'agit d'une base orthonormale. Le contexte est celui d'un espace préhilbertien réel.",
+  "concepts": [
+    "espace préhilbertien",
+    "produit scalaire",
+    "orthogonalité",
+    "base orthonormale",
+    "liberté d'une famille de vecteurs",
+    "générateur"
+  ],
+  "methods": [
+    "substitution dans la relation de reconstruction",
+    "développement du produit scalaire",
+    "argument par somme de carrés nuls",
+    "démonstration de la liberté par orthogonalité"
+  ],
+  "objects": [
+    "système de vecteurs",
+    "vecteur unitaire",
+    "famille orthogonale"
+  ],
+  "content_hash": "d62ccd9b297ca071cae7fd3a34f5c57c5885cc90d0f423cd5d52130e237b065c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:44:05.281Z"
+}

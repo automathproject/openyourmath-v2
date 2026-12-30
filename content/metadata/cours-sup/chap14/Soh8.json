@@ -1,0 +1,26 @@
+{
+  "uuid": "Soh8",
+  "source_path": "cours-sup/chap14/Soh8.tex",
+  "summary": "Déterminer la limite d'une suite définie par une somme de termes impliquant une racine carrée. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de l'application des développements limités pour le calcul de limites.",
+  "concepts": [
+    "développement limité",
+    "limite d'une suite",
+    "majoration",
+    "convergence",
+    "somme de Riemann"
+  ],
+  "methods": [
+    "développement limité à l'ordre 1",
+    "majoration du reste",
+    "encadrement",
+    "somme arithmétique"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme finie",
+    "racine carrée"
+  ],
+  "content_hash": "73ccdcdc7f71b0db1912d41e7827cdb5d9a08d55c149d8bae703b67891ce73b1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:11:36.238Z"
+}

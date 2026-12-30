@@ -1,0 +1,24 @@
+{
+  "uuid": "YN9Z",
+  "source_path": "cours-sup/chap11/YN9Z.tex",
+  "summary": "Démontrer l'existence de deux points antipodaux sur un méridien terrestre présentant la même température, en supposant que la température varie continûment. L'exercice consiste à modéliser ce problème géométrique par une fonction continue et à appliquer un argument topologique fondamental.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "continuité d'une fonction",
+    "fonction de deux variables",
+    "symétrie centrale"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "analyse du signe aux bornes d'un intervalle",
+    "application du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonction continue",
+    "intervalle fermé",
+    "points antipodaux"
+  ],
+  "content_hash": "89c85b6bc24ec012635dcc352bf85c888b44cc045590595ceed55821ecfcc179",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:01:04.565Z"
+}

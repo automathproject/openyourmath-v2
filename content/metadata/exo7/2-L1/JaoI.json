@@ -1,27 +1,29 @@
 {
   "uuid": "JaoI",
   "source_path": "exo7/2-L1/JaoI.tex",
-  "summary": "Étude du nombre maximal de tangentes à la courbe représentative d'une fonction convexe dérivable passant par un point donné.",
+  "summary": "Étude du nombre maximal de tangentes à la courbe d'une fonction convexe dérivable qui passent par un point donné du plan. L'exercice demande de déterminer cette borne supérieure et de vérifier si elle est atteinte, en exploitant les propriétés géométriques de la convexité.",
   "concepts": [
-    "fonction convexe",
+    "convexité des fonctions",
     "dérivabilité",
-    "tangente à une courbe",
-    "fonction dérivable",
-    "optimisation"
+    "équation de la tangente",
+    "monotonie de la dérivée",
+    "inégalité de la tangente"
   ],
   "methods": [
-    "étude de la dérivée",
-    "analyse des points d'intersection",
-    "méthode des tangentes"
+    "analyse de l'équation de la tangente",
+    "étude de la monotonie d'une fonction auxiliaire",
+    "argument par contradiction",
+    "construction d'un contre-exemple"
   ],
   "objects": [
-    "fonction convexe",
-    "tangente",
-    "point de passage"
+    "fonction convexe dérivable",
+    "tangente à une courbe",
+    "point du plan",
+    "fonction auxiliaire"
   ],
-  "content_hash": "984569debf02b42e97450b72b7d1d53500a9b4fab9125e94aef2e2175344d64f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:03:51.199Z",
+  "content_hash": "a8cfde4af385f74ade141a41740325d1409f84ebd862c9dc04d1e236e685bd08",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:21:51.601Z",
   "previous_content_hash": "b67bef26b62cd6b67b1112f1787d38690d847ef26c08caf184164b2e3789b40a",
   "revalidated_at": "2026-09-01T13:56:29.043Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "RjLF",
+  "source_path": "cours-sup/chap24/RjLF.tex",
+  "summary": "L'exercice demande de démontrer l'indépendance linéaire d'une famille de vecteurs donnée dans un espace vectoriel de dimension 3, puis de compléter cette famille libre en une base de l'espace. Le contexte est purement algébrique, sans application concrète.",
+  "concepts": [
+    "famille libre",
+    "base d'un espace vectoriel",
+    "indépendance linéaire",
+    "dimension d'un espace vectoriel",
+    "complétion d'une famille libre"
+  ],
+  "methods": [
+    "vérification de l'indépendance linéaire par combinaison linéaire nulle",
+    "choix d'un vecteur complémentaire",
+    "décomposition sur une base connue"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "espace vectoriel de dimension 3",
+    "vecteurs de l'espace"
+  ],
+  "content_hash": "f20a52fbc2627411a5fbd58fb7cbb241ce8163d13850aa34d4c218387724bd48",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:55:10.778Z"
+}

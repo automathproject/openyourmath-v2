@@ -1,0 +1,25 @@
+{
+  "uuid": "mAE5",
+  "source_path": "cours-sup/annexeC/mAE5.tex",
+  "summary": "Démontrer qu'une fonction dérivable sur [0, +infini[ est majorée, sachant qu'elle satisfait une inéquation différentielle du premier ordre de la forme f'(x) + f(x) <= 1 avec une condition initiale donnée. L'exercice s'inscrit dans le cadre des applications de la dérivabilité et de l'étude du signe de la dérivée.",
+  "concepts": [
+    "inéquation différentielle",
+    "monotonie d'une fonction",
+    "dérivabilité",
+    "majoration d'une fonction",
+    "facteur intégrant"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "étude du signe de la dérivée",
+    "multiplication par une exponentielle"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "inégalité différentielle",
+    "exponentielle"
+  ],
+  "content_hash": "83260af88aa449eb98c3e4aab7187c8b0a0e811da44eb7d3c1e9a90d8e94ab90",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:38:09.596Z"
+}

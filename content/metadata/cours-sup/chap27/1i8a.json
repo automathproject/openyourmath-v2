@@ -1,0 +1,29 @@
+{
+  "uuid": "1i8a",
+  "source_path": "cours-sup/chap27/1i8a.tex",
+  "summary": "Étude de l'endomorphisme orthogonal de l'espace vectoriel réel de dimension 3 défini par une matrice à quatre paramètres réels. L'exercice demande de démontrer que cette matrice représente une rotation, d'identifier son axe propre et de déterminer l'angle de rotation associé.",
+  "concepts": [
+    "matrice orthogonale",
+    "rotation dans l'espace euclidien",
+    "produit scalaire",
+    "produit vectoriel",
+    "trace d'une matrice",
+    "quaternions",
+    "vecteur propre"
+  ],
+  "methods": [
+    "vérification de l'orthonormalité des colonnes",
+    "calcul du produit vectoriel",
+    "calcul de la trace",
+    "détermination de l'angle par la trace"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "quaternions",
+    "vecteur colonne",
+    "endomorphisme orthogonal"
+  ],
+  "content_hash": "200186afdc92ca37675b63ea01f8f92025f8ba01e3946b71cc2abed6b6b79ae9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:23:54.983Z"
+}

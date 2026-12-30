@@ -1,26 +1,27 @@
 {
   "uuid": "v6sZ",
   "source_path": "exo7/2-L1/v6sZ.tex",
-  "summary": "L'exercice demande de comparer deux quantités M et u_n, puis d'utiliser la continuité d'une fonction f en un point c pour démontrer une inégalité impliquant une suite I_n. Enfin, il s'agit d'en déduire la limite de la suite u_n lorsque n tend vers l'infini.",
+  "summary": "L'exercice demande d'étudier la limite de la suite $u_n$ définie comme la racine $n$-ième de l'intégrale de la puissance $n$-ième d'une fonction continue positive sur un segment. L'objectif est de montrer que cette limite est égale au maximum de la fonction sur cet intervalle.",
   "concepts": [
-    "continuité d'une fonction",
+    "continuité",
+    "intégrale de Riemann",
     "limite de suite",
-    "inégalité",
-    "comparaison de quantités",
-    "propriétés des suites"
+    "maximum d'une fonction",
+    "théorème des gendarmes"
   ],
   "methods": [
-    "raisonnement par continuité",
-    "démonstration d'inégalité",
-    "calcul de limite de suite"
+    "majoration",
+    "minoration",
+    "encadrement",
+    "utilisation de la définition de la continuité"
   ],
   "objects": [
-    "suite I_n",
-    "fonction f",
-    "point c",
-    "quantités M et u_n"
+    "fonction continue",
+    "suite numérique",
+    "intégrale définie",
+    "segment"
   ],
-  "content_hash": "8ac19c5d47f8abac86259e54260cc906bdfdf3da19633ac834b91ec6605b1251",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:36:27.047Z"
+  "content_hash": "26bbd5f7b533f047c73cbe81ebde726be73e5ad96ffc383277cf701ea42a1c87",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:02.165Z"
 }

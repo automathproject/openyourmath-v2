@@ -1,0 +1,27 @@
+{
+  "uuid": "Wa11",
+  "source_path": "cours-sup/chap13/Wa11.tex",
+  "summary": "L'exercice porte sur l'étude de la fonction g définie comme la valeur moyenne d'une fonction f de classe $\\mathcal{C}^1$ sur l'intervalle $[-x, x]$. Il s'agit de démontrer que g peut être prolongée par continuité en 0 et d'étudier sa dérivabilité sur $\\mathbb{R}$.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "prolongement par continuité",
+    "dérivabilité",
+    "primitive",
+    "formule de Taylor-Young",
+    "fonction de classe C1"
+  ],
+  "methods": [
+    "calcul de limite",
+    "calcul de taux d'accroissement",
+    "développement limité",
+    "dérivation d'un quotient"
+  ],
+  "objects": [
+    "intégrale définie",
+    "fonction réelle",
+    "primitive"
+  ],
+  "content_hash": "f3092670d1b0d94c79377adce85b712cb5550447800c75de934bd411fe41a064",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:41:46.795Z"
+}

@@ -1,28 +1,28 @@
 {
   "uuid": "q5lg",
   "source_path": "exo7/2-L1/q5lg.tex",
-  "summary": "L'exercice demande de démontrer une inégalité pour la dérivée d'une fonction concave, dérivable et croissante, puis d'étudier la convergence de deux suites construites à partir de cette dérivée. Enfin, il applique ces résultats à la fonction logarithme népérien pour calculer une constante.",
+  "summary": "L'exercice demande de démontrer des inégalités reliant les accroissements finis d'une fonction concave à sa dérivée, puis d'établir la convergence de deux suites définies par des sommes de dérivées et de valeurs de la fonction. Il se conclut par le calcul numérique de la constante d'Euler en utilisant la fonction logarithme.",
   "concepts": [
-    "fonction concave",
-    "dérivabilité",
-    "inégalité de convexité",
-    "suite convergente",
-    "constante d'Euler",
-    "fonction croissante",
-    "limite de suite"
+    "concavité",
+    "théorème des accroissements finis",
+    "monotonie de la dérivée",
+    "convergence des suites",
+    "suites adjacentes",
+    "constante d'Euler"
   ],
   "methods": [
-    "utilisation des propriétés des fonctions convexes",
-    "étude de la convergence des suites",
-    "approximation numérique"
+    "application du théorème des accroissements finis",
+    "étude de la monotonie par différence de termes consécutifs",
+    "encadrement par suites adjacentes",
+    "estimation numérique par bornes"
   ],
   "objects": [
-    "fonction dérivable",
+    "fonction réelle concave",
     "suite numérique",
-    "dérivée",
-    "fonction logarithme népérien"
+    "somme partielle",
+    "fonction logarithme"
   ],
-  "content_hash": "d528cffe06d4d33c5bec48814cebca0ff4095b8e5660fbde3eb526b6906d9303",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:20:22.298Z"
+  "content_hash": "03f87616cea287e3a0715ecaa5fed752ef905c7085e6a2836fe1cd5cc9424f9e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:41:37.613Z"
 }

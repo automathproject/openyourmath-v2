@@ -1,32 +1,28 @@
 {
   "uuid": "6fGD",
   "source_path": "exo7/2-L1/6fGD.tex",
-  "summary": "L'exercice demande de démontrer une égalité d'intégrales impropres impliquant des fonctions trigonométriques, puis d'étudier des inégalités entre intégrales dépendant d'un paramètre entier n. Il s'agit ensuite de calculer des expressions combinant ces intégrales et d'en déduire leurs valeurs explicites. Enfin, on étudie le comportement asymptotique d'une suite d'intégrales.",
+  "summary": "L'exercice demande de démontrer l'égalité entre deux intégrales impropres et de calculer la valeur de l'intégrale de la fonction sinus sur t. Il utilise l'étude d'une suite d'intégrales définies sur un intervalle borné pour en déduire la limite et la valeur de l'intégrale sur un intervalle semi-infini.",
   "concepts": [
     "intégrale impropre",
-    "fonction trigonométrique",
-    "limite de suite",
-    "inégalité intégrale",
-    "relation de récurrence",
-    "limite de fonction"
+    "convergence d'intégrale",
+    "prolongement par continuité",
+    "suite arithmétique",
+    "théorème des gendarmes"
   ],
   "methods": [
     "intégration par parties",
     "changement de variable",
-    "analyse asymptotique",
-    "résolution d'équation fonctionnelle",
-    "comparaison d'intégrales"
+    "majoration",
+    "linéarisation trigonométrique"
   ],
   "objects": [
-    "intégrale de Dirichlet",
+    "intégrale impropre",
     "suite d'intégrales",
-    "fonction cotangente",
-    "fonction sinus",
-    "intégrale paramétrée"
+    "fonction trigonométrique"
   ],
-  "content_hash": "3c38670b774f80a1b024d2a7b84c032e2390a4d7d060f449061f959c686ffd7a",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:30:36.115Z",
+  "content_hash": "d77f1b82cbf5c007e831e14245606d0afd293fe68ea2ed781f035167d7788c94",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:31:24.535Z",
   "previous_content_hash": "4a66e2d2de3bf04b8a63906105f9344c8915380b495ef142baffa92998f32190",
   "revalidated_at": "2026-09-01T13:56:28.156Z"
 }

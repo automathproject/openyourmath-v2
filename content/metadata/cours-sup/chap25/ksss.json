@@ -1,0 +1,25 @@
+{
+  "uuid": "ksss",
+  "source_path": "cours-sup/chap25/ksss.tex",
+  "summary": "Analyser la nature de l'ensemble des solutions de trois systèmes d'équations linéaires à trois inconnues sans les résoudre explicitement. L'exercice vise à déterminer la compatibilité et la dimension de l'espace des solutions en fonction du rang des matrices associées.",
+  "concepts": [
+    "système linéaire",
+    "rang d'une matrice",
+    "compatibilité d'un système",
+    "matrice inversible",
+    "théorème du rang"
+  ],
+  "methods": [
+    "calcul du rang d'une matrice",
+    "analyse de la compatibilité",
+    "détermination de la dimension de l'espace des solutions"
+  ],
+  "objects": [
+    "système d'équations linéaires",
+    "matrice carrée",
+    "matrice augmentée"
+  ],
+  "content_hash": "e2dc1861595b11cee2e9daa8c07742d451a68a5510bc4ba719988bd7b2349e47",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:58:01.076Z"
+}

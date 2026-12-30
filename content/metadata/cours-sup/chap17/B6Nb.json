@@ -1,0 +1,25 @@
+{
+  "uuid": "B6Nb",
+  "source_path": "cours-sup/chap17/B6Nb.tex",
+  "summary": "Étude de la continuité et de l'existence des dérivées partielles d'une fonction de deux variables définie par morceaux, avec une frontière de discontinuité potentielle le long d'une courbe. L'exercice demande de vérifier la cohérence des limites et la différentiabilité le long des axes en un point critique.",
+  "concepts": [
+    "continuité d'une fonction de plusieurs variables",
+    "dérivée partielle",
+    "fonction par morceaux",
+    "limite le long d'une courbe",
+    "dérivées à gauche et à droite"
+  ],
+  "methods": [
+    "analyse des limites le long de chemins",
+    "calcul des dérivées directionnelles",
+    "étude de la régularité aux points de jonction"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "courbe parabole",
+    "point critique"
+  ],
+  "content_hash": "ad64096586a81b6a47316330cb3bdbead2afcb130793c9c8b227b606f543f411",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:10:51.360Z"
+}

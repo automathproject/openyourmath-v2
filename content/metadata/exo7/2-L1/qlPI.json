@@ -1,28 +1,30 @@
 {
   "uuid": "qlPI",
   "source_path": "exo7/2-L1/qlPI.tex",
-  "summary": "Évaluer la limite d'une somme alternée de valeurs d'une fonction continue sur l'intervalle [0,1].",
+  "summary": "Étude de la convergence d'une somme alternée de valeurs d'une fonction continue sur un intervalle compact. L'exercice demande d'évaluer la limite de cette somme, ou de démontrer que sa moyenne tend vers zéro, en exploitant les propriétés de régularité de la fonction.",
   "concepts": [
-    "limite de suite",
-    "fonction continue",
-    "somme alternée",
+    "continuité uniforme",
+    "théorème de Heine",
+    "somme de Riemann",
     "théorème des accroissements finis",
-    "intégrale de Riemann",
-    "convergence uniforme"
+    "convergence de suite",
+    "classe C1"
   ],
   "methods": [
-    "approximation par intégrale",
-    "estimation d'erreur",
-    "passage à la limite"
+    "groupement des termes par deux",
+    "majoration par epsilon",
+    "identification comme somme de Riemann",
+    "application du théorème des accroissements finis"
   ],
   "objects": [
+    "somme alternée",
     "fonction continue",
-    "somme discrète",
-    "limite infinie"
+    "fonction de classe C1",
+    "suite numérique"
   ],
-  "content_hash": "6ef1ff22cd752aa02d4e8baa91c852a47e844bf208c45b9b31656059674302d7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:25:42.199Z",
+  "content_hash": "8632a7cd67045afb26833fe7600b336ec0d3988d89527235a33c6c288867df9b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:50:11.914Z",
   "previous_content_hash": "a9d4c244c0f6294210284ec91f2e269a1b1579c7b7f1ab8734f267e3dd703806",
   "revalidated_at": "2026-09-01T13:56:32.421Z"
 }

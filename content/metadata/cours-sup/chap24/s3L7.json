@@ -1,0 +1,25 @@
+{
+  "uuid": "s3L7",
+  "source_path": "cours-sup/chap24/s3L7.tex",
+  "summary": "L'exercice demande de démontrer qu'une famille de trois vecteurs dans R^3 constitue une base, puis de déterminer les coordonnées d'un vecteur donné dans cette base. Le contexte est purement algébrique, sans application concrète.",
+  "concepts": [
+    "indépendance linéaire",
+    "base d'un espace vectoriel",
+    "coordonnées d'un vecteur",
+    "dimension d'un espace vectoriel",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "vérification de l'indépendance linéaire par combinaison nulle",
+    "décomposition vectorielle"
+  ],
+  "objects": [
+    "vecteurs de R^3",
+    "famille de vecteurs",
+    "système linéaire carré"
+  ],
+  "content_hash": "a292be935cddc13fba17991fe824fab039c7b0d30137079f931cb051941bb815",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:06:35.724Z"
+}

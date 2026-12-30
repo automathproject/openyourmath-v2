@@ -1,27 +1,27 @@
 {
   "uuid": "3OCj",
   "source_path": "exo7/2-L1/3OCj.tex",
-  "summary": "Étudier la convergence d'une suite définie comme la somme de termes de la forme arctan(1/(k² - k + 1)) et évaluer la limite de n fois l'écart à la limite.",
+  "summary": "Étude de la convergence d'une suite définie par une somme finie d'arctangentes et calcul de la limite de l'ordre de convergence. L'exercice demande de déterminer la limite de la suite et d'évaluer le comportement asymptotique de l'écart entre la somme partielle et sa limite.",
   "concepts": [
     "convergence de suite",
-    "fonction arctangente",
     "somme télescopique",
-    "limite infinie",
-    "suite numérique"
+    "formule de soustraction des arctangentes",
+    "équivalent asymptotique",
+    "limite de suite"
   ],
   "methods": [
-    "téléscopage",
-    "calcul de limite",
-    "estimation d'écart"
+    "identification de somme télescopique",
+    "utilisation de la formule de soustraction des arctangentes",
+    "calcul de limite par équivalent"
   ],
   "objects": [
     "suite numérique",
-    "somme de termes arctangente",
-    "limite de suite"
+    "somme finie",
+    "fonction arctangente"
   ],
-  "content_hash": "c18e06a4207776810aca600c28e720e962a50e096a75a25bfbf0d759ce0e683c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:54:48.834Z",
+  "content_hash": "a6c5dd8314395fdf0c16a07966c715da28490054bdadd9d2b4004cd8e7443be4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:19:22.386Z",
   "previous_content_hash": "9aae051c14dd7c593251a682f2c1176d272d2dc5ca210e95e69854b9838de690",
   "revalidated_at": "2026-09-01T13:56:27.949Z"
 }

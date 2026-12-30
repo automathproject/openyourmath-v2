@@ -1,0 +1,25 @@
+{
+  "uuid": "JEza",
+  "source_path": "cours-sup/chap24/JEza.tex",
+  "summary": "L'exercice demande de compléter une famille de deux vecteurs linéairement indépendants en une base de l'espace vectoriel R^4. Il s'agit de déterminer deux vecteurs supplémentaires tels que la famille résultante soit libre et génératrice.",
+  "concepts": [
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "indépendance linéaire",
+    "base canonique"
+  ],
+  "methods": [
+    "vérification de l'indépendance linéaire",
+    "complétion d'une famille libre en une base",
+    "utilisation de la dimension pour caractériser une base"
+  ],
+  "objects": [
+    "vecteurs de R^4",
+    "famille de vecteurs",
+    "base canonique"
+  ],
+  "content_hash": "6f8b324b3d4639dfc37a634d68087a608017ddb8dd2c03d27893ab6ad0388191",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:52:25.819Z"
+}

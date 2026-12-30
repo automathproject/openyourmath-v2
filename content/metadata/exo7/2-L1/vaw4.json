@@ -1,25 +1,27 @@
 {
   "uuid": "vaw4",
   "source_path": "exo7/2-L1/vaw4.tex",
-  "summary": "L'exercice demande de calculer la limite d'une expression de différence finie du second ordre pour une fonction deux fois dérivable, sans préciser la méthode de résolution.",
+  "summary": "Calcul de la limite d'une expression faisant intervenir les valeurs d'une fonction en trois points proches, normalisée par le carré de l'écart. L'exercice vise à identifier cette limite comme la dérivée seconde de la fonction au point considéré.",
   "concepts": [
     "développement limité",
+    "formule de Taylor-Young",
     "dérivabilité",
-    "limite",
-    "différence finie",
-    "fonction deux fois dérivable"
+    "limite d'une fonction",
+    "dérivée seconde"
   ],
   "methods": [
-    "développement limité",
-    "approximation polynomiale"
+    "développement limité à l'ordre 2",
+    "addition de développements limités",
+    "simplification par le terme dominant"
   ],
   "objects": [
-    "fonction dérivable",
-    "expression de différence finie"
+    "fonction deux fois dérivable",
+    "expression symétrique",
+    "limite"
   ],
-  "content_hash": "05619b4ac40b2e38deee647d9fded4bc05a7014d1099b65b691d3288a881916e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:43:25.865Z",
+  "content_hash": "ceed66d1ebc3121482d11e4b0577330d891ba88500b685db97211e474fefaf5f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:21:42.470Z",
   "previous_content_hash": "c205ce57c486fa88a392e90f21e9693747c95b34a1c10a92a8aad2c9ba0d0c7c",
   "revalidated_at": "2026-09-01T13:56:32.760Z"
 }

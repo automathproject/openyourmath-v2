@@ -1,29 +1,28 @@
 {
   "uuid": "kwhO",
   "source_path": "exo7/2-L1/kwhO.tex",
-  "summary": "Calcul des primitives de trois fonctions trigonométriques : une fraction rationnelle en sin et cos, une fraction impliquant la tangente, et une fraction impliquant la tangente hyperbolique.",
+  "summary": "L'exercice demande de déterminer les domaines de définition et de calculer les primitives de trois fonctions rationnelles impliquant des fonctions trigonométriques et hyperboliques.",
   "concepts": [
-    "primitive de fonction",
+    "primitive",
     "fonction trigonométrique",
     "fonction hyperbolique",
-    "décomposition en éléments simples",
-    "intégration par parties",
-    "changement de variable"
+    "domaine de définition",
+    "linéarisation"
   ],
   "methods": [
-    "décomposition en éléments simples",
-    "intégration par parties",
     "changement de variable",
-    "substitution trigonométrique"
+    "simplification algébrique",
+    "utilisation d'identités trigonométriques",
+    "utilisation d'identités hyperboliques"
   ],
   "objects": [
-    "fonction trigonométrique",
-    "fonction hyperbolique",
-    "primitive"
+    "fraction rationnelle en sinus et cosinus",
+    "fraction rationnelle en tangente",
+    "fraction rationnelle en tangente hyperbolique"
   ],
-  "content_hash": "111e4a3e68351a1360ba081355f47d2f431d666dd0be3ebd67cc62fad4f14edd",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:45:23.385Z",
+  "content_hash": "de65c4fa33604c1340b962f5066cb8309b526e3821ed1382b9557f3dbf030217",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:45:27.000Z",
   "previous_content_hash": "e33238ebb7dd3f3c965360c06a609c0307c0c148cb3716618111f6eb943de508",
   "revalidated_at": "2026-09-01T13:56:31.851Z"
 }

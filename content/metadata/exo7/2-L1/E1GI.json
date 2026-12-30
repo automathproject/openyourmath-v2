@@ -1,27 +1,30 @@
 {
   "uuid": "E1GI",
   "source_path": "exo7/2-L1/E1GI.tex",
-  "summary": "Étudier la fonction φ définie par une combinaison d'arcsinus et d'arccosinus de fractions rationnelles en x.",
+  "summary": "Étude complète de la fonction définie par la somme d'un arcsinus et d'un arccosinus d'expressions rationnelles en x. L'exercice demande de déterminer le domaine de définition, de simplifier l'expression à l'aide d'un changement de variable trigonométrique, puis d'analyser les variations et la continuité de la fonction sur tout son domaine.",
   "concepts": [
-    "fonction circulaire inverse",
-    "arcsinus",
-    "arccosinus",
-    "domaine de définition",
+    "fonctions circulaires inverses",
+    "propriétés de parité et de symétrie des fonctions trigonométriques",
     "continuité",
+    "monotonie",
+    "limites en l'infini",
     "dérivabilité"
   ],
   "methods": [
-    "étude de fonction",
-    "calcul de dérivée",
-    "simplification d'expression"
+    "changement de variable trigonométrique",
+    "simplification d'expressions trigonométriques",
+    "analyse par intervalles",
+    "calcul de dérivées"
   ],
   "objects": [
-    "fonction composée",
-    "expression rationnelle"
+    "fonction réelle d'une variable réelle",
+    "expression rationnelle",
+    "arcsinus",
+    "arccosinus"
   ],
-  "content_hash": "1e1b9d1f6c22fe1350c581a50713ad8eb8b6918b0b3a43a83b449fe072ef2e9f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:56:57.873Z",
+  "content_hash": "a137e860a5c26820af325a7ca8a0e4c6080b9e74b821869725d6f451a3c91b50",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:21:31.797Z",
   "previous_content_hash": "68f27249caeea9ce56fd8c2dc337b0f3c37151e65a8b2c99b17a270839450c19",
   "revalidated_at": "2026-09-01T13:56:28.649Z"
 }

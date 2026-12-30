@@ -1,29 +1,26 @@
 {
   "uuid": "tnGY",
   "source_path": "exo7/2-L1/tnGY.tex",
-  "summary": "L'exercice demande de prouver la convergence d'une série $\\sum_{k=0}^\\(\\infty) f(k)$ et d'encadrer son reste $\\sum_{k=n}^\\(\\infty) f(k)$ à l'aide d'intégrales de $f$. Une application numérique est proposée avec la série $\\sum_{k=n}^\\(\\infty) \\frac{1}{k^\\alpha}$ pour $\\alpha > 1$.",
+  "summary": "L'exercice demande de démontrer la convergence d'une série à partir de la convergence d'une intégrale impropre pour une fonction continue et décroissante. Il s'agit ensuite d'encadrer le reste de la série par des intégrales et d'appliquer ce résultat pour trouver l'équivalent du reste d'une série de Riemann.",
   "concepts": [
     "intégrale impropre",
     "convergence de série",
-    "comparaison série-intégrale",
-    "équivalent asymptotique",
-    "fonction décroissante",
-    "critère de convergence"
+    "critère intégral de convergence",
+    "reste d'une série",
+    "équivalent",
+    "série de Riemann"
   ],
   "methods": [
     "comparaison série-intégrale",
-    "encadrement par intégrales",
-    "calcul d'équivalent",
-    "intégration de fonction puissance"
+    "encadrement",
+    "sommation"
   ],
   "objects": [
+    "fonction continue décroissante",
     "série numérique",
-    "fonction $f$",
-    "reste de série",
-    "intégrale impropre",
-    "fonction puissance"
+    "intégrale généralisée"
   ],
-  "content_hash": "72451ba4a977e58ddbc3cd619d1d38cb71a1f8e8c6831e18e37f494871499788",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:36:03.492Z"
+  "content_hash": "d7b56af0bcb4a41e94dfd21bb30a35618c9bcec675a0650cd0a6df9be350bc9d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:20.463Z"
 }

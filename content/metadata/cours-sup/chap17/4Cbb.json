@@ -1,0 +1,27 @@
+{
+  "uuid": "4Cbb",
+  "source_path": "cours-sup/chap17/4Cbb.tex",
+  "summary": "Déterminer l'ensemble des fonctions de classe C² solutions de l'équation des ondes en une dimension spatiale. L'exercice consiste à utiliser un changement de variables caractéristiques pour transformer l'équation aux dérivées partielles en une forme intégrable et en déduire la solution générale.",
+  "concepts": [
+    "équation aux dérivées partielles",
+    "équation des ondes",
+    "changement de variables",
+    "théorème de Schwarz",
+    "dérivées partielles secondes",
+    "solution générale"
+  ],
+  "methods": [
+    "changement de variables caractéristiques",
+    "calcul des dérivées partielles par la règle de la chaîne",
+    "intégration successive",
+    "simplification par le théorème de Schwarz"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "équation aux dérivées partielles du second ordre",
+    "fonctions arbitraires de classe C²"
+  ],
+  "content_hash": "e81d81b7e654a1374d74145b303045c0ab3e005ef094a668799ef6065455451f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:27:53.295Z"
+}

@@ -1,27 +1,27 @@
 {
   "uuid": "KrKi",
   "source_path": "exo7/2-L1/KrKi.tex",
-  "summary": "Montrer une inégalité entre le produit de deux intégrales et une intégrale de produit de fonctions croissantes. L'indication suggère d'utiliser une somme de Riemann discrète comme étape intermédiaire.",
+  "summary": "L'exercice demande de démontrer une inégalité reliant le produit des intégrales de deux fonctions croissantes sur un intervalle $[0, x]$ à l'intégrale de leur produit. La démonstration s'appuie sur une inégalité discrète préalable sur des suites croissantes.",
   "concepts": [
-    "intégrale de Riemann",
     "somme de Riemann",
-    "inégalité de Cauchy-Schwarz",
     "fonction croissante",
-    "intégrale d'une fonction positive"
+    "intégrabilité",
+    "inégalité de Chebyshev",
+    "convergence de suite"
   ],
   "methods": [
-    "approximation par des sommes de Riemann",
     "passage à la limite",
-    "utilisation de l'indication discrète"
+    "sommation double",
+    "discrétisation"
   ],
   "objects": [
-    "fonctions croissantes",
-    "intégrales de fonctions",
-    "produit de fonctions"
+    "fonction numérique",
+    "intégrale définie",
+    "suite numérique"
   ],
-  "content_hash": "46919f91a99d4e5ea3ff916a5b53e7bceb3a49114e7ff847f5683083a8b7e321",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:35:54.381Z",
+  "content_hash": "93e4f27482f70b0300e62fcdd80b02fbec93f97c9bac9a1d2c666b91a481d7e1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:37:37.556Z",
   "previous_content_hash": "c4643ececf7629d0a51e609425f9a7caa539ea5abdd1ace2f674bba888c3a45e",
   "revalidated_at": "2026-09-01T13:56:29.137Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "a730",
+  "source_path": "cours-sup/chap08/a730.tex",
+  "summary": "Dénombrer les parties à p+1 éléments d'un ensemble fini dont le plus grand élément est fixé, afin de déduire la valeur d'une somme de coefficients binomiaux. L'exercice s'appuie sur une partition de l'ensemble des parties selon la valeur de leur maximum.",
+  "concepts": [
+    "dénombrement",
+    "coefficient binomial",
+    "partition d'un ensemble",
+    "cardinal",
+    "somme de coefficients binomiaux"
+  ],
+  "methods": [
+    "partition en classes disjointes",
+    "argument combinatoire",
+    "comptage par choix conditionnel"
+  ],
+  "objects": [
+    "partie d'un ensemble fini",
+    "somme de coefficients binomiaux",
+    "ensemble des parties"
+  ],
+  "content_hash": "8fd7255b96fdff608617f1dfe98f4b2bc5f3fa7caef0437b90f6e9be5c35f715",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:08:14.620Z"
+}

@@ -1,27 +1,28 @@
 {
   "uuid": "Qe8D",
   "source_path": "exo7/2-L1/Qe8D.tex",
-  "summary": "On considère une fonction continue sur un intervalle fermé borné. On demande de montrer que la borne supérieure de la fonction sur l'intervalle fermé est égale à celle sur l'intervalle ouvert correspondant.",
+  "summary": "Démontrer que la valeur du supremum d'une fonction continue sur un intervalle fermé est identique à celle sur l'intervalle ouvert correspondant. L'exercice s'inscrit dans l'étude des propriétés de continuité et des extrema sur des domaines compacts.",
   "concepts": [
     "continuité",
-    "borne supérieure",
-    "intervalle fermé borné",
-    "intervalle ouvert",
-    "théorème des valeurs intermédiaires",
-    "théorème de la borne atteinte"
+    "supremum",
+    "théorème des valeurs extrêmes",
+    "convergence de suite",
+    "monotonicité de la fonction image"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation des propriétés de la continuité"
+    "double inégalité",
+    "construction de suite convergente",
+    "passage à la limite"
   ],
   "objects": [
-    "fonction continue",
-    "intervalle [a,b]",
-    "intervalle ]a,b["
+    "fonction réelle continue",
+    "intervalle fermé",
+    "intervalle ouvert",
+    "suite numérique"
   ],
-  "content_hash": "ae4c329310bab9d69bca27cc8027a49946ad0f87ab48af2f9f722dc19d8a2a6e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:17:59.423Z",
+  "content_hash": "7f0c129807c9594d5afaeabd968e8a7e232fea4195cae5a5abeaa0d019e30000",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:53:21.862Z",
   "previous_content_hash": "d379e2b99b1a647da3b31766279a2f77e8d6ba7d1f0e048ee57e6aa6e021ca02",
   "revalidated_at": "2026-09-01T13:56:29.632Z"
 }

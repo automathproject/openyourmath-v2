@@ -1,29 +1,29 @@
 {
   "uuid": "Gefw",
   "source_path": "exo7/2-L1/Gefw.tex",
-  "summary": "L'exercice demande d'établir des relations entre une variable réelle x et une variable t définie comme l'arctangente de la fonction hyperbolique sinh(x). Il s'agit de relier t à x via des identités trigonométriques et hyperboliques.",
+  "summary": "L'exercice demande d'établir des identités trigonométriques reliant la tangente, le cosinus et le sinus d'un angle défini par l'arctangente du sinus hyperbolique, puis de démontrer une relation logarithmique reliant la variable réelle à cet angle. Le contexte est l'étude des liens entre les fonctions circulaires et hyperboliques inverses.",
   "concepts": [
     "fonctions hyperboliques",
     "fonctions circulaires inverses",
     "identités trigonométriques",
-    "domaine de définition",
-    "fonctions tangente et cosinus"
+    "injectivité",
+    "formules de l'angle double"
   ],
   "methods": [
-    "utilisation de la définition de l'arctangente",
-    "identités trigonométriques fondamentales",
-    "manipulation d'équations trigonométriques"
+    "utilisation des identités fondamentales de trigonométrie",
+    "changement de variable",
+    "simplification d'expressions trigonométriques",
+    "argument par injectivité"
   ],
   "objects": [
-    "fonction Arctan",
-    "fonction sinh",
-    "fonction tan",
-    "fonction cos",
-    "fonction ln"
+    "sinus hyperbolique",
+    "cosinus hyperbolique",
+    "tangente",
+    "logarithme népérien"
   ],
-  "content_hash": "8992678568aa846b3eb77eee478618da3a2ae2c14df10717cabd7b24130785ff",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:57:43.803Z",
+  "content_hash": "f1aaa984257e2a4aa0f91be4a277068737bc62ee2053b7727515af43c19c8353",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:22:12.937Z",
   "previous_content_hash": "9c3ab3953ccdcfe3fa56d4f9f7b5011a126ea616bb781203c34c1643166ac7cd",
   "revalidated_at": "2026-09-01T13:56:28.844Z"
 }

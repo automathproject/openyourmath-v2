@@ -1,0 +1,27 @@
+{
+  "uuid": "36Gf",
+  "source_path": "cours-sup/chap14/36Gf.tex",
+  "summary": "Calcul des développements limités en 0 à l'ordre n de six fonctions usuelles (exponentielle, sinus, cosinus, cosinus hyperbolique, inverse de 1-x, logarithme népérien de 1-x). L'exercice demande d'appliquer la formule de Taylor-Young en déterminant les dérivées successives de ces fonctions.",
+  "concepts": [
+    "développement limité",
+    "formule de Taylor-Young",
+    "dérivées successives",
+    "classe de régularité C^n",
+    "petit o"
+  ],
+  "methods": [
+    "calcul des dérivées successives",
+    "application de la formule de Taylor-Young",
+    "identification des coefficients de Taylor"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "fonctions trigonométriques",
+    "fonctions hyperboliques",
+    "fonction logarithme népérien",
+    "fraction rationnelle"
+  ],
+  "content_hash": "db42eadac3501a1051fef7087c3f564fd3143c681107ea4a30eb5ab7bc669246",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:02:08.951Z"
+}

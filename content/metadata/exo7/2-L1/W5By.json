@@ -1,27 +1,26 @@
 {
   "uuid": "W5By",
   "source_path": "exo7/2-L1/W5By.tex",
-  "summary": "L'exercice demande de démontrer une relation entre les fonctions hyperboliques inverses argth(x), argth(y), argth(z) et argth(u), et de déterminer l'expression de u.",
+  "summary": "L'exercice demande de démontrer l'additivité de la fonction arc-tangente hyperbolique pour trois variables et de déterminer l'expression algébrique de la somme. Le contexte est purement analytique, sans application concrète.",
   "concepts": [
-    "fonction hyperbolique inverse",
-    "relation fonctionnelle",
-    "propriété algébrique",
-    "fonction composée",
-    "identité hyperbolique"
+    "fonctions hyperboliques inverses",
+    "bijection",
+    "formule d'addition des fonctions hyperboliques",
+    "propriété de réciproque"
   ],
   "methods": [
-    "manipulation algébrique",
-    "utilisation de la définition de argth",
-    "simplification d'expression"
+    "application de la fonction tangente hyperbolique",
+    "utilisation de la formule d'addition",
+    "simplification algébrique"
   ],
   "objects": [
-    "fonction argth",
-    "variable réelle",
-    "expression algébrique"
+    "somme de fonctions inverses",
+    "expression rationnelle",
+    "intervalle ouvert"
   ],
-  "content_hash": "fad07609a7d264a6c6dfaf73425943567d8652c6bc92a2d44ee3eeade16eab92",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:01:20.189Z",
+  "content_hash": "9f075ebee5c07d3d4ea1cf5009694f5cb25ef25a4e99fb609729cb69e578fa82",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:26:07.118Z",
   "previous_content_hash": "de487112539f3e44ce396787fc57217c09431317d7f9664a557fef8cd4162512",
   "revalidated_at": "2026-09-01T13:56:30.080Z"
 }

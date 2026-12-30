@@ -1,24 +1,24 @@
 {
   "uuid": "YfYo",
   "source_path": "amscc/YfYo.tex",
-  "summary": "Calculer la limite d'une somme de Riemann particulière lorsque le nombre de termes tend vers l'infini.",
+  "summary": "L'exercice demande de calculer la limite d'une somme finie lorsque le nombre de termes tend vers l'infini. L'objectif est de transformer cette somme en une intégrale définie.",
   "concepts": [
     "somme de Riemann",
-    "limite de suite",
     "intégrale de Riemann",
-    "passage à la limite"
+    "continuité",
+    "limite de suite"
   ],
   "methods": [
-    "approximation par intégrale",
-    "changement de variable",
-    "estimation des termes"
+    "mise en facteur",
+    "calcul d'intégrale",
+    "primitive d'une fonction"
   ],
   "objects": [
-    "somme de Riemann",
-    "suite numérique",
-    "fonction continue"
+    "somme finie",
+    "fonction rationnelle",
+    "intervalle fermé borné"
   ],
-  "content_hash": "612b94b34e6d6900eede543cfa2331474d66ca5178e67bf7ebab4309e4ce269c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T04:41:12.949Z"
+  "content_hash": "95bc99af028286ccb8933b94d672c3e1ba4c30587202a57e0674022a3bb88584",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:41:59.777Z"
 }

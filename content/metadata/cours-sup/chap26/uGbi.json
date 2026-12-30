@@ -1,0 +1,25 @@
+{
+  "uuid": "uGbi",
+  "source_path": "cours-sup/chap26/uGbi.tex",
+  "summary": "Calcul du déterminant d'une matrice carrée de taille n dont l'élément à la ligne i et la colonne j est le maximum des indices i et j. L'exercice consiste à déterminer la valeur exacte de ce déterminant en fonction de n.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "développement par rapport à une ligne",
+    "matrice triangulaire",
+    "invariance du déterminant par combinaison linéaire de lignes"
+  ],
+  "methods": [
+    "combinaison linéaire de lignes",
+    "développement par rapport à une ligne",
+    "identification de matrice triangulaire"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant",
+    "matrice triangulaire inférieure"
+  ],
+  "content_hash": "8ff4adcfd0af0148180215e9dda2670cf8db7f4f579dcc0769f837c3a387aea5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:59:47.571Z"
+}

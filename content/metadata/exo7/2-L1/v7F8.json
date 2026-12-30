@@ -1,28 +1,29 @@
 {
   "uuid": "v7F8",
   "source_path": "exo7/2-L1/v7F8.tex",
-  "summary": "On étudie la convergence d'une suite récurrente définie par une fonction dérivable en un point ω, avec f(ω) = ω. On analyse les conditions de convergence selon la valeur absolue de la dérivée de f en ω.",
+  "summary": "Étude de la convergence locale d'une suite définie par une récurrence du premier ordre vers un point fixe, selon la valeur absolue de la dérivée de la fonction au point fixe. L'exercice demande de démontrer la convergence pour une dérivée contractante, la nécessité de stationnarité pour une dérivée expansive, et d'analyser le cas critique où la dérivée vaut un en unité absolue.",
   "concepts": [
-    "dérivabilité",
-    "suite récurrente",
-    "convergence de suite",
     "point fixe",
-    "théorème des accroissements finis",
-    "stabilité d'un point fixe"
+    "stabilité locale",
+    "convergence de suite",
+    "dérivabilité",
+    "contraction",
+    "monotonie"
   ],
   "methods": [
-    "analyse de la dérivée en un point",
-    "étude de la stabilité d'un point fixe",
-    "raisonnement par récurrence"
+    "récurrence",
+    "estimation locale par la dérivée",
+    "construction de contre-exemples",
+    "analyse de la monotonie"
   ],
   "objects": [
+    "suite récurrente",
     "fonction dérivable",
-    "suite numérique",
     "point fixe"
   ],
-  "content_hash": "47dd83f569246476e44759100878c60afef6915cbc1ed40b6e1a27bbd0f7b183",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:22:43.061Z",
+  "content_hash": "711324652003c6b5a8985f3bb7673b81d303dd93f3f54b8ff6754a4953c6a74e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:43:59.152Z",
   "previous_content_hash": "7bf951bd08a5f54cb27be451168534be11b4bd9e963d885cb5076ab556dcfc2a",
   "revalidated_at": "2026-09-01T13:56:32.734Z"
 }

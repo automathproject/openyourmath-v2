@@ -1,0 +1,25 @@
+{
+  "uuid": "lAmY",
+  "source_path": "cours-sup/chap24/lAmY.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des combinaisons linéaires de quatre fonctions spécifiques (incluant des termes en logarithme) forme un sous-espace vectoriel, puis de déterminer sa dimension. Le contexte est l'analyse de la structure vectorielle d'un espace de fonctions définies sur les réels strictement positifs.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "famille libre",
+    "dimension d'un espace vectoriel",
+    "dérivées successives",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "résolution d'un système d'équations linéaires",
+    "évaluation des dérivées en un point",
+    "démonstration de la nullité des coefficients"
+  ],
+  "objects": [
+    "famille de fonctions",
+    "fonctions impliquant le logarithme",
+    "combinaison linéaire"
+  ],
+  "content_hash": "7c42e2884807879a9f8aec1fcb10fc2a8385a638b62fa39d52115c00b5eb24d3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:02:33.597Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "RGto",
+  "source_path": "cours-sup/chap27/RGto.tex",
+  "summary": "Démonstration des identités fondamentales reliant le double produit vectoriel et le produit mixte dans un espace vectoriel euclidien orienté de dimension 3. L'exercice demande de prouver l'expression du double produit vectoriel en fonction du produit scalaire, ainsi que les relations spécifiques impliquant le produit mixte et les vecteurs croisés.",
+  "concepts": [
+    "produit vectoriel",
+    "produit mixte",
+    "produit scalaire",
+    "espace vectoriel euclidien",
+    "orientation de l'espace",
+    "base orthonormée"
+  ],
+  "methods": [
+    "développement en base orthonormée",
+    "utilisation de l'identité du double produit vectoriel",
+    "propriétés de bilinéarité et d'alternance"
+  ],
+  "objects": [
+    "vecteurs de dimension 3",
+    "double produit vectoriel",
+    "produit mixte"
+  ],
+  "content_hash": "4a5b6b2ae5f3eb6bf7c8ef73f7077f917e161a42c7556e10a096bdf6376fb60a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:41:06.512Z"
+}

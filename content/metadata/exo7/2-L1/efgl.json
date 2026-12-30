@@ -1,25 +1,28 @@
 {
   "uuid": "efgl",
   "source_path": "exo7/2-L1/efgl.tex",
-  "summary": "On considère une fonction dérivable sur un intervalle [a, b]. On demande de montrer que sa dérivée est de signe constant si elle ne s'annule pas, puis que l'image de sa dérivée est un intervalle dans le cas général.",
+  "summary": "Démontrer que la dérivée d'une fonction dérivable sur un intervalle est de signe constant si elle ne s'annule jamais, et prouver que l'image de la dérivée est un intervalle. L'exercice met en évidence la propriété de Darboux des dérivées, qui garantit la continuité intermédiaire même en l'absence de continuité de la dérivée.",
   "concepts": [
+    "théorème des accroissements finis",
+    "théorème de Darboux",
+    "monotonie stricte",
+    "injectivité",
     "dérivabilité",
-    "fonction dérivée",
-    "image d'une fonction",
-    "intervalle",
-    "continuité"
+    "propriété de l'intervalle"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation du théorème des valeurs intermédiaires",
+    "application du théorème des accroissements finis",
+    "construction d'une fonction auxiliaire",
+    "argument par contraposée",
     "analyse du signe de la dérivée"
   ],
   "objects": [
     "fonction dérivable",
     "dérivée",
-    "intervalle [a, b]"
+    "intervalle fermé",
+    "taux d'accroissement"
   ],
-  "content_hash": "95ff52b8a181883867c161f636978ebe8f2d020791112e63fcc484b8bb137283",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:14:25.622Z"
+  "content_hash": "766f4faf5540584c01027f4ec81025503e596ce6b25e915e3bd2b004f714b08e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:33:27.619Z"
 }

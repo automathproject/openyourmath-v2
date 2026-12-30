@@ -1,0 +1,28 @@
+{
+  "uuid": "TeAz",
+  "source_path": "cours-sup/chap04/TeAz.tex",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité de la solution d'une équation impliquant une double puissance de la variable, puis de déterminer explicitement cette valeur. Le contexte est l'étude de fonctions réelles en analyse de niveau L1.",
+  "concepts": [
+    "continuité",
+    "dérivabilité",
+    "théorème des valeurs intermédiaires",
+    "monotonie",
+    "limite en un point",
+    "tableau de variations"
+  ],
+  "methods": [
+    "calcul de la dérivée",
+    "étude du signe de la dérivée",
+    "construction d'un tableau de variations",
+    "analyse des limites aux bornes de l'intervalle"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "équation transcendante",
+    "exponentielle composée",
+    "logarithme népérien"
+  ],
+  "content_hash": "d330857cc93605253fe62c3b116827c9128477c5437186e3f953aa500dcfd029",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:20:18.326Z"
+}

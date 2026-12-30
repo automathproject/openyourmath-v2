@@ -1,31 +1,29 @@
 {
   "uuid": "yGzp",
   "source_path": "exo7/2-L1/yGzp.tex",
-  "summary": "L'exercice demande d'étudier la convergence de plusieurs intégrales impropres en discutant éventuellement selon les valeurs des paramètres.",
+  "summary": "L'exercice demande d'étudier la convergence de plusieurs intégrales impropres, dont certaines dépendent de paramètres réels. Il s'agit de déterminer les conditions sur ces paramètres pour lesquelles les intégrales convergent.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
-    "paramètre",
-    "comparaison d'intégrales",
-    "critère de comparaison",
-    "critère de Riemann"
+    "équivalent",
+    "intégrale de Riemann",
+    "critère de comparaison"
   ],
   "methods": [
-    "comparaison avec une intégrale de référence",
-    "changement de variable",
-    "intégration par parties",
-    "analyse asymptotique"
+    "étude des équivalents",
+    "développement limité",
+    "analyse des singularités",
+    "comparaison avec une intégrale de référence"
   ],
   "objects": [
-    "intégrale impropre",
     "fonction rationnelle",
-    "fonction trigonométrique",
-    "fonction exponentielle",
-    "fonction logarithmique"
+    "fonction transcendante",
+    "intégrale généralisée",
+    "paramètre réel"
   ],
-  "content_hash": "7b1d22a309d45d93bc01b9247473c41ea0d985e6d2e2f4f948556665ffa050fc",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:54:28.186Z",
+  "content_hash": "1f93d5a883df1d398b1804638eef1ed2ad958aa6a4a93bc60938cab36a823e7a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:50:00.584Z",
   "previous_content_hash": "6823263cee3c614aafb37c9839fc79966f11b9799e4f7fb3febdc183e14f229e",
   "revalidated_at": "2026-09-01T13:56:33.004Z"
 }

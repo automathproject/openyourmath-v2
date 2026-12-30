@@ -1,0 +1,25 @@
+{
+  "uuid": "D0TD",
+  "source_path": "cours-sup/chap27/D0TD.tex",
+  "summary": "Démontrer la linéarité de deux applications définies sur un espace préhilbertien réel à partir d'une relation de symétrie du produit scalaire. L'exercice consiste à établir que ces applications préservent les combinaisons linéaires en exploitant les propriétés algébriques du produit scalaire.",
+  "concepts": [
+    "espace préhilbertien",
+    "produit scalaire",
+    "linéarité",
+    "orthogonalité",
+    "non-dégénérescence du produit scalaire"
+  ],
+  "methods": [
+    "démonstration par l'orthogonalité à tout l'espace",
+    "utilisation de la bilinéarité du produit scalaire",
+    "vérification de la compatibilité avec les combinaisons linéaires"
+  ],
+  "objects": [
+    "application linéaire",
+    "produit scalaire",
+    "vecteur nul"
+  ],
+  "content_hash": "ed00b6a1d3ec8a7dfd6ad1cc97d3e1e933e98f1fc51d8d4f112211011de976d1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:39:01.822Z"
+}

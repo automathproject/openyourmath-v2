@@ -1,28 +1,25 @@
 {
   "uuid": "9axm",
   "source_path": "exo7/2-L1/9axm.tex",
-  "summary": "L'exercice demande de vérifier des primitives proposées pour des fonctions impliquant des combinaisons trigonométriques. Les fonctions à intégrer contiennent des sinus, cosinus, tangentes et leurs combinaisons.",
+  "summary": "L'exercice demande de déterminer les primitives de plusieurs fonctions trigonométriques complexes, incluant des fractions rationnelles en sinus et cosinus ainsi que des expressions avec des racines carrées.",
   "concepts": [
-    "intégration de fonctions trigonométriques",
-    "décomposition en fractions partielles",
-    "changement de variable",
-    "fonctions hyperboliques",
-    "fonctions trigonométriques inverses"
+    "primitive",
+    "fonction trigonométrique",
+    "fraction rationnelle",
+    "décomposition en éléments simples"
   ],
   "methods": [
-    "décomposition en fractions partielles",
     "changement de variable",
-    "intégration par parties",
-    "utilisation de fonctions hyperboliques inverses"
+    "linéarisation",
+    "intégration de fractions rationnelles"
   ],
   "objects": [
-    "fonctions trigonométriques",
-    "primitives",
-    "intégrales indéfinies"
+    "fonction trigonométrique",
+    "expression algébrique"
   ],
-  "content_hash": "393620fb9f60884ef9391a18ccc833beee1b23fa623ed508c7830525827c599c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:31:04.118Z",
+  "content_hash": "5f23cf795c5cce4bc26cfbace4f6de39f42cea47e9590194d88be030c861e4ac",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:32:34.287Z",
   "previous_content_hash": "2cc602328684cef13b16d52eda402df169d72ea10b6e176ba743776a527395c1",
   "revalidated_at": "2026-09-01T13:56:28.337Z"
 }

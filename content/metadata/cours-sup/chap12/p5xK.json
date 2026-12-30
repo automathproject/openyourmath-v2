@@ -1,0 +1,27 @@
+{
+  "uuid": "p5xK",
+  "source_path": "cours-sup/chap12/p5xK.tex",
+  "summary": "Étude de la dérivabilité d'une fonction définie par morceaux selon la rationalité de l'argument. L'exercice demande de déterminer les points où cette fonction est dérivable et de calculer sa dérivée en ces points.",
+  "concepts": [
+    "dérivabilité",
+    "continuité",
+    "densité des rationnels",
+    "densité des irrationnels",
+    "taux d'accroissement",
+    "critère séquentiel de continuité"
+  ],
+  "methods": [
+    "majoration du taux d'accroissement",
+    "construction de suites convergentes",
+    "argument par l'absence de continuité"
+  ],
+  "objects": [
+    "fonction réelle de variable réelle",
+    "ensemble des nombres rationnels",
+    "ensemble des nombres irrationnels",
+    "suite numérique"
+  ],
+  "content_hash": "f43d6b2de5ba21d173c603e8a5e0a7bc94643c0beb69d31dac859a1ff557a6c2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:40:14.936Z"
+}

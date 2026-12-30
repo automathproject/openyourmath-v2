@@ -1,0 +1,28 @@
+{
+  "uuid": "707i",
+  "source_path": "cours-sup/chap12/707i.tex",
+  "summary": "L'exercice demande de vérifier qu'une fonction trigonométrique définie sur un intervalle semi-ouvert est une bijection sur un intervalle infini, puis de déterminer l'ensemble de dérivabilité de sa réciproque et de calculer sa dérivée sans l'exprimer explicitement. Le contexte est l'analyse réelle de fonctions élémentaires.",
+  "concepts": [
+    "bijection",
+    "dérivabilité de la fonction réciproque",
+    "théorème des valeurs intermédiaires",
+    "monotonie stricte",
+    "théorème de la limite de la dérivée",
+    "continuité"
+  ],
+  "methods": [
+    "étude de la monotonie par composition de fonctions",
+    "calcul de la dérivée d'une fonction réciproque",
+    "analyse du comportement asymptotique de la dérivée",
+    "détermination de l'image d'un intervalle par une fonction continue"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "fonction réciproque",
+    "intervalle semi-ouvert",
+    "dérivée"
+  ],
+  "content_hash": "f36be8c47076efb1d1d6694d9eec98b8cef10d341c650d7499deb096b518ac2b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:13:50.757Z"
+}

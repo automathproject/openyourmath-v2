@@ -1,0 +1,28 @@
+{
+  "uuid": "bE08",
+  "source_path": "cours-sup/chap05/bE08.tex",
+  "summary": "Résoudre une équation différentielle linéaire du premier ordre à coefficients variables sur un intervalle contenant le point singulier. Déterminer l'unicité de la solution globale en imposant la continuité et la dérivabilité au point de singularité.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "solution générale",
+    "solution particulière",
+    "singularité régulière",
+    "dérivabilité",
+    "unicité de la solution"
+  ],
+  "methods": [
+    "méthode de variation de la constante",
+    "recherche de solution particulière",
+    "analyse de la dérivabilité au point singulier",
+    "raccordement de solutions"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction dérivable",
+    "intervalle réel",
+    "constante d'intégration"
+  ],
+  "content_hash": "29c27cc57f750d1f2185274eb8d466dd3d5cbafad8f54ca9e84182862d06a67a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:32:20.489Z"
+}

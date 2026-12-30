@@ -1,0 +1,25 @@
+{
+  "uuid": "d8Ou",
+  "source_path": "cours-sup/chap04/d8Ou.tex",
+  "summary": "Démontrer une identité fonctionnelle reliant l'arcsinus de la racine carrée d'une variable à l'arcsinus d'une expression linéaire de cette variable sur l'intervalle [0,1]. L'exercice demande de prouver cette égalité par dérivation puis de la retrouver par une approche trigonométrique.",
+  "concepts": [
+    "fonction constante",
+    "dérivabilité",
+    "propriété des fonctions inverses",
+    "identités trigonométriques",
+    "continuité"
+  ],
+  "methods": [
+    "dérivation de fonctions composées",
+    "changement de variable trigonométrique",
+    "évaluation en un point particulier"
+  ],
+  "objects": [
+    "fonction arcsinus",
+    "fonction racine carrée",
+    "intervalle fermé [0,1]"
+  ],
+  "content_hash": "5d23d3a2fe6704df77526fb50f534e2abdf1938842a3a399e44cb6ab8abe6ff3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:27:46.419Z"
+}

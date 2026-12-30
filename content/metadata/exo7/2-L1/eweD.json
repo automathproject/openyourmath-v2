@@ -1,27 +1,29 @@
 {
   "uuid": "eweD",
   "source_path": "exo7/2-L1/eweD.tex",
-  "summary": "L'exercice demande d'étudier les comportements limites de trois fonctions différentes : une fraction rationnelle, une différence de racines carrées de logarithmes, et une fraction impliquant des fonctions exponentielles.",
+  "summary": "Détermination des limites et des comportements asymptotiques de trois fonctions réelles aux points singuliers ou à l'infini. L'exercice porte sur l'analyse du signe des numérateurs et dénominateurs, l'utilisation de quantités conjuguées et la reconnaissance de taux d'accroissement.",
   "concepts": [
-    "limite de fonction",
+    "limites de fonctions",
     "comportement asymptotique",
-    "fonction exponentielle",
-    "fonction logarithmique",
-    "fonction rationnelle"
+    "taux d'accroissement",
+    "équivalents",
+    "fonctions exponentielles",
+    "fonctions logarithmiques"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de croissance",
-    "simplification algébrique"
+    "analyse du signe",
+    "multiplication par la quantité conjuguée",
+    "décomposition en taux d'accroissement",
+    "équivalence asymptotique"
   ],
   "objects": [
-    "fonction rationnelle",
-    "fonction composée",
-    "fonction exponentielle"
+    "fraction rationnelle avec terme exponentiel",
+    "différence de racines logarithmiques",
+    "quotient de fonctions exponentielles"
   ],
-  "content_hash": "66c9d80223b6491060c852ac53357d35451f5821c367b81bddc7fd6188d40d54",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:04:27.529Z",
+  "content_hash": "9325e02275219ae1ec15a133b27a4225ddd79ee89259fa51ff2a8def982b2dac",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:28:37.964Z",
   "previous_content_hash": "24529285dc3e77c325e522dff5dafa94e54549c0a6bcea4b44db1d098d7c92aa",
   "revalidated_at": "2026-09-01T13:56:30.915Z"
 }

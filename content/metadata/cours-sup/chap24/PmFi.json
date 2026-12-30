@@ -1,0 +1,25 @@
+{
+  "uuid": "PmFi",
+  "source_path": "cours-sup/chap24/PmFi.tex",
+  "summary": "Déterminer si deux systèmes de vecteurs construits à partir des différences et des sommes cycliques d'une famille libre sont eux-mêmes libres. L'exercice met en évidence la dépendance du résultat à la parité de la dimension de l'espace vectoriel.",
+  "concepts": [
+    "famille libre",
+    "famille liée",
+    "combinaison linéaire",
+    "parité",
+    "espace vectoriel"
+  ],
+  "methods": [
+    "recherche d'une relation de dépendance linéaire",
+    "résolution d'un système d'équations linéaires",
+    "analyse par cas selon la parité de l'entier"
+  ],
+  "objects": [
+    "système de vecteurs",
+    "somme cyclique",
+    "différence cyclique"
+  ],
+  "content_hash": "b6d7495468dd0ba7dc0ea33bfa3204bec79effb9fdef0fecd890bc049ce2912f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:53:49.107Z"
+}

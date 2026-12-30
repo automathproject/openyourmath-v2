@@ -1,27 +1,26 @@
 {
   "uuid": "RUqp",
   "source_path": "exo7/2-L1/RUqp.tex",
-  "summary": "On considère une fonction continue sur [0, π] vérifiant deux conditions d'intégrales nulles impliquant les fonctions cosinus et sinus. On demande de prouver que cette fonction s'annule au moins deux fois dans l'intervalle ouvert ]0, π[.",
+  "summary": "L'exercice demande de démontrer qu'une fonction continue sur l'intervalle $[0, \text{pi}]$ s'annule au moins deux fois sur l'intervalle ouvert $]0, \text{pi}[$, sachant que ses intégrales pondérées par le cosinus et le sinus sont nulles.",
   "concepts": [
+    "continuité",
     "intégrale de Riemann",
-    "fonction continue",
-    "annulation d'une fonction",
     "théorème des valeurs intermédiaires",
-    "fonctions trigonométriques"
+    "propriété de l'intégrale d'une fonction de signe constant"
   ],
   "methods": [
-    "intégration par parties",
-    "analyse des annulations",
-    "utilisation des propriétés des fonctions trigonométriques"
+    "raisonnement par l'absurde",
+    "linéarité de l'intégrale",
+    "utilisation de formules trigonométriques"
   ],
   "objects": [
     "fonction continue",
-    "intégrales trigonométriques",
-    "intervalle [0, π]"
+    "intégrale définie",
+    "intervalle réel"
   ],
-  "content_hash": "8e85f3d5e9c7229ba0efb4e23d72c082cbeb56bb6c1986ca945ffba447f9745d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:39:05.523Z",
+  "content_hash": "aa08960cf73ecafb475f92d2fc19584d54bdd8d8d8d751ef0680936b6c08ebab",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:39:54.123Z",
   "previous_content_hash": "1ad08c417a25aa062f9615689175f7011e092417c43f02fb25dcf095c6637a01",
   "revalidated_at": "2026-09-01T13:56:29.705Z"
 }

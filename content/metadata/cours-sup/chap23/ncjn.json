@@ -1,0 +1,27 @@
+{
+  "uuid": "ncjn",
+  "source_path": "cours-sup/chap23/ncjn.tex",
+  "summary": "L'exercice demande de déterminer quels ensembles de suites réelles (bornées, monotones, convergentes, géométriques, etc.) constituent des sous-espaces vectoriels de l'espace des suites réelles. Il s'agit de vérifier la stabilité de ces ensembles par addition et multiplication par un scalaire.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "stabilité par combinaison linéaire",
+    "suite bornée",
+    "suite convergente",
+    "suite géométrique",
+    "suite monotone"
+  ],
+  "methods": [
+    "vérification de la stabilité par addition et multiplication scalaire",
+    "construction de contre-exemples",
+    "utilisation des propriétés algébriques des limites"
+  ],
+  "objects": [
+    "ensemble de suites réelles",
+    "suite géométrique",
+    "suite convergente",
+    "suite bornée"
+  ],
+  "content_hash": "0aa943c57f25194f42287f3e1dcae6877b89ddf214f9d5d9d906b944cfd7bef1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:03:45.872Z"
+}

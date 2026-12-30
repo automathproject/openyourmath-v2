@@ -1,28 +1,28 @@
 {
   "uuid": "5mp6",
   "source_path": "exo7/2-L1/5mp6.tex",
-  "summary": "Calcul de primitives de fonctions composées ou produits de fonctions à l'aide de l'intégration par parties.",
+  "summary": "L'exercice demande le calcul de primitives pour quatre fonctions différentes, incluant des produits de fonctions exponentielles, trigonométriques, logarithmiques et polynomiales.",
   "concepts": [
+    "primitive",
     "intégration par parties",
-    "primitive d'une fonction",
-    "fonction exponentielle",
-    "fonction trigonométrique",
-    "fonction logarithme",
-    "fonction polynomiale"
+    "linéarité de l'intégrale",
+    "partie réelle d'une fonction complexe"
   ],
   "methods": [
     "intégration par parties",
-    "décomposition en éléments simples"
+    "méthode des coefficients indéterminés",
+    "utilisation des complexes pour l'intégration"
   ],
   "objects": [
-    "primitive de e^x cos x",
-    "primitive de ln x / x^n",
-    "primitive de x Arctan x",
-    "primitive de (x^2 + x + 1) e^x"
+    "fonction exponentielle",
+    "fonction trigonométrique",
+    "fonction logarithme",
+    "fonction arctangente",
+    "polynôme"
   ],
-  "content_hash": "390966dcd8bc0227d5c1d91914478dc3cb044def3e7bef13670bf9a62289cae2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:29:05.759Z",
+  "content_hash": "50668a989a45bda7979912fc4afc1be90cb638479e43d0f56c7df16152a58502",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:31:07.899Z",
   "previous_content_hash": "9c7ea70bcd0f36e034ef34426fdbea0c32cedb88a4dde61839c72b0fdb63cbd0",
   "revalidated_at": "2026-09-01T13:56:28.102Z"
 }

@@ -1,28 +1,28 @@
 {
   "uuid": "aV5n",
   "source_path": "exo7/2-L1/aV5n.tex",
-  "summary": "On considère une fonction convexe, bijective et croissante définie sur un intervalle. On construit deux suites par une méthode de point fixe et on demande de prouver leur convergence vers une même limite.",
+  "summary": "Démontrer que deux suites définies par une relation de récurrence, l'une par moyenne arithmétique et l'autre par moyenne arithmétique des images suivie de l'application de la fonction réciproque, convergent vers une même limite. Le contexte est celui d'une fonction convexe, bijective et croissante sur un intervalle compact.",
   "concepts": [
-    "fonction convexe",
-    "fonction bijective",
-    "fonction croissante",
-    "suite numérique",
-    "convergence de suite",
-    "point fixe"
+    "convexité",
+    "monotonie",
+    "convergence des suites",
+    "théorème de la limite monotone",
+    "continuité",
+    "bijection"
   ],
   "methods": [
-    "méthode de point fixe",
-    "utilisation de la convexité",
-    "analyse de la monotonie"
+    "récurrence",
+    "passage à la limite",
+    "encadrement"
   ],
   "objects": [
+    "suites numériques",
     "fonction convexe",
-    "suites (u_n) et (v_n)",
-    "intervalle"
+    "fonction réciproque"
   ],
-  "content_hash": "e0a9c95150e185fc2139dd32d1530e01e06ed3b6e17246d8da38887049f6aea1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:12:55.589Z",
+  "content_hash": "5eaa2ef0c8db40e445d1cda91c8f1147e3573985049d79788245e7f60b1ff192",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:31:45.686Z",
   "previous_content_hash": "9030a5def30f645b8d454a0c9af5e0a984c065cb2f47b1a8d53647556b598433",
   "revalidated_at": "2026-09-01T13:56:30.412Z"
 }

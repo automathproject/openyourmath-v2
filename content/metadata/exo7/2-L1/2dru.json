@@ -1,28 +1,29 @@
 {
   "uuid": "2dru",
   "source_path": "exo7/2-L1/2dru.tex",
-  "summary": "L'exercice demande de montrer qu'une suite de fonctions admet une unique racine positive et d'étudier la convergence de cette suite de racines vers une limite, en trouvant un équivalent de la différence entre les termes de la suite et cette limite.",
+  "summary": "L'exercice demande de prouver l'existence et l'unicité d'une racine positive pour une famille de fonctions polynomiales dépendant d'un paramètre entier, puis d'étudier la convergence de la suite des racines et de déterminer un équivalent de l'écart entre la racine et sa limite. Le contexte est purement analytique, sans application concrète.",
   "concepts": [
-    "développement limité",
-    "convergence de suite",
+    "théorème des valeurs intermédiaires",
+    "monotonie d'une fonction",
+    "convergence d'une suite",
     "équivalent asymptotique",
-    "fonction strictement croissante",
-    "limite de suite",
-    "théorème des valeurs intermédiaires"
+    "développement limité",
+    "limite d'une suite"
   ],
   "methods": [
-    "étude de la monotonie",
-    "comparaison de suites",
-    "approximation de limite",
-    "analyse asymptotique"
+    "étude de signe par dérivation",
+    "théorème de la bijection",
+    "encadrement et passage à la limite",
+    "analyse asymptotique",
+    "résolution d'une équation fixe"
   ],
   "objects": [
-    "suite de fonctions",
-    "racine positive",
-    "suite numérique",
-    "fonction auxiliaire"
+    "famille de fonctions polynomiales",
+    "suite de racines",
+    "paramètre entier",
+    "limite finie"
   ],
-  "content_hash": "d826541fa6fea322c12979508ad79bb8a1bdd553e28384a060cc7f7d99163176",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:21:45.188Z"
+  "content_hash": "b65bd2ff9d858525dff083f2e596c49cc0179e3a1e0ca085e18a7c3f494ab8ea",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:01:55.532Z"
 }

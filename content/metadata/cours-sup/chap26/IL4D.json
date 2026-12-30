@@ -1,0 +1,28 @@
+{
+  "uuid": "IL4D",
+  "source_path": "cours-sup/chap26/IL4D.tex",
+  "summary": "Calcul du déterminant d'une matrice de Cauchy dont les coefficients sont des inverses de sommes de scalaires. L'exercice demande d'établir une relation de récurrence en utilisant la décomposition en éléments simples d'une fraction rationnelle associée, puis d'en déduire la formule explicite du déterminant.",
+  "concepts": [
+    "déterminant de Cauchy",
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "propriétés multilinéaires du déterminant",
+    "développement par rapport à une ligne",
+    "relation de récurrence"
+  ],
+  "methods": [
+    "décomposition en éléments simples",
+    "combinaison linéaire de lignes",
+    "développement par rapport à une ligne",
+    "résolution de récurrence"
+  ],
+  "objects": [
+    "matrice carrée",
+    "fraction rationnelle",
+    "polynôme",
+    "produit fini"
+  ],
+  "content_hash": "2e6cee6da26a39912df72fbafe0bbc8b231723926141ad1e79175f29200bf678",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:51:43.412Z"
+}

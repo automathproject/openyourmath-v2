@@ -1,0 +1,28 @@
+{
+  "uuid": "tbJc",
+  "source_path": "cours-sup/chap12/tbJc.tex",
+  "summary": "Déterminer une condition suffisante sur le paramètre d'une perturbation de l'identité pour garantir la dérivabilité positive de la fonction résultante. Démontrer ensuite que cette condition assure la bijectivité de la fonction sur l'ensemble des réels.",
+  "concepts": [
+    "dérivabilité",
+    "monotonie stricte",
+    "bijection",
+    "théorème des accroissements finis",
+    "limite de fonction",
+    "théorème de majoration"
+  ],
+  "methods": [
+    "estimation de la dérivée",
+    "étude de la monotonie par le signe de la dérivée",
+    "analyse des limites à l'infini",
+    "construction d'une fonction auxiliaire"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "perturbation de l'identité",
+    "paramètre réel",
+    "image d'une fonction"
+  ],
+  "content_hash": "eeda81f02b4eff064b05526f8c6175a3aab2ad87787708d18ad3e9cfc7d5e219",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:43:02.887Z"
+}

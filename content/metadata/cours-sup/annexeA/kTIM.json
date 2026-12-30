@@ -1,0 +1,28 @@
+{
+  "uuid": "kTIM",
+  "source_path": "cours-sup/annexeA/kTIM.tex",
+  "summary": "L'exercice demande d'établir les relations d'implication entre la continuité uniforme et la propriété de Lipschitz pour une fonction réelle, en précisant que la réciproque n'est pas vraie en général. Il s'agit de démontrer ces liens et de fournir des contre-exemples pour illustrer la non-équivalence des notions.",
+  "concepts": [
+    "continuité uniforme",
+    "fonction lipschitzienne",
+    "continuité",
+    "théorème de Heine",
+    "quantificateurs logiques",
+    "contre-exemple"
+  ],
+  "methods": [
+    "démonstration par l'absurde",
+    "construction de contre-exemple",
+    "majoration de différence de valeurs",
+    "choix de séquence divergente"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "intervalle",
+    "fonction racine carrée",
+    "fonction carrée"
+  ],
+  "content_hash": "74f1d265f9893defdb81f41106c028965eb027043db5f9eaa8a157ac2b4a5aa3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:45:30.403Z"
+}

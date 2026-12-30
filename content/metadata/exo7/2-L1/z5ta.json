@@ -1,30 +1,30 @@
 {
   "uuid": "z5ta",
   "source_path": "exo7/2-L1/z5ta.tex",
-  "summary": "L'exercice demande de calculer le développement limité en 0 pour deux fonctions définies par morceaux, puis d'en tirer des conclusions. La première fonction est exponentielle pour x>0 et nulle pour x≤0, la seconde est un produit de x³ et sin(1/x) avec une condition en 0.",
+  "summary": "L'exercice demande de calculer le développement limité d'une fonction lisse mais non analytique en zéro, puis de démontrer qu'une fonction admet un développement limité d'ordre 2 sans posséder de dérivée seconde. Il s'agit d'illustrer les limites de l'information portée par le développement limité par rapport à la différentiabilité.",
   "concepts": [
     "développement limité",
-    "fonction définie par morceaux",
-    "continuité",
+    "croissances comparées",
     "dérivabilité",
-    "ordre de développement limité",
-    "fonction exponentielle",
-    "fonction trigonométrique"
+    "dérivée seconde",
+    "asymptotique",
+    "fonction lisse"
   ],
   "methods": [
-    "calcul de dérivées successives",
-    "comparaison de termes dominants",
-    "analyse de comportement asymptotique"
+    "changement de variable",
+    "estimation par majoration",
+    "analyse de la limite d'un quotient",
+    "calcul de dérivée"
   ],
   "objects": [
-    "fonction exponentielle",
-    "fonction trigonométrique",
-    "développement limité d'ordre n",
-    "fonction définie par morceaux"
+    "fonction définie par morceaux",
+    "fonction oscillante",
+    "développement limité nul",
+    "quotient de différence"
   ],
-  "content_hash": "38705e7a0258eed25bd56117cda6ddbbdf4aad95204aab9431265c28da82602b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:44:53.735Z",
+  "content_hash": "26422f02aa6ac1484f7be54a859fe6b558fed5bfb1a83e6c259b3c2d266a4a09",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:23:29.518Z",
   "previous_content_hash": "5e07067a87336dce526fb223d2429d50e80cbfb78c94b4f75a8f67e1a11bbaaf",
   "revalidated_at": "2026-09-01T13:56:33.074Z"
 }

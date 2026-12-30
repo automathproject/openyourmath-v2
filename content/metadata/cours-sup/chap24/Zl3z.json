@@ -1,0 +1,26 @@
+{
+  "uuid": "Zl3z",
+  "source_path": "cours-sup/chap24/Zl3z.tex",
+  "summary": "L'exercice demande de démontrer que si un sous-espace vectoriel est inclus dans son image par un endomorphisme, alors il est égal à son image dans le cas d'un espace de dimension finie. Il demande également de fournir un contre-exemple pour illustrer que ce résultat est faux en dimension infinie.",
+  "concepts": [
+    "endomorphisme",
+    "sous-espace vectoriel",
+    "image d'un sous-espace",
+    "dimension finie",
+    "dimension infinie",
+    "théorème du rang"
+  ],
+  "methods": [
+    "restriction d'une application linéaire",
+    "comparaison de dimensions",
+    "construction de contre-exemple"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "application linéaire",
+    "espace des polynômes"
+  ],
+  "content_hash": "094d278569c130556e13b1df60aff43e44d913bcbab71878ea4cccad36caffda",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:22:49.182Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "zct2",
+  "source_path": "cours-sup/chap24/zct2.tex",
+  "summary": "Déterminer la condition de liberté d'une famille de trois vecteurs dans l'espace vectoriel R^3. L'exercice consiste à vérifier si la seule combinaison linéaire nulle est la combinaison triviale, indépendamment des paramètres réels définissant les coordonnées des vecteurs.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "combinaison linéaire",
+    "système de vecteurs",
+    "espace vectoriel",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "résolution d'un système d'équations linéaires",
+    "analyse de la combinaison linéaire nulle",
+    "démonstration par identification des coefficients"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "vecteurs de R^3",
+    "paramètres réels"
+  ],
+  "content_hash": "1c93ff67b090d7658fddf7b207c43f8a6ea7c1d9645e465e9f3bf21ea7574f5d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:08:35.258Z"
+}

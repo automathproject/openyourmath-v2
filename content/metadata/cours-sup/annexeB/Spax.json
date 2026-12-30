@@ -1,0 +1,26 @@
+{
+  "uuid": "Spax",
+  "source_path": "cours-sup/annexeB/Spax.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée d'ordre 3 dont les entrées sont des polynômes en trois variables réelles. L'exercice met en jeu la structure algébrique du déterminant pour le réduire à une combinaison de déterminants de Vandermonde.",
+  "concepts": [
+    "déterminant de Vandermonde",
+    "multilinéarité du déterminant",
+    "propriétés des déterminants",
+    "polynôme symétrique",
+    "développement en puissances"
+  ],
+  "methods": [
+    "combinaison linéaire de colonnes",
+    "décomposition par multilinéarité",
+    "permutation de colonnes",
+    "identification de coefficients polynomiaux"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 3",
+    "déterminant",
+    "polynôme en trois variables"
+  ],
+  "content_hash": "96066d11675f2e32d1daf195036210875b51ed3a49b6cd9613f5f1df051963d7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:54:29.953Z"
+}

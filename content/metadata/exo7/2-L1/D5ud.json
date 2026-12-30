@@ -1,25 +1,27 @@
 {
   "uuid": "D5ud",
   "source_path": "exo7/2-L1/D5ud.tex",
-  "summary": "Montrer une égalité impliquant des fonctions circulaires inverses, en utilisant des encadrements d'arguments.",
+  "summary": "Démontrer l'identité trigonométrique reliant pi/4 à une combinaison linéaire d'arctangentes de fractions. L'exercice s'appuie sur le calcul de tangentes d'angles multiples et la détermination de l'angle par sa tangente dans un intervalle principal.",
   "concepts": [
     "fonction arctangente",
-    "encadrement d'angles",
-    "fonctions circulaires inverses",
-    "inégalités trigonométriques"
+    "formules de duplication",
+    "formule de soustraction de la tangente",
+    "monotonie de la fonction arctangente",
+    "bijection de la tangente sur l'intervalle principal"
   ],
   "methods": [
-    "encadrement d'arguments",
-    "utilisation de propriétés des fonctions circulaires inverses"
+    "encadrement d'angles",
+    "calcul itératif de la tangente d'un angle multiple",
+    "résolution d'équation trigonométrique par tangente"
   ],
   "objects": [
-    "fonction arctangente",
-    "angle π/4",
-    "inégalités"
+    "identité trigonométrique",
+    "angle multiple",
+    "fraction rationnelle"
   ],
-  "content_hash": "5876bf3bb085d5d4c053b3276a53a1ed2c381ac9089632b3c4786d9151aa4134",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:56:26.086Z",
+  "content_hash": "3e668140f36151330436f82a86d736fead1cb76c3d79e4dd9cb3ed31ccf22fb5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:21:03.019Z",
   "previous_content_hash": "524d7d84331b72a0552f7210ce95de24a8f64c117c5dde5b18a7065e036d1862",
   "revalidated_at": "2026-09-01T13:56:28.586Z"
 }

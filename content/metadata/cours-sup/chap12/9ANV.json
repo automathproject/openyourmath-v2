@@ -1,0 +1,25 @@
+{
+  "uuid": "9ANV",
+  "source_path": "cours-sup/chap12/9ANV.tex",
+  "summary": "Démontrer l'existence d'au moins une racine réelle dans l'intervalle [0,1] pour une équation polynomiale de degré 3 à coefficients réels. L'exercice s'appuie sur la construction d'une primitive adaptée pour appliquer un théorème d'existence de point critique.",
+  "concepts": [
+    "théorème de Rolle",
+    "dérivabilité",
+    "polynôme",
+    "primitive",
+    "existence de solution"
+  ],
+  "methods": [
+    "construction d'une primitive",
+    "vérification des conditions d'application du théorème de Rolle",
+    "identification de la dérivée"
+  ],
+  "objects": [
+    "polynôme de degré 3",
+    "fonction dérivable",
+    "intervalle fermé borné"
+  ],
+  "content_hash": "0a214b9c94df2300e437ace4a0ab432d9558ed89a4dda0af1985098235a61120",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:15:12.844Z"
+}

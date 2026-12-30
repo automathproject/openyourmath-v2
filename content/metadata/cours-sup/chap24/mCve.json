@@ -1,0 +1,27 @@
+{
+  "uuid": "mCve",
+  "source_path": "cours-sup/chap24/mCve.tex",
+  "summary": "Déterminer la dimension du sous-espace vectoriel de R^4 engendré par une famille de quatre vecteurs. L'exercice consiste à identifier les relations de dépendance linéaire entre les vecteurs pour en déduire le rang de la famille.",
+  "concepts": [
+    "sous-espace vectoriel engendré",
+    "dimension d'un sous-espace",
+    "indépendance linéaire",
+    "dépendance linéaire",
+    "rang d'une famille de vecteurs",
+    "colinéarité"
+  ],
+  "methods": [
+    "recherche de relations linéaires",
+    "résolution de système d'équations linéaires",
+    "identification d'une base",
+    "vérification de la liberté d'une famille"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "vecteurs de R^4",
+    "système linéaire homogène"
+  ],
+  "content_hash": "98a4316e508b9917e3d346c68b6f1feca66594e2183b708d0a96c28cd3e14e0c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:02:58.145Z"
+}

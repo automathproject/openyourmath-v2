@@ -1,32 +1,27 @@
 {
   "uuid": "K9s6",
   "source_path": "exo7/2-L1/K9s6.tex",
-  "summary": "Calculer des primitives de fonctions rationnelles, trigonométriques, exponentielles et hyperboliques en utilisant des techniques d'intégration spécifiques.",
+  "summary": "L'exercice demande le calcul de primitives pour une série de fonctions rationnelles, trigonométriques, hyperboliques et exponentielles.",
   "concepts": [
+    "primitive",
     "intégration",
-    "fonctions rationnelles",
+    "fonctions élémentaires",
     "fonctions trigonométriques",
-    "fonctions exponentielles",
-    "fonctions hyperboliques",
-    "changement de variable",
-    "intégration par parties"
+    "fonctions hyperboliques"
   ],
   "methods": [
     "changement de variable",
-    "intégration par parties",
-    "décomposition en fractions partielles",
-    "simplification trigonométrique"
+    "reconnaissance de forme",
+    "linéarisation trigonométrique"
   ],
   "objects": [
-    "primitive",
     "fonction rationnelle",
-    "fonction trigonométrique",
-    "fonction exponentielle",
-    "fonction hyperbolique"
+    "fonction composée",
+    "expression algébrique"
   ],
-  "content_hash": "8e9cfdecde0990c744813acd2a54ff97956e30be0231cf37bbc16199648a3825",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:35:28.406Z",
+  "content_hash": "d5999930e7ed0f285c4f68da5a19efc14b17c4fbdf463030321c8ad37e6cada9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:37:24.941Z",
   "previous_content_hash": "80ece80806a5ea07ebaf601b1f36fee283db7725f6d7dcf184f4ffb767e28b57",
   "revalidated_at": "2026-09-01T13:56:29.084Z"
 }

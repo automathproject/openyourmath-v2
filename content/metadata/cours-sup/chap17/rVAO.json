@@ -1,0 +1,28 @@
+{
+  "uuid": "rVAO",
+  "source_path": "cours-sup/chap17/rVAO.tex",
+  "summary": "L'exercice demande de démontrer la continuité et la différentiabilité (classe C¹) d'une fonction de deux variables définie par un taux d'accroissement moyen d'une fonction scalaire. Le contexte est l'analyse de la régularité de cette fonction sur le plan, en particulier au voisinage de la diagonale où la définition change.",
+  "concepts": [
+    "théorème des accroissements finis",
+    "développement limité",
+    "continuité d'une fonction de plusieurs variables",
+    "différentiabilité",
+    "dérivées partielles",
+    "classe C¹"
+  ],
+  "methods": [
+    "estimation de limites par encadrement",
+    "calcul de dérivées partielles",
+    "utilisation du théorème des accroissements finis",
+    "développement de Taylor"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "taux d'accroissement",
+    "fonction de classe C¹",
+    "fonction de classe C²"
+  ],
+  "content_hash": "89bac25944996847e133bd56634d8cd452889c0a9c76593d5288b0eeeaf1d08f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:17:38.261Z"
+}

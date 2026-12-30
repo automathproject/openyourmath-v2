@@ -1,0 +1,27 @@
+{
+  "uuid": "vBdq",
+  "source_path": "cours-sup/chap11/vBdq.tex",
+  "summary": "L'exercice demande d'étudier la convergence d'une suite récurrente linéaire et de déterminer l'ensemble des fonctions continues réelles satisfaisant une équation fonctionnelle de type f(2x+1)=f(x). Il s'agit de caractériser ces fonctions en exploitant le comportement asymptotique de la suite associée à l'itération de l'application affine.",
+  "concepts": [
+    "équation fonctionnelle",
+    "convergence de suite",
+    "point fixe",
+    "continuité",
+    "monotonie",
+    "bornitude"
+  ],
+  "methods": [
+    "analyse de la monotonie et de la bornitude",
+    "identification du point fixe",
+    "passage à la limite",
+    "récurrence"
+  ],
+  "objects": [
+    "suite récurrente",
+    "fonction continue",
+    "application affine"
+  ],
+  "content_hash": "3c39aba0c6480c958eab859c7fc13c85b6d30c316ef1503b5f78a20e509ac941",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:54:26.080Z"
+}

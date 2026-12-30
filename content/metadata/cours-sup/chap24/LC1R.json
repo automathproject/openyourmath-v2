@@ -1,0 +1,27 @@
+{
+  "uuid": "LC1R",
+  "source_path": "cours-sup/chap24/LC1R.tex",
+  "summary": "Démontrer que tout hyperplan d'un espace vectoriel de dimension finie est le noyau d'une forme linéaire. L'exercice s'inscrit dans le cadre de la dualité entre sous-espaces vectoriels et formes linéaires.",
+  "concepts": [
+    "hyperplan",
+    "forme linéaire",
+    "noyau d'une application linéaire",
+    "supplémentaire",
+    "décomposition directe",
+    "dimension finie"
+  ],
+  "methods": [
+    "construction par décomposition",
+    "définition sur une base",
+    "vérification de la linéarité"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "sous-espace vectoriel",
+    "vecteur",
+    "application linéaire"
+  ],
+  "content_hash": "521fa28d63bf97361fe557639cd328eb147b4dee549d9c16a4b5fcf1a33abdfb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:53:26.224Z"
+}

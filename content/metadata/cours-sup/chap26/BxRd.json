@@ -1,0 +1,28 @@
+{
+  "uuid": "BxRd",
+  "source_path": "cours-sup/chap26/BxRd.tex",
+  "summary": "Déterminer les matrices carrées réelles d'ordre n qui vérifient une propriété d'additivité du déterminant pour toute matrice X. L'exercice consiste à caractériser ces matrices en démontrant qu'elles doivent être nulles.",
+  "concepts": [
+    "déterminant",
+    "multilinearité",
+    "rang d'une matrice",
+    "matrices équivalentes",
+    "matrice inversible",
+    "matrice diagonale"
+  ],
+  "methods": [
+    "substitution de valeurs particulières",
+    "décomposition en matrices inversibles",
+    "raisonnement par l'absurde",
+    "analyse du rang"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice nulle",
+    "matrice diagonale",
+    "matrice inversible"
+  ],
+  "content_hash": "1f953770cbd0af96d7ff2d989ee985cc555bce50857d98ef906c34a245eaa272",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:49:53.717Z"
+}

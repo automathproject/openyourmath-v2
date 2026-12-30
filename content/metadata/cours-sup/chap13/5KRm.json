@@ -1,0 +1,28 @@
+{
+  "uuid": "5KRm",
+  "source_path": "cours-sup/chap13/5KRm.tex",
+  "summary": "L'exercice demande d'établir un développement asymptotique de l'intégrale d'une fonction dépendant d'un paramètre entier, en utilisant l'inégalité de Taylor-Lagrange pour majorer le reste. Il s'agit de déterminer les coefficients du développement et de prouver la convergence du terme résiduel.",
+  "concepts": [
+    "inégalité de Taylor-Lagrange",
+    "développement asymptotique",
+    "convergence d'une suite",
+    "majoration d'intégrale",
+    "fonction exponentielle",
+    "logarithme népérien"
+  ],
+  "methods": [
+    "application de l'inégalité de Taylor-Lagrange",
+    "majoration uniforme",
+    "intégration par parties",
+    "passage à la limite"
+  ],
+  "objects": [
+    "intégrale définie",
+    "suite numérique",
+    "fonction exponentielle",
+    "logarithme"
+  ],
+  "content_hash": "7db3859f35ca603a85e516649fabdca888254883e7952775eca72fbb3a43c697",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:02:52.950Z"
+}

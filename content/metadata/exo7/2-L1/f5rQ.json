@@ -1,28 +1,30 @@
 {
   "uuid": "f5rQ",
   "source_path": "exo7/2-L1/f5rQ.tex",
-  "summary": "On considère une fonction infiniment dérivable sur ℝ vérifiant des conditions sur ses dérivées successives en 0 et leur bornitude. On demande de montrer d'abord l'annulation locale sur un intervalle, puis l'annulation globale de la fonction.",
+  "summary": "Démontrer qu'une fonction de classe C^infini, dont les dérivées sont bornées et dont les dérivées en zéro sont nulles avec une croissance contrôlée, est identiquement nulle sur tout l'ensemble des réels. L'exercice s'appuie sur une estimation locale via le développement limité puis une extension globale par propagation.",
   "concepts": [
-    "développement limité",
     "formule de Taylor",
-    "dérivées successives",
-    "bornitude des fonctions",
-    "fonction infiniment dérivable",
-    "annulation locale et globale"
+    "inégalité de Taylor-Lagrange",
+    "dérivées bornées",
+    "croissance factorielle",
+    "récurrence",
+    "fonction de classe C^infini"
   ],
   "methods": [
-    "analyse des dérivées successives",
-    "utilisation de la formule de Taylor",
-    "étude de la bornitude"
+    "majoration par le reste de Taylor",
+    "passage à la limite",
+    "argument de récurrence",
+    "propagation de la nullité"
   ],
   "objects": [
-    "fonction infiniment dérivable",
+    "fonction réelle de variable réelle",
     "dérivées successives",
-    "intervalle de bornitude"
+    "supremum",
+    "intervalle borné"
   ],
-  "content_hash": "c954adb33d74e9135a57e7b01a1159c3511f86f1e34ff55b64af2c39dbbfc214",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:36:25.521Z",
+  "content_hash": "b2a115e339d3ec00e115aeefc8ea8d952d1b0c53761aa97eb8a6db5f95f79342",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:15:44.415Z",
   "previous_content_hash": "56281d8280d10aa6ca00942f51a09ea05c6de8be8fa08bab200f95d1d308dc7e",
   "revalidated_at": "2026-09-01T13:56:30.939Z"
 }

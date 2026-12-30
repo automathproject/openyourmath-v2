@@ -1,39 +1,27 @@
 {
   "uuid": "6VKd",
   "source_path": "exo7/2-L1/6VKd.tex",
-  "summary": "Calculer les primitives de onze fonctions différentes, incluant des fonctions trigonométriques, hyperboliques, algébriques et radicales.",
+  "summary": "L'exercice demande le calcul des primitives de onze fonctions réelles différentes. Ces fonctions incluent des expressions trigonométriques, hyperboliques, ainsi que des combinaisons de racines et de fractions rationnelles.",
   "concepts": [
-    "primitive d'une fonction",
-    "intégration",
-    "fonctions trigonométriques",
-    "fonctions hyperboliques",
-    "fonctions algébriques",
-    "fonctions radicales",
-    "changement de variable"
+    "primitive",
+    "fonction trigonométrique",
+    "fonction hyperbolique",
+    "fonction réciproque",
+    "fraction rationnelle"
   ],
   "methods": [
     "intégration par parties",
     "changement de variable",
-    "décomposition en fractions partielles",
-    "substitution trigonométrique",
-    "simplification algébrique"
+    "linéarisation",
+    "décomposition en éléments simples"
   ],
   "objects": [
-    "fonction tan(t)",
-    "fonction arg sinh(t)",
-    "fonction tan³(t)/cos⁶(t)",
-    "fonction 1/(√t + ³√t)",
-    "fonction 1/(2√t + √(t+2))",
-    "fonction t√[n](1+t)",
-    "fonction cosh³(t)",
-    "fonction t³/(a²-t²)³/²",
-    "fonction √[3](1+√[4]t)/√t",
-    "fonction √(t√(t√t))",
-    "fonction (1/t²)√[4]((t+1)/(t-1))"
+    "fonction réelle",
+    "expression algébrique"
   ],
-  "content_hash": "c6abb0b84fa59dac98c3f8deed31127d40c0908a3eff76df1b6af2ee789269c9",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:35:36.201Z",
+  "content_hash": "3756e5fca9b07ba17e2a10e77d4fbf019c3dbc4dae23f46ed9553077edd833bf",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:31:19.451Z",
   "previous_content_hash": "d7055ab7ffe3a846ae0d7cb91ff26a75aec14b3f343f3d500e4a8130f53d11bd",
   "revalidated_at": "2026-09-01T13:56:28.143Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "i7r2",
+  "source_path": "cours-sup/chap24/i7r2.tex",
+  "summary": "Déterminer le rang d'une famille de quatre vecteurs dans l'espace vectoriel R^4. L'exercice consiste à analyser la dépendance linéaire entre les vecteurs pour en déduire la dimension du sous-espace engendré.",
+  "concepts": [
+    "rang d'une famille de vecteurs",
+    "indépendance linéaire",
+    "dépendance linéaire",
+    "dimension d'un sous-espace vectoriel",
+    "lemme de réduction d'une famille liée"
+  ],
+  "methods": [
+    "recherche de combinaison linéaire",
+    "vérification de l'indépendance linéaire",
+    "réduction de la famille liée"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "vecteurs de R^4",
+    "sous-espace vectoriel engendré"
+  ],
+  "content_hash": "38ebe0e28d2ed0145cdb2d6e50e7d6a3919fd969a598b6f38966fa2017eeb199",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:00:50.810Z"
+}

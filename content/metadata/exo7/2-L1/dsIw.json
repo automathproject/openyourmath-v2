@@ -1,24 +1,29 @@
 {
   "uuid": "dsIw",
   "source_path": "exo7/2-L1/dsIw.tex",
-  "summary": "On considère une fonction continue sur un intervalle [a, b] vérifiant une inégalité de convexité en tout point. On demande de prouver que cette fonction est convexe.",
+  "summary": "Démontrer qu'une fonction continue sur un intervalle qui satisfait l'inégalité de Jensen pour le point médian est convexe. L'exercice consiste à établir l'implication entre la convexité au point médian et la convexité générale sur l'intervalle.",
   "concepts": [
-    "fonction convexe",
-    "inégalité de convexité",
+    "convexité",
     "continuité",
-    "fonction réelle"
+    "propriété de l'ordre total",
+    "maximum sur un compact",
+    "inégalité de Jensen"
   ],
   "methods": [
-    "utilisation de la définition de convexité",
-    "raisonnement par l'absurde"
+    "preuve par l'absurde",
+    "soustraction d'une fonction affine",
+    "analyse du point de maximum",
+    "contradiction locale"
   ],
   "objects": [
-    "fonction définie sur un intervalle",
-    "points de l'intervalle"
+    "fonction réelle d'une variable",
+    "intervalle fermé borné",
+    "fonction affine",
+    "ensemble des points de maximum"
   ],
-  "content_hash": "dd4f36a52ef6d01458189fb81e6bc8b39cdb062a85e590ff2566a77192dc0a5c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:13:36.930Z",
+  "content_hash": "f8ec92b5b74b3ca870a72d00afeb079389d6e8679220d42a0533cef96cacaa31",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:32:33.992Z",
   "previous_content_hash": "22631edb175cb197da38f61b4a5f846ce1850c56bfb3306dc9a02fd499d80123",
   "revalidated_at": "2026-09-01T13:56:30.815Z"
 }

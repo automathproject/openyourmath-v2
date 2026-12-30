@@ -1,0 +1,28 @@
+{
+  "uuid": "Xr5Q",
+  "source_path": "cours-sup/chap12/Xr5Q.tex",
+  "summary": "Démontrer que la fonction logarithme d'une fonction positive est convexe, sachant que le produit de cette fonction par une exponentielle est convexe pour tout paramètre réel. L'exercice aborde la preuve dans deux cas : sous l'hypothèse de deux fois différentiabilité et dans le cas général sans hypothèse de régularité.",
+  "concepts": [
+    "convexité",
+    "convexité logarithmique",
+    "dérivabilité",
+    "inégalité de Jensen",
+    "discriminant du trinôme",
+    "fonction exponentielle"
+  ],
+  "methods": [
+    "analyse du signe de la dérivée seconde",
+    "étude du discriminant",
+    "choix astucieux du paramètre",
+    "majoration par inégalité arithmético-géométrique"
+  ],
+  "objects": [
+    "fonction réelle de variable réelle",
+    "fonction logarithme",
+    "famille de fonctions paramétrées",
+    "produit de fonctions"
+  ],
+  "content_hash": "94f68615edd5bac4e0ff960992035759fd8af9134d16e63cdc6c929c59ea6018",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:30:32.213Z"
+}

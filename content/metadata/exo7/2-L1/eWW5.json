@@ -1,31 +1,28 @@
 {
   "uuid": "eWW5",
   "source_path": "exo7/2-L1/eWW5.tex",
-  "summary": "L'exercice demande de prouver une inégalité entre une fraction et une différence de logarithmes pour tout x > 0, puis d'en déduire une inégalité pour la somme des inverses des entiers jusqu'à n. Enfin, il s'agit de montrer qu'une suite définie comme la différence entre cette somme et le logarithme est décroissante et convergente.",
+  "summary": "Démontrer un encadrement de la différence de logarithmes à l'aide du théorème des accroissements finis, puis en déduire les bornes de la somme harmonique. Montrer ensuite que la suite définie par la différence entre la somme harmonique et le logarithme est décroissante et convergente.",
   "concepts": [
-    "fonction logarithme",
-    "inégalité",
-    "somme des inverses",
-    "suite numérique",
-    "convergence",
-    "décroissance d'une suite",
-    "théorème des gendarmes"
+    "théorème des accroissements finis",
+    "monotonie d'une suite",
+    "convergence d'une suite",
+    "somme harmonique",
+    "encadrement"
   ],
   "methods": [
-    "comparaison de fonctions",
-    "téléscopage",
-    "étude de la monotonie",
-    "limite de suite"
+    "application du théorème des accroissements finis",
+    "somme télescopique",
+    "étude de la monotonie par différence des termes consécutifs",
+    "théorème de convergence des suites monotones"
   ],
   "objects": [
     "fonction logarithme",
-    "somme des inverses",
-    "suite (u_n)",
-    "inégalité"
+    "suite numérique",
+    "somme finie"
   ],
-  "content_hash": "41e2981a9c4628bc3d7c80397d80677b3cfc9f64c6f3f961b2c5a52d98fa5c14",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:13:50.992Z",
+  "content_hash": "4a217cfa7e44d696541ea4d143c8a1c297e0fede5b25304a72fccf1e8aec3937",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:33:01.153Z",
   "previous_content_hash": "efd84972bf318002a9c0ec0040093d68a73be017aa9afcd6dd3838fd5c900b4e",
   "revalidated_at": "2026-09-01T13:56:30.878Z"
 }

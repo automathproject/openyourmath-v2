@@ -1,0 +1,26 @@
+{
+  "uuid": "2HcT",
+  "source_path": "cours-sup/chap12/2HcT.tex",
+  "summary": "Démontrer qu'une fonction dérivable tend vers l'infini lorsque le produit de la variable et de sa dérivée converge vers une constante positive. L'exercice s'inscrit dans le cadre de l'analyse des limites de fonctions et de la dérivabilité.",
+  "concepts": [
+    "dérivabilité",
+    "limite de fonction",
+    "croissance d'une fonction",
+    "comparaison de fonctions",
+    "théorème des accroissements finis"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "étude du signe de la dérivée",
+    "majoration par une fonction connue",
+    "raisonnement par l'absurde ou par contraposée implicite via la croissance"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "dérivée première",
+    "logarithme népérien"
+  ],
+  "content_hash": "11e5f618ce690b3ca3f7b0737c0a15a1e32f531b76ee88a907deb64937134310",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:12:20.437Z"
+}

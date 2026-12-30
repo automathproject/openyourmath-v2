@@ -1,0 +1,28 @@
+{
+  "uuid": "FkKt",
+  "source_path": "cours-sup/chap27/FkKt.tex",
+  "summary": "Déterminer la matrice dans la base canonique d'une rotation de l'espace euclidien orienté de dimension 3, définie par un axe de rotation donné et un angle de rotation de pi/2. L'exercice implique de construire l'endomorphisme orthogonal correspondant à partir de ses paramètres géométriques.",
+  "concepts": [
+    "rotation dans l'espace euclidien",
+    "endomorphisme orthogonal",
+    "décomposition orthogonale",
+    "produit vectoriel",
+    "matrice de passage",
+    "base canonique"
+  ],
+  "methods": [
+    "formule de Rodrigues",
+    "projection orthogonale",
+    "calcul de l'image des vecteurs de base",
+    "assemblage des colonnes de la matrice"
+  ],
+  "objects": [
+    "vecteur unitaire",
+    "matrice carrée 3x3",
+    "rotation d'angle pi/2",
+    "axe de rotation"
+  ],
+  "content_hash": "604e5dcf12507ef21af2b6f303481a1c898d9d1dd38513b993ce5131a8133c2c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:24:21.972Z"
+}

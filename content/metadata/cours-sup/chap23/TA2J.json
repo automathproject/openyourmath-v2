@@ -1,0 +1,25 @@
+{
+  "uuid": "TA2J",
+  "source_path": "cours-sup/chap23/TA2J.tex",
+  "summary": "L'exercice demande de démontrer qu'un sous-ensemble de l'espace des fonctions réelles défini par des conditions de valeur nulle en deux points est un sous-espace vectoriel. Il s'agit ensuite de déterminer un supplémentaire de ce sous-espace pour établir une décomposition en somme directe.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "somme directe",
+    "supplémentaire",
+    "espace vectoriel des fonctions",
+    "stabilité par combinaison linéaire"
+  ],
+  "methods": [
+    "vérification des axiomes de sous-espace vectoriel",
+    "construction explicite d'un supplémentaire",
+    "décomposition d'un élément en somme de deux éléments"
+  ],
+  "objects": [
+    "espace des fonctions de R dans R",
+    "sous-espace défini par des contraintes ponctuelles",
+    "fonction nulle"
+  ],
+  "content_hash": "cca2a887843be625b3ce59d26068221ca66a62495bbf00410f96a7744d2e00cb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:56:17.371Z"
+}

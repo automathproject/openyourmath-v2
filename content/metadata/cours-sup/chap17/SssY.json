@@ -1,0 +1,28 @@
+{
+  "uuid": "SssY",
+  "source_path": "cours-sup/chap17/SssY.tex",
+  "summary": "Déterminer les dimensions d'un parallélépipède sans couvercle de volume fixé qui minimisent la surface totale de ses cinq faces. L'exercice consiste à formuler le problème d'optimisation sous contrainte et à identifier le point critique global de la fonction de coût.",
+  "concepts": [
+    "optimisation sous contrainte",
+    "extremum local",
+    "point critique",
+    "dérivées partielles",
+    "inégalité arithmético-géométrique",
+    "fonction de deux variables"
+  ],
+  "methods": [
+    "élimination de variable par contrainte",
+    "calcul des dérivées partielles",
+    "résolution du système d'équations",
+    "démonstration d'optimalité globale par inégalité"
+  ],
+  "objects": [
+    "parallélépipède",
+    "surface latérale et de base",
+    "volume",
+    "fonction de deux variables"
+  ],
+  "content_hash": "357c10c0df7af9117416c4eef33e2aacf74e90e8af970404bf35fe7126202870",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:12:51.331Z"
+}

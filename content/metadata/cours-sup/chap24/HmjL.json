@@ -1,0 +1,25 @@
+{
+  "uuid": "HmjL",
+  "source_path": "cours-sup/chap24/HmjL.tex",
+  "summary": "Démontrer qu'une famille de trois vecteurs, définie comme combinaison linéaire d'une base connue d'un espace vectoriel de dimension 3, constitue elle-même une base de cet espace. L'exercice s'inscrit dans le cadre de l'algèbre linéaire élémentaire et de la théorie des espaces vectoriels.",
+  "concepts": [
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "combinaison linéaire",
+    "système linéaire homogène"
+  ],
+  "methods": [
+    "démonstration de la liberté d'une famille",
+    "résolution d'un système linéaire",
+    "critère de base par la dimension"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "espace vectoriel de dimension finie",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "b2bd3a840150fee3d322aa97429deb83827686b4b3e4ecf382dedd9dcf7b1d02",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:51:47.085Z"
+}

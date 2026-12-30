@@ -1,0 +1,27 @@
+{
+  "uuid": "XbHS",
+  "source_path": "cours-sup/chap04/XbHS.tex",
+  "summary": "Déterminer la distance optimale d'un observateur pour maximiser l'angle visuel sous lequel il perçoit une statue placée sur un piédestal. L'exercice consiste à modéliser cet angle comme une fonction de la distance et à en trouver le maximum.",
+  "concepts": [
+    "fonction arctangente",
+    "optimisation",
+    "étude de fonction",
+    "dérivabilité",
+    "tableau de variations",
+    "formules de l'arctangente"
+  ],
+  "methods": [
+    "modélisation trigonométrique",
+    "calcul de dérivée",
+    "analyse du signe de la dérivée",
+    "résolution d'équation"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "angle visuel",
+    "distance"
+  ],
+  "content_hash": "619fee26f51ac7b5b8149ef9463814be37b758f424e4f7e93530a69f8e280af0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:26:20.525Z"
+}

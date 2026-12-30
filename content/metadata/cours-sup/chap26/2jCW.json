@@ -1,0 +1,25 @@
+{
+  "uuid": "2jCW",
+  "source_path": "cours-sup/chap26/2jCW.tex",
+  "summary": "Déterminer l'existence d'endomorphismes de l'espace vectoriel réel de dimension 5 dont le carré est opposé à l'identité. L'exercice consiste à démontrer l'impossibilité de l'existence de tels endomorphismes en utilisant les propriétés du déterminant.",
+  "concepts": [
+    "déterminant d'un endomorphisme",
+    "multiplicativité du déterminant",
+    "endomorphisme",
+    "espace vectoriel de dimension finie",
+    "identité linéaire"
+  ],
+  "methods": [
+    "calcul du déterminant d'une matrice scalaire",
+    "argument par l'absurde",
+    "utilisation de la propriété du déterminant d'un produit"
+  ],
+  "objects": [
+    "endomorphisme de R^5",
+    "matrice identité",
+    "déterminant"
+  ],
+  "content_hash": "6787a3f6a6897b1e149577172ac2284d906eb41a67e09cdf6282608530feed78",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:47:09.789Z"
+}

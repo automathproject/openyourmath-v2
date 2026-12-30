@@ -1,0 +1,29 @@
+{
+  "uuid": "lqFy",
+  "source_path": "cours-sup/chap27/lqFy.tex",
+  "summary": "L'exercice demande de démontrer que la matrice associée à un produit scalaire sur un espace vectoriel euclidien de dimension n est symétrique définie positive, en vérifiant spécifiquement que sa trace et son déterminant sont strictement positifs. Il s'agit ensuite de prouver que toute puissance entière de cette matrice conserve la propriété de définie positivité, en distinguant les cas de l'exposant pair et impair.",
+  "concepts": [
+    "produit scalaire",
+    "matrice symétrique définie positive",
+    "inégalité de Cauchy-Schwarz",
+    "théorème de Gram-Schmidt",
+    "changement de base",
+    "trace d'une matrice",
+    "déterminant d'une matrice"
+  ],
+  "methods": [
+    "calcul explicite de la trace et du déterminant",
+    "factorisation matricielle par changement de base",
+    "analyse de la forme quadratique associée",
+    "distinction des cas selon la parité de l'exposant"
+  ],
+  "objects": [
+    "matrice de produit scalaire",
+    "base canonique",
+    "matrice de passage",
+    "puissance de matrice"
+  ],
+  "content_hash": "1d064c392d081f1a7b9d18449af56f65223b1d085a380ff64bda33eb5656154d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:43:38.132Z"
+}

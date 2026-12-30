@@ -1,25 +1,27 @@
 {
   "uuid": "idPx",
   "source_path": "exo7/2-L1/idPx.tex",
-  "summary": "Trouver une suite de fonctions en escaliers qui converge vers la valeur de la fonction en 0, en intégrant cette suite avec une fonction continue par morceaux.",
+  "summary": "L'exercice demande de construire une suite de fonctions en escaliers telle que l'intégrale du produit de ces fonctions avec une fonction continue par morceaux converge vers la valeur de cette fonction en zéro.",
   "concepts": [
-    "fonction continue par morceaux",
     "fonction en escalier",
+    "continuité",
     "intégrale de Riemann",
-    "convergence ponctuelle",
-    "limite de suite de fonctions"
+    "convergence de suite",
+    "fonction continue par morceaux"
   ],
   "methods": [
-    "approximation par fonctions en escaliers",
-    "évaluation en un point"
+    "construction de suite de fonctions",
+    "majoration d'intégrale",
+    "utilisation de la définition de la continuité"
   ],
   "objects": [
-    "fonction définie sur [0,1]",
-    "suite de fonctions en escaliers"
+    "suite de fonctions",
+    "intégrale définie",
+    "intervalle fermé borné"
   ],
-  "content_hash": "f975858d691ba238f328516ecd07402d152a07db8caed2921e809251ed9dc1b6",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:44:11.052Z",
+  "content_hash": "0d01d2a3cbcc3ebacf14a7e476fbc05403dc02d57b0f1bee450f6044211cf427",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:44.687Z",
   "previous_content_hash": "a484c38f28f3bb1cc7b075777ded1ae39ed390f567937cda488919c482fa7a5c",
   "revalidated_at": "2026-09-01T13:56:31.508Z"
 }

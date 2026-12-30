@@ -1,0 +1,26 @@
+{
+  "uuid": "rf0v",
+  "source_path": "cours-sup/chap08/rf0v.tex",
+  "summary": "Démonstration d'identités combinatoires fondamentales impliquant les coefficients binomiaux, incluant la formule du pion et une identité de produit. L'exercice demande de prouver ces égalités par manipulation algébrique des factorielles et d'en déduire une somme pondérée des coefficients binomiaux.",
+  "concepts": [
+    "coefficient binomial",
+    "formule du pion",
+    "binôme de Newton",
+    "dénombrement",
+    "identité combinatoire"
+  ],
+  "methods": [
+    "manipulation algébrique des factorielles",
+    "changement d'indice de sommation",
+    "factorisation de somme",
+    "simplification de fractions factorielles"
+  ],
+  "objects": [
+    "coefficient binomial",
+    "somme pondérée",
+    "produit de coefficients binomiaux"
+  ],
+  "content_hash": "edd4f50cbaa8c82cd5bdb7749dd0fb380ae4f3c248b43cab72b98301cb4fd0e0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:10:31.058Z"
+}

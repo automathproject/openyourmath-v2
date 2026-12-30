@@ -1,30 +1,28 @@
 {
   "uuid": "99Q7",
   "source_path": "exo7/2-L1/99Q7.tex",
-  "summary": "L'exercice demande de montrer qu'une fonction indicatrice des rationnels n'admet pas de limite en tout point réel, puis de déterminer les points de continuité d'une fonction définie par morceaux sur les rationnels et irrationnels.",
+  "summary": "L'exercice demande d'étudier l'existence des limites et la continuité de fonctions définies par morceaux selon l'appartenance de l'argument à l'ensemble des rationnels ou des irrationnels. Il s'agit de déterminer les points de continuité de ces fonctions sur la droite réelle.",
   "concepts": [
+    "densité des rationnels dans les réels",
+    "densité des irrationnels dans les réels",
     "limite d'une fonction",
     "continuité d'une fonction",
-    "fonction indicatrice",
-    "densité des rationnels",
-    "densité des irrationnels",
-    "fonction définie par morceaux"
+    "critère séquentiel de la limite"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "approche par les suites",
-    "analyse des limites latérales",
-    "comparaison des valeurs de la fonction"
+    "construction de suites convergentes",
+    "argument par l'unicité de la limite",
+    "analyse cas par cas selon la nature de l'argument"
   ],
   "objects": [
-    "fonction indicatrice",
-    "fonction définie par morceaux",
-    "point de continuité",
-    "point de discontinuité"
+    "fonction réelle de variable réelle",
+    "suite de nombres réels",
+    "ensemble des rationnels",
+    "ensemble des irrationnels"
   ],
-  "content_hash": "a6bc351fd393826c96e5bf5f74dd21adb486aea15166f9df564cbe788a16d74a",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:44:07.494Z",
+  "content_hash": "c15056c95f7224f0e1cf02108c27873ec7a1b163a2ff74e315031a0ef73b53c7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:06:41.629Z",
   "previous_content_hash": "8b740a113c4dfab460013921209cef9d37ce44092f5b917f20486059a01e97fa",
   "revalidated_at": "2026-09-01T13:56:28.316Z"
 }

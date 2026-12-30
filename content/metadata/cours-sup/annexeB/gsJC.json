@@ -1,0 +1,27 @@
+{
+  "uuid": "gsJC",
+  "source_path": "cours-sup/annexeB/gsJC.tex",
+  "summary": "Calcul du déterminant d'une matrice carrée dont la diagonale principale est variable et dont les éléments hors diagonale sont constants (ou distincts selon les positions). L'exercice exploite la structure polynomiale du déterminant pour obtenir une formule explicite, y compris dans le cas limite où les constantes hors diagonale coïncident.",
+  "concepts": [
+    "déterminant",
+    "polynôme",
+    "fonction affine",
+    "continuité",
+    "limite",
+    "matrice triangulaire"
+  ],
+  "methods": [
+    "développement par rapport à une colonne",
+    "combinaisons linéaires de colonnes",
+    "détermination d'une fonction affine par deux points",
+    "calcul de limite"
+  ],
+  "objects": [
+    "matrice carrée",
+    "produit de facteurs",
+    "polynôme en une variable"
+  ],
+  "content_hash": "460a82639957b6413659563094155607cbb0f3645c79583d9aeb0caa197ac191",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:56:27.812Z"
+}

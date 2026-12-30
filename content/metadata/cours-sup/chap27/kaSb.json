@@ -1,0 +1,28 @@
+{
+  "uuid": "kaSb",
+  "source_path": "cours-sup/chap27/kaSb.tex",
+  "summary": "Démontrer l'inégalité de Cauchy-Schwarz et caractériser le cas d'égalité dans un espace préhilbertien réel en développant la norme d'une combinaison linéaire de vecteurs. L'exercice s'appuie sur la positivité de la norme au carré pour établir la relation entre le produit scalaire et les normes des vecteurs.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "espace préhilbertien",
+    "produit scalaire",
+    "norme euclidienne",
+    "colinéarité",
+    "positivité de la norme"
+  ],
+  "methods": [
+    "développement de la norme au carré",
+    "utilisation de la bilinéarité du produit scalaire",
+    "analyse du signe d'une expression quadratique",
+    "caractérisation de la colinéarité"
+  ],
+  "objects": [
+    "vecteurs d'un espace vectoriel",
+    "produit scalaire",
+    "norme",
+    "combinaison linéaire de vecteurs"
+  ],
+  "content_hash": "64be0f65db5a9949c0c707a666809789280d0b65a76b43ba0b96422584c4cdf3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:43:20.769Z"
+}

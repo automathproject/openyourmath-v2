@@ -1,0 +1,25 @@
+{
+  "uuid": "rHGB",
+  "source_path": "cours-sup/chap23/rHGB.tex",
+  "summary": "Vérifier si l'espace des fonctions continues d'intégrale nulle et l'espace des fonctions constantes sont supplémentaires dans l'espace vectoriel des fonctions continues sur un intervalle. L'exercice consiste à démontrer que leur intersection est réduite au vecteur nul et que leur somme est égée à l'espace total.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "intégrale définie",
+    "valeur moyenne",
+    "espace vectoriel de fonctions"
+  ],
+  "methods": [
+    "calcul de l'intersection de sous-espaces",
+    "construction d'une décomposition",
+    "vérification de la nullité de l'intégrale"
+  ],
+  "objects": [
+    "fonction continue",
+    "fonction constante",
+    "intégrale sur un intervalle"
+  ],
+  "content_hash": "28294c0c641f9839071ff4c9c4ac9e9558308b492d1a065edeb19aca83c2d30d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:06:09.867Z"
+}

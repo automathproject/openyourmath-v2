@@ -1,0 +1,27 @@
+{
+  "uuid": "Nx8O",
+  "source_path": "cours-sup/chap25/Nx8O.tex",
+  "summary": "Déterminer la dimension de deux sous-espaces vectoriels de R^3 définis par des systèmes d'équations linéaires dépendant d'un paramètre réel. Discuter la dimension de leur intersection en fonction des valeurs du paramètre.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "dimension d'un sous-espace",
+    "rang d'une matrice",
+    "déterminant",
+    "intersection de sous-espaces",
+    "système linéaire"
+  ],
+  "methods": [
+    "calcul du rang par élimination",
+    "calcul du déterminant",
+    "discussion de paramètre"
+  ],
+  "objects": [
+    "matrice 2x3",
+    "matrice 3x3",
+    "paramètre réel",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "6a6957991526ec59da4f4cbeb23a41b90fddd072bffb0eee7bd8b349710fcb23",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:52:31.267Z"
+}

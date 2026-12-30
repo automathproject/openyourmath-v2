@@ -1,0 +1,29 @@
+{
+  "uuid": "ViSI",
+  "source_path": "cours-sup/chap27/ViSI.tex",
+  "summary": "Identifier la nature géométrique d'un endomorphisme de l'espace euclidien R3 à partir de sa matrice dans la base canonique. L'exercice consiste à caractériser la transformation comme une réflexion en déterminant son hyperplan invariant.",
+  "concepts": [
+    "endomorphisme orthogonal",
+    "matrice symétrique",
+    "matrice orthogonale",
+    "symétrie vectorielle",
+    "réflexion",
+    "vecteur propre",
+    "autoadjoint"
+  ],
+  "methods": [
+    "vérification de l'orthogonalité de la matrice",
+    "vérification de la symétrie de la matrice",
+    "détermination de l'ensemble des vecteurs invariants",
+    "résolution de système linéaire homogène"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "espace vectoriel euclidien",
+    "plan vectoriel",
+    "endomorphisme"
+  ],
+  "content_hash": "82132148113bf53a7012d12e89ec4f4abfcf8bb50ae08b1b5cf67476690c819a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:24:58.418Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "miNZ",
+  "source_path": "cours-sup/chap13/miNZ.tex",
+  "summary": "L'exercice demande le calcul d'une intégrale définie dépendant d'un paramètre entier $n$, où l'intégrande est le produit d'une puissance de $x$ et de la racine carrée de $1-x$.",
+  "concepts": [
+    "intégrale définie",
+    "relation de récurrence",
+    "factorielle",
+    "linéarité de l'intégrale"
+  ],
+  "methods": [
+    "intégration par parties",
+    "résolution de suite récurrente",
+    "calcul de produit fini"
+  ],
+  "objects": [
+    "intégrale paramétrée",
+    "fonction puissance",
+    "suite numérique"
+  ],
+  "content_hash": "5e1470eadcd9dda0ef1c6d242a508422cfbb95fc5561a044227a0c240467059c",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:45:51.532Z"
+}

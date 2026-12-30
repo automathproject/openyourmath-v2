@@ -1,27 +1,23 @@
 {
   "uuid": "ItjC",
   "source_path": "exo7/2-L1/ItjC.tex",
-  "summary": "Montrer une inégalité entre une intégrale logarithmique et une expression rationnelle impliquant des racines carrées, pour des bornes positives.",
+  "summary": "L'exercice demande de démontrer une inégalité portant sur l'intégrale de la fonction inverse sur un intervalle $[a, b]$ avec $0 < a \\leq b$.",
   "concepts": [
     "intégrale de Riemann",
-    "fonction logarithme",
-    "inégalité des moyennes",
-    "concavité/convexité",
-    "bornes d'intégration"
+    "inégalité de Cauchy-Schwarz pour les intégrales",
+    "propriétés des fonctions monotones"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "utilisation de la convexité",
-    "majoration par une tangente"
+    "majoration d'intégrale",
+    "calcul d'intégrale"
   ],
   "objects": [
-    "fonction 1/x",
-    "intégrale définie",
-    "bornes a et b"
+    "fonction inverse",
+    "intégrale définie"
   ],
-  "content_hash": "786ed05a2d25ba1962145ba7c104910ec0ac7735abeb164a93ec6cf9166f05fa",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:34:53.792Z",
+  "content_hash": "9107f283d3b4c74b291bbdd646ac6c6bbc57bf0ca1441fc56259f4cd03311700",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:36:44.948Z",
   "previous_content_hash": "50cb17d1d49ad0b07d01692c547645b78e9e5f62f358397685670ebe1f46cf3f",
   "revalidated_at": "2026-09-01T13:56:29.004Z"
 }

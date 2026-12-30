@@ -1,0 +1,25 @@
+{
+  "uuid": "Kx0e",
+  "source_path": "cours-sup/chap24/Kx0e.tex",
+  "summary": "L'exercice demande de déterminer la dimension et une base du sous-espace vectoriel engendré par trois fonctions exponentielles spécifiques. Il s'agit de vérifier la liberté linéaire de cette famille de fonctions dans l'espace des applications de R dans R.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "liberté linéaire",
+    "dimension d'un espace vectoriel",
+    "base d'un espace vectoriel",
+    "espace vectoriel des fonctions"
+  ],
+  "methods": [
+    "étude de la liberté linéaire par combinaison nulle",
+    "analyse asymptotique par passage à la limite",
+    "changement d'échelle par division par une fonction"
+  ],
+  "objects": [
+    "famille de fonctions exponentielles",
+    "sous-espace engendré",
+    "fonction de variable réelle"
+  ],
+  "content_hash": "283b01eca65db3d93f98381fdce2d32e4f6c6a223f6d5e10e24a08cc3a32b309",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:53:15.804Z"
+}

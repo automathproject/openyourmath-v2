@@ -1,28 +1,29 @@
 {
   "uuid": "ySjX",
   "source_path": "exo7/2-L1/ySjX.tex",
-  "summary": "L'exercice demande de montrer qu'une fonction définie par morceaux est de classe infiniment dérivable sur ℝ et de calculer ses dérivées en 0.",
+  "summary": "Démontrer que la fonction définie par $e^{-1/x^2}$ pour $x \\neq 0$ et $0$ en $0$ est de classe $C^\\infty$ sur $\\mathbb{R}$, et calculer la valeur de toutes ses dérivées au point $0$. L'exercice met en évidence le cas d'une fonction lisse non analytique.",
   "concepts": [
-    "fonction définie par morceaux",
-    "classe de dérivabilité",
-    "dérivées successives",
-    "limite de fonctions",
+    "dérivabilité",
+    "classe C^\\infty",
     "continuité",
-    "dérivabilité"
+    "limite en un point",
+    "dérivées successives",
+    "fonction non analytique"
   ],
   "methods": [
-    "étude de la limite",
-    "calcul de dérivées successives",
-    "utilisation de la définition de la dérivabilité"
+    "récurrence",
+    "changement de variable",
+    "étude de limites",
+    "calcul de dérivées successives"
   ],
   "objects": [
-    "fonction exponentielle",
-    "fonction nulle",
-    "dérivées en un point"
+    "fonction réelle d'une variable",
+    "polynôme",
+    "dérivée n-ième"
   ],
-  "content_hash": "a66fda9407aba2050e03e604b5ad8608cbb8d0d93875ed1914b3b33e7e085620",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:24:55.874Z",
+  "content_hash": "57728383406b7f1eca1c99937d0fdf19a78de811072685062abb950709446b16",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:45:54.461Z",
   "previous_content_hash": "eedece146b4972be8b7170644ca887c844911b94666a9f33f75108a8eb7d7d72",
   "revalidated_at": "2026-09-01T13:56:33.015Z"
 }

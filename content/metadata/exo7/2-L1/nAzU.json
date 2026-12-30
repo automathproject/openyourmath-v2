@@ -1,25 +1,28 @@
 {
   "uuid": "nAzU",
   "source_path": "exo7/2-L1/nAzU.tex",
-  "summary": "Résoudre une équation d'inconnue réelle impliquant la somme de trois fonctions arctangentes.",
+  "summary": "Résolution d'une équation dans l'ensemble des réels impliquant la somme de trois fonctions arctangente. L'exercice demande de déterminer l'unique solution en exploitant les propriétés de monotonie et les formules de transformation des fonctions circulaires inverses.",
   "concepts": [
-    "fonction arctangente",
-    "équation trigonométrique",
-    "identités trigonométriques",
-    "résolution d'équation"
+    "fonctions circulaires inverses",
+    "monotonie stricte",
+    "théorème des valeurs intermédiaires",
+    "propriété de l'arctangente",
+    "tangente d'une somme d'angles"
   ],
   "methods": [
-    "simplification d'expression trigonométrique",
-    "utilisation de formules d'addition",
-    "résolution algébrique"
+    "étude de la monotonie",
+    "transformation trigonométrique",
+    "application de la tangente",
+    "résolution d'une équation polynomiale"
   ],
   "objects": [
-    "fonction arctangente",
-    "équation d'inconnue réelle"
+    "somme de fonctions arctangente",
+    "équation transcendante",
+    "fonction continue"
   ],
-  "content_hash": "f15bb18c95c1d83f53e75c0aae83ec7cea39cdad8b464325da813ce98856a3aa",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:05:34.347Z",
+  "content_hash": "1de91d690ac2fcd24ee72957bda89abadba50f36f9044e3ce1b7c11bf40ed4f6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:30:19.139Z",
   "previous_content_hash": "5fd7eb58ef54e94c6d46e83cc5d7a546cfbfff3616770e819c142c3bba37757a",
   "revalidated_at": "2026-09-01T13:56:32.065Z"
 }

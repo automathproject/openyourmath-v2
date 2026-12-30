@@ -1,0 +1,29 @@
+{
+  "uuid": "UTgi",
+  "source_path": "cours-sup/chap11/UTgi.tex",
+  "summary": "Démontrer qu'une fonction réelle continue, croissante et vérifiant une condition de Lipschitz inverse (dilatation) est bijective. L'exercice consiste à établir l'injectivité par la condition de dilatation et la surjectivité en montrant que la fonction est non bornée puis en appliquant le théorème des valeurs intermédiaires.",
+  "concepts": [
+    "continuité",
+    "monotonie",
+    "injectivité",
+    "surjectivité",
+    "théorème des valeurs intermédiaires",
+    "théorème de la limite monotone",
+    "condition de Lipschitz inverse"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "démonstration d'injectivité par contraposée",
+    "étude des limites à l'infini",
+    "application du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "inégalité de type Lipschitz",
+    "limite finie",
+    "intervalle"
+  ],
+  "content_hash": "bccf7913ff8d8e572fd6224e7b394c3d448b76ca4d8d8d8bb5e1fea6c96dcb33",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:26:54.076Z"
+}

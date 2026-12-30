@@ -1,0 +1,25 @@
+{
+  "uuid": "cJWd",
+  "source_path": "cours-sup/chap08/cJWd.tex",
+  "summary": "Déterminer le nombre de sous-ensembles de cardinal k d'un ensemble fini qui satisfont une condition de cardinalité sur leur intersection avec une partie donnée. L'exercice aborde le dénombrement de ces sous-ensembles en utilisant soit une décomposition par le nombre d'éléments communs, soit le calcul par complémentarité.",
+  "concepts": [
+    "dénombrement",
+    "coefficient binomial",
+    "principe d'inclusion-exclusion",
+    "complémentarité",
+    "cardinal d'un ensemble fini"
+  ],
+  "methods": [
+    "décomposition par cas",
+    "calcul par complémentarité",
+    "formule du coefficient binomial"
+  ],
+  "objects": [
+    "ensemble fini",
+    "partie d'un ensemble",
+    "sous-ensemble de cardinal fixé"
+  ],
+  "content_hash": "9883be407aee01b316025507f5a8beac0ee7e88fe131ecfbe9e1fd88a4b87035",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:08:50.756Z"
+}

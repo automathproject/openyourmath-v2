@@ -1,27 +1,27 @@
 {
   "uuid": "TyCq",
   "source_path": "amscc/TyCq.tex",
-  "summary": "Calcul de huit intégrales définies impliquant des fonctions logarithmes, exponentielles, trigonométriques et leurs combinaisons, en utilisant les techniques de primitivation et d'intégration par parties.",
+  "summary": "L'exercice demande le calcul de huit intégrales définies impliquant des fonctions logarithmiques, exponentielles, trigonométriques et circulaires inverses.",
   "concepts": [
+    "primitive",
     "intégrale définie",
-    "fonction logarithme",
-    "fonction exponentielle",
-    "fonction trigonométrique",
-    "primitive d'une fonction",
+    "continuité",
+    "prolongement par continuité",
     "intégration par parties"
   ],
   "methods": [
-    "primitivation",
+    "reconnaissance de forme de primitive",
     "intégration par parties",
-    "changement de variable"
+    "linéarisation d'expression",
+    "calcul de limite"
   ],
   "objects": [
-    "intégrale de fonction rationnelle",
-    "intégrale de fonction trigonométrique",
-    "intégrale de fonction exponentielle",
-    "intégrale de fonction logarithmique"
+    "fonction logarithme",
+    "fonction exponentielle",
+    "fonction trigonométrique",
+    "fonction arctangente"
   ],
-  "content_hash": "c876ee089ea5293ad965fd50180f385c34d9ecb4da6893e49d9be0f1943bf9e2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T04:39:48.663Z"
+  "content_hash": "2b79a87aea527ff0da7a0b810dd99ee58a8abcec055f5c11ae900b8f1ae4b8c4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:41:01.631Z"
 }

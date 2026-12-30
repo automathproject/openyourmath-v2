@@ -1,0 +1,27 @@
+{
+  "uuid": "7KXp",
+  "source_path": "cours-sup/chap17/7KXp.tex",
+  "summary": "Démontrer le théorème de Schwarz (l'égalité des dérivées croisées) pour une fonction de deux variables de classe C^2, en utilisant l'égalité des accroissements finis sur un rectangle et en passant à la limite. L'exercice consiste à exprimer l'accroissement mixte de la fonction via des dérivées partielles d'ordre deux évaluées en des points intermédiaires, puis à utiliser la continuité pour conclure à l'égalité des dérivées secondes mixtes.",
+  "concepts": [
+    "théorème de Schwarz",
+    "dérivées partielles d'ordre deux",
+    "égalité des accroissements finis",
+    "continuité des dérivées partielles",
+    "fonction de deux variables"
+  ],
+  "methods": [
+    "application de l'égalité des accroissements finis",
+    "passage à la limite",
+    "argument epsilon-delta",
+    "construction d'auxiliaires univariées"
+  ],
+  "objects": [
+    "accroissement mixte",
+    "dérivées croisées",
+    "rectangle dans le plan",
+    "points intermédiaires"
+  ],
+  "content_hash": "5786b564bf13ca2f47c450032f8b58c6a236bdf05442254e1d6c3b12075917d6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:10:20.401Z"
+}

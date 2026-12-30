@@ -1,0 +1,28 @@
+{
+  "uuid": "PU2t",
+  "source_path": "cours-sup/chap25/PU2t.tex",
+  "summary": "Déterminer l'ensemble des solutions d'un système linéaire de trois équations à trois inconnues dépendant de paramètres réels. L'exercice consiste à analyser la compatibilité du système et à exprimer ses solutions en fonction des valeurs spécifiques des paramètres.",
+  "concepts": [
+    "système linéaire",
+    "matrice des coefficients",
+    "rang d'une matrice",
+    "théorème de Cramer",
+    "compatibilité d'un système",
+    "sous-espace vectoriel"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "analyse par cas selon les valeurs des paramètres",
+    "résolution par la règle de Cramer",
+    "description paramétrique de l'ensemble des solutions"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "système linéaire à paramètre",
+    "vecteur colonne",
+    "ensemble de solutions"
+  ],
+  "content_hash": "4c60d77edca40ab57ed767f447565bd83db96ce30f33a52f616562eef2137985",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:53:09.349Z"
+}

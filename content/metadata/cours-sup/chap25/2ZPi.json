@@ -1,0 +1,26 @@
+{
+  "uuid": "2ZPi",
+  "source_path": "cours-sup/chap25/2ZPi.tex",
+  "summary": "Résoudre deux systèmes d'équations linéaires à quatre inconnues dont les seconds membres diffèrent par une faible perturbation. L'exercice vise à illustrer la sensibilité de la solution à ces variations, caractéristique d'un système mal conditionné.",
+  "concepts": [
+    "système linéaire",
+    "conditionnement",
+    "stabilité numérique",
+    "perturbation",
+    "matrice inversible"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "analyse de sensibilité",
+    "comparaison de solutions"
+  ],
+  "objects": [
+    "système linéaire carré",
+    "vecteur de données",
+    "vecteur solution",
+    "matrice de coefficients"
+  ],
+  "content_hash": "66850160fd1ed4d04ba91b8ec53be2d6aab4677fc6da9bf5e17c54e2558e6633",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:46:57.575Z"
+}

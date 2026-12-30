@@ -1,0 +1,26 @@
+{
+  "uuid": "kYe1",
+  "source_path": "cours-sup/chap24/kYe1.tex",
+  "summary": "Démontrer qu'une famille de polynômes définie par une expression combinant des puissances de X et (a-X) constitue une base de l'espace vectoriel des polynômes de degré au plus n. L'exercice se situe dans le cadre de l'algèbre linéaire, spécifiquement l'étude des bases et de la liberté des familles dans un espace vectoriel de dimension finie.",
+  "concepts": [
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "espace vectoriel des polynômes",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "substitution de valeurs particulières",
+    "factorisation par X",
+    "transformation de polynômes"
+  ],
+  "objects": [
+    "famille de polynômes",
+    "polynôme de degré n",
+    "combinaison linéaire"
+  ],
+  "content_hash": "aa17ccfe02a26db3679a3ad1f6e80a8ce62054a81fd8fcb3146e723e2b3637e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:01:44.539Z"
+}

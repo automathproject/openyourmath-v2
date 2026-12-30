@@ -1,0 +1,24 @@
+{
+  "uuid": "FzL2",
+  "source_path": "cours-sup/chap12/FzL2.tex",
+  "summary": "Démontrer qu'une fonction convexe définie sur la droite réelle et majorée est nécessairement constante. L'exercice s'appuie sur l'analyse des propriétés de croissance des fonctions convexes pour aboutir à une contradiction avec la majoration.",
+  "concepts": [
+    "convexité",
+    "inégalité des trois pentes",
+    "majoration",
+    "fonction constante",
+    "raisonnement par l'absurde"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "analyse du comportement asymptotique",
+    "utilisation de l'inégalité des trois pentes"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "fonction convexe"
+  ],
+  "content_hash": "faea65cd229e0fa97e555011840bdfdc5aaec6d6dbc64f06fa1c3997d8abc3f6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:19:23.733Z"
+}

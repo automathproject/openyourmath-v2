@@ -1,31 +1,27 @@
 {
   "uuid": "yzbP",
   "source_path": "exo7/2-L1/yzbP.tex",
-  "summary": "Calcul de primitives de fonctions trigonométriques et hyperboliques impliquant des puissances de sin, cos, sh et ch.",
+  "summary": "L'exercice demande le calcul de primitives de diverses fonctions composées de produits et de puissances de fonctions trigonométriques circulaires et hyperboliques.",
   "concepts": [
-    "primitive d'une fonction",
+    "primitive",
+    "linéarisation",
+    "formules d'Euler",
     "fonctions trigonométriques",
-    "fonctions hyperboliques",
-    "intégration de puissances de fonctions trigonométriques",
-    "intégration de puissances de fonctions hyperboliques"
+    "fonctions hyperboliques"
   ],
   "methods": [
-    "intégration par parties",
+    "linéarisation",
     "changement de variable",
-    "utilisation de relations trigonométriques",
-    "utilisation de relations hyperboliques"
+    "reconnaissance de forme u'un"
   ],
   "objects": [
-    "primitive de fonction trigonométrique",
-    "primitive de fonction hyperbolique",
-    "puissance de sin",
-    "puissance de cos",
-    "puissance de sh",
-    "puissance de ch"
+    "polynôme trigonométrique",
+    "polynôme hyperbolique",
+    "intégrale indéfinie"
   ],
-  "content_hash": "96d72cfe77224455060a836387cd33b3ace52cceec1b0421ee2b502963741710",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:55:11.386Z",
+  "content_hash": "a6742f1748f1cf048bf6103677f6896b1178b52c779b9717c3ec9a8c1af8be3a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:50:14.499Z",
   "previous_content_hash": "037d0123bde6262300b1168419ae4de3c347c3c7ba992cce2edd7dca2b5bfddd",
   "revalidated_at": "2026-09-01T13:56:33.060Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "AP7W",
+  "source_path": "cours-sup/chap08/AP7W.tex",
+  "summary": "Déterminer le nombre d'entiers naturels inférieurs ou égaux à n et divisibles simultanément par 3 et par 4, puis établir un équivalent de cette quantité lorsque n tend vers l'infini.",
+  "concepts": [
+    "divisibilité",
+    "partie entière",
+    "équivalent de suite",
+    "théorème des gendarmes",
+    "cardinal d'un ensemble fini"
+  ],
+  "methods": [
+    "réduction à la divisibilité par le produit",
+    "encadrement par la partie entière",
+    "passage à la limite par encadrement"
+  ],
+  "objects": [
+    "suite numérique",
+    "ensemble des entiers naturels",
+    "nombre d'entiers divisibles"
+  ],
+  "content_hash": "79daa61d49da3598e6eb836fb1f3a1b4a8d0c457a0105c574ccf4cb7832d0797",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:05:18.340Z"
+}

@@ -1,28 +1,26 @@
 {
   "uuid": "xSyI",
   "source_path": "exo7/2-L1/xSyI.tex",
-  "summary": "Calcul de primitives de fractions rationnelles. L'énoncé propose quatre intégrales impliquant des fractions rationnelles avec des dénominateurs de degrés variables.",
+  "summary": "L'exercice demande le calcul de primitives de quatre fonctions rationnelles distinctes. Il s'agit de déterminer des expressions analytiques pour des intégrales de fractions rationnelles.",
   "concepts": [
-    "intégration de fractions rationnelles",
+    "primitive",
+    "fraction rationnelle",
     "décomposition en éléments simples",
-    "polynôme irréductible",
-    "intégration par parties",
-    "changement de variable"
+    "intégration de fonctions rationnelles"
   ],
   "methods": [
     "décomposition en éléments simples",
-    "intégration par parties",
     "changement de variable",
-    "intégration de fractions partielles"
+    "intégration par dérivation d'une fraction",
+    "complétion du carré"
   ],
   "objects": [
-    "fraction rationnelle",
-    "polynôme",
+    "fonction rationnelle",
     "intégrale indéfinie"
   ],
-  "content_hash": "643815c3684e0edd797081bf9209a23c544231273adbc36db63319338695cd27",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:53:54.433Z",
+  "content_hash": "80837e43f9ec0102df2cda9b7092fffc65713102ecd0d9f9931f40e30e9d3304",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:53.001Z",
   "previous_content_hash": "3712f931a9730910c6159a2b52a4d70fd2a98c6d721bda31e4f9afba6fe6e8f9",
   "revalidated_at": "2026-09-01T13:56:32.936Z"
 }

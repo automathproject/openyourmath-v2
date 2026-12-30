@@ -1,0 +1,25 @@
+{
+  "uuid": "BZeM",
+  "source_path": "cours-sup/chap11/BZeM.tex",
+  "summary": "Démontrer que la composition d'une fonction bornée avec une fonction continue est bornée, dans les deux ordres de composition. L'exercice s'inscrit dans l'étude des propriétés de continuité et de bornitude des fonctions réelles.",
+  "concepts": [
+    "fonction bornée",
+    "fonction continue",
+    "composition de fonctions",
+    "théorème des valeurs intermédiaires",
+    "image d'un compact par une fonction continue"
+  ],
+  "methods": [
+    "majoration par une constante",
+    "restriction de domaine",
+    "application de la continuité sur un segment"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "composition de fonctions",
+    "image d'un ensemble"
+  ],
+  "content_hash": "cff5ba60e220b8642abc3e731d3a52ce5e01567142df80b85dd23edfbaeec286",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:08:36.672Z"
+}

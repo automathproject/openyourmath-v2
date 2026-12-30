@@ -1,0 +1,27 @@
+{
+  "uuid": "RYdk",
+  "source_path": "cours-sup/chap23/RYdk.tex",
+  "summary": "L'exercice demande de déterminer si dix ensembles spécifiques de fonctions réelles constituent des sous-espaces vectoriels de l'espace des fonctions de R dans R. Il s'agit de vérifier la stabilité par combinaison linéaire ou de fournir des contre-exemples pour chaque propriété (bornées, monotones, dérivables, périodiques, etc.).",
+  "concepts": [
+    "sous-espace vectoriel",
+    "stabilité par combinaison linéaire",
+    "espace vectoriel des fonctions",
+    "contre-exemple",
+    "propriété de stabilité"
+  ],
+  "methods": [
+    "vérification de la stabilité par combinaison linéaire",
+    "construction de contre-exemples",
+    "vérification de l'appartenance de la fonction nulle"
+  ],
+  "objects": [
+    "ensemble de fonctions bornées",
+    "ensemble de fonctions dérivables",
+    "ensemble de fonctions périodiques",
+    "ensemble de fonctions paires",
+    "ensemble de fonctions monotones"
+  ],
+  "content_hash": "1e4a56cae6e430c8590409be6de0ad4210b76c9d547508f0b4c29c60d62d515b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:54:59.066Z"
+}

@@ -1,28 +1,27 @@
 {
   "uuid": "ipTn",
   "source_path": "exo7/2-L1/ipTn.tex",
-  "summary": "Calcul de primitives par changement de variable. L'énoncé propose quatre intégrales à résoudre, avec des changements de variables suggérés pour les deux premières.",
+  "summary": "L'exercice demande le calcul de primitives pour quatre fonctions différentes. Il s'agit d'intégrales impliquant des racines, des fonctions hyperboliques et des fonctions trigonométriques inverses.",
   "concepts": [
-    "changement de variable",
-    "primitive d'une fonction",
-    "fonction composée",
-    "fonction hyperbolique",
-    "fonction trigonométrique inverse"
+    "primitive",
+    "intégrale indéfinie",
+    "fonctions hyperboliques",
+    "fonctions trigonométriques inverses",
+    "décomposition en éléments simples"
   ],
   "methods": [
     "changement de variable",
     "intégration par parties",
-    "substitution"
+    "linéarisation"
   ],
   "objects": [
-    "intégrale indéfinie",
     "fonction rationnelle",
-    "fonction trigonométrique inverse",
-    "fonction algébrique"
+    "fonction composée",
+    "expression algébrique avec racines"
   ],
-  "content_hash": "8df3c03a337a572e0f744277d1e631258fb2fdfe5afe6ad529edc38ff24bc696",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:44:33.937Z",
+  "content_hash": "7f555944e1bb2ff28cf9fd002f73df3c2e6831f143b8c215b728a178a82f39fc",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:51.565Z",
   "previous_content_hash": "dad6402005950410cc9345a47c088d3db08a62a5c9c754df21a5e455b274e2d6",
   "revalidated_at": "2026-09-01T13:56:31.548Z"
 }

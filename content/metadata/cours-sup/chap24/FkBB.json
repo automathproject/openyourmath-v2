@@ -1,0 +1,25 @@
+{
+  "uuid": "FkBB",
+  "source_path": "cours-sup/chap24/FkBB.tex",
+  "summary": "L'exercice demande de démontrer qu'une famille de trois vecteurs donnée dans l'espace vectoriel R^3 constitue une base. Le contexte est purement algébrique, sans application concrète.",
+  "concepts": [
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "combinaison linéaire",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "démonstration de la liberté d'une famille",
+    "critère de base par la dimension"
+  ],
+  "objects": [
+    "vecteurs de R^3",
+    "famille de vecteurs",
+    "système d'équations"
+  ],
+  "content_hash": "420821118b6a6fbb4cb4e2907e94d728161c71c952a2a5322a1e7c70f67a1c99",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:50:41.109Z"
+}

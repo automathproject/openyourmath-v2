@@ -1,26 +1,28 @@
 {
   "uuid": "H2dF",
   "source_path": "exo7/2-L1/H2dF.tex",
-  "summary": "L'exercice demande d'exprimer les puissances n-ième des fonctions hyperboliques cosinus et sinus hyperbolique en fonction de leurs valeurs en points multiples de x. On doit ensuite expliciter les cas particuliers pour n=5.",
+  "summary": "L'exercice demande d'exprimer les puissances entières de la fonction cosinus hyperbolique et de la fonction sinus hyperbolique comme combinaisons linéaires de ces mêmes fonctions appliquées à des multiples entiers de la variable. Il s'agit ensuite d'appliquer cette formule générale pour obtenir les expressions explicites des cinquièmes puissances.",
   "concepts": [
     "fonctions hyperboliques",
-    "puissances de fonctions",
-    "relations de récurrence",
-    "développement polynomial"
+    "parité des fonctions",
+    "formule du binôme",
+    "développement en série finie",
+    "combinaison linéaire"
   ],
   "methods": [
-    "décomposition en polynômes",
-    "identités hyperboliques",
-    "calcul de puissances"
+    "développement par la formule du binôme",
+    "symétrisation par demi-somme",
+    "regroupement des termes symétriques",
+    "utilisation de la parité"
   ],
   "objects": [
-    "fonctions hyperboliques cosinus",
-    "fonctions hyperboliques sinus",
-    "puissances de fonctions hyperboliques"
+    "puissance entière de fonction hyperbolique",
+    "somme finie",
+    "coefficient binomial"
   ],
-  "content_hash": "781a92c07f9fa76ae2337b9cf0fe8e1d53cc5335237540558b406a91bda506ce",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:57:53.940Z",
+  "content_hash": "0cfc4bc4d085f2cf5d1d61d77afb6cc54dbce7450252e1f0fef6887ee7b4ced1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:22:26.893Z",
   "previous_content_hash": "22cd2e928191e66cf24d25de415b1c7eec034c093d210ab6200d9125a43bd640",
   "revalidated_at": "2026-09-01T13:56:28.887Z"
 }

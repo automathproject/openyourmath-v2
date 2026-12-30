@@ -1,26 +1,27 @@
 {
   "uuid": "FxHF",
   "source_path": "exo7/2-L1/FxHF.tex",
-  "summary": "L'exercice demande de fournir deux exemples de fonctions continues positives : une où l'intégrale impropre converge mais la limite de la fonction en l'infini n'est pas nulle, et une autre où l'intégrale de la fonction converge mais celle de son carré diverge.",
+  "summary": "L'exercice demande de construire deux contre-exemples de fonctions continues et positives sur un intervalle semi-infini. Le premier doit avoir une intégrale convergente sans tendre vers zéro à l'infini, et le second doit avoir une intégrale convergente alors que l'intégrale de son carré diverge.",
   "concepts": [
     "intégrale impropre",
-    "convergence d'une intégrale",
-    "limite d'une fonction",
-    "fonction continue",
-    "fonction positive"
+    "convergence d'intégrale",
+    "limite de fonction",
+    "série numérique",
+    "critère de convergence"
   ],
   "methods": [
-    "analyse de la convergence d'une intégrale",
-    "comparaison de fonctions"
+    "construction de contre-exemple",
+    "sommation d'aires",
+    "comparaison série-intégrale"
   ],
   "objects": [
     "fonction continue positive",
-    "intégrale impropre",
-    "limite en l'infini"
+    "intégrale généralisée",
+    "suite de triangles"
   ],
-  "content_hash": "78bb8af2eb2a7b7b34a7c5b384b6889a889bb8e55c4b8492fa1d80987ee5029c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:33:18.017Z",
+  "content_hash": "a36f431783bece6e840cb5cd017baf95cec8f917ceca623d72861953c13d5e42",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:35:18.374Z",
   "previous_content_hash": "f2c5560a3a91e8d6b818c456ae9741df37550c6888c4353d7b86fc0d72537434",
   "revalidated_at": "2026-09-01T13:56:28.787Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "8KW7",
+  "source_path": "cours-sup/chap08/8KW7.tex",
+  "summary": "Démontrer la formule de Vandermonde en établissant une interprétation combinatoire de la somme des produits de coefficients binomiaux. L'exercice consiste à compter le nombre de sous-ensembles de cardinal n d'une réunion de deux ensembles disjoints de deux manières différentes.",
+  "concepts": [
+    "formule de Vandermonde",
+    "coefficient binomial",
+    "dénombrement",
+    "preuve par double comptage",
+    "combinaison"
+  ],
+  "methods": [
+    "interprétation combinatoire",
+    "double comptage",
+    "décomposition par cas"
+  ],
+  "objects": [
+    "somme de coefficients binomiaux",
+    "ensemble fini",
+    "sous-ensemble"
+  ],
+  "content_hash": "1f4b9dd108410663a50cf74c94b2e3c3ef35c6b2dddd055ad1eb72b1f19f4370",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:05:07.353Z"
+}

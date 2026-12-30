@@ -1,27 +1,27 @@
 {
   "uuid": "Q2mh",
   "source_path": "exo7/2-L1/Q2mh.tex",
-  "summary": "On considère une fonction K-lipschitzienne sur un intervalle [a, b]. L'exercice demande de majorer l'erreur d'approximation de l'intégrale de cette fonction par la méthode des rectangles.",
+  "summary": "L'exercice demande de démontrer une majoration de l'erreur commise lors de l'approximation d'une intégrale par une somme de Riemann à droite. L'énoncé suppose que la fonction intégrée est K-lipchitzienne sur l'intervalle considéré.",
   "concepts": [
-    "fonction lipschitzienne",
     "intégrale de Riemann",
-    "approximation numérique",
-    "inégalité de majoration",
-    "méthode des rectangles"
+    "somme de Riemann",
+    "fonction lipchitzienne",
+    "inégalité triangulaire",
+    "majoration d'erreur"
   ],
   "methods": [
-    "approximation par la méthode des rectangles",
-    "utilisation de la lipschitzianité",
-    "calcul de l'erreur d'approximation"
+    "décomposition de l'intervalle d'intégration",
+    "estimation d'intégrale",
+    "sommation d'inégalités"
   ],
   "objects": [
-    "fonction K-lipschitzienne",
-    "intégrale de Riemann",
-    "somme de Riemann"
+    "fonction numérique",
+    "intervalle fermé borné",
+    "somme finie"
   ],
-  "content_hash": "2e123a2ceb069723bedca0e2c51d455370639a0ed967bb92b8aa2252c1c09573",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:38:28.078Z",
+  "content_hash": "b1c6f484862f42afdc4a0ad76dc98d63393898547e86c50025fe61dfaf9880b2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:39:22.289Z",
   "previous_content_hash": "d31fefbb3f15a3e53a7fa0109d274338611390eb95f96f701230a1ff8cd64eb6",
   "revalidated_at": "2026-09-01T13:56:29.587Z"
 }

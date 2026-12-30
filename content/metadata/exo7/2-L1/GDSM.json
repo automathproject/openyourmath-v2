@@ -1,26 +1,26 @@
 {
   "uuid": "GDSM",
   "source_path": "exo7/2-L1/GDSM.tex",
-  "summary": "Calculer la limite d'une intégrale dépendant d'un paramètre lorsque ce paramètre tend vers 0 par valeurs positives. L'intégrande est une fonction trigonométrique et hyperbolique avec logarithme.",
+  "summary": "L'exercice demande de calculer la limite quand $x$ tend vers 0 par valeurs positives d'une intégrale dont les bornes dépendent de $x$. L'intégrande est une fonction composée de fonctions trigonométriques, hyperboliques et logarithmiques.",
   "concepts": [
-    "intégrale dépendant d'un paramètre",
     "limite de fonction",
-    "fonction trigonométrique",
-    "fonction hyperbolique",
-    "fonction logarithme"
+    "équivalent d'une fonction",
+    "intégrale définie",
+    "théorème des gendarmes",
+    "comparaison d'intégrales"
   ],
   "methods": [
-    "changement de variable",
     "développement limité",
-    "comparaison de termes dominants"
+    "encadrement",
+    "calcul de primitive"
   ],
   "objects": [
-    "intégrale impropre",
-    "fonction de variable réelle"
+    "intégrale à bornes variables",
+    "fonction rationnelle de fonctions transcendantes"
   ],
-  "content_hash": "77c42b5630f829970fd785d4b7c1c2a51a4082eb4d31bdbb7c204b4d4d540d52",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:33:27.937Z",
+  "content_hash": "9f4811058c220bf7e6e13a00f8819cf09d2dd0ec6004dcdbdd3a611229b862ed",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:35:28.162Z",
   "previous_content_hash": "d1a469248dfec5ed9a8dd8e621f92f708ff7a899f5bc16675dbb0b2f87ebd3b2",
   "revalidated_at": "2026-09-01T13:56:28.815Z"
 }

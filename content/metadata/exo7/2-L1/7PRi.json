@@ -1,29 +1,25 @@
 {
   "uuid": "7PRi",
   "source_path": "exo7/2-L1/7PRi.tex",
-  "summary": "L'exercice demande de démontrer l'existence de points fixes ou de symétries pour des fonctions continues sous certaines conditions. La première question porte sur l'existence d'un point fixe pour une fonction continue dont l'image est incluse dans son domaine. La deuxième question traite de l'existence d'un point de symétrie pour une fonction continue sur [0,1] avec f(0)=f(1). La troisième question applique ces concepts à un problème de mouvement continu.",
+  "summary": "L'exercice demande de démontrer l'existence de points fixes ou de valeurs égales pour des fonctions continues sur des intervalles fermés. Il applique ces résultats à un problème concret de distance parcourue par un mobile.",
   "concepts": [
+    "théorème des valeurs intermédiaires",
     "continuité",
     "point fixe",
-    "théorème des valeurs intermédiaires",
-    "fonction continue",
-    "symétrie fonctionnelle",
-    "théorème de Rolle"
+    "intervalle fermé borné"
   ],
   "methods": [
-    "construction d'une fonction auxiliaire",
-    "application du théorème des valeurs intermédiaires",
-    "analyse de symétrie"
+    "étude d'une fonction auxiliaire",
+    "raisonnement par opposition de signes"
   ],
   "objects": [
     "fonction continue",
-    "point fixe",
-    "intervalle",
-    "fonction auxiliaire"
+    "intervalle réel",
+    "fonction de position"
   ],
-  "content_hash": "a273339321dcd0d02fd6253e41ed114b7e7bcdfe20908ecb829c288f67b43f5e",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:44:02.824Z",
+  "content_hash": "03ab4b13a1c3aab5bc881680b995d470f544ce3d7200aa4e47750d7137632e12",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:54:04.285Z",
   "previous_content_hash": "6588b4e94f4042b914fb0c23731a630f3692e6ca613f1937459cef6f7b7b2077",
   "revalidated_at": "2026-09-01T13:56:28.207Z"
 }

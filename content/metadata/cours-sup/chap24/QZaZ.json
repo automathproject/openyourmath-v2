@@ -1,0 +1,26 @@
+{
+  "uuid": "QZaZ",
+  "source_path": "cours-sup/chap24/QZaZ.tex",
+  "summary": "L'exercice demande de caractériser un sous-espace vectoriel de dimension 2 dans R^4 défini par des équations linéaires, de déterminer une base de ce sous-espace, puis de construire un supplémentaire et d'analyser l'unicité de ce dernier.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "somme directe",
+    "supplémentaire",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "liberté d'une famille de vecteurs"
+  ],
+  "methods": [
+    "paramétrage d'un sous-espace vectoriel",
+    "vérification de la liberté d'une famille de vecteurs",
+    "construction d'une base par extension"
+  ],
+  "objects": [
+    "sous-espace vectoriel de R^4",
+    "famille de vecteurs",
+    "supplémentaire"
+  ],
+  "content_hash": "0523e26f67e4afbc996e57b27b4033bfc84e67917ec73b06d3384bfe7f51a8a0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:54:00.495Z"
+}

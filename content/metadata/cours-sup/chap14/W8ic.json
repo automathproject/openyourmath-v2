@@ -1,0 +1,27 @@
+{
+  "uuid": "W8ic",
+  "source_path": "cours-sup/chap14/W8ic.tex",
+  "summary": "Déterminer la limite d'une expression de la forme indéterminée puissance lorsque la variable tend vers l'infini, impliquant la fonction cosinus hyperbolique. L'exercice s'inscrit dans le cadre des applications des développements limités pour le calcul de limites.",
+  "concepts": [
+    "développement limité",
+    "limite de fonction",
+    "forme indéterminée",
+    "continuité de l'exponentielle",
+    "asymptotique"
+  ],
+  "methods": [
+    "changement de variable",
+    "linéarisation par logarithme",
+    "développement limité au voisinage de zéro",
+    "passage à la limite"
+  ],
+  "objects": [
+    "fonction cosinus hyperbolique",
+    "logarithme népérien",
+    "exponentielle",
+    "limite"
+  ],
+  "content_hash": "bb0b137195b9a657ec0e105fc3c255bc6057cf28e76939b2477c768719d8b81c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:12:31.138Z"
+}

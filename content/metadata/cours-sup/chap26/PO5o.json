@@ -1,0 +1,29 @@
+{
+  "uuid": "PO5o",
+  "source_path": "cours-sup/chap26/PO5o.tex",
+  "summary": "Démontrer que deux matrices réelles semblables sur le corps des complexes le sont également sur le corps des réels. L'exercice consiste à construire une matrice de passage réelle inversible à partir d'une matrice de passage complexe donnée.",
+  "concepts": [
+    "similarité de matrices",
+    "généralité linéaire",
+    "polynôme à une variable",
+    "déterminant",
+    "partie réelle et imaginaire",
+    "corps des réels",
+    "corps des complexes"
+  ],
+  "methods": [
+    "décomposition en partie réelle et imaginaire",
+    "identification des coefficients",
+    "construction d'une famille paramétrée de matrices",
+    "argument par l'infinité de racines d'un polynôme"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice inversible",
+    "polynôme déterminant",
+    "matrice de passage"
+  ],
+  "content_hash": "b9985f88dae61cc7bfb313763b94e3cc7964f7766b884acb963533a45afcda53",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:52:57.170Z"
+}

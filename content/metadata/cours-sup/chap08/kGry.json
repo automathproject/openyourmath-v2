@@ -1,0 +1,25 @@
+{
+  "uuid": "kGry",
+  "source_path": "cours-sup/chap08/kGry.tex",
+  "summary": "Dénombrer les parties d'un ensemble fini de cardinal n à p éléments selon la présence ou l'absence de deux éléments distincts fixés. En déduire une identité combinatoire généralisant la relation de Pascal et la vérifier par un calcul algébrique direct des coefficients binomiaux.",
+  "concepts": [
+    "dénombrement",
+    "coefficient binomial",
+    "relation de Pascal",
+    "principe d'additivité",
+    "parties d'un ensemble fini"
+  ],
+  "methods": [
+    "partition d'un ensemble",
+    "calcul algébrique de coefficients binomiaux",
+    "mise au même dénominateur"
+  ],
+  "objects": [
+    "ensemble fini",
+    "partie de cardinal p",
+    "coefficients binomiaux"
+  ],
+  "content_hash": "670431ebfdfeed842c76af24fa3c89f366cbefdc8552b7649174f57aa9ce0341",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:09:28.539Z"
+}

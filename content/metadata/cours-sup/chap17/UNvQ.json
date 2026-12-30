@@ -1,0 +1,25 @@
+{
+  "uuid": "UNvQ",
+  "source_path": "cours-sup/chap17/UNvQ.tex",
+  "summary": "Étude de la continuité et de l'existence des dérivées partielles de la norme euclidienne sur le plan. L'exercice demande de vérifier la régularité de cette fonction de deux variables, en particulier au point d'origine où elle n'est pas différentiable.",
+  "concepts": [
+    "continuité d'une fonction de plusieurs variables",
+    "dérivée partielle",
+    "norme euclidienne",
+    "inégalité triangulaire",
+    "non différentiabilité"
+  ],
+  "methods": [
+    "majoration par l'inégalité triangulaire",
+    "calcul de la dérivée partielle par définition",
+    "étude de la limite d'un taux d'accroissement"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "norme euclidienne",
+    "point d'origine"
+  ],
+  "content_hash": "2015977d5a549f6d4b53059f53ba14123e483b15dc4e5d72ba13d523dc372800",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:13:41.455Z"
+}

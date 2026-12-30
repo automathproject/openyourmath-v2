@@ -1,0 +1,28 @@
+{
+  "uuid": "HZ7B",
+  "source_path": "cours-sup/chap04/HZ7B.tex",
+  "summary": "Démonstration de la dérivabilité des fonctions sinus et cosinus en tout point réel à partir de l'encadrement géométrique des aires dans le cercle trigonométrique. L'exercice établit les limites fondamentales au voisinage de zéro et utilise les formules d'addition pour généraliser le résultat à tout angle.",
+  "concepts": [
+    "dérivabilité",
+    "taux d'accroissement",
+    "théorème des gendarmes",
+    "formules d'addition",
+    "cercle trigonométrique",
+    "parité des fonctions trigonométriques"
+  ],
+  "methods": [
+    "encadrement géométrique",
+    "calcul d'aires de triangles et de secteurs",
+    "manipulation d'inégalités",
+    "décomposition algébrique"
+  ],
+  "objects": [
+    "fonctions sinus et cosinus",
+    "fonction tangente",
+    "secteur angulaire",
+    "triangle rectangle"
+  ],
+  "content_hash": "6c09331f40a1ff3a316a622d12865de8e8a19d0e2bcff37fad0547417f889837",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:20:45.040Z"
+}

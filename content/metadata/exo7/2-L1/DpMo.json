@@ -1,23 +1,27 @@
 {
   "uuid": "DpMo",
   "source_path": "exo7/2-L1/DpMo.tex",
-  "summary": "L'exercice demande de montrer que la fonction g peut être prolongée par continuité en 0, puis que si f est périodique, g admet une limite en +∞.",
+  "summary": "L'exercice porte sur l'étude d'une fonction définie par une intégrale dont la borne supérieure est variable. Il s'agit de démontrer l'existence d'un prolongement par continuité en zéro et d'étudier la limite à l'infini lorsque la fonction intégrée est périodique.",
   "concepts": [
-    "prolongement par continuité",
-    "limite de fonction",
-    "périodicité",
     "continuité",
-    "limite en l'infini"
+    "prolongement par continuité",
+    "théorème fondamental de l'analyse",
+    "dérivabilité",
+    "fonction périodique",
+    "valeur moyenne d'une fonction"
   ],
   "methods": [
-    "étude de limite",
-    "utilisation de la périodicité"
+    "calcul de limite",
+    "utilisation du taux d'accroissement",
+    "division euclidienne",
+    "majoration"
   ],
   "objects": [
-    "fonction g",
-    "fonction f périodique"
+    "fonction continue",
+    "intégrale à borne variable",
+    "limite à l'infini"
   ],
-  "content_hash": "eaf27d9b84db39299de11426a578b065bb773391f5d116b0d468718b4535c6d1",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:31:26.496Z"
+  "content_hash": "fd29440ebbb3a787d72e4b11f865cfdb35f5a16711fb516a197aedb2c5b5b9de",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:34:30.745Z"
 }

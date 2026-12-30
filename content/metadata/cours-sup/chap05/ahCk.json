@@ -1,0 +1,26 @@
+{
+  "uuid": "ahCk",
+  "source_path": "cours-sup/chap05/ahCk.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients variables sur l'intervalle ]-1, 1[. L'exercice demande d'exploiter un changement de variable trigonométrique spécifique pour transformer l'équation en une équation différentielle à coefficients constants.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "changement de variable",
+    "dérivation de fonctions composées",
+    "équation différentielle à coefficients constants",
+    "solution générale"
+  ],
+  "methods": [
+    "substitution trigonométrique",
+    "calcul des dérivées successives par la règle de la chaîne",
+    "résolution d'une équation différentielle homogène du second ordre"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction composée",
+    "arcsinus",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "bf22ff5b1f642e27039423f2de606d9431ed7c960079ae52e35a9307515583ed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:31:37.864Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "85SN",
+  "source_path": "cours-sup/annexeB/85SN.tex",
+  "summary": "Factoriser le déterminant d'une matrice carrée d'ordre 4 dont les coefficients sont des variables complexes. L'exercice demande d'exprimer ce déterminant comme un produit de facteurs linéaires en utilisant différentes approches algébriques.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "polynôme",
+    "factorisation",
+    "matrice carrée",
+    "produit matriciel"
+  ],
+  "methods": [
+    "opérations élémentaires sur les lignes",
+    "développement par cofacteurs",
+    "identification des racines d'un polynôme",
+    "argument de continuité"
+  ],
+  "objects": [
+    "matrice 4x4",
+    "déterminant",
+    "polynôme de degré 4",
+    "variables complexes"
+  ],
+  "content_hash": "34a0c4f16624acebdbb31fe49c1f4386e999a4ab490e9baa2e5571dda213772a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:48:30.101Z"
+}

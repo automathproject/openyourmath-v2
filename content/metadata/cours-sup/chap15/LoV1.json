@@ -1,0 +1,27 @@
+{
+  "uuid": "LoV1",
+  "source_path": "cours-sup/chap15/LoV1.tex",
+  "summary": "Calcul du rayon de courbure d'une courbe plane au point d'origine à partir de ses dérivées. Détermination du paramètre d'une famille de cercles pour obtenir un contact d'ordre supérieur à deux avec la courbe, identifiant ainsi le cercle osculateur.",
+  "concepts": [
+    "rayon de courbure",
+    "cercle osculateur",
+    "développement limité",
+    "contact d'ordre supérieur",
+    "courbure d'une courbe plane"
+  ],
+  "methods": [
+    "calcul du rayon de courbure par dérivées",
+    "développement limité à l'ordre 2",
+    "équation locale d'un cercle",
+    "comparaison de développements limités"
+  ],
+  "objects": [
+    "courbe plane",
+    "cercle",
+    "fonction de classe C2",
+    "paramètre réel"
+  ],
+  "content_hash": "8982fb8f2158905f38cc6a9ba2677542cf38305fbddbc23b8bf1b3d1d3c2cd7c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:59:25.824Z"
+}

@@ -1,25 +1,26 @@
 {
   "uuid": "v2V0",
   "source_path": "exo7/2-L1/v2V0.tex",
-  "summary": "L'exercice demande de montrer la convergence d'une intégrale impropre en deux cas : d'abord pour une fonction positive, puis de fournir un contre-exemple si la fonction n'est pas de signe constant.",
+  "summary": "L'exercice demande de démontrer que la convergence d'une intégrale impropre d'une fonction uniformément continue implique que la fonction tend vers zéro. Il examine ensuite la convergence de l'intégrale du carré de la fonction selon le signe de celle-ci.",
   "concepts": [
     "intégrale impropre",
+    "continuité uniforme",
     "convergence d'intégrale",
-    "fonction positive",
-    "limite de fonction",
-    "raisonnement par l'absurde"
+    "critère de comparaison",
+    "limite de fonction"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "comparaison d'intégrales",
-    "construction de contre-exemple"
+    "intégration par parties",
+    "linéarisation du cosinus",
+    "majoration"
   ],
   "objects": [
-    "fonction réelle",
-    "intégrale de fonction au carré",
-    "limite infinie"
+    "fonction uniformément continue",
+    "intégrale généralisée",
+    "suite réelle"
   ],
-  "content_hash": "047d96010e50f0716b5f45aa161205c94c2a079fa27680c1cd2d6280d5e66938",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:36:24.272Z"
+  "content_hash": "23c5660eb35f9da3a45660d0be912198745bee68903610c2e956db01b8e0c0e9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:53.636Z"
 }

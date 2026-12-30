@@ -1,27 +1,29 @@
 {
   "uuid": "2HDw",
   "source_path": "exo7/2-L1/2HDw.tex",
-  "summary": "L'exercice demande de démontrer la convergence ponctuelle et la continuité de la limite d'une suite de fonctions continues convergeant uniformément sur un intervalle. Ensuite, il s'agit de montrer que la limite d'une suite de fonctions lipschitziennes convergeant ponctuellement est elle-même lipschitzienne et que la convergence est uniforme.",
+  "summary": "L'exercice demande de démontrer que la limite uniforme d'une suite de fonctions continues est elle-même continue et bornée. Il traite également du cas où une suite de fonctions lipschitziennes converge simplement, en demandant de prouver que la limite est lipschitzienne et que la convergence est alors uniforme.",
   "concepts": [
     "convergence uniforme",
-    "convergence ponctuelle",
+    "convergence simple",
     "continuité",
+    "fonction lipschitzienne",
     "fonction bornée",
-    "fonction lipschitzienne"
+    "segment"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la convergence uniforme",
-    "application de la propriété des fonctions lipschitziennes"
+    "critère epsilon-delta",
+    "inégalité triangulaire",
+    "passage à la limite",
+    "méthode de la subdivision"
   ],
   "objects": [
     "suite de fonctions",
-    "fonction limite",
-    "intervalle borné"
+    "intervalle fermé borné",
+    "fonction réelle"
   ],
-  "content_hash": "3ab974aa744517c43449550dcc730e7e366e65756bc846326d207e0b9c81b822",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:13:45.589Z",
+  "content_hash": "d3df0ed10aa7c62fa99620cabcda7653a41a43124ccbb4a4c8022c8753fa3b9a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:53:06.044Z",
   "previous_content_hash": "441dff8a742dd1ffb0c7a3f2d49b652c8798d826bf099e0222eabcc4bb0a79fa",
   "revalidated_at": "2026-09-01T13:56:27.851Z"
 }

@@ -1,27 +1,28 @@
 {
   "uuid": "FU2O",
   "source_path": "exo7/2-L1/FU2O.tex",
-  "summary": "Étude des limites d'une fonction deux fois dérivable positive, croissante et convexe sur ℝ. Calcul de la limite en l'infini de la fonction et de son rapport avec x.",
+  "summary": "Étude du comportement asymptotique d'une fonction réelle deux fois dérivable, positive et à dérivées successives positives, lorsque la variable tend vers l'infini. L'exercice demande de déterminer la limite de la fonction elle-même ainsi que la limite du quotient de la fonction par la variable.",
   "concepts": [
-    "fonction deux fois dérivable",
-    "croissance d'une fonction",
-    "convexité",
-    "limite infinie",
-    "comparaison de croissance"
+    "dérivabilité",
+    "monotonie",
+    "théorème des accroissements finis",
+    "limite d'une fonction",
+    "croissance comparée"
   ],
   "methods": [
-    "analyse de la dérivée première",
-    "analyse de la dérivée seconde",
-    "comparaison de croissance"
+    "analyse de la monotonie de la dérivée",
+    "encadrement par le théorème des accroissements finis",
+    "passage à la limite"
   ],
   "objects": [
-    "fonction réelle",
+    "fonction réelle de variable réelle",
     "dérivée première",
-    "dérivée seconde"
+    "dérivée seconde",
+    "quotient fonction par variable"
   ],
-  "content_hash": "f9d0dcde300c91e51ccef641ff8ca0a933e858dfc9144efb60387b550fdf753a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:01:37.186Z",
+  "content_hash": "7f615df947ce9babf5d4201771691d68f5e197e05dc730e71b2bda4216da59e0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:19:13.145Z",
   "previous_content_hash": "614f05fea20eb74f48552990856eb178881c9254b1cf781d413d48d253723066",
   "revalidated_at": "2026-09-01T13:56:28.756Z"
 }

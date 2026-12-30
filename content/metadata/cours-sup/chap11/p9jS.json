@@ -1,0 +1,24 @@
+{
+  "uuid": "p9jS",
+  "source_path": "cours-sup/chap11/p9jS.tex",
+  "summary": "Démontrer l'existence d'au moins un point fixe pour une fonction continue définie sur l'intervalle [0, 1] et à valeurs dans le même intervalle. L'exercice s'inscrit dans le cadre de l'analyse réelle et de la théorie de la continuité.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "point fixe",
+    "existence de racine"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "analyse du signe aux bornes de l'intervalle",
+    "application du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonction continue",
+    "intervalle compact",
+    "fonction auxiliaire"
+  ],
+  "content_hash": "b4150be572ea6e778b408ce04f87b820ba697a5ce22a9c780a7947068a3c7f24",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:49:11.490Z"
+}

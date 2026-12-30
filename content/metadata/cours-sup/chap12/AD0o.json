@@ -1,0 +1,25 @@
+{
+  "uuid": "AD0o",
+  "source_path": "cours-sup/chap12/AD0o.tex",
+  "summary": "Calcul de la dérivée n-ième de la fonction polynomiale $x^n(1-x)^n$ et détermination de la somme des carrés des coefficients binomiaux par identification du coefficient dominant. L'exercice s'inscrit dans le cadre de l'analyse des fonctions réelles et des calculs de dérivabilité.",
+  "concepts": [
+    "formule de Leibniz",
+    "dérivée n-ième",
+    "coefficient binomial",
+    "polynôme",
+    "coefficient dominant"
+  ],
+  "methods": [
+    "application de la formule de Leibniz",
+    "calcul de dérivées successives de monômes",
+    "identification de coefficients"
+  ],
+  "objects": [
+    "fonction polynomiale",
+    "somme de coefficients binomiaux",
+    "dérivée d'ordre supérieur"
+  ],
+  "content_hash": "bd8f247b5b18f43978d3194ca3606c1e459e8e540c43ecbc9766a3c312d6197f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:15:59.994Z"
+}

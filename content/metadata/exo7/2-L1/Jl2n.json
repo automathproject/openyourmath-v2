@@ -1,24 +1,24 @@
 {
   "uuid": "Jl2n",
   "source_path": "exo7/2-L1/Jl2n.tex",
-  "summary": "L'exercice demande de comparer quatre assertions concernant une fonction bornée sur un intervalle [a, b] : l'existence d'une primitive, l'intégrabilité, la continuité et la dérivabilité.",
+  "summary": "L'exercice demande de comparer et d'établir les implications entre quatre propriétés d'une fonction bornée sur un segment : l'existence d'une primitive, l'intégrabilité, la continuité et la dérivabilité.",
   "concepts": [
-    "fonction bornée",
-    "primitive d'une fonction",
-    "intégrabilité",
+    "primitive",
+    "intégrabilité au sens de Riemann",
     "continuité",
     "dérivabilité",
-    "théorèmes de passage à la limite sous le signe intégral"
+    "théorème de Darboux",
+    "fonction en escalier"
   ],
   "methods": [
-    "analyse des implications logiques",
-    "comparaison des propriétés des fonctions"
+    "raisonnement par contre-exemple",
+    "étude d'implications logiques"
   ],
   "objects": [
     "fonction bornée",
-    "intervalle [a, b]"
+    "segment"
   ],
-  "content_hash": "437aa343f16ed0e5a31d4a7fcce1c6f441699a56bbfc0bbc5e4b363ff08525da",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-11-08T17:02:45.418Z"
+  "content_hash": "5bc80130c7cfb35c5e8e517d0926d808904c6c7d6557392beee5b0e29ae7c95e",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:37:21.638Z"
 }

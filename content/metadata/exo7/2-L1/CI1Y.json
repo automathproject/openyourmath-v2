@@ -1,27 +1,28 @@
 {
   "uuid": "CI1Y",
   "source_path": "exo7/2-L1/CI1Y.tex",
-  "summary": "L'exercice demande de montrer une équivalence asymptotique pour une intégrale impliquant une fonction continue et une puissance de x, puis d'en déduire la limite d'une intégrale exponentielle. Le contexte est purement analytique.",
+  "summary": "L'exercice demande d'établir un équivalent pour l'intégrale d'un produit entre une puissance de x et une fonction continue sur [0,1]. Ce résultat est ensuite appliqué pour calculer la limite d'une intégrale impliquant une exponentielle et un binôme puissance n.",
   "concepts": [
-    "intégrale impropre",
-    "équivalence asymptotique",
+    "équivalent",
     "limite de suite",
-    "fonction continue",
-    "changement de variable"
+    "continuité",
+    "intégration",
+    "convergence"
   ],
   "methods": [
     "changement de variable",
-    "approximation asymptotique",
-    "passage à la limite"
+    "majoration",
+    "décomposition de l'intégrale",
+    "étude de fonction"
   ],
   "objects": [
-    "intégrale dépendant d'un paramètre",
-    "fonction exponentielle",
+    "intégrale définie",
+    "fonction continue",
     "suite numérique"
   ],
-  "content_hash": "5309d0ecbab71a8ca8e6c79c5494cff46a3c96948155a9744ccfbb3fd553d4fb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:32:06.494Z",
+  "content_hash": "3e50054ff648b5ef03165e7312b4f4c67bd2ff24d960c0016a563cd13f6674c4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:33:35.259Z",
   "previous_content_hash": "a7bf7e3323d7d3d7247c34ca0418d67852889bc90f3e848f926dda3e1a0eb741",
   "revalidated_at": "2026-09-01T13:56:28.500Z"
 }

@@ -1,27 +1,26 @@
 {
   "uuid": "lbNh",
   "source_path": "exo7/2-L1/lbNh.tex",
-  "summary": "L'exercice demande de prouver l'existence d'un réel a > 0 tel que la fonction f(x) soit majorée par 1/2 pour tout x dont la valeur absolue dépasse a. Il faut ensuite montrer que f est bornée et admet un maximum.",
+  "summary": "L'exercice demande de démontrer qu'une fonction continue positive, tendant vers zéro à l'infini, est bornée et atteint un maximum global. Il s'agit d'appliquer les propriétés topologiques de la continuité sur un compact et la définition des limites à l'infini pour localiser ce maximum.",
   "concepts": [
-    "limite d'une fonction",
-    "bornitude",
-    "maximum d'une fonction",
     "continuité",
-    "théorème des valeurs intermédiaires",
-    "théorème de la limite infinie"
+    "limite à l'infini",
+    "théorème des valeurs extrêmes",
+    "bornitude",
+    "maximum global",
+    "compacité"
   ],
   "methods": [
-    "raisonnement par l'absurde",
     "utilisation de la définition de la limite",
-    "application du théorème des bornes atteintes"
+    "restriction à un intervalle compact",
+    "comparaison de valeurs sur des domaines disjoints"
   ],
   "objects": [
-    "fonction réelle",
-    "valeur absolue",
-    "majoration",
+    "fonction réelle continue",
+    "intervalle compact",
     "maximum"
   ],
-  "content_hash": "7b93550dc46879df7000a7cea2ab8d07d55d789e228d605949cdececd8ea434c",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:47:24.732Z"
+  "content_hash": "116f3119c91579746456273c1291461ab6b61c95cdb4caa0b739469d037ab204",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:46:30.764Z"
 }

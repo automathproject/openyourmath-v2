@@ -1,0 +1,28 @@
+{
+  "uuid": "jj3b",
+  "source_path": "cours-sup/chap11/jj3b.tex",
+  "summary": "Calcul de limites de fonctions réelles en divers points (zéro, infini, -1) impliquant des formes indéterminées ou des discontinuités. Les expressions incluent des racines carrées, la partie entière, la valeur absolue et l'arc tangente.",
+  "concepts": [
+    "limite de fonction",
+    "limite à gauche et à droite",
+    "théorème des gendarmes",
+    "partie entière",
+    "valeur absolue",
+    "forme indéterminée"
+  ],
+  "methods": [
+    "rationalisation",
+    "encadrement",
+    "factorisation",
+    "analyse par intervalles"
+  ],
+  "objects": [
+    "fonction racine carrée",
+    "fonction partie entière",
+    "fonction valeur absolue",
+    "fonction arc tangente"
+  ],
+  "content_hash": "1a65ba12f267143c164ac19afcd6acc2c29bb5a9fd4e3063e97cc9153a205a60",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:44:37.312Z"
+}

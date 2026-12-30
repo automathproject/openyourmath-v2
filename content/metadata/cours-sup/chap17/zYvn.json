@@ -1,0 +1,25 @@
+{
+  "uuid": "zYvn",
+  "source_path": "cours-sup/chap17/zYvn.tex",
+  "summary": "L'exercice demande de démontrer que la fonction définie par une intégrale dépendant de ses deux bornes est de classe C¹ sur le plan réel. Il s'agit ensuite de calculer ses dérivées partielles premières en utilisant la continuité de la fonction intégrande.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "dérivées partielles",
+    "classe C¹",
+    "primitive",
+    "continuité"
+  ],
+  "methods": [
+    "recherche d'une primitive",
+    "différenciation sous l'intégrale",
+    "calcul de dérivées partielles"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "intégrale définie",
+    "fonction continue"
+  ],
+  "content_hash": "9716032b88b0726156e1e81dd7888b804de5240adf3c6c52c5f3b2ca07766a8c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:18:26.642Z"
+}

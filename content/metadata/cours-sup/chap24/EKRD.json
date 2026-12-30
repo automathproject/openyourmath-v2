@@ -1,0 +1,28 @@
+{
+  "uuid": "EKRD",
+  "source_path": "cours-sup/chap24/EKRD.tex",
+  "summary": "Démontrer que deux sous-espaces vectoriels de même dimension dans un espace vectoriel de dimension finie admettent un supplémentaire commun. L'exercice guide la construction de ce supplémentaire via l'étude des intersections et des sommes directes.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "somme directe",
+    "supplémentaire",
+    "dimension d'un espace vectoriel",
+    "base d'un sous-espace",
+    "liberté d'une famille de vecteurs"
+  ],
+  "methods": [
+    "construction d'un supplémentaire",
+    "calcul de dimension par formule de Grassmann",
+    "démonstration de la directitude d'une somme",
+    "construction explicite d'une base"
+  ],
+  "objects": [
+    "sous-espaces vectoriels",
+    "intersection de sous-espaces",
+    "famille de vecteurs",
+    "base"
+  ],
+  "content_hash": "b176476fa01984a2703128e7af29dc3eb388debe9149e77083ff2781e42b779a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:50:17.277Z"
+}

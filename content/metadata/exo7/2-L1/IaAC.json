@@ -1,27 +1,30 @@
 {
   "uuid": "IaAC",
   "source_path": "exo7/2-L1/IaAC.tex",
-  "summary": "Résolution d'un système d'équations non linéaires impliquant les fonctions hyperboliques cosinus hyperbolique et sinus hyperbolique.",
+  "summary": "Résolution d'un système d'équations non linéaires impliquant les fonctions hyperboliques cosinus et sinus. L'exercice demande de déterminer les valeurs réelles de deux inconnues satisfaisant simultanément deux relations additives de ces fonctions.",
   "concepts": [
     "fonctions hyperboliques",
     "système d'équations non linéaires",
-    "résolution de systèmes",
-    "fonctions circulaires inverses",
-    "fonctions hyperboliques inverses"
+    "exponentielle",
+    "logarithme népérien",
+    "équation polynomiale du second degré",
+    "théorème des valeurs intermédiaires"
   ],
   "methods": [
-    "substitution",
-    "résolution par combinaison linéaire",
-    "utilisation de propriétés des fonctions hyperboliques"
+    "addition et soustraction des équations",
+    "changement de variable",
+    "résolution d'une équation quadratique",
+    "analyse de l'existence et de l'unicité de la solution"
   ],
   "objects": [
-    "fonction cosinus hyperbolique",
-    "fonction sinus hyperbolique",
-    "système d'équations"
+    "système d'équations",
+    "fonctions hyperboliques",
+    "polynôme du second degré",
+    "intervalle ouvert"
   ],
-  "content_hash": "b7686bf1823f7e5612bb1a894cec643f844f0df8a9daec74d0a0cfadff2bfbc1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:58:03.445Z",
+  "content_hash": "5065c29d24441d061e51129f012d7f906f71cc9808f62038974534dc72f83335",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:23:10.917Z",
   "previous_content_hash": "c60b9edfd5fd574f615128ef3838a75c4be3af229896de7a31dde6b345ea35d6",
   "revalidated_at": "2026-09-01T13:56:28.975Z"
 }

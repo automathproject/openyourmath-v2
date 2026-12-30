@@ -1,0 +1,25 @@
+{
+  "uuid": "i0U2",
+  "source_path": "cours-sup/chap11/i0U2.tex",
+  "summary": "Démontrer que le produit de deux fonctions lipschitziennes définies sur un segment est lui-même lipschitzien. L'exercice s'appuie sur la bornitude des fonctions continues sur un compact pour établir une constante de Lipschitz pour le produit.",
+  "concepts": [
+    "fonction lipschitzienne",
+    "continuité sur un segment",
+    "bornitude sur un compact",
+    "inégalité triangulaire",
+    "supremum"
+  ],
+  "methods": [
+    "estimation par bornes supérieures",
+    "décomposition algébrique de la différence",
+    "application de l'inégalité triangulaire"
+  ],
+  "objects": [
+    "produit de fonctions",
+    "constante de Lipschitz",
+    "fonction réelle d'une variable"
+  ],
+  "content_hash": "1b822db9b31b3b51dfdd8f328fe959d428c3e9d0eafa747d0606320fd37c291e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:43:16.026Z"
+}

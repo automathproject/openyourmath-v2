@@ -1,0 +1,26 @@
+{
+  "uuid": "6dlF",
+  "source_path": "cours-sup/chap08/6dlF.tex",
+  "summary": "Démontrer que, pour un ensemble fini de cardinal n, le nombre de sous-ensembles de cardinal pair est égal au nombre de sous-ensembles de cardinal impair. L'exercice s'inscrit dans le cadre du dénombrement et de la théorie des ensembles.",
+  "concepts": [
+    "dénombrement",
+    "formule du binôme",
+    "involution",
+    "bijection",
+    "cardinal d'un ensemble",
+    "ensemble des parties"
+  ],
+  "methods": [
+    "développement du binôme",
+    "construction d'une involution",
+    "argument combinatoire par bijection"
+  ],
+  "objects": [
+    "ensemble fini",
+    "ensemble des parties",
+    "application involutive"
+  ],
+  "content_hash": "5063f75a426cb8ff84126689d72e62dbe29cb8261ace1256ea4f3666ffba6e97",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:04:45.346Z"
+}

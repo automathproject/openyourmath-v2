@@ -1,24 +1,26 @@
 {
   "uuid": "pdmx",
   "source_path": "exo7/2-L1/pdmx.tex",
-  "summary": "Construire une fonction continue majorant une fonction croissante donnée, définies sur les réels positifs.",
+  "summary": "Construire une fonction continue majorante d'une fonction croissante définie sur les réels positifs. L'exercice demande de définir explicitement une fonction qui domine la fonction initiale tout en satisfaisant la condition de continuité sur tout le domaine.",
   "concepts": [
-    "continuité",
-    "fonction croissante",
-    "majoration de fonction",
-    "fonction définie sur ℝ⁺"
+    "continuité des fonctions",
+    "monotonie",
+    "majoration de fonctions",
+    "fonction affine par morceaux"
   ],
   "methods": [
-    "construction explicite de fonction",
-    "utilisation de la croissance"
+    "interpolation linéaire",
+    "construction par morceaux",
+    "vérification de la continuité aux points de raccordement"
   ],
   "objects": [
+    "fonction réelle d'une variable",
     "fonction croissante",
     "fonction continue"
   ],
-  "content_hash": "1cb983250955631a786465a5c616c3eb3640c56b58b8c22c18c0343fca4cf17f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:25:10.117Z",
+  "content_hash": "21a7d19ddc59f5445405e186be29dc163b56f8cc10ebea6dd1fd1ee33aff7e0a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:49:47.469Z",
   "previous_content_hash": "66796f8f7e1c770c1c7651db8518bbb5635cc424cacf9a8564d83f2b9a8b13b2",
   "revalidated_at": "2026-09-01T13:56:32.310Z"
 }

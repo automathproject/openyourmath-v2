@@ -1,0 +1,28 @@
+{
+  "uuid": "2dYL",
+  "source_path": "cours-sup/chap05/2dYL.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients variables, identifiée comme une équation d'Euler, sur l'intervalle des réels strictement positifs. L'exercice impose l'utilisation d'un changement de variable logarithmique pour transformer le problème en une équation à coefficients constants.",
+  "concepts": [
+    "équation d'Euler",
+    "équation différentielle linéaire du second ordre",
+    "changement de variable",
+    "solution générale",
+    "solution particulière",
+    "équation caractéristique"
+  ],
+  "methods": [
+    "changement de variable logarithmique",
+    "résolution d'équation différentielle à coefficients constants",
+    "détermination de la solution particulière par ansatz",
+    "vérification de la solution"
+  ],
+  "objects": [
+    "équation différentielle du second ordre",
+    "fonction de deux variables",
+    "polynôme caractéristique",
+    "solution générale"
+  ],
+  "content_hash": "c81db9fd845466b2b396778e00f6c010ac56f81361bdc8d04180633aff09a01b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:27:39.611Z"
+}

@@ -1,27 +1,28 @@
 {
   "uuid": "VKok",
   "source_path": "exo7/2-L1/VKok.tex",
-  "summary": "L'exercice demande si une bijection continue existe entre l'intervalle [0,1[ et l'ensemble des réels ℝ.",
+  "summary": "L'exercice demande de déterminer l'existence d'une bijection continue entre l'intervalle semi-ouvert [0,1[ et l'ensemble des nombres réels. Il s'agit d'une question de théorie sur les propriétés topologiques et analytiques des fonctions définies sur des intervalles.",
   "concepts": [
     "continuité",
     "bijection",
-    "fonction continue",
-    "topologie des espaces métriques",
-    "théorème de Baire",
-    "propriétés des intervalles"
+    "monotonie stricte",
+    "injectivité",
+    "surjectivité",
+    "propriété de l'image d'un intervalle"
   ],
   "methods": [
-    "analyse des propriétés topologiques",
-    "raisonnement par l'absurde"
+    "raisonnement par l'absurde",
+    "analyse de la monotonie",
+    "étude des bornes de l'image"
   ],
   "objects": [
-    "fonction continue",
-    "intervalle [0,1[",
-    "ensemble des réels ℝ"
+    "fonction réelle d'une variable",
+    "intervalle semi-ouvert",
+    "ensemble des nombres réels"
   ],
-  "content_hash": "dec83d8dbdd5d79a2d84e232e1b98722ead9f219f2f775acb74ad3fa5e6c847c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:18:58.906Z",
+  "content_hash": "b8d0fa2e3b1b01ee2a51673e45e27960a02de55e2295b40a47bba6d8a9adb1ac",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:35:14.780Z",
   "previous_content_hash": "4cccd12f4ff8c4ef9d82254288f191ce10fdb714fb6686c3d7c7ff30a92f06e7",
   "revalidated_at": "2026-09-01T13:56:29.993Z"
 }

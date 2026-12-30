@@ -1,28 +1,29 @@
 {
   "uuid": "Eh26",
   "source_path": "exo7/2-L1/Eh26.tex",
-  "summary": "L'exercice demande de démontrer qu'une fonction localement croissante sur ℝ est globalement croissante. On étudie les ensembles E et F définis par les intervalles où la fonction est croissante.",
+  "summary": "Démontrer qu'une fonction réelle localement croissante est nécessairement croissante sur tout son domaine. L'exercice propose une approche par l'étude de l'ensemble des points où la fonction est croissante sur un intervalle, en utilisant la propriété de la borne supérieure.",
   "concepts": [
-    "continuité",
-    "fonction croissante",
-    "fonction localement croissante",
-    "ensemble de définition",
-    "propriété globale",
-    "propriété locale"
+    "monotonie d'une fonction",
+    "propriété de la borne supérieure",
+    "croissance locale",
+    "croissance globale",
+    "ensemble des majorants"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "analyse des ensembles",
-    "étude des intervalles"
+    "preuve par l'absurde",
+    "argument de borne supérieure",
+    "étude d'un ensemble de définition",
+    "concaténation de propriétés de monotonie"
   ],
   "objects": [
     "fonction réelle",
-    "ensemble E",
-    "ensemble F"
+    "intervalle ouvert",
+    "ensemble de réels",
+    "borne supérieure"
   ],
-  "content_hash": "990ab4cc3059e00014ebcb9ae3d08cea4c0e31e6995fddcdb3ab03442b3afdb4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:15:23.370Z",
+  "content_hash": "a3560e2de70a3030d93c790a0f30de836372389fda2a7200da046baaef97a09f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:09:59.101Z",
   "previous_content_hash": "11efefb91ecb960728d617d8a6b1d65b7ade81163683f2bd5b6bd72df3745686",
   "revalidated_at": "2026-09-01T13:56:28.687Z"
 }

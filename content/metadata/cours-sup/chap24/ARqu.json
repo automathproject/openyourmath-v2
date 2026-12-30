@@ -1,0 +1,25 @@
+{
+  "uuid": "ARqu",
+  "source_path": "cours-sup/chap24/ARqu.tex",
+  "summary": "Déterminer si des familles de vecteurs données dans des espaces vectoriels de dimensions 2, 3 et 4 sont libres ou liées. L'exercice implique d'analyser la dépendance linéaire entre les vecteurs en utilisant les propriétés de la dimension de l'espace et la colinéarité.",
+  "concepts": [
+    "famille libre",
+    "famille liée",
+    "colinéarité",
+    "dimension d'un espace vectoriel",
+    "base d'un espace vectoriel"
+  ],
+  "methods": [
+    "vérification de la colinéarité",
+    "argument par la dimension de l'espace",
+    "analyse de la dépendance linéaire"
+  ],
+  "objects": [
+    "vecteurs de R^2",
+    "vecteurs de R^3",
+    "vecteurs de R^4"
+  ],
+  "content_hash": "667b63cb01c474867ce3365631604c44ab8b4daf6383f6cc57050a1876117be7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:48:44.203Z"
+}

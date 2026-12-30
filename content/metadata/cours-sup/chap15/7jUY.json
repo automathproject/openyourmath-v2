@@ -1,0 +1,28 @@
+{
+  "uuid": "7jUY",
+  "source_path": "cours-sup/chap15/7jUY.tex",
+  "summary": "Déterminer la développée d'une ellipse donnée par son équation cartésienne. L'exercice consiste à identifier la courbe des centres de courbure et à la relier à l'astroïde via une transformation géométrique.",
+  "concepts": [
+    "développée",
+    "centre de courbure",
+    "courbes planes",
+    "paramétrisation",
+    "affinité orthogonale",
+    "astroïde"
+  ],
+  "methods": [
+    "paramétrisation trigonométrique",
+    "calcul du centre de courbure",
+    "dérivation de l'angle tangent",
+    "identification par transformation affine"
+  ],
+  "objects": [
+    "ellipse",
+    "astroïde",
+    "vecteur tangent",
+    "centre de courbure"
+  ],
+  "content_hash": "050b0a7867960f4b0f9121f62b942c78990b9b1b4b8b351b56ad83af7081bc2f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:56:44.425Z"
+}

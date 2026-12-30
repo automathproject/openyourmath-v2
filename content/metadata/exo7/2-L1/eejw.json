@@ -1,25 +1,27 @@
 {
   "uuid": "eejw",
   "source_path": "exo7/2-L1/eejw.tex",
-  "summary": "L'exercice demande de déterminer la limite en l'infini de l'expression x moins le logarithme de la fonction hyperbolique cosinus de x.",
+  "summary": "Calcul de la limite d'une expression indéterminée de type infini moins infini impliquant la fonction logarithme et la fonction cosinus hyperbolique. L'exercice se situe dans le cadre de l'analyse des fonctions hyperboliques et de leurs propriétés asymptotiques.",
   "concepts": [
-    "fonction hyperbolique",
-    "limite infinie",
-    "fonction logarithme",
-    "croissance comparée"
+    "fonctions hyperboliques",
+    "limite en l'infini",
+    "forme indéterminée",
+    "équivalent asymptotique",
+    "propriété logarithmique"
   ],
   "methods": [
-    "comparaison de croissance",
-    "développement asymptotique"
+    "développement asymptotique",
+    "factorisation pour extraire le terme dominant",
+    "linéarité du logarithme"
   ],
   "objects": [
-    "fonction hyperbolique cosinus",
-    "fonction logarithme",
-    "limite infinie"
+    "cosinus hyperbolique",
+    "logarithme népérien",
+    "expression indéterminée"
   ],
-  "content_hash": "c3278a39ea8c367ea8c0c4b7243a88d4cd4e688138ba977c499d89573833b33b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:04:16.556Z",
+  "content_hash": "69624049fe327facb93864fa3633e8c1e6f14d4a155756411339768a6ad75081",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:28:24.081Z",
   "previous_content_hash": "67c20714ecf3459eed938a014317ca5ad5e4e2ab9d03780b698970bb8e4305c7",
   "revalidated_at": "2026-09-01T13:56:30.900Z"
 }

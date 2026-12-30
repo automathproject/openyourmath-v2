@@ -1,24 +1,26 @@
 {
   "uuid": "56TE",
   "source_path": "exo7/2-L1/56TE.tex",
-  "summary": "On considère une fonction uniformément continue sur ℝ⁺ dont la suite (f(xn)) converge vers 0 pour tout x ≥ 0. On demande de montrer que la limite de f(x) en +∞ est 0.",
+  "summary": "L'exercice demande de démontrer que si une fonction uniformément continue sur $\\mathbb{R}^{+}$ possède la propriété que pour tout $x \\geq 0$, la suite $(f(xn))_{n \\in \\mathbb{N}}$ converge vers 0, alors la fonction elle-même tend vers 0 à l'infini.",
   "concepts": [
     "continuité uniforme",
     "limite de fonction",
-    "suite numérique",
-    "convergence"
+    "convergence de suite",
+    "partie entière"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité uniforme"
+    "définition en epsilon-delta",
+    "majoration",
+    "utilisation de la partie entière"
   ],
   "objects": [
     "fonction réelle",
-    "suite (f(xn))"
+    "suite numérique",
+    "intervalle semi-borné"
   ],
-  "content_hash": "0e7a6db9792a7adf2e706d6a59e6aeca7c15e2c9e05cfc0867e46c254cba2d2e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:13:54.778Z",
+  "content_hash": "ebe62d07d6aa4a37d22a3b637c48ca9a216b503edb96e8e747dd1e9e41eac1ba",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:53:42.904Z",
   "previous_content_hash": "73baa043f05b2bb6be6352f3a65dec0092e76cab6fa43c74a57a57b474319695",
   "revalidated_at": "2026-09-01T13:56:28.055Z"
 }

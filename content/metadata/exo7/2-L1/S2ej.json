@@ -1,24 +1,26 @@
 {
   "uuid": "S2ej",
   "source_path": "exo7/2-L1/S2ej.tex",
-  "summary": "L'exercice demande de prouver la convergence vers 0 d'une fonction f(x) en +∞ sous deux hypothèses différentes sur sa dérivée.",
+  "summary": "L'exercice demande de démontrer que si une fonction positive de classe $\\mathcal{C}^1$ est intégrable sur $\\mathbb{R}^+$ et possède une dérivée bornée supérieurement, alors elle tend vers 0 en $+\\infty$. Une seconde question examine la validité de ce résultat lorsque la borne supérieure de la dérivée est remplacée par une fonction intégrable.",
   "concepts": [
     "intégrale impropre",
-    "convergence de fonctions",
-    "dérivée bornée",
     "intégrabilité",
-    "limite de fonctions"
+    "limite à l'infini",
+    "théorème fondamental de l'analyse",
+    "continuité"
   ],
   "methods": [
-    "étude de la dérivée",
-    "comparaison d'intégrales",
-    "majoration"
+    "raisonnement par l'absurde",
+    "majoration",
+    "minoration",
+    "intégration"
   ],
   "objects": [
-    "fonction dérivable",
-    "fonction intégrable"
+    "fonction de classe C1",
+    "fonction intégrable",
+    "dérivée"
   ],
-  "content_hash": "e4af536fe5fed77d9d6b009737c27170f1dd4ef83cc299f1697d9ec171788f25",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:33:01.855Z"
+  "content_hash": "d418f78e99e5724a4f637e90e12bd20fd501124da6c7b1dbd031a4e0fbe62633",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:05.093Z"
 }

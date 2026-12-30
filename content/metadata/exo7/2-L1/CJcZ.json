@@ -1,24 +1,29 @@
 {
   "uuid": "CJcZ",
   "source_path": "exo7/2-L1/CJcZ.tex",
-  "summary": "Calculer la somme des fonctions hyperboliques cosinus et sinus hyperbolique pour une suite arithmétique de paramètres réels.",
+  "summary": "Calcul de la somme d'une suite de termes définis par des fonctions hyperboliques cosinus et sinus dont les arguments forment une progression arithmétique. L'exercice demande d'obtenir des formules fermées pour ces sommes en fonction du nombre de termes et des paramètres de la progression.",
   "concepts": [
-    "fonction hyperbolique cosinus",
-    "fonction hyperbolique sinus",
-    "somme de termes d'une suite arithmétique",
-    "fonctions hyperboliques inverses"
+    "fonctions hyperboliques",
+    "somme géométrique",
+    "formules d'Euler",
+    "progression arithmétique",
+    "propriétés algébriques des fonctions hyperboliques"
   ],
   "methods": [
-    "somme de termes d'une suite arithmétique",
-    "utilisation des propriétés des fonctions hyperboliques"
+    "expression des fonctions hyperboliques par les exponentielles",
+    "calcul de somme géométrique",
+    "demi-somme et demi-différence",
+    "factorisation par le terme central"
   ],
   "objects": [
-    "somme de fonctions hyperboliques",
+    "somme finie",
+    "fonction cosinus hyperbolique",
+    "fonction sinus hyperbolique",
     "suite arithmétique"
   ],
-  "content_hash": "5a64f50f38337fc7560ce303f76e267271b112fceb970d7e65f86a68dc330099",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:56:05.111Z",
+  "content_hash": "d832646d144ce7c4393b703fe8495617f6e99cd8c054361319eaba472935e347",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:20:48.888Z",
   "previous_content_hash": "cf45973148e28e58d386c5ebe9761a609d441eb4487c8f76384d8a5fe04fb10f",
   "revalidated_at": "2026-09-01T13:56:28.501Z"
 }

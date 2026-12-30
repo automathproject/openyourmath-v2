@@ -1,25 +1,28 @@
 {
   "uuid": "gupO",
   "source_path": "exo7/2-L1/gupO.tex",
-  "summary": "Trouver une fonction non constante vérifiant f(x) = f(x²) pour tout x réel, puis démontrer que si cette fonction est continue en 0 et 1, elle doit être constante.",
+  "summary": "L'exercice demande de construire un contre-exemple non constant à une équation fonctionnelle spécifique, puis de démontrer que l'ajout d'hypothèses de continuité en deux points force la fonction à être constante. Le contexte est l'étude des propriétés de régularité des fonctions réelles.",
   "concepts": [
+    "équation fonctionnelle",
     "continuité",
-    "fonction réelle",
-    "fonction constante",
-    "fonction non constante",
-    "propriété fonctionnelle"
+    "constance d'une fonction",
+    "limite d'une suite",
+    "convergence"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation des hypothèses de continuité"
+    "construction d'un contre-exemple",
+    "itération de la relation fonctionnelle",
+    "argument par convergence de suites",
+    "récurrence"
   ],
   "objects": [
-    "fonction définie sur ℝ",
-    "fonction continue en 0 et 1"
+    "fonction réelle",
+    "suite géométrique",
+    "point fixe"
   ],
-  "content_hash": "f623346b2353e99e0eb4f049ede5a43a194c44ac4532fc4154d8187eb0dfe413",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:22:47.990Z",
+  "content_hash": "51d8fe904eb44a7967b8c04b798c3c38dff764e31048088747807ed632d446d8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:38:51.642Z",
   "previous_content_hash": "e71a4c4ba064f2011b561ca91af0dff2d1ed2ad23e4329b9d6975d749f61c979",
   "revalidated_at": "2026-09-01T13:56:31.236Z"
 }

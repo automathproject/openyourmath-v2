@@ -1,0 +1,27 @@
+{
+  "uuid": "iMDc",
+  "source_path": "cours-sup/chap05/iMDc.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients variables sur l'intervalle ]-1,1[. L'exercice demande d'appliquer un changement de variable trigonométrique pour transformer l'équation en une équation différentielle à coefficients constants et d'en déduire la solution générale.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "changement de variable",
+    "dérivation de fonctions composées",
+    "équation différentielle à coefficients constants",
+    "solution générale"
+  ],
+  "methods": [
+    "substitution trigonométrique",
+    "calcul de dérivées successives par la règle de la chaîne",
+    "identification de l'équation différentielle harmonique",
+    "vérification de la solution"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction de deux variables",
+    "intervalle ouvert",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "c4c28da03856c33a7d2a1b9808afe7586fb77ac4c3d066e128739f26ea5be650",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:35:06.026Z"
+}

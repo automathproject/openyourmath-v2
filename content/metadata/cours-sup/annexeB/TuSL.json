@@ -1,0 +1,25 @@
+{
+  "uuid": "TuSL",
+  "source_path": "cours-sup/annexeB/TuSL.tex",
+  "summary": "Calculer la valeur du déterminant d'une matrice carrée d'ordre 4 à coefficients entiers. L'exercice met en œuvre la méthode du pivot de Gauss pour simplifier la structure de la matrice avant de réduire le calcul à un déterminant d'ordre inférieur.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "opérations élémentaires sur les lignes",
+    "opérations élémentaires sur les colonnes",
+    "pivot de Gauss"
+  ],
+  "methods": [
+    "élimination de Gauss",
+    "développement par une ligne ou une colonne",
+    "choix de pivots pour éviter les fractions"
+  ],
+  "objects": [
+    "matrice carrée 4x4",
+    "matrice carrée 3x3",
+    "matrice carrée 2x2"
+  ],
+  "content_hash": "fdf8b0ce6b04ef0d6e468f769e89cb710efbb154e9c2395e902bacf3932be9ac",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:54:52.887Z"
+}

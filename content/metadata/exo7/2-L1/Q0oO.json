@@ -1,26 +1,26 @@
 {
   "uuid": "Q0oO",
   "source_path": "exo7/2-L1/Q0oO.tex",
-  "summary": "Soit une fonction f de classe C² sur [a,b] avec f(a)=f(b)=0. Montrer qu'il existe un point d dans ]a,b[ tel que f(c) s'exprime en fonction de f''(d).",
+  "summary": "Démontrer une formule d'erreur pour l'interpolation linéaire d'une fonction de classe C² sur un intervalle fermé, reliant la valeur de la fonction en un point intérieur à sa dérivée seconde en un point intermédiaire. L'exercice demande d'établir cette relation en deux étapes : d'abord dans le cas où la fonction s'annule aux bornes, puis dans le cas général via la soustraction de la fonction affine interpolante.",
   "concepts": [
-    "fonction de classe C²",
     "théorème de Rolle",
-    "théorème des accroissements finis",
-    "dérivée seconde",
-    "fonction auxiliaire"
+    "dérivabilité",
+    "interpolation linéaire",
+    "formule des accroissements finis",
+    "fonction de classe C²"
   ],
   "methods": [
-    "construction de fonction auxiliaire",
-    "application du théorème de Rolle",
-    "utilisation de la dérivée seconde"
+    "construction d'une fonction auxiliaire",
+    "application itérée du théorème de Rolle",
+    "réduction au cas particulier par soustraction d'une fonction affine"
   ],
   "objects": [
-    "fonction f",
-    "point c",
-    "point d",
-    "fonction g"
+    "fonction réelle de deux variables",
+    "intervalle fermé",
+    "fonction affine",
+    "dérivée seconde"
   ],
-  "content_hash": "a7bcf833f8148c3e6c3e243d169d50d53381b835590eaca35497847a973f2a46",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:08:22.459Z"
+  "content_hash": "03eff5fa448443b9ed762593e1962a9935c34b1dc3561070001ce469c82edf34",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:26:30.001Z"
 }

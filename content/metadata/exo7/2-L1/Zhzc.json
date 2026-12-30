@@ -1,26 +1,27 @@
 {
   "uuid": "Zhzc",
   "source_path": "exo7/2-L1/Zhzc.tex",
-  "summary": "On considère une fonction continue non identiquement nulle sur un intervalle [a,b] dont les intégrales des produits avec les monômes t^k (pour k de 0 à n-1) s'annulent. On demande de prouver par récurrence que cette fonction change au moins n fois de signe sur l'intervalle ouvert.]a,b[.",
+  "summary": "L'exercice demande de démontrer que si une fonction continue $f$ est orthogonale aux polynômes de degré inférieur à $n$ sur un intervalle $[a,b]$, alors elle change au moins $n$ fois de signe sur cet intervalle.",
   "concepts": [
-    "intégrale",
-    "fonction continue",
+    "continuité",
+    "linéarité de l'intégrale",
+    "polynôme",
     "changement de signe",
-    "récurrence",
     "raisonnement par l'absurde"
   ],
   "methods": [
     "récurrence",
-    "raisonnement par l'absurde"
+    "construction d'un polynôme",
+    "intégration d'une fonction de signe constant"
   ],
   "objects": [
     "fonction continue",
-    "intégrale",
-    "monômes"
+    "intégrale définie",
+    "polynôme de degré n"
   ],
-  "content_hash": "37bf29cf1ead1e93ae6f047ba41db7cc05fb1b84eaba52a5ea6181d3ff0873e0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:41:56.071Z",
+  "content_hash": "d0eaff1dbd4a93cf19e4dcea6f75e0f6a11ae3b45ce8a5699ba292cf7ce151e1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:42:19.033Z",
   "previous_content_hash": "2fb3cdbdf18f16a23a783467493e7eafa373af634114fe4ebe4cf4ddb8ec64e7",
   "revalidated_at": "2026-09-01T13:56:30.377Z"
 }

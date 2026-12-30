@@ -1,0 +1,24 @@
+{
+  "uuid": "8efp",
+  "source_path": "cours-sup/chap24/8efp.tex",
+  "summary": "L'exercice demande de déterminer un sous-espace vectoriel supplémentaire d'un plan donné dans l'espace vectoriel R^3. Il s'agit de trouver un vecteur qui, ajouté à la base du plan, forme une base de l'espace total.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "base d'un espace vectoriel",
+    "indépendance linéaire",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "construction d'une base par ajout de vecteurs",
+    "vérification de l'indépendance linéaire"
+  ],
+  "objects": [
+    "plan vectoriel",
+    "vecteur",
+    "espace vectoriel R^3"
+  ],
+  "content_hash": "e0836f5f16a06aceb40dc331a2a3570ed17a4483a86bb37aef70e347f3e607a0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:48:04.922Z"
+}

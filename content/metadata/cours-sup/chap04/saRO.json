@@ -1,0 +1,29 @@
+{
+  "uuid": "saRO",
+  "source_path": "cours-sup/chap04/saRO.tex",
+  "summary": "Démontrer l'identité trigonométrique reliant l'arctangente du sinus hyperbolique à l'arccosinus de l'inverse du cosinus hyperbolique pour tout réel positif. L'exercice demande de prouver cette égalité par deux méthodes distinctes : l'analyse (étude de la dérivée) et la géométrie trigonométrique.",
+  "concepts": [
+    "fonctions hyperboliques",
+    "fonctions circulaires inverses",
+    "dérivabilité",
+    "théorème des accroissements finis",
+    "identité trigonométrique",
+    "monotonie"
+  ],
+  "methods": [
+    "étude de la dérivée d'une fonction",
+    "simplification d'expressions hyperboliques",
+    "substitution trigonométrique",
+    "utilisation des relations fondamentales entre fonctions hyperboliques et circulaires"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "sinus hyperbolique",
+    "cosinus hyperbolique",
+    "arctangente",
+    "arccosinus"
+  ],
+  "content_hash": "6e927ab2f835bc3ce6d5d1d4eb59deb91b4f5c61f8f2dd4e61add197a56e571b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:31:15.017Z"
+}

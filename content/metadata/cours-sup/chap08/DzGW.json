@@ -1,0 +1,28 @@
+{
+  "uuid": "DzGW",
+  "source_path": "cours-sup/chap08/DzGW.tex",
+  "summary": "Démontrer une inégalité entre coefficients binomiaux reliant le nombre de combinaisons de taille j+k à un produit de combinaisons de tailles j et k. L'exercice exige de fournir deux preuves distinctes : une première par manipulation algébrique des factorielles et une seconde par construction d'une application injective entre ensembles de parties.",
+  "concepts": [
+    "coefficient binomial",
+    "dénombrement",
+    "injection",
+    "bijection",
+    "factorielle",
+    "ensemble des parties"
+  ],
+  "methods": [
+    "développement factoriel",
+    "comparaison de factorielles",
+    "construction d'une application injective",
+    "preuve combinatoire"
+  ],
+  "objects": [
+    "coefficient binomial",
+    "partie d'un ensemble fini",
+    "application entre ensembles",
+    "produit cartésien"
+  ],
+  "content_hash": "7b2c30acbdbe01f4b8aa3546d9a7119277ca8f0bcc96237234176eb46c24e615",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:05:41.714Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "gKar",
+  "source_path": "cours-sup/chap11/gKar.tex",
+  "summary": "L'exercice demande de démontrer la continuité uniforme d'une fonction lipschitzienne, de prouver la stricte décroissance d'une fonction auxiliaire définie par une différence, et d'établir l'existence et l'unicité d'un point fixe sous une hypothèse de bornes.",
+  "concepts": [
+    "continuité uniforme",
+    "fonction lipschitzienne",
+    "monotonie stricte",
+    "théorème de la bijection",
+    "point fixe"
+  ],
+  "methods": [
+    "preuve par epsilon-delta",
+    "analyse du signe de la différence de deux images",
+    "application du théorème de la bijection"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "fonction auxiliaire",
+    "intervalle fermé borné"
+  ],
+  "content_hash": "b55c83b256634f60baaa988fa5678e574391a826d17aaeaaacd7e9b63c763871",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:14:36.166Z"
+}

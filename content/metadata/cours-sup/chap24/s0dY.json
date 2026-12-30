@@ -1,0 +1,27 @@
+{
+  "uuid": "s0dY",
+  "source_path": "cours-sup/chap24/s0dY.tex",
+  "summary": "L'exercice demande de démontrer qu'un ensemble de fonctions définies par le produit d'un polynôme de degré au plus deux et de la fonction sinus est un sous-espace vectoriel de l'espace des fonctions réelles. Il s'agit ensuite de déterminer une base de cet espace et d'en déduire sa dimension.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "famille génératrice",
+    "indépendance linéaire",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "espace vectoriel des fonctions"
+  ],
+  "methods": [
+    "identification d'une famille génératrice",
+    "démonstration d'indépendance linéaire par annulation de la fonction",
+    "propriété des racines d'un polynôme"
+  ],
+  "objects": [
+    "famille de fonctions",
+    "polynôme de degré deux",
+    "fonction sinus",
+    "produit de fonctions"
+  ],
+  "content_hash": "570a0014d78b6c495407803e3bb311d955357afe2b543135202e3dafa584f9cc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:06:22.876Z"
+}

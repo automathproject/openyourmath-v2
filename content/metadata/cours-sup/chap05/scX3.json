@@ -1,0 +1,27 @@
+{
+  "uuid": "scX3",
+  "source_path": "cours-sup/chap05/scX3.tex",
+  "summary": "Résolution de sept équations différentielles linéaires du premier ordre à coefficients variables sur l'ensemble des réels. L'exercice demande de déterminer l'ensemble des solutions générales en identifiant la solution de l'équation homogène associée et en construisant une solution particulière.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "solution de l'équation homogène",
+    "solution particulière",
+    "variation de la constante",
+    "existence et unicité des solutions"
+  ],
+  "methods": [
+    "normalisation de l'équation différentielle",
+    "résolution de l'équation homogène par séparation des variables",
+    "méthode de variation de la constante",
+    "intégration immédiate"
+  ],
+  "objects": [
+    "équation différentielle du premier ordre",
+    "fonction inconnue",
+    "constante d'intégration",
+    "fonctions élémentaires"
+  ],
+  "content_hash": "d8a64430f381c990d26bb682a5475fbf80ae10ef7943d385eb78ea0b3fe49f2a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:36:56.353Z"
+}

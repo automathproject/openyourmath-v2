@@ -1,0 +1,25 @@
+{
+  "uuid": "0BcG",
+  "source_path": "cours-sup/chap26/0BcG.tex",
+  "summary": "Déterminer le nombre de permutations du groupe symétrique S_n possédant exactement une inversion. L'exercice consiste à caractériser structurellement ces permutations pour en déduire leur cardinalité.",
+  "concepts": [
+    "groupe symétrique",
+    "inversion",
+    "transposition",
+    "dénombrement",
+    "bijection"
+  ],
+  "methods": [
+    "caractérisation structurelle",
+    "raisonnement par contrainte",
+    "argument de comptage"
+  ],
+  "objects": [
+    "permutation",
+    "paire d'indices",
+    "transposition adjacente"
+  ],
+  "content_hash": "e592452506b8d997f1d1e3dbd4fcefef7364713ae796454c77146caa5a7e1944",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:32:33.983Z"
+}

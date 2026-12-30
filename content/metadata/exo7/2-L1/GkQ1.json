@@ -1,26 +1,28 @@
 {
   "uuid": "GkQ1",
   "source_path": "exo7/2-L1/GkQ1.tex",
-  "summary": "Montrer qu'une fonction continue sur un intervalle fermé borné admet une majoration de sa variation par une constante multipliée par la distance entre deux points plus un epsilon arbitrairement petit.",
+  "summary": "Démontrer qu'une fonction continue sur un segment est bornée et uniformément continue, ce qui implique l'existence d'une constante de Lipschitz approchée pour toute précision donnée. L'exercice consiste à établir une inégalité majorant la différence des images par une combinaison linéaire de la différence des abscisses et d'un terme d'erreur arbitraire.",
   "concepts": [
     "continuité uniforme",
-    "fonction continue sur un intervalle compact",
-    "majoration de la variation",
-    "inégalité de Lipschitz locale"
+    "théorème de Heine",
+    "bornitude d'une fonction continue sur un compact",
+    "propriété de Cauchy",
+    "majoration uniforme"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la continuité uniforme",
-    "majoration de la dérivée"
+    "raisonnement par disjonction des cas",
+    "choix d'une constante de majoration",
+    "estimation de la différence des images"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle fermé borné",
-    "epsilon-delta"
+    "fonction réelle continue",
+    "segment fermé",
+    "constante de Lipschitz approchée",
+    "paramètre epsilon"
   ],
-  "content_hash": "0b1e938bc02fb54b7c980a13dda7482399ee300daf83d554eae7e83aa612712b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:16:30.679Z",
+  "content_hash": "86e05622a7d8a64beb015e39d70185b3ae729713fc445dd16dbfc53090499eb1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:23:38.055Z",
   "previous_content_hash": "86c3b1d7a5490bd7b3c918aa3328d7bc964fbec9f9a88981bc08ea391e9205ac",
   "revalidated_at": "2026-09-01T13:56:28.860Z"
 }

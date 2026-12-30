@@ -1,0 +1,28 @@
+{
+  "uuid": "aG0T",
+  "source_path": "cours-sup/chap11/aG0T.tex",
+  "summary": "Déterminer l'ensemble des fonctions réelles définies sur les réels strictement positifs, continues au point 1 et satisfaisant l'équation fonctionnelle de l'additivité sur le produit. L'exercice consiste à caractériser ces fonctions comme des multiples du logarithme népérien.",
+  "concepts": [
+    "équation fonctionnelle",
+    "continuité",
+    "densité des nombres rationnels",
+    "additivité",
+    "logarithme népérien",
+    "suite convergente"
+  ],
+  "methods": [
+    "changement de variable par exponentielle",
+    "extension de la propriété additive aux rationnels",
+    "démonstration de la continuité globale à partir de la continuité en un point",
+    "argument par densité et passage à la limite"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "ensemble des nombres réels",
+    "ensemble des nombres rationnels",
+    "suite de nombres réels"
+  ],
+  "content_hash": "32c06eb194bc1f0b207a118cac99dad3b4d03645d9ca14bacc3691c284791ae4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:18:17.406Z"
+}

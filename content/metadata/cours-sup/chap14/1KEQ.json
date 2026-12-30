@@ -1,0 +1,30 @@
+{
+  "uuid": "1KEQ",
+  "source_path": "cours-sup/chap14/1KEQ.tex",
+  "summary": "Calcul des développements limités de fonctions usuelles (trigonométriques, exponentielle, logarithme, arctangente) en un point non nul à un ordre donné. L'exercice met en œuvre la réduction au développement en zéro par changement de variable et l'application de la formule de Taylor-Young.",
+  "concepts": [
+    "développement limité",
+    "formule de Taylor-Young",
+    "changement de variable",
+    "fonctions trigonométriques",
+    "fonction exponentielle",
+    "fonction logarithme",
+    "fonction arctangente"
+  ],
+  "methods": [
+    "changement de variable pour ramener au développement en zéro",
+    "utilisation des développements limités usuels",
+    "produit de développements limités",
+    "calcul des dérivées successives"
+  ],
+  "objects": [
+    "fonction sinusoïdale",
+    "fonction exponentielle",
+    "quotient de fonctions",
+    "produit de fonctions trigonométriques",
+    "fonction arctangente"
+  ],
+  "content_hash": "b194e982aea3a2c183d37b944b93732fa0330c2a307ba6ab47f418d0b0f49ab5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:01:25.380Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "kfPN",
+  "source_path": "cours-sup/chap24/kfPN.tex",
+  "summary": "Démontrer la liberté d'une famille de fonctions composée de la constante 1 et des cosinus hyperboliques de multiples entiers de la variable. L'exercice se situe dans l'espace vectoriel des fonctions réelles de variable réelle.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "équivalent asymptotique",
+    "limites à l'infini",
+    "espace vectoriel des fonctions",
+    "croissance exponentielle"
+  ],
+  "methods": [
+    "analyse asymptotique",
+    "multiplication par un facteur exponentiel",
+    "identification des coefficients par passage à la limite",
+    "récurrence sur l'indice"
+  ],
+  "objects": [
+    "famille de fonctions",
+    "cosinus hyperbolique",
+    "combinaison linéaire",
+    "suite de coefficients"
+  ],
+  "content_hash": "02304658d09bc24e13abda348161abbbe8de953b723237e2fc53c048305b8780",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:01:57.256Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "eR1G",
+  "source_path": "cours-sup/chap24/eR1G.tex",
+  "summary": "Démontrer la liberté d'une famille de fonctions sinus dans l'espace des fonctions réelles. L'exercice s'appuie sur le calcul préalable d'une intégrale définie permettant d'établir l'orthogonalité de ces fonctions sur un intervalle de période.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "orthogonalité de fonctions",
+    "produit scalaire intégral",
+    "linéarité de l'intégrale",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "linéarisation du produit de sinus",
+    "calcul d'intégrale définie",
+    "exploitation de l'orthogonalité pour annuler les coefficients"
+  ],
+  "objects": [
+    "famille de fonctions sinus",
+    "intégrale définie",
+    "combinaison linéaire de fonctions"
+  ],
+  "content_hash": "f7c608c5df642469aa465f2c9794eb9886cbc0c08b3420e572d1c3d4ce55c3c3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:59:52.706Z"
+}

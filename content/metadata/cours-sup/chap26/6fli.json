@@ -1,0 +1,24 @@
+{
+  "uuid": "6fli",
+  "source_path": "cours-sup/chap26/6fli.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée d'ordre n dont les coefficients sont les valeurs absolues des différences entre les indices des lignes et des colonnes. L'exercice se situe dans le cadre de l'algèbre linéaire et du calcul de déterminants.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "développement par une ligne",
+    "matrice carrée"
+  ],
+  "methods": [
+    "opérations élémentaires sur les colonnes",
+    "développement par une ligne",
+    "simplification de la structure de la matrice"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant",
+    "colonne"
+  ],
+  "content_hash": "81af3a933b585eb307f2287033494b6e0fb310986a10f4bacc5103c9066bdb22",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:47:43.621Z"
+}

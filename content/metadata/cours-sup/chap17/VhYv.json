@@ -1,0 +1,27 @@
+{
+  "uuid": "VhYv",
+  "source_path": "cours-sup/chap17/VhYv.tex",
+  "summary": "Démontrer la continuité sur le plan d'une fonction réelle de deux variables définie par morceaux, qui combine une expression polynomiale et une fonction radiale. L'exercice s'inscrit dans le cadre de l'analyse des fonctions de plusieurs variables.",
+  "concepts": [
+    "continuité d'une fonction de plusieurs variables",
+    "fonction radiale",
+    "fonction polynomiale",
+    "composée de fonctions continues",
+    "somme de fonctions continues",
+    "supremum de fonctions continues"
+  ],
+  "methods": [
+    "décomposition en somme de fonctions",
+    "identification de la structure radiale",
+    "composition de fonctions continues",
+    "analyse de la continuité par morceaux"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "fonction radiale",
+    "polynôme en deux variables"
+  ],
+  "content_hash": "9c4de7b8add3e74ff06d62b6c3311210c90f5b3cf258155c56d091b8e43ebf33",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:14:03.733Z"
+}

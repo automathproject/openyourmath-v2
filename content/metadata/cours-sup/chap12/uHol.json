@@ -1,0 +1,25 @@
+{
+  "uuid": "uHol",
+  "source_path": "cours-sup/chap12/uHol.tex",
+  "summary": "Démontrer l'existence d'un point intérieur à un intervalle fermé où le produit des dérivées à gauche et à droite est négatif ou nul, pour une fonction continue, non constante et dérivable aux points intérieurs. L'exercice s'appuie sur l'existence d'un extremum local strict à l'intérieur de l'intervalle.",
+  "concepts": [
+    "théorème des bornes atteintes",
+    "dérivabilité à gauche et à droite",
+    "extremum local",
+    "continuité sur un compact",
+    "propriété des dérivées en un extremum"
+  ],
+  "methods": [
+    "argument par l'existence d'un extremum intérieur",
+    "analyse du signe des taux d'accroissement",
+    "passage à la limite dans une inégalité"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "intervalle fermé borné",
+    "dérivées partielles à gauche et à droite"
+  ],
+  "content_hash": "5b87e6051164b85f787178040dc3a29654bdb55f031c13305275e7b81347cafc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:43:45.525Z"
+}

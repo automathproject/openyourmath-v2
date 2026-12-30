@@ -1,32 +1,30 @@
 {
   "uuid": "rFM1",
   "source_path": "exo7/2-L1/rFM1.tex",
-  "summary": "Calculer des intégrales définies impliquant des fonctions trigonométriques, des polynômes, des fonctions logarithmiques et des fonctions inverses. Les intégrales couvrent divers intervalles et comportent des formes variées.",
+  "summary": "L'exercice propose le calcul d'une série d'intégrales définies impliquant des fonctions trigonométriques, logarithmiques, exponentielles et inverses.",
   "concepts": [
     "intégrale définie",
-    "fonctions trigonométriques",
-    "fonctions logarithmiques",
-    "fonctions inverses",
-    "changement de variable",
-    "intégration par parties",
-    "primitive"
+    "primitive",
+    "parité d'une fonction",
+    "linéarisation du cosinus",
+    "substitution trigonométrique"
   ],
   "methods": [
-    "changement de variable",
     "intégration par parties",
-    "décomposition en fractions partielles",
-    "intégration par substitution"
+    "changement de variable",
+    "décomposition en éléments simples",
+    "utilisation de formules de trigonométrie"
   ],
   "objects": [
-    "intégrale définie",
     "fonction trigonométrique",
-    "fonction polynomiale",
-    "fonction logarithmique",
-    "fonction inverse"
+    "fonction logarithme",
+    "fonction exponentielle",
+    "fonction arctangente",
+    "fonction arcsinus"
   ],
-  "content_hash": "59d06254ac33d50f0945d3c37457a04edf626cf2a7f2917d0cbabbb6c589bf98",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:48:36.334Z",
+  "content_hash": "40d3d3a88cb31d05d6902b43eb9f61daa6765040d0878a9e973702926875d33a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:36.478Z",
   "previous_content_hash": "647c37582c803732d725c206c923cc81dd60377def3fad37b4c27254d9a248c9",
   "revalidated_at": "2026-09-01T13:56:32.447Z"
 }

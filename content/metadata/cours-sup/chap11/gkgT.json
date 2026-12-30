@@ -1,0 +1,31 @@
+{
+  "uuid": "gkgT",
+  "source_path": "cours-sup/chap11/gkgT.tex",
+  "summary": "Détermination des limites de six fonctions réelles à l'infini ou en un point singulier, impliquant des formes indéterminées. L'exercice couvre des expressions combinant polynômes, fonctions trigonométriques, hyperboliques, logarithmiques et radicaux.",
+  "concepts": [
+    "limite de fonction",
+    "forme indéterminée",
+    "croissances comparées",
+    "taux d'accroissement",
+    "dérivabilité",
+    "quantité conjuguée",
+    "comparaison de fonctions"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "multiplication par la quantité conjuguée",
+    "factorisation du numérateur et du dénominateur",
+    "majoration par une fonction de référence",
+    "utilisation de l'équivalent infinitésimal"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "fonction hyperbolique",
+    "polynôme",
+    "expression trigonométrique",
+    "radical"
+  ],
+  "content_hash": "376d6352e8822e8be394adab740fc37c1dfcb2de6317261e11894a65316006e0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:29:50.280Z"
+}

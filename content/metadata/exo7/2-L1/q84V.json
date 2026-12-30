@@ -1,30 +1,27 @@
 {
   "uuid": "q84V",
   "source_path": "exo7/2-L1/q84V.tex",
-  "summary": "L'exercice propose une série d'intégrales indéfinies impliquant des radicaux, avec leurs primitives correspondantes. Il s'agit de calculer ou de vérifier ces primitives.",
+  "summary": "L'exercice propose de déterminer les primitives de plusieurs fonctions comportant des expressions avec des radicaux.",
   "concepts": [
-    "intégrale indéfinie",
     "primitive",
-    "radicaux",
-    "changement de variable",
+    "intégrale indéfinie",
     "fonction rationnelle",
-    "intégration par parties"
+    "substitution trigonométrique"
   ],
   "methods": [
     "changement de variable",
-    "intégration par parties",
-    "standardisation",
-    "substitution trigonométrique"
+    "décomposition en éléments simples",
+    "linéarisation",
+    "intégration de fonctions rationnelles"
   ],
   "objects": [
-    "fonction rationnelle",
-    "radicaux",
-    "intégrale indéfinie",
-    "primitive"
+    "fonction irrationnelle",
+    "expression radicale",
+    "fonction trigonométrique inverse"
   ],
-  "content_hash": "8388ea0b55db432351bb372cbf4c218bd32d4e51188eebafbf20a6ce5bdc92db",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:47:57.792Z",
+  "content_hash": "dadb830c6c53b1bde66d219fb77c7f8feeaea28e8e8efd224e2ee18aec0c0b52",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:04.795Z",
   "previous_content_hash": "f04cc59277a7e471e76e44c3badf1cc2353d61dae676400043e622c3658e7185",
   "revalidated_at": "2026-09-01T13:56:32.366Z"
 }

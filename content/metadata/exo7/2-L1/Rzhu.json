@@ -1,28 +1,28 @@
 {
   "uuid": "Rzhu",
   "source_path": "exo7/2-L1/Rzhu.tex",
-  "summary": "On considère une fonction de classe C^n et son polynôme de Lagrange interpolateur. On demande de montrer une relation entre la fonction, son polynôme interpolateur et sa dérivée n-ième en un point.",
+  "summary": "Démontrer une formule d'interpolation de Lagrange avec reste, reliant la valeur d'une fonction de classe C^n à son polynôme d'interpolation et à sa dérivée n-ième en un point intermédiaire. L'exercice s'appuie sur la construction d'une fonction auxiliaire s'annulant en n+1 points pour appliquer le théorème de Rolle.",
   "concepts": [
-    "polynôme de Lagrange",
-    "interpolation polynomiale",
+    "théorème de Rolle",
+    "polynôme d'interpolation de Lagrange",
+    "formule du reste d'interpolation",
     "dérivabilité",
-    "fonction de classe C^n",
-    "théorème de Taylor-Lagrange",
-    "dérivée n-ième"
+    "polynôme de degré n"
   ],
   "methods": [
-    "interpolation polynomiale",
-    "théorème de Taylor-Lagrange",
-    "construction de fonction auxiliaire"
+    "construction d'une fonction auxiliaire",
+    "application itérée du théorème de Rolle",
+    "calcul de dérivées successives de polynômes"
   ],
   "objects": [
     "fonction de classe C^n",
-    "polynôme de Lagrange",
-    "dérivée n-ième"
+    "polynôme d'interpolation",
+    "polynôme de degré n",
+    "points distincts"
   ],
-  "content_hash": "26013bdc6b8c327cbf318720824889876b74bde912518605cadb1df3a8953c89",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:09:08.150Z",
+  "content_hash": "a1641c427a052ab93014337630746a5d91b228b4d8bb9a76f51d057c49792e4e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:27:39.092Z",
   "previous_content_hash": "005c4fa2e7bcd0087879c40d40c8f0c8bd18590e30e6915e4c4459e5e101d449",
   "revalidated_at": "2026-09-01T13:56:29.730Z"
 }

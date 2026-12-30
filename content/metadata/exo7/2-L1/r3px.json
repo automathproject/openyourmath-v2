@@ -1,28 +1,28 @@
 {
   "uuid": "r3px",
   "source_path": "exo7/2-L1/r3px.tex",
-  "summary": "On étudie la fonction f(x) = x e^x définie sur [-1, +∞[ et à valeurs dans [-e⁻¹, +∞[. L'exercice demande de prouver que f est bijective et que son inverse vérifie une équivalence asymptotique en +∞.",
+  "summary": "L'exercice demande de démontrer la bijectivité de la fonction $x \\mapsto xe^x$ sur son domaine et d'établir l'équivalent de sa fonction réciproque à l'infini. Il s'agit de déterminer le comportement asymptotique de l'inverse de cette fonction en utilisant les propriétés de croissance et les logarithmes.",
   "concepts": [
-    "bijectivité",
-    "inverse d'une fonction",
-    "équivalent asymptotique",
-    "limite en +∞",
-    "fonction exponentielle"
+    "bijection",
+    "monotonie stricte",
+    "équivalent de fonction",
+    "croissance comparée",
+    "théorème de la bijection"
   ],
   "methods": [
-    "étude de la monotonie",
-    "théorème de la bijection",
-    "développement limité",
-    "comparaison de limites"
+    "étude de la dérivée",
+    "analyse asymptotique",
+    "factorisation pour l'équivalent",
+    "limite de quotient"
   ],
   "objects": [
-    "fonction réelle",
-    "inverse d'une fonction",
-    "équivalent asymptotique"
+    "fonction réciproque",
+    "produit d'une variable et d'une exponentielle",
+    "logarithme népérien"
   ],
-  "content_hash": "7443516a783e90b92ef0793303844fb5d7d41d3488b4820326a6ef7934fe8e74",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:41:59.199Z",
+  "content_hash": "051e1e953ce3894e95af923e86b153367bf9d9c08d8c02be5e685664ef03735a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:20:52.612Z",
   "previous_content_hash": "38888f64ebdcec61595ea9c8d866f1e47546a78a94c82cb9325f8c8382faba93",
   "revalidated_at": "2026-09-01T13:56:32.436Z"
 }

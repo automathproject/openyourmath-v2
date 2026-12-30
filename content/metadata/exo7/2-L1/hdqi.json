@@ -1,26 +1,26 @@
 {
   "uuid": "hdqi",
   "source_path": "exo7/2-L1/hdqi.tex",
-  "summary": "Étude de la convergence d'une intégrale impropre impliquant une somme de cosinus pondérés par des coefficients réels dont la somme est nulle.",
+  "summary": "L'exercice demande d'étudier la convergence d'une intégrale impropre sur l'intervalle $[0, +\\infty[$ dont l'intégrande est une somme pondérée de fonctions cosinus divisée par la variable t.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
-    "somme de fonctions trigonométriques",
-    "condition de convergence"
+    "développement limité",
+    "critère de convergence"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "analyse de la limite intégrale",
-    "utilisation de la condition de convergence"
+    "intégration par parties",
+    "étude du comportement asymptotique",
+    "linéarité de l'intégrale"
   ],
   "objects": [
-    "intégrale impropre",
-    "somme de cosinus",
-    "suite de réels"
+    "somme finie",
+    "suite réelle",
+    "fonction trigonométrique"
   ],
-  "content_hash": "dde5b20cddf2a13b78f08784494a2bd57527ef7de698dc7fbb18b1b5f451e812",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:43:51.772Z",
+  "content_hash": "5f53ef604045d2f95deb479b4961d0b72c09df9358652120f76fd9305ac30509",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:31.724Z",
   "previous_content_hash": "a67263ba3c7c00c04ebe57d22bf6c807c887bd17871e7cf970147927b530dba7",
   "revalidated_at": "2026-09-01T13:56:31.378Z"
 }

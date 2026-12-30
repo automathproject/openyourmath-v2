@@ -1,0 +1,27 @@
+{
+  "uuid": "vJXF",
+  "source_path": "cours-sup/chap11/vJXF.tex",
+  "summary": "Calcul de la limite d'une fonction de la forme puissance lorsque la variable tend vers une valeur spécifique par la droite. L'exercice implique de manipuler une expression trigonométrique indéterminée pour déterminer le comportement asymptotique de la fonction.",
+  "concepts": [
+    "limite de fonction",
+    "équivalent infinitésimal",
+    "limite indéterminée",
+    "propriété asymptotique du logarithme",
+    "propriété asymptotique de l'exponentielle"
+  ],
+  "methods": [
+    "changement de variable",
+    "linéarisation par logarithme",
+    "développement asymptotique",
+    "analyse du signe et de la croissance"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "logarithme népérien",
+    "exponentielle",
+    "équivalent"
+  ],
+  "content_hash": "810b687318da5b2b691a98bfd970bd7b1adab516e423769d2380d775b31e353c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:54:38.050Z"
+}

@@ -1,28 +1,29 @@
 {
   "uuid": "k09t",
   "source_path": "exo7/2-L1/k09t.tex",
-  "summary": "L'exercice demande de démontrer que quatre fonctions données ne sont pas des polynômes. Les fonctions concernées sont l'exponentielle, le logarithme naturel, une racine carrée et la fonction cosinus.",
+  "summary": "Démontrer que les fonctions exponentielle, logarithme népérien, racine carrée de x²+1 et cosinus ne sont pas des polynômes. L'exercice s'appuie sur l'analyse du comportement asymptotique et des propriétés globales (bornitude, annulation) pour exclure la nature polynomiale de ces fonctions.",
   "concepts": [
-    "fonction polynomiale",
-    "fonction exponentielle",
-    "fonction logarithme",
-    "fonction racine carrée",
-    "fonction trigonométrique",
-    "définition de polynôme"
+    "comportement asymptotique",
+    "croissance comparée",
+    "bornitude d'une fonction",
+    "propriétés des polynômes",
+    "limite en l'infini"
   ],
   "methods": [
-    "analyse de la définition",
-    "comparaison des propriétés"
+    "analyse de la croissance à l'infini",
+    "argument par l'absurde",
+    "étude des limites de rapports",
+    "vérification de la bornitude"
   ],
   "objects": [
     "fonction exponentielle",
-    "fonction logarithme",
+    "logarithme népérien",
     "fonction racine carrée",
     "fonction cosinus"
   ],
-  "content_hash": "053f40682cfc03f7c432f3b0a40e44566923b1309dd5d932058d3ed6abcca3b9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:23:52.018Z",
+  "content_hash": "38e0b91fedeb2d520bc8f125fa8c8c06ce1ef0a3eba29c0faa341ba101360b13",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:44:50.502Z",
   "previous_content_hash": "15e28e85d167f01dbad19822921bfd0ee94c57a14d83870b3ff724ce365f939d",
   "revalidated_at": "2026-09-01T13:56:31.723Z"
 }

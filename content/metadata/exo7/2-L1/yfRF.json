@@ -1,25 +1,27 @@
 {
   "uuid": "yfRF",
   "source_path": "exo7/2-L1/yfRF.tex",
-  "summary": "L'exercice demande de prouver que les dérivées intermédiaires d'une fonction de classe C^n bornée sur ℝ sont aussi bornées, en utilisant la formule de Taylor-Lagrange à l'ordre 2 pour le cas n=2 et une référence à un exercice précédent pour le cas général.",
+  "summary": "Démontrer que si une fonction de classe C^n et sa n-ième dérivée sont bornées sur R, alors toutes les dérivées intermédiaires le sont également. L'exercice demande d'abord d'établir le résultat pour n=2 via la formule de Taylor-Lagrange, puis de généraliser à tout n en utilisant des différences finies et une argumentation par récurrence.",
   "concepts": [
-    "formule de Taylor-Lagrange",
-    "dérivées bornées",
-    "fonction de classe C^n",
     "bornitude des dérivées",
-    "développement limité"
+    "formule de Taylor-Lagrange",
+    "théorème des accroissements finis",
+    "différences finies",
+    "récurrence"
   ],
   "methods": [
-    "application de la formule de Taylor-Lagrange",
-    "raisonnement par récurrence",
-    "utilisation de bornes supérieures"
+    "estimation par la formule de Taylor",
+    "application du théorème des accroissements finis",
+    "récurrence sur l'ordre de la dérivée",
+    "majoration par les suprema"
   ],
   "objects": [
-    "fonction dérivable",
+    "fonction de classe C^n",
     "dérivées successives",
-    "polynôme de Taylor"
+    "supremum",
+    "différence finie"
   ],
-  "content_hash": "bad25831e6660476c3d0283ce1092e7f230609ac062d2df1b04b75cf275befb9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:44:27.267Z"
+  "content_hash": "992713eca221c76d058e4d6c76202d759775fec7e96e19c0ef73f05255f7e7b5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:23:15.453Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "cIvv",
+  "source_path": "cours-sup/chap11/cIvv.tex",
+  "summary": "Démontrer que la fonction définie par le quotient d'une puissance entière par une puissance de partie entière n'admet pas de limite à l'infini. L'exercice s'appuie sur la construction de deux suites de réels tendant vers l'infini pour lesquelles la fonction converge vers des valeurs distinctes.",
+  "concepts": [
+    "limite de fonction",
+    "partie entière",
+    "équivalent asymptotique",
+    "convergence de suite",
+    "croissance comparée"
+  ],
+  "methods": [
+    "construction de contre-exemples par suites",
+    "développement asymptotique",
+    "linéarisation du logarithme",
+    "analyse de la croissance exponentielle"
+  ],
+  "objects": [
+    "fonction réelle de variable réelle",
+    "suite numérique",
+    "logarithme népérien",
+    "exponentielle"
+  ],
+  "content_hash": "99c9ea8ea860b7b542e17eed988adfcdefd94eb8ae6c2aea995c861b0c741aba",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:39:33.098Z"
+}

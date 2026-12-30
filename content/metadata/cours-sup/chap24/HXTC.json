@@ -1,0 +1,26 @@
+{
+  "uuid": "HXTC",
+  "source_path": "cours-sup/chap24/HXTC.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des solutions d'une équation différentielle linéaire du second ordre à coefficients constants forme un sous-espace vectoriel de l'espace des fonctions de classe C². Il s'agit ensuite de déterminer une base de cet espace et d'en déduire sa dimension.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "équation différentielle linéaire du second ordre",
+    "coefficients constants",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "résolution par l'équation caractéristique",
+    "vérification des axiomes de sous-espace vectoriel",
+    "vérification de l'indépendance linéaire"
+  ],
+  "objects": [
+    "espace des fonctions de classe C²",
+    "famille de fonctions",
+    "polynôme caractéristique"
+  ],
+  "content_hash": "4b06bf41c5c544831b065d127e7dde053a6a925ff280055fb0319be2f3e312a8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:51:24.550Z"
+}

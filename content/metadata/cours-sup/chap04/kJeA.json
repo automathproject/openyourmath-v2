@@ -1,0 +1,26 @@
+{
+  "uuid": "kJeA",
+  "source_path": "cours-sup/chap04/kJeA.tex",
+  "summary": "Calculer la valeur exacte de compositions de fonctions circulaires inverses avec des arguments angulaires spécifiques. L'exercice consiste à déterminer l'image par arcsinus et arccosinus de sinus et cosinus d'angles donnés, en respectant les domaines d'arrivée de ces fonctions réciproques.",
+  "concepts": [
+    "fonctions circulaires inverses",
+    "domaine d'arrivée",
+    "périodicité des fonctions trigonométriques",
+    "symétries trigonométriques",
+    "congruence modulo 2π"
+  ],
+  "methods": [
+    "réduction d'angle modulo 2π",
+    "utilisation des formules d'addition",
+    "identification de l'angle dans l'intervalle principal",
+    "exploitation de la parité des fonctions trigonométriques"
+  ],
+  "objects": [
+    "composition de fonctions",
+    "angle réel",
+    "valeurs trigonométriques remarquables"
+  ],
+  "content_hash": "1d76cd4fdea45ed6a59bb9fcce3b7161039866efdbcac5ce5e9683ebdd6f5883",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:29:35.716Z"
+}

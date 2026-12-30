@@ -1,25 +1,26 @@
 {
   "uuid": "YtcY",
   "source_path": "exo7/2-L1/YtcY.tex",
-  "summary": "On considère une fonction continue sur [0,1] à valeurs dans [a,b] avec a<0<b et d'intégrale nulle sur [0,1]. On demande de prouver une inégalité sur l'intégrale de son carré.",
+  "summary": "L'exercice demande de démontrer une inégalité portant sur l'intégrale du carré d'une fonction continue sur l'intervalle [0,1]. On suppose que la fonction est bornée par deux réels de signes opposés et que son intégrale sur cet intervalle est nulle.",
   "concepts": [
-    "intégrale d'une fonction continue",
-    "inégalité de Cauchy-Schwarz",
-    "fonction à valeurs dans un intervalle",
-    "intégrale sur un segment"
+    "intégrale de Riemann",
+    "fonction continue",
+    "propriétés de l'intégrale",
+    "linéarité de l'intégrale",
+    "inégalité d'intégrales"
   ],
   "methods": [
-    "utilisation d'une inégalité classique",
-    "intégration de fonction composée"
+    "majoration",
+    "intégration d'une inégalité"
   ],
   "objects": [
     "fonction continue",
-    "intégrale de fonction",
-    "intervalle de valeurs"
+    "intervalle fermé borné",
+    "intégrale définie"
   ],
-  "content_hash": "b644d079b385f4a6aa23ecfd601391132d7f9327dd3b03c9b3ec0b8675308446",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:41:45.079Z",
+  "content_hash": "f949f015f6ec6464d60ba360510b465d9110a361fb7c0b72d5c7977cfe7bb9ba",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:42:03.562Z",
   "previous_content_hash": "aef0790cac20e6de2965d9cc3a999ff3782d8a85b7caedfcd3e49d92b93dabd1",
   "revalidated_at": "2026-09-01T13:56:30.322Z"
 }

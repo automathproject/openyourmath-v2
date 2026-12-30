@@ -1,0 +1,27 @@
+{
+  "uuid": "bWyl",
+  "source_path": "cours-sup/chap06/bWyl.tex",
+  "summary": "L'exercice porte sur l'analyse cinématique d'un point mobile dans le plan euclidien, en reliant les propriétés géométriques de la trajectoire (circularité, accélération centrale) aux propriétés algébriques des vecteurs position, vitesse et accélération. Il s'agit de démontrer l'orthogonalité des vecteurs position et vitesse pour un mouvement circulaire, la constance du déterminant formé par ces vecteurs pour un mouvement à accélération centrale, et l'uniformité du mouvement dans le cas combiné.",
+  "concepts": [
+    "fonction vectorielle",
+    "dérivation du produit scalaire",
+    "dérivation du déterminant",
+    "orthogonalité de vecteurs",
+    "colinéarité de vecteurs",
+    "cinématique du point"
+  ],
+  "methods": [
+    "dérivation de la norme d'un vecteur",
+    "calcul de la dérivée d'un déterminant bilinéaire",
+    "utilisation de la relation entre déterminant, normes et sinus de l'angle"
+  ],
+  "objects": [
+    "vecteur position",
+    "vecteur vitesse",
+    "vecteur accélération",
+    "déterminant de deux vecteurs"
+  ],
+  "content_hash": "c1de3071cae996bda4a66b6060b98bdd1c72599562b441524c0e17ad1148297c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:00:46.461Z"
+}

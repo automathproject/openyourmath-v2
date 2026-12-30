@@ -1,30 +1,28 @@
 {
   "uuid": "HPax",
   "source_path": "exo7/2-L1/HPax.tex",
-  "summary": "Calculer cinq limites de fonctions réelles impliquant des parties entières et des racines carrées, avec des variables tendant vers 0+ ou +∞.",
+  "summary": "Calcul de limites de fonctions réelles impliquant la partie entière et des expressions algébriques avec des racines carrées. L'exercice couvre des limites en zéro et à l'infini, nécessitant l'analyse du comportement asymptotique des termes.",
   "concepts": [
     "limite de fonction",
     "partie entière",
-    "racine carrée",
-    "limite infinie",
-    "limite en 0",
-    "comparaison de croissance"
+    "encadrement",
+    "théorème des gendarmes",
+    "comportement asymptotique"
   ],
   "methods": [
-    "décomposition",
-    "rationalisation",
-    "encadrement",
-    "approximation dominante"
+    "encadrement par la partie entière",
+    "factorisation par le terme dominant",
+    "rationalisation par conjugué"
   ],
   "objects": [
-    "fonction réelle",
-    "partie entière",
-    "racine carrée",
-    "limite"
+    "fonction partie entière",
+    "expression algébrique avec racines carrées",
+    "limite en zéro",
+    "limite à l'infini"
   ],
-  "content_hash": "10904b8958a3a96d198a263d10fa7771b7106318f1aa19ebb1f54113fcb444eb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:16:48.751Z",
+  "content_hash": "02818ab0f68a8dbb7dc3b6cd96ad1a24588d5451586d78d18d68875f58f67d07",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:32:33.606Z",
   "previous_content_hash": "355a9f5e24694c9bfe0da969d56193c0b6dc78d1dbac557e39530029feba7f55",
   "revalidated_at": "2026-09-01T13:56:28.914Z"
 }

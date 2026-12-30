@@ -1,0 +1,25 @@
+{
+  "uuid": "iLvJ",
+  "source_path": "cours-sup/chap24/iLvJ.tex",
+  "summary": "L'exercice demande de démontrer que l'anneau des endomorphismes d'un espace vectoriel de dimension finie est un anneau régulier. Il s'agit de prouver que pour tout endomorphisme $u$, il existe un endomorphisme $x$ tel que $u \times x \times u = u$.",
+  "concepts": [
+    "anneau régulier",
+    "endomorphisme",
+    "espace vectoriel de dimension finie",
+    "image d'une application linéaire",
+    "base d'un espace vectoriel"
+  ],
+  "methods": [
+    "construction d'une base adaptée",
+    "définition d'une application linéaire par les images d'une base",
+    "complétion d'une famille libre en base"
+  ],
+  "objects": [
+    "anneau d'endomorphismes",
+    "application linéaire",
+    "base"
+  ],
+  "content_hash": "07ba49ed7906bd333891cbf9b0887d8a06f4269b2e149fcc3f7847ed8e405a5d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:24:01.870Z"
+}

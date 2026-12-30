@@ -1,0 +1,25 @@
+{
+  "uuid": "SgZ7",
+  "source_path": "cours-sup/chap12/SgZ7.tex",
+  "summary": "Démontrer qu'une fonction convexe définie sur un intervalle est continue en tout point de l'intérieur de cet intervalle. L'exercice s'appuie sur la définition de la convexité et les propriétés locales de la fonction.",
+  "concepts": [
+    "convexité",
+    "continuité",
+    "inégalité des trois pentes",
+    "théorème des gendarmes",
+    "limite d'une fonction"
+  ],
+  "methods": [
+    "encadrement",
+    "application du théorème des gendarmes",
+    "analyse des limites à droite et à gauche"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "intervalle",
+    "pente"
+  ],
+  "content_hash": "5420d32883c0e14707a052770328ab71010c70335161ac667a3b3ab9377143c7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:28:01.152Z"
+}

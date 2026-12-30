@@ -1,0 +1,28 @@
+{
+  "uuid": "SmBY",
+  "source_path": "cours-sup/chap24/SmBY.tex",
+  "summary": "L'exercice demande d'exprimer la base canonique de l'espace vectoriel des polynômes de degré au plus n dans la base de Bernstein. Il s'agit de déterminer les coefficients de changement de base reliant les monômes aux polynômes binomiaux normalisés.",
+  "concepts": [
+    "espace vectoriel",
+    "base",
+    "changement de base",
+    "application linéaire",
+    "bijection",
+    "développement binomial"
+  ],
+  "methods": [
+    "construction d'une application linéaire",
+    "changement de variable",
+    "calcul de l'application réciproque",
+    "développement en série de Taylor"
+  ],
+  "objects": [
+    "polynômes",
+    "base canonique",
+    "base de Bernstein",
+    "coefficients binomiaux"
+  ],
+  "content_hash": "83524dec7b23902ccf934e33faad563bd89240410bee8c98712f96815f4199da",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:56:04.665Z"
+}

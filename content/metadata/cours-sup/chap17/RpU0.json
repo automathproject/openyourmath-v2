@@ -1,0 +1,27 @@
+{
+  "uuid": "RpU0",
+  "source_path": "cours-sup/chap17/RpU0.tex",
+  "summary": "L'exercice demande d'analyser le comportement d'une fonction de deux variables au voisinage de l'origine en étudiant ses restrictions à des droites passant par ce point. Il s'agit de démontrer que chaque restriction admet un minimum local en zéro, tout en montrant que la fonction elle-même n'y admet pas d'extremum local.",
+  "concepts": [
+    "extremum local",
+    "fonction de plusieurs variables",
+    "restriction à une droite",
+    "contre-exemple",
+    "développement en série entière",
+    "paramétrisation polaire"
+  ],
+  "methods": [
+    "paramétrisation d'une droite",
+    "analyse du signe d'un polynôme",
+    "construction d'une courbe de niveau",
+    "étude de signe au voisinage"
+  ],
+  "objects": [
+    "fonction polynomiale de deux variables",
+    "droite passant par l'origine",
+    "courbe parabolique"
+  ],
+  "content_hash": "f00fc53d38bb16e7441cb56c30c63baad4657d05aa2ab2634ec5271e9c034e9d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:12:37.194Z"
+}

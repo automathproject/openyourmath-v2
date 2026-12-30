@@ -1,0 +1,25 @@
+{
+  "uuid": "mFoc",
+  "source_path": "cours-sup/chap24/mFoc.tex",
+  "summary": "L'exercice demande de démontrer qu'un ensemble défini par une équation linéaire homogène est un sous-espace vectoriel de R^3. Il s'agit ensuite de déterminer une base de cet espace et d'en calculer la dimension.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "liberté d'une famille de vecteurs",
+    "génération d'un sous-espace"
+  ],
+  "methods": [
+    "paramétrage d'un sous-espace vectoriel",
+    "vérification de la non-colinearité de vecteurs",
+    "expression d'un sous-espace comme enveloppe vectorielle"
+  ],
+  "objects": [
+    "sous-espace vectoriel de R^3",
+    "famille de vecteurs",
+    "équation linéaire homogène"
+  ],
+  "content_hash": "6c679445502b6244e291d78f8b8bb696f100746f4780f51e9848250196ee9830",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:03:10.066Z"
+}

@@ -1,26 +1,28 @@
 {
   "uuid": "YbyR",
   "source_path": "exo7/2-L1/YbyR.tex",
-  "summary": "Montrer qu'une fonction continue en 0 est dérivable en 0 avec une dérivée égale à ℓ si et seulement si une condition d'approximation uniforme est satisfaite pour h et k positifs.",
+  "summary": "Démontrer l'équivalence entre la dérivabilité d'une fonction réelle en zéro et une condition de convergence uniforme des quotients de différence symétriques. L'exercice s'inscrit dans le cadre de l'analyse réelle et de la dérivation des fonctions.",
   "concepts": [
     "dérivabilité",
     "continuité",
     "limite",
-    "approximation uniforme",
-    "fonction réelle"
+    "quotient de différence",
+    "équivalence logique"
   ],
   "methods": [
-    "définition de la dérivée",
-    "approximation par quotient différentiel"
+    "démonstration par équivalence",
+    "majoration d'expression",
+    "passage à la limite",
+    "triangulation de l'inégalité"
   ],
   "objects": [
-    "fonction continue",
-    "dérivée en un point",
-    "quotient différentiel"
+    "fonction réelle",
+    "quotient de différence symétrique",
+    "paramètres positifs"
   ],
-  "content_hash": "ad6602458cd411a8778932707228e2c6fed8eee44e9aeb7bfeb8aa1c84d3de80",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:12:29.353Z",
+  "content_hash": "43cfc968e1ed167c5b305927c883d418fbc788b9c1f51d019d60cdae8573ce98",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:30:44.051Z",
   "previous_content_hash": "4bfc5ea88fae2f94dee29a302cdeb5112a57ce797e05cfcf46a9f47a753541d2",
   "revalidated_at": "2026-09-01T13:56:30.292Z"
 }

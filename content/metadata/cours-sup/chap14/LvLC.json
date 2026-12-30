@@ -1,0 +1,27 @@
+{
+  "uuid": "LvLC",
+  "source_path": "cours-sup/chap14/LvLC.tex",
+  "summary": "Détermination de six limites de fonctions réelles en utilisant des développements limités pour lever des formes indéterminées. Les exercices impliquent des fonctions élémentaires (logarithme, trigonométriques, exponentielles) et des sommes finies, avec des points d'accumulation en zéro, en un ou à l'infini.",
+  "concepts": [
+    "développement limité",
+    "forme indéterminée",
+    "équivalent infinitésimal",
+    "limite de fonction",
+    "asymptote oblique"
+  ],
+  "methods": [
+    "changement de variable",
+    "développement limité au voisinage d'un point",
+    "simplification par équivalent",
+    "linéarisation par logarithme"
+  ],
+  "objects": [
+    "fraction rationnelle de fonctions transcendantes",
+    "somme de puissances",
+    "expression exponentielle",
+    "différence de fonctions"
+  ],
+  "content_hash": "382eaa9be7093735599163b69ad76da0c7b9232fcb322edcf0b3b6929d38e202",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:08:25.213Z"
+}

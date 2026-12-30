@@ -1,27 +1,28 @@
 {
   "uuid": "n9uw",
   "source_path": "exo7/2-L1/n9uw.tex",
-  "summary": "Trouver toutes les fonctions dérivables en 0 vérifiant une condition de type homothétique avec un paramètre λ positif différent de 1.",
+  "summary": "Déterminer l'ensemble des fonctions réelles dérivables en zéro satisfaisant une équation fonctionnelle d'homothétie de la forme f(λx) = λf(x) pour un paramètre réel λ donné. L'exercice vise à caractériser ces fonctions en exploitant la relation entre la valeur de la fonction en un point et sa dérivée à l'origine.",
   "concepts": [
-    "fonction dérivable",
-    "condition fonctionnelle",
-    "homothétie",
+    "dérivabilité en un point",
+    "équation fonctionnelle",
     "fonction linéaire",
-    "fonction affine"
+    "limite d'une suite",
+    "propriété d'homogénéité"
   ],
   "methods": [
-    "résolution d'équation fonctionnelle",
-    "analyse de cas",
-    "vérification de la dérivabilité"
+    "récurrence",
+    "calcul de la limite de la différence finie",
+    "substitution de variable",
+    "vérification de la réciproque"
   ],
   "objects": [
-    "fonction réelle",
-    "paramètre λ",
-    "point de dérivabilité"
+    "fonction réelle d'une variable réelle",
+    "paramètre scalaire",
+    "dérivée en zéro"
   ],
-  "content_hash": "569defee809eaa267d0b731294f0fc9cab41742e36f6ff4f6e5e380b4c4896b4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:18:13.832Z",
+  "content_hash": "ad148df9bdd5baadfd9c519e506646514df9a7caeacaf16e68a3d004705f9567",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:38:37.053Z",
   "previous_content_hash": "a9ab2f22d9bf899bfff2aa5790a0b1bb2a5471f1e378c4c0755611a34f3d36ab",
   "revalidated_at": "2026-09-01T13:56:32.063Z"
 }

@@ -1,0 +1,30 @@
+{
+  "uuid": "OifL",
+  "source_path": "cours-sup/chap11/OifL.tex",
+  "summary": "Calcul de six limites de fonctions réelles impliquant des formes indéterminées variées (0/0, ∞/∞, ∞-∞). Les exercices mobilisent des outils tels que les quantités conjuguées, la factorisation, le taux d'accroissement et l'analyse asymptotique pour déterminer la valeur limite ou l'infini.",
+  "concepts": [
+    "limite de fonction",
+    "forme indéterminée",
+    "taux d'accroissement",
+    "dérivabilité",
+    "quantité conjuguée",
+    "comportement asymptotique",
+    "fonction sinus hyperbolique"
+  ],
+  "methods": [
+    "multiplication par la quantité conjuguée",
+    "factorisation du numérateur et du dénominateur",
+    "mise en évidence du terme dominant",
+    "changement de variable",
+    "identification du taux d'accroissement"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "expression avec racines carrées",
+    "fonction sinus hyperbolique",
+    "polynôme"
+  ],
+  "content_hash": "c6e437497c696a3e90f7ec113cc5b4fcef25f34ceff2ae8165ecbd041690b801",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:48:57.656Z"
+}

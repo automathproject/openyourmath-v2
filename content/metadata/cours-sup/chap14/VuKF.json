@@ -1,0 +1,26 @@
+{
+  "uuid": "VuKF",
+  "source_path": "cours-sup/chap14/VuKF.tex",
+  "summary": "Démontrer que deux suites numériques définies par des sommes de cosinus et des termes trigonométriques sont adjacentes à partir d'un certain rang. L'exercice implique de vérifier la croissance d'une suite, la décroissance de l'autre et la convergence de leur différence vers zéro.",
+  "concepts": [
+    "suites adjacentes",
+    "développement limité",
+    "équivalent asymptotique",
+    "monotonie des suites",
+    "convergence des suites"
+  ],
+  "methods": [
+    "analyse du signe de la différence des termes consécutifs",
+    "développement limité au voisinage de zéro",
+    "étude asymptotique par équivalent"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme de termes trigonométriques",
+    "fonction cosinus",
+    "fonction sinus"
+  ],
+  "content_hash": "07cbaf9b41e04b1f91f706c15a8e07116c0fab1cd06745ae63b35902363ebcc9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:12:08.872Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "fBOZ",
+  "source_path": "cours-sup/chap11/fBOZ.tex",
+  "summary": "Déterminer un équivalent simple d'une fonction définie comme le quotient d'une expression exponentielle complexe et d'une fonction trigonométrique lorsque la variable tend vers zéro par valeurs positives. L'exercice s'inscrit dans l'étude des limites et des croissances comparées en analyse réelle.",
+  "concepts": [
+    "équivalent de fonction",
+    "croissances comparées",
+    "limite en un point",
+    "développement limité",
+    "continuité de la fonction exponentielle",
+    "propriété asymptotique du logarithme"
+  ],
+  "methods": [
+    "linéarisation par équivalent",
+    "changement de forme exponentielle",
+    "composition d'équivalents",
+    "analyse du comportement asymptotique"
+  ],
+  "objects": [
+    "quotient de fonctions",
+    "fonction exponentielle composée",
+    "fonction sinus",
+    "produit logarithmique"
+  ],
+  "content_hash": "f5067872ed201d47d6e440158ab890a059859e70e56ac592d52c731d82522c31",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:58:08.995Z"
+}

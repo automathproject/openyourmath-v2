@@ -1,27 +1,27 @@
 {
   "uuid": "oDo6",
   "source_path": "exo7/2-L1/oDo6.tex",
-  "summary": "Calculer la limite d'une somme de Riemann lorsque la taille des intervalles tend vers zéro.",
+  "summary": "L'exercice demande le calcul de la limite d'une somme dont le nombre de termes dépend de n. Il s'agit de déterminer la valeur limite d'une expression s'apparentant à une somme de Riemann sur un intervalle non borné.",
   "concepts": [
     "somme de Riemann",
+    "intégrale de Riemann",
     "limite de suite",
-    "intégrale impropre",
-    "fonction continue",
-    "partition de l'intervalle"
+    "comparaison série-intégrale",
+    "fonction monotone"
   ],
   "methods": [
-    "approximation par somme de Riemann",
-    "passage à la limite",
-    "comparaison avec intégrale"
+    "encadrement par des intégrales",
+    "calcul de primitive",
+    "passage à la limite"
   ],
   "objects": [
-    "somme de Riemann",
+    "somme finie",
     "fonction rationnelle",
-    "limite infinie"
+    "intégrale définie"
   ],
-  "content_hash": "eb8e0d136c493e139de17e2a2b459a4972a88f6960c9143eeca9778a94b991de",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:47:00.866Z",
+  "content_hash": "a9e881bf10c3ff956c737a63bbbfd7b4c7838e1ffaeba6b01377459103e667f9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:46:17.217Z",
   "previous_content_hash": "dbddca9a963c1061a2027a1b3bcccd16492afad0cf45b98794ce7f696a24d14c",
   "revalidated_at": "2026-09-01T13:56:32.176Z"
 }

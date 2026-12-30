@@ -1,0 +1,25 @@
+{
+  "uuid": "cUYC",
+  "source_path": "cours-sup/chap25/cUYC.tex",
+  "summary": "Résolution d'un système linéaire à deux équations et trois inconnues dépendant de deux paramètres réels. L'exercice demande de déterminer les valeurs des paramètres pour lesquelles le système est compatible et de décrire l'ensemble des solutions dans chaque cas.",
+  "concepts": [
+    "système linéaire",
+    "compatibilité",
+    "rang d'une matrice",
+    "paramètres",
+    "espace des solutions"
+  ],
+  "methods": [
+    "combinaison linéaire des équations",
+    "discussion de cas selon les paramètres",
+    "calcul du rang"
+  ],
+  "objects": [
+    "système linéaire paramétré",
+    "matrice des coefficients",
+    "ensemble de solutions"
+  ],
+  "content_hash": "70b5531f8d0766ea2c2bcbb0af3233420d295b2482df7046d1f850042adc3c94",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:55:25.795Z"
+}

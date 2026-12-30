@@ -1,26 +1,30 @@
 {
   "uuid": "sKFJ",
   "source_path": "exo7/2-L1/sKFJ.tex",
-  "summary": "On définit une fonction h(t) comme la borne supérieure de f(x) + t*g(x) pour x dans [a,b], où f et g sont continues. On demande de prouver la continuité de h.",
+  "summary": "Démontrer la continuité d'une fonction définie comme le supremum d'une famille paramétrée de fonctions continues sur un segment compact. L'exercice s'inscrit dans l'étude des propriétés de régularité des fonctions définies par des opérations de bornes supérieures.",
   "concepts": [
-    "continuité d'une fonction",
+    "continuité",
+    "supremum",
     "borne supérieure",
-    "fonction définie sur un intervalle",
-    "fonction réelle",
-    "supremum"
+    "compacité",
+    "bornitude",
+    "continuité lipschitzienne"
   ],
   "methods": [
-    "utilisation de la définition de continuité",
-    "analyse de la dépendance d'une fonction par rapport à un paramètre"
+    "estimation par majorant",
+    "inégalité triangulaire",
+    "échange de variables",
+    "démonstration de la continuité lipschitzienne"
   ],
   "objects": [
-    "fonction h(t)",
-    "fonctions f et g continues",
-    "intervalle [a,b]"
+    "fonction réelle d'une variable",
+    "famille paramétrée de fonctions",
+    "segment compact",
+    "fonction définie par un supremum"
   ],
-  "content_hash": "44cbd1af883443fbbf9f7ef310b796e3e9c7707528babf677cacfed9d435ec48",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:26:21.473Z",
+  "content_hash": "021370f35cdab53d240fdfb8cfbe67cef48d475a0bb5143fa21507445a161779",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:51:37.169Z",
   "previous_content_hash": "984428d87750c2a3e21535a8526a4da255aa1ac5249e98129e7de79893e13d80",
   "revalidated_at": "2026-09-01T13:56:32.538Z"
 }

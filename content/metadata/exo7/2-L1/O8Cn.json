@@ -1,28 +1,30 @@
 {
   "uuid": "O8Cn",
   "source_path": "exo7/2-L1/O8Cn.tex",
-  "summary": "L'exercice demande d'étudier le comportement asymptotique des points d'intersection entre la courbe représentative d'une fonction exponentielle rationnelle et une droite horizontale, puis de déterminer la limite d'une expression impliquant ces points.",
+  "summary": "Étude complète d'une fonction combinant une fraction et une exponentielle, incluant le tracé de sa courbe et l'analyse de ses asymptotes. L'exercice demande ensuite de déterminer les équivalents des abscisses des intersections avec une droite horizontale pour une grande valeur de l'ordonnée, et de calculer la limite d'une expression de la forme puissance avec base et exposant dépendants du paramètre.",
   "concepts": [
-    "développement limité",
-    "asymptotique",
-    "équation différentielle",
-    "limite de suite",
-    "comparaison de croissance"
+    "développements limités implicites",
+    "équivalents de fonctions",
+    "étude de variations",
+    "asymptotes",
+    "limite d'une suite",
+    "bijection locale"
   ],
   "methods": [
-    "approximation asymptotique",
-    "analyse de comportement à l'infini",
-    "comparaison de termes dominants"
+    "analyse asymptotique",
+    "utilisation de la réciproque d'une fonction",
+    "linéarisation du logarithme",
+    "calcul de dérivée"
   ],
   "objects": [
-    "fonction exponentielle rationnelle",
-    "droite horizontale",
-    "points d'intersection",
-    "limite de suite"
+    "fonction exponentielle",
+    "courbe représentative",
+    "paramètre réel positif",
+    "abscisses d'intersection"
   ],
-  "content_hash": "616b5b276b15c9fc8747e1e7f0a40b805917def03c595bb72e0650ce10156642",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:29:42.208Z",
+  "content_hash": "4c6def78197232e26e78312a893f45aee6e30a0308db4183b4adef67c2f54447",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:09:35.211Z",
   "previous_content_hash": "d30279505c49e0c6d0517e292de77460741647fbeb3ac78a9f3ffc488587b81c",
   "revalidated_at": "2026-09-01T13:56:29.427Z"
 }

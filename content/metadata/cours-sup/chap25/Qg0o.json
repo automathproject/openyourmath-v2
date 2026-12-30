@@ -1,0 +1,25 @@
+{
+  "uuid": "Qg0o",
+  "source_path": "cours-sup/chap25/Qg0o.tex",
+  "summary": "Résolution d'un système linéaire à trois inconnues dont les coefficients sont les puissances successives des racines d'un polynôme cubique. L'exercice exploite la structure de Vandermonde du système et les relations entre coefficients et racines pour exprimer les solutions en fonction des racines du polynôme.",
+  "concepts": [
+    "déterminant de Vandermonde",
+    "système linéaire carré",
+    "relations entre coefficients et racines",
+    "polynôme dérivé",
+    "racines distinctes"
+  ],
+  "methods": [
+    "élimination de variables",
+    "utilisation des relations de Newton",
+    "calcul du déterminant de Vandermonde"
+  ],
+  "objects": [
+    "système linéaire",
+    "polynôme cubique",
+    "racines d'un polynôme"
+  ],
+  "content_hash": "b43375ecf70d2535a444e2c96a54aaf3a5a1cb035d4b1ce670c93861d8f953fa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:53:21.265Z"
+}

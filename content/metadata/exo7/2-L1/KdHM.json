@@ -1,28 +1,27 @@
 {
   "uuid": "KdHM",
   "source_path": "exo7/2-L1/KdHM.tex",
-  "summary": "On considère une fonction continue sur [0,1] dont les intégrales avec les monômes x^k pour k=0 à n sont toutes nulles. On demande de prouver que cette fonction admet au moins n+1 zéros distincts dans l'intervalle ouvert ]0,1[.",
+  "summary": "L'exercice demande de démontrer qu'une fonction continue sur [0,1], dont les moments d'ordre 0 à n sont nuls, possède au moins n+1 zéros distincts dans l'intervalle ouvert ]0,1[.",
   "concepts": [
-    "fonction continue",
-    "intégrale",
-    "zéros d'une fonction",
-    "polynôme de degré n",
-    "théorème de Rolle",
-    "théorème des valeurs intermédiaires"
+    "continuité",
+    "intégrale de Riemann",
+    "linéarité de l'intégrale",
+    "théorème des valeurs intermédiaires",
+    "polynôme"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation des intégrales successives",
-    "application du théorème de Rolle"
+    "construction d'un polynôme auxiliaire",
+    "étude du signe d'une fonction"
   ],
   "objects": [
     "fonction continue",
-    "monômes",
-    "zéros de fonction"
+    "polynôme de degré n",
+    "intégrale définie"
   ],
-  "content_hash": "2cfe70adbbd21e3f78056c323e6773f0cbc075cd10da551dd5b919c8b0f85c04",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:35:41.310Z",
+  "content_hash": "c01c11bd9dc37d1cf7042a64c02c796b23fa4534657ebc245183ad6b7898ac3b",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:37:31.831Z",
   "previous_content_hash": "6b1c0cc581fc880053d967c9b434dde97b9a0e7acdd37c05cf0b8260261236e6",
   "revalidated_at": "2026-09-01T13:56:29.120Z"
 }

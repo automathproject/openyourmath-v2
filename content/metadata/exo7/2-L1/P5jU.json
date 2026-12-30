@@ -1,30 +1,31 @@
 {
   "uuid": "P5jU",
   "source_path": "exo7/2-L1/P5jU.tex",
-  "summary": "Calculer deux limites impliquant des fonctions exponentielles et des suites. La première limite concerne une fonction de variable réelle, la seconde une suite réelle.",
+  "summary": "Calcul de deux limites indéterminées impliquant des fonctions exponentielles et des puissances variables. La première demande l'évaluation d'un quotient de fonctions en un point singulier, tandis que la seconde concerne la limite d'une suite de la forme puissance d'une expression tendant vers 1.",
   "concepts": [
+    "limite d'une fonction",
+    "limite d'une suite",
+    "dérivabilité",
     "développement limité",
-    "limite de fonctions",
-    "limite de suites",
-    "croissance comparée",
-    "fonction exponentielle",
-    "fonction puissance"
+    "équivalent infinitésimal",
+    "limite indéterminée"
   ],
   "methods": [
-    "développement limité",
-    "comparaison des croissances",
-    "standardisation",
-    "changement de variable"
+    "règle de l'Hôpital",
+    "développement limité à l'ordre 1",
+    "développement limité à l'ordre 2",
+    "changement de variable",
+    "utilisation de l'équivalent de la forme (1+u)^n"
   ],
   "objects": [
-    "limite de fonction",
-    "limite de suite",
     "fonction exponentielle",
-    "fonction puissance"
+    "fonction puissance",
+    "suite numérique",
+    "quotient de fonctions"
   ],
-  "content_hash": "9c04b7832bc5a2bd7a132736953361a928721533d41ec3f80b7d9361429d798b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:30:04.987Z",
+  "content_hash": "a655d7ad60538f3355cd5e4f9111c0db59be6902846cd5477645083c0d45aa1e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:10:03.300Z",
   "previous_content_hash": "cc05917aa363a1ee2605478d0f59270fd2e3e71b4103cee90586c76395b48520",
   "revalidated_at": "2026-09-01T13:56:29.509Z"
 }

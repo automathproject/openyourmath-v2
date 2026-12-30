@@ -1,26 +1,29 @@
 {
   "uuid": "oc7E",
   "source_path": "exo7/2-L1/oc7E.tex",
-  "summary": "On considère une fonction de classe C² sur ℝ vérifiant une inégalité fonctionnelle. On demande de prouver une inégalité liant la fonction, sa dérivée première et sa dérivée seconde.",
+  "summary": "Démontrer une inégalité différentielle impliquant la fonction, sa dérivée première et sa dérivée seconde, à partir d'une hypothèse d'inégalité fonctionnelle sur les valeurs de la fonction en x+y et x-y. L'exercice se situe dans le cadre de l'analyse réelle et de la dérivabilité des fonctions de classe C^2.",
   "concepts": [
-    "fonction de classe C²",
-    "inégalité fonctionnelle",
-    "dérivée première",
-    "dérivée seconde",
+    "dérivabilité",
+    "maximum local",
+    "conditions nécessaires d'optimalité",
+    "formule de Taylor-Young",
+    "règle de la chaîne",
     "inégalité différentielle"
   ],
   "methods": [
-    "manipulation d'inégalités",
-    "dérivation",
-    "analyse des conditions de régularité"
+    "construction d'une fonction auxiliaire",
+    "étude du signe de la dérivée seconde",
+    "calcul de dérivées successives",
+    "argument par l'absurde"
   ],
   "objects": [
-    "fonction réelle",
-    "dérivées premières et secondes"
+    "fonction de classe C^2",
+    "fonction auxiliaire d'une variable",
+    "dérivées première et seconde"
   ],
-  "content_hash": "cdb6b816a7e8e659ff3fb514500ba160a7654f258dac2139e675bb2244c19731",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:18:43.161Z",
+  "content_hash": "37224294dfbb166c448d8d93b7c575e7a73bb921e57209e1d05c144fdeba41fa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:39:33.057Z",
   "previous_content_hash": "2ad8a70fea57cc4d97c0f81db2988069d6bae7faae4ce4d552b8496c04fc6d8c",
   "revalidated_at": "2026-09-01T13:56:32.222Z"
 }

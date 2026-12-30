@@ -1,0 +1,25 @@
+{
+  "uuid": "cUSb",
+  "source_path": "cours-sup/chap12/cUSb.tex",
+  "summary": "L'exercice demande d'établir l'implication entre la dérivabilité classique et l'existence d'une dérivée symétrique en un point, puis de discuter la réciproque à l'aide d'un contre-exemple. Il s'agit de comparer ces deux notions de régularité locale pour une fonction réelle d'une variable.",
+  "concepts": [
+    "dérivabilité",
+    "dérivée symétrique",
+    "développement limité",
+    "limite d'une fonction",
+    "contre-exemple"
+  ],
+  "methods": [
+    "développement limité à l'ordre 1",
+    "calcul de limites",
+    "construction d'un contre-exemple"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "quotient symétrique",
+    "fonction valeur absolue"
+  ],
+  "content_hash": "88daeb073527700bd3c7e24bee6748c9a7c4172c09f093f1f1aff525c59c48d0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:32:08.491Z"
+}

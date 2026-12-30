@@ -1,24 +1,26 @@
 {
   "uuid": "FdGR",
   "source_path": "exo7/2-L1/FdGR.tex",
-  "summary": "Montrer l'existence d'au moins une solution pour deux équations polynomiales dans l'intervalle ]-1,1[.",
+  "summary": "Démontrer l'existence d'au moins une racine réelle pour deux polynômes de degré élevé dans un intervalle donné. L'exercice s'appuie sur l'évaluation de la fonction en des points stratégiques pour appliquer un théorème d'existence de zéro.",
   "concepts": [
     "théorème des valeurs intermédiaires",
-    "continuité des fonctions polynomiales",
-    "limite de fonctions polynomiales",
-    "fonction continue sur un intervalle"
+    "continuité des polynômes",
+    "existence de racine",
+    "étude de fonctions réelles"
   ],
   "methods": [
-    "évaluation de la fonction aux bornes de l'intervalle",
+    "évaluation de la fonction en des points spécifiques",
+    "changement de signe",
     "application du théorème des valeurs intermédiaires"
   ],
   "objects": [
-    "fonction polynomiale",
-    "intervalle réel"
+    "polynôme",
+    "intervalle ouvert",
+    "équation polynomiale"
   ],
-  "content_hash": "93494d23ba4907465812d7c45dcbcdf3e123ccccfd2bfd423b3a9ba04b3624f8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:15:53.969Z",
+  "content_hash": "57ac2e0603a9d1e04475c10d50ed30a88b34d8bc84677f1eac61d635c32ff405",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:10:44.322Z",
   "previous_content_hash": "ba11ee6a549a1a4f4425b8f6468f90c323ca6f26c83a22cb655fe0a93609ea49",
   "revalidated_at": "2026-09-01T13:56:28.767Z"
 }

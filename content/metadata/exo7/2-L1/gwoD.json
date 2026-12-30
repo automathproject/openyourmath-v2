@@ -1,28 +1,27 @@
 {
   "uuid": "gwoD",
   "source_path": "exo7/2-L1/gwoD.tex",
-  "summary": "L'exercice demande de montrer l'existence d'une subdivision particulière de l'intervalle [a, b] où chaque intégrale élémentaire sur un sous-intervalle est égale à 1/n de l'intégrale totale, puis d'étudier la limite d'une somme de valeurs de la fonction en des points spécifiques lorsque n tend vers l'infini.",
+  "summary": "L'exercice demande de prouver l'existence d'une subdivision d'un intervalle $[a,b]$ telle que l'intégrale d'une fonction continue strictement positive soit répartie équitablement sur chaque sous-intervalle. Il s'agit ensuite d'étudier la limite d'une somme associée aux points de cette subdivision quand le nombre de subdivisions tend vers l'infini.",
   "concepts": [
-    "intégrale définie",
-    "subdivision d'intervalle",
-    "fonction primitive",
+    "primitive",
+    "théorème fondamental de l'analyse",
+    "bijection",
     "fonction réciproque",
-    "convergence de suites",
-    "intégrale de fonction composée"
+    "sommes de Riemann",
+    "intégrale de Riemann"
   ],
   "methods": [
-    "utilisation de la fonction primitive",
-    "changement de variable",
-    "passage à la limite",
-    "calcul d'intégrale"
+    "construction d'une subdivision",
+    "calcul de limite de suite",
+    "composition de fonctions"
   ],
   "objects": [
-    "fonction intégrable",
-    "somme de Riemann",
-    "intervalle [a, b]",
-    "suite de points de subdivision"
+    "fonction continue strictement positive",
+    "subdivision d'un intervalle",
+    "intégrale définie",
+    "somme"
   ],
-  "content_hash": "b78452c0fcbd6b948642fc145c1b0fe326f9e4749632c202d31e11a65a78df78",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:34:29.032Z"
+  "content_hash": "e13241894fea2253e8aaefc93977d12e9491e2aceb71c16d2330a2a264f4faa9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:21.583Z"
 }

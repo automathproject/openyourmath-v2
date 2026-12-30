@@ -1,25 +1,30 @@
 {
   "uuid": "WHpC",
   "source_path": "exo7/2-L1/WHpC.tex",
-  "summary": "On considère deux fonctions positives u et v équivalentes tendant vers 0. On demande de montrer que l'expression (u^v - v^u)/(u-v) est équivalente à -ln(v).",
+  "summary": "Démontrer l'équivalent d'une expression fractionnaire impliquant des puissances de fonctions tendant vers zéro, dans le cas où les deux fonctions sont équivalentes. L'exercice s'inscrit dans le cadre de l'analyse asymptotique et des développements limités.",
   "concepts": [
-    "équivalence de fonctions",
+    "équivalent de fonctions",
+    "théorème des accroissements finis",
     "développement limité",
-    "limite de fonctions",
-    "comparaison asymptotique"
+    "asymptotique",
+    "continuité de la fonction exponentielle",
+    "propriété des logarithmes"
   ],
   "methods": [
-    "changement de variable",
-    "développement limité",
-    "comparaison d'équivalents"
+    "changement de variable par différence",
+    "application du théorème des accroissements finis",
+    "linéarisation par logarithme",
+    "analyse asymptotique des termes dominants"
   ],
   "objects": [
     "fonctions positives",
-    "expression algébrique"
+    "expression fractionnaire",
+    "logarithme népérien",
+    "exponentielle"
   ],
-  "content_hash": "4ec68b0747f3eaa5937d17e345802fd433689661ff786b629f98978f7e923acb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:32:48.850Z",
+  "content_hash": "ed0e8dcb1daf9bd6887e2d65f0070c402847cdf1080fc2bdb29e21a2adc70e78",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:12:44.094Z",
   "previous_content_hash": "d2b3e269b3d42f40cc80a1520b513a386c1ab34b44adce39b379fdac5f45fbfe",
   "revalidated_at": "2026-09-01T13:56:30.116Z"
 }

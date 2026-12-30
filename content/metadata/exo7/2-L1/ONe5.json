@@ -1,31 +1,25 @@
 {
   "uuid": "ONe5",
   "source_path": "exo7/2-L1/ONe5.tex",
-  "summary": "L'exercice demande d'interpréter géométriquement une intégrale discrète I_n et d'établir une majoration de l'erreur d'approximation d'une intégrale par I_n, en utilisant la dérivée seconde de la fonction.",
+  "summary": "L'exercice demande d'interpréter géométriquement la somme de Riemann associée à la méthode du point milieu et d'estimer l'erreur commise lors de l'approximation d'une intégrale par cette méthode.",
   "concepts": [
-    "intégrale définie",
-    "approximation d'intégrale",
-    "erreur d'approximation",
-    "dérivée seconde",
-    "majoration d'erreur",
-    "méthode des rectangles",
-    "continuité",
-    "dérivabilité"
-  ],
-  "methods": [
-    "interprétation géométrique",
-    "majoration d'erreur",
-    "utilisation de la dérivée seconde",
-    "estimation de la borne supérieure"
-  ],
-  "objects": [
-    "intégrale discrète I_n",
-    "fonction f(t)",
-    "dérivée seconde f''(t)",
-    "intervalle [a, b]",
+    "somme de Riemann",
+    "intégrale de Riemann",
+    "formule de Taylor-Lagrange",
+    "classe de fonctions C2",
     "erreur d'approximation"
   ],
-  "content_hash": "0ecf82fe2012d64dee991010445b34a7c814ec2051dc9613c3b2a8403346c0dd",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:32:38.894Z"
+  "methods": [
+    "méthode du point milieu",
+    "majoration",
+    "développement limité"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "intégrale définie",
+    "somme finie"
+  ],
+  "content_hash": "3ee5491ee0431a9107ef178e31e8bb4215d20041032bf5f39f11f503a8ae5af4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:38:36.415Z"
 }

@@ -1,26 +1,27 @@
 {
   "uuid": "xRhH",
   "source_path": "exo7/2-L1/xRhH.tex",
-  "summary": "Calculer la limite d'une somme de Riemann pour une fonction continue et monotone sur l'intervalle ]0,1]. L'énoncé demande d'évaluer la convergence d'une suite définie par une moyenne de valeurs de la fonction.",
+  "summary": "L'exercice demande de calculer la limite d'une somme de Riemann pour une fonction continue et monotone sur un intervalle semi-ouvert, sachant que l'intégrale impropre correspondante converge.",
   "concepts": [
-    "intégrale impropre",
     "somme de Riemann",
-    "convergence de suite",
-    "fonction continue",
-    "fonction monotone"
+    "intégrale impropre",
+    "convergence d'intégrale",
+    "fonction monotone",
+    "continuité"
   ],
   "methods": [
-    "approximation par les sommes de Riemann",
-    "passage à la limite"
+    "encadrement",
+    "comparaison avec une intégrale",
+    "théorème des gendarmes"
   ],
   "objects": [
-    "fonction définie sur un intervalle",
     "suite numérique",
-    "intégrale"
+    "fonction réelle d'une variable réelle",
+    "intégrale définie"
   ],
-  "content_hash": "f21a3646ea562da6e896be3c0a7d73aed5441fb0d3ee71ece8641c3c817022e8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:53:43.763Z",
+  "content_hash": "848de4cc7d8b41c97e9103b2c501892e8f2cd84fcabb576d5511505c56c876d0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:49.746Z",
   "previous_content_hash": "fe9ca8844c0af4e2e1f98f87e2043af197d51e0917dc65dadcff1f382c6ef9a1",
   "revalidated_at": "2026-09-01T13:56:32.928Z"
 }

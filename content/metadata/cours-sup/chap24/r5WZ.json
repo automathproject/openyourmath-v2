@@ -1,0 +1,26 @@
+{
+  "uuid": "r5WZ",
+  "source_path": "cours-sup/chap24/r5WZ.tex",
+  "summary": "L'exercice demande d'exprimer les coordonnées d'un vecteur dans une base non canonique donnée, à partir de ses coordonnées dans la base canonique de l'espace vectoriel R3. Il s'agit de déterminer la relation de changement de base entre les deux systèmes de coordonnées.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "coordonnées d'un vecteur",
+    "changement de base",
+    "indépendance linéaire",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "expression d'un vecteur comme combinaison linéaire",
+    "vérification de la liberté d'une famille de vecteurs"
+  ],
+  "objects": [
+    "vecteur de R3",
+    "base canonique",
+    "base non canonique",
+    "matrice de passage"
+  ],
+  "content_hash": "74c23f2d94247eedb6f367baff93289f6524dbfc0767c180601acce42438d655",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:05:44.618Z"
+}

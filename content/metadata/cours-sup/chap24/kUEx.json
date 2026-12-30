@@ -1,0 +1,25 @@
+{
+  "uuid": "kUEx",
+  "source_path": "cours-sup/chap24/kUEx.tex",
+  "summary": "Démontrer que la famille des fonctions exponentielles de la forme $t \\mapsto e^{kt}$, pour $k$ variant de 1 à $n$, est libre dans l'espace vectoriel des fonctions de $\\mathbb{R}$ dans $\\mathbb{R}$. L'exercice s'appuie sur l'analyse du comportement asymptotique des combinaisons linéaires de ces fonctions.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "espace vectoriel des fonctions",
+    "équivalent asymptotique",
+    "limite à l'infini",
+    "combinaison linéaire"
+  ],
+  "methods": [
+    "rédaction par l'absurde",
+    "analyse asymptotique",
+    "récurrence sur le rang de la famille"
+  ],
+  "objects": [
+    "famille de fonctions exponentielles",
+    "combinaison linéaire de fonctions",
+    "espace vectoriel $\\mathcal{F}(\\mathbb{R}, \\mathbb{R})$"
+  ],
+  "content_hash": "d6947807c02ac68d7f2ecbd5939c9b0069d0c93ae5750b6d172caa25917a6e7c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:01:30.023Z"
+}

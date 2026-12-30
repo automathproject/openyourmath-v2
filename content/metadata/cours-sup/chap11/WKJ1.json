@@ -1,0 +1,25 @@
+{
+  "uuid": "WKJ1",
+  "source_path": "cours-sup/chap11/WKJ1.tex",
+  "summary": "Démontrer que l'écart entre deux fonctions continues strictement ordonnées sur un segment est uniformément borné par une constante strictement positive. L'exercice s'appuie sur la propriété d'atteinte du minimum par une fonction continue sur un compact.",
+  "concepts": [
+    "continuité sur un segment",
+    "théorème des valeurs extrêmes",
+    "compacité",
+    "borne inférieure",
+    "opérations sur les fonctions continues"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "utilisation de la positivité stricte",
+    "argument par le minimum atteint"
+  ],
+  "objects": [
+    "fonctions continues",
+    "segment",
+    "différence de fonctions"
+  ],
+  "content_hash": "c9097b8f7ee3f154a813a887353ae88d5a61474bed0d8cb480eed2cf0b5f5d51",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:40:44.733Z"
+}

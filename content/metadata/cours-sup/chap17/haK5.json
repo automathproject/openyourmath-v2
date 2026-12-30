@@ -1,0 +1,28 @@
+{
+  "uuid": "haK5",
+  "source_path": "cours-sup/chap17/haK5.tex",
+  "summary": "L'exercice porte sur la vérification et les propriétés des fonctions harmoniques dans le plan, incluant le calcul direct du laplacien, la stabilité de l'harmonicité sous dérivation et la recherche de solutions radiales ou angulaires. Il s'agit de déterminer les fonctions de classe C2 satisfaisant l'équation de Laplace dans des domaines spécifiques.",
+  "concepts": [
+    "fonction harmonique",
+    "opérateur laplacien",
+    "équations aux dérivées partielles",
+    "théorème de Schwarz",
+    "équation différentielle ordinaire",
+    "dérivées partielles"
+  ],
+  "methods": [
+    "calcul direct des dérivées partielles",
+    "interversion des dérivations",
+    "changement de variable",
+    "résolution d'équation différentielle du premier ordre"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "logarithme de la norme",
+    "fonction de la variable angulaire",
+    "dérivées premières et secondes"
+  ],
+  "content_hash": "bc600cc5ad323d3d944cb32c13645f5f43547b5bfdada933e748a3faac9f6fda",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:34:53.152Z"
+}

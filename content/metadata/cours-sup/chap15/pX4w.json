@@ -1,0 +1,27 @@
+{
+  "uuid": "pX4w",
+  "source_path": "cours-sup/chap15/pX4w.tex",
+  "summary": "L'exercice demande de démontrer que le centre de courbure d'une parabole en un point donné et un point géométrique construit à partir de la normale et de la tangente partagent la même abscisse. Le contexte est la géométrie métrique des courbes planes, spécifiquement les propriétés de la parabole.",
+  "concepts": [
+    "courbure",
+    "centre de courbure",
+    "paramétrage de courbe plane",
+    "tangente et normale",
+    "angle de la tangente"
+  ],
+  "methods": [
+    "paramétrisation de la courbe",
+    "calcul du vecteur directeur de la normale",
+    "détermination des coordonnées par intersection de droites",
+    "calcul de la dérivée de l'angle de la tangente"
+  ],
+  "objects": [
+    "parabole",
+    "point de la courbe",
+    "droite normale",
+    "centre de courbure"
+  ],
+  "content_hash": "a8314e684146bc29a52f6b44a6df51a39b086cc07a820f568a69f6f7dedb8a78",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:02:35.326Z"
+}

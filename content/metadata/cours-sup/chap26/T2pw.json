@@ -1,0 +1,24 @@
+{
+  "uuid": "T2pw",
+  "source_path": "cours-sup/chap26/T2pw.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée de taille n dont les coefficients sont définis par une alternance de signes selon la somme des indices. L'exercice met en évidence la structure particulière des lignes de la matrice pour en déduire la valeur du déterminant.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "lignes proportionnelles",
+    "matrice carrée"
+  ],
+  "methods": [
+    "analyse de la structure des lignes",
+    "identification de lignes opposées",
+    "cas particulier n=1"
+  ],
+  "objects": [
+    "matrice carrée",
+    "coefficient alterné",
+    "ligne de matrice"
+  ],
+  "content_hash": "b284848c4bd8919c61ab0d95de0735cd18e001cba682a2349f23807e92c3e501",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:54:40.300Z"
+}

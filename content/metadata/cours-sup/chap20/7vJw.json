@@ -1,0 +1,29 @@
+{
+  "uuid": "7vJw",
+  "source_path": "cours-sup/chap20/7vJw.tex",
+  "summary": "L'exercice demande de déterminer l'ensemble des triplets d'entiers naturels non nuls satisfaisant l'équation de Pythagore. Il s'agit de caractériser les triplets pythagoriciens en passant par l'étude des triplets primitifs.",
+  "concepts": [
+    "équation diophantienne",
+    "plus grand commun diviseur",
+    "nombres premiers entre eux",
+    "parité",
+    "congruence",
+    "carré parfait",
+    "identité de Bézout",
+    "décomposition en facteurs premiers"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "étude modulo 4",
+    "paramétrisation",
+    "division euclidienne"
+  ],
+  "objects": [
+    "triplet d'entiers",
+    "équation de Pythagore",
+    "entier naturel"
+  ],
+  "content_hash": "eb0fa04772211761680ccae73cf2d255baf3b3b7ec230fdfbb2e1e21b6708aa4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:27:03.304Z"
+}

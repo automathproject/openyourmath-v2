@@ -1,30 +1,28 @@
 {
   "uuid": "lPYM",
   "source_path": "exo7/2-L1/lPYM.tex",
-  "summary": "L'exercice demande d'étudier les variations de la fonction f(x) = x^(1/x) définie sur ]0, +∞[ pour déterminer son maximum sur les entiers naturels strictement positifs. Ensuite, il s'agit d'en déduire une inégalité entre deux racines n-ième et m-ième de nombres entiers.",
+  "summary": "L'exercice demande d'étudier les variations de la fonction $x^{1/x}$ sur $[0, +\\infty[$ afin de déterminer le maximum de cette fonction sur l'ensemble des entiers naturels strictement positifs. Il s'agit ensuite d'exploiter ce résultat pour démontrer une inégalité impliquant les racines $n$-ièmes de deux entiers naturels quelconques.",
   "concepts": [
-    "limite de fonctions",
-    "continuité",
-    "dérivation",
-    "variations de fonctions",
-    "maximum d'une fonction",
-    "inégalités"
+    "étude des variations d'une fonction",
+    "dérivation de fonctions composées",
+    "logarithme népérien",
+    "monotonie d'une suite",
+    "maximum d'une fonction sur un ensemble discret"
   ],
   "methods": [
-    "étude des variations",
-    "calcul de dérivée",
-    "recherche de maximum",
-    "comparaison de racines"
+    "calcul de la dérivée",
+    "analyse du signe de la dérivée",
+    "comparaison de puissances entières",
+    "majoration par le maximum"
   ],
   "objects": [
-    "fonction réelle",
-    "suite numérique",
-    "racine n-ième",
-    "nombre réel positif"
+    "fonction réelle d'une variable réelle",
+    "ensemble des entiers naturels strictement positifs",
+    "racine n-ième d'un entier"
   ],
-  "content_hash": "93fc2fe61b120fc7e625032a3dc269aa2f6ce9b33c7ff2da7e6dacd993810019",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:24:27.264Z",
+  "content_hash": "420494fe75979194867fc091934228f71fd0c5699a1889dbb68b1ea83b0f7cc0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:46:18.761Z",
   "previous_content_hash": "2256af6a8c885ff42ec7d336a40cdb617f66c62a2907ce9427e20e5b66e30568",
   "revalidated_at": "2026-09-01T13:56:31.922Z"
 }

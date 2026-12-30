@@ -1,0 +1,29 @@
+{
+  "uuid": "LfQ0",
+  "source_path": "cours-sup/chap24/LfQ0.tex",
+  "summary": "Déterminer une base du sous-espace vectoriel engendré par une famille de fonctions exponentielles et hyperboliques. L'exercice consiste à identifier les relations de dépendance linéaire entre ces fonctions pour réduire la famille génératrice à une base.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "famille libre",
+    "famille liée",
+    "générateur",
+    "base",
+    "dimension",
+    "fonctions exponentielles",
+    "fonctions hyperboliques"
+  ],
+  "methods": [
+    "vérification de la liberté d'une famille",
+    "expression linéaire de vecteurs",
+    "lemme de réduction d'une famille liée"
+  ],
+  "objects": [
+    "famille de fonctions",
+    "sous-espace vectoriel",
+    "fonction exponentielle",
+    "fonction hyperbolique"
+  ],
+  "content_hash": "c518f6d81abcbded456a54e97abd7a177c9b05a55696762ff6691ca1463d0b5c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:53:37.593Z"
+}

@@ -1,26 +1,24 @@
 {
   "uuid": "846I",
   "source_path": "exo7/2-L1/846I.tex",
-  "summary": "Étudier la continuité des fonctions f(x) = x + √(x - E(x)) et g(x) = E(x) + √(x - E(x)), où E(x) désigne la partie entière de x.",
+  "summary": "L'exercice demande d'étudier la continuité de deux fonctions réelles définies à l'aide de la partie entière.",
   "concepts": [
-    "fonction continue",
+    "continuité",
+    "limite à gauche",
+    "limite à droite",
     "partie entière",
-    "racine carrée",
-    "domaine de définition",
-    "continuité sur un intervalle",
-    "limite de fonction"
+    "point de discontinuité"
   ],
   "methods": [
-    "étude du domaine de définition",
-    "calcul de limites",
-    "analyse des discontinuités"
+    "étude locale",
+    "calcul de limite",
+    "comparaison de limites"
   ],
   "objects": [
     "fonction réelle",
-    "partie entière",
-    "racine carrée"
+    "intervalle"
   ],
-  "content_hash": "c3ffa65e03915d13da2063065801c7b372950b594867a942a6abd585ce939c31",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:44:04.876Z"
+  "content_hash": "faf88747de9e088371dfff8299308e74c7e397896a543bf3bcf5264af9fa2a43",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:54:13.860Z"
 }

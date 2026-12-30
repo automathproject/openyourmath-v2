@@ -1,0 +1,27 @@
+{
+  "uuid": "I9s9",
+  "source_path": "cours-sup/chap14/I9s9.tex",
+  "summary": "Déterminer le développement limité de la fonction f(x) = 2/sin²(x) + 1/ln(cos(x)) au voisinage de 0 afin d'en étudier le comportement local. L'exercice vise à identifier le prolongement continu et dérivable de la fonction en 0, ainsi que la position de sa courbe par rapport à sa tangente.",
+  "concepts": [
+    "développement limité",
+    "étude locale d'une fonction",
+    "prolongement continu",
+    "dérivabilité",
+    "tangente à une courbe",
+    "parité d'une fonction"
+  ],
+  "methods": [
+    "développement limité de fonctions composées",
+    "développement limité de fonctions inverses",
+    "annulation des termes singuliers",
+    "détermination de l'ordre de développement nécessaire"
+  ],
+  "objects": [
+    "fonction rationnelle en sin(x) et cos(x)",
+    "logarithme népérien",
+    "tangente à la courbe représentative"
+  ],
+  "content_hash": "5a66df382e9f4437140c084194265651e9ea3b813e00d1bf1b7ab00e511c801a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:06:44.703Z"
+}

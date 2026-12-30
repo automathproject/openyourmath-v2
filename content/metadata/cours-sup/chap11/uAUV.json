@@ -1,0 +1,27 @@
+{
+  "uuid": "uAUV",
+  "source_path": "cours-sup/chap11/uAUV.tex",
+  "summary": "Démontrer l'existence d'une constante multiplicative strictement supérieure à 1 qui minorise uniformément une fonction continue positive par une autre, sur un segment compact. L'exercice s'appuie sur la comparaison de deux fonctions continues strictement positives sur un intervalle fermé borné.",
+  "concepts": [
+    "continuité sur un segment",
+    "théorème des valeurs extrêmes",
+    "existence d'un minimum",
+    "quotient de fonctions continues",
+    "bornes d'une fonction continue"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "étude de la continuité d'un quotient",
+    "application du théorème des valeurs extrêmes",
+    "déduction d'une inégalité uniforme"
+  ],
+  "objects": [
+    "fonctions continues réelles",
+    "segment compact",
+    "quotient de fonctions",
+    "constante multiplicative"
+  ],
+  "content_hash": "6f473481fd0e56869eb676989df156d95d3160b7be4deff6cb8542641fd3a309",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:53:39.002Z"
+}

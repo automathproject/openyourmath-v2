@@ -1,26 +1,27 @@
 {
   "uuid": "9FaQ",
   "source_path": "exo7/2-L1/9FaQ.tex",
-  "summary": "On considère une fonction continue sur un intervalle [a,b] et dérivable sur ]a,b]. On demande de montrer que si la limite de la dérivée en a existe, alors la fonction est dérivable en a.",
+  "summary": "Démontrer qu'une fonction continue sur un segment et dérivable sur l'intervalle ouvert associé est dérivable en l'extrémité gauche si la dérivée admet une limite finie en ce point. L'exercice vise à établir l'existence de la dérivée en un point de bord à partir du comportement asymptotique de la dérivée.",
   "concepts": [
-    "continuité",
     "dérivabilité",
     "limite de fonction",
-    "théorème de dérivabilité"
+    "théorème des valeurs intermédiaires",
+    "théorème des accroissements finis",
+    "continuité"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la dérivée",
-    "limite de la dérivée"
+    "application du théorème des accroissements finis",
+    "argument par encadrement",
+    "calcul de la limite du taux d'accroissement"
   ],
   "objects": [
-    "fonction continue",
-    "dérivée",
-    "intervalle"
+    "fonction réelle d'une variable",
+    "taux d'accroissement",
+    "limite finie"
   ],
-  "content_hash": "d42c300293918c7eac6850aefd3700219b36c9a3c742c79b3e58fa48747f4403",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:58:23.459Z",
+  "content_hash": "b8571f3be38674aa1abf81c994034b19bf0b3044c30b21abb3c3e4575aa48db5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:15:25.427Z",
   "previous_content_hash": "60f2e7c313d84c6c7bc19e094a2a4dccb165a967c415d9cb16d3b37519b6b3dc",
   "revalidated_at": "2026-09-01T13:56:28.324Z"
 }

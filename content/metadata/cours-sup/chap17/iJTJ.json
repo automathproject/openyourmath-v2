@@ -1,0 +1,25 @@
+{
+  "uuid": "iJTJ",
+  "source_path": "cours-sup/chap17/iJTJ.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction de deux variables, définie par une intégrale dépendant de ses variables, est de classe C¹ sur le plan réel. Il s'agit ensuite de calculer explicitement ses dérivées partielles.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "dérivées partielles",
+    "classe C¹",
+    "intégrale dépendant d'un paramètre",
+    "continuité des fonctions"
+  ],
+  "methods": [
+    "décomposition de l'intégrale",
+    "application du théorème fondamental de l'analyse",
+    "vérification de la continuité des dérivées partielles"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "intégrale définie",
+    "fonction continue"
+  ],
+  "content_hash": "f5ed5cd5126a2549683c77a97bae3bc1e3f21e26ac30945664cf31ec7617534c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:15:05.995Z"
+}

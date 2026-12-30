@@ -1,0 +1,24 @@
+{
+  "uuid": "clex",
+  "source_path": "cours-sup/chap27/clex.tex",
+  "summary": "Démontrer une majoration de la somme des valeurs absolues des coefficients d'une matrice orthogonale réelle. L'exercice s'appuie sur la propriété des lignes de la matrice pour établir une inégalité globale.",
+  "concepts": [
+    "matrice orthogonale",
+    "inégalité de Cauchy-Schwarz",
+    "norme euclidienne",
+    "somme double"
+  ],
+  "methods": [
+    "application de l'inégalité de Cauchy-Schwarz",
+    "somme sur les indices",
+    "utilisation de la norme des lignes"
+  ],
+  "objects": [
+    "matrice carrée",
+    "coefficients de la matrice",
+    "vecteur ligne"
+  ],
+  "content_hash": "3440575c90fcca750db49acdb052b1d997a9508ff20c44ebe9238fee1303c717",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:25:33.824Z"
+}

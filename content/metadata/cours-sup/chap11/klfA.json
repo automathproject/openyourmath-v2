@@ -1,0 +1,25 @@
+{
+  "uuid": "klfA",
+  "source_path": "cours-sup/chap11/klfA.tex",
+  "summary": "Déterminer un équivalent d'une fonction de la forme puissance moins un lorsque la variable tend vers l'infini. L'exercice s'inscrit dans l'étude des croissances comparées et des fonctions équivalentes en analyse réelle.",
+  "concepts": [
+    "équivalent de fonction",
+    "croissances comparées",
+    "développement limité",
+    "limite en l'infini",
+    "propriété asymptotique de l'exponentielle"
+  ],
+  "methods": [
+    "linéarisation par logarithme",
+    "équivalent de l'exponentielle au voisinage de zéro",
+    "analyse asymptotique du produit"
+  ],
+  "objects": [
+    "fonction exponentielle composée",
+    "produit de fonctions",
+    "logarithme népérien"
+  ],
+  "content_hash": "096dcb9ce704ace7a2351769a710e95bc129b38652777530d273cfd7bc100825",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:45:53.302Z"
+}

@@ -1,30 +1,28 @@
 {
   "uuid": "kI6z",
   "source_path": "exo7/2-L1/kI6z.tex",
-  "summary": "Calculer six limites de fonctions réelles impliquant des fonctions trigonométriques et des expressions algébriques en 0.",
+  "summary": "Calcul de six limites de fonctions réelles au voisinage de zéro, impliquant des expressions trigonométriques et des formes indéterminées. L'exercice met en jeu des limites classiques du sinus et du cosinus ainsi que des situations où la limite n'existe pas.",
   "concepts": [
     "limite de fonction",
-    "fonction trigonométrique",
-    "limite en un point",
-    "limite à droite",
-    "limite à gauche",
-    "continuité"
+    "forme indéterminée",
+    "limites trigonométriques classiques",
+    "équivalent infinitésimal",
+    "bornes d'une fonction"
   ],
   "methods": [
-    "standardisation",
-    "changement de variable",
-    "utilisation de limites connues",
-    "simplification algébrique"
+    "factorisation par les limites classiques",
+    "théorème des gendarmes",
+    "simplification algébrique d'expressions trigonométriques",
+    "analyse du signe pour l'existence de la limite"
   ],
   "objects": [
-    "fonction réelle",
-    "limite de fonction",
     "fonction trigonométrique",
-    "expression algébrique"
+    "fraction rationnelle en x",
+    "produit de fonctions"
   ],
-  "content_hash": "6697d5082cbbcef6114ecf52d33dffc803e598dccded69d6fae0b37fbd8920ae",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:24:03.129Z",
+  "content_hash": "37d5bd74db5f4e56b12053cd3d03655d364bd8bf5b61276cf05026034cf9c5f5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:45:16.462Z",
   "previous_content_hash": "a1bb8f47e815710d0e021b7317daab414f6d3fbcbce7c4d07fa3ad9bda78fb44",
   "revalidated_at": "2026-09-01T13:56:31.760Z"
 }

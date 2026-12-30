@@ -1,0 +1,28 @@
+{
+  "uuid": "Xjne",
+  "source_path": "cours-sup/chap27/Xjne.tex",
+  "summary": "L'exercice demande de démontrer le caractère linéaire d'une application définie sur un espace euclidien de dimension 3 à partir de deux vecteurs libres, puis de déterminer son noyau et son image. Le contexte est celui de l'algèbre linéaire dans un espace vectoriel euclidien orienté.",
+  "concepts": [
+    "endomorphisme",
+    "produit scalaire",
+    "orthogonalité",
+    "théorème du rang",
+    "indépendance linéaire",
+    "espace vectoriel euclidien"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "détermination du noyau par orthogonalité",
+    "calcul de la dimension de l'image",
+    "utilisation du théorème du rang"
+  ],
+  "objects": [
+    "application linéaire",
+    "système de vecteurs libres",
+    "noyau",
+    "image"
+  ],
+  "content_hash": "ce677862e6ec960799f2cb5103a4e4ad03d51fcbaf159b6159b7b907f0c016a8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:42:22.211Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "hzOE",
+  "source_path": "cours-sup/chap25/hzOE.tex",
+  "summary": "Déterminer le rang d'une application linéaire dépendant d'un paramètre réel et en déduire la compatibilité ainsi que le nombre de solutions d'un système linéaire. L'exercice demande ensuite de résoudre explicitement ce système en fonction du second membre et du paramètre.",
+  "concepts": [
+    "application linéaire",
+    "rang d'une matrice",
+    "système linéaire",
+    "compatibilité d'un système",
+    "paramètre réel",
+    "unicité de la solution"
+  ],
+  "methods": [
+    "élimination de Gauss",
+    "opérations élémentaires sur les lignes",
+    "analyse du rang selon un paramètre",
+    "résolution par substitution"
+  ],
+  "objects": [
+    "matrice augmentée",
+    "vecteur colonne",
+    "système d'équations linéaires",
+    "paramètre réel"
+  ],
+  "content_hash": "cbdf1cb1f160eef64e3b64d5efdb14413300340c1c22c4a2632a1d7e5a682999",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:56:40.164Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "cMFS",
+  "source_path": "cours-sup/chap23/cMFS.tex",
+  "summary": "Déterminer le sous-espace vectoriel engendré par la famille des suites canoniques à un seul terme non nul dans l'espace des suites réelles. L'exercice vise à caractériser l'ensemble des combinaisons linéaires finies de ces vecteurs de base.",
+  "concepts": [
+    "sous-espace vectoriel engendré",
+    "combinaison linéaire finie",
+    "famille de vecteurs",
+    "espace vectoriel des suites",
+    "vecteurs de base canonique"
+  ],
+  "methods": [
+    "écriture d'une combinaison linéaire finie",
+    "identification des coordonnées nulles",
+    "caractérisation par support fini"
+  ],
+  "objects": [
+    "suite de réels",
+    "vecteur de base",
+    "partie infinie de vecteurs"
+  ],
+  "content_hash": "a4236b6c5e73bb3b4b826e088fd0444c8b77e13bead333b96bb1e2ded3d912e1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:58:34.764Z"
+}

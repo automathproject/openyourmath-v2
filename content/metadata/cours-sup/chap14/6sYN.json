@@ -1,0 +1,29 @@
+{
+  "uuid": "6sYN",
+  "source_path": "cours-sup/chap14/6sYN.tex",
+  "summary": "Calcul des développements limités en zéro de six fonctions composées ou transformées (trigonométriques, exponentielles, logarithmiques) à des ordres précis. L'exercice met en œuvre la composition, l'élévation à une puissance et la manipulation d'expressions impliquant des fonctions usuelles.",
+  "concepts": [
+    "développement limité",
+    "composition de fonctions",
+    "élévation à une puissance",
+    "fonctions usuelles",
+    "asymptotique"
+  ],
+  "methods": [
+    "substitution de développement limité",
+    "composition de développements limités",
+    "élévation à une puissance",
+    "factorisation pour mise en forme standard"
+  ],
+  "objects": [
+    "fonction trigonométrique composée",
+    "exponentielle de racine carrée",
+    "carré de logarithme",
+    "racine carrée de somme trigonométrique",
+    "puissance de fonction trigonométrique",
+    "logarithme de somme exponentielle"
+  ],
+  "content_hash": "d5befffcc01dd0268092968d5d29939de47240c13533eb4eeb213a131905e5a5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:03:26.022Z"
+}

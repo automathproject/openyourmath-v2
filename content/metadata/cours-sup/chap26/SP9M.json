@@ -1,0 +1,25 @@
+{
+  "uuid": "SP9M",
+  "source_path": "cours-sup/chap26/SP9M.tex",
+  "summary": "L'exercice demande de déterminer le déterminant de l'endomorphisme de multiplication à gauche par une matrice carrée sur l'espace vectoriel des matrices. Il s'agit d'exprimer ce déterminant en fonction du déterminant de la matrice initiale.",
+  "concepts": [
+    "déterminant d'un endomorphisme",
+    "matrice d'une application linéaire",
+    "matrice par blocs",
+    "espace vectoriel des matrices",
+    "propriétés multiplicatives du déterminant"
+  ],
+  "methods": [
+    "construction de la matrice de l'endomorphisme dans une base",
+    "développement par blocs diagonaux",
+    "permutation de lignes et de colonnes"
+  ],
+  "objects": [
+    "matrice carrée",
+    "endomorphisme linéaire",
+    "matrice par blocs"
+  ],
+  "content_hash": "66a5e05383d9dd1521ef9b15318ab38820cefbb86e3a65a479675eeaa49680ef",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:54:05.326Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "AWUC",
+  "source_path": "cours-sup/chap14/AWUC.tex",
+  "summary": "Calcul de six limites de fonctions réelles en utilisant des développements limités pour lever des formes indéterminées. Les expressions impliquent des fonctions trigonométriques, exponentielles, logarithmiques et algébriques, avec des points d'accumulation en zéro ou à l'infini.",
+  "concepts": [
+    "développement limité",
+    "limite de fonction",
+    "forme indéterminée",
+    "équivalent infinitésimal",
+    "comportement asymptotique"
+  ],
+  "methods": [
+    "développement limité au voisinage d'un point",
+    "changement de variable",
+    "linéarisation par logarithme",
+    "simplification par équivalent"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "fonction exponentielle",
+    "fonction logarithmique",
+    "fraction rationnelle"
+  ],
+  "content_hash": "8ea33aa6e1a977d47478786b00d76584da328ab14be7376cfc16c283203a32bb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:04:59.336Z"
+}

@@ -1,29 +1,26 @@
 {
   "uuid": "thYp",
   "source_path": "exo7/2-L1/thYp.tex",
-  "summary": "Calculer la limite d'une somme de Riemann pondérée par 1/n², où la fonction f est continue sur [0,1].",
+  "summary": "L'exercice demande de calculer la limite d'une somme double impliquant les valeurs d'une fonction continue $f$ sur l'intervalle $[0,1]$. Il s'agit de déterminer la valeur limite d'une expression quadratique en termes de sommes de Riemann.",
   "concepts": [
     "somme de Riemann",
-    "limite de suite",
-    "fonction continue",
     "intégrale de Riemann",
-    "convergence uniforme",
-    "somme double"
+    "continuité",
+    "limite de suite"
   ],
   "methods": [
-    "approximation par intégrales",
-    "changement de variable",
-    "passage à la limite"
+    "développement d'un carré",
+    "linéarité de la limite",
+    "approximation d'une intégrale par des sommes de Riemann"
   ],
   "objects": [
-    "somme de Riemann",
     "fonction continue",
-    "suite numérique",
-    "intégrale"
+    "somme double",
+    "intégrale définie"
   ],
-  "content_hash": "e83fa201111eb339317799e7a7f47049fc8dc53b13f947f66a31c77b7ed32840",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:49:57.213Z",
+  "content_hash": "a0849ef80405f0211a075174031b1db40abc23d3a2667e06dd57007b54390f16",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:12.539Z",
   "previous_content_hash": "32592941cc14c421ef47023cfe965a2758ad33f4efc84934c372a203b5ef1c59",
   "revalidated_at": "2026-09-01T13:56:32.630Z"
 }

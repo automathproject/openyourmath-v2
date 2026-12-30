@@ -1,0 +1,26 @@
+{
+  "uuid": "GX3M",
+  "source_path": "cours-sup/chap08/GX3M.tex",
+  "summary": "Dénombrer les couples de parties d'un ensemble fini de cardinal n telles que la première est incluse dans la seconde. L'exercice s'inscrit dans le cadre du dénombrement combinatoire et de la théorie des ensembles.",
+  "concepts": [
+    "dénombrement",
+    "cardinal d'un ensemble fini",
+    "relation d'inclusion",
+    "ensemble des parties",
+    "formule du binôme",
+    "somme binomiale"
+  ],
+  "methods": [
+    "partition selon le cardinal de la première partie",
+    "bijection avec les sous-ensembles du complément",
+    "calcul de somme géométrique pondérée par des coefficients binomiaux"
+  ],
+  "objects": [
+    "couples de parties",
+    "ensemble fini",
+    "coefficient binomial"
+  ],
+  "content_hash": "e01627190c32d23245ec21921359a17b3f5773a2eea96480618cee38acd1e627",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:06:25.501Z"
+}

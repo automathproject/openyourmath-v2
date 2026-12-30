@@ -1,0 +1,27 @@
+{
+  "uuid": "JWwK",
+  "source_path": "cours-sup/chap05/JWwK.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients variables sur l'ensemble des réels strictement positifs. L'exercice demande d'utiliser un changement de variable logarithmique pour transformer l'équation en une équation à coefficients constants, puis d'en déduire la forme générale des solutions.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "équation d'Euler",
+    "équation différentielle à coefficients constants",
+    "changement de variable",
+    "espace vectoriel des solutions"
+  ],
+  "methods": [
+    "changement de variable logarithmique",
+    "calcul de dérivées composées",
+    "résolution par équation caractéristique",
+    "substitution dans l'équation différentielle"
+  ],
+  "objects": [
+    "équation différentielle du second ordre",
+    "fonction solution",
+    "combinaison linéaire de fonctions trigonométriques",
+    "logarithme népérien"
+  ],
+  "content_hash": "a0981c567a8b5c5100032c89ed562700df6180dea1abf988efdc5d4c7fd75212",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:28:58.598Z"
+}

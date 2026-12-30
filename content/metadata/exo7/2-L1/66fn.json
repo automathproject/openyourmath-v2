@@ -1,27 +1,27 @@
 {
   "uuid": "66fn",
   "source_path": "exo7/2-L1/66fn.tex",
-  "summary": "On étudie la limite d'une fonction croissante définie sur les réels positifs, avec une condition sur la différence de ses valeurs en x+1 et x. On demande de montrer que la limite de f(x)/x tend vers 0 en +∞.",
+  "summary": "L'exercice demande de démontrer que si une fonction croissante $f$ vérifie $\\lim_{x \\to +\\infty} (f(x+1)-f(x)) = 0$, alors $\\lim_{x \\to +\\infty} \\frac{f(x)}{x} = 0$. Une question de généralisation porte sur le cas où la limite de la différence est un réel $\\ell$.",
   "concepts": [
     "limite de fonction",
-    "fonction croissante",
+    "croissance d'une fonction",
     "bornitude sur un segment",
-    "inégalités",
-    "ε-δ"
+    "partie entière"
   ],
   "methods": [
-    "raisonnement par ε",
+    "raisonnement avec epsilon",
     "sommation d'inégalités",
-    "utilisation de la monotonie"
+    "majoration",
+    "encadrement"
   ],
   "objects": [
-    "fonction croissante",
-    "limite de fonction",
-    "segment d'intervalle"
+    "fonction réelle",
+    "suite numérique",
+    "limite à l'infini"
   ],
-  "content_hash": "b62510ab7e25003e7eec0b437e24e001124f7b21c707d35f985fa8f20b5958a8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:14:07.331Z",
+  "content_hash": "6581bccb3674af7f29404d63036b2c08efabda1c8863f94e881b4f384265d651",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:53:50.742Z",
   "previous_content_hash": "423ee4e306e9a73c646da65d9de7314cc3290d4b998cfad0808febe9a739a49c",
   "revalidated_at": "2026-09-01T13:56:28.119Z"
 }

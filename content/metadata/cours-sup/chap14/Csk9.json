@@ -1,0 +1,26 @@
+{
+  "uuid": "Csk9",
+  "source_path": "cours-sup/chap14/Csk9.tex",
+  "summary": "Déterminer la limite à l'infini d'une expression combinant une puissance d'un quotient de logarithmes et un facteur logarithmique. L'exercice met en jeu la manipulation d'indéterminations de type 1^infini via la forme exponentielle et l'analyse asymptotique fine.",
+  "concepts": [
+    "développement limité",
+    "équivalent",
+    "limite en l'infini",
+    "logarithme népérien",
+    "indétermination de type 1 à la puissance infinie"
+  ],
+  "methods": [
+    "passage à la forme exponentielle",
+    "développement limité au premier ordre",
+    "utilisation d'équivalents usuels",
+    "changement de variable implicite pour l'analyse asymptotique"
+  ],
+  "objects": [
+    "fonction réelle de variable réelle",
+    "quotient de logarithmes",
+    "expression exponentielle"
+  ],
+  "content_hash": "d6aaabf44a182375b558500dadd7ac0a148b2184b93d7fa6b090abe4fefada8f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:05:38.267Z"
+}

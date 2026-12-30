@@ -1,0 +1,26 @@
+{
+  "uuid": "dgzu",
+  "source_path": "cours-sup/chap14/dgzu.tex",
+  "summary": "Calculer le développement limité à l'ordre 10 en 0 de la fonction tangente en exploitant la relation différentielle liant la tangente à sa dérivée. L'exercice s'appuie sur une méthode itérative de primitivation successives et d'élévation au carré pour déterminer les coefficients du développement.",
+  "concepts": [
+    "développement limité",
+    "primitivation",
+    "parité des fonctions",
+    "fonction tangente",
+    "équation différentielle"
+  ],
+  "methods": [
+    "primitivation successives",
+    "élévation au carré de développement limité",
+    "exploitation de la parité",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "fonction tangente",
+    "développement limité",
+    "polynôme de Taylor"
+  ],
+  "content_hash": "82947de45165cbe32d069b366b86ab87f698b6c8a021d53cb88b19a9d8cb27d6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:15:13.577Z"
+}

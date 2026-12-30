@@ -1,0 +1,30 @@
+{
+  "uuid": "U329",
+  "source_path": "cours-sup/chap12/U329.tex",
+  "summary": "Calcul de la dérivée n-ième de sept fonctions usuelles (rationnelles, exponentielles, logarithmiques et trigonométriques). L'exercice vise à déterminer des formules générales pour ces dérivées d'ordre supérieur.",
+  "concepts": [
+    "dérivée n-ième",
+    "formule de Leibniz",
+    "récurrence",
+    "dérivabilité des fonctions réelles",
+    "dérivation des fonctions trigonométriques",
+    "dérivation des fonctions exponentielles"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "application de la formule de Leibniz",
+    "décomposition en éléments simples",
+    "utilisation de l'exponentielle complexe",
+    "simplification trigonométrique"
+  ],
+  "objects": [
+    "fonction rationnelle",
+    "produit de fonctions",
+    "fonction logarithmique",
+    "fonction trigonométrique",
+    "fonction exponentielle"
+  ],
+  "content_hash": "55977abd9fb22ab6e0e57c5e5f2a9f1c450ff2bc641d1a2cb87ac4a479603e92",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:28:29.505Z"
+}

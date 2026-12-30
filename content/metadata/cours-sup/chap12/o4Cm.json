@@ -1,0 +1,29 @@
+{
+  "uuid": "o4Cm",
+  "source_path": "cours-sup/chap12/o4Cm.tex",
+  "summary": "Analyse de la continuité, de la dérivabilité et de la possibilité de prolongement par continuité de fonctions réelles de variable réelle, incluant des cas limites aux bornes du domaine ou en des points singuliers. L'exercice demande de déterminer le domaine de définition, de prouver la continuité, d'étudier la dérivabilité sur tout le domaine (y compris aux points de prolongement) et de calculer les dérivées éventuelles.",
+  "concepts": [
+    "continuité d'une fonction",
+    "dérivabilité d'une fonction",
+    "prolongement par continuité",
+    "taux d'accroissement",
+    "théorème des gendarmes",
+    "équivalent infinitésimal"
+  ],
+  "methods": [
+    "calcul du taux d'accroissement",
+    "étude de la limite en un point",
+    "opérations sur les fonctions dérivables",
+    "utilisation d'équivalents"
+  ],
+  "objects": [
+    "fonction composée",
+    "produit de fonctions",
+    "fonction sinus",
+    "fonction arc sinus",
+    "fonction argument tangente"
+  ],
+  "content_hash": "a5c5e8ca656c54300b4eb5c59adeaa7cd153a82f6309cd263692b063128f02f3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:39:06.868Z"
+}

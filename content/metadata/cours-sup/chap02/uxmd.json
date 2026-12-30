@@ -1,0 +1,27 @@
+{
+  "uuid": "uxmd",
+  "source_path": "cours-sup/chap02/uxmd.tex",
+  "summary": "Déterminer l'équation polaire de cercles passant par l'origine à partir de leurs équations cartésiennes. En déduire les coordonnées du centre et la valeur du rayon de chaque cercle.",
+  "concepts": [
+    "coordonnées polaires",
+    "équation polaire d'une courbe",
+    "cercle",
+    "centre et rayon d'un cercle",
+    "changement de repère"
+  ],
+  "methods": [
+    "substitution des coordonnées polaires dans l'équation cartésienne",
+    "factorisation de l'équation polaire",
+    "identification de la forme canonique r = a cos(θ - α)",
+    "conversion des coordonnées polaires en coordonnées cartésiennes"
+  ],
+  "objects": [
+    "équation cartésienne d'un cercle",
+    "équation polaire",
+    "centre d'un cercle",
+    "rayon d'un cercle"
+  ],
+  "content_hash": "3c99e9429e95c47af2ed1c4c90585cc8cc4967f67d021852d257bb0a61384bc9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:03:39.054Z"
+}

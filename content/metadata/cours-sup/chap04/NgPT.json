@@ -1,0 +1,27 @@
+{
+  "uuid": "NgPT",
+  "source_path": "cours-sup/chap04/NgPT.tex",
+  "summary": "Simplification d'expressions trigonométriques composées impliquant les fonctions arcsinus, arccosinus et arctangente. L'exercice demande de réduire des expressions telles que cos(arcsin x) ou cos(3 arctan x) en fonctions algébriques de x en exploitant les propriétés des fonctions inverses et les identités trigonométriques.",
+  "concepts": [
+    "fonctions circulaires inverses",
+    "identités trigonométriques",
+    "formules de l'angle multiple",
+    "formules de l'angle double",
+    "domaine et image des fonctions inverses"
+  ],
+  "methods": [
+    "utilisation de l'identité fondamentale du cercle trigonométrique",
+    "application des formules de l'angle multiple",
+    "application des formules de l'angle double",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "expression trigonométrique composée",
+    "variable réelle",
+    "fonction arcsinus",
+    "fonction arctangente"
+  ],
+  "content_hash": "88198eedc06947bf324de16ffd075618334fb43872bbdb4654901c66f8cb8631",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:24:16.960Z"
+}

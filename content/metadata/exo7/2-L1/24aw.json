@@ -1,27 +1,28 @@
 {
   "uuid": "24aw",
   "source_path": "exo7/2-L1/24aw.tex",
-  "summary": "L'exercice demande de démontrer que la limite en +∞ d'une fonction continue par morceaux ou uniformément continue sur ℝ⁺, dont l'intégrale impropre converge, est nécessairement nulle.",
+  "summary": "L'exercice demande de démontrer que si l'intégrale impropre d'une fonction sur $\\mathbb{R}^+$ converge, alors la fonction tend vers 0, sous deux hypothèses différentes : d'une part si la fonction admet une limite en $+\\infty$, et d'autre part si elle est uniformément continue.",
   "concepts": [
     "intégrale impropre",
-    "limite de fonction",
-    "continuité par morceaux",
+    "convergence d'intégrale",
     "continuité uniforme",
-    "convergence d'intégrale"
+    "limite d'une fonction",
+    "continuité par morceaux"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation de la définition de l'intégrale impropre",
-    "propriétés des fonctions continues"
+    "critère de Cauchy pour les intégrales",
+    "majoration",
+    "utilisation de la définition de la continuité uniforme"
   ],
   "objects": [
-    "fonction continue par morceaux",
-    "fonction uniformément continue",
-    "intégrale impropre"
+    "fonction réelle",
+    "intégrale généralisée",
+    "suite de réels"
   ],
-  "content_hash": "103f3c63b858cc04d35c05b6d16ad8765d253ef8bc346f3833bb6118cb4b48b8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:28:02.563Z",
+  "content_hash": "a057e4f6fee648754719d0f3849dadfaf5efeb49860352d9ee5d5b84817fb2d3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:29:30.513Z",
   "previous_content_hash": "660439dd95131998016b0b26cd1ecc150049e074a7f323edf900509707def489",
   "revalidated_at": "2026-09-01T13:56:27.837Z"
 }

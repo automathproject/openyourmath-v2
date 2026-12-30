@@ -1,0 +1,27 @@
+{
+  "uuid": "PJcL",
+  "source_path": "cours-sup/chap27/PJcL.tex",
+  "summary": "Déterminer les vecteurs u, v et w dans un espace euclidien orienté de dimension 3 tels que leurs produits vectoriels successifs forment une base donnée. L'exercice implique d'analyser l'existence de la solution selon l'orientation de la base et de construire explicitement les vecteurs recherchés.",
+  "concepts": [
+    "produit vectoriel",
+    "produit mixte",
+    "orientation d'une base",
+    "base directe",
+    "base indirecte",
+    "identité vectorielle"
+  ],
+  "methods": [
+    "utilisation de l'identité du double produit vectoriel",
+    "calcul du produit mixte",
+    "analyse de l'orientation de la base",
+    "construction explicite par dualité"
+  ],
+  "objects": [
+    "vecteurs",
+    "base orthonormée",
+    "espace vectoriel euclidien de dimension 3"
+  ],
+  "content_hash": "768068ec9dc4c30d2cf672e99dd875026baf46a6917e3ef8bf6519a33146bb34",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:40:53.455Z"
+}

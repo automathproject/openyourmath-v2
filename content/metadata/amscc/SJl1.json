@@ -1,25 +1,26 @@
 {
   "uuid": "SJl1",
   "source_path": "amscc/SJl1.tex",
-  "summary": "L'exercice demande d'exprimer la limite d'une suite définie par un produit de termes logarithmiques sous forme d'intégrale de Riemann, puis de calculer cette intégrale en utilisant une intégration par parties.",
+  "summary": "L'exercice demande de déterminer la limite d'une suite définie par un produit fini. Le problème passe par l'étude du logarithme de cette suite pour aboutir au calcul d'une intégrale définie.",
   "concepts": [
-    "intégrale de Riemann",
-    "limite de suite",
-    "logarithme",
-    "intégration par parties",
-    "changement de variable"
+    "somme de Riemann",
+    "intégrale définie",
+    "continuité de la fonction exponentielle",
+    "propriétés du logarithme népérien",
+    "convergence de suite"
   ],
   "methods": [
-    "passage à la limite",
     "intégration par parties",
-    "changement de variable"
+    "passage à la limite",
+    "linéarisation d'un produit par le logarithme"
   ],
   "objects": [
     "suite numérique",
-    "produit de termes",
-    "intégrale définie"
+    "produit fini",
+    "fonction logarithme",
+    "intégrale de Riemann"
   ],
-  "content_hash": "f22910cf76b711122bd6273d9f8215d01e32b47fae4056db9fa93b641309095c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T04:38:46.643Z"
+  "content_hash": "8aaa01cfcd1e4de9bc1d301a794020d79039ff3f5e3380c4b15c6c6efd4b0df2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:17.302Z"
 }

@@ -1,32 +1,32 @@
 {
   "uuid": "aKoZ",
   "source_path": "exo7/2-L1/aKoZ.tex",
-  "summary": "L'exercice propose une série d'intégrales impropres à convergence ou divergence variable selon des conditions sur les paramètres. Il s'agit d'identifier les conditions de convergence pour chacune.",
+  "summary": "L'exercice propose d'étudier la convergence ou la divergence d'une série d'intégrales impropres sur divers intervalles, incluant des bornes infinies ou des points de discontinuité.",
   "concepts": [
     "intégrale impropre",
-    "convergence",
-    "divergence",
-    "condition de convergence",
-    "fonction exponentielle",
-    "fonction logarithmique",
-    "fonction trigonométrique"
+    "convergence d'intégrale",
+    "divergence d'intégrale",
+    "équivalent",
+    "critère de comparaison",
+    "intégrale de Riemann"
   ],
   "methods": [
-    "analyse de convergence",
-    "comparaison avec intégrales de référence",
+    "développement limité",
     "changement de variable",
-    "intégration par parties"
+    "intégration par parties",
+    "étude du comportement asymptotique",
+    "prolongement par continuité"
   ],
   "objects": [
-    "intégrale impropre",
+    "fonction rationnelle",
     "fonction exponentielle",
-    "fonction logarithmique",
+    "fonction logarithme",
     "fonction trigonométrique",
-    "paramètre de convergence"
+    "intégrale généralisée"
   ],
-  "content_hash": "383a0fea0a45433be7b728ed2ea7b31109124c09fcb284fd2dfaf69f581ef4fe",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:42:25.864Z",
+  "content_hash": "6e3162bf55b18d4c4696cec875033c577682e4cb7aa6174c0077fa1bff6f592b",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:42:45.240Z",
   "previous_content_hash": "f02b298495333129b3e4c35999ed9e8c07df0c988ba5d1c7978497d65fc70969",
   "revalidated_at": "2026-09-01T13:56:30.403Z"
 }

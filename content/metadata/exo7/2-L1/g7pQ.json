@@ -1,26 +1,28 @@
 {
   "uuid": "g7pQ",
   "source_path": "exo7/2-L1/g7pQ.tex",
-  "summary": "On considère une fonction continue et dérivable sur [a, +∞[ avec une limite finie en +∞ égale à f(a). On demande de prouver l'existence d'un point c > a où la dérivée s'annule.",
+  "summary": "Démontrer l'existence d'un point critique pour une fonction dérivable sur un demi-intervalle non borné, sous la condition que la limite de la fonction à l'infini soit égale à sa valeur en l'origine de l'intervalle. L'exercice s'inscrit dans le cadre de l'analyse des fonctions réelles et des théorèmes fondamentaux de la dérivation.",
   "concepts": [
     "théorème de Rolle",
-    "limite de fonction",
-    "continuité",
+    "théorème des valeurs extrêmes",
     "dérivabilité",
-    "théorème des accroissements finis"
+    "continuité",
+    "limite à l'infini",
+    "point critique"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "application du théorème de Rolle"
+    "réduction à un intervalle borné",
+    "argument par l'existence d'un maximum local",
+    "condition nécessaire pour un extremum local"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle semi-infini",
-    "dérivée"
+    "fonction réelle d'une variable",
+    "demi-intervalle non borné",
+    "dérivée première"
   ],
-  "content_hash": "ed978c3e1b66bc6497092f4adb8aeb6f7f686b9e65138caadce60b721f4583d1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:15:30.436Z",
+  "content_hash": "fdf4c540caa1fa0084a33f243a08360fda7479bf58a8f1e7401588f456c13ca5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:34:32.343Z",
   "previous_content_hash": "2b663966474baa2d3984e5d21ba66f03defe1025fb97e6b1552e4176945fc825",
   "revalidated_at": "2026-09-01T13:56:31.114Z"
 }

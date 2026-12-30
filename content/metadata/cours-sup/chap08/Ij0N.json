@@ -1,0 +1,26 @@
+{
+  "uuid": "Ij0N",
+  "source_path": "cours-sup/chap08/Ij0N.tex",
+  "summary": "L'exercice demande de dénombrer les configurations de huit tours sur un échiquier 8x8 sans qu'elles ne s'attaquent mutuellement, puis de démontrer que le nombre de tours situées sur des cases blanches est toujours pair. Le contexte est celui d'un problème classique de dénombrement combinatoire sur une grille.",
+  "concepts": [
+    "dénombrement",
+    "bijection",
+    "parité",
+    "permutation",
+    "cardinal d'un ensemble"
+  ],
+  "methods": [
+    "encodage par application bijective",
+    "analyse de parité de sommes",
+    "comptage par factorielle"
+  ],
+  "objects": [
+    "échiquier",
+    "permutation",
+    "somme d'entiers",
+    "couleur de case"
+  ],
+  "content_hash": "80ed10063ede3055c54f6e73b8dd04866ea4318db71921f61e4f9d109833c910",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:06:50.061Z"
+}

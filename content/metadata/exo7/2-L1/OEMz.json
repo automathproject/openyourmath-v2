@@ -1,27 +1,24 @@
 {
   "uuid": "OEMz",
   "source_path": "exo7/2-L1/OEMz.tex",
-  "summary": "L'exercice demande de démontrer une formule d'intégration par parties pour une fonction f deux fois dérivable, puis d'en déduire un encadrement de l'intégrale en fonction des bornes de la dérivée seconde.",
+  "summary": "L'exercice demande d'établir une formule reliant l'intégrale d'une fonction deux fois dérivable à ses valeurs aux bornes et à l'intégrale de sa dérivée seconde. Il s'agit ensuite d'utiliser ce résultat pour encadrer l'intégrale de la fonction à partir d'un encadrement de sa dérivée seconde.",
   "concepts": [
     "intégration par parties",
-    "dérivée seconde",
-    "inégalité des accroissements finis",
-    "fonction convexe",
-    "théorème fondamental de l'analyse"
+    "linéarité de l'intégrale",
+    "propriété de monotonie de l'intégrale",
+    "classe C2"
   ],
   "methods": [
-    "développement en série",
-    "changement de variable",
-    "intégration par parties itérée",
-    "majoration/minoration d'intégrale"
+    "intégration par parties successives",
+    "encadrement d'intégrales",
+    "calcul d'intégrale de polynôme"
   ],
   "objects": [
     "fonction deux fois dérivable",
-    "dérivée seconde",
-    "intégrale bornée",
-    "bornes de la dérivée seconde"
+    "intégrale définie",
+    "polynôme du second degré"
   ],
-  "content_hash": "acdfcb1d141eb460110ec265e1074cf734073bfe1fceaf35f616d3a5133cd2f9",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:32:36.166Z"
+  "content_hash": "d42155bcff541acaafa7f43d086b48c88947ac1d184570c59c16879ea6322945",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:38:31.012Z"
 }

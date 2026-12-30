@@ -1,0 +1,26 @@
+{
+  "uuid": "qio9",
+  "source_path": "cours-sup/chap24/qio9.tex",
+  "summary": "Démontrer qu'un sous-espace vectoriel strict d'un espace vectoriel de dimension finie admet une infinité de supplémentaires. L'exercice consiste à construire explicitement une famille paramétrée de sous-espaces supplémentaires distincts.",
+  "concepts": [
+    "somme directe",
+    "supplémentaire",
+    "base incomplète",
+    "complétion d'une base",
+    "indépendance linéaire",
+    "dimension finie"
+  ],
+  "methods": [
+    "construction paramétrée",
+    "vérification de l'indépendance linéaire",
+    "preuve par l'absurde"
+  ],
+  "objects": [
+    "sous-espace vectoriel",
+    "famille de vecteurs",
+    "base"
+  ],
+  "content_hash": "5aed02a427f224b900ab25b547cd9ff6736d8de9bbe0e97bffd5a3e138eb7634",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:05:04.406Z"
+}

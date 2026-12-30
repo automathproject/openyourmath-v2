@@ -1,30 +1,31 @@
 {
   "uuid": "4WN2",
   "source_path": "exo7/2-L1/4WN2.tex",
-  "summary": "L'exercice propose plusieurs limites à calculer en utilisant des développements limités. Les fonctions impliquées sont des combinaisons de fonctions trigonométriques, hyperboliques et exponentielles.",
+  "summary": "Calcul de limites de fonctions impliquant des expressions trigonométriques, hyperboliques et exponentielles, souvent sous forme de formes indéterminées. L'exercice demande de déterminer la valeur limite ou le comportement asymptotique de ces expressions lorsque la variable tend vers zéro, l'infini ou une valeur singulière.",
   "concepts": [
     "développement limité",
-    "limite de fonctions",
+    "équivalent infinitésimal",
+    "limite de fonction",
     "fonctions trigonométriques",
     "fonctions hyperboliques",
-    "fonctions exponentielles",
-    "comparaison de croissance"
+    "comportement asymptotique"
   ],
   "methods": [
-    "développement limité d'ordre 2 ou 3",
-    "simplification algébrique",
-    "comparaison de termes dominants",
-    "utilisation de propriétés asymptotiques"
+    "développement limité au voisinage d'un point",
+    "factorisation et simplification algébrique",
+    "changement de variable",
+    "utilisation d'équivalents standards",
+    "analyse du terme dominant"
   ],
   "objects": [
-    "limites de fonctions",
-    "fonctions trigonométriques",
-    "fonctions hyperboliques",
-    "fonctions exponentielles"
+    "quotient de fonctions",
+    "produit de fonctions",
+    "différence de puissances",
+    "logarithme de fonction hyperbolique"
   ],
-  "content_hash": "280b0d47c4077b2ad38cb14e1686d63336c6a804254ac34fd7a8e9fe3036346d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:22:42.909Z",
+  "content_hash": "c38ab9e50633b20214c55f2b436ede9e35c025db6a19071b835932ef9dee067d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:02:39.741Z",
   "previous_content_hash": "008fe99cb92e6eccd74d5b3d10be34985d45decb7afa269fc2c2c49591b5b35b",
   "revalidated_at": "2026-09-01T13:56:28.012Z"
 }

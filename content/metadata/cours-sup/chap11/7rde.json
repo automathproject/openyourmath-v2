@@ -1,0 +1,25 @@
+{
+  "uuid": "7rde",
+  "source_path": "cours-sup/chap11/7rde.tex",
+  "summary": "L'exercice demande de démontrer que la fonction $f(x)=\\cos(\\ln(x))$ ne possède pas de limite lorsque $x$ tend vers $+\\infty$.",
+  "concepts": [
+    "limite de fonction",
+    "limite de suite",
+    "unicité de la limite",
+    "caractérisation séquentielle de la limite"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "construction de suites",
+    "étude de valeurs particulières"
+  ],
+  "objects": [
+    "fonction composée",
+    "suite numérique",
+    "fonction trigonométrique",
+    "fonction logarithme népérien"
+  ],
+  "content_hash": "2df007916550852c4e28dda150330f5e2b96e3a629a144247e312a1d62306ad7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:54:10.910Z"
+}

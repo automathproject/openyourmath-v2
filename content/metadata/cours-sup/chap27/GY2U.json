@@ -1,0 +1,25 @@
+{
+  "uuid": "GY2U",
+  "source_path": "cours-sup/chap27/GY2U.tex",
+  "summary": "Démontrer que la puissance entière d'une matrice de produit scalaire dans un espace euclidien est elle-même la matrice d'un produit scalaire. L'exercice consiste à vérifier les propriétés de symétrie et de définie positivité de la matrice résultante.",
+  "concepts": [
+    "produit scalaire",
+    "matrice symétrique",
+    "matrice définie positive",
+    "inversibilité d'une matrice",
+    "espace euclidien"
+  ],
+  "methods": [
+    "vérification de la symétrie",
+    "décomposition de la forme quadratique",
+    "argument d'inversibilité"
+  ],
+  "objects": [
+    "matrice de produit scalaire",
+    "puissance de matrice",
+    "vecteur colonne"
+  ],
+  "content_hash": "acaf128eb496da351889d5415991458692e2e42da439ca818c0e5288c021b153",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:39:25.836Z"
+}

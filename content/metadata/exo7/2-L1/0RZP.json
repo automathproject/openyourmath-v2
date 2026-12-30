@@ -1,27 +1,28 @@
 {
   "uuid": "0RZP",
   "source_path": "exo7/2-L1/0RZP.tex",
-  "summary": "On considère une fonction continue et strictement décroissante de [0,1] dans [0,1]. On doit montrer l'existence et l'unicité d'une suite (a_n) telle que f(a_n) = a_n^n, puis étudier cette suite.",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité d'un point fixe généralisé $a_n$ tel que $f(a_n) = a_n^n$ pour une fonction continue de $[0,1]$ dans $[0,1]$. Il s'agit ensuite d'étudier la convergence de la suite $(a_n)$ sous l'hypothèse que $f$ est strictement décroissante.",
   "concepts": [
-    "continuité",
-    "fonction strictement décroissante",
     "théorème des valeurs intermédiaires",
-    "unicité de la solution",
-    "étude de suite"
+    "continuité",
+    "monotonie",
+    "convergence de suite",
+    "limite de fonction",
+    "théorème de la limite monotone"
   ],
   "methods": [
-    "application du théorème des valeurs intermédiaires",
-    "analyse de la monotonie",
-    "étude de la limite d'une suite"
+    "étude de fonction auxiliaire",
+    "preuve par l'absurde",
+    "étude de la monotonie d'une suite"
   ],
   "objects": [
     "fonction continue",
-    "suite (a_n)",
-    "fonction f"
+    "suite numérique",
+    "intervalle fermé borné"
   ],
-  "content_hash": "366f2f298af2cf6a9a3a41a0350323a82c5dc7d4c74f508c9d8c57c8db6fe9c3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:12:45.821Z",
+  "content_hash": "0ec8c8530b29c6a39675606648186be7cb289efe337f06634cd73cd1c95022ba",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:52:43.818Z",
   "previous_content_hash": "8f33067371b928c0eb2b167b073c5e06eac1e28a4ddfcd7d5e9776fdc840b8d7",
   "revalidated_at": "2026-09-01T13:56:27.732Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "RvJE",
+  "source_path": "cours-sup/chap12/RvJE.tex",
+  "summary": "Démontrer qu'une fonction dérivable, concave et à valeurs positives sur l'intervalle [0, +infini[ est sous-additive. L'exercice consiste à établir l'inégalité f(x+y) ≤ f(x) + f(y) pour tous x et y de l'intervalle.",
+  "concepts": [
+    "concavité",
+    "dérivabilité",
+    "monotonie de la dérivée",
+    "sous-additivité",
+    "théorème des accroissements finis"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "étude du signe de la dérivée",
+    "démonstration par inégalité"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "dérivée première",
+    "somme d'arguments"
+  ],
+  "content_hash": "25ce2cd1aaeb2b6ba4f0a60ddc8132a41206a7808789095f0ecea7b95e28a9e0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:27:14.486Z"
+}

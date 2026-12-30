@@ -1,0 +1,28 @@
+{
+  "uuid": "kUtr",
+  "source_path": "cours-sup/chap14/kUtr.tex",
+  "summary": "Calcul de limites de suites numériques indéterminées en utilisant des développements limités au voisinage de l'infini. L'exercice porte sur des expressions impliquant des fonctions trigonométriques, logarithmiques et exponentielles composées avec des puissances entières.",
+  "concepts": [
+    "développement limité",
+    "limite de suite",
+    "équivalent asymptotique",
+    "fonction exponentielle",
+    "fonction logarithme",
+    "fonction sinus"
+  ],
+  "methods": [
+    "développement limité au voisinage de l'infini",
+    "linéarisation par logarithme",
+    "composition de développements limités",
+    "simplification par équivalent"
+  ],
+  "objects": [
+    "suite numérique",
+    "produit de fonctions",
+    "puissance de suite",
+    "différence de puissances"
+  ],
+  "content_hash": "aab4cf250f40595d15aca08e062691aeb9b98c6cfb93adb955d8bd203aca17e0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:17:59.419Z"
+}

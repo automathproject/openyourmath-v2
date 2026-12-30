@@ -1,26 +1,29 @@
 {
   "uuid": "6dR4",
   "source_path": "amscc/6dR4.tex",
-  "summary": "L'exercice demande d'associer quatre fonctions de deux variables à leurs courbes de niveau respectives parmi quatre représentations graphiques données. Il s'agit d'identifier la forme des courbes de niveau pour chaque fonction.",
+  "summary": "L'exercice demande d'associer quatre fonctions de deux variables à leurs familles de courbes de niveau correspondantes parmi quatre représentations graphiques. Il s'agit d'identifier la géométrie des ensembles de niveau (hyperboles, droites, cercles, paraboles) en analysant l'équation f(x,y)=k pour chaque fonction.",
   "concepts": [
-    "courbe de niveau",
+    "courbes de niveau",
     "fonction de deux variables",
-    "représentation graphique",
-    "analyse des formes géométriques"
+    "ensemble de niveau",
+    "géométrie analytique du plan",
+    "domaine de définition"
   ],
   "methods": [
-    "analyse des équations implicites",
-    "comparaison des formes géométriques",
-    "identification des isoclines"
+    "résolution d'équation implicite",
+    "identification de coniques",
+    "analyse asymptotique",
+    "reconnaissance de symétries"
   ],
   "objects": [
-    "fonction de deux variables",
-    "courbes de niveau",
-    "graphiques en coordonnées cartésiennes"
+    "hyperbole",
+    "cercle",
+    "parabole",
+    "famille de droites"
   ],
-  "content_hash": "c2c0c37ee2f41aa54db8ed983b7c6c9b04102a85d37a4d24d926e54ce93b6106",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-18T12:29:40.520Z",
+  "content_hash": "5d9b951262bf531e93291fceeb412237bc726053c9d217c75eb14705abf364af",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:10:02.261Z",
   "previous_content_hash": "8e2f567be796b781cbccbad3447f2988eea6f57d1ddb9c70c058e44a62b77d01",
   "revalidated_at": "2026-11-08T17:04:10.844Z"
 }

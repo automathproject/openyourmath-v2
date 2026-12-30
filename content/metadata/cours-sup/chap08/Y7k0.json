@@ -1,0 +1,26 @@
+{
+  "uuid": "Y7k0",
+  "source_path": "cours-sup/chap08/Y7k0.tex",
+  "summary": "Calculer la somme des cardinaux de toutes les parties d'un ensemble fini de cardinal n. L'exercice s'inscrit dans le cadre du dénombrement et des propriétés des coefficients binomiaux.",
+  "concepts": [
+    "coefficient binomial",
+    "ensemble des parties",
+    "cardinal",
+    "formule du binôme de Newton",
+    "somme de coefficients binomiaux"
+  ],
+  "methods": [
+    "regroupement par cardinal",
+    "changement d'indice",
+    "factorisation de la somme",
+    "utilisation de l'identité k * C(n, k) = n * C(n-1, k-1)"
+  ],
+  "objects": [
+    "ensemble fini",
+    "somme sur l'ensemble des parties",
+    "coefficient binomial"
+  ],
+  "content_hash": "0f1c869adb9d647e7729133c875156a56296cbbc998cb8e30272163d11d45a1c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:07:49.038Z"
+}

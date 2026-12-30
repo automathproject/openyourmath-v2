@@ -1,28 +1,28 @@
 {
   "uuid": "tnkV",
   "source_path": "exo7/2-L1/tnkV.tex",
-  "summary": "L'exercice demande de démontrer les propriétés de monotonie d'une fonction convexe définie sur les réels, en montrant qu'elle est soit croissante, soit décroissante, soit possède un point de changement de monotonie.",
+  "summary": "Démontrer que toute fonction convexe définie sur l'ensemble des réels est soit monotone, soit décroissante puis croissante à partir d'un point donné. L'exercice s'appuie sur les propriétés de continuité et de comportement asymptotique des fonctions convexes pour caractéser leur forme globale.",
   "concepts": [
-    "fonction convexe",
+    "convexité",
     "monotonie",
-    "dérivabilité",
-    "théorème de la dérivée d'une fonction convexe",
     "continuité",
-    "point critique"
+    "existence d'un minimum global",
+    "comportement asymptotique"
   ],
   "methods": [
-    "analyse des dérivées",
-    "étude de la monotonie",
-    "utilisation des propriétés des fonctions convexes"
+    "analyse des pentes",
+    "argument par l'absurde",
+    "théorème des valeurs extrêmes",
+    "inégalité de convexité"
   ],
   "objects": [
-    "fonction convexe",
-    "point de changement de monotonie",
-    "dérivée"
+    "fonction réelle d'une variable",
+    "minimum global",
+    "intervalle"
   ],
-  "content_hash": "9bf7c41c9602909519ab8a1c416bf1818baf78a9553c870f211f48af7ef65c95",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:22:16.312Z",
+  "content_hash": "870b6dc15d15d182c94c7238b18f3cd6530968c235c0aecf69ae8ec09ff0697f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:43:31.959Z",
   "previous_content_hash": "b7b277c197b1c36ed2be7f2861cb2b9a216d951402df90c37e4d81e35f4266ac",
   "revalidated_at": "2026-09-01T13:56:32.636Z"
 }

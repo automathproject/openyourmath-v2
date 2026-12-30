@@ -1,27 +1,28 @@
 {
   "uuid": "DrUZ",
   "source_path": "exo7/2-L1/DrUZ.tex",
-  "summary": "On étudie une fonction deux fois dérivable sur [0, +∞[ dont la limite en +∞ est égale à sa valeur en 0. On demande de prouver l'existence d'un point c > 0 où la dérivée seconde s'annule.",
+  "summary": "Démontrer l'existence d'un point où la dérivée seconde s'annule pour une fonction deux fois dérivable sur un demi-intervalle, sous l'hypothèse que la fonction converge vers sa valeur en zéro à l'infini. L'exercice s'inscrit dans l'étude des propriétés des fonctions convexes et de la dérivabilité.",
   "concepts": [
-    "fonction deux fois dérivable",
-    "limite de fonction",
-    "dérivée seconde",
+    "théorème de Darboux",
+    "théorème des valeurs intermédiaires",
     "théorème de Rolle",
-    "convexité"
+    "convexité",
+    "monotonie",
+    "limite à l'infini"
   ],
   "methods": [
-    "étude de la dérivée seconde",
-    "application du théorème de Rolle",
-    "analyse des limites"
+    "raisonnement par l'absurde",
+    "analyse du signe de la dérivée",
+    "construction de points intermédiaires"
   ],
   "objects": [
-    "fonction réelle",
+    "fonction deux fois dérivable",
     "dérivée seconde",
-    "point critique"
+    "dérivée première"
   ],
-  "content_hash": "7f036ee51135f3cccbfaf304a0e20dd8e9fce68bc7645f117090e9a359451bd1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:01:16.180Z",
+  "content_hash": "2984b758661331780084c9ba2e30732962e06fe44678636381d7b8fbaf2af2f9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:18:48.740Z",
   "previous_content_hash": "fe9748cf3d867f79ec3ed3d6c032bec3ef7a9728801b7e2718257484752e5f7d",
   "revalidated_at": "2026-09-01T13:56:28.634Z"
 }

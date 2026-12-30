@@ -1,0 +1,29 @@
+{
+  "uuid": "dxlm",
+  "source_path": "cours-sup/chap04/dxlm.tex",
+  "summary": "Résolution d'un ensemble d'équations réelles impliquant des logarithmes, des exponentielles et des puissances, après détermination préalable du domaine de validité. L'exercice couvre des cas variés incluant des équations algébriques déguisées, des identités logarithmiques et des sommes géométriques.",
+  "concepts": [
+    "propriétés des logarithmes",
+    "propriétés des exponentielles",
+    "domaine de définition",
+    "bijection de la fonction exponentielle",
+    "somme géométrique",
+    "changement de base logarithmique"
+  ],
+  "methods": [
+    "détermination du domaine de validité",
+    "changement de variable",
+    "factorisation",
+    "utilisation des propriétés algébriques des logarithmes",
+    "reconnaissance de sommes géométriques"
+  ],
+  "objects": [
+    "équation logarithmique",
+    "équation exponentielle",
+    "équation avec puissances",
+    "somme de termes exponentiels"
+  ],
+  "content_hash": "501738c1f16d68fdf5058dc3511016de65197c90dee9519c27bb137a7e844871",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:54:38.759Z"
+}

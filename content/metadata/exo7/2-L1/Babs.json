@@ -1,22 +1,26 @@
 {
   "uuid": "Babs",
   "source_path": "exo7/2-L1/Babs.tex",
-  "summary": "L'exercice demande d'appliquer la formule des accroissements finis à une fonction affine exponentielle sur un intervalle donné et d'en déduire une propriété de bornitude d'une fonction rationnelle exponentielle.",
+  "summary": "L'exercice demande d'appliquer la formule des accroissements finis à une fonction affine exponentielle sur un intervalle donné afin d'exprimer le paramètre intermédiaire en fonction de la borne. Il s'agit ensuite d'utiliser cette expression pour démontrer que la fonction logarithmique associée est bornée sur l'ensemble des réels.",
   "concepts": [
     "formule des accroissements finis",
-    "fonction affine exponentielle",
-    "bornitude",
-    "fonction rationnelle exponentielle"
+    "bornitude d'une fonction",
+    "continuité",
+    "équivalent infinitésimal",
+    "dérivabilité"
   ],
   "methods": [
     "application de la formule des accroissements finis",
-    "analyse de bornitude"
+    "résolution d'équation exponentielle",
+    "développement asymptotique",
+    "étude de la limite en un point"
   ],
   "objects": [
     "fonction affine exponentielle",
-    "fonction rationnelle exponentielle"
+    "fonction logarithmique",
+    "intervalle réel"
   ],
-  "content_hash": "bc5165c5025c0ea789cbee75e815aa1a55364a0d5e95d4a803c814e8088ed5a8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:59:25.823Z"
+  "content_hash": "946143b77866bda1b473eed48a1695b7f222d66252088148a87abe901dde7e23",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:17:01.385Z"
 }

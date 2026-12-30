@@ -1,28 +1,28 @@
 {
   "uuid": "DyCu",
   "source_path": "exo7/2-L1/DyCu.tex",
-  "summary": "Montrer qu'une fonction croissante sur un intervalle et prenant toutes les valeurs intermédiaires entre ses bornes est continue.",
+  "summary": "Démontrer qu'une fonction réelle croissante sur un intervalle fermé, qui prend toutes les valeurs intermédiaires entre ses bornes, est continue sur cet intervalle. L'exercice s'inscrit dans l'étude des propriétés de continuité et de la monotonie des fonctions réelles.",
   "concepts": [
-    "fonction croissante",
-    "valeur intermédiaire",
     "continuité",
-    "théorème des valeurs intermédiaires",
-    "propriété de Darboux",
-    "fonction monotone"
+    "monotonie",
+    "propriété de l'intermédiaire",
+    "limite à gauche",
+    "limite à droite",
+    "supremum"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité",
-    "application du théorème des valeurs intermédiaires"
+    "utilisation de la définition de la limite par les valeurs",
+    "analyse des bornes locales"
   ],
   "objects": [
     "fonction réelle",
     "intervalle fermé",
-    "limite"
+    "limite latérale"
   ],
-  "content_hash": "6ba3f1ab4c391ad913c37235961ca2163e49bcc171fa2ea6fcdf29efebbc9c54",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:15:12.407Z",
+  "content_hash": "c64fe06051c386c9a3a72dc4371b888649a3cc512ff6de894518223aa0aeab93",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:09:46.282Z",
   "previous_content_hash": "1f499ccc6d89dcaba83bd412778b33ef19f7d89994610238e70e5f44c6e118a2",
   "revalidated_at": "2026-09-01T13:56:28.642Z"
 }

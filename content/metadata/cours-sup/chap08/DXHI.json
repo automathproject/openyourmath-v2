@@ -1,0 +1,25 @@
+{
+  "uuid": "DXHI",
+  "source_path": "cours-sup/chap08/DXHI.tex",
+  "summary": "Calcul du nombre de mains de bridge (13 cartes sur 52) satisfaisant des conditions spécifiques concernant la présence de rois ou la couleur des cartes. L'exercice met en œuvre le dénombrement de combinaisons avec contraintes.",
+  "concepts": [
+    "dénombrement",
+    "combinaisons",
+    "principe de complémentarité",
+    "cardinal d'un ensemble",
+    "choix sans remise"
+  ],
+  "methods": [
+    "calcul de coefficients binomiaux",
+    "principe de la différence",
+    "décomposition en cas disjoints"
+  ],
+  "objects": [
+    "main de cartes",
+    "ensemble de cartes",
+    "sous-ensemble de taille fixe"
+  ],
+  "content_hash": "b4a511a02402e72a3b94ffc18f0015301ab70119d1132d9c55d6a2d02e719a3c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:05:29.331Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "wauX",
+  "source_path": "cours-sup/chap08/wauX.tex",
+  "summary": "Dénombrer les couples de parties d'un ensemble fini qui sont disjointes. L'exercice s'inscrit dans le cadre du dénombrement combinatoire et de la théorie des ensembles.",
+  "concepts": [
+    "dénombrement",
+    "ensemble fini",
+    "puissance d'un ensemble",
+    "intersection vide",
+    "formule du binôme",
+    "cardinal"
+  ],
+  "methods": [
+    "partition selon le cardinal d'une partie",
+    "somme de coefficients binomiaux",
+    "argument bijectif"
+  ],
+  "objects": [
+    "couples de parties",
+    "ensemble fini",
+    "somme binomiale"
+  ],
+  "content_hash": "032a53fe84a366622cddd3335df436aedf8c4dc23044fe2a584c892686ccfaed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:11:15.950Z"
+}

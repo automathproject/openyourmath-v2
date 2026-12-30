@@ -1,26 +1,25 @@
 {
   "uuid": "JIAk",
   "source_path": "exo7/2-L1/JIAk.tex",
-  "summary": "On considère une fonction continue en 0 vérifiant la relation fonctionnelle f(x) = f(2x) pour tout x réel. On demande de montrer que cette fonction est constante.",
+  "summary": "Démontrer qu'une fonction réelle continue en zéro et invariante par la transformation x -> 2x est nécessairement constante. L'exercice s'appuie sur la propagation de la valeur de la fonction le long d'une suite géométrique convergeant vers le point de continuité.",
   "concepts": [
-    "continuité",
-    "relation fonctionnelle",
-    "fonction constante",
-    "limite",
-    "fonction réelle"
+    "continuité d'une fonction",
+    "limite d'une suite",
+    "convergence d'une suite",
+    "fonction constante"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la continuité",
-    "analyse de la relation fonctionnelle"
+    "construction d'une suite convergente",
+    "application de la continuité à une suite",
+    "récurrence"
   ],
   "objects": [
     "fonction réelle",
-    "relation fonctionnelle"
+    "suite géométrique"
   ],
-  "content_hash": "164ae5380f1e93ff306aa93aa04d73d8260d8e74b09fa852f40c703fc8a43d9f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:17:19.492Z",
+  "content_hash": "734b4cfcee08c34575015e307e0d0193432b58be8783063d2d0380c293faac38",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:34:08.049Z",
   "previous_content_hash": "9eb2e626c4c75c755ec81e4a70d5e1c407fbbc7cbd7b37a220b0eac0fa37c875",
   "revalidated_at": "2026-09-01T13:56:29.028Z"
 }

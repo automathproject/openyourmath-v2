@@ -1,0 +1,26 @@
+{
+  "uuid": "io82",
+  "source_path": "cours-sup/chap14/io82.tex",
+  "summary": "Calculer le développement limité à l'ordre 2 en 0 d'une fonction définie par une puissance variable de la forme (sin x / x)^(3/x²). L'exercice s'inscrit dans le cadre de l'analyse infinitésimale et des calculs de développements limités.",
+  "concepts": [
+    "développement limité",
+    "forme exponentielle",
+    "logarithme népérien",
+    "fonction exponentielle",
+    "asymptotique"
+  ],
+  "methods": [
+    "mise sous forme exponentielle",
+    "composition de développements limités",
+    "développement limité du logarithme",
+    "développement limité de l'exponentielle"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "fraction trigonométrique",
+    "puissance variable"
+  ],
+  "content_hash": "a7e7e285c5aab0cef86cd358154b04ed84bd543973bee435e42cf6b0ec679ada",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:17:46.302Z"
+}

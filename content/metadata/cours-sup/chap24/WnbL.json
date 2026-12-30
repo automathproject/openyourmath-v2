@@ -1,0 +1,26 @@
+{
+  "uuid": "WnbL",
+  "source_path": "cours-sup/chap24/WnbL.tex",
+  "summary": "Démontrer qu'une famille de polynômes dont les degrés sont strictement croissants et couvrent l'intervalle [0, n] constitue une base de l'espace vectoriel des polynômes de degré au plus n. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de la théorie des bases.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "indépendance linéaire",
+    "génération d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "système d'équations linéaires triangulaire",
+    "degré d'un polynôme"
+  ],
+  "methods": [
+    "résolution d'un système triangulaire",
+    "analyse des coefficients d'un polynôme nul",
+    "argument de cardinalité et de dimension"
+  ],
+  "objects": [
+    "famille de polynômes",
+    "espace vectoriel des polynômes",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "398f505e387954839344d0c8fe7c64f308fa1be8dfc6d7212e0f85deee631a3f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:57:09.068Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "76eo",
+  "source_path": "cours-sup/chap17/76eo.tex",
+  "summary": "Déterminer l'ensemble des fonctions de classe C1 solutions d'une équation aux dérivées partielles du premier ordre à coefficients constants. L'exercice s'appuie sur un changement de variables linéaire pour simplifier la structure de l'équation.",
+  "concepts": [
+    "équation aux dérivées partielles du premier ordre",
+    "changement de variables",
+    "règle de la chaîne pour les fonctions de plusieurs variables",
+    "dérivées partielles",
+    "fonction de classe C1"
+  ],
+  "methods": [
+    "application de la règle de la chaîne",
+    "expression des dérivées partielles dans le nouveau système de coordonnées",
+    "identification de la dépendance fonctionnelle"
+  ],
+  "objects": [
+    "fonction de deux variables réelles",
+    "système de coordonnées linéaire",
+    "fonction arbitraire de classe C1"
+  ],
+  "content_hash": "22cc60ddccabf27bff2daf6f889e84e3c991d64fbdc7e7e4b6b6a1baecbcc75a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:28:17.991Z"
+}

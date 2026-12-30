@@ -1,0 +1,27 @@
+{
+  "uuid": "kfud",
+  "source_path": "cours-sup/chap17/kfud.tex",
+  "summary": "Étude de la continuité, de l'existence des dérivées partielles et de la classe C¹ en l'origine pour trois fonctions de deux variables définies par morceaux. L'exercice met en évidence les cas où la fonction est continue mais non différentiable, ou discontinue, en utilisant des développements asymptotiques et des changements de coordonnées.",
+  "concepts": [
+    "continuité d'une fonction de plusieurs variables",
+    "dérivées partielles",
+    "classe C¹",
+    "coordonnées polaires",
+    "développement limité",
+    "limite directionnelle"
+  ],
+  "methods": [
+    "changement de variable en coordonnées polaires",
+    "majoration par une fonction radiale",
+    "calcul de la dérivée partielle par définition",
+    "analyse de la limite le long de directions spécifiques"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivée partielle première",
+    "limite en un point"
+  ],
+  "content_hash": "5a0027b16cb230fd5d6548c970f8db57244fa2efca12ae485c605176d6f24895",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:15:49.640Z"
+}

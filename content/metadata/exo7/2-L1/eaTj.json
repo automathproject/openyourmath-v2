@@ -1,25 +1,26 @@
 {
   "uuid": "eaTj",
   "source_path": "exo7/2-L1/eaTj.tex",
-  "summary": "On considère deux fonctions continues sur l'intervalle [0, 1] avec une inégalité stricte entre elles. On demande de prouver l'existence d'un réel strictement positif permettant de maintenir cette inégalité après addition.",
+  "summary": "Démontrer que si deux fonctions continues sur un segment compact sont strictement ordonnées, il existe une marge positive uniforme entre elles. L'exercice s'appuie sur la comparaison de deux fonctions réelles continues sur un intervalle fermé borné.",
   "concepts": [
-    "continuité",
-    "inégalité fonctionnelle",
-    "valeur inférieure",
-    "propriété uniforme"
+    "théorème des valeurs extrêmes",
+    "continuité sur un compact",
+    "existence du minimum",
+    "propriété de l'ordre strict"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la continuité uniforme"
+    "étude du signe d'une fonction",
+    "construction d'une fonction auxiliaire",
+    "choix d'une constante intermédiaire"
   ],
   "objects": [
     "fonctions continues",
-    "intervalle borné",
-    "inégalité fonctionnelle"
+    "segment compact",
+    "différence de fonctions"
   ],
-  "content_hash": "3963c43850b72283e900374d8325598894ac057c36017d081b67ab996400dcd3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:21:25.752Z",
+  "content_hash": "9bca7f0450710fa49722633778a0a6097edb2c6a169b6123d8193ed7124a8344",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:55:03.586Z",
   "previous_content_hash": "94519774a8bcfa26caed25965955813832eaa3c9c3ab8f73707590d0f5057f77",
   "revalidated_at": "2026-09-01T13:56:30.889Z"
 }

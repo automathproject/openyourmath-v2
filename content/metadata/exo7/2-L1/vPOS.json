@@ -1,27 +1,27 @@
 {
   "uuid": "vPOS",
   "source_path": "exo7/2-L1/vPOS.tex",
-  "summary": "L'exercice demande de déterminer les fonctions continues sur [0,1] dont l'intégrale de la puissance n-ième ne prend qu'un nombre fini de valeurs lorsque n décrit les entiers naturels.",
+  "summary": "L'exercice demande de démontrer que si la suite des intégrales des puissances successives d'une fonction continue sur [0,1] ne prend qu'un nombre fini de valeurs, alors cette fonction est nécessairement constante et égale à -1, 0 ou 1.",
   "concepts": [
-    "intégrale de fonction continue",
-    "fonction continue",
-    "propriété d'intégrale",
-    "valeurs discrètes d'intégrale",
-    "fonction constante"
+    "continuité",
+    "intégrale de Riemann",
+    "théorème des valeurs intermédiaires",
+    "convergence de suite numérique",
+    "propriété de l'intégrale d'une fonction positive"
   ],
   "methods": [
-    "analyse des propriétés d'intégrale",
-    "étude des fonctions continues",
-    "comparaison des valeurs d'intégrale"
+    "raisonnement par l'absurde",
+    "étude de la monotonie d'une suite",
+    "majoration et minoration d'intégrales"
   ],
   "objects": [
-    "fonction continue f",
-    "intégrale de f^n",
-    "ensemble des entiers naturels"
+    "fonction continue",
+    "suite d'intégrales",
+    "intervalle fermé borné"
   ],
-  "content_hash": "620caf07a08ac9327c74e005bb63aff118331b30881c10cef71366d0ef3c105c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:51:22.385Z",
+  "content_hash": "a45a9fd22327ed98f6a89b7205b2c5cec13cf9197a4565b5be17e436228aadb0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:06.421Z",
   "previous_content_hash": "491ea2cbf30e9746e4360aaaf4c540866b9cd0d2663b8116bdbaaa2aef763de9",
   "revalidated_at": "2026-09-01T13:56:32.747Z"
 }

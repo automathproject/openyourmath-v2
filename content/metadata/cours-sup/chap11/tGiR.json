@@ -1,0 +1,26 @@
+{
+  "uuid": "tGiR",
+  "source_path": "cours-sup/chap11/tGiR.tex",
+  "summary": "Déterminer la limite d'une suite définie par la puissance n-ième du quotient de deux fonctions continues sur un segment, sous la condition que le numérateur est strictement inférieur au dénominateur. L'exercice s'appuie sur la compacité du domaine pour majorer le quotient par une constante strictement inférieure à un.",
+  "concepts": [
+    "continuité sur un segment",
+    "théorème des valeurs extrêmes",
+    "théorème des gendarmes",
+    "convergence d'une suite géométrique",
+    "majoration uniforme"
+  ],
+  "methods": [
+    "étude de la continuité d'un quotient de fonctions",
+    "recherche d'une majoration uniforme",
+    "encadrement de suite"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction continue",
+    "quotient de fonctions",
+    "segment compact"
+  ],
+  "content_hash": "2cda6a4cb49998f15127007f931c7caa2e3d2a8d07464be324a1f3526f67bbca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:52:38.763Z"
+}

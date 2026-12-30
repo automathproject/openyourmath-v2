@@ -1,0 +1,26 @@
+{
+  "uuid": "zjTz",
+  "source_path": "cours-sup/chap26/zjTz.tex",
+  "summary": "Analyse des propriétés d'injectivité et de surjectivité de l'application déterminant définie sur l'ensemble des matrices carrées réelles d'ordre n. L'exercice demande de déterminer si cette application est bijective en fournissant des contre-exemples ou des constructions explicites.",
+  "concepts": [
+    "déterminant",
+    "injectivité",
+    "surjectivité",
+    "matrice carrée",
+    "matrice diagonale"
+  ],
+  "methods": [
+    "construction de contre-exemple",
+    "calcul du déterminant d'une matrice diagonale",
+    "vérification de l'unicité de l'image"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice diagonale",
+    "matrice nulle",
+    "matrice élémentaire"
+  ],
+  "content_hash": "b051f14be298d92514864f3d7528060251ae24713dc641359ecd326395dd2ae2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:00:32.020Z"
+}

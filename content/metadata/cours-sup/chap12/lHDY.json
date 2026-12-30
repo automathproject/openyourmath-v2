@@ -1,0 +1,30 @@
+{
+  "uuid": "lHDY",
+  "source_path": "cours-sup/chap12/lHDY.tex",
+  "summary": "Déterminer le domaine de définition et le domaine de dérivabilité de six fonctions réelles de variable réelle, puis calculer leur dérivée. Les fonctions impliquent des racines carrées, des logarithmes, des fonctions trigonométriques inverses, des fonctions hyperboliques et des puissances de la forme (1+x)^x.",
+  "concepts": [
+    "domaine de définition",
+    "domaine de dérivabilité",
+    "dérivée d'un quotient",
+    "dérivation logarithmique",
+    "dérivabilité des fonctions composées",
+    "propriétés des fonctions trigonométriques inverses"
+  ],
+  "methods": [
+    "analyse des conditions d'existence des fonctions",
+    "règle de dérivation du quotient",
+    "linéarisation de la dérivée",
+    "dérivation logarithmique",
+    "simplification algébrique de l'expression dérivée"
+  ],
+  "objects": [
+    "fonction rationnelle avec racine carrée",
+    "fonction impliquant logarithme et logarithme au carré",
+    "quotient de fonctions trigonométriques inverses",
+    "fonction exponentielle de variable réelle",
+    "quotient impliquant fonctions hyperboliques"
+  ],
+  "content_hash": "4a78fb25f3d99b4f2e71b161d56b9a123bbeeeef424a08167bd01f00dd6f75ba",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:37:46.530Z"
+}

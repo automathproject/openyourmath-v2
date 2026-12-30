@@ -1,0 +1,23 @@
+{
+  "uuid": "GCAX",
+  "source_path": "cours-sup/chap08/GCAX.tex",
+  "summary": "Démontrer l'identité combinatoire reliant le produit de deux coefficients binomiaux à un autre produit de coefficients binomiaux. L'exercice s'inscrit dans le cadre du dénombrement et des propriétés algébriques des nombres binomiaux.",
+  "concepts": [
+    "coefficient binomial",
+    "factorielle",
+    "identité combinatoire",
+    "dénombrement"
+  ],
+  "methods": [
+    "développement en factorielles",
+    "simplification d'expressions factorielles",
+    "vérification d'identité algébrique"
+  ],
+  "objects": [
+    "produit de coefficients binomiaux",
+    "entiers naturels"
+  ],
+  "content_hash": "b53deaceccad55d5ef80c06d39986e644d60cd2046697015531edc625839648a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:06:13.861Z"
+}

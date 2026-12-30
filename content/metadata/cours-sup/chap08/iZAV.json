@@ -1,0 +1,29 @@
+{
+  "uuid": "iZAV",
+  "source_path": "cours-sup/chap08/iZAV.tex",
+  "summary": "Exercice de calcul rapide portant sur l'évaluation de coefficients binomiaux et le développement de puissances de binômes. Il inclut des applications numériques de la formule du binôme ainsi que le calcul d'une puissance élevée d'un nombre complexe via sa forme trigonométrique.",
+  "concepts": [
+    "coefficient binomial",
+    "formule du binôme",
+    "symétrie des coefficients binomiaux",
+    "nombre complexe",
+    "forme exponentielle",
+    "formule de Moivre"
+  ],
+  "methods": [
+    "utilisation de la symétrie des coefficients binomiaux",
+    "développement par la formule du binôme",
+    "décomposition en somme de termes entiers",
+    "passage à la forme exponentielle",
+    "élévation à une puissance entière"
+  ],
+  "objects": [
+    "coefficient binomial",
+    "binôme",
+    "nombre complexe",
+    "polynôme"
+  ],
+  "content_hash": "c1350b8f4886f50c37ce1c61509cc12299cd8c835f97f5cdbde28c6bd322e0e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:09:03.968Z"
+}

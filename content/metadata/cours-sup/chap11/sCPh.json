@@ -1,0 +1,25 @@
+{
+  "uuid": "sCPh",
+  "source_path": "cours-sup/chap11/sCPh.tex",
+  "summary": "Démontrer qu'une fonction polynomiale de degré impair admet au moins une racine réelle. L'exercice s'appuie sur l'étude des limites à l'infini et la continuité de la fonction pour garantir l'existence d'un zéro.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "continuité des fonctions polynomiales",
+    "limites à l'infini",
+    "existence de racine réelle",
+    "parité du degré d'un polynôme"
+  ],
+  "methods": [
+    "analyse des limites aux bornes de l'intervalle",
+    "application du théorème des valeurs intermédiaires",
+    "raisonnement par cas sur le signe du coefficient dominant"
+  ],
+  "objects": [
+    "fonction polynomiale",
+    "racine réelle",
+    "ensemble des réels"
+  ],
+  "content_hash": "dfd94b14111425b0127a369f3e461987417c42ed71e93bc9c52b3e4b979080c7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:51:13.991Z"
+}

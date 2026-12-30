@@ -1,0 +1,25 @@
+{
+  "uuid": "hFmC",
+  "source_path": "cours-sup/chap11/hFmC.tex",
+  "summary": "Calcul de la limite en l'infini d'une fonction définie par la différence entre une racine carrée et un terme linéaire, dépendant d'un paramètre réel. L'exercice impose de discuter le comportement asymptotique selon les valeurs du paramètre.",
+  "concepts": [
+    "limite de fonction",
+    "quantité conjuguée",
+    "équivalent asymptotique",
+    "discussion de paramètre",
+    "indétermination"
+  ],
+  "methods": [
+    "rationalisation par quantité conjuguée",
+    "analyse du terme dominant",
+    "discussion de cas"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "paramètre réel",
+    "expression algébrique avec racine carrée"
+  ],
+  "content_hash": "e699bca91702b49392d8cdb7b297e05e64100bb32d603159ea461d06442518ec",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:42:45.793Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "Fiy0",
+  "source_path": "cours-sup/chap08/Fiy0.tex",
+  "summary": "Déterminer le nombre d'applications croissantes par sauts unitaires d'un ensemble fini de cardinal n vers un ensemble de cardinal p, sous contrainte de valeur initiale. L'exercice relève du dénombrement combinatoire et de la bijection avec des sous-ensembles.",
+  "concepts": [
+    "dénombrement",
+    "application croissante",
+    "combinaison",
+    "bijection combinatoire",
+    "cardinal d'un ensemble fini"
+  ],
+  "methods": [
+    "bijection avec les sous-ensembles",
+    "somme de coefficients binomiaux",
+    "analyse des positions de changement de valeur"
+  ],
+  "objects": [
+    "application entre ensembles finis",
+    "coefficient binomial",
+    "suite d'entiers"
+  ],
+  "content_hash": "cf2a23d665f4a8f71ff480613a53d96824f8c788a7275feff467149ee8f89e6a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:05:53.169Z"
+}

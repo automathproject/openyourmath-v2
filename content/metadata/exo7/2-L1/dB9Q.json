@@ -1,29 +1,28 @@
 {
   "uuid": "dB9Q",
   "source_path": "exo7/2-L1/dB9Q.tex",
-  "summary": "On définit une fonction f par morceaux sur ℝ, continue en 0. On demande de montrer que f est de classe C∞ en 0 et que toutes ses dérivées en 0 s'annulent.",
+  "summary": "Démontrer qu'une fonction définie par une expression exponentielle décroissante pour x non nul et nulle en zéro est de classe C^infini en l'origine. L'exercice exige de prouver que toutes les dérivées successives existent en zéro et s'annulent, malgré la singularité apparente de la définition.",
   "concepts": [
     "dérivabilité",
-    "classe C∞",
-    "dérivées successives",
-    "limite de fonctions",
-    "continuité",
-    "fonction exponentielle"
+    "classe C^infini",
+    "croissances comparées",
+    "limite en un point",
+    "continuité"
   ],
   "methods": [
-    "définition de la dérivabilité",
-    "calcul de limites",
-    "développement asymptotique",
-    "récurrence sur les dérivées"
+    "récurrence",
+    "changement de variable",
+    "calcul de dérivées successives",
+    "étude de limites"
   ],
   "objects": [
-    "fonction définie par morceaux",
-    "dérivées successives",
-    "limite de fonctions"
+    "fonction réelle d'une variable",
+    "polynôme",
+    "dérivées successives"
   ],
-  "content_hash": "c89ef823a7d6fa16215318e035b7a5f1141c763ebfb94ec15525ed15605b0bbf",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:13:28.348Z",
+  "content_hash": "538decbff68b9d7b0e28df616eb47289adc7fe4bba4ae20d4eabca88ae573a03",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:32:20.840Z",
   "previous_content_hash": "d44f972db639a408bd78277941d45d49e83fc50cfecc4ef469d96601814e22a3",
   "revalidated_at": "2026-09-01T13:56:30.675Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "L7LF",
+  "source_path": "cours-sup/chap17/L7LF.tex",
+  "summary": "Déterminer l'ensemble des fonctions de classe C² sur le plan réel qui sont solutions d'une équation aux dérivées partielles du second ordre à coefficients constants. L'exercice impose l'utilisation d'un changement de variables linéaire spécifique pour simplifier l'expression de l'opérateur différentiel.",
+  "concepts": [
+    "équation aux dérivées partielles du second ordre",
+    "changement de variables",
+    "règle de la chaîne pour les dérivées partielles",
+    "fonctions de classe C²",
+    "opérateur différentiel linéaire"
+  ],
+  "methods": [
+    "application de la règle de la chaîne aux dérivées partielles d'ordre 2",
+    "simplification de l'expression différentielle par changement de variables",
+    "intégration successive par rapport à une variable"
+  ],
+  "objects": [
+    "fonction de deux variables réelles",
+    "dérivées partielles secondes",
+    "changement de variables linéaire"
+  ],
+  "content_hash": "6b3a5834d293ef4e0066cbe00b77da474299b8a132c6a660e8fa382c77845f7d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:29:25.736Z"
+}

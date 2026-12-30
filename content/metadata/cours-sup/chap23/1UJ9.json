@@ -1,0 +1,29 @@
+{
+  "uuid": "1UJ9",
+  "source_path": "cours-sup/chap23/1UJ9.tex",
+  "summary": "L'exercice porte sur la décomposition de l'espace vectoriel des polynômes réels de degré au plus 4 en somme directe de ses sous-espaces de polynômes pairs et impairs. Il demande de caractériser ces sous-espaces par leurs coefficients, de vérifier qu'ils sont des sous-espaces vectoriels et de prouver que leur intersection est réduite au polynôme nul et qu'ils engendrent l'espace entier.",
+  "concepts": [
+    "espace vectoriel",
+    "sous-espace vectoriel",
+    "somme directe",
+    "polynôme pair",
+    "polynôme impair",
+    "base canonique",
+    "décomposition unique"
+  ],
+  "methods": [
+    "analyse des coefficients",
+    "vérification des axiomes de sous-espace vectoriel",
+    "décomposition d'un vecteur en somme de deux vecteurs",
+    "preuve par l'unicité de la décomposition"
+  ],
+  "objects": [
+    "espace des polynômes de degré au plus 4",
+    "sous-espace des polynômes pairs",
+    "sous-espace des polynômes impairs",
+    "polynôme général"
+  ],
+  "content_hash": "081ea197a270d32d20839ccadbc203870dfafc5edf57e034331e3cfcaa15c7ac",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:46:21.133Z"
+}

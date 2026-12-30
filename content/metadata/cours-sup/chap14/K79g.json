@@ -1,0 +1,28 @@
+{
+  "uuid": "K79g",
+  "source_path": "cours-sup/chap14/K79g.tex",
+  "summary": "Étude des branches infinies de la fonction f(x) = (x-1)exp(1/(x-3)) en déterminant ses asymptotes aux points singuliers et à l'infini. L'exercice consiste à identifier la nature des comportements asymptotiques et à calculer les équations des droites asymptotes éventuelles.",
+  "concepts": [
+    "branche infinie",
+    "asymptote oblique",
+    "asymptote verticale",
+    "développement limité",
+    "comportement asymptotique",
+    "limite en un point singulier"
+  ],
+  "methods": [
+    "changement de variable pour l'étude à l'infini",
+    "développement limité de l'exponentielle",
+    "développement limité de la fonction composée",
+    "analyse du signe du reste pour la position relative"
+  ],
+  "objects": [
+    "fonction exponentielle composée",
+    "produit de fonctions",
+    "droite asymptote",
+    "développement asymptotique"
+  ],
+  "content_hash": "8bfd6e0a384fe636e4fb778a88626d3dff56929e5b859961570816cffeed0e68",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:07:43.174Z"
+}

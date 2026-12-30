@@ -1,0 +1,27 @@
+{
+  "uuid": "A9Tp",
+  "source_path": "cours-sup/chap27/A9Tp.tex",
+  "summary": "Démontrer qu'une symétrie vectorielle dans un espace préhilbertien réel est orthogonale si et seulement si elle conserve la norme de tout vecteur. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de la géométrie euclidienne, en reliant la structure algébrique de la symétrie à ses propriétés métriques.",
+  "concepts": [
+    "symétrie orthogonale",
+    "espace préhilbertien",
+    "conservation de la norme",
+    "orthogonalité de sous-espaces",
+    "identité de polarisation",
+    "décomposition en somme directe"
+  ],
+  "methods": [
+    "décomposition en sous-espaces propres",
+    "utilisation de l'identité de polarisation",
+    "démonstration par équivalence"
+  ],
+  "objects": [
+    "symétrie vectorielle",
+    "sous-espace propre",
+    "produit scalaire",
+    "norme euclidienne"
+  ],
+  "content_hash": "f6111c52489e0d1f9f0527cadd9caee924664ee49cc35b147d49d02006198c1c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:38:35.582Z"
+}

@@ -1,26 +1,28 @@
 {
   "uuid": "7qgi",
   "source_path": "exo7/2-L1/7qgi.tex",
-  "summary": "L'exercice demande d'étudier la continuité, la dérivabilité et la continuité de la dérivée de trois fonctions définies par morceaux, chacune impliquant une fonction sinus avec un argument en 1/x et une condition en 0.",
+  "summary": "Étude de la continuité, de la dérivabilité et de la continuité de la dérivée de trois fonctions définies par des expressions trigonométriques composées avec l'inverse de la variable, avec une valeur imposée à l'origine. L'exercice met en évidence les différences de comportement local de ces fonctions au point singulier.",
   "concepts": [
     "continuité",
     "dérivabilité",
     "continuité de la dérivée",
-    "fonction définie par morceaux",
-    "limite de fonction",
-    "théorème de dérivabilité"
+    "limite d'une fonction",
+    "comportement asymptotique",
+    "fonctions trigonométriques"
   ],
   "methods": [
-    "étude de la limite",
-    "calcul de la dérivée",
-    "application des théorèmes de continuité et dérivabilité"
+    "étude de la limite par suites",
+    "encadrement de fonction",
+    "calcul de la dérivée par composition",
+    "analyse du taux d'accroissement"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction sinus",
-    "fonction définie par morceaux"
+    "fonction définie par morceaux",
+    "fonction trigonométrique composée",
+    "point singulier",
+    "dérivée première"
   ],
-  "content_hash": "e2ab93898976e01ef341a4eff85f19f9dc3cf55e17e6687b66d7a8ce936b1d36",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:57:45.864Z"
+  "content_hash": "373e2a95a91068faf9340447ae69422e2f1fa8051d77c9003db5a1d5f216d19d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:14:49.780Z"
 }

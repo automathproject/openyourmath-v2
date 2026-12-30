@@ -1,29 +1,27 @@
 {
   "uuid": "7vYj",
   "source_path": "exo7/2-L1/7vYj.tex",
-  "summary": "L'exercice demande de déterminer les intervalles d'étude et de calculer les primitives de trois fonctions différentes. Les fonctions présentent des radicaux et des polynômes au dénominateur.",
+  "summary": "L'exercice demande de déterminer les domaines de définition et de calculer les primitives de trois fonctions rationnelles ou irrationnelles impliquant des racines carrées de polynômes.",
   "concepts": [
-    "intégrale indéfinie",
-    "domaine de définition",
-    "fonction rationnelle",
+    "primitive",
     "fonction irrationnelle",
-    "primitive d'une fonction"
+    "domaine de définition",
+    "décomposition en éléments simples"
   ],
   "methods": [
-    "détermination du domaine de définition",
-    "intégration par parties",
     "changement de variable",
+    "substitution hyperbolique",
+    "linéarisation de trinôme",
     "intégration de fonctions rationnelles"
   ],
   "objects": [
-    "fonction rationnelle",
-    "fonction irrationnelle",
-    "radicaux",
-    "polynômes"
+    "fonction racine carrée",
+    "polynôme du second degré",
+    "fraction rationnelle"
   ],
-  "content_hash": "5be94c69c5e0afdab802c89f35950cca71487e54943c6feeebc00b74209e7c7f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:30:20.711Z",
+  "content_hash": "14e8357f80251dec2f8754f732787526c9ead3ace51b01d9920b1ba4306b28e4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:32:21.997Z",
   "previous_content_hash": "5bd2acb7d0209c5625292a2b0188cee5653db04cdd843d51e1677f616d869a38",
   "revalidated_at": "2026-09-01T13:56:28.250Z"
 }

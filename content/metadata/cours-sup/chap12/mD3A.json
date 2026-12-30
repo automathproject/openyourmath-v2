@@ -1,0 +1,28 @@
+{
+  "uuid": "mD3A",
+  "source_path": "cours-sup/chap12/mD3A.tex",
+  "summary": "Déterminer le domaine de définition et le domaine de dérivabilité de six fonctions réelles de variable réelle, puis calculer leur dérivée. Les fonctions impliquent des racines, des logarithmes, des fonctions trigonométriques inverses et des exponentielles.",
+  "concepts": [
+    "domaine de définition",
+    "dérivabilité",
+    "dérivée d'une composée",
+    "dérivée d'un quotient",
+    "dérivée de la valeur absolue",
+    "dérivée de l'exponentielle"
+  ],
+  "methods": [
+    "règle de dérivation de la composée",
+    "règle de dérivation du quotient",
+    "linéarité de la dérivation",
+    "analyse des conditions de définition"
+  ],
+  "objects": [
+    "fonction racine",
+    "fonction logarithme",
+    "fonction exponentielle",
+    "fonction arctangente"
+  ],
+  "content_hash": "d6780461900c90b2a2a271de65ed7d9238a4191043381669b2dd0e753b576569",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:38:22.497Z"
+}

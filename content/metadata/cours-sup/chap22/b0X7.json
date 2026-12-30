@@ -1,0 +1,29 @@
+{
+  "uuid": "b0X7",
+  "source_path": "cours-sup/chap22/b0X7.tex",
+  "summary": "L'exercice demande de caractériser les solutions de l'équation de Riccati sous forme de fraction rationnelle en déterminant les conditions sur les coefficients et la structure du dénominateur. Il s'agit de démontrer que les pôles sont simples, d'exprimer la solution via la dérivée logarithmique du dénominateur et de déterminer explicitement ce polynôme.",
+  "concepts": [
+    "équation de Riccati",
+    "fraction rationnelle",
+    "décomposition en éléments simples",
+    "dérivée logarithmique",
+    "polynôme unitaire",
+    "racine simple",
+    "équation différentielle linéaire"
+  ],
+  "methods": [
+    "analyse du degré des polynômes",
+    "identification des coefficients",
+    "changement de variable exponentielle",
+    "récurrence sur les coefficients du polynôme"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "polynôme",
+    "équation différentielle non linéaire",
+    "système d'équations algébriques"
+  ],
+  "content_hash": "a36c535169ba7da8e1a46f3a89ab61372268b45362d2f8537678e8880f81bf03",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:32:08.129Z"
+}

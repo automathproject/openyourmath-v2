@@ -1,0 +1,29 @@
+{
+  "uuid": "6mzm",
+  "source_path": "cours-sup/chap15/6mzm.tex",
+  "summary": "L'exercice demande de démontrer une relation vectorielle spécifique entre un point d'une hyperbole équilatère, le point d'intersection de sa normale avec la courbe et son centre de courbure. Le contexte est la géométrie différentielle des courbes planes, appliquée à l'hyperbole équilatère.",
+  "concepts": [
+    "courbure",
+    "rayon de courbure",
+    "centre de courbure",
+    "vecteur normal",
+    "vecteur tangent",
+    "longueur d'arc",
+    "hyperbole équilatère"
+  ],
+  "methods": [
+    "paramétrisation de la courbe",
+    "calcul du rayon de courbure par dérivation",
+    "détermination du vecteur normal unitaire",
+    "calcul vectoriel"
+  ],
+  "objects": [
+    "hyperbole équilatère",
+    "vecteur normal",
+    "vecteur tangent",
+    "centre de courbure"
+  ],
+  "content_hash": "d2575a6b7fe890bd2e3451103a8aff531c08bb1eb0e7f2fe2cfcc5928bfa2976",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:56:32.785Z"
+}

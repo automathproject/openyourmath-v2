@@ -1,0 +1,23 @@
+{
+  "uuid": "tf7Q",
+  "source_path": "cours-sup/chap13/tf7Q.tex",
+  "summary": "L'exercice demande d'établir une relation de récurrence entre les termes d'une suite d'intégrales de la forme $I_n = ∫_0^1 (1+x^2)^{-n} dx$. Il s'agit ensuite de calculer les deux premiers termes de cette suite.",
+  "concepts": [
+    "intégrale définie",
+    "suite numérique",
+    "relation de récurrence",
+    "primitive"
+  ],
+  "methods": [
+    "intégration par parties",
+    "linéarité de l'intégrale",
+    "calcul de primitive"
+  ],
+  "objects": [
+    "suite d'intégrales",
+    "fonction rationnelle"
+  ],
+  "content_hash": "cde891f7f302e49dbfaf571686953c68abf9ca40e077553cf5b9207af1e431a4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:08.868Z"
+}

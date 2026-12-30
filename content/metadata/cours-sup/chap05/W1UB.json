@@ -1,0 +1,26 @@
+{
+  "uuid": "W1UB",
+  "source_path": "cours-sup/chap05/W1UB.tex",
+  "summary": "Résolution de six équations différentielles linéaires du premier ordre à coefficients constants sur l'ensemble des réels. L'exercice demande de déterminer l'ensemble des solutions générales pour des second membres variés incluant des polynômes, des fonctions trigonométriques et des exponentielles.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "coefficients constants",
+    "solution particulière",
+    "principe de superposition",
+    "solution de l'équation homogène"
+  ],
+  "methods": [
+    "recherche de solution particulière par identification",
+    "résolution de l'équation homogène associée",
+    "décomposition du second membre"
+  ],
+  "objects": [
+    "équation différentielle",
+    "polynôme",
+    "fonction trigonométrique",
+    "fonction exponentielle"
+  ],
+  "content_hash": "1d888e91cc9b97072c529ab67c7594babb4a3f45078e516bf00e60c1dc4b688e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:31:11.764Z"
+}

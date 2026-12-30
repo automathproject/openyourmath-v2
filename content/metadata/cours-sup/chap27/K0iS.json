@@ -1,0 +1,26 @@
+{
+  "uuid": "K0iS",
+  "source_path": "cours-sup/chap27/K0iS.tex",
+  "summary": "Démontrer que toute forme linéaire définie sur l'espace des matrices carrées réelles peut s'exprimer sous la forme de la trace du produit de la matrice d'entrée par une matrice fixe. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et des espaces euclidiens.",
+  "concepts": [
+    "théorème de Riesz",
+    "produit scalaire",
+    "trace d'une matrice",
+    "forme linéaire",
+    "espace euclidien",
+    "représentation d'une forme linéaire"
+  ],
+  "methods": [
+    "application du théorème de Riesz",
+    "identification de la matrice associée par transposition",
+    "utilisation de la propriété de cyclicité de la trace"
+  ],
+  "objects": [
+    "matrice carrée",
+    "forme linéaire",
+    "produit scalaire matriciel"
+  ],
+  "content_hash": "e48683c7ca95e2db4b927b9001b800efca952ee92feab5d17bce60f7903c22ca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:40:16.021Z"
+}

@@ -1,32 +1,27 @@
 {
   "uuid": "P3pJ",
   "source_path": "exo7/2-L1/P3pJ.tex",
-  "summary": "Calculer les primitives de quatre fonctions différentes, dont certaines impliquent des expressions trigonométriques complexes ou des radicaux imbriqués.",
+  "summary": "L'exercice demande le calcul de primitives pour quatre fonctions réelles distinctes présentant des structures algébriques et trigonométriques variées.",
   "concepts": [
-    "primitive d'une fonction",
-    "intégration rationnelle",
-    "intégration de fonctions trigonométriques",
-    "changement de variable",
+    "primitive",
+    "intégration",
     "décomposition en éléments simples",
-    "intégration de fonctions algébriques"
+    "substitution trigonométrique"
   ],
   "methods": [
-    "décomposition en fractions partielles",
-    "changement de variable trigonométrique",
+    "changement de variable",
     "intégration par parties",
-    "substitution algébrique",
-    "simplification d'expression"
+    "linéarisation",
+    "décomposition rationnelle"
   ],
   "objects": [
     "fonction trigonométrique",
     "fonction rationnelle",
-    "fonction algébrique",
-    "radical imbriqué",
-    "polynôme"
+    "fonction composée"
   ],
-  "content_hash": "f504e651a875fa1c1ad82bc5b0534660ad951f7fd372b8b844c80752e46759d6",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:35:48.138Z",
+  "content_hash": "7db6a723279bbb32e60961f248473846ae0d367665193049102c38c97ea60cc2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:39:03.019Z",
   "previous_content_hash": "085245958fcdfe6071eeb92e6de5b2b0938f7f24d2f884acb342e0a85b0bf0cf",
   "revalidated_at": "2026-09-01T13:56:29.505Z"
 }

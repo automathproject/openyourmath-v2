@@ -1,0 +1,25 @@
+{
+  "uuid": "vmlO",
+  "source_path": "cours-sup/chap23/vmlO.tex",
+  "summary": "Vérifier si deux sous-espaces vectoriels de l'espace des fonctions de classe C¹ sont supplémentaires. L'exercice consiste à démontrer que leur intersection est réduite au zéro et que leur somme couvre tout l'espace, en utilisant les propriétés de la dérivée et de la valeur en un point.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "dérivabilité",
+    "fonction affine",
+    "espace vectoriel de fonctions"
+  ],
+  "methods": [
+    "vérification de l'intersection triviale",
+    "décomposition d'un élément en somme de deux éléments",
+    "utilisation de la dérivée en un point"
+  ],
+  "objects": [
+    "espace des fonctions de classe C¹",
+    "sous-espace des fonctions s'annulant en un point avec dérivée nulle",
+    "sous-espace des fonctions affines"
+  ],
+  "content_hash": "5bfb9f59697ca23118386662594759047a74710df186cbbf7ee8d9c1a353d614",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:07:55.639Z"
+}

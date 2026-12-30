@@ -1,0 +1,27 @@
+{
+  "uuid": "ayWe",
+  "source_path": "cours-sup/chap27/ayWe.tex",
+  "summary": "Démontrer qu'un système de vecteurs unitaires dans un espace euclidien, satisfaisant une condition d'égalité entre la somme des carrés des projections et la norme au carré, constitue une base orthonormale de l'espace. L'exercice porte sur la caractérisation des bases via les propriétés métriques du produit scalaire.",
+  "concepts": [
+    "espace euclidien",
+    "produit scalaire",
+    "base orthonormale",
+    "famille génératrice",
+    "famille libre",
+    "orthogonalité",
+    "complémentaire orthogonale"
+  ],
+  "methods": [
+    "analyse du complémentaire orthogonale",
+    "démonstration par l'orthogonalité des vecteurs",
+    "utilisation de la norme pour prouver la nullité d'un vecteur"
+  ],
+  "objects": [
+    "système de vecteurs unitaires",
+    "espace vectoriel de dimension finie",
+    "somme de carrés de produits scalaires"
+  ],
+  "content_hash": "7738ffc901bed98b79d72876c9ac56745c81f7fc283508b6dce0154e5f4dabfb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:42:37.032Z"
+}

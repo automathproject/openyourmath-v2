@@ -1,0 +1,28 @@
+{
+  "uuid": "siqK",
+  "source_path": "cours-sup/chap02/siqK.tex",
+  "summary": "Déterminer l'ensemble des projections orthogonales d'un point fixe d'un cercle sur l'ensemble de ses tangentes. L'exercice conduit à identifier la courbe obtenue comme une cardioïde en utilisant les coordonnées polaires.",
+  "concepts": [
+    "géométrie analytique du plan",
+    "tangente à un cercle",
+    "projection orthogonale",
+    "coordonnées polaires",
+    "cardioïde",
+    "paramétrage de courbe"
+  ],
+  "methods": [
+    "choix d'un repère orthonormé adapté",
+    "écriture de l'équation de la tangente",
+    "calcul de la projection orthogonale sur une droite",
+    "conversion en coordonnées polaires"
+  ],
+  "objects": [
+    "cercle",
+    "tangente",
+    "point de projection",
+    "vecteur normal"
+  ],
+  "content_hash": "fc3d974d54d95068aa8361d0ac8ed5b9559712e1f22bab8822afe2f6940b1233",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:03:04.568Z"
+}

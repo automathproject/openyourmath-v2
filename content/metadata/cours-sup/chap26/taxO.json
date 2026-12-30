@@ -1,0 +1,24 @@
+{
+  "uuid": "taxO",
+  "source_path": "cours-sup/chap26/taxO.tex",
+  "summary": "L'exercice demande d'exprimer le déterminant d'une matrice obtenue par multiplication de chaque élément par un facteur de signe alterné selon la somme de ses indices. Il s'agit de déterminer la relation entre le déterminant de la matrice transformée et celui de la matrice initiale.",
+  "concepts": [
+    "déterminant",
+    "formule du déterminant par permutations",
+    "signature d'une permutation",
+    "propriétés multilinéaires du déterminant"
+  ],
+  "methods": [
+    "développement par la formule de Leibniz",
+    "factorisation des termes de signe",
+    "simplification de la somme des indices"
+  ],
+  "objects": [
+    "matrice carrée",
+    "permutation",
+    "élément de signe"
+  ],
+  "content_hash": "1f1d04dc07035967c3168082e3d97680d6846860211e890296f5e95f3552d4a6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:59:36.686Z"
+}

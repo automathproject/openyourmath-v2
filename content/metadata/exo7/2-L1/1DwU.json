@@ -1,27 +1,22 @@
 {
   "uuid": "1DwU",
   "source_path": "exo7/2-L1/1DwU.tex",
-  "summary": "Montrer l'égalité de deux intégrales impliquant des fonctions sinus et cosinus élevées à la puissance n, sans calculer explicitement ces intégrales.",
+  "summary": "L'exercice demande de démontrer l'égalité entre deux intégrales définies sur l'intervalle [0, π/2], l'une portant sur la puissance n-ième du sinus et l'autre sur la puissance n-ième du cosinus.",
   "concepts": [
-    "changement de variable",
-    "symétrie des intégrales",
-    "fonctions trigonométriques",
-    "intégrales impropres",
-    "propriétés des intégrales"
+    "intégrale définie",
+    "symétrie des fonctions trigonométriques",
+    "linéarité de l'intégrale"
   ],
   "methods": [
-    "substitution",
-    "symétrie",
     "changement de variable"
   ],
   "objects": [
-    "intégrale de sinus",
-    "intégrale de cosinus",
-    "fonction puissance"
+    "fonction trigonométrique",
+    "intégrale"
   ],
-  "content_hash": "737b54009d6550a39443687854ba124fc7fa4a8e39153c678e367d90a82f3792",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:27:24.028Z",
+  "content_hash": "19019360b4e0ab6906ef69d4d1bc81e7a5ec1dc03404870433fcc67744089d08",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:29:13.892Z",
   "previous_content_hash": "dfb04b88d855c044fd6c6f25020cbac2ecd0b257f099559ce1046d67a53e2644",
   "revalidated_at": "2026-09-01T13:56:27.791Z"
 }

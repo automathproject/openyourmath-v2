@@ -1,34 +1,32 @@
 {
   "uuid": "nIel",
   "source_path": "exo7/2-L1/nIel.tex",
-  "summary": "L'exercice demande de calculer des développements limités de diverses fonctions trigonométriques, circulaires inverses, exponentielles, logarithmes, hyperboliques inverses, formes exponentielles et radicaux.",
+  "summary": "Calcul des développements limités de fonctions composées impliquant des fonctions trigonométriques, hyperboliques, exponentielles, logarithmiques et leurs inverses. L'exercice couvre les développements en zéro, en un point fini non nul et à l'infini, incluant des formes indéterminées et des puissances variables.",
   "concepts": [
     "développement limité",
-    "fonctions trigonométriques",
-    "fonctions circulaires inverses",
-    "fonctions exponentielles",
-    "fonctions logarithmiques",
-    "fonctions hyperboliques inverses",
-    "changement de variable"
+    "fonctions composées",
+    "fonctions réciproques",
+    "forme indéterminée",
+    "asymptote",
+    "continuité"
   ],
   "methods": [
-    "développement de Taylor",
-    "approximation polynomiale",
     "changement de variable",
-    "développement limité composé"
+    "développement de la dérivée et intégration",
+    "linéarisation du logarithme et de l'exponentielle",
+    "développement de la fonction puissance",
+    "développement de la racine carrée"
   ],
   "objects": [
-    "fonctions trigonométriques",
-    "fonctions circulaires inverses",
-    "fonctions exponentielles",
-    "fonctions logarithmiques",
-    "fonctions hyperboliques inverses",
-    "formes exponentielles",
-    "radicaux"
+    "fonction trigonométrique",
+    "fonction hyperbolique",
+    "fonction exponentielle",
+    "fonction logarithmique",
+    "fonction puissance"
   ],
-  "content_hash": "72d01e0d1d00fef98a02f9bb9c84741ba31f833c4f83eed185bd08bfd45c4a97",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:40:32.095Z",
+  "content_hash": "3217eaf9af4d5494976abf2343c8ee685cb3567cbdde4e9db063232a73bd8105",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:19:32.475Z",
   "previous_content_hash": "256b99f2a26fb5e627d5183dd05c469277a962445528377106077fdf204caa94",
   "revalidated_at": "2026-09-01T13:56:32.075Z"
 }

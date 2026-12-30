@@ -1,0 +1,25 @@
+{
+  "uuid": "aVGy",
+  "source_path": "cours-sup/chap17/aVGy.tex",
+  "summary": "Démontrer que la dérivée directionnelle d'une fonction homogène de degré 0 le long du rayon passant par l'origine est nulle. L'exercice consiste à prouver l'identité d'Euler associée à cette fonction, reliant ses dérivées partielles aux coordonnées du point.",
+  "concepts": [
+    "fonction homogène",
+    "dérivées partielles",
+    "règle de la chaîne",
+    "dérivabilité",
+    "identité d'Euler"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "différenciation d'une fonction composée",
+    "évaluation en un point spécifique"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivée partielle",
+    "fonction scalaire"
+  ],
+  "content_hash": "ace9b6580d9900d4ff4363fd003f42aa8edcec6af24782271a922662f3ffca2d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:14:27.050Z"
+}

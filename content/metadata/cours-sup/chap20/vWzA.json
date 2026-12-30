@@ -1,0 +1,24 @@
+{
+  "uuid": "vWzA",
+  "source_path": "cours-sup/chap20/vWzA.tex",
+  "summary": "L'exercice demande de démontrer une égalité reliant le PGCD de la somme de deux entiers non nuls et de leur PPCM au PGCD de ces deux entiers.",
+  "concepts": [
+    "plus grand commun diviseur",
+    "plus petit commun multiple",
+    "entiers premiers entre eux",
+    "identité reliant PGCD et PPCM",
+    "identité de Bézout"
+  ],
+  "methods": [
+    "factorisation par le PGCD",
+    "propriété de distributivité du PGCD",
+    "raisonnement par contradiction ou preuve directe"
+  ],
+  "objects": [
+    "entiers relatifs non nuls",
+    "couple d'entiers"
+  ],
+  "content_hash": "ea2f33545e177f89703f4ceccf9778214ac53ffbfca16b15ad4fdd2ab71dc0dc",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:28:48.391Z"
+}

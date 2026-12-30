@@ -1,0 +1,25 @@
+{
+  "uuid": "nZbd",
+  "source_path": "cours-sup/chap24/nZbd.tex",
+  "summary": "Déterminer le rang d'une famille de quatre fonctions définies sur l'intervalle [0,1[ et impliquant des expressions avec radicaux. L'exercice consiste à identifier les relations de dépendance linéaire entre ces fonctions pour en déduire la dimension du sous-espace vectoriel qu'elles engendrent.",
+  "concepts": [
+    "famille de fonctions",
+    "dépendance linéaire",
+    "liberté d'une famille",
+    "rang d'une famille",
+    "espace vectoriel de fonctions"
+  ],
+  "methods": [
+    "simplification algébrique d'expressions",
+    "identification de relations linéaires",
+    "vérification de la liberté d'une sous-famille"
+  ],
+  "objects": [
+    "famille de fonctions",
+    "fonctions rationnelles avec radicaux",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "671ea2f922827d08671d7fde9a3a04959ff604f85af88ee6056761bef82960c6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:03:33.787Z"
+}

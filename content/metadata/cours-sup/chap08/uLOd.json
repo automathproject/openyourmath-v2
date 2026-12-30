@@ -1,0 +1,28 @@
+{
+  "uuid": "uLOd",
+  "source_path": "cours-sup/chap08/uLOd.tex",
+  "summary": "Déterminer le nombre de surjections d'un ensemble fini de cardinal n+1 vers un ensemble fini de cardinal n. L'exercice s'inscrit dans le cadre du dénombrement combinatoire en algèbre discrète.",
+  "concepts": [
+    "dénombrement",
+    "surjection",
+    "bijection",
+    "coefficient binomial",
+    "factorielle",
+    "cardinal d'un ensemble fini"
+  ],
+  "methods": [
+    "décomposition en cas",
+    "choix combinatoire",
+    "comptage par restriction à une bijection",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "ensemble fini",
+    "application surjective",
+    "application bijective",
+    "couple d'éléments"
+  ],
+  "content_hash": "4da413ff5c56e64a9572507dae4ff6f570897246fcb3269c89675c969cb27c32",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:10:42.199Z"
+}

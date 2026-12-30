@@ -1,0 +1,28 @@
+{
+  "uuid": "1hSB",
+  "source_path": "cours-sup/chap05/1hSB.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients constants avec un paramètre réel, où le terme forçant est un produit d'un polynôme et d'une exponentielle. L'exercice impose de distinguer les cas selon la valeur du paramètre, notamment la situation de résonance où l'exposant du second membre coïncide avec une racine de l'équation caractéristique.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "équation caractéristique",
+    "résonance",
+    "paramètre",
+    "racine double",
+    "solution particulière"
+  ],
+  "methods": [
+    "résolution de l'équation caractéristique",
+    "changement de variable",
+    "détermination de la solution particulière par ansatz",
+    "analyse de cas selon le paramètre"
+  ],
+  "objects": [
+    "équation différentielle à paramètre",
+    "polynôme caractéristique",
+    "solution générale",
+    "terme forçant exponentiel-polynomial"
+  ],
+  "content_hash": "6e7e81762766aa9c469e5d9039410da5a5f901a53cfad0462a60d10266be2e6c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:27:27.405Z"
+}

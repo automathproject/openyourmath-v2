@@ -1,30 +1,27 @@
 {
   "uuid": "MWLo",
   "source_path": "exo7/2-L1/MWLo.tex",
-  "summary": "On cherche à déterminer les coefficients a, b, c d'une fonction par morceaux définie par un polynôme du second degré pour x ≥ 0 et par la fonction exponentielle pour x < 0, afin que cette fonction soit de classe C² (et éventuellement C³) sur ℝ.",
+  "summary": "Déterminer les coefficients d'une fonction polynomiale pour qu'une fonction définie par morceaux (exponentielle et polynôme) soit de classe C^2 ou C^3 sur l'ensemble des réels. L'exercice porte sur la recherche des conditions de raccordement des dérivées successives au point de jonction.",
   "concepts": [
-    "fonction par morceaux",
-    "classe de régularité C²",
-    "classe de régularité C³",
-    "continuité",
+    "classe C^k",
     "dérivabilité",
-    "continuité de la dérivée seconde",
-    "continuité de la dérivée troisième"
+    "continuité",
+    "théorème de prolongement de la dérivée",
+    "développement limité"
   ],
   "methods": [
-    "calcul de la dérivée première",
-    "calcul de la dérivée seconde",
-    "calcul de la dérivée troisième",
-    "égalité des dérivées aux points de raccord"
+    "raccordement des dérivées successives",
+    "calcul de limites unilatérales",
+    "identification de coefficients"
   ],
   "objects": [
-    "fonction par morceaux",
-    "polynôme du second degré",
-    "fonction exponentielle"
+    "fonction définie par morceaux",
+    "fonction exponentielle",
+    "polynôme du second degré"
   ],
-  "content_hash": "fa7fe68752787b6472ba05f626941a8483956b9f58b38ff223ff6a909c46cdb7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:06:09.202Z",
+  "content_hash": "000b01d6a384d817b633d39737689b859bc01db93ac60e7cf6c7dfab39122d61",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:23:44.462Z",
   "previous_content_hash": "41da122c4c2fba4e244562f6aa90d97fb98609b48870ab4664a3ca0f02bacfb5",
   "revalidated_at": "2026-09-01T13:56:29.312Z"
 }

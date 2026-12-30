@@ -1,24 +1,27 @@
 {
   "uuid": "k8Gz",
   "source_path": "exo7/2-L1/k8Gz.tex",
-  "summary": "L'exercice demande de démontrer deux équivalences de limites de fonctions réelles en tendant vers l'infini : l'une pour des limites nulles, l'autre pour des limites infinies positives.",
+  "summary": "Démontrer l'équivalence des limites à zéro ou à l'infini de deux fonctions réelles dont le quotient converge vers une constante non nulle. L'exercice s'appuie sur la comparaison asymptotique des fonctions pour établir ces équivalences.",
   "concepts": [
     "limite de fonction",
-    "limite infinie",
-    "limite nulle",
-    "équivalence de limites",
-    "fonction réelle"
+    "équivalence asymptotique",
+    "convergence vers zéro",
+    "convergence vers l'infini",
+    "propriété des limites",
+    "comparaison de fonctions"
   ],
   "methods": [
-    "raisonnement par équivalence",
-    "utilisation de la définition de limite"
+    "décomposition du produit",
+    "réciprocité par inversion du quotient",
+    "encadrement par des constantes",
+    "argument par l'inégalité"
   ],
   "objects": [
-    "fonction f(x)",
-    "fonction g(x)",
-    "limite en l'infini"
+    "fonctions réelles",
+    "quotient de fonctions",
+    "constante réelle non nulle"
   ],
-  "content_hash": "4a064378fea8a11b89212a4bc3de8fe95193da3498fe275ca6b86814136dc746",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:47:13.895Z"
+  "content_hash": "431a9a99770e72b8b4ab54469867b285ec673ae1a9c011fcda5dff0b025d51a5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:45:03.509Z"
 }

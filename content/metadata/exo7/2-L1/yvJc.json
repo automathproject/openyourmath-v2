@@ -1,24 +1,25 @@
 {
   "uuid": "yvJc",
   "source_path": "exo7/2-L1/yvJc.tex",
-  "summary": "L'exercice demande de majorer l'intégrale d'une fonction f sur un intervalle [a, b] en utilisant une fonction affine par morceaux, puis de déterminer les conditions d'égalité de cette majoration.",
+  "summary": "L'exercice demande de démontrer une majoration de la valeur absolue de l'intégrale d'une fonction de classe $\\mathcal{C}^1$ s'annulant aux bornes de son intervalle. Il s'agit ensuite de déterminer les conditions d'égalité pour cette majoration.",
   "concepts": [
+    "inégalité des accroissements finis",
+    "norme infinie",
     "intégrale de Riemann",
-    "majoration d'intégrale",
-    "fonction affine par morceaux",
-    "inégalité intégrale",
-    "théorème de la valeur moyenne"
+    "fonction de classe C1",
+    "continuité"
   ],
   "methods": [
-    "majoration par fonction affine",
-    "analyse des conditions d'égalité"
+    "majoration d'intégrale",
+    "construction d'une fonction affine par morceaux",
+    "calcul d'aire de triangle"
   ],
   "objects": [
-    "fonction f",
-    "intervalle [a, b]",
+    "fonction dérivable",
+    "intervalle fermé borné",
     "fonction affine par morceaux"
   ],
-  "content_hash": "ffab3532b933a1c75ebfcc6f3cd5a205b3894c8ebc61ab4a7b1ae9a09c40bbb5",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:36:51.799Z"
+  "content_hash": "d0e10897ceb177ea68f6fe3ac302b7838f4e6c4b2966acb5e14feb30c911c340",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:50:11.023Z"
 }

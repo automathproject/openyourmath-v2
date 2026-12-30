@@ -1,0 +1,26 @@
+{
+  "uuid": "GkaK",
+  "source_path": "cours-sup/chap24/GkaK.tex",
+  "summary": "L'exercice demande de caractériser un hyperplan de l'espace vectoriel R^4 défini par une équation linéaire. Il s'agit de démontrer qu'il s'agit d'un sous-espace vectoriel, d'en déterminer une famille génératrice, puis d'en extraire une base et de calculer sa dimension.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "hyperplan",
+    "famille génératrice",
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "paramétrage d'une équation linéaire",
+    "décomposition en combinaison linéaire",
+    "vérification de la linéarité"
+  ],
+  "objects": [
+    "hyperplan de R^4",
+    "vecteurs de R^4",
+    "famille de vecteurs"
+  ],
+  "content_hash": "aa4d79e2f0261304bc1246d1cc236d59fc2493a1c85b9b430205b91ab700fe1e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:50:52.715Z"
+}

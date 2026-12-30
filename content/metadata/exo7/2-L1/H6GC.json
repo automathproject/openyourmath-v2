@@ -1,24 +1,24 @@
 {
   "uuid": "H6GC",
   "source_path": "exo7/2-L1/H6GC.tex",
-  "summary": "Calculer une intégrale définie impliquant le logarithme d'une fonction polynomiale.",
+  "summary": "L'exercice demande le calcul de la valeur exacte de l'intégrale définie de la fonction logarithme naturel de (1 + x^2) sur l'intervalle [0, 1].",
   "concepts": [
     "intégrale définie",
+    "primitive",
     "fonction logarithme",
-    "changement de variable",
-    "intégration par parties"
+    "fonction arctangente"
   ],
   "methods": [
-    "changement de variable",
-    "intégration par parties"
+    "intégration par parties",
+    "linéarisation d'une fraction rationnelle"
   ],
   "objects": [
-    "intégrale définie",
-    "fonction logarithme"
+    "intégrale d'une fonction composée",
+    "intervalle réel"
   ],
-  "content_hash": "559ef8310b3e0429147fbd208e6787dd3532015c7ceaef2a87219d1e4bfe5553",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:34:10.568Z",
+  "content_hash": "e743bc742e082465116d61f1f07dbd830836b2b6486260cf9cbe737e688bc139",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:35:59.496Z",
   "previous_content_hash": "95e2c4f500aa101e574197bcc2edb3f4d2e35df95d0ca23576d8e31b4839f3f2",
   "revalidated_at": "2026-09-01T13:56:28.889Z"
 }

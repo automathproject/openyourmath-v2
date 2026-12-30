@@ -1,0 +1,26 @@
+{
+  "uuid": "zuYy",
+  "source_path": "cours-sup/chap27/zuYy.tex",
+  "summary": "Déterminer le système d'équations définissant l'orthogonal d'un sous-espace vectoriel de dimension 2 dans R^4, puis construire une base orthonormale de cet orthogonal. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et des espaces euclidiens.",
+  "concepts": [
+    "espace euclidien",
+    "produit scalaire",
+    "sous-espace vectoriel",
+    "orthogonal d'un sous-espace",
+    "base orthonormale",
+    "système linéaire homogène"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "algorithme de Gram-Schmidt",
+    "normalisation de vecteurs"
+  ],
+  "objects": [
+    "vecteurs de R^4",
+    "sous-espace vectoriel",
+    "base orthonormale"
+  ],
+  "content_hash": "95f01a384cfcd959c6c70e1acab3b64e8d7a1edaf12f7bef97d18cbf1e82caa6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:45:08.121Z"
+}

@@ -1,27 +1,28 @@
 {
   "uuid": "DIRB",
   "source_path": "exo7/2-L1/DIRB.tex",
-  "summary": "L'exercice demande de montrer qu'une fonction définie sur ]1, +∞[ est bijective vers ]-1, +∞[, puis de calculer la valeur et la dérivée en 0 de sa fonction réciproque.",
+  "summary": "Démontrer qu'une fonction définie par une expression logarithmique est une bijection sur un intervalle donné, puis calculer la valeur et la dérivée de son application réciproque en un point précis.",
   "concepts": [
     "bijection",
-    "fonction réciproque",
+    "monotonie stricte",
     "dérivabilité",
-    "limite de fonction",
-    "croissance stricte"
+    "théorème de la fonction réciproque",
+    "limites aux bornes d'un intervalle"
   ],
   "methods": [
-    "étude de la dérivée",
-    "calcul de limite",
-    "inversion de fonction"
+    "étude du signe de la dérivée",
+    "calcul de limites",
+    "résolution d'équation",
+    "formule de dérivation de la fonction réciproque"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction réciproque",
-    "dérivée"
+    "fonction réelle d'une variable",
+    "application réciproque",
+    "fonction logarithme népérien"
   ],
-  "content_hash": "bc409d148a7368aae613a322d48a4fbd7051b28823a1a7b67af3be1cd5c61bee",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:00:42.812Z",
+  "content_hash": "3deff9f780ac859b8e2c0fe251f3899f8ef28c98dbffe540988c2b830291a2e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:18:07.899Z",
   "previous_content_hash": "dc99ed70389d1b7fdeb79c5366fb552c7784dca8af6327c1d22df7ae33ac4282",
   "revalidated_at": "2026-09-01T13:56:28.597Z"
 }

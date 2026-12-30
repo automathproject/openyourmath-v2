@@ -1,29 +1,26 @@
 {
   "uuid": "yL5k",
   "source_path": "exo7/2-L1/yL5k.tex",
-  "summary": "Calcul de plusieurs intégrales impropres avec des bornes infinies ou des singularités. Les intégrales couvrent divers types de fonctions rationnelles et irrationnelles.",
+  "summary": "L'exercice propose le calcul de plusieurs intégrales impropres, dont certaines présentent des singularités aux bornes ou s'étendent à l'infini.",
   "concepts": [
     "intégrale impropre",
-    "bornes infinies",
-    "singularités",
-    "fonctions rationnelles",
-    "fonctions irrationnelles",
-    "changement de variable"
+    "convergence d'intégrale",
+    "primitive",
+    "intégrale de Wallis"
   ],
   "methods": [
     "changement de variable",
     "intégration par parties",
-    "standardisation"
+    "substitution trigonométrique"
   ],
   "objects": [
-    "intégrale impropre",
     "fonction rationnelle",
     "fonction irrationnelle",
-    "bornes infinies"
+    "intégrale définie"
   ],
-  "content_hash": "a6bc3ba923cf99068c55ef7c67e4f3c5697fa44faa3d038306d5b02aea1914b9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:54:39.865Z",
+  "content_hash": "0ecb931fc0f86b5d9b3ec73761631531c8d303487ba552be01b54ecb3ded65fa",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:50:03.812Z",
   "previous_content_hash": "5a6c880e234393a3488bf1e37a7252feae9204929b99ec49ad86676573ae43ec",
   "revalidated_at": "2026-09-01T13:56:33.009Z"
 }

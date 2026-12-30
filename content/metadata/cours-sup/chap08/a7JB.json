@@ -1,0 +1,26 @@
+{
+  "uuid": "a7JB",
+  "source_path": "cours-sup/chap08/a7JB.tex",
+  "summary": "Démontrer une majoration de la factorielle d'un entier naturel par une puissance de sa moyenne arithmétique. L'exercice s'inscrit dans le cadre du dénombrement et des inégalités algébriques de niveau L1.",
+  "concepts": [
+    "inégalité arithmético-géométrique",
+    "factorielle",
+    "moyenne arithmétique",
+    "moyenne géométrique",
+    "inégalité algébrique"
+  ],
+  "methods": [
+    "application de l'inégalité arithmético-géométrique",
+    "manipulation algébrique d'inégalités",
+    "équivalence d'inégalités par élévation à une puissance"
+  ],
+  "objects": [
+    "factorielle",
+    "suite des entiers naturels",
+    "moyenne arithmétique",
+    "moyenne géométrique"
+  ],
+  "content_hash": "bb0917a81eda3010edb2f7f5e14147ab32da885da701f75c2ddab6178ce08d0a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:08:26.669Z"
+}

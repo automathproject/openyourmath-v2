@@ -1,27 +1,28 @@
 {
   "uuid": "NuY8",
   "source_path": "exo7/2-L1/NuY8.tex",
-  "summary": "L'exercice demande d'étudier le comportement asymptotique d'une fonction f(x) = u(x) - v(x) au voisinage de -∞ et +∞, où u et v sont définies par des expressions algébriques. Il s'agit de déterminer des équivalents, des limites et des asymptotes.",
+  "summary": "Déterminer les équivalents et les limites d'une fonction définie comme la différence d'une racine cubique et d'une racine carrée aux voisinages de l'infini. L'exercice demande ensuite de déterminer les équations des droites asymptotes et de positionner le graphe par rapport à ces asymptotes.",
   "concepts": [
     "développement limité",
-    "équivalent asymptotique",
+    "équivalent",
     "limite en l'infini",
     "asymptote oblique",
-    "comparaison de fonctions"
+    "asymptote horizontale",
+    "positionnement par rapport à une asymptote"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de termes dominants",
-    "calcul de limite",
-    "détermination d'asymptote"
+    "changement de variable",
+    "développement limité au voisinage de zéro",
+    "factorisation pour extraire le terme dominant",
+    "analyse du signe du reste"
   ],
   "objects": [
-    "fonction polynomiale",
-    "fonction racine",
     "fonction composée",
-    "asymptote"
+    "racine cubique",
+    "racine carrée",
+    "droite asymptote"
   ],
-  "content_hash": "dbcabfe04d0b00ff250491cb4621bfcfccef9c41b379c126da049724eb24c88c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:29:30.625Z"
+  "content_hash": "d447697a1f96984a1e50aa58343b6195556976a144736ff5c326c2983ca24340",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:09:18.753Z"
 }

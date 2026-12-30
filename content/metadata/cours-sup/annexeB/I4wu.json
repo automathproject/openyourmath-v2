@@ -1,0 +1,27 @@
+{
+  "uuid": "I4wu",
+  "source_path": "cours-sup/annexeB/I4wu.tex",
+  "summary": "Démontrer l'égalité entre trois expressions de déterminants de matrices 3x3 à coefficients complexes, reliant le déterminant d'une matrice, le carré de son déterminant et le déterminant de son produit avec sa transposée. L'exercice met en jeu la relation entre la matrice, sa comatrice et sa transposée.",
+  "concepts": [
+    "déterminant",
+    "comatrice",
+    "transposée d'une matrice",
+    "matrice inversible",
+    "propriété multiplicative du déterminant",
+    "matrice symétrique"
+  ],
+  "methods": [
+    "calcul de la comatrice",
+    "calcul de produit matriciel",
+    "argument par cas selon l'inversibilité",
+    "simplification par le déterminant"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "matrice symétrique",
+    "matrice comatrice"
+  ],
+  "content_hash": "96ff1bb1a71277948cd974beeedf85516b50affaaf75d1e5a63bbe4341f0d86c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:51:29.910Z"
+}

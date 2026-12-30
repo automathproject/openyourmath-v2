@@ -1,27 +1,27 @@
 {
   "uuid": "SxnR",
   "source_path": "exo7/2-L1/SxnR.tex",
-  "summary": "On considère deux fonctions positives sur ℝ⁺ dont l'une est négligeable devant l'autre à l'infini. On suppose que l'intégrale de la première n'existe pas et on demande de montrer que l'intégrale de la seconde est négligeable devant celle de la première quand x tend vers l'infini.",
+  "summary": "L'exercice demande de démontrer que si une fonction $g$ est négligeable devant une fonction $f$ positive en $+\\infty$, alors l'intégrale de $g$ est négligeable devant l'intégrale de $f$ lorsque cette dernière diverge.",
   "concepts": [
     "intégrale impropre",
-    "comparaison asymptotique",
-    "fonction positive",
-    "croissance comparée",
-    "limite en l'infini"
+    "divergence d'intégrale",
+    "petit o",
+    "négligeabilité",
+    "comparaison d'intégrales"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "utilisation de la relation o()",
-    "analyse de la croissance des fonctions"
+    "majoration",
+    "utilisation de la définition du petit o",
+    "décomposition de l'intervalle d'intégration"
   ],
   "objects": [
     "fonction positive",
-    "intégrale impropre",
-    "relation de négligeabilité"
+    "intégrale généralisée",
+    "limite à l'infini"
   ],
-  "content_hash": "7bc5276c07c1ca20c35a45f5eb3605725da3f93868df7feba25262e63aa02845",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:40:28.394Z",
+  "content_hash": "79204f6e4beb93f1b92b8fac4980804c3ceef618026f452bf3582a3c76c4681e",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:29.740Z",
   "previous_content_hash": "532d1632ac87dc38d2f76fe0833178f4da01aafd49f66beccbeba43c0af00d8f",
   "revalidated_at": "2026-09-01T13:56:29.818Z"
 }

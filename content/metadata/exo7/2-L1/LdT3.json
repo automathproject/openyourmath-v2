@@ -1,25 +1,29 @@
 {
   "uuid": "LdT3",
   "source_path": "exo7/2-L1/LdT3.tex",
-  "summary": "Résoudre l'équation tan(3 arcsin x) = 1 en exprimant les solutions sous forme de radicaux.",
+  "summary": "Résolution d'une équation trigonométrique impliquant la composition d'une fonction hyperbolique inverse (arcsinus) et d'une fonction circulaire (tangente). L'exercice demande de déterminer les solutions réelles en les exprimant sous forme de radicaux.",
   "concepts": [
-    "fonction hyperbolique inverse",
-    "fonction circulaire inverse",
-    "équation trigonométrique",
-    "résolution d'équation"
+    "fonctions trigonométriques inverses",
+    "formules de l'angle multiple",
+    "périodicité des fonctions trigonométriques",
+    "valeurs remarquables des fonctions trigonométriques",
+    "formules d'addition"
   ],
   "methods": [
-    "substitution trigonométrique",
-    "résolution d'équation trigonométrique"
+    "changement de variable",
+    "résolution d'équation trigonométrique",
+    "décomposition d'angles en somme ou différence d'angles remarquables",
+    "calcul de sinus d'angles spécifiques"
   ],
   "objects": [
     "équation trigonométrique",
-    "fonction arcsin",
-    "fonction tan"
+    "composition de fonctions",
+    "solutions réelles",
+    "radicaux"
   ],
-  "content_hash": "464a40743e8495dd12eb4532d831a3ebd2b5b96bc964a9bf7cfe5f4c079f0874",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:59:16.951Z",
+  "content_hash": "38daafb474f75d84c82b13af7c92ecf225a3e6c0bb172633ec430fdd0f011a3c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:23:35.672Z",
   "previous_content_hash": "f0ff41502de46ebca35769e26eeba5c5622331df50ccf37bdb40cac27dcac518",
   "revalidated_at": "2026-09-01T13:56:29.222Z"
 }

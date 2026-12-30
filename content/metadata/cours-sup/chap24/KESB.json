@@ -1,0 +1,25 @@
+{
+  "uuid": "KESB",
+  "source_path": "cours-sup/chap24/KESB.tex",
+  "summary": "L'exercice demande de vérifier qu'un sous-ensemble de R^4 défini par un paramétrage linéaire est un sous-espace vectoriel. Il s'agit ensuite de déterminer sa dimension et d'en extraire une base à partir des vecteurs directeurs du paramétrage.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "famille génératrice",
+    "indépendance linéaire",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "décomposition en combinaison linéaire de vecteurs fixes",
+    "vérification de l'indépendance linéaire",
+    "identification d'une base"
+  ],
+  "objects": [
+    "sous-espace vectoriel de R^4",
+    "vecteurs de R^4",
+    "paramétrage linéaire"
+  ],
+  "content_hash": "cb8ca16829b1df8478b45449572881d7fa241d059069565f215dbaa55303ebe6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:52:53.225Z"
+}

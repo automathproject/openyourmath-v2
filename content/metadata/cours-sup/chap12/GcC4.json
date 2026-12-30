@@ -1,0 +1,25 @@
+{
+  "uuid": "GcC4",
+  "source_path": "cours-sup/chap12/GcC4.tex",
+  "summary": "Démontrer une formule d'interpolation corrigée reliant les valeurs d'une fonction et de ses dérivées aux extrémités d'un intervalle, avec un terme d'erreur exprimé via la cinquième dérivée en un point intermédiaire. L'exercice s'inscrit dans le cadre de l'analyse numérique et des théorèmes sur les accroissements finis.",
+  "concepts": [
+    "théorème de Rolle",
+    "fonction auxiliaire",
+    "dérivabilité",
+    "théorème des accroissements finis",
+    "formule d'interpolation"
+  ],
+  "methods": [
+    "construction de fonction auxiliaire",
+    "application itérée du théorème de Rolle",
+    "calcul de dérivées successives"
+  ],
+  "objects": [
+    "fonction de classe C5",
+    "intervalle fermé",
+    "dérivées successives"
+  ],
+  "content_hash": "08fccb3709c250d0af8b908a0204dd43a261b7cfea1ec76f5f10ab82ac63db93",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:20:04.089Z"
+}

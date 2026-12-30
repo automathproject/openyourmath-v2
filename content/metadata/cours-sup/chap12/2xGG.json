@@ -1,0 +1,24 @@
+{
+  "uuid": "2xGG",
+  "source_path": "cours-sup/chap12/2xGG.tex",
+  "summary": "Déterminer la limite en zéro du quotient formé par le produit des valeurs d'une fonction dérivable en x et en -x, divisé par le carré de x. L'exercice suppose que la fonction s'annule à l'origine.",
+  "concepts": [
+    "dérivabilité",
+    "développement limité",
+    "limite de fonction",
+    "linéarisation locale"
+  ],
+  "methods": [
+    "développement limité à l'ordre un",
+    "factorisation du quotient",
+    "passage à la limite"
+  ],
+  "objects": [
+    "fonction dérivable",
+    "quotient de fonctions",
+    "produit de valeurs de fonction"
+  ],
+  "content_hash": "0a7fe209bd02a782e87a12ee8c0f1e748f6cd72fe0525dc655f6ea2f2681805c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:12:30.711Z"
+}

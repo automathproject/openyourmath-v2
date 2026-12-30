@@ -1,0 +1,25 @@
+{
+  "uuid": "vaIK",
+  "source_path": "cours-sup/chap08/vaIK.tex",
+  "summary": "Résolution d'une équation du second degré dont les coefficients sont exprimés à l'aide de coefficients binomiaux. L'exercice consiste à identifier les racines en exploitant les relations entre les coefficients du polynôme et les racines, ainsi que les propriétés combinatoires des coefficients binomiaux.",
+  "concepts": [
+    "équation du second degré",
+    "relations coefficients-racines",
+    "coefficient binomial",
+    "formule de Pascal",
+    "identité combinatoire"
+  ],
+  "methods": [
+    "utilisation des relations coefficients-racines",
+    "reconnaissance d'identité combinatoire",
+    "factorisation par identification des racines"
+  ],
+  "objects": [
+    "polynôme du second degré",
+    "coefficient binomial",
+    "racines d'une équation"
+  ],
+  "content_hash": "999aef4501d9c517e72c2d350cb6ff5c2bad3c72e9388d98fcea97594b522adb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:10:52.779Z"
+}

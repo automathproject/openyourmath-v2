@@ -1,0 +1,26 @@
+{
+  "uuid": "gb5b",
+  "source_path": "cours-sup/chap12/gb5b.tex",
+  "summary": "L'exercice demande d'étudier la possibilité d'appliquer le théorème de Rolle à deux fonctions réelles spécifiques sur des intervalles donnés. Il s'agit de vérifier les hypothèses de continuité et de dérivabilité, ainsi que l'égalité des valeurs aux extrémités, pour déterminer si les conditions du théorème sont satisfaites.",
+  "concepts": [
+    "théorème de Rolle",
+    "dérivabilité",
+    "continuité",
+    "taux d'accroissement",
+    "théorème des gendarmes"
+  ],
+  "methods": [
+    "vérification des hypothèses du théorème",
+    "calcul du taux d'accroissement",
+    "étude de la dérivabilité en un point",
+    "identification d'un sous-intervalle satisfaisant les conditions"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "intervalle fermé",
+    "fonction définie par morceaux"
+  ],
+  "content_hash": "3c47c791fbdc367334c4d0685af5674bcc916d4e1dc82597abf4ac51ec779dc9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:35:08.941Z"
+}

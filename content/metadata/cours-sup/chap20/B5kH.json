@@ -1,0 +1,23 @@
+{
+  "uuid": "B5kH",
+  "source_path": "cours-sup/chap20/B5kH.tex",
+  "summary": "L'exercice demande de déterminer l'ensemble des couples d'entiers naturels $(a,b)$ dont la somme est égale à 126 et le plus grand commun diviseur est égal à 18.",
+  "concepts": [
+    "plus grand commun diviseur",
+    "entiers premiers entre eux",
+    "divisibilité",
+    "arithmétique dans Z"
+  ],
+  "methods": [
+    "changement de variable",
+    "résolution d'équation diophantienne simple",
+    "énumération exhaustive"
+  ],
+  "objects": [
+    "couple d'entiers naturels",
+    "somme d'entiers"
+  ],
+  "content_hash": "70a827d61ed3b47d4a3d1e357ca312ea6160fd56ef947a0aed3b12de79e9c8ed",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:27:13.700Z"
+}

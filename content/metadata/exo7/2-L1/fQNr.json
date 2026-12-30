@@ -1,27 +1,28 @@
 {
   "uuid": "fQNr",
   "source_path": "exo7/2-L1/fQNr.tex",
-  "summary": "L'exercice demande de démontrer une inégalité impliquant une fonction rationnelle avec des fonctions trigonométriques et polynomiales, pour tout réel x vérifiant |x| ≤ 1.",
+  "summary": "Démontrer une majoration uniforme d'une fonction rationnelle impliquant une fonction trigonométrique sur un intervalle borné. L'exercice consiste à établir une inégalité numérique pour toute valeur réelle dans le domaine défini.",
   "concepts": [
-    "développement limité",
-    "fonction trigonométrique",
-    "fonction rationnelle",
-    "inégalité",
-    "bornes de fonctions"
+    "inégalité triangulaire",
+    "majoration de fonction",
+    "bornes supérieures et inférieures",
+    "propriétés de la fonction sinus",
+    "continuité"
   ],
   "methods": [
-    "développement limité",
-    "majoration",
-    "analyse de bornes"
+    "estimation du numérateur par somme de normes",
+    "estimation du dénominateur par bornes",
+    "majoration terme à terme"
   ],
   "objects": [
-    "fonction rationnelle",
+    "fraction rationnelle",
     "fonction trigonométrique",
-    "polynôme"
+    "polynôme",
+    "intervalle borné"
   ],
-  "content_hash": "4536bfbb36da2cdc4f00a9e0b93b52eb9c0cb99b61fdac7f8486312e1db96dc7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:36:34.639Z",
+  "content_hash": "225c4e033bd889cc4e31ef9935f41fa4cddabe62056354e23f5f2fb19a1bf75e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:16:10.655Z",
   "previous_content_hash": "20627519f47384ffd0ec57107b966d334e6be6060eda72112270cf631b948399",
   "revalidated_at": "2026-09-01T13:56:30.994Z"
 }

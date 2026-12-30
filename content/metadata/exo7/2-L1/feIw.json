@@ -1,26 +1,25 @@
 {
   "uuid": "feIw",
   "source_path": "exo7/2-L1/feIw.tex",
-  "summary": "On considère une fonction f définie sur les réels strictement positifs, croissante, et telle que la fonction x → f(x)/x soit décroissante. On demande de montrer que f est continue sur ℝ⁺*.",
+  "summary": "Démontrer la continuité d'une fonction réelle croissante sur l'ensemble des réels strictement positifs, sous la contrainte que le rapport de la fonction par sa variable est décroissant. L'exercice s'appuie sur l'encadrement de la fonction au voisinage d'un point arbitraire pour établir la limite.",
   "concepts": [
-    "continuité",
-    "fonction croissante",
-    "fonction décroissante",
-    "limite",
-    "théorème de la limite monotone"
+    "continuité d'une fonction",
+    "monotonie",
+    "encadrement",
+    "limite d'une fonction"
   ],
   "methods": [
-    "étude de la monotonie",
-    "comparaison de limites",
-    "raisonnement par l'absurde"
+    "encadrement par les monotonies",
+    "estimation de la valeur absolue de la différence",
+    "passage à la limite"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction rationnelle"
+    "fonction réelle d'une variable",
+    "rapport fonction sur variable"
   ],
-  "content_hash": "5f46edb5832635cbbaf92b90b2d37b64dfc590424ad45ce58ccc0b54c3190d91",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:21:44.109Z",
+  "content_hash": "0ec926d6f6cf3e55eb94706a11dececa6970a0f3aa34ab6eef1143af4b5f3b15",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:00:48.054Z",
   "previous_content_hash": "2344a4727d7aec959a1df96c77442c04b4c52996645d1f1a02bf79bfdd32117e",
   "revalidated_at": "2026-09-01T13:56:31.047Z"
 }

@@ -1,27 +1,28 @@
 {
   "uuid": "gUUp",
   "source_path": "exo7/2-L1/gUUp.tex",
-  "summary": "L'exercice demande de démontrer que la différence de deux fonctions continues sur [0,1] à valeurs dans [0,1] commutant entre elles s'annulle, par deux méthodes par l'absurde. Il explore ensuite si ce résultat reste valable lorsque l'intervalle [0,1] est remplacé par ℝ.",
+  "summary": "Démontrer que deux fonctions continues et commutatives de l'intervalle [0,1] dans lui-même possèdent un point fixe commun, en utilisant deux approches par l'absurde distinctes. Examiner ensuite la validité de ce résultat dans le cas de l'ensemble des réels.",
   "concepts": [
-    "continuité",
-    "fonction continue",
-    "commutativité",
-    "segment d'image",
-    "minimum d'une fonction",
-    "raisonnement par l'absurde"
+    "théorème des valeurs intermédiaires",
+    "commutativité des fonctions",
+    "image d'un compact par une application continue",
+    "existence de point fixe",
+    "récurrence",
+    "contre-exemple"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "analyse de l'image d'une fonction",
-    "recherche de minimum"
+    "démonstration par récurrence",
+    "analyse de la borne inférieure d'un ensemble fermé",
+    "construction de contre-exemple"
   ],
   "objects": [
-    "fonction continue",
-    "différence de fonctions",
-    "intervalle [0,1]",
-    "ensemble ℝ"
+    "fonctions continues",
+    "itérées de fonctions",
+    "ensemble des points fixes",
+    "intervalle compact"
   ],
-  "content_hash": "a34cedb149b00dbf16d84bdbdbb12a79a151efac06c082ab061158cf7a975321",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:25:12.297Z"
+  "content_hash": "f6f7ef6dbdb281ca6ebfb7a75bf3c9b6ddd5cb2ecf8c915277910745334911aa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:21:11.288Z"
 }

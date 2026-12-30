@@ -1,0 +1,27 @@
+{
+  "uuid": "aMpK",
+  "source_path": "cours-sup/chap11/aMpK.tex",
+  "summary": "Démontrer l'existence et l'unicité d'un point fixe pour une fonction contractante définie sur l'ensemble des réels. L'exercice s'appuie sur l'étude des limites de la fonction associée à la différence entre l'image et l'argument, ainsi que sur la continuité de la fonction contractante.",
+  "concepts": [
+    "fonction contractante",
+    "point fixe",
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "inégalité triangulaire",
+    "limite infinie"
+  ],
+  "methods": [
+    "minoration de l'inégalité triangulaire",
+    "étude de limites par comparaison",
+    "preuve par l'absurde",
+    "application du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "fonction auxiliaire",
+    "constante de contraction"
+  ],
+  "content_hash": "da3fbf1c63e7a168f4c808f7852ab85662c4989a3d5202916070db621adb0f5b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:23:46.201Z"
+}

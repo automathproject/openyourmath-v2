@@ -1,0 +1,26 @@
+{
+  "uuid": "D5Lx",
+  "source_path": "cours-sup/annexeB/D5Lx.tex",
+  "summary": "Calculer le déterminant d'une matrice 3x3 dont les colonnes dépendent de cosinus et de tangentes d'angles, puis démontrer qu'il s'annule lorsque la somme des angles est égale à pi. L'exercice met en relation l'algèbre linéaire et les identités trigonométriques via la substitution de la tangente de l'arc moitié.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "identités trigonométriques",
+    "tangente de l'arc moitié",
+    "développement par une colonne"
+  ],
+  "methods": [
+    "substitution trigonométrique",
+    "combinaisons linéaires de colonnes",
+    "combinaisons linéaires de lignes",
+    "factorisation algébrique"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "expression trigonométrique",
+    "polynôme en tangentes"
+  ],
+  "content_hash": "5ab0110b21efcdaf71c82d0804573bbf3d833e01e53a9861ce62fecf0423a56c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:50:32.244Z"
+}

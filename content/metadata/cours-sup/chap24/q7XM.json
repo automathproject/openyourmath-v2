@@ -1,0 +1,28 @@
+{
+  "uuid": "q7XM",
+  "source_path": "cours-sup/chap24/q7XM.tex",
+  "summary": "L'exercice demande de caractériser un sous-espace vectoriel de polynômes défini par des conditions d'annulation de la fonction et de ses dérivées, puis de déterminer une base et sa dimension. Il s'agit ensuite de vérifier qu'un autre sous-espace donné est un supplémentaire du premier dans l'espace vectoriel total.",
+  "concepts": [
+    "espace vectoriel",
+    "sous-espace vectoriel",
+    "somme directe",
+    "supplémentaire",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "factorisation par racine multiple",
+    "résolution de système d'équations linéaires",
+    "vérification de l'indépendance linéaire par degrés étagés",
+    "calcul de l'intersection de sous-espaces"
+  ],
+  "objects": [
+    "espace des polynômes de degré inférieur ou égal à 4",
+    "sous-espace défini par des conditions aux dérivées",
+    "sous-espace engendré par une famille de polynômes"
+  ],
+  "content_hash": "9ce8812d135a555e44f4e33398e0a95573215150066469e7e1397985a5eaf624",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:04:38.978Z"
+}

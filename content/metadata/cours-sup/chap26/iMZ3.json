@@ -1,0 +1,26 @@
+{
+  "uuid": "iMZ3",
+  "source_path": "cours-sup/chap26/iMZ3.tex",
+  "summary": "Calcul de deux déterminants 4x4 spécifiques en les reliant à la formule du déterminant de Vandermonde. L'exercice demande d'exprimer ces déterminants sous forme factorisée en utilisant des propriétés algébriques et, dans un cas, un argument de continuité pour traiter les valeurs singulières.",
+  "concepts": [
+    "déterminant de Vandermonde",
+    "propriétés multilinéaires du déterminant",
+    "continuité des fonctions polynomiales",
+    "développement par rapport à une ligne",
+    "polynôme caractéristique"
+  ],
+  "methods": [
+    "factorisation de colonnes",
+    "argument de continuité",
+    "identification de coefficients polynomiaux",
+    "développement de déterminant"
+  ],
+  "objects": [
+    "déterminant 4x4",
+    "polynôme de degré 5",
+    "paramètres réels"
+  ],
+  "content_hash": "d946bc83a90cb2e2ed4c6f15afae43d076a83ee9fde8d32b8443e31d2a14207c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:57:06.083Z"
+}

@@ -1,27 +1,26 @@
 {
   "uuid": "oHS4",
   "source_path": "exo7/2-L1/oHS4.tex",
-  "summary": "L'exercice demande de démontrer une double inégalité pour la fonction exponentielle moins sa fonction affine tangente en 0, pour tout x réel positif.",
+  "summary": "Démontrer une double inégalité encadrant l'expression $e^x - x - 1$ par des termes quadratiques pour tout réel positif. L'exercice s'inscrit dans le cadre des applications des développements limités et des formules de Taylor.",
   "concepts": [
+    "formule de Taylor-Lagrange",
     "développement limité",
-    "fonction exponentielle",
-    "inégalité",
-    "tangente en un point",
-    "croissance comparée"
+    "encadrement",
+    "monotonie de la fonction exponentielle"
   ],
   "methods": [
-    "développement limité d'ordre 2",
-    "comparaison de termes dominants",
-    "utilisation de la convexité"
+    "application de la formule de Taylor-Lagrange",
+    "majoration et minoration par comparaison",
+    "étude du signe"
   ],
   "objects": [
     "fonction exponentielle",
-    "fonction affine",
-    "inégalité à deux membres"
+    "polynôme de Taylor",
+    "terme de reste"
   ],
-  "content_hash": "8aa7eca8da66fe0f887c74a636f9a78da601809c9ae1d99b9ecf14b11b9ae1e7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:40:41.329Z",
+  "content_hash": "50d174bf127bb665dd7e2bc10b06741e31259dd3da7ec3bc9a6b31001540923c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:19:55.507Z",
   "previous_content_hash": "23a8c8b40a7a42bcd58b49fc50b8a328cfe84420e2304a7e10a9134004292f98",
   "revalidated_at": "2026-09-01T13:56:32.180Z"
 }

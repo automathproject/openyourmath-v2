@@ -1,26 +1,25 @@
 {
   "uuid": "THO7",
   "source_path": "exo7/2-L1/THO7.tex",
-  "summary": "L'exercice demande de montrer qu'une fonction définie par une intégrale impropre admet une limite en 1 et de calculer cette limite.",
+  "summary": "L'exercice demande de déterminer la limite de la fonction $\\varphi$ définie par une intégrale dont les bornes dépendent de $x$, lorsque $x$ tend vers 1.",
   "concepts": [
     "intégrale impropre",
     "limite de fonction",
-    "comparaison d'intégrales",
-    "convergence d'intégrale"
+    "théorème des gendarmes",
+    "continuité"
   ],
   "methods": [
     "comparaison d'intégrales",
-    "changement de variable",
-    "étude de la convergence"
+    "calcul de primitive",
+    "encadrement"
   ],
   "objects": [
-    "fonction définie par intégrale",
-    "intégrale impropre",
-    "limite de fonction"
+    "fonction définie par une intégrale",
+    "intégrale à bornes variables"
   ],
-  "content_hash": "54f943555f8a2976c9fcdd3c0d7f0842182e49cf5396dbc4ecfd8d46c732f5af",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:40:38.309Z",
+  "content_hash": "4c69475d9745966a2bcb018feedc0bce32f3925dba4c716eb6004dc9965ae46a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:45.566Z",
   "previous_content_hash": "fef20228d44bcf0baf26ef20a28fcc94bcdcd72914e50ec5613499ee9ba452f4",
   "revalidated_at": "2026-09-01T13:56:29.846Z"
 }

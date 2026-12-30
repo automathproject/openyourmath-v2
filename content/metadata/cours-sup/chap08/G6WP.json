@@ -1,0 +1,27 @@
+{
+  "uuid": "G6WP",
+  "source_path": "cours-sup/chap08/G6WP.tex",
+  "summary": "L'exercice demande d'exprimer des produits d'entiers pairs et impairs ainsi que le terme général d'une suite définie par récurrence à l'aide de factorielles. Il s'agit de manipuler des expressions combinatoires pour les réécrire sous forme factorielle standard.",
+  "concepts": [
+    "factorielle",
+    "produit fini",
+    "suite définie par récurrence",
+    "termes généraux de suites",
+    "identités combinatoires"
+  ],
+  "methods": [
+    "factorisation de produits",
+    "développement de la récurrence",
+    "simplification par factorielles",
+    "écriture en forme factorielle"
+  ],
+  "objects": [
+    "produit d'entiers pairs",
+    "produit d'entiers impairs",
+    "suite numérique",
+    "relation de récurrence"
+  ],
+  "content_hash": "52e6655fa827d4e92ec0b7620ea43cc403d4e8ce6986ad854c31e19d7c0ed6cb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:06:04.969Z"
+}

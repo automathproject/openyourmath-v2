@@ -1,29 +1,25 @@
 {
   "uuid": "pNMA",
   "source_path": "exo7/2-L1/pNMA.tex",
-  "summary": "L'exercice demande d'étudier la continuité de quatre fonctions réelles définies par morceaux, avec des expressions différentes en 0 et hors de 0. Les fonctions impliquent des combinaisons de polynômes, fonctions trigonométriques et partie entière.",
+  "summary": "Étude de la continuité sur l'ensemble des réels de quatre fonctions définies par morceaux ou impliquant la partie entière, incluant des termes oscillants ou singuliers en zéro. L'exercice demande de vérifier la continuité aux points de discontinuité potentielle, notamment les entiers et l'origine.",
   "concepts": [
     "continuité d'une fonction",
     "limite d'une fonction",
-    "fonction définie par morceaux",
-    "fonction trigonométrique",
     "partie entière",
-    "comportement asymptotique"
+    "majoration d'une fonction",
+    "limite à gauche et à droite"
   ],
   "methods": [
-    "calcul de limite",
-    "étude de continuité en un point",
-    "utilisation de bornes trigonométriques",
-    "analyse de la partie entière"
+    "théorème des gendarmes",
+    "calcul de limites latérales",
+    "analyse de la continuité aux points de rupture"
   ],
   "objects": [
-    "fonction réelle",
-    "limite en 0",
-    "partie entière",
-    "fonction polynomiale",
+    "fonction définie par morceaux",
+    "fonction partie entière",
     "fonction trigonométrique"
   ],
-  "content_hash": "87477760b6405e8d4fabeaec01dd51df469766db52348c472c65b4fd9c943812",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:47:49.182Z"
+  "content_hash": "a8e0d015f61ebf018411c655bc5da2c3f63fcbb034d9ea3837328fa7e61d18a7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:49:36.606Z"
 }

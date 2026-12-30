@@ -1,0 +1,26 @@
+{
+  "uuid": "hsQ9",
+  "source_path": "cours-sup/chap12/hsQ9.tex",
+  "summary": "Démontrer que si la dérivée d'une fonction dérivable sur un demi-intervalle tend vers zéro à l'infini, alors le quotient de la fonction par sa variable tend également vers zéro. En déduire le résultat général lorsque la dérivée converge vers une constante réelle.",
+  "concepts": [
+    "théorème des accroissements finis",
+    "limite de fonction",
+    "dérivabilité",
+    "convergence en epsilon-delta",
+    "encadrement"
+  ],
+  "methods": [
+    "application du théorème des accroissements finis",
+    "démonstration par epsilon-delta",
+    "réduction au cas nul par translation",
+    "majoration de termes"
+  ],
+  "objects": [
+    "fonction réelle dérivable",
+    "quotient fonction par variable",
+    "dérivée première"
+  ],
+  "content_hash": "f161bc617c592c150de92d3505bd4e204799a255b49b4c34f6a27f03aad376ca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:36:10.197Z"
+}

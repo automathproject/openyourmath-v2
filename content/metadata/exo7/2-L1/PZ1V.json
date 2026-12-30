@@ -1,30 +1,28 @@
 {
   "uuid": "PZ1V",
   "source_path": "exo7/2-L1/PZ1V.tex",
-  "summary": "L'exercice demande de démontrer l'existence d'une fonction ε(x) pour exprimer la dérivabilité d'une fonction f en 0, puis d'utiliser ce résultat pour calculer les limites de deux suites (uₙ) et (vₙ). Enfin, il s'agit de construire une suite (wₙ) vérifiant certaines conditions.",
+  "summary": "Démontrer la forme développée de la dérivabilité d'une fonction réelle en un point et en déduire les limites de deux suites numériques spécifiques. L'exercice demande également de construire un exemple de suite strictement inférieure à 1 convergeant vers 1.",
   "concepts": [
     "dérivabilité",
     "développement limité",
-    "limite de suite",
-    "continuité en un point",
-    "fonction dérivable",
-    "théorème des accroissements finis"
+    "limite d'une suite",
+    "tangente à une courbe",
+    "continuité"
   ],
   "methods": [
-    "développement limité du premier ordre",
-    "approximation affine",
-    "calcul de limite de suite",
-    "construction explicite de suite"
+    "définition du nombre dérivé",
+    "changement de variable",
+    "utilisation de la fonction logarithme",
+    "construction d'exemple"
   ],
   "objects": [
-    "fonction dérivable",
+    "fonction réelle",
     "suite numérique",
-    "fonction ε(x)",
-    "développement limité"
+    "droite tangente"
   ],
-  "content_hash": "e5dc1feaaccb475f46a8ef9caf7c9d276f1fc9fdb07d585614e5f214687b4b28",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:07:45.727Z",
+  "content_hash": "3d14f6e72a103d03565247f3a3af7311ebced79d975e96feb75a6afe6a18e482",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:25:31.284Z",
   "previous_content_hash": "53c787f9d8c5b34abe26eb645324dbab9b38b1f4cee593a4930227837ee0aa28",
   "revalidated_at": "2026-09-01T13:56:29.545Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "a2qr",
+  "source_path": "cours-sup/chap12/a2qr.tex",
+  "summary": "L'exercice demande d'étudier la continuité et la dérivabilité d'une fonction définie par morceaux en un point de raccordement. Il s'agit de vérifier l'existence des limites latérales pour la continuité et de comparer les dérivées à gauche et à droite pour déterminer la dérivabilité globale.",
+  "concepts": [
+    "continuité d'une fonction",
+    "dérivabilité d'une fonction",
+    "dérivée à gauche",
+    "dérivée à droite",
+    "fonction définie par morceaux",
+    "limites latérales"
+  ],
+  "methods": [
+    "calcul de limites latérales",
+    "calcul de la dérivée par opérations",
+    "analyse asymptotique du taux d'accroissement",
+    "équivalents infinitésimaux"
+  ],
+  "objects": [
+    "fonction définie par morceaux",
+    "exponentielle",
+    "taux d'accroissement"
+  ],
+  "content_hash": "56127f376de580b04a4e76e27e29ab5a086500ccb277c2410e73fb97b8f2fddb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:31:34.207Z"
+}

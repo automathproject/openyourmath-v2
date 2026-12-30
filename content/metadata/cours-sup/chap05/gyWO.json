@@ -1,0 +1,28 @@
+{
+  "uuid": "gyWO",
+  "source_path": "cours-sup/chap05/gyWO.tex",
+  "summary": "Résolution de six équations différentielles linéaires du second ordre à coefficients constants avec des seconds membres de types variés (exponentielle, trigonométrique, produit exponentielle-polynôme). L'exercice demande de déterminer l'ensemble des solutions sur les réels en combinant la solution de l'équation homogène et une solution particulière adaptée à la forme du second membre.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "équation caractéristique",
+    "solution homogène",
+    "solution particulière",
+    "méthode des coefficients indéterminés",
+    "racines complexes conjuguées"
+  ],
+  "methods": [
+    "résolution de l'équation caractéristique",
+    "recherche de solution particulière par ansatz",
+    "utilisation de la partie réelle d'une solution complexe",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "équation différentielle du second ordre",
+    "second membre exponentiel",
+    "second membre trigonométrique",
+    "second membre produit exponentielle-polynôme"
+  ],
+  "content_hash": "27629c0f8aac2dadb96f9bb3d66462c878e2fb106c09b52e42ccde2774ec4e14",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:34:08.756Z"
+}

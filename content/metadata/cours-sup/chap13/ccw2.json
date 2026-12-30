@@ -1,0 +1,26 @@
+{
+  "uuid": "ccw2",
+  "source_path": "cours-sup/chap13/ccw2.tex",
+  "summary": "Démontrer que la dérivée seconde symétrique d'une fonction de classe C² converge vers la dérivée seconde classique en un point donné. Appliquer ce résultat pour calculer la limite d'une expression trigonométrique au voisinage de zéro.",
+  "concepts": [
+    "formule de Taylor-Young",
+    "dérivée seconde",
+    "limite",
+    "fonction de classe C²",
+    "notation petit o"
+  ],
+  "methods": [
+    "développement limité au second ordre",
+    "substitution dans la formule de Taylor",
+    "simplification algébrique",
+    "application à une fonction trigonométrique"
+  ],
+  "objects": [
+    "dérivée seconde symétrique",
+    "fonction cosinus",
+    "limite au voisinage de zéro"
+  ],
+  "content_hash": "3142fe3ab2db92306c54f037e5010876fe8a679b443dcfa964873f0b665cffb1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:14:25.718Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "FMv7",
+  "source_path": "cours-sup/chap04/FMv7.tex",
+  "summary": "Résolution d'inéquations réelles impliquant des fonctions logarithmiques, exponentielles et des puissances à base paramétrée. L'exercice exige de déterminer le domaine de validité de chaque expression avant de transformer les inégalités en inéquations polynomiques ou algébriques simples.",
+  "concepts": [
+    "monotonie de la fonction logarithme népérien",
+    "monotonie de la fonction exponentielle",
+    "propriétés des puissances",
+    "domaine de définition",
+    "inéquation du second degré",
+    "étude de signe"
+  ],
+  "methods": [
+    "détermination du domaine de validité",
+    "simplification par application de fonctions strictement croissantes",
+    "manipulation algébrique des exposants",
+    "discussion selon le signe du paramètre",
+    "résolution d'inéquations polynomiques"
+  ],
+  "objects": [
+    "inéquation logarithmique",
+    "inéquation exponentielle",
+    "puissance à base réelle positive",
+    "polynôme du second degré"
+  ],
+  "content_hash": "e0fa8cb8b12d5046854ebf290781c5d5ecfbe3b01259ccbb366c34a42115b837",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:10:26.532Z"
+}

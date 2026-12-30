@@ -1,26 +1,27 @@
 {
   "uuid": "o36d",
   "source_path": "exo7/2-L1/o36d.tex",
-  "summary": "Trouver toutes les fonctions réelles définies sur un intervalle [a, b] qui vérifient l'égalité entre leur intégrale et le produit de la longueur de l'intervalle par la valeur absolue de leur maximum.",
+  "summary": "L'exercice demande de déterminer l'ensemble des fonctions définies sur un intervalle fermé et borné dont l'intégrale est égale au produit de la longueur de l'intervalle par la borne supérieure de la valeur absolue de la fonction.",
   "concepts": [
     "intégrale de Riemann",
-    "supremum",
-    "fonction bornée",
-    "valeur absolue",
-    "propriété d'intégrale"
+    "borne supérieure",
+    "fonction continue",
+    "fonction constante",
+    "intégrabilité"
   ],
   "methods": [
-    "analyse des propriétés de l'intégrale",
-    "utilisation du supremum"
+    "caractérisation de l'intégrale d'une fonction positive",
+    "raisonnement par implication",
+    "étude de la valeur absolue"
   ],
   "objects": [
     "fonction réelle",
-    "intervalle borné",
+    "intervalle fermé borné",
     "intégrale définie"
   ],
-  "content_hash": "059191ab7e7af9bcc0c14f7fc399a50937ca5493721354c5e0f175f16f4d6da3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:46:52.709Z",
+  "content_hash": "1443ee7ae00b9d7a711ba5b610f0a4fe034f6e060c66e88e452f43753b6734e0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:46:13.527Z",
   "previous_content_hash": "5a25a13226786b0acf77dd259963c4e162b5247dd4f99c922711895c6c4d9674",
   "revalidated_at": "2026-09-01T13:56:32.160Z"
 }

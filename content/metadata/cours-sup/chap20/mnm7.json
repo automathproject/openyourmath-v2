@@ -1,0 +1,26 @@
+{
+  "uuid": "mnm7",
+  "source_path": "cours-sup/chap20/mnm7.tex",
+  "summary": "L'exercice demande de déterminer le nombre de portes ouvertes après une série de manipulations basées sur les multiples des numéros de chambres. Il demande ensuite de prouver la parité d'une expression impliquant une somme de parties entières et la racine carrée de n.",
+  "concepts": [
+    "divisibilité",
+    "nombre de diviseurs",
+    "carré parfait",
+    "décomposition en facteurs premiers",
+    "partie entière",
+    "parité"
+  ],
+  "methods": [
+    "dénombrement",
+    "regroupement par paires",
+    "calcul du nombre de diviseurs"
+  ],
+  "objects": [
+    "entier naturel",
+    "somme de parties entières",
+    "diviseur"
+  ],
+  "content_hash": "b790cc86532242ff0e8fc90bfac28c3f5b2fb460031f2d054878f4cc53af83b1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:28:37.093Z"
+}

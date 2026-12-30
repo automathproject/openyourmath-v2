@@ -1,29 +1,28 @@
 {
   "uuid": "HV5O",
   "source_path": "exo7/2-L1/HV5O.tex",
-  "summary": "L'exercice demande d'étudier la fonction f(x) = x^5 - 5x + 1 sur ℝ et d'en déduire que l'équation x^5 - 5x + 1 = 0 admet trois solutions réelles.",
+  "summary": "Étude complète de la fonction polynomiale $f(x) = x^5 - 5x + 1$ sur $\boldsymbol{\\mathbb{R}}$ par l'analyse de sa dérivée et de ses limites. L'objectif est de déterminer le nombre exact de solutions réelles de l'équation $f(x)=0$ en exploitant la monotonie sur les intervalles critiques.",
   "concepts": [
-    "fonction polynomiale",
-    "théorème des accroissements finis",
-    "théorème de Rolle",
-    "nombre dérivé",
-    "continuité",
-    "racines réelles"
+    "dérivabilité",
+    "monotonie d'une fonction",
+    "théorème des valeurs intermédiaires",
+    "limites aux bornes",
+    "étude de signe d'une fonction"
   ],
   "methods": [
-    "calcul de dérivée",
-    "analyse du signe de la dérivée",
-    "application du théorème des accroissements finis",
-    "recherche de racines"
+    "calcul de la dérivée",
+    "factorisation du polynôme dérivé",
+    "analyse de signe de la dérivée",
+    "construction du tableau de variations"
   ],
   "objects": [
-    "fonction polynomiale de degré 5",
-    "équation algébrique",
-    "solutions réelles"
+    "polynôme de degré 5",
+    "fonction réelle d'une variable réelle",
+    "équation algébrique"
   ],
-  "content_hash": "8c05f05c495edb7b3f6f44e9051fb5a37f5da7d0091b3836cc83cb7d8c4538c9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:02:42.502Z",
+  "content_hash": "67967600a92d1ece34a93668549e610d19e6312307fbd3108729d61abb9aa5b3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:20:29.060Z",
   "previous_content_hash": "05e04c5dbb7fa24cddadb7f16873a29831177a164696803ed8ccc14ef98efa32",
   "revalidated_at": "2026-09-01T13:56:28.918Z"
 }

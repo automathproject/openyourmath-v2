@@ -1,0 +1,24 @@
+{
+  "uuid": "ibIG",
+  "source_path": "cours-sup/chap11/ibIG.tex",
+  "summary": "Démontrer l'existence d'un point dans un intervalle fermé où une fonction continue atteint une valeur moyenne pondérée de ses valeurs aux extrémités. L'exercice s'inscrit dans le cadre de la théorie de la continuité et des propriétés des fonctions réelles sur un segment.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "continuité d'une fonction",
+    "image d'un intervalle",
+    "existence d'une racine"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "analyse du signe aux bornes de l'intervalle",
+    "application du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonction continue sur un segment",
+    "valeur moyenne pondérée",
+    "équation fonctionnelle"
+  ],
+  "content_hash": "571b6f3c33d9ac0912de52dc8ac622ef59f8b128d7d50db84893077eca2c7cbe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:43:37.247Z"
+}

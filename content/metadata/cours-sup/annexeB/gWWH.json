@@ -1,0 +1,26 @@
+{
+  "uuid": "gWWH",
+  "source_path": "cours-sup/annexeB/gWWH.tex",
+  "summary": "Calculer le déterminant d'une matrice 4x4 dont les entrées sont des sommes de puissances de quatre variables complexes. L'exercice consiste à identifier la structure algébrique de la matrice pour en déduire sa valeur factorisée.",
+  "concepts": [
+    "déterminant de Vandermonde",
+    "propriétés multilinéaires du déterminant",
+    "produit matriciel",
+    "opérations élémentaires sur les lignes",
+    "matrice symétrique"
+  ],
+  "methods": [
+    "factorisation du déterminant par produit matriciel",
+    "calcul de déterminant de Vandermonde",
+    "combinaison linéaire de lignes",
+    "mise en échelon"
+  ],
+  "objects": [
+    "matrice carrée 4x4",
+    "somme de puissances",
+    "variables complexes"
+  ],
+  "content_hash": "3ac9b172f48af085f32051d0fe876695ff1c6ea2363c2959b0acd89bbc46e715",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:56:13.310Z"
+}

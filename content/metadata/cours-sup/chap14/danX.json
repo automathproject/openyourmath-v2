@@ -1,0 +1,25 @@
+{
+  "uuid": "danX",
+  "source_path": "cours-sup/chap14/danX.tex",
+  "summary": "Étude de la position relative du graphe d'une fonction logarithmique par rapport à ses tangentes aux points 0 et 1. L'exercice demande de déterminer si la courbe est au-dessus ou en dessous de la tangente au voisinage de ces points.",
+  "concepts": [
+    "développement limité",
+    "tangente à une courbe",
+    "position relative d'une courbe",
+    "équivalent infinitésimal",
+    "dérivabilité"
+  ],
+  "methods": [
+    "calcul de développement limité",
+    "analyse du signe du terme dominant",
+    "comparaison avec la tangente"
+  ],
+  "objects": [
+    "fonction logarithmique",
+    "graphe d'une fonction",
+    "tangente"
+  ],
+  "content_hash": "82d05cd60283dc24785d909bdee0ac14d38ce99f0b738c02cac4a880754cfb98",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:14:46.924Z"
+}

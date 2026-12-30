@@ -1,27 +1,27 @@
 {
   "uuid": "uWL2",
   "source_path": "exo7/2-L1/uWL2.tex",
-  "summary": "Calculer deux limites de sommes de Riemann impliquant des termes alternés. Le contexte est purement analytique, sans application concrète.",
+  "summary": "L'exercice demande le calcul de la limite de deux séries alternées dont les termes généraux sont des fractions rationnelles en k.",
   "concepts": [
-    "somme de Riemann",
-    "limite de suite",
     "série alternée",
     "convergence de série",
-    "intégrale de fonction"
+    "intégrale définie",
+    "série géométrique",
+    "limite de suite"
   ],
   "methods": [
-    "somme de Riemann",
-    "comparaison de séries",
-    "critère de Leibniz"
+    "intégration d'une somme",
+    "majoration d'erreur",
+    "passage à la limite"
   ],
   "objects": [
-    "somme alternée",
-    "terme général",
-    "limite infinie"
+    "somme partielle",
+    "fonction rationnelle",
+    "intégrale de Riemann"
   ],
-  "content_hash": "f6aee612b7ea70f5e27158df7b54ca822eccb3e34fe4f48e5ca92041e7083682",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:50:30.191Z",
+  "content_hash": "3eaa6b75d1ebceccda430e7bf77d4319cde29214756f468cb6d5eb8150423c8b",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:43.115Z",
   "previous_content_hash": "4863bc5c3e54922fa036672df3f1a9066fda671dd7b4c60250260cf95f8af7ab",
   "revalidated_at": "2026-09-01T13:56:32.686Z"
 }

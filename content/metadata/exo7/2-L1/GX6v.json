@@ -1,24 +1,28 @@
 {
   "uuid": "GX6v",
   "source_path": "exo7/2-L1/GX6v.tex",
-  "summary": "Résolution d'équations impliquant des fonctions circulaires inverses, avec des expressions arctangente et arcsinus.",
+  "summary": "Résolution d'équations impliquant des fonctions circulaires inverses (arctan et arcsin) composées avec des expressions polynomiales. L'exercice demande de déterminer l'ensemble des solutions réelles en tenant compte des domaines de définition et des propriétés de monotonie.",
   "concepts": [
-    "fonction circulaire inverse",
+    "fonctions circulaires inverses",
+    "monotonie stricte",
+    "continuité",
+    "domaine de définition",
     "équation trigonométrique",
-    "identités trigonométriques",
-    "résolution d'équation"
+    "imparité"
   ],
   "methods": [
-    "utilisation de formules d'addition",
-    "simplification d'équations trigonométriques",
-    "résolution algébrique"
+    "application de la tangente",
+    "application du sinus",
+    "élévation au carré",
+    "vérification des solutions"
   ],
   "objects": [
+    "équation fonctionnelle",
     "fonction arctangente",
-    "fonction arcsinus",
-    "équation trigonométrique"
+    "fonction arc sinus",
+    "racine carrée"
   ],
-  "content_hash": "5fa85893e7c83725c9763d361debe7b667c27f01f102e1703915b624f975c285",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:57:28.694Z"
+  "content_hash": "00fa1cd49938caab64732cebc765e576d5ab3475b61b0fdf2abf3baeadf8403f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:21:57.644Z"
 }

@@ -1,0 +1,24 @@
+{
+  "uuid": "Ppw7",
+  "source_path": "cours-sup/chap13/Ppw7.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'un point $c$ dans l'intervalle ouvert $]a,b[$ tel que la valeur de la fonction $f$ en ce point soit égale à la valeur moyenne de la fonction sur l'intervalle $[a,b]$.",
+  "concepts": [
+    "théorème de la moyenne",
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "intégrale de Riemann",
+    "valeur moyenne d'une fonction"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "linéarité de l'intégrale"
+  ],
+  "objects": [
+    "fonction continue",
+    "intervalle fermé borné",
+    "intégrale définie"
+  ],
+  "content_hash": "923fdaf9959d5b353181c75f97890b58755debe034767901465c0905424ec779",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:39:18.440Z"
+}

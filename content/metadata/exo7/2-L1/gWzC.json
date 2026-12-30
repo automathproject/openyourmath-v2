@@ -1,23 +1,26 @@
 {
   "uuid": "gWzC",
   "source_path": "exo7/2-L1/gWzC.tex",
-  "summary": "Montrer l'équivalence entre deux propriétés d'une fonction dérivable : être strictement croissante et avoir une dérivée positive ou nulle avec un ensemble de points de dérivée strictement positive dense.",
+  "summary": "Démontrer l'équivalence entre la stricte croissance d'une fonction dérivable sur un intervalle et la positivité de sa dérivée avec un ensemble de points où elle est strictement positive dense dans l'intervalle. L'exercice porte sur les conditions nécessaires et suffisantes pour qu'une fonction soit strictement croissante.",
   "concepts": [
-    "fonction dérivable",
-    "fonction strictement croissante",
-    "densité d'un ensemble",
-    "dérivée positive"
+    "dérivabilité",
+    "monotonie stricte",
+    "densité d'un sous-ensemble",
+    "théorème des accroissements finis",
+    "taux d'accroissement"
   ],
   "methods": [
-    "raisonnement par équivalence",
-    "analyse des propriétés de la dérivée"
+    "raisonnement par l'absurde",
+    "analyse des taux d'accroissement",
+    "utilisation de la densité topologique"
   ],
   "objects": [
-    "fonction réelle dérivable",
+    "fonction réelle d'une variable",
     "intervalle",
+    "dérivée",
     "ensemble dense"
   ],
-  "content_hash": "4ec55be71671c4db66a3d408d85688acf113564068fa06a932ab21538737b376",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:15:51.153Z"
+  "content_hash": "73253be814e927eec01c4a65aae5ade6956697156cc1e03481066a86d7c2c0fe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:34:55.914Z"
 }

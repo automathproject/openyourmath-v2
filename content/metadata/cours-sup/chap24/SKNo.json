@@ -1,0 +1,28 @@
+{
+  "uuid": "SKNo",
+  "source_path": "cours-sup/chap24/SKNo.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des fonctions infiniment différentiables est un espace vectoriel, puis de prouver la linéarité des applications évaluant les dérivées successives en zéro. Il s'agit ensuite d'établir la liberté du système de ces formes linéaires dans l'espace des applications linéaires.",
+  "concepts": [
+    "espace vectoriel",
+    "sous-espace vectoriel",
+    "linéarité",
+    "famille libre",
+    "forme linéaire",
+    "dérivées successives"
+  ],
+  "methods": [
+    "vérification des axiomes d'espace vectoriel",
+    "vérification de la linéarité",
+    "construction d'une combinaison linéaire nulle",
+    "évaluation sur des fonctions polynomiales"
+  ],
+  "objects": [
+    "espace des fonctions infiniment différentiables",
+    "application linéaire",
+    "système de vecteurs",
+    "fonction polynomiale"
+  ],
+  "content_hash": "4ec76c9fb0cb1f487f752d043fa963315d7c12f32226cd0781dcd610c0f90588",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:55:52.787Z"
+}

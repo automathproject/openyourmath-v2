@@ -1,0 +1,27 @@
+{
+  "uuid": "ZAdV",
+  "source_path": "cours-sup/chap05/ZAdV.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du premier ordre à coefficients non continus en un point singulier. L'exercice demande de déterminer l'ensemble des solutions globales définies sur l'ensemble des réels en imposant la continuité et la dérivabilité au point de singularité.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "théorème d'existence et d'unicité",
+    "raccordement de solutions",
+    "singularité régulière",
+    "dérivabilité"
+  ],
+  "methods": [
+    "variation de la constante",
+    "analyse de la continuité",
+    "analyse de la dérivabilité",
+    "détermination des constantes d'intégration"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction définie par morceaux",
+    "intervalle ouvert",
+    "polynôme"
+  ],
+  "content_hash": "bb2a988a983689d60e9fbdfd6c946a2671735288f406f15124b136e0f38f73fd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:31:24.854Z"
+}

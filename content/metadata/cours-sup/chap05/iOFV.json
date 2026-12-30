@@ -1,0 +1,25 @@
+{
+  "uuid": "iOFV",
+  "source_path": "cours-sup/chap05/iOFV.tex",
+  "summary": "Déterminer les fonctions continues vérifiant une équation intégrale de Volterra du premier ordre. L'exercice consiste à transformer cette relation en une équation différentielle linéaire du premier ordre à coefficients constants, puis à en déterminer la solution unique satisfaisant la condition initiale implicite.",
+  "concepts": [
+    "équation intégrale de Volterra",
+    "théorème fondamental de l'analyse",
+    "équation différentielle linéaire du premier ordre",
+    "condition initiale",
+    "continuité"
+  ],
+  "methods": [
+    "différenciation de l'intégrale à borne variable",
+    "résolution d'équation différentielle linéaire",
+    "détermination de la constante d'intégration"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale à borne variable",
+    "équation différentielle"
+  ],
+  "content_hash": "41aa6c0c797d193f9020d5056c01d9643761bd80a8d5295b5e8206204b9bee53",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:35:18.211Z"
+}

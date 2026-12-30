@@ -1,27 +1,26 @@
 {
   "uuid": "oVN5",
   "source_path": "exo7/2-L1/oVN5.tex",
-  "summary": "On considère une fonction croissante de la droite réelle dans elle-même qui est son propre inverse. On demande de prouver que cette fonction est nécessairement l'identité.",
+  "summary": "Démontrer qu'une fonction réelle croissante qui est son propre inverse est nécessairement l'identité. L'exercice porte sur la caractérisation des fonctions involutives dans le cadre de l'analyse réelle.",
   "concepts": [
-    "fonction croissante",
+    "monotonie",
     "fonction involutive",
     "fonction identité",
-    "limite de fonction",
-    "continuité",
-    "injection"
+    "bijection",
+    "inégalité"
   ],
   "methods": [
     "raisonnement par l'absurde",
-    "utilisation de la croissance",
-    "étude des limites"
+    "analyse des cas",
+    "utilisation de la monotonie"
   ],
   "objects": [
     "fonction réelle",
-    "fonction involutive"
+    "composition de fonctions"
   ],
-  "content_hash": "e8ce5bbe4ebb78e49922f436146253dbdf41f8c41ef5b407796d7a30b3c01557",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:24:45.010Z",
+  "content_hash": "c484be674a6d7731c585f967eb6f9b84307ad6fc8fe68f740e4191e3adaf4261",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:48:21.064Z",
   "previous_content_hash": "fbdbf83ca71e9487f535392ad957ac4fc2ba7cba1235ee5951dc1306bea3542f",
   "revalidated_at": "2026-09-01T13:56:32.211Z"
 }

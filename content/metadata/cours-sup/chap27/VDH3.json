@@ -1,0 +1,22 @@
+{
+  "uuid": "VDH3",
+  "source_path": "cours-sup/chap27/VDH3.tex",
+  "summary": "Vérifier qu'une matrice carrée d'ordre 2 est orthogonale en démontrant que le produit de sa transposée par elle-même est l'identité. En déduire l'expression de son inverse à partir de cette propriété.",
+  "concepts": [
+    "matrice orthogonale",
+    "matrice inversible",
+    "transposée d'une matrice",
+    "matrice identité"
+  ],
+  "methods": [
+    "calcul du produit matriciel",
+    "utilisation de la propriété A inverse égale à A transposée"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 2",
+    "matrice transposée"
+  ],
+  "content_hash": "df3b84e264387ba139270de8643f8682feecb88fb5ebe3326c6eb803fdb7afee",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:24:46.022Z"
+}

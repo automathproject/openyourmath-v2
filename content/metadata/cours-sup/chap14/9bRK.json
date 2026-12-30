@@ -1,0 +1,25 @@
+{
+  "uuid": "9bRK",
+  "source_path": "cours-sup/chap14/9bRK.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction définie par morceaux, impliquant une oscillation sinusoïdale, admet un développement limité d'ordre 2 en zéro tout en ne possédant pas de dérivée seconde en ce point. Il s'agit de mettre en évidence la distinction entre l'existence d'un développement limité et la régularité différentielle de la fonction.",
+  "concepts": [
+    "développement limité",
+    "dérivabilité",
+    "théorème des gendarmes",
+    "asymptotique",
+    "fonction définie par morceaux"
+  ],
+  "methods": [
+    "étude de la limite du quotient",
+    "calcul de la dérivée",
+    "analyse de la divergence d'une suite"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "dérivée première",
+    "dérivée seconde"
+  ],
+  "content_hash": "df79fcebfb5031b2536fb888e81465a4506bb79a3edfbf0a2cc7d5f9adf1d5c0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:04:06.652Z"
+}

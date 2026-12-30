@@ -1,0 +1,25 @@
+{
+  "uuid": "2vAa",
+  "source_path": "cours-sup/chap17/2vAa.tex",
+  "summary": "Déterminer les extremums locaux et globaux d'une fonction de deux variables définie par une somme de carrés. L'exercice consiste à identifier le point critique unique et à démontrer qu'il s'agit d'un minimum global.",
+  "concepts": [
+    "extremum local",
+    "extremum global",
+    "point critique",
+    "dérivées partielles",
+    "fonction de plusieurs variables"
+  ],
+  "methods": [
+    "résolution du système d'équations des dérivées partielles nulles",
+    "changement de variable centré sur le point critique",
+    "analyse du signe de la différence de valeurs"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "point critique",
+    "somme de carrés"
+  ],
+  "content_hash": "20b6633fb1e9c06245b4975cfe64c4a1a8972bef572f31bbb9f7297e58954e46",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:09:03.599Z"
+}

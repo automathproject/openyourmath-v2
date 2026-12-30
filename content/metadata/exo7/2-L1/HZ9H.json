@@ -1,27 +1,27 @@
 {
   "uuid": "HZ9H",
   "source_path": "exo7/2-L1/HZ9H.tex",
-  "summary": "L'exercice demande de calculer deux limites de fonctions impliquant la partie entière, lorsque la variable tend vers 0 par valeurs positives. Les fonctions étudiées combinent des fractions et la fonction partie entière.",
+  "summary": "Calcul de deux limites de fonctions réelles impliquant la partie entière, lorsque la variable tend vers zéro par valeurs positives. L'exercice demande de déterminer la valeur limite d'expressions fractionnaires contenant la fonction partie entière.",
   "concepts": [
+    "partie entière",
     "limite de fonction",
-    "fonction partie entière",
-    "limite à droite",
-    "continuité",
-    "fonction rationnelle"
+    "théorème des gendarmes",
+    "encadrement",
+    "propriété de la partie entière"
   ],
   "methods": [
-    "analyse de comportement asymptotique",
-    "comparaison de termes dominants",
-    "encadrement"
+    "encadrement par les bornes de la partie entière",
+    "multiplication des inégalités par un facteur positif",
+    "analyse du comportement local de la partie entière"
   ],
   "objects": [
     "fonction partie entière",
-    "limite de fonction",
-    "variable réelle positive"
+    "limite unilatérale",
+    "expression rationnelle"
   ],
-  "content_hash": "2b40dfe409f24c47ea111f34436b6136233a56e8bc6d48df53b9c79bb6ce2c1f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:16:59.033Z",
+  "content_hash": "9046c73eb3b0218cab959215308bd3ac4c40c7a25a6a00c4a11f8ca99fc16ef0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:32:46.425Z",
   "previous_content_hash": "a67ce53d1d1ffa49ecb7460ca0af3121e773b2a5f0ed205ad1219d195a7858ec",
   "revalidated_at": "2026-09-01T13:56:28.923Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "VkBn",
+  "source_path": "cours-sup/chap08/VkBn.tex",
+  "summary": "Démontrer l'inégalité de Bernoulli pour tout réel x supérieur ou égal à zéro et tout entier naturel n. L'exercice demande de fournir deux preuves distinctes : une première par raisonnement par récurrence et une seconde en exploitant la formule du binôme de Newton.",
+  "concepts": [
+    "inégalité de Bernoulli",
+    "raisonnement par récurrence",
+    "formule du binôme de Newton",
+    "coefficient binomial",
+    "monotonie des puissances"
+  ],
+  "methods": [
+    "démonstration par récurrence",
+    "développement par la formule du binôme",
+    "majoration par élimination de termes positifs"
+  ],
+  "objects": [
+    "inégalité algébrique",
+    "puissance entière d'un réel",
+    "somme de coefficients binomiaux"
+  ],
+  "content_hash": "35e0795916b7e2522ddf20c5700c88d273f6e598380cadd1b17c823e915fa908",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:07:37.767Z"
+}

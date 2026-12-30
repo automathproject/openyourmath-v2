@@ -1,0 +1,29 @@
+{
+  "uuid": "gbPw",
+  "source_path": "cours-sup/chap23/gbPw.tex",
+  "summary": "L'exercice porte sur l'étude d'une application $\\varphi$ définie sur l'ensemble des endomorphismes d'un espace vectoriel $E$ par la composition à gauche avec un endomorphisme $g$ fixé. Il s'agit de démontrer la linéarité de $\\varphi$ et d'établir des équivalences entre les propriétés d'injectivité et de bijectivité de $\\varphi$ et celles de $g$.",
+  "concepts": [
+    "application linéaire",
+    "endomorphisme",
+    "injectivité",
+    "bijectivité",
+    "surjectivité",
+    "noyau",
+    "image",
+    "sous-espace supplémentaire"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "construction d'une projection",
+    "caractérisation de l'injectivité",
+    "composition d'applications"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "ensemble des endomorphismes",
+    "application linéaire"
+  ],
+  "content_hash": "8b5be2f9b67429527bb71d92447f2707c4931b239fe82f1de4b588e196435c0f",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:23:55.236Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "YWVb",
+  "source_path": "cours-sup/chap23/YWVb.tex",
+  "summary": "L'exercice demande de vérifier que deux ensembles définis dans l'espace vectoriel R^3 sont des sous-espaces vectoriels, puis de déterminer leur intersection. Il s'agit de manipuler des plans vectoriels et de résoudre un système d'équations linéaires pour identifier la structure géométrique de l'ensemble commun.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "stabilité par combinaison linéaire",
+    "plan vectoriel",
+    "droite vectorielle",
+    "intersection de sous-espaces",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "vérification de la stabilité par combinaison linéaire",
+    "résolution de système linéaire",
+    "paramétrage d'un sous-espace vectoriel"
+  ],
+  "objects": [
+    "plan vectoriel",
+    "intersection de deux plans",
+    "système d'équations",
+    "vecteur de R^3"
+  ],
+  "content_hash": "f65bfb63cd601dd67da79f2706f1aa97fa251ffe4edc7e4a65e2a6c5ba495e9a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:57:46.752Z"
+}

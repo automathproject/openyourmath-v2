@@ -1,0 +1,26 @@
+{
+  "uuid": "zdWH",
+  "source_path": "cours-sup/chap08/zdWH.tex",
+  "summary": "Calculer la valeur d'une somme finie impliquant des produits de coefficients binomiaux dépendant de deux entiers naturels. L'exercice s'inscrit dans le cadre du dénombrement et de l'algèbre combinatoire, avec une interprétation possible en termes de comptage de sous-ensembles.",
+  "concepts": [
+    "coefficient binomial",
+    "binôme de Newton",
+    "dénombrement",
+    "identité combinatoire",
+    "factorielle"
+  ],
+  "methods": [
+    "simplification par les factorielles",
+    "factorisation de la somme",
+    "application de la formule du binôme de Newton",
+    "interprétation combinatoire"
+  ],
+  "objects": [
+    "somme finie",
+    "produit de coefficients binomiaux",
+    "entiers naturels"
+  ],
+  "content_hash": "316d2f7b92c1ef02372073b5b1f390d18e4f47e52f8d6cf262e1816477e4ac06",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:11:26.966Z"
+}

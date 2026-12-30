@@ -1,34 +1,31 @@
 {
   "uuid": "dVYA",
   "source_path": "exo7/2-L1/dVYA.tex",
-  "summary": "Étude complète de 23 fonctions réelles, incluant analyse de leur domaine de définition, continuité, dérivabilité, limites, variations et asymptotes. Certaines fonctions présentent des propriétés spécifiques comme la parité ou la périodicité.",
+  "summary": "L'exercice demande l'étude complète de plusieurs fonctions réelles de variable réelle, incluant la détermination de leur domaine de définition, l'analyse de leurs limites aux points singuliers et à l'infini, ainsi que l'étude de leur dérivabilité et de leurs variations. Il s'agit de construire les tableaux de variations et de tracer les courbes correspondantes pour des fonctions combinant des expressions algébriques, trigonométriques, exponentielles et logarithmiques.",
   "concepts": [
-    "continuité",
+    "domaine de définition",
+    "limite finie et infinie",
     "dérivabilité",
-    "limites",
+    "monotonie",
     "développement limité",
-    "asymptotes",
-    "parité",
-    "périodicité",
-    "variations de fonctions"
+    "parité et périodicité",
+    "asymptote oblique"
   ],
   "methods": [
+    "calcul de dérivée",
+    "étude du signe de la dérivée",
     "développement limité",
-    "standardisation",
-    "étude de la dérivée",
-    "analyse des limites",
-    "simplification algébrique",
-    "utilisation de théorèmes généraux"
+    "analyse de symétrie",
+    "construction de tableau de variations"
   ],
   "objects": [
-    "fonction réelle",
-    "polynôme",
+    "fonction rationnelle",
+    "fonction trigonométrique",
     "fonction exponentielle",
     "fonction logarithmique",
-    "fonction trigonométrique",
-    "fonction rationnelle"
+    "fonction composée"
   ],
-  "content_hash": "c5123d24156f32a8709896bff4b9a22a7fc85a10c7f38482e45f671e12dafce7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:25:09.145Z"
+  "content_hash": "2f8dfd1e5b731e0fe23c7bce3d8ae8202d78a4f521c7080d00936a70e240cf45",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:51:27.844Z"
 }

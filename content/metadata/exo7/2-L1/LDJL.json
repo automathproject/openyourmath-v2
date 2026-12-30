@@ -1,29 +1,29 @@
 {
   "uuid": "LDJL",
   "source_path": "exo7/2-L1/LDJL.tex",
-  "summary": "Calcul de trois intégrales impropres : une avec logarithme et fonction rationnelle, une avec exponentielle et racine, et une avec fonction partie entière.",
+  "summary": "L'exercice demande d'étudier la nature et de calculer la valeur de trois intégrales impropres distinctes, impliquant des fonctions logarithmiques, exponentielles et la partie entière.",
   "concepts": [
     "intégrale impropre",
+    "convergence d'intégrale",
+    "équivalent",
+    "constante d'Euler",
+    "intégrabilité"
+  ],
+  "methods": [
+    "intégration par parties",
+    "changement de variable",
+    "comparaison d'intégrales",
+    "sommation de Riemann"
+  ],
+  "objects": [
     "fonction logarithme",
     "fonction exponentielle",
     "fonction partie entière",
-    "changement de variable",
-    "intégration par parties"
+    "intégrale généralisée"
   ],
-  "methods": [
-    "changement de variable",
-    "intégration par parties",
-    "intégration par substitution"
-  ],
-  "objects": [
-    "intégrale impropre",
-    "fonction logarithme",
-    "fonction exponentielle",
-    "fonction partie entière"
-  ],
-  "content_hash": "bc575699fecbda182f2f95547f9b400dd7c56c1d224d34553147584a14c739de",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:36:06.305Z",
+  "content_hash": "92ad54a0a7bcadf2aaef2680c8b2bca6fc0d26e537bba23e9750cfdde2da4128",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:37:44.229Z",
   "previous_content_hash": "27ee6ad8c8c5e95fe8617950f49179154e3cf90bfe39c79281d35c3cab26c8fa",
   "revalidated_at": "2026-09-01T13:56:29.185Z"
 }

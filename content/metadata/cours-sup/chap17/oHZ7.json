@@ -1,0 +1,25 @@
+{
+  "uuid": "oHZ7",
+  "source_path": "cours-sup/chap17/oHZ7.tex",
+  "summary": "Démontrer que la somme des dérivées partielles d'une fonction de deux variables est nulle, sachant que la fonction est invariante par translation le long de la droite y=x. L'exercice s'inscrit dans le cadre de l'analyse des fonctions de plusieurs variables et de leurs propriétés d'invariance.",
+  "concepts": [
+    "dérivées partielles",
+    "fonction composée",
+    "règle de la chaîne",
+    "invariance par translation",
+    "classe C1"
+  ],
+  "methods": [
+    "paramétrisation d'une courbe",
+    "dérivation d'une fonction composée",
+    "application de la règle de la chaîne"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivées partielles",
+    "fonction d'une variable réelle"
+  ],
+  "content_hash": "fa33846c1ccac60df1b9ac96c7139c52d1118539685f2729c0936dec963798c1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:17:08.245Z"
+}

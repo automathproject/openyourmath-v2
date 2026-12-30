@@ -1,0 +1,31 @@
+{
+  "uuid": "hTY8",
+  "source_path": "cours-sup/chap05/hTY8.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients variables sur l'intervalle ]0, +infini[ puis sur R. L'exercice demande de déterminer l'ensemble des solutions globales en imposant les conditions de continuité et de dérivabilité en zéro pour raccorder les solutions définies sur les demi-axes.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "changement de variable",
+    "équation différentielle à coefficients constants",
+    "fonctions hyperboliques",
+    "fonctions trigonométriques",
+    "dérivabilité",
+    "développement limité"
+  ],
+  "methods": [
+    "changement de variable t = racine carrée de x",
+    "transformation en équation à coefficients constants",
+    "raccordement de solutions",
+    "analyse de la limite de la dérivée",
+    "développement limité au voisinage de zéro"
+  ],
+  "objects": [
+    "équation différentielle du second ordre",
+    "solution générale",
+    "fonction définie par morceaux",
+    "dérivée première",
+    "dérivée seconde"
+  ],
+  "content_hash": "2591f816cb25221914a7bdf09db8de77d53ee4961a0b734aa2dffc696b9382a5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:34:25.623Z"
+}

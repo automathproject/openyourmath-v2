@@ -1,0 +1,26 @@
+{
+  "uuid": "fhRk",
+  "source_path": "cours-sup/chap13/fhRk.tex",
+  "summary": "L'exercice demande de démontrer la convergence de la série harmonique alternée vers le logarithme de 2 en appliquant la formule de Taylor avec reste intégral à la fonction logarithme. Le contexte est l'analyse de la convergence d'une suite numérique définie par une somme finie de termes alternés.",
+  "concepts": [
+    "formule de Taylor avec reste intégral",
+    "convergence de suite",
+    "théorème des gendarmes",
+    "dérivées successives",
+    "majoration d'intégrale"
+  ],
+  "methods": [
+    "calcul des dérivées successives",
+    "estimation du reste intégral",
+    "majoration par intégrale"
+  ],
+  "objects": [
+    "fonction logarithme",
+    "série harmonique alternée",
+    "reste intégral",
+    "suite numérique"
+  ],
+  "content_hash": "78f767bfca765e21fda934ca854fa87955a62fe3b9d5ff66b3b3bff7173a841b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:16:22.786Z"
+}

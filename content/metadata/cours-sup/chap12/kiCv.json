@@ -1,0 +1,28 @@
+{
+  "uuid": "kiCv",
+  "source_path": "cours-sup/chap12/kiCv.tex",
+  "summary": "Démontrer l'existence d'un point d'annulation de la dérivée seconde d'une fonction deux fois dérivable, relié à une combinaison linéaire pondérée des valeurs de la fonction en trois points distincts. L'exercice s'inscrit dans le cadre de l'analyse réelle et des théorèmes de Rolle et des accroissements finis.",
+  "concepts": [
+    "théorème de Rolle",
+    "dérivabilité",
+    "dérivée seconde",
+    "théorème des accroissements finis",
+    "continuité",
+    "existence d'un point critique"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "application itérée du théorème de Rolle",
+    "détermination d'une constante par condition aux limites",
+    "calcul de dérivées successives"
+  ],
+  "objects": [
+    "fonction deux fois dérivable",
+    "fonction auxiliaire",
+    "combinaison linéaire de valeurs de fonction",
+    "intervalle"
+  ],
+  "content_hash": "5a48d2d7f6c0f8659ac812c1c636b7921a6449aba598ae476fd84ea693fadd63",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:37:29.173Z"
+}

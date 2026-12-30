@@ -1,0 +1,25 @@
+{
+  "uuid": "GTgn",
+  "source_path": "cours-sup/chap25/GTgn.tex",
+  "summary": "Calculer la valeur d'un déterminant d'ordre 3 dont les coefficients sont des fonctions trigonométriques des sommes et différences de trois angles. L'exercice consiste à simplifier l'expression pour obtenir un produit de sinus des différences d'angles.",
+  "concepts": [
+    "déterminant",
+    "formules d'addition",
+    "formules de transformation de sommes en produits",
+    "propriétés de la fonction sinus",
+    "propriétés de la fonction cosinus"
+  ],
+  "methods": [
+    "développement par cofacteurs",
+    "simplification trigonométrique",
+    "factorisation"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 3",
+    "fonctions trigonométriques",
+    "angles réels"
+  ],
+  "content_hash": "7ba10850b1d3d086206de707b01bbb32aabbd97249d0d2be67db3915e1702a0d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:51:06.489Z"
+}

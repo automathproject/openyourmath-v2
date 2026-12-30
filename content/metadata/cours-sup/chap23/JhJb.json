@@ -1,0 +1,28 @@
+{
+  "uuid": "JhJb",
+  "source_path": "cours-sup/chap23/JhJb.tex",
+  "summary": "L'exercice demande de démontrer que les ensembles de solutions de quatre équations différentielles linéaires à coefficients constants ou variables sont des sous-espaces vectoriels. Il s'agit de déterminer la base de chaque espace de solutions en résolvant les équations différentielles et d'exprimer chaque ensemble comme le sous-espace engendré par une famille de fonctions.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "sous-espace engendré",
+    "équation différentielle linéaire",
+    "espace de solutions",
+    "base d'un espace vectoriel",
+    "générateur"
+  ],
+  "methods": [
+    "résolution d'équations différentielles linéaires",
+    "identification de la base de l'espace de solutions",
+    "vérification des axiomes de sous-espace vectoriel",
+    "écriture sous forme de combinaison linéaire"
+  ],
+  "objects": [
+    "espace des fonctions différentiables",
+    "famille de fonctions",
+    "solution d'équation différentielle",
+    "vecteur générateur"
+  ],
+  "content_hash": "a581b0f2c600850d3c2ffc364c6675ec8fc83508b28ba92391ba1683cc682d03",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:52:41.873Z"
+}

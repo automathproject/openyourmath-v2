@@ -1,0 +1,25 @@
+{
+  "uuid": "HoTU",
+  "source_path": "cours-sup/chap17/HoTU.tex",
+  "summary": "Déterminer la limite en l'origine d'une fonction de deux variables définie par un taux d'accroissement d'une fonction scalaire de classe C1. L'exercice met en relation la dérivabilité d'une fonction d'une variable avec le comportement asymptotique d'une expression dépendant de la norme euclidienne.",
+  "concepts": [
+    "dérivabilité",
+    "limite d'une fonction de plusieurs variables",
+    "taux d'accroissement",
+    "théorème des accroissements finis",
+    "classe C1"
+  ],
+  "methods": [
+    "utilisation de la définition de la dérivée",
+    "estimation par epsilon-delta",
+    "application du théorème des accroissements finis"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "fonction scalaire de classe C1",
+    "norme euclidienne"
+  ],
+  "content_hash": "47554dabcf7aa5b40d4d1f37e9293f919aa34805abb1c0d79757d5f9e21a873e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:11:51.816Z"
+}

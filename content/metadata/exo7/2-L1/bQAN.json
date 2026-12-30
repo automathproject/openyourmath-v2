@@ -1,24 +1,27 @@
 {
   "uuid": "bQAN",
   "source_path": "exo7/2-L1/bQAN.tex",
-  "summary": "On considère une fonction uniformément continue définie sur un intervalle borné. On demande de prouver que son image est un intervalle borné.",
+  "summary": "Démontrer que l'image d'un intervalle borné par une fonction uniformément continue est un intervalle borné. L'exercice s'inscrit dans l'étude des propriétés topologiques et analytiques des fonctions réelles, en reliant la continuité uniforme à la bornitude de l'image.",
   "concepts": [
     "continuité uniforme",
-    "image d'une fonction",
-    "intervalle borné",
-    "fonction définie sur un intervalle"
+    "image d'un intervalle",
+    "théorème des valeurs intermédiaires",
+    "bornitude",
+    "propriété de l'intervalle"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité uniforme"
+    "découpage de l'intervalle",
+    "estimation par somme de différences",
+    "application de la définition de la continuité uniforme"
   ],
   "objects": [
     "fonction réelle",
-    "intervalle"
+    "intervalle borné",
+    "image d'un ensemble"
   ],
-  "content_hash": "a52be556b9ee82e5ed6fc022e64982eceb27b8266bc5dce21c9bfeaff7f928f8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:20:27.401Z",
+  "content_hash": "361e4687e2e88840472f285dc3ba4f0f216082a7a747e483e0435ed47fd20600",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:30:38.053Z",
   "previous_content_hash": "ad9ea1992629828f68c8c54a5fe97ff8828eb2a77e96b22467ff890e996009e7",
   "revalidated_at": "2026-09-01T13:56:30.532Z"
 }

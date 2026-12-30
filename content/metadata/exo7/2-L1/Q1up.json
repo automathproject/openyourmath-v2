@@ -1,27 +1,27 @@
 {
   "uuid": "Q1up",
   "source_path": "exo7/2-L1/Q1up.tex",
-  "summary": "L'exercice demande de montrer l'existence et l'unicité d'une solution x_n dans l'intervalle [n, n+1[ pour une équation donnée, puis de déterminer un équivalent de x_n et de faire un développement asymptotique de x_n - n en +∞.",
+  "summary": "L'exercice demande de prouver l'existence et l'unicité d'une solution à une équation impliquant la partie entière, puis de déterminer un équivalent et un développement asymptotique de cette solution au voisinage de l'infini. Le contexte est purement analytique, sans application concrète.",
   "concepts": [
-    "développement limité",
-    "équation différentielle",
-    "existence et unicité de solution",
+    "théorème des valeurs intermédiaires",
+    "monotonie stricte",
     "équivalent asymptotique",
-    "développement asymptotique de séries"
+    "développement asymptotique",
+    "partie entière",
+    "encadrement"
   ],
   "methods": [
-    "théorème des valeurs intermédiaires",
-    "développement limité de fonctions",
-    "approximation d'équivalents",
-    "calcul de développement asymptotique"
+    "étude de la monotonie d'une fonction",
+    "encadrement pour déterminer un équivalent",
+    "développement limité de la fonction puissance",
+    "réinjection itérative"
   ],
   "objects": [
-    "équation non linéaire",
-    "solution unique",
-    "équivalent asymptotique",
+    "suite numérique",
+    "équation fonctionnelle",
     "développement asymptotique"
   ],
-  "content_hash": "543f5eade1d9ac44c21ff2ee3019732ada83f1d191fe37a2ed67ef4180b03669",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:30:47.553Z"
+  "content_hash": "5f58c8ab2501a6a1e433c6e6da837b61ab638b57ff6e418f7b73b05791e61c86",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:10:29.207Z"
 }

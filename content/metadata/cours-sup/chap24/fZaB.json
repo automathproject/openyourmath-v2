@@ -1,0 +1,25 @@
+{
+  "uuid": "fZaB",
+  "source_path": "cours-sup/chap24/fZaB.tex",
+  "summary": "Démontrer que deux suites géométriques complexes de raisons distinctes forment une famille libre dans l'espace vectoriel des suites complexes. L'exercice consiste à vérifier l'indépendance linéaire de ces deux éléments en résolvant un système d'équations obtenu par identification des termes.",
+  "concepts": [
+    "famille libre",
+    "indépendance linéaire",
+    "espace vectoriel",
+    "suite géométrique",
+    "nombres complexes"
+  ],
+  "methods": [
+    "définition de l'indépendance linéaire",
+    "résolution de système linéaire",
+    "identification des coefficients"
+  ],
+  "objects": [
+    "suite géométrique",
+    "famille de deux vecteurs",
+    "espace des suites complexes"
+  ],
+  "content_hash": "6f64b554c48be17bfc4fe6babe8c2e65b66200cee0425df2577f2e3811543ca1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:00:16.472Z"
+}

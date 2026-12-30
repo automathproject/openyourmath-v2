@@ -1,24 +1,27 @@
 {
   "uuid": "zxhW",
   "source_path": "exo7/2-L1/zxhW.tex",
-  "summary": "On considère une fonction convexe dérivable définie sur ℝ. L'exercice demande de prouver la continuité de sa dérivée.",
+  "summary": "Démontrer que la dérivée d'une fonction convexe et dérivable est continue sur son domaine de définition. L'exercice s'appuie sur les propriétés de monotonicité de la dérivée d'une fonction convexe pour établir la continuité par encadrement.",
   "concepts": [
-    "fonction convexe",
+    "convexité",
     "dérivabilité",
+    "monotonie de la dérivée",
     "continuité",
-    "fonction dérivée"
+    "limite"
   ],
   "methods": [
-    "utilisation de la définition de la convexité",
-    "propriété des fonctions convexes dérivables"
+    "encadrement",
+    "analyse des limites unilatérales",
+    "utilisation des taux d'accroissement"
   ],
   "objects": [
-    "fonction convexe",
-    "dérivée"
+    "fonction réelle d'une variable",
+    "dérivée première",
+    "taux d'accroissement"
   ],
-  "content_hash": "ae60e99c747d7a7d6dc9a04bd3d6e4b305333b36cee48a3586cce0a16bbde446",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:26:22.203Z",
+  "content_hash": "b003e8a83c6aa68b10a11e8f3fee4b6848708fe6b2c22a2ad8c8c4dcbc9b33c6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:46:35.305Z",
   "previous_content_hash": "6de3a9ce7172c1fc50e589e9bf43bf7217e298cc9d9854deb5c7e58435d1d2f9",
   "revalidated_at": "2026-09-01T13:56:33.127Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "bMdB",
+  "source_path": "cours-sup/chap25/bMdB.tex",
+  "summary": "Déterminer la dimension de l'espace des solutions de systèmes d'équations linéaires homogènes dépendant d'un paramètre réel. L'exercice consiste à discuter les cas particuliers où le rang de la matrice des coefficients varie en fonction de la valeur du paramètre.",
+  "concepts": [
+    "système linéaire homogène",
+    "rang d'une matrice",
+    "théorème du rang",
+    "dimension d'un sous-espace vectoriel",
+    "déterminant"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "discussion de cas selon un paramètre",
+    "détermination du rang par réduction"
+  ],
+  "objects": [
+    "matrice des coefficients",
+    "paramètre réel",
+    "espace des solutions"
+  ],
+  "content_hash": "7300018031328695e59489cf5a883faf6d90de867bdd2cc6aeea2f1d6a397320",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:55:15.891Z"
+}

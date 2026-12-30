@@ -1,24 +1,28 @@
 {
   "uuid": "d6vP",
   "source_path": "exo7/2-L1/d6vP.tex",
-  "summary": "L'exercice demande d'analyser les propriétés d'une fonction continue sur ℝ admettant deux périodes distinctes, 1 et √2.",
+  "summary": "Déterminer la nature d'une fonction réelle continue admettant deux périodes incommensurables. L'exercice demande de conclure que la fonction est constante en exploitant la densité du groupe des périodes et la continuité.",
   "concepts": [
+    "continuité",
     "périodicité",
-    "fonction continue",
-    "période fondamentale",
-    "théorème de continuité"
+    "densité d'un sous-groupe de l'additif des réels",
+    "incommensurabilité",
+    "constance d'une fonction"
   ],
   "methods": [
-    "analyse des périodes",
-    "comparaison des périodes"
+    "construction d'une suite de périodes tendant vers zéro",
+    "approximation par des multiples d'une période",
+    "argument par continuité en un point"
   ],
   "objects": [
-    "fonction périodique",
-    "périodes"
+    "fonction réelle",
+    "période",
+    "suite numérique",
+    "groupe additif"
   ],
-  "content_hash": "faff2ed7d07026cf9bedc13c55a0c1cfcc4e87f6678a38e732fb5248b5cb97c1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:21:16.529Z",
+  "content_hash": "582fb88c5684ef90077399c0599f61e334213c426698b8f9e52b933bd6a434d1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:47:40.130Z",
   "previous_content_hash": "6547116d5971fb57e35374698dd7e90593822272659cbe2b0b0e832ba402f9b5",
   "revalidated_at": "2026-09-01T13:56:30.670Z"
 }

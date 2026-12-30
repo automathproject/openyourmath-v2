@@ -1,28 +1,27 @@
 {
   "uuid": "PRBC",
   "source_path": "exo7/2-L1/PRBC.tex",
-  "summary": "On considère une fonction continue sur [0,1] avec un nombre fini de zéros, vérifiant f(0)=0 et f(1)=1. On demande de montrer que l'intégrale de e^(nt)f(t) sur [0,1] tend vers l'infini quand n tend vers l'infini.",
+  "summary": "L'exercice demande de démontrer que la valeur absolue de l'intégrale du produit d'une fonction continue $f$ et d'une exponentielle $e^{nt}$ tend vers l'infini quand $n$ tend vers l'infini, sachant que $f$ possède un nombre fini de zéros et que $f(1)=1$.",
   "concepts": [
     "continuité",
     "intégrale de Riemann",
     "limite de suite",
-    "fonction exponentielle",
-    "croissance exponentielle",
-    "théorème de la convergence dominée"
+    "théorème des valeurs extrêmes",
+    "croissance comparée"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "estimation de majoration",
-    "analyse asymptotique"
+    "minoration d'intégrale",
+    "décomposition de l'intervalle d'intégration",
+    "étude de limite"
   ],
   "objects": [
     "fonction continue",
-    "intégrale dépendant d'un paramètre",
-    "suite de fonctions"
+    "intégrale définie",
+    "suite numérique"
   ],
-  "content_hash": "91f97bb6e30557d1cc0d267cda217c4dd466984a7a1aee04a63059ec2bbf523e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:38:16.478Z",
+  "content_hash": "7617c47fbece8887edf0ce91f2e86500a82156b99c0cfb77e8db09d9ee5bf8b3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:39:10.946Z",
   "previous_content_hash": "70cc63355edce3155fb037999a142cf2425bc1d5c59933ce5604e338b6c7abfe",
   "revalidated_at": "2026-09-01T13:56:29.535Z"
 }

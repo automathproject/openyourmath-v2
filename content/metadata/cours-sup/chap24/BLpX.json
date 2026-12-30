@@ -1,0 +1,26 @@
+{
+  "uuid": "BLpX",
+  "source_path": "cours-sup/chap24/BLpX.tex",
+  "summary": "Déterminer une base du sous-espace vectoriel engendré par une famille de quatre vecteurs dans R^4. L'exercice implique d'identifier les dépendances linéaires entre les vecteurs pour réduire la famille à une base.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "famille liée",
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un sous-espace",
+    "combinaison linéaire"
+  ],
+  "methods": [
+    "recherche de relation de dépendance linéaire",
+    "réduction d'une famille liée",
+    "vérification de la liberté d'une famille de vecteurs"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "sous-espace engendré",
+    "vecteurs de R^4"
+  ],
+  "content_hash": "b0fdbb3dd5c26c501ad1b17822758e5cb75deec3339c14bb07e7a21f7da2d094",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:49:18.361Z"
+}

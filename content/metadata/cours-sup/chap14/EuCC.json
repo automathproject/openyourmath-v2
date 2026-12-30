@@ -1,0 +1,29 @@
+{
+  "uuid": "EuCC",
+  "source_path": "cours-sup/chap14/EuCC.tex",
+  "summary": "Calcul des développements limités en zéro de six fonctions composées impliquant des fonctions exponentielles, logarithmiques, trigonométriques et hyperboliques. L'exercice demande de déterminer l'expression asymptotique de ces fonctions à un ordre précis en utilisant les opérations algébriques sur les séries.",
+  "concepts": [
+    "développement limité",
+    "composition de fonctions",
+    "fonctions hyperboliques",
+    "fonctions trigonométriques",
+    "fonction exponentielle",
+    "fonction logarithme"
+  ],
+  "methods": [
+    "composition de développements limités",
+    "produit de développements limités",
+    "quotient de développements limités",
+    "linéarisation de l'exposant"
+  ],
+  "objects": [
+    "fonction composée",
+    "fonction exponentielle",
+    "fonction logarithme",
+    "fonction racine carrée",
+    "fonction tangente hyperbolique"
+  ],
+  "content_hash": "28f5147471e93b32bf1382e260ad057d03f0b6cfb3baa86ed3d7b15ef21d94cf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:06:18.312Z"
+}

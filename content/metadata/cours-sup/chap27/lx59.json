@@ -1,0 +1,30 @@
+{
+  "uuid": "lx59",
+  "source_path": "cours-sup/chap27/lx59.tex",
+  "summary": "L'exercice demande de vérifier que la forme bilinéaire définie par la trace du produit transposé est un produit scalaire sur l'espace des matrices carrées réelles. Il s'agit ensuite de démontrer l'orthogonalité des sous-espaces des matrices symétriques et antisymétriques, puis de déterminer la projection orthogonale d'une matrice sur le sous-espace des matrices antisymétriques.",
+  "concepts": [
+    "produit scalaire",
+    "espace euclidien",
+    "sous-espace vectoriel",
+    "orthogonalité",
+    "projection orthogonale",
+    "matrice symétrique",
+    "matrice antisymétrique",
+    "trace d'une matrice"
+  ],
+  "methods": [
+    "vérification des axiomes du produit scalaire",
+    "propriétés de la trace et de la transposition",
+    "décomposition orthogonale",
+    "calcul de la projection orthogonale"
+  ],
+  "objects": [
+    "matrice carrée",
+    "sous-espace des matrices symétriques",
+    "sous-espace des matrices antisymétriques",
+    "forme bilinéaire"
+  ],
+  "content_hash": "2d027a56f79124df708cb42a5ff5d5b4e5cefa1094644544103fc9f8e4c40f73",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:43:52.619Z"
+}

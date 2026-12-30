@@ -1,0 +1,26 @@
+{
+  "uuid": "j0Vr",
+  "source_path": "cours-sup/chap17/j0Vr.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction de deux variables est de classe C1 sur R2, puis de calculer ses dérivées partielles secondes croisées en l'origine pour montrer qu'elles existent mais sont différentes. Il s'agit de construire un contre-exemple au théorème de Schwarz illustrant que la continuité des dérivées premières ne garantit pas l'égalité des dérivées croisées.",
+  "concepts": [
+    "dérivées partielles d'ordre supérieur",
+    "théorème de Schwarz",
+    "classe de régularité C1",
+    "continuité des dérivées partielles",
+    "contre-exemple"
+  ],
+  "methods": [
+    "calcul de dérivées partielles",
+    "changement de variables polaires",
+    "calcul de limites",
+    "définition de la dérivée partielle par limite"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivées croisées",
+    "point singulier"
+  ],
+  "content_hash": "b2233eba0595e38e928202ce3d08f02e884c771edb1c681cbcc1a2acb7b572fb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:15:20.866Z"
+}

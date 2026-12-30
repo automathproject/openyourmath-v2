@@ -1,0 +1,24 @@
+{
+  "uuid": "r6So",
+  "source_path": "cours-sup/chap13/r6So.tex",
+  "summary": "L'exercice demande d'établir une relation de récurrence entre les primitives de fonctions de la forme 1/(x² + 1) puissance n et n+1. Cette relation est ensuite utilisée pour calculer explicitement les primitives pour n=2 et n=3.",
+  "concepts": [
+    "primitive",
+    "relation de récurrence",
+    "fonction rationnelle",
+    "arctangente"
+  ],
+  "methods": [
+    "intégration par parties",
+    "linéarité de l'intégrale",
+    "substitution algébrique"
+  ],
+  "objects": [
+    "intégrale indéfinie",
+    "suite d'intégrales",
+    "fonction rationnelle"
+  ],
+  "content_hash": "736cdedc8e302080c8aabf174272dfa1461933cafc27050fc71e3e29ba4173dd",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:19.233Z"
+}

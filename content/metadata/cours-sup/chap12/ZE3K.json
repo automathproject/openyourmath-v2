@@ -1,0 +1,25 @@
+{
+  "uuid": "ZE3K",
+  "source_path": "cours-sup/chap12/ZE3K.tex",
+  "summary": "Démontrer qu'une fonction dérivable, positive et vérifiant une inégalité différentielle de type f'(x) ≤ af(x) avec f(0)=0, est identiquement nulle. L'exercice s'inscrit dans le cadre de l'analyse des fonctions réelles et des applications de la dérivée.",
+  "concepts": [
+    "inéquation différentielle",
+    "monotonie d'une fonction",
+    "dérivabilité",
+    "fonction auxiliaire",
+    "croissance exponentielle"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "étude du signe de la dérivée",
+    "dérivation d'un produit"
+  ],
+  "objects": [
+    "fonction réelle dérivable",
+    "inégalité différentielle",
+    "produit de fonctions"
+  ],
+  "content_hash": "1d075ca31d201765cff5ce5f1bc65e8e3730d4e7591f193b993adc30495ab560",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:31:09.410Z"
+}

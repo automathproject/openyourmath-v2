@@ -1,0 +1,24 @@
+{
+  "uuid": "rH1z",
+  "source_path": "cours-sup/chap26/rH1z.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée d'ordre n dont les coefficients diagonaux sont les entiers de 1 à n et les coefficients hors diagonale sont tous égaux à n. L'exercice s'inscrit dans le cadre de l'algèbre linéaire de niveau L1, spécifiquement dans le calcul de déterminants.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "développement par ligne ou colonne",
+    "opérations élémentaires sur les colonnes"
+  ],
+  "methods": [
+    "combinaison linéaire de colonnes",
+    "développement de Laplace",
+    "calcul de factorielle"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant",
+    "factorielle"
+  ],
+  "content_hash": "7238682b89febd1512c377f3b4ca92bfa2b2470a97625efc4d9a242dd4fd6bae",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:59:14.306Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "fpwL",
+  "source_path": "cours-sup/chap11/fpwL.tex",
+  "summary": "Déterminer les intervalles de continuité de fonctions réelles définies par morceaux, en vérifiant spécifiquement la continuité au point de raccordement. L'exercice implique l'analyse du comportement asymptotique de fonctions combinant exponentielles, hyperboliques et logarithmes.",
+  "concepts": [
+    "continuité d'une fonction",
+    "fonction définie par morceaux",
+    "équivalent infinitésimal",
+    "limite de fonction",
+    "continuité à droite et à gauche",
+    "propriétés algébriques des fonctions continues"
+  ],
+  "methods": [
+    "calcul d'équivalent",
+    "opérations sur les limites",
+    "analyse du comportement asymptotique",
+    "vérification de la continuité au point de raccordement"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "fonctions hyperboliques",
+    "fonction logarithme",
+    "quotient de fonctions"
+  ],
+  "content_hash": "176d183ccc5cca606c431291cda2233369009dec992bca18487f87d3c28a1d1c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:03:48.327Z"
+}

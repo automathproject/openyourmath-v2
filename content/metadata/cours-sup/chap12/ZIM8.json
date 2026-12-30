@@ -1,0 +1,24 @@
+{
+  "uuid": "ZIM8",
+  "source_path": "cours-sup/chap12/ZIM8.tex",
+  "summary": "Démontrer une inégalité encadrant la différence des arctangentes de deux réels positifs à l'aide du théorème des accroissements finis. Appliquer ensuite ce résultat pour obtenir un encadrement numérique précis de la valeur de arctan(4/3).",
+  "concepts": [
+    "théorème des accroissements finis",
+    "dérivabilité",
+    "monotonie de la fonction arctangente",
+    "encadrement numérique"
+  ],
+  "methods": [
+    "application du théorème des accroissements finis",
+    "encadrement par comparaison de dérivées",
+    "substitution de valeurs numériques"
+  ],
+  "objects": [
+    "fonction arctangente",
+    "différence de valeurs d'une fonction",
+    "intervalle réel"
+  ],
+  "content_hash": "01fe5f1938e82be602408f01c70b45649816ee017ef2fc5d42e17522d02b8cd5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:31:21.103Z"
+}

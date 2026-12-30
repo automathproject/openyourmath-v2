@@ -1,0 +1,22 @@
+{
+  "uuid": "4wvb",
+  "source_path": "cours-sup/chap23/4wvb.tex",
+  "summary": "Démontrer que deux familles de vecteurs dans R^4 engendrent le même sous-espace vectoriel. L'exercice consiste à établir l'égalité des sous-espaces engendrés par ces deux systèmes de vecteurs.",
+  "concepts": [
+    "sous-espace vectoriel engendré",
+    "combinaison linéaire",
+    "double inclusion",
+    "système de vecteurs"
+  ],
+  "methods": [
+    "expression des vecteurs par combinaison linéaire",
+    "preuve par double inclusion"
+  ],
+  "objects": [
+    "vecteurs de R^4",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "70a8be64c0cfdae6ac9efc51306f6201066113b6fafbd6ac2527b84beeef1994",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:46:53.224Z"
+}

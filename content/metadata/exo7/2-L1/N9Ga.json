@@ -1,28 +1,26 @@
 {
   "uuid": "N9Ga",
   "source_path": "exo7/2-L1/N9Ga.tex",
-  "summary": "L'exercice demande de montrer la convergence d'une somme d'intégrales vers l'intégrale de la valeur absolue d'une fonction continue, en utilisant une subdivision régulière de l'intervalle.",
+  "summary": "L'exercice demande de démontrer que la limite d'une somme de valeurs absolues d'intégrales sur des intervalles de subdivision régulière converge vers l'intégrale de la valeur absolue de la fonction $f$.",
   "concepts": [
     "intégrale de Riemann",
-    "fonction continue",
-    "convergence",
     "somme de Riemann",
-    "partition de l'intervalle"
+    "valeur absolue d'une fonction",
+    "continuité",
+    "théorème de la moyenne"
   ],
   "methods": [
-    "approximation par des sommes de Riemann",
-    "passage à la limite",
-    "utilisation de la continuité"
+    "subdivision régulière",
+    "calcul de limite de somme"
   ],
   "objects": [
     "fonction continue",
-    "somme d'intégrales",
-    "intervalle [a, b]",
-    "partition régulière"
+    "intégrale définie",
+    "suite numérique"
   ],
-  "content_hash": "06a4ae15dd7c777250ff6c48f68ac13c5f7e04f656eb77e8d8b5fac97e240eab",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:36:37.999Z",
+  "content_hash": "2cdcd22eef3f424306d67a81dd9bd10cd4fe47efb184ad96123219f60cfe90df",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:38:07.169Z",
   "previous_content_hash": "752f7fd1fbe27769e175d022ee5798ef7cd6b5f9e7daaa81a368e7a5c4b7827c",
   "revalidated_at": "2026-09-01T13:56:29.352Z"
 }

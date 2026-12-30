@@ -1,0 +1,28 @@
+{
+  "uuid": "Fecm",
+  "source_path": "cours-sup/chap27/Fecm.tex",
+  "summary": "Déterminer la condition nécessaire et suffisante pour que la matrice du produit scalaire dans une base donnée soit orthogonale. L'exercice s'inscrit dans le cadre de l'algèbre linéaire sur un espace euclidien de dimension finie.",
+  "concepts": [
+    "matrice orthogonale",
+    "matrice symétrique",
+    "matrice définie positive",
+    "symétrie vectorielle",
+    "base orthonormale",
+    "décomposition spectrale"
+  ],
+  "methods": [
+    "utilisation de la symétrie de la matrice",
+    "analyse des noyaux de l'endomorphisme",
+    "argument par l'indétermination de la forme quadratique",
+    "équivalence algébrique"
+  ],
+  "objects": [
+    "matrice du produit scalaire",
+    "endomorphisme linéaire",
+    "base vectorielle",
+    "matrice identité"
+  ],
+  "content_hash": "8959ab87d8fd79b81eead3d3fa9cadd2af1fd53c0f7b005a7ef4227a789c389b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:24:08.196Z"
+}

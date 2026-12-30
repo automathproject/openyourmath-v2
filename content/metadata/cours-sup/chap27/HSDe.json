@@ -1,0 +1,28 @@
+{
+  "uuid": "HSDe",
+  "source_path": "cours-sup/chap27/HSDe.tex",
+  "summary": "Déterminer une base orthonormale d'un sous-espace vectoriel de dimension 2 dans R^4 défini par des équations linéaires. Calculer ensuite les matrices du projecteur orthogonal sur ce sous-espace et de la symétrie orthogonale associée dans la base canonique.",
+  "concepts": [
+    "projecteur orthogonal",
+    "symétrie orthogonale",
+    "base orthonormale",
+    "produit scalaire",
+    "sous-espace vectoriel",
+    "matrice d'endomorphisme"
+  ],
+  "methods": [
+    "construction de base orthonormale",
+    "formule de projection sur une base orthonormale",
+    "calcul de matrice par image des vecteurs de base",
+    "relation algébrique entre projecteur et symétrie"
+  ],
+  "objects": [
+    "espace vectoriel euclidien de dimension 4",
+    "plan vectoriel",
+    "matrice carrée 4x4",
+    "vecteurs de la base canonique"
+  ],
+  "content_hash": "e454b25a2adec0f14376b7b12aec0c03317e6ceb0b198a84aeaf3ef521fb337d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:39:38.280Z"
+}

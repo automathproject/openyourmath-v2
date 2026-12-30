@@ -1,0 +1,24 @@
+{
+  "uuid": "HS4c",
+  "source_path": "cours-sup/chap26/HS4c.tex",
+  "summary": "Démontrer que le déterminant de la somme des carrés de deux matrices réelles commutatives est non négatif. L'exercice s'appuie sur la factorisation de cette somme en produit de matrices complexes conjuguées.",
+  "concepts": [
+    "commutation de matrices",
+    "déterminant",
+    "matrices à coefficients complexes",
+    "conjugaison complexe",
+    "multiplicativité du déterminant"
+  ],
+  "methods": [
+    "factorisation par conjugués complexes",
+    "propriété du déterminant d'une matrice conjuguée"
+  ],
+  "objects": [
+    "matrices carrées réelles",
+    "somme de carrés de matrices",
+    "matrices complexes"
+  ],
+  "content_hash": "2d3c25240f52b4c1ffb74f7e6b9b5c3ed415be42d0f103e06326cb2c0ca7738c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:51:16.490Z"
+}

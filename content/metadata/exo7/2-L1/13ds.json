@@ -1,28 +1,30 @@
 {
   "uuid": "13ds",
   "source_path": "exo7/2-L1/13ds.tex",
-  "summary": "Calculer deux limites d'intégrales impliquant un paramètre tendant vers l'infini. La première intégrale fait intervenir une fonction exponentielle et une fonction rationnelle, la seconde une fonction continue et un terme polynomial dépendant du paramètre.",
+  "summary": "L'exercice demande le calcul de deux limites de suites d'intégrales sur l'intervalle [0, 1]. La première porte sur une fonction exponentielle décroissante et la seconde sur le produit d'une fonction continue par une famille de fonctions pondérées.",
   "concepts": [
-    "intégrale dépendant d'un paramètre",
-    "limite d'intégrale",
-    "fonction continue",
-    "convergence uniforme",
-    "théorème de convergence dominée"
+    "limite de suite",
+    "intégrale définie",
+    "continuité",
+    "convergence",
+    "majoration",
+    "bornitude"
   ],
   "methods": [
-    "changement de variable",
-    "comparaison d'intégrales",
-    "utilisation de la continuité"
+    "théorème des gendarmes",
+    "décomposition de l'intégrale",
+    "estimation d'intégrale",
+    "utilisation de la définition de la continuité"
   ],
   "objects": [
-    "intégrale impropre",
+    "suite d'intégrales",
+    "fonction continue",
     "fonction exponentielle",
-    "fonction polynomiale",
-    "fonction continue"
+    "fonction puissance"
   ],
-  "content_hash": "d1c696f2017c3325566248b6a46224e29aca31968c2e46f0bb8e78d2d2808eb9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:27:14.816Z",
+  "content_hash": "bf230aa7e3f49edd8e5e41a89df5fee773a8b7b3e2aa1ebc90448c7f2cb56d47",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:29:09.380Z",
   "previous_content_hash": "1b80cf12193867b549250ac7b824986d225f4cac090ff1984907321927a6e05f",
   "revalidated_at": "2026-09-01T13:56:27.772Z"
 }

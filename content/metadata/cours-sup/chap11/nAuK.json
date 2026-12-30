@@ -1,0 +1,24 @@
+{
+  "uuid": "nAuK",
+  "source_path": "cours-sup/chap11/nAuK.tex",
+  "summary": "Démontrer le critère de Cauchy pour les fonctions réelles admettant une limite finie à l'infini. L'exercice consiste à montrer que la différence entre les images de deux points arbitrairement proches de l'infini est arbitrairement petite.",
+  "concepts": [
+    "limite finie d'une fonction",
+    "critère de Cauchy",
+    "inégalité triangulaire",
+    "définition epsilon-delta"
+  ],
+  "methods": [
+    "majoration par l'inégalité triangulaire",
+    "choix du paramètre epsilon sur deux",
+    "raisonnement par la définition de la limite"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "limite finie",
+    "différence de valeurs de fonction"
+  ],
+  "content_hash": "26bcb1b9de4f9284ea51ab709d81b9a958daac386e742e26293ec3b2b4596672",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:47:41.938Z"
+}

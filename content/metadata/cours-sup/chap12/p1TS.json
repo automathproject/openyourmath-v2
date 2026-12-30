@@ -1,0 +1,29 @@
+{
+  "uuid": "p1TS",
+  "source_path": "cours-sup/chap12/p1TS.tex",
+  "summary": "Déterminer la dérivabilité et la dérivée de fonctions usuelles (identité, carré, racine carrée, inverse, valeur absolue, puissance entière) en utilisant exclusivement la définition par la limite du taux d'accroissement. L'exercice met en évidence les points de non-dérivabilité, notamment pour la valeur absolue en zéro et la racine carrée à l'origine.",
+  "concepts": [
+    "dérivabilité",
+    "taux d'accroissement",
+    "limite d'une fonction",
+    "dérivée à gauche et à droite",
+    "fonction valeur absolue",
+    "fonction puissance"
+  ],
+  "methods": [
+    "calcul de la limite du taux d'accroissement",
+    "factorisation algébrique",
+    "rationalisation",
+    "analyse des limites latérales"
+  ],
+  "objects": [
+    "fonction identité",
+    "fonction carrée",
+    "fonction racine carrée",
+    "fonction inverse",
+    "fonction valeur absolue"
+  ],
+  "content_hash": "2575a401de0fbc5ce98e5c71e507653823a658d4df9e313d412bf2c19e3e46e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:40:03.129Z"
+}

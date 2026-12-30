@@ -1,0 +1,28 @@
+{
+  "uuid": "5WOS",
+  "source_path": "cours-sup/chap24/5WOS.tex",
+  "summary": "L'exercice demande de démontrer l'équivalence entre le fait qu'une famille de $n$ formes linéaires constitue une base de l'espace dual d'un espace vectoriel $E$ de dimension $n$ et le fait que l'application associée envoyant un vecteur vers le n-uplet de ses images par ces formes soit un isomorphisme.",
+  "concepts": [
+    "espace dual",
+    "forme linéaire",
+    "isomorphisme",
+    "base",
+    "dimension finie",
+    "noyau",
+    "image"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "raisonnement par contraposée",
+    "caractérisation de l'injectivité",
+    "argument de dimension"
+  ],
+  "objects": [
+    "espace vectoriel de dimension finie",
+    "famille de formes linéaires",
+    "application linéaire"
+  ],
+  "content_hash": "46ea7fefb84f482d3da122c99db45d153a61fb3429e909e57874ab0468364108",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:17:55.236Z"
+}

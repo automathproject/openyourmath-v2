@@ -1,0 +1,26 @@
+{
+  "uuid": "d5YW",
+  "source_path": "cours-sup/chap24/d5YW.tex",
+  "summary": "Démontrer qu'une famille de trois polynômes de degré au plus 2 constitue une base de l'espace vectoriel des polynômes de degré inférieur ou égal à 2. L'exercice s'appuie sur la vérification de l'indépendance linéaire via la matrice des coordonnées dans la base canonique.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "indépendance linéaire",
+    "matrice de passage",
+    "déterminant",
+    "inversibilité d'une matrice",
+    "espace vectoriel des polynômes"
+  ],
+  "methods": [
+    "construction de la matrice des coordonnées",
+    "calcul du déterminant",
+    "critère d'inversibilité par déterminant non nul"
+  ],
+  "objects": [
+    "famille de polynômes",
+    "matrice carrée 3x3",
+    "base canonique"
+  ],
+  "content_hash": "74245c5dad172f7edd4d1f4b8c8a792d58e77738590492ebdf1da323181afc4c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:58:46.530Z"
+}

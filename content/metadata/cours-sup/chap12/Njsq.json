@@ -1,0 +1,28 @@
+{
+  "uuid": "Njsq",
+  "source_path": "cours-sup/chap12/Njsq.tex",
+  "summary": "Déterminer si une fonction définie par morceaux sur [0,1], impliquant des termes exponentiels et trigonométriques, est de classe C² sur tout l'intervalle. L'exercice nécessite d'analyser la dérivabilité et la continuité des dérivées successives au point de raccordement.",
+  "concepts": [
+    "classe C²",
+    "dérivabilité",
+    "continuité",
+    "théorème de la limite de la dérivée",
+    "équivalent infinitésimal",
+    "taux d'accroissement"
+  ],
+  "methods": [
+    "calcul de la dérivée",
+    "changement de variable",
+    "étude de la limite",
+    "opérations sur les fonctions dérivables"
+  ],
+  "objects": [
+    "fonction de classe C²",
+    "fonction définie par morceaux",
+    "dérivée première",
+    "dérivée seconde"
+  ],
+  "content_hash": "ba188d56c01717dad0c204fd3e1b595a0fddf33827e5db7ccf22fae18b787206",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:24:25.703Z"
+}

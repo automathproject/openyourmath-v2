@@ -1,0 +1,26 @@
+{
+  "uuid": "x9ao",
+  "source_path": "cours-sup/chap27/x9ao.tex",
+  "summary": "L'exercice demande de démontrer l'orthogonalité des images d'un vecteur par une isométrie symétrique et un endomorphisme antisymétrique qui commutent, puis de prouver que la somme et la différence de ces deux endomorphismes sont des isomorphismes. Le contexte est l'algèbre linéaire sur un espace vectoriel euclidien de dimension finie.",
+  "concepts": [
+    "isométrie symétrique",
+    "endomorphisme antisymétrique",
+    "commutation d'endomorphismes",
+    "orthogonalité de vecteurs",
+    "isomorphisme",
+    "injectivité"
+  ],
+  "methods": [
+    "utilisation de la symétrie et de l'antisymétrie",
+    "calcul de la norme de la somme d'endomorphismes",
+    "démonstration d'injectivité par norme"
+  ],
+  "objects": [
+    "espace vectoriel euclidien",
+    "endomorphisme",
+    "produit scalaire"
+  ],
+  "content_hash": "8215d2dc7e51e9177443f9f69e726053ba9578e8526445b001129e4fb9665861",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:26:44.626Z"
+}

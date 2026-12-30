@@ -1,26 +1,27 @@
 {
   "uuid": "tdu9",
   "source_path": "exo7/2-L1/tdu9.tex",
-  "summary": "Montrer une inégalité impliquant des fonctions exponentielles avec paramètres a et b, pour tout x strictement positif.",
+  "summary": "Démontrer une inégalité stricte impliquant une combinaison linéaire de fonctions exponentielles pour tout réel positif. L'exercice consiste à établir que la fonction définie par cette expression est strictement supérieure à sa valeur en zéro sur l'intervalle des réels positifs.",
   "concepts": [
-    "inégalité",
-    "fonction exponentielle",
-    "limite",
-    "comparaison de fonctions"
+    "monotonie d'une fonction",
+    "dérivabilité",
+    "croissance exponentielle",
+    "inégalité stricte",
+    "étude de fonction"
   ],
   "methods": [
-    "comparaison de termes",
-    "manipulation algébrique",
-    "analyse de signe"
+    "calcul de la dérivée",
+    "analyse du signe de la dérivée",
+    "utilisation de la monotonie pour comparer des valeurs"
   ],
   "objects": [
     "fonction exponentielle",
-    "paramètres a et b",
-    "variable x"
+    "fonction réelle d'une variable",
+    "paramètres réels positifs"
   ],
-  "content_hash": "6d8f57aa26e36414be064afda17f970200e83f91bac0173b65e52ef2cb848fac",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:27:13.381Z",
+  "content_hash": "1ce2709012d28213165652fb349c9f8c5f890a86dbd6075d605520205b160f02",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:53:14.333Z",
   "previous_content_hash": "1bad61da6d0ecaf41cad3d0dc05eeef998875dd4ae7a05969e8ffc11fb77001a",
   "revalidated_at": "2026-09-01T13:56:32.628Z"
 }

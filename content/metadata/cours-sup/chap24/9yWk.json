@@ -1,0 +1,28 @@
+{
+  "uuid": "9yWk",
+  "source_path": "cours-sup/chap24/9yWk.tex",
+  "summary": "L'exercice porte sur l'étude d'un sous-espace vectoriel défini par la divisibilité par un polynôme de degré 2 dans l'espace des polynômes de degré au plus 5. Il s'agit de vérifier la structure de sous-espace, de déterminer une base et la dimension de cet ensemble, puis de construire un supplémentaire.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "divisibilité des polynômes",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "supplémentaire d'un sous-espace",
+    "formule de Grassmann"
+  ],
+  "methods": [
+    "construction d'une famille génératrice",
+    "vérification de la liberté d'une famille",
+    "calcul de la dimension",
+    "construction d'un supplémentaire par somme directe"
+  ],
+  "objects": [
+    "espace vectoriel des polynômes",
+    "polynôme de degré 2",
+    "famille de polynômes",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "e5cdc19313cad05841a7f8e3a98d5645803f69239ba9c3e0552ad801173a9d7a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:48:32.798Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "E2Bh",
+  "source_path": "cours-sup/chap13/E2Bh.tex",
+  "summary": "L'exercice demande de démontrer l'inégalité de Jensen pour les intégrales sur l'intervalle [0,1]. La preuve est demandée d'abord pour les fonctions en escalier, puis étendue aux fonctions continues.",
+  "concepts": [
+    "inégalité de Jensen",
+    "convexité",
+    "convergence uniforme",
+    "continuité uniforme",
+    "théorème de Heine",
+    "intégrale de Riemann"
+  ],
+  "methods": [
+    "approximation par des fonctions en escalier",
+    "passage à la limite",
+    "combinaison convexe"
+  ],
+  "objects": [
+    "fonction convexe",
+    "fonction en escalier",
+    "fonction continue",
+    "intégrale définie"
+  ],
+  "content_hash": "97fdfd58694a2c20986f707ec33e3a4b2160af629284a09327948541c4aedcf4",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:34:42.330Z"
+}

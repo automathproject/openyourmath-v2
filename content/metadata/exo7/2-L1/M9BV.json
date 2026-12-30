@@ -1,29 +1,30 @@
 {
   "uuid": "M9BV",
   "source_path": "exo7/2-L1/M9BV.tex",
-  "summary": "L'exercice demande d'étudier la limite de trois expressions différentes lorsque la variable tend vers une valeur donnée. La première expression implique des racines carrées et cubiques ainsi qu'une fonction trigonométrique. La deuxième expression concerne des fonctions hyperboliques. La troisième expression combine des racines carrées et une fonction trigonométrique.",
+  "summary": "Calcul de trois limites de fonctions réelles impliquant des racines, des fonctions trigonométriques et hyperboliques. L'exercice demande de déterminer la valeur limite ou le comportement asymptotique de ces expressions lorsque la variable tend vers une valeur finie ou l'infini.",
   "concepts": [
     "développement limité",
-    "limite de fonctions",
-    "fonctions hyperboliques",
-    "fonctions trigonométriques",
-    "racines carrées",
-    "racines cubiques"
+    "équivalent asymptotique",
+    "limite d'une fonction",
+    "comportement asymptotique",
+    "fonctions hyperboliques"
   ],
   "methods": [
-    "développement limité",
-    "simplification d'expression",
-    "évaluation de limite"
+    "développement limité au premier ordre",
+    "changement de variable",
+    "analyse de l'ordre de grandeur",
+    "utilisation d'équivalents standards"
   ],
   "objects": [
-    "fonction composée",
-    "expression algébrique",
-    "fonction hyperbolique sinus",
-    "fonction trigonométrique sinus"
+    "quotient de fonctions",
+    "différence de fonctions",
+    "racine carrée",
+    "racine cubique",
+    "fonction tangente"
   ],
-  "content_hash": "6987a7e1cee73321496eb44a9ecc8c1fb599bbc93d690061306f64699a5e9333",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:29:05.437Z",
+  "content_hash": "87246919738528ca6f04f2a984df752e5534639a26133fa2cafcf09875c2d143",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:08:38.281Z",
   "previous_content_hash": "b339290ff7d599c355e91305f737f612b5b138947df2813441d1277ce6b3a3e6",
   "revalidated_at": "2026-09-01T13:56:29.267Z"
 }

@@ -1,28 +1,30 @@
 {
   "uuid": "zzCh",
   "source_path": "exo7/2-L1/zzCh.tex",
-  "summary": "L'exercice demande d'exprimer les fonctions circulaires inverses arcsin, arccos et arctan d'un angle donné sous une forme simplifiée en fraction de π, avec des conditions de simplicité sur les coefficients.",
+  "summary": "Calculer les valeurs exactes des fonctions inverses circulaires (arcsinus, arccosinus, arctangente) appliquées à des angles spécifiques, en exprimant le résultat sous la forme d'une fraction de pi. L'exercice consiste à déterminer l'angle principal correspondant à chaque fonction inverse pour des valeurs données de l'angle.",
   "concepts": [
     "fonctions circulaires inverses",
     "périodicité des fonctions trigonométriques",
-    "simplification d'expressions trigonométriques",
-    "nombre premier entre eux",
-    "angle principal"
+    "image des fonctions inverses",
+    "symétries trigonométriques",
+    "congruence modulo"
   ],
   "methods": [
-    "réduction modulo 2π",
-    "identification de l'angle principal",
-    "simplification de fractions"
+    "réduction modulo 2 pi",
+    "détermination de l'angle principal",
+    "utilisation des formules de symétrie",
+    "simplification de fraction"
   ],
   "objects": [
-    "fonctions arcsin",
-    "fonctions arccos",
-    "fonctions arctan",
-    "angle réel"
+    "angle réel",
+    "fraction de pi",
+    "fonction arcsinus",
+    "fonction arccosinus",
+    "fonction arctangente"
   ],
-  "content_hash": "d81b07b8d132efa1a92eedc15f2e08cb2fcc1abfb142ebe8353792b7f68802f7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:08:59.904Z",
+  "content_hash": "03824011843f7d867fb0548a27416c558e5824c9ceed3554920a6079e5e0a323",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:32:12.660Z",
   "previous_content_hash": "5014bb863dfc4ca73a3cc6c4b053e02fc799e601aeebc30041de20b9892db6a4",
   "revalidated_at": "2026-09-01T13:56:33.129Z"
 }

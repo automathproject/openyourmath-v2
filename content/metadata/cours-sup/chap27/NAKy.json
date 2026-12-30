@@ -1,0 +1,27 @@
+{
+  "uuid": "NAKy",
+  "source_path": "cours-sup/chap27/NAKy.tex",
+  "summary": "Démontrer qu'un endomorphisme non nul d'un espace euclidien qui préserve l'orthogonalité est une homothétie vectorielle, c'est-à-dire qu'il est proportionnel à l'identité. L'exercice demande d'établir l'existence d'une constante positive telle que le produit scalaire des images soit égal à cette constante fois le produit scalaire des vecteurs d'origine.",
+  "concepts": [
+    "espace euclidien",
+    "endomorphisme linéaire",
+    "orthogonalité",
+    "norme euclidienne",
+    "identité de polarisation",
+    "homothétie vectorielle"
+  ],
+  "methods": [
+    "réduction au cas des vecteurs unitaires",
+    "démonstration par l'identité de polarisation",
+    "utilisation de la linéarité de l'endomorphisme"
+  ],
+  "objects": [
+    "endomorphisme linéaire",
+    "produit scalaire",
+    "vecteurs unitaires",
+    "norme"
+  ],
+  "content_hash": "45a85442e276aaaef1ef8054b36587c5b42df24f3ef814736a6c816d7f89f224",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:24:36.148Z"
+}

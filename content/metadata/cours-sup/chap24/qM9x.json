@@ -1,0 +1,28 @@
+{
+  "uuid": "qM9x",
+  "source_path": "cours-sup/chap24/qM9x.tex",
+  "summary": "L'exercice demande de démontrer l'injectivité et la surjectivité d'un endomorphisme de l'espace des polynômes défini par la somme du polynôme et de ses deux premières dérivées.",
+  "concepts": [
+    "endomorphisme",
+    "injectivité",
+    "surjectivité",
+    "bijectivité",
+    "dimension finie",
+    "noyau",
+    "théorème du rang"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "étude du degré d'un polynôme",
+    "restriction d'une application linéaire",
+    "caractérisation de l'injectivité par le noyau"
+  ],
+  "objects": [
+    "espace vectoriel des polynômes",
+    "application linéaire",
+    "dérivée de polynôme"
+  ],
+  "content_hash": "9a95cc5c76e94678955499add81507ca41f0f6f4d5ec44e9a71f9306ecac7b6e",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:25:21.653Z"
+}

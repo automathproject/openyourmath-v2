@@ -1,28 +1,29 @@
 {
   "uuid": "7e1q",
   "source_path": "exo7/2-L1/7e1q.tex",
-  "summary": "L'exercice demande de majorer une expression impliquant une fonction impaire et ses dérivées, en utilisant des hypothèses sur ses dérivées cinquièmes. Le contexte est l'application de la formule de Taylor avec reste intégral.",
+  "summary": "Démontrer des inégalités majorant l'erreur d'approximation d'une fonction par une combinaison linéaire de ses dérivées, en exploitant la parité et les conditions aux limites. L'exercice s'inscrit dans le cadre de l'analyse des fonctions de classe C^5 sur R ou un intervalle fermé.",
   "concepts": [
-    "formule de Taylor",
-    "développement limité",
-    "fonction impaire",
-    "dérivée n-ième",
-    "majoration",
-    "reste intégral"
+    "formule de Taylor avec reste intégral",
+    "parité des fonctions",
+    "majoration d'intégrale",
+    "dérivées successives",
+    "inégalité de type Taylor"
   ],
   "methods": [
-    "application de la formule de Taylor",
-    "majoration des dérivées",
-    "analyse des fonctions impaires"
+    "développement limité avec reste intégral",
+    "estimation de l'intégrale par la norme sup de la dérivée",
+    "construction d'une fonction auxiliaire impaire",
+    "calcul explicite d'intégrales polynomiales"
   ],
   "objects": [
     "fonction de classe C^5",
-    "dérivée cinquième",
-    "constante de majoration"
+    "reste intégral",
+    "constante de majoration",
+    "fonction impaire"
   ],
-  "content_hash": "0ef97d2bb3d3b7760e5270f2e823bbc47e928c5330c8da610a7d8106ff4dbf1f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:24:35.108Z",
+  "content_hash": "b423dd999492082ced7079a6b4086b6890d3a33c49a49f5c850d2bd0a8fc379d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:03:53.710Z",
   "previous_content_hash": "2525ac0cd2df76fc6d393cb2878095b0a2f1b40340bf741c60c00848034112f8",
   "revalidated_at": "2026-09-01T13:56:28.227Z"
 }

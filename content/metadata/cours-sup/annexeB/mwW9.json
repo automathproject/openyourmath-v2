@@ -1,0 +1,27 @@
+{
+  "uuid": "mwW9",
+  "source_path": "cours-sup/annexeB/mwW9.tex",
+  "summary": "Calculer le développement limité à l'ordre 4 en 0 de deux fonctions composées : le produit d'une fonction trigonométrique et d'une exponentielle, et le quotient d'un logarithme népérien par une fonction affine. L'exercice met en œuvre les opérations algébriques sur les développements limités pour simplifier ces expressions.",
+  "concepts": [
+    "développement limité",
+    "équivalent infinitésimal",
+    "fonctions élémentaires",
+    "produit de fonctions",
+    "quotient de fonctions"
+  ],
+  "methods": [
+    "multiplication de développements limités",
+    "division de développements limités",
+    "truncation au terme d'ordre donné"
+  ],
+  "objects": [
+    "produit de fonctions",
+    "quotient de fonctions",
+    "fonction exponentielle",
+    "fonction logarithme népérien",
+    "fonction sinus"
+  ],
+  "content_hash": "806fed787f194cca8645a8c78710bdf41b711eac36effdbd6912f02a633cb62f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:18:53.101Z"
+}

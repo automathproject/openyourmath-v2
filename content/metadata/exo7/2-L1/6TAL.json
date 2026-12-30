@@ -1,28 +1,24 @@
 {
   "uuid": "6TAL",
   "source_path": "exo7/2-L1/6TAL.tex",
-  "summary": "L'exercice demande d'exprimer une fonction g(x) sous forme d'intégrale, puis d'en déduire sa régularité (classe C^p) et une majoration de sa dérivée p-ième.",
+  "summary": "L'exercice demande d'exprimer une fonction $g$ définie comme le quotient d'une fonction $f$ et de $x^n$ sous forme intégrale, puis d'en déduire la régularité et une majoration de sa dérivée $p$-ième.",
   "concepts": [
-    "intégrale dépendant d'un paramètre",
-    "classe de régularité C^p",
+    "formule de Taylor avec reste intégral",
     "dérivation sous le signe intégral",
-    "majoration de dérivées",
-    "inégalité de Taylor",
-    "fonction dérivable"
+    "classe de différentiabilité",
+    "borne supérieure"
   ],
   "methods": [
-    "dérivation sous le signe intégral",
-    "majoration de termes",
-    "utilisation de la formule de Taylor",
-    "estimation de bornes"
+    "changement de variable",
+    "intégration par parties",
+    "majoration d'intégrale"
   ],
   "objects": [
-    "fonction g(x)",
-    "dérivées successives",
-    "intégrale paramétrique",
-    "bornes supérieures"
+    "fonction de classe C^n",
+    "intégrale définie",
+    "dérivée d'ordre p"
   ],
-  "content_hash": "b580e3f4a16b1d483b6a7c81445581acebd134425b181ada167b7954c389a326",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:30:32.918Z"
+  "content_hash": "0cabd98e3f6eaea6f48539eda28ac569e6a6c171627ab82bcc8a1d525d81658f",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:31:13.749Z"
 }

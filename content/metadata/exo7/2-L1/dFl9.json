@@ -1,23 +1,26 @@
 {
   "uuid": "dFl9",
   "source_path": "exo7/2-L1/dFl9.tex",
-  "summary": "Simplifier l'expression de l'argument hyperbolique tangente d'un rapport de polynômes.",
+  "summary": "Simplifier l'expression de la fonction arcosh inverse appliquée à une fraction rationnelle en x. L'exercice consiste à réduire cette expression à une forme logarithmique plus simple en utilisant la définition logarithmique de la fonction.",
   "concepts": [
-    "fonction hyperbolique inverse",
-    "simplification d'expression",
-    "identités hyperboliques"
+    "fonction arcosh inverse",
+    "définition logarithmique des fonctions hyperboliques inverses",
+    "domaine de définition",
+    "propriétés des logarithmes"
   ],
   "methods": [
-    "identités hyperboliques",
-    "simplification algébrique"
+    "substitution dans la définition logarithmique",
+    "simplification algébrique de fractions",
+    "utilisation des propriétés du logarithme"
   ],
   "objects": [
-    "argument hyperbolique tangente",
-    "polynôme du second degré"
+    "fraction rationnelle",
+    "logarithme népérien",
+    "valeur absolue"
   ],
-  "content_hash": "d31110bf3afd075a492339c5adb21747e3eb474504a0e72cb5e76c9f3d913e0e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:03:54.656Z",
+  "content_hash": "12ee3b808bb3b4185ca77afce575dc71905bebd9515391430b645f7dd0ff5df5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:27:57.760Z",
   "previous_content_hash": "66555bca96ecdef6da6ffa5fa656223c93b9c8a09c9845020c035d20dcc8fc8b",
   "revalidated_at": "2026-09-01T13:56:30.686Z"
 }

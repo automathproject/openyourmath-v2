@@ -1,0 +1,29 @@
+{
+  "uuid": "GDd3",
+  "source_path": "cours-sup/chap12/GDd3.tex",
+  "summary": "L'exercice demande de démontrer la convergence de suites définies par des sommes partielles de fonctions évaluées sur des intervalles de type [n, 2n]. Il s'agit d'appliquer des résultats généraux sur la convergence de sommes de fonctions dérivables en zéro, incluant des cas spécifiques comme les logarithmes et les sinus.",
+  "concepts": [
+    "théorème de la limite monotone",
+    "développement limité",
+    "dérivabilité en un point",
+    "convergence de suite",
+    "équivalence asymptotique",
+    "minorant et majorant"
+  ],
+  "methods": [
+    "étude de la monotonie par différence de deux termes consécutifs",
+    "développement limité à l'ordre un",
+    "encadrement par une suite convergente",
+    "changement d'indice de sommation"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme de termes d'une fonction",
+    "fonction dérivable",
+    "logarithme népérien",
+    "fonction sinus"
+  ],
+  "content_hash": "99d688e36a8b51988c9f3656eff93efd3efc0050dcd3c3504dbb5ff5a6154e78",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:19:50.853Z"
+}

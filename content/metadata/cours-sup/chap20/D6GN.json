@@ -1,0 +1,22 @@
+{
+  "uuid": "D6GN",
+  "source_path": "cours-sup/chap20/D6GN.tex",
+  "summary": "L'exercice demande de démontrer que si un nombre de Mersenne de la forme $2^n-1$ est premier, alors l'exposant $n$ doit nécessairement être un nombre premier.",
+  "concepts": [
+    "nombre premier",
+    "nombre composé",
+    "divisibilité",
+    "raisonnement par contraposée"
+  ],
+  "methods": [
+    "factorisation d'une identité remarquable",
+    "preuve par contraposition"
+  ],
+  "objects": [
+    "nombre de Mersenne",
+    "entier naturel"
+  ],
+  "content_hash": "fc10bfe9f11f9eb2878ac051432c458ff25510f59fbbafda303f83c02a186394",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:27:17.157Z"
+}

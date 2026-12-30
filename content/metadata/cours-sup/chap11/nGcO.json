@@ -1,0 +1,26 @@
+{
+  "uuid": "nGcO",
+  "source_path": "cours-sup/chap11/nGcO.tex",
+  "summary": "Déterminer la limite en l'infini d'une fonction définie comme la racine x-ième d'une somme de deux exponentielles de bases positives. L'exercice met en jeu l'analyse asymptotique de l'expression pour identifier la valeur limite, qui correspond au maximum des deux bases.",
+  "concepts": [
+    "limite de fonction",
+    "équivalent infinitésimal",
+    "croissance comparée des exponentielles",
+    "continuité de la fonction logarithme",
+    "propriété du maximum"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "linéarisation par logarithme",
+    "développement asymptotique",
+    "analyse de cas selon l'ordre des paramètres"
+  ],
+  "objects": [
+    "somme de puissances",
+    "fonction exponentielle",
+    "paramètres réels positifs"
+  ],
+  "content_hash": "2fa59edaa0aa1cea57ac35bc052a4ddecb6979536a5abda71a1f31a6bb7f5bd4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:47:54.890Z"
+}

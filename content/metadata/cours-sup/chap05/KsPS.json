@@ -1,0 +1,27 @@
+{
+  "uuid": "KsPS",
+  "source_path": "cours-sup/chap05/KsPS.tex",
+  "summary": "Déterminer l'ensemble des fonctions réelles dérivables vérifiant une relation fonctionnelle reliant la dérivée à la valeur de la fonction en l'opposé de la variable. L'exercice consiste à caractériser ces solutions en exploitant la structure différentielle sous-jacente.",
+  "concepts": [
+    "équation fonctionnelle",
+    "équation différentielle linéaire du second ordre",
+    "dérivabilité",
+    "solution générale d'une équation différentielle",
+    "conditions aux limites implicites"
+  ],
+  "methods": [
+    "dérivation de la relation fonctionnelle",
+    "réduction à une équation différentielle homogène",
+    "résolution par combinaison linéaire de fonctions trigonométriques",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "dérivée première",
+    "dérivée seconde",
+    "fonctions trigonométriques"
+  ],
+  "content_hash": "73afdbf34772340be2f54d7e9f552bc17129b0906490871b16691c73e9433717",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:29:12.590Z"
+}

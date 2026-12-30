@@ -1,0 +1,26 @@
+{
+  "uuid": "tbvv",
+  "source_path": "cours-sup/chap24/tbvv.tex",
+  "summary": "L'exercice demande de démontrer qu'une famille de trois vecteurs engendre l'espace vectoriel R^2 et d'exprimer un vecteur arbitraire comme combinaison linéaire de ces vecteurs. Il s'agit ensuite de déterminer si cette décomposition est unique en résolvant le système linéaire associé.",
+  "concepts": [
+    "famille génératrice",
+    "famille libre",
+    "base d'un espace vectoriel",
+    "combinaison linéaire",
+    "système linéaire",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "résolution de système linéaire",
+    "argument par dimension"
+  ],
+  "objects": [
+    "vecteurs de R^2",
+    "base canonique",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "a509f188799a1df573a65b08bfd3d2a34f25f9fc83176eb2fadd53be0a77884c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:07:03.161Z"
+}

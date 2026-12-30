@@ -1,30 +1,30 @@
 {
   "uuid": "05Q4",
   "source_path": "exo7/2-L1/05Q4.tex",
-  "summary": "L'exercice demande de déterminer les limites de quatre expressions différentes lorsque des variables tendent vers des valeurs spécifiques. Les expressions impliquent des fonctions exponentielles, logarithmiques et des puissances variables.",
+  "summary": "Calcul de limites de fonctions réelles impliquant des formes indéterminées, en utilisant des développements limités ou des équivalents asymptotiques. Les expressions font intervenir des fonctions exponentielles, logarithmiques et des puissances de variables.",
   "concepts": [
     "développement limité",
-    "limite de fonctions",
-    "fonctions exponentielles",
-    "fonctions logarithmiques",
-    "croissance comparée",
-    "équivalents asymptotiques"
+    "équivalent asymptotique",
+    "limite d'une fonction",
+    "forme indéterminée",
+    "dérivabilité"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de termes dominants",
-    "simplification algébrique",
-    "utilisation de propriétés exponentielles et logarithmiques"
+    "développement limité à l'ordre 1",
+    "développement limité à l'ordre 2",
+    "changement de variable",
+    "calcul de dérivée",
+    "linéarisation logarithmique"
   ],
   "objects": [
-    "fonctions exponentielles",
-    "fonctions logarithmiques",
-    "expressions algébriques",
-    "limites de fonctions"
+    "fonction exponentielle",
+    "fonction logarithme",
+    "puissance de variable",
+    "quotient de fonctions"
   ],
-  "content_hash": "015a847465fcf83a28318908b83bebb5b33b432dc6d371d6d7db7b0ce5d8563d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:21:22.981Z",
+  "content_hash": "f99919a5c45b1cd96eb99a8cb05ad861ab93cc56fb0b7b7d65502d7bd4676736",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:00:44.958Z",
   "previous_content_hash": "a8c040c4d09ba273274814f27ef122d4332d46b4de0206c864ac9badd054181e",
   "revalidated_at": "2026-09-01T13:56:27.694Z"
 }

@@ -1,0 +1,23 @@
+{
+  "uuid": "SfKu",
+  "source_path": "cours-sup/chap26/SfKu.tex",
+  "summary": "Calculer les déterminants de deux matrices carrées d'ordre n présentant une structure spécifique : une matrice avec des zéros sur la diagonale et des uns ailleurs, et une matrice dont les éléments dépendent linéairement des indices et d'un paramètre x. L'exercice vise à déterminer la valeur exacte de ces déterminants en fonction de n et de x.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "matrice triangulaire",
+    "développement par les lignes ou colonnes"
+  ],
+  "methods": [
+    "opérations élémentaires sur les colonnes",
+    "opérations élémentaires sur les lignes",
+    "triangularisation de la matrice"
+  ],
+  "objects": [
+    "matrice carrée d'ordre n",
+    "déterminant d'ordre n"
+  ],
+  "content_hash": "80b8b139d38ea9d730d9aa04b058f63a79f9465147ef85117976c96ec6951a8d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:54:17.639Z"
+}

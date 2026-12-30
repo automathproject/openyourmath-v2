@@ -1,27 +1,26 @@
 {
   "uuid": "t8wd",
   "source_path": "exo7/2-L1/t8wd.tex",
-  "summary": "L'exercice demande de déterminer la condition nécessaire et suffisante sur deux fonctions f et g pour que leurs exponentielles soient équivalentes au voisinage d'un point a.",
+  "summary": "Déterminer la condition nécessaire et suffisante sur deux fonctions f et g pour que leurs exponentielles soient équivalentes en un point a. L'exercice met en évidence la distinction entre l'équivalence des fonctions et celle de leurs exponentielles, illustrée par un contre-exemple.",
   "concepts": [
-    "fonctions équivalentes",
-    "limite de fonctions",
-    "comparaison asymptotique",
-    "exponentielle de fonction",
-    "voisinage d'un point"
+    "équivalence de fonctions",
+    "continuité de l'exponentielle",
+    "continuité du logarithme",
+    "limite d'une fonction"
   ],
   "methods": [
-    "comparaison des croissances comparées",
-    "utilisation des logarithmes",
-    "analyse des limites"
+    "manipulation algébrique des exponentielles",
+    "utilisation de la continuité pour transformer la limite",
+    "construction d'un contre-exemple"
   ],
   "objects": [
     "fonctions réelles",
-    "exponentielles de fonctions",
-    "point de comparaison"
+    "exponentielle",
+    "limite en un point"
   ],
-  "content_hash": "3aedd54aafc2fd5292eecbea739bd2db7d7775d6d9298a559bedf9ebd397f8eb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:26:53.915Z",
+  "content_hash": "1b0a5167236292aa3032a2376ec191e398b59f91f5c86152670c6a0de8c54758",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:52:25.558Z",
   "previous_content_hash": "3a5d590cfbbcf2c30374cfd399c21e01a80bb6ebd6751650ec81fd27991c72db",
   "revalidated_at": "2026-09-01T13:56:32.589Z"
 }

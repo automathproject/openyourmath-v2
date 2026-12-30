@@ -1,25 +1,29 @@
 {
   "uuid": "PcZV",
   "source_path": "exo7/2-L1/PcZV.tex",
-  "summary": "L'exercice demande de montrer la monotonie d'une fonction auxiliaire associée à une fonction dérivable vérifiant une condition de moyenne intégrale, puis d'en déduire la stricte convexité ou concavité de la fonction initiale.",
+  "summary": "L'exercice demande de démontrer la monotonie de la fonction des pentes issues d'un point fixe, sous l'hypothèse d'unicité du point du théorème des accroissements finis. Il s'agit ensuite d'en déduire que la fonction est strictement convexe ou strictement concave.",
   "concepts": [
-    "fonction dérivable",
-    "condition de moyenne intégrale",
+    "théorème des accroissements finis",
+    "théorème de Rolle",
     "convexité stricte",
     "concavité stricte",
-    "monotonie des fonctions"
+    "monotonie",
+    "continuité",
+    "injectivité"
   ],
   "methods": [
-    "étude de la monotonie",
-    "analyse des conditions de dérivabilité",
-    "utilisation de la condition de moyenne intégrale"
+    "preuve par l'absurde",
+    "étude de l'injectivité d'une fonction",
+    "argument de continuité sur un domaine convexe",
+    "analyse du signe d'une expression"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction auxiliaire",
+    "fonction dérivable",
+    "fonction des pentes",
+    "fonction de trois variables",
     "intervalle ouvert"
   ],
-  "content_hash": "43705fd879d8460d0c7e14bd72ef3d805aefb4b6bd1980002cb35573aa163c15",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:07:57.082Z"
+  "content_hash": "d5a73a8aaaa095b334c9022d6d20b449504299ea864424d697dd9cc3bac6fead",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:25:45.656Z"
 }

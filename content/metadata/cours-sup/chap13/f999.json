@@ -1,0 +1,27 @@
+{
+  "uuid": "f999",
+  "source_path": "cours-sup/chap13/f999.tex",
+  "summary": "L'exercice porte sur l'étude des intégrales de Wallis, définies comme l'intégrale de la puissance n-ième du sinus sur l'intervalle [0, pi/2]. Il s'agit d'établir une relation de récurrence pour ces intégrales afin d'en déduire des expressions explicites et un équivalent asymptotique.",
+  "concepts": [
+    "intégrale définie",
+    "relation de récurrence",
+    "théorème de la limite monotone",
+    "théorème des gendarmes",
+    "équivalent",
+    "convergence de suite"
+  ],
+  "methods": [
+    "intégration par parties",
+    "changement de variable",
+    "raisonnement par récurrence",
+    "calcul de limite"
+  ],
+  "objects": [
+    "suite d'intégrales",
+    "fonction trigonométrique",
+    "factorielle"
+  ],
+  "content_hash": "5c9ceff143c9e119a09122607f067eff91382c6c3588c49cd9fda1967aba5572",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:43:59.447Z"
+}

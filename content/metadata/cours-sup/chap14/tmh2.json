@@ -1,0 +1,26 @@
+{
+  "uuid": "tmh2",
+  "source_path": "cours-sup/chap14/tmh2.tex",
+  "summary": "Déterminer le développement limité à l'ordre 2 en 0 de la fonction composée de l'arcsinus et d'une fraction rationnelle. L'exercice s'inscrit dans le cadre de l'analyse de fonctions réelles et du calcul de développements limités.",
+  "concepts": [
+    "développement limité",
+    "dérivabilité",
+    "primitivation",
+    "fonction composée",
+    "fraction rationnelle"
+  ],
+  "methods": [
+    "calcul de la dérivée",
+    "développement limité de la dérivée",
+    "primitivation terme à terme",
+    "décomposition en facteurs"
+  ],
+  "objects": [
+    "fonction arcsinus",
+    "fraction rationnelle",
+    "dérivée première"
+  ],
+  "content_hash": "69a8ffd12365a31cafa7b1855a14580dc3557e0672946a707038969b2b8faaf1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:21:16.366Z"
+}

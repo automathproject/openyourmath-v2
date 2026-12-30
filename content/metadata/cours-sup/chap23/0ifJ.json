@@ -1,0 +1,29 @@
+{
+  "uuid": "0ifJ",
+  "source_path": "cours-sup/chap23/0ifJ.tex",
+  "summary": "L'exercice demande de déterminer quels ensembles de fonctions définies sur les réels constituent des sous-espaces vectoriels de l'espace des fonctions continues. Il s'agit de vérifier la stabilité par combinaison linéaire et la présence de la fonction nulle pour des ensembles définis par des propriétés analytiques (dérivabilité, régularité de Lipschitz, solutions d'équations différentielles) ou algébriques (degré polynomial).",
+  "concepts": [
+    "sous-espace vectoriel",
+    "espace vectoriel",
+    "fonction continue",
+    "fonction dérivable",
+    "condition de Lipschitz",
+    "équation différentielle linéaire",
+    "polynôme"
+  ],
+  "methods": [
+    "vérification de la stabilité par combinaison linéaire",
+    "vérification de l'appartenance de la fonction nulle",
+    "application de l'inégalité triangulaire",
+    "analyse de la stabilité par les opérations vectorielles"
+  ],
+  "objects": [
+    "ensemble de fonctions",
+    "fonction polynomiale",
+    "fonction lipschitzienne",
+    "solution d'équation différentielle"
+  ],
+  "content_hash": "3c1f792941b8aade4e4f5229e21efcd060f034d0c6062ec9fd856ed149bcf9b3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:46:04.645Z"
+}

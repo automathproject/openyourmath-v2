@@ -1,32 +1,29 @@
 {
   "uuid": "tVBb",
   "source_path": "exo7/2-L1/tVBb.tex",
-  "summary": "Calculer six limites de fonctions réelles en utilisant des techniques algébriques et des développements limités.",
+  "summary": "Calcul de limites de fonctions réelles en divers points (1, a, 0, -pi/4) impliquant des formes indéterminées. L'exercice couvre des expressions algébriques, trigonométriques et radicales.",
   "concepts": [
     "limite de fonction",
-    "développement limité",
     "forme indéterminée",
+    "dérivabilité",
     "continuité",
-    "fonction polynomiale",
-    "fonction trigonométrique"
+    "limite trigonométrique"
   ],
   "methods": [
     "factorisation",
-    "changement de variable",
     "rationalisation",
-    "développement limité",
-    "standardisation"
+    "changement de variable",
+    "division par le terme dominant"
   ],
   "objects": [
-    "limite de fonction",
-    "fonction polynomiale",
+    "fraction rationnelle",
     "fonction trigonométrique",
-    "forme indéterminée",
-    "développement limité"
+    "racine carrée",
+    "polynôme"
   ],
-  "content_hash": "97fad1a570ecf000618ece88486f4fec2795d740204604076969cc47c69e707f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:27:04.273Z",
+  "content_hash": "02f8322ad1dc1fcaf62df31eaeafdc1a3e3cdddc789b227c6f436e88acbcccbc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:52:49.547Z",
   "previous_content_hash": "57ddc96dbe6c928832cfcfa569ee3fa96a45e6048492c2d6c76690eb43ab82bb",
   "revalidated_at": "2026-09-01T13:56:32.610Z"
 }

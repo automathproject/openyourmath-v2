@@ -1,0 +1,28 @@
+{
+  "uuid": "RhUk",
+  "source_path": "cours-sup/chap27/RhUk.tex",
+  "summary": "L'exercice porte sur l'espace vectoriel des polynômes de degré au plus 1 muni d'un produit scalaire défini par une intégrale. Il s'agit de vérifier les axiomes du produit scalaire, de construire une base orthonormale par orthonormalisation et de déterminer les coordonnées d'un vecteur donné dans cette base.",
+  "concepts": [
+    "produit scalaire",
+    "espace euclidien",
+    "base orthonormale",
+    "procédé de Gram-Schmidt",
+    "coordonnées dans une base orthonormale",
+    "intégrale définie"
+  ],
+  "methods": [
+    "vérification des axiomes du produit scalaire",
+    "orthonormalisation de Gram-Schmidt",
+    "calcul de la norme d'un vecteur",
+    "projection orthogonale"
+  ],
+  "objects": [
+    "espace des polynômes de degré au plus 1",
+    "produit scalaire intégral",
+    "base canonique",
+    "vecteur polynôme"
+  ],
+  "content_hash": "5b3f384384601f5ddb06f96ebdd27fa006790b00856520208a96648e6a333232",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:41:20.173Z"
+}

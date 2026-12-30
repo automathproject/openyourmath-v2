@@ -1,25 +1,26 @@
 {
   "uuid": "PDiH",
   "source_path": "exo7/2-L1/PDiH.tex",
-  "summary": "On définit une fonction g par une intégrale dépendant d'un paramètre x et impliquant une fonction continue f. On demande de montrer que la n-ième dérivée de g est égale à f.",
+  "summary": "L'exercice demande de démontrer que la n-ième dérivée de la fonction $g$, définie comme l'intégrale d'un produit entre une puissance de $(x-t)$ et une fonction continue $f$, est égale à $f$.",
   "concepts": [
-    "fonction continue",
-    "intégrale dépendant d'un paramètre",
-    "dérivation sous le signe intégrale",
-    "dérivée n-ième"
+    "théorème fondamental de l'analyse",
+    "dérivabilité",
+    "intégrale définie",
+    "continuité"
   ],
   "methods": [
-    "dérivation sous le signe intégrale",
-    "intégration par parties"
+    "raisonnement par récurrence",
+    "dérivation d'une intégrale à borne variable",
+    "formule du binôme"
   ],
   "objects": [
-    "fonction g",
-    "fonction f",
-    "intégrale paramétrique"
+    "fonction continue",
+    "intégrale à borne variable",
+    "dérivée n-ième"
   ],
-  "content_hash": "15a0b11d5d7eea69118d217f9eb17ff5546f74a21759ae8bf58927116e2a3ea8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:37:45.206Z",
+  "content_hash": "36517d3c4e7cea0cdab0750392ff32f8ad0c1bbea84cb771663a96f4c096007a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:39:06.768Z",
   "previous_content_hash": "82b58c9c316a8e3e1008d9375143902eee8de2ef1cc4a465b3d45646fefec6b6",
   "revalidated_at": "2026-09-01T13:56:29.517Z"
 }

@@ -1,29 +1,28 @@
 {
   "uuid": "Buw4",
   "source_path": "exo7/2-L1/Buw4.tex",
-  "summary": "Calcul de deux limites d'intégrales impropres. La première limite concerne une intégrale de la fonction tan(t)/t² entre a et 3a lorsque a tend vers 0+. La seconde limite porte sur une intégrale de la fonction (x^n - x^(2n))/(1-x) entre 0 et 1 lorsque n tend vers l'infini.",
+  "summary": "L'exercice demande le calcul de deux limites d'intégrales. La première concerne une intégrale dont les bornes dépendent d'un paramètre tendant vers zéro, et la seconde concerne une intégrale dépendant d'un entier n tendant vers l'infini.",
   "concepts": [
     "intégrale impropre",
-    "limite de fonction",
-    "fonction rationnelle",
-    "fonction trigonométrique",
-    "fonction polynomiale"
-  ],
-  "methods": [
-    "changement de variable",
-    "intégration par parties",
-    "comparaison de termes dominants",
+    "équivalent",
+    "somme de Riemann",
+    "convergence d'intégrale",
     "développement limité"
   ],
-  "objects": [
-    "intégrale de fonction rationnelle",
-    "limite d'intégrale",
-    "fonction tan(t)/t²",
-    "fonction (x^n - x^(2n))/(1-x)"
+  "methods": [
+    "comparaison asymptotique",
+    "sommation géométrique",
+    "passage à la limite d'une somme de Riemann"
   ],
-  "content_hash": "51324dd56d96fac8b499edbe31471aa3e64f03b216ac3e39594d75e6a37a8128",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:31:55.080Z",
+  "objects": [
+    "intégrale à bornes variables",
+    "suite d'intégrales",
+    "fonction rationnelle",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "becf804e664f38bbcff623242125751a7f06a0f64df14a903dece3b3868ecbb7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:33:31.148Z",
   "previous_content_hash": "9c9e3631802c593443713b031c025433ea9d3d534ad34cd04da0bccfa291f4ce",
   "revalidated_at": "2026-09-01T13:56:28.466Z"
 }

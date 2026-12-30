@@ -1,0 +1,25 @@
+{
+  "uuid": "UJf8",
+  "source_path": "cours-sup/chap14/UJf8.tex",
+  "summary": "Calculer le développement limité à l'ordre 4 en 0 de la fonction composée de l'exponentielle et du cosinus. L'exercice consiste à déterminer l'expression asymptotique de cette fonction au voisinage de l'origine.",
+  "concepts": [
+    "développement limité",
+    "composition de fonctions",
+    "asymptotique",
+    "fonction exponentielle",
+    "fonction trigonométrique"
+  ],
+  "methods": [
+    "composition de développements limités",
+    "substitution dans un développement limité",
+    "factorisation par une constante"
+  ],
+  "objects": [
+    "fonction composée",
+    "polynôme de Taylor",
+    "terme infinitésimal"
+  ],
+  "content_hash": "b3005891021e71ae0c1c41c4f8b431ea8177c6aaa23153c325ac7ba2d212ed0b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:11:46.224Z"
+}

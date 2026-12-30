@@ -1,0 +1,26 @@
+{
+  "uuid": "qgNO",
+  "source_path": "cours-sup/chap12/qgNO.tex",
+  "summary": "Démontrer l'existence d'un point critique intérieur pour une fonction dérivable sur un segment, sous l'hypothèse que la valeur en une extrémité est nulle et que le produit de la valeur et de la dérivée en l'autre extrémité est strictement négatif. L'exercice s'appuie sur l'analyse du comportement local de la fonction aux bornes pour localiser un extremum.",
+  "concepts": [
+    "théorème des valeurs extrêmes",
+    "dérivabilité",
+    "extremum local",
+    "condition nécessaire d'optimalité",
+    "continuité"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "analyse du signe de la dérivée en un point",
+    "passage à la limite",
+    "symétrie par changement de signe"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "segment compact",
+    "dérivée première"
+  ],
+  "content_hash": "acc675d2643833d411d09e4e6175e2d7279ac69fae17d4664a15e67d8df566df",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:42:05.679Z"
+}

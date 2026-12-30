@@ -1,26 +1,26 @@
 {
   "uuid": "nbUN",
   "source_path": "exo7/2-L1/nbUN.tex",
-  "summary": "Calcul des sommes de fonctions hyperboliques cosinus et sinus appliquées à des multiples d'une variable x.",
+  "summary": "Calculer les sommes finies des fonctions cosinus hyperbolique et sinus hyperbolique aux multiples entiers successifs d'une variable réelle. L'exercice s'inscrit dans l'étude des identités trigonométriques et hyperboliques.",
   "concepts": [
     "fonctions hyperboliques",
-    "somme de termes",
-    "récurrence",
-    "formule de somme finie"
+    "suite géométrique",
+    "formule de somme géométrique",
+    "relations entre exponentielle et fonctions hyperboliques"
   ],
   "methods": [
-    "téléscopage",
-    "relation de récurrence",
-    "utilisation de formules d'addition"
+    "expression en termes d'exponentielles",
+    "somme de suite géométrique",
+    "demi-somme et demi-différence"
   ],
   "objects": [
-    "somme de fonctions hyperboliques",
-    "cosinus hyperbolique",
-    "sinus hyperbolique"
+    "somme finie",
+    "fonction cosinus hyperbolique",
+    "fonction sinus hyperbolique"
   ],
-  "content_hash": "61bd3e02e6670d8dcc9416eede98bd0f86e86e448fada6df22b567f378a4674e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:05:55.771Z",
+  "content_hash": "5fa4d096fe4a64fa366dee92220c405835a3b56c028f875550ea54324fd10417",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:30:31.306Z",
   "previous_content_hash": "d1a125529771acc175518c25876eb68ed4df299553fe2fd873df3ec91bbf6103",
   "revalidated_at": "2026-09-01T13:56:32.106Z"
 }

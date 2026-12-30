@@ -1,29 +1,29 @@
 {
   "uuid": "xG5p",
   "source_path": "exo7/2-L1/xG5p.tex",
-  "summary": "Calculer la limite d'une fraction impliquant des fonctions trigonométriques et hyperboliques lorsque x tend vers 0.",
+  "summary": "Calcul de la limite d'un quotient de fonctions trigonométriques et hyperboliques en zéro. L'exercice consiste à déterminer l'équivalent asymptotique du numérateur et du dénominateur pour lever l'indétermination.",
   "concepts": [
     "développement limité",
-    "limite de fonctions",
+    "équivalent asymptotique",
+    "limite d'une fonction",
     "fonctions trigonométriques",
-    "fonctions hyperboliques",
-    "équivalents infiniment petits",
-    "comparaison des infiniment petits"
+    "fonctions hyperboliques"
   ],
   "methods": [
-    "développement limité",
-    "simplification par équivalents",
-    "comparaison des infiniment petits"
+    "développement limité au voisinage de zéro",
+    "calcul d'équivalent",
+    "simplification par équivalents"
   ],
   "objects": [
-    "fonction tangente",
-    "fonction sinus hyperbolique",
-    "fonction cosinus",
-    "fonction arctangente"
+    "quotient de fonctions",
+    "tangente",
+    "sinus hyperbolique",
+    "cosinus",
+    "arc tangente"
   ],
-  "content_hash": "eaa59b9144a2ca23e8096e58fa39b06c29f737904069f908890f79f852f93d16",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:43:49.581Z",
+  "content_hash": "f3a4cef3d9d2b8fbe74f52489eb3158fbc72bcd090ca20579b4eb51fe1ee2cca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:22:34.765Z",
   "previous_content_hash": "818f9f7a4df7bb2afce3881c50330e8c667c13edd849f9201bc4d4a2e84cad78",
   "revalidated_at": "2026-09-01T13:56:32.903Z"
 }

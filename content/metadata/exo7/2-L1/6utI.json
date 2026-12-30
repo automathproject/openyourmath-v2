@@ -1,25 +1,25 @@
 {
   "uuid": "6utI",
   "source_path": "exo7/2-L1/6utI.tex",
-  "summary": "Démontrer l'existence d'un point c dans un intervalle [a,b] vérifiant une égalité intégrale impliquant deux fonctions f et g, puis préciser la position de c si f ne s'annule pas. Application à la détermination d'une limite d'une intégrale dépendant d'un paramètre.",
+  "summary": "L'exercice demande de démontrer une forme de la moyenne pondérée pour l'intégrale d'un produit de deux fonctions continues. Il s'agit ensuite d'appliquer ce résultat pour calculer une limite impliquant une intégrale dépendant d'un paramètre.",
   "concepts": [
+    "théorème des valeurs intermédiaires",
     "intégrale de Riemann",
-    "théorème de la moyenne intégrale",
     "continuité",
-    "limite de fonction",
-    "fonction continue"
+    "propriété de linéarité de l'intégrale",
+    "limite de fonction"
   ],
   "methods": [
-    "application du théorème de la moyenne intégrale",
-    "calcul de limite",
-    "intégration par parties"
+    "raisonnement par l'absurde",
+    "encadrement",
+    "calcul de limite"
   ],
   "objects": [
     "fonction continue",
     "intégrale définie",
-    "point c dans un intervalle"
+    "intervalle fermé borné"
   ],
-  "content_hash": "4722ff3411161b20da7c490c704354fea71f79217f488126f86ee27d43149109",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:30:38.575Z"
+  "content_hash": "a3d66cdeadbaac9bbec8cef77be1ee3b8a78f4a55313e823ae85bdcd6ce98527",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:31:43.067Z"
 }

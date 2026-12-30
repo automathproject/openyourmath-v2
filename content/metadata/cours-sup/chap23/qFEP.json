@@ -1,0 +1,26 @@
+{
+  "uuid": "qFEP",
+  "source_path": "cours-sup/chap23/qFEP.tex",
+  "summary": "Déterminer une base ou un système générateur pour l'ensemble des fonctions sinusoïdales de pulsation 1. L'exercice consiste à exprimer cet espace vectoriel comme le sous-espace engendré par des fonctions trigonométriques standards.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "générateur d'un sous-espace",
+    "développement trigonométrique",
+    "formule de prosthétagonomie",
+    "espace vectoriel de fonctions"
+  ],
+  "methods": [
+    "développement par formule d'addition",
+    "identification de coefficients",
+    "réécriture de la fonction cosinus déphasé"
+  ],
+  "objects": [
+    "fonction cosinus",
+    "fonction sinus",
+    "famille de fonctions paramétrées",
+    "sous-espace engendré"
+  ],
+  "content_hash": "4853da8a1ea23b2aa815eb9e7b456b5079826ac1d10cad2be64c03c622815108",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:04:52.564Z"
+}

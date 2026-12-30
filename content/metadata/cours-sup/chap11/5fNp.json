@@ -1,0 +1,24 @@
+{
+  "uuid": "5fNp",
+  "source_path": "cours-sup/chap11/5fNp.tex",
+  "summary": "L'exercice demande de démontrer que toute fonction réelle continue en 0 et vérifiant l'équation fonctionnelle $f(kx) = f(x)$ pour un entier $k \\neq 1$ est nécessairement constante.",
+  "concepts": [
+    "équation fonctionnelle",
+    "continuité en un point",
+    "limite d'une suite",
+    "fonction constante",
+    "composition d'une fonction et d'une suite"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "passage à la limite"
+  ],
+  "objects": [
+    "fonction réelle",
+    "suite numérique",
+    "entier naturel"
+  ],
+  "content_hash": "80d0c12b9cfa471fb1c9dc270e1d5916249e56617681577df234841922d60c91",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:53:46.348Z"
+}

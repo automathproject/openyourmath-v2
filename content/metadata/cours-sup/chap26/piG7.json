@@ -1,0 +1,23 @@
+{
+  "uuid": "piG7",
+  "source_path": "cours-sup/chap26/piG7.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée de taille n dont la structure est définie par des uns sur la première ligne et la première colonne, et des uns sur la diagonale principale. L'exercice met en jeu la manipulation de matrices de type flèche pour déterminer la valeur du déterminant en fonction de la dimension.",
+  "concepts": [
+    "déterminant",
+    "matrice triangulaire",
+    "opérations élémentaires sur les colonnes",
+    "matrice carrée"
+  ],
+  "methods": [
+    "combinaison linéaire de colonnes",
+    "triangularisation",
+    "calcul du déterminant d'une matrice triangulaire"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice en flèche"
+  ],
+  "content_hash": "41e8dcb405bf5c972d6f390c9e7695da43182e3a9c9d302d00d06fb481a7af4b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:59:03.007Z"
+}

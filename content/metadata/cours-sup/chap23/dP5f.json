@@ -1,0 +1,26 @@
+{
+  "uuid": "dP5f",
+  "source_path": "cours-sup/chap23/dP5f.tex",
+  "summary": "L'exercice demande de démontrer l'équivalence entre l'injectivité, la surjectivité et le caractère trivial du sous-espace fixé pour l'application qui associe à tout sous-espace vectoriel sa somme avec ce sous-espace. Le contexte est l'étude des propriétés algébriques des sous-espaces vectoriels dans un espace vectoriel général.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "somme de sous-espaces",
+    "injectivité",
+    "surjectivité",
+    "application identité",
+    "espace vectoriel"
+  ],
+  "methods": [
+    "démonstration par l'absurde",
+    "construction de contre-exemples",
+    "analyse de l'image d'une application"
+  ],
+  "objects": [
+    "ensemble des sous-espaces vectoriels",
+    "application entre ensembles de sous-espaces",
+    "sous-espace engendré par un vecteur"
+  ],
+  "content_hash": "54df6a3da8b30d911c497a7214b096df3613696ca6436df3da294293c4527133",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:59:12.302Z"
+}

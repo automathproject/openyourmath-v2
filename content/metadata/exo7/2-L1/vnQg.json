@@ -1,24 +1,26 @@
 {
   "uuid": "vnQg",
   "source_path": "exo7/2-L1/vnQg.tex",
-  "summary": "On considère une fonction convexe f et une fonction affine g définies sur ℝ⁺* telles que f(x) ≤ g(x) pour tout x > 0 et f(1) = g(1). On demande de montrer que f et g sont égales.",
+  "summary": "Démontrer qu'une fonction convexe définie sur l'ensemble des réels strictement positifs, qui est majorée par une fonction affine et qui l'atteint en un point intérieur, est identique à cette fonction affine. L'exercice porte sur la rigidité des fonctions convexes lorsqu'elles sont bornées par une droite.",
   "concepts": [
-    "fonction convexe",
+    "convexité",
     "fonction affine",
-    "inégalité de convexité",
+    "majoration",
     "égalité de fonctions"
   ],
   "methods": [
-    "utilisation de la définition de convexité",
-    "comparaison en un point"
+    "construction d'une fonction auxiliaire",
+    "utilisation de la définition de la convexité",
+    "argument par encadrement"
   ],
   "objects": [
     "fonction convexe",
-    "fonction affine"
+    "fonction affine",
+    "différence de fonctions"
   ],
-  "content_hash": "3990924bc82c59284f2559129732630aee2a4971997901d074fd5bcb98e4be0f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:23:29.651Z",
+  "content_hash": "b8b85cc4e6e08b077b59af1fa8c70d720970f2198bfc733d73e0beabb58fd302",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:45:02.396Z",
   "previous_content_hash": "fd3ba5c6ea75b3b356cb75577c6c8d85e8cd4e6f3016fdd67d99def8654187d7",
   "revalidated_at": "2026-09-01T13:56:32.781Z"
 }

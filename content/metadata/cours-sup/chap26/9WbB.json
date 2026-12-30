@@ -1,0 +1,25 @@
+{
+  "uuid": "9WbB",
+  "source_path": "cours-sup/chap26/9WbB.tex",
+  "summary": "Calcul du déterminant d'une matrice carrée dont les coefficients sont définis par le minimum des indices de ligne et de colonne. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et du calcul de déterminants.",
+  "concepts": [
+    "déterminant",
+    "matrice triangulaire",
+    "produit matriciel",
+    "matrice transposée",
+    "propriétés multiplicatives du déterminant"
+  ],
+  "methods": [
+    "factorisation matricielle",
+    "décomposition en produit de matrices triangulaires",
+    "calcul du déterminant d'une matrice triangulaire"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice triangulaire inférieure",
+    "matrice transposée"
+  ],
+  "content_hash": "a86a25460156c656fd4a62b822e7cc34a85602a1ba407e8df142b9079218cf4c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:49:16.615Z"
+}

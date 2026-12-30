@@ -1,0 +1,26 @@
+{
+  "uuid": "jCRO",
+  "source_path": "cours-sup/chap12/jCRO.tex",
+  "summary": "Démontrer des inégalités encadrant les fonctions sinus et cosinus sur l'intervalle [0, pi/2]. L'exercice consiste à établir que sin x est compris entre 0 et x, puis à en déduire que cos x - 1 est compris entre -x^2 et 0.",
+  "concepts": [
+    "inégalité des accroissements finis",
+    "dérivabilité",
+    "monotonie",
+    "fonctions trigonométriques",
+    "bornes supérieures et inférieures"
+  ],
+  "methods": [
+    "application de l'inégalité des accroissements finis",
+    "estimation de la dérivée sur un intervalle",
+    "démonstration par encadrement"
+  ],
+  "objects": [
+    "fonction sinus",
+    "fonction cosinus",
+    "intervalle fermé",
+    "dérivée première"
+  ],
+  "content_hash": "ce9625a27ebb1a97c6dc5795f5a5833225a9e3dfd419d9fe126db69d609cb77c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:36:21.788Z"
+}

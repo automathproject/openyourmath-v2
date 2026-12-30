@@ -1,24 +1,30 @@
 {
   "uuid": "ojTe",
   "source_path": "exo7/2-L1/ojTe.tex",
-  "summary": "L'exercice demande de rédiger les définitions formelles de trois types de limites de fonctions réelles : limite finie en moins l'infini, limite infinie en moins l'infini, et limite infinie en un point réel.",
+  "summary": "L'exercice demande d'écrire les définitions formelles, à l'aide des quantificateurs, de trois types de limites de fonctions réelles : la limite finie en moins l'infini, la limite infinie en moins l'infini et la limite infinie en un point fini. Il s'agit de préciser les conditions de définition de la fonction sur les intervalles appropriés pour chaque cas.",
   "concepts": [
     "limite de fonction",
+    "définition epsilon-delta",
+    "limite en l'infini",
     "limite infinie",
-    "limite finie",
-    "fonction réelle",
-    "intervalle de définition"
+    "domaine de définition"
   ],
   "methods": [
-    "définition formelle de limite"
+    "formalisation logique des limites",
+    "utilisation de quantificateurs universels et existentiels",
+    "définition sur intervalle semi-infini",
+    "définition sur voisinage ponctuel"
   ],
   "objects": [
     "fonction réelle",
-    "limite"
+    "intervalle semi-infini",
+    "voisinage d'un point",
+    "quantité epsilon",
+    "quantité delta"
   ],
-  "content_hash": "ed8a5f9be3bc5c2aed7f60cc829e14f0b93f147f5fe30f0a9076c203a524a893",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:24:53.313Z",
+  "content_hash": "3ac5db7d2873f0bd3ab476e9ccc80949486998f23ff3dc508b4fec77e8e5fed2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:48:35.787Z",
   "previous_content_hash": "9e4de6acd81a448cec57d26f8eb5f406ea261eaa80677a97b2865800f8b6cf0c",
   "revalidated_at": "2026-09-01T13:56:32.248Z"
 }

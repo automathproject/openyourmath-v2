@@ -1,28 +1,30 @@
 {
   "uuid": "HCYf",
   "source_path": "exo7/2-L1/HCYf.tex",
-  "summary": "L'exercice demande de démontrer l'équivalence entre la convexité de la fonction ln(f) et la convexité de f^α pour tout α > 0, où f est une fonction positive.",
+  "summary": "Démontrer l'équivalence entre la convexité de la composition logarithmique d'une fonction positive et la convexité de ses puissances pour tout exposant strictement positif. L'exercice s'inscrit dans l'étude des propriétés de convexité des fonctions réelles de une variable.",
   "concepts": [
-    "fonction convexe",
-    "fonction positive",
-    "fonction composée",
-    "propriété de convexité",
+    "convexité",
+    "composition de fonctions",
+    "monotonie",
+    "limite",
     "fonction exponentielle",
-    "fonction logarithmique"
+    "fonction logarithme"
   ],
   "methods": [
-    "manipulation algébrique",
-    "utilisation de la définition de convexité",
-    "comparaison de fonctions"
+    "inégalité de Jensen",
+    "passage à la limite",
+    "développement limité",
+    "composition de fonctions convexes"
   ],
   "objects": [
-    "fonction f",
-    "fonction ln(f)",
-    "fonction f^α"
+    "fonction réelle de une variable",
+    "fonction logarithme",
+    "fonction exponentielle",
+    "puissance d'une fonction"
   ],
-  "content_hash": "32039681b6ae99b870b9ccfb001dabadd185d21349410863776d577dfdd1e74f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:02:13.937Z",
+  "content_hash": "c4b5178ac26fda6ab350a5258456d93ecd60f5e5393c8b83b026fdeff0994d2a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:20:15.240Z",
   "previous_content_hash": "724296316c1b51fe0d1f59e14decfa9da0b7929e5b812a4d5573a28d3127968b",
   "revalidated_at": "2026-09-01T13:56:28.899Z"
 }

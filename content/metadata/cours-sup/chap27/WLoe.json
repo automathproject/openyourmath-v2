@@ -1,0 +1,26 @@
+{
+  "uuid": "WLoe",
+  "source_path": "cours-sup/chap27/WLoe.tex",
+  "summary": "Calculer les distances d'un vecteur à une droite vectorielle et à son hyperplan orthogonal dans un espace euclidien. L'exercice demande d'exprimer ces distances en fonction des normes des vecteurs impliqués et de leur produit scalaire.",
+  "concepts": [
+    "espace euclidien",
+    "projection orthogonale",
+    "distance à un sous-espace vectoriel",
+    "orthogonalité",
+    "inégalité de Cauchy-Schwarz"
+  ],
+  "methods": [
+    "décomposition orthogonale",
+    "calcul de produit scalaire",
+    "résolution d'équation linéaire"
+  ],
+  "objects": [
+    "vecteur",
+    "droite vectorielle",
+    "hyperplan orthogonal",
+    "produit scalaire"
+  ],
+  "content_hash": "bfc06c6d2d3c778aab4f6e68630ec4281a1e3f9222007ee5e2b1ce1dfb587064",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:41:43.564Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "PEfW",
+  "source_path": "cours-sup/chap17/PEfW.tex",
+  "summary": "Déterminer l'ensemble des fonctions de classe C1 solutions d'une équation aux dérivées partielles du premier ordre à coefficients variables. L'exercice s'appuie sur le passage en coordonnées polaires pour simplifier l'opérateur différentiel et identifier la structure générale de la solution.",
+  "concepts": [
+    "équation aux dérivées partielles du premier ordre",
+    "coordonnées polaires",
+    "règle de la chaîne",
+    "dérivées partielles",
+    "homogénéité",
+    "noyau d'un opérateur différentiel"
+  ],
+  "methods": [
+    "changement de variables",
+    "expression de l'opérateur différentiel en coordonnées polaires",
+    "intégration partielle",
+    "vérification de la solution"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "opérateur différentiel linéaire",
+    "fonction arbitraire de classe C1"
+  ],
+  "content_hash": "2c5d51cfd7419aaa1caa838e555df5552a110c852e172d722e482daedea338c6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:29:50.917Z"
+}

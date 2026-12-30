@@ -1,31 +1,26 @@
 {
   "uuid": "IikC",
   "source_path": "exo7/2-L1/IikC.tex",
-  "summary": "L'exercice demande de comparer une intégrale $I_n$ à une intégrale standard de $\\sin^n t$ sur $[0, \\pi/2]$, puis d'étudier la limite de $I_n$ quand $n$ tend vers l'infini en découpant l'intervalle d'intégration. Il s'agit ensuite d'établir une relation de récurrence entre $I_n$ et $I_{n+2}$, d'exprimer $I_{2k}$ et $I_{2k+1}$ en fonction de $k$, et de démontrer une relation entre $I_n$ et $I_{n-1}$ pour en déduire un équivalent asymptotique.",
+  "summary": "L'exercice porte sur l'étude d'une suite d'intégrales de puissances du cosinus sur l'intervalle [0, pi/2]. Il demande d'établir des relations de récurrence, d'étudier la convergence de la suite et d'en déduire un équivalent asymptotique pour le coefficient binomial central.",
   "concepts": [
-    "intégrale de Wallis",
+    "intégrale définie",
+    "convergence de suite",
     "relation de récurrence",
-    "limite de suite",
     "équivalent asymptotique",
-    "intégrale de fonction trigonométrique",
-    "décomposition d'intervalle",
-    "convergence de suite"
+    "coefficient binomial"
   ],
   "methods": [
-    "décomposition d'intégrale",
-    "récurrence",
-    "comparaison d'intégrales",
-    "approximation asymptotique",
-    "calcul d'intégrale par parties"
+    "changement de variable",
+    "intégration par parties",
+    "encadrement",
+    "comparaison de suites"
   ],
   "objects": [
-    "intégrale $I_n$",
-    "fonction $\\sin^n t$",
-    "suite $(I_n)$",
-    "relation de récurrence",
-    "équivalent asymptotique"
+    "intégrale de fonction trigonométrique",
+    "suite numérique",
+    "coefficient binomial central"
   ],
-  "content_hash": "eba7ab954ca6cd84c5d3b9c2867f327542debbeea5a6c149f0efe181ff2316b5",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:31:59.301Z"
+  "content_hash": "7bd18d91ca41ced5c2ef689b65da2945493bf07d0988ad09a69b4e082c276479",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:36:29.480Z"
 }

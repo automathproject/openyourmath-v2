@@ -1,0 +1,23 @@
+{
+  "uuid": "KlLV",
+  "source_path": "cours-sup/chap24/KlLV.tex",
+  "summary": "Démontrer que la famille formée des fonctions sinus et cosinus est libre dans l'espace vectoriel des applications de R dans R. L'exercice consiste à vérifier l'indépendance linéaire de ces deux fonctions trigonométriques.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "espace vectoriel des fonctions",
+    "combinaison linéaire",
+    "sous-espace vectoriel"
+  ],
+  "methods": [
+    "évaluation en des points particuliers",
+    "résolution d'un système d'équations linéaires"
+  ],
+  "objects": [
+    "fonction sinus",
+    "fonction cosinus",
+    "famille de fonctions"
+  ],
+  "content_hash": "8b7e16a4f19439ea0db070227ae4e1ecd2737fbc4f0cc14d3c2eb02d96ec2e29",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:53:03.133Z"
+}

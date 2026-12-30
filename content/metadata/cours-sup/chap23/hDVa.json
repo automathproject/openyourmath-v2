@@ -1,0 +1,26 @@
+{
+  "uuid": "hDVa",
+  "source_path": "cours-sup/chap23/hDVa.tex",
+  "summary": "L'exercice demande de démontrer que l'espace vectoriel des suites réelles vérifiant une relation de récurrence linéaire d'ordre 3 est la somme directe de deux sous-espaces vectoriels définis par des relations de récurrence d'ordres 1 et 2. Il s'agit de vérifier l'inclusion des sous-espaces, l'intersection triviale et la décomposition de tout élément de l'espace total.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "relation de récurrence linéaire",
+    "intersection de sous-espaces",
+    "décomposition vectorielle"
+  ],
+  "methods": [
+    "analyse-synthèse",
+    "récurrence",
+    "identification de coefficients",
+    "vérification d'inclusion"
+  ],
+  "objects": [
+    "espace de suites réelles",
+    "suite récurrente",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "a82a11b89f237eced81690169f2ff908ac24cd4321560e66134151bb95d26858",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:00:39.995Z"
+}

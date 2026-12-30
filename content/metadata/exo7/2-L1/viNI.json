@@ -1,27 +1,29 @@
 {
   "uuid": "viNI",
   "source_path": "exo7/2-L1/viNI.tex",
-  "summary": "L'exercice demande d'établir une formule de récurrence pour la dérivée n-ième d'une fonction g(x) = f(1/x), où f est n fois dérivable sur un intervalle I ne contenant pas 0.",
+  "summary": "Démontrer une formule générale pour la dérivée n-ième d'une fonction composée de la forme f(1/x). L'exercice consiste à établir, par induction, une expression explicite de cette dérivée en fonction des dérivées successives de f et de puissances de x.",
   "concepts": [
     "dérivabilité",
-    "fonction composée",
-    "dérivation successive",
     "récurrence",
-    "formule de Leibniz"
+    "règle de dérivation de la fonction composée",
+    "dérivation d'une somme",
+    "coefficient binomial"
   ],
   "methods": [
-    "dérivation en chaîne",
-    "calcul de dérivées successives",
-    "récurrence sur l'ordre de dérivation"
+    "démonstration par récurrence",
+    "dérivation terme à terme",
+    "manipulation algébrique des coefficients",
+    "identification des indices dans une somme"
   ],
   "objects": [
-    "fonction dérivable",
-    "dérivée n-ième",
-    "fonction composée"
+    "fonction composée",
+    "dérivée d'ordre supérieur",
+    "somme finie",
+    "coefficient binomial"
   ],
-  "content_hash": "42a28a21fa4893e997963d4479143bd1e7571a84aadb1910c82e99e0b86a4ca1",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:23:19.573Z",
+  "content_hash": "d7e92b1dca1548665a7cb9325a1283766f4c25a97fde90b26540cc34e6241bba",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:44:51.528Z",
   "previous_content_hash": "e6a3d6987800e32352cc6c51a70583487228a593f972a888e136dcabe505f7b7",
   "revalidated_at": "2026-09-01T13:56:32.774Z"
 }

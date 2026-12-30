@@ -1,0 +1,26 @@
+{
+  "uuid": "oWTz",
+  "source_path": "cours-sup/chap12/oWTz.tex",
+  "summary": "Calcul de la limite d'une suite définie par une somme binomiale pondérée des valeurs d'une fonction dérivable en zéro. L'exercice s'inscrit dans le cadre de l'analyse réelle et de la dérivabilité, en exploitant le comportement local de la fonction près de l'origine.",
+  "concepts": [
+    "dérivabilité",
+    "développement limité",
+    "formule du binôme",
+    "convergence de suite",
+    "majoration de reste"
+  ],
+  "methods": [
+    "développement limité à l'ordre un",
+    "somme binomiale",
+    "majoration par le sup",
+    "estimation du reste"
+  ],
+  "objects": [
+    "suite numérique",
+    "somme binomiale",
+    "fonction réelle dérivable"
+  ],
+  "content_hash": "3a471852d49684585cc465a6d5ace517629e355584cda61a06426779b2d1c205",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:39:19.085Z"
+}

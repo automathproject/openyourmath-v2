@@ -1,0 +1,27 @@
+{
+  "uuid": "IBTI",
+  "source_path": "cours-sup/chap14/IBTI.tex",
+  "summary": "Étude complète et construction de la courbe représentative d'une fonction définie par une expression de type indéterminé à l'origine. L'exercice demande de déterminer le domaine de définition, les variations, les limites aux bornes et le comportement local en zéro pour tracer la courbe.",
+  "concepts": [
+    "développement limité",
+    "étude de fonction",
+    "asymptote horizontale",
+    "continuité",
+    "dérivabilité",
+    "limite en l'infini"
+  ],
+  "methods": [
+    "linéarisation par logarithme",
+    "calcul de dérivée",
+    "analyse de signe par étude de fonction auxiliaire",
+    "développement limité au premier ordre"
+  ],
+  "objects": [
+    "fonction exponentielle composée",
+    "fonction logarithme",
+    "courbe représentative"
+  ],
+  "content_hash": "d1118ac75569ecf2cb32be8fd3ec5b41eb890146df943df4d6beba409d8c7265",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:06:59.834Z"
+}

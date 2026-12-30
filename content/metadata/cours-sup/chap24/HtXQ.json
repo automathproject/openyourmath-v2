@@ -1,0 +1,26 @@
+{
+  "uuid": "HtXQ",
+  "source_path": "cours-sup/chap24/HtXQ.tex",
+  "summary": "Démontrer l'égalité entre deux expressions faisant intervenir les dérivées successives d'un polynôme et ses coefficients binomiaux. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de l'analyse, reliant la structure vectorielle de l'espace des polynômes à la notion de primitive.",
+  "concepts": [
+    "linéarité",
+    "base d'un espace vectoriel",
+    "dérivées successives",
+    "coefficients binomiaux",
+    "formule du binôme de Newton",
+    "primitive d'une fonction"
+  ],
+  "methods": [
+    "vérification sur une base",
+    "calcul de sommes alternées",
+    "identification de coefficients"
+  ],
+  "objects": [
+    "polynôme",
+    "somme finie",
+    "dérivée"
+  ],
+  "content_hash": "89f1bb55dbd02fca74ef550c73b078b5a2b93000975e0b139472e0d38445be44",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:51:59.579Z"
+}

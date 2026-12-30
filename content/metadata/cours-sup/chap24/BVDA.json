@@ -1,0 +1,25 @@
+{
+  "uuid": "BVDA",
+  "source_path": "cours-sup/chap24/BVDA.tex",
+  "summary": "Démontrer que deux sous-espaces vectoriels de R^3, définis par une équation linéaire et par un vecteur, sont supplémentaires. L'exercice consiste à établir que leur somme est directe et égale à l'espace total.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "base d'un espace vectoriel",
+    "générateurs d'un sous-espace",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "construction d'une base",
+    "vérification de l'indépendance linéaire",
+    "paramétrage d'un sous-espace"
+  ],
+  "objects": [
+    "plan vectoriel",
+    "droite vectorielle",
+    "famille de vecteurs"
+  ],
+  "content_hash": "78570c3db19d32368cd8ec5b7c25d9db83a3d63df9d617906462a15df850b042",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:49:28.887Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "layY",
+  "source_path": "cours-sup/chap14/layY.tex",
+  "summary": "Déterminer la limite d'une fonction rationnelle impliquant une puissance variable et un logarithme lorsque la variable tend vers 1 par valeurs supérieures. L'exercice s'inscrit dans le cadre des applications des développements limités et des équivalents en analyse de premier cycle.",
+  "concepts": [
+    "équivalent infinitésimal",
+    "limite d'une fonction",
+    "développement limité",
+    "continuité de la fonction exponentielle",
+    "comportement asymptotique"
+  ],
+  "methods": [
+    "changement de variable",
+    "utilisation d'équivalents usuels",
+    "linéarisation de la partie exponentielle",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "fonction exponentielle à base variable",
+    "logarithme népérien",
+    "racine carrée"
+  ],
+  "content_hash": "e0cc3b7b9c6a3d48dd059be011073a14c94bfc06a1a55dbb4c42b92c43bcf958",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:18:28.703Z"
+}

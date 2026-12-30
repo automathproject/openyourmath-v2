@@ -1,0 +1,27 @@
+{
+  "uuid": "mfc4",
+  "source_path": "cours-sup/chap26/mfc4.tex",
+  "summary": "Calculer le déterminant d'une matrice tridiagonale d'ordre n dont les coefficients non nuls sont tous égaux à 1. L'exercice consiste à déterminer la valeur de ce déterminant en fonction de n, en exploitant la structure de la matrice pour établir une relation de récurrence.",
+  "concepts": [
+    "déterminant",
+    "matrice tridiagonale",
+    "suite récurrente linéaire",
+    "équation caractéristique",
+    "suite périodique",
+    "racines complexes"
+  ],
+  "methods": [
+    "développement par la première ligne",
+    "résolution de récurrence linéaire",
+    "expression trigonométrique de la suite",
+    "analyse de la périodicité"
+  ],
+  "objects": [
+    "matrice tridiagonale",
+    "déterminant",
+    "suite numérique"
+  ],
+  "content_hash": "f9a7de4b3fa2ee53178dc55f01bb907360e693df46fb9204b87bd904d55d1ce0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:58:26.440Z"
+}

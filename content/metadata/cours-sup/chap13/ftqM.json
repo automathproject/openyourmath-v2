@@ -1,0 +1,25 @@
+{
+  "uuid": "ftqM",
+  "source_path": "cours-sup/chap13/ftqM.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'un point critique pour une fonction $f$ définie sur $[0,1]$, sachant que sa valeur en 1 est égale à sa valeur moyenne sur cet intervalle.",
+  "concepts": [
+    "théorème de Rolle",
+    "théorème fondamental de l'analyse",
+    "continuité",
+    "dérivabilité",
+    "valeur moyenne d'une fonction"
+  ],
+  "methods": [
+    "introduction d'une fonction auxiliaire",
+    "intégration d'une fonction",
+    "application successive du théorème de Rolle"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "intégrale définie",
+    "intervalle fermé borné"
+  ],
+  "content_hash": "5e0dc0c8f327bc0550d74712fd097224fc531ea9bf7e42d62fdaf0fe001ed881",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:13.471Z"
+}

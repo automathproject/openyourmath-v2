@@ -1,0 +1,25 @@
+{
+  "uuid": "oGHr",
+  "source_path": "cours-sup/chap13/oGHr.tex",
+  "summary": "Démontrer une majoration de l'erreur d'approximation de l'exponentielle par sa somme partielle de Taylor, puis en déduire la convergence de cette somme vers la fonction exponentielle. L'exercice s'inscrit dans le cadre de l'analyse réelle et des développements limités.",
+  "concepts": [
+    "formule de Taylor avec reste intégral",
+    "développement limité",
+    "convergence de suite",
+    "théorème des gendarmes",
+    "majoration d'intégrale"
+  ],
+  "methods": [
+    "application de la formule de Taylor",
+    "estimation du reste intégral",
+    "utilisation du théorème des gendarmes"
+  ],
+  "objects": [
+    "somme partielle de la série exponentielle",
+    "fonction exponentielle",
+    "reste intégral"
+  ],
+  "content_hash": "5997cfa3074c387ae88e5a4c74e510bb66b0c402556d5df9d664c11e593291fd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:19:44.558Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "74Eu",
+  "source_path": "cours-sup/chap08/74Eu.tex",
+  "summary": "Calcul de quatre sommes finies impliquant des coefficients binomiaux et des puissances de constantes. L'exercice consiste à déterminer la valeur exacte de ces sommes en les reliant à la formule du binôme de Newton.",
+  "concepts": [
+    "formule du binôme de Newton",
+    "coefficient binomial",
+    "somme finie",
+    "dénombrement"
+  ],
+  "methods": [
+    "factorisation de constantes hors de la somme",
+    "identification avec le développement du binôme",
+    "manipulation algébrique des exposants"
+  ],
+  "objects": [
+    "somme de coefficients binomiaux pondérés",
+    "puissance entière",
+    "nombre naturel"
+  ],
+  "content_hash": "2a625a4f817c96083f1ec3aea1cbb304360ba638ced30c6f9026ff5c80ef8a6d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:04:56.593Z"
+}

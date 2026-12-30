@@ -1,0 +1,29 @@
+{
+  "uuid": "Q6uA",
+  "source_path": "cours-sup/chap05/Q6uA.tex",
+  "summary": "Résolution de six équations différentielles linéaires du second ordre à coefficients constants avec des seconds membres variés (exponentielles, polynômes, fonctions trigonométriques). L'exercice demande de déterminer la solution générale en combinant la solution de l'équation homogène et une solution particulière adaptée à la nature du second membre.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "équation caractéristique",
+    "principe de superposition",
+    "solution particulière",
+    "racines complexes conjuguées",
+    "linéarisation du second membre"
+  ],
+  "methods": [
+    "résolution de l'équation caractéristique",
+    "méthode des coefficients indéterminés",
+    "recherche de solution particulière par forme adaptée",
+    "utilisation de l'équation complexe"
+  ],
+  "objects": [
+    "équation différentielle",
+    "polynôme caractéristique",
+    "fonction exponentielle",
+    "fonction trigonométrique",
+    "polynôme"
+  ],
+  "content_hash": "d4da43033ee4f0f1065d3658f649d910946055ff47aa80cefee6e5c2a6da6a77",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:30:05.613Z"
+}

@@ -1,25 +1,27 @@
 {
   "uuid": "kGG2",
   "source_path": "exo7/2-L1/kGG2.tex",
-  "summary": "L'exercice demande d'établir des relations de récurrence entre des intégrales de la forme J_{n,p} = ∫₀^{π/2} sinⁿ t cosᵖ t dt, puis d'en déduire la valeur de ces intégrales.",
+  "summary": "L'exercice demande d'établir des relations de récurrence pour l'intégrale $J_{n,p}$ définie par le produit de puissances de sinus et cosinus sur l'intervalle $[0, \frac{\\pi}{2}]$. Il s'agit ensuite d'en déduire une formule générale pour la valeur de cette intégrale en fonction de $n$ et $p$.",
   "concepts": [
-    "intégrale de Riemann",
+    "intégrale définie",
     "relation de récurrence",
-    "intégration par parties",
-    "fonctions trigonométriques"
+    "symétrie d'une fonction",
+    "factorielle double"
   ],
   "methods": [
     "intégration par parties",
-    "réduction d'indice",
-    "récurrence"
+    "changement de variable",
+    "linéarisation",
+    "résolution de suite"
   ],
   "objects": [
-    "intégrale dépendant de deux paramètres",
-    "fonction produit de sin et cos"
+    "intégrale de fonctions trigonométriques",
+    "famille d'intégrales",
+    "entiers naturels"
   ],
-  "content_hash": "8c8913a585ebd8567b8ab0591be4ac2545a59926ca5ee8699c09a851f066f25c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:45:12.874Z",
+  "content_hash": "83d7950345ab2082ea23dd58c028a5e96ee5311a147417c4171f8f53f4f32306",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:45:23.391Z",
   "previous_content_hash": "46111e3f66cb0e53e39324f06bb19fadafea149df273fbef33e212556cd5d6f1",
   "revalidated_at": "2026-09-01T13:56:31.755Z"
 }

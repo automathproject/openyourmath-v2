@@ -1,29 +1,29 @@
 {
   "uuid": "0TFn",
   "source_path": "exo7/2-L1/0TFn.tex",
-  "summary": "L'exercice demande de démontrer que toute fonction monotone est à variation bornée, puis d'étudier les propriétés de croissance de certaines fonctions dérivées. Il aborde aussi la décomposition des fonctions à variation bornée et pose des questions sur les fonctions continues et lipschitziennes.",
+  "summary": "L'exercice porte sur l'étude des fonctions à variation bornée sur un intervalle fermé borné. Il demande de démontrer des propriétés de monotonie, d'établir une décomposition en différence de fonctions croissantes et d'analyser le lien avec les fonctions continues et lipschitziennes.",
   "concepts": [
-    "fonction à variation bornée",
+    "variation bornée",
     "fonction monotone",
-    "fonction croissante",
-    "supremum",
-    "subdivision d'un intervalle",
-    "continuité",
-    "lipschitzienne"
+    "fonction lipschitzienne",
+    "discontinuité de première espèce",
+    "borne supérieure",
+    "subdivision d'un intervalle"
   ],
   "methods": [
-    "étude de la variation totale",
-    "analyse des propriétés de croissance",
-    "décomposition en différences de fonctions"
+    "preuve par l'absurde",
+    "construction de contre-exemple",
+    "sommation télescopique",
+    "majoration"
   ],
   "objects": [
-    "fonction définie sur un intervalle",
-    "subdivision d'intervalle",
-    "fonction de variation totale"
+    "fonction réelle d'une variable réelle",
+    "intervalle fermé borné",
+    "suite numérique"
   ],
-  "content_hash": "fea1481ec2d7a0aa6c42f9218f35fbb011e94cc17fe56fe7ada9a43ded4f8719",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:12:58.602Z",
+  "content_hash": "bf23298a7ac43a9ccc7c689168a287698a209dd84bd5be82f8e78092d205acdf",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:52:48.214Z",
   "previous_content_hash": "0615e9071f4fab3ee8fd7200604e66809472261b9f7f9bba379f8a82731fae2b",
   "revalidated_at": "2026-09-01T13:56:27.733Z"
 }

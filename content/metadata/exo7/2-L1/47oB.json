@@ -1,30 +1,27 @@
 {
   "uuid": "47oB",
   "source_path": "exo7/2-L1/47oB.tex",
-  "summary": "L'exercice demande de déterminer la convergence ou la divergence de trois intégrales impropres sans les calculer explicitement. Les intégrales portent sur des intervalles bornés ou semi-infinis avec des singularités.",
+  "summary": "L'exercice demande de déterminer la nature (convergence ou divergence) de trois intégrales impropres sans effectuer leur calcul effectif.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
-    "singularité",
-    "comparaison d'intégrales",
-    "critère de comparaison",
-    "comportement asymptotique"
+    "équivalent de fonction",
+    "intégrale de Riemann"
   ],
   "methods": [
-    "analyse des singularités",
-    "comparaison avec intégrales de référence",
-    "critère de Riemann",
-    "critère de comparaison asymptotique"
+    "critère de comparaison",
+    "étude du comportement asymptotique",
+    "développement limité"
   ],
   "objects": [
-    "intégrale impropre",
-    "fonction à singularité",
-    "intervalle borné",
-    "intervalle semi-infini"
+    "intégrale généralisée",
+    "fonction rationnelle",
+    "fonction trigonométrique",
+    "fonction logarithme"
   ],
-  "content_hash": "c06421435b803b37e68bb1f7903c1869a61d1f600eb0a5a845019b0d6a904ac2",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:35:32.387Z",
+  "content_hash": "4c93b3dd879fd95dfaf4a917b5cebef010c02fe3a7eb77e9c0482118b6c54137",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:30:26.329Z",
   "previous_content_hash": "e44d717db570713ff8d088eb61fe81cc8301a79d2c1c745a4243ef690116faa5",
   "revalidated_at": "2026-09-01T13:56:27.988Z"
 }

@@ -1,0 +1,24 @@
+{
+  "uuid": "aFid",
+  "source_path": "cours-sup/chap17/aFid.tex",
+  "summary": "Calcul de la limite d'une fonction de deux variables en l'origine, où le numérateur et le dénominateur s'annulent. L'exercice demande d'établir la valeur de la limite en utilisant des développements limités pour identifier le terme dominant.",
+  "concepts": [
+    "développement limité",
+    "limite d'une fonction de plusieurs variables",
+    "équivalent infinitésimal",
+    "continuité"
+  ],
+  "methods": [
+    "développement limité au voisinage de zéro",
+    "majoration de l'erreur",
+    "analyse de la partie principale"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "fraction rationnelle",
+    "fonctions trigonométriques"
+  ],
+  "content_hash": "e6d5a3314b524815796f554fb2fdbdaae2ddde25f95b55ab8251898bfb9d9626",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:14:15.431Z"
+}

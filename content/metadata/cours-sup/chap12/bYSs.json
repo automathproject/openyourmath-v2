@@ -1,0 +1,25 @@
+{
+  "uuid": "bYSs",
+  "source_path": "cours-sup/chap12/bYSs.tex",
+  "summary": "Démontrer l'existence d'un point critique pour une fonction dérivable sur l'ensemble des réels qui tend vers l'infini aux bornes. L'exercice s'appuie sur la recherche d'un minimum global en exploitant le comportement asymptotique de la fonction.",
+  "concepts": [
+    "théorème des bornes atteintes",
+    "dérivabilité",
+    "condition nécessaire d'optimalité",
+    "limite de fonction",
+    "minimum global"
+  ],
+  "methods": [
+    "restriction du domaine à un compact",
+    "argument par contradiction",
+    "application du théorème des valeurs extrêmes"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "intervalle borné",
+    "point critique"
+  ],
+  "content_hash": "635813f56c4213b9615752d8dd34166e9cc04c94f00095f621928ccc853abe2c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:31:56.493Z"
+}

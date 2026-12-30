@@ -1,0 +1,28 @@
+{
+  "uuid": "3pFz",
+  "source_path": "cours-sup/chap12/3pFz.tex",
+  "summary": "L'exercice demande de démontrer l'existence de racines de la dérivée d'un polynôme de degré 5 entre ses racines consécutives, sans calcul explicite de la dérivée. Il s'agit ensuite de prouver l'exhaustivité de ces racines et de tracer le graphe de la fonction à partir du tableau de variations.",
+  "concepts": [
+    "théorème de Rolle",
+    "dérivabilité",
+    "continuité",
+    "degré d'un polynôme",
+    "nombre de racines d'un polynôme",
+    "tableau de variations"
+  ],
+  "methods": [
+    "application du théorème de Rolle sur des intervalles",
+    "argument de degré pour borner le nombre de racines",
+    "construction d'un tableau de variations",
+    "tracé de courbe"
+  ],
+  "objects": [
+    "polynôme de degré 5",
+    "produit de facteurs affines",
+    "dérivée d'une fonction",
+    "racines réelles"
+  ],
+  "content_hash": "d8bb6948f14c68b347665b42368fdeb78635eaaa6a0ac8ca5f6b590e11cd0412",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:12:45.212Z"
+}

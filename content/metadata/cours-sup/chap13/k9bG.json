@@ -1,0 +1,26 @@
+{
+  "uuid": "k9bG",
+  "source_path": "cours-sup/chap13/k9bG.tex",
+  "summary": "L'exercice demande de démontrer la formule de la moyenne généralisée pour deux fonctions continues sur un segment, dont l'une est positive. Il s'agit de prouver l'existence d'un point où la fonction prend une valeur proportionnelle à l'intégrale du produit des deux fonctions.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "intégrale de Riemann",
+    "borne supérieure",
+    "borne inférieure",
+    "théorème de la moyenne"
+  ],
+  "methods": [
+    "encadrement d'intégrale",
+    "raisonnement par l'absurde",
+    "utilisation des propriétés de l'intégrale"
+  ],
+  "objects": [
+    "fonction continue",
+    "segment",
+    "intégrale d'un produit de fonctions"
+  ],
+  "content_hash": "e5cb0c7f458b9bd40172916db35e8fe35fee542a7437aba481031b36b5c52275",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:45:18.929Z"
+}

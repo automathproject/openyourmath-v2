@@ -1,0 +1,26 @@
+{
+  "uuid": "ld5s",
+  "source_path": "cours-sup/chap24/ld5s.tex",
+  "summary": "Démontrer que l'intersection d'un sous-espace vectoriel non inclus dans un hyperplan avec ce dernier est de dimension inférieure de un à celle du sous-espace. L'exercice se situe dans le cadre de l'algèbre linéaire sur un espace vectoriel de dimension finie.",
+  "concepts": [
+    "hyperplan",
+    "sous-espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "formule de Grassmann",
+    "somme de sous-espaces"
+  ],
+  "methods": [
+    "application de la formule de Grassmann",
+    "analyse de la dimension de la somme de sous-espaces",
+    "raisonnement par contraposée sur l'inclusion"
+  ],
+  "objects": [
+    "espace vectoriel de dimension finie",
+    "hyperplan",
+    "sous-espace vectoriel",
+    "intersection de sous-espaces"
+  ],
+  "content_hash": "d00e708b1a4d0aa651f813e62a352c32ffe491a270a0197f85b651b198f4465a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:02:45.697Z"
+}

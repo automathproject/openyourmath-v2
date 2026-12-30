@@ -1,0 +1,26 @@
+{
+  "uuid": "7S47",
+  "source_path": "cours-sup/chap26/7S47.tex",
+  "summary": "Démontrer l'inversibilité d'une matrice carrée d'entiers de grande dimension en exploitant la parité de ses coefficients. L'exercice consiste à établir que le déterminant est non nul via une analyse modulo 2, évitant ainsi le calcul direct.",
+  "concepts": [
+    "inversibilité d'une matrice",
+    "déterminant",
+    "arithmétique modulaire",
+    "congruence",
+    "développement du déterminant",
+    "matrice identité"
+  ],
+  "methods": [
+    "réduction modulo 2",
+    "analyse de la parité des coefficients",
+    "comparaison avec la matrice identité"
+  ],
+  "objects": [
+    "matrice carrée d'entiers",
+    "matrice identité",
+    "déterminant"
+  ],
+  "content_hash": "64d6ad9ca662cc9091b7e6b9ef9ebe2aad331e48aaadbb709fe144e5a49bc219",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:48:04.955Z"
+}

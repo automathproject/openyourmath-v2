@@ -1,0 +1,28 @@
+{
+  "uuid": "Pwag",
+  "source_path": "cours-sup/chap12/Pwag.tex",
+  "summary": "L'exercice demande d'établir des encadrements pour la différence des fonctions hyperboliques sinus et cosinus, puis d'appliquer ces résultats pour démontrer la croissance et la divergence d'une suite définie par une somme de termes hyperboliques. Le contexte est purement analytique, centré sur les propriétés des fonctions réelles et des suites numériques.",
+  "concepts": [
+    "inégalité des accroissements finis",
+    "fonctions hyperboliques",
+    "monotonie des suites",
+    "divergence d'une suite",
+    "dérivabilité des fonctions réelles",
+    "somme de termes"
+  ],
+  "methods": [
+    "encadrement par les bornes de la dérivée",
+    "calcul de la différence des termes consécutifs",
+    "somme d'inégalités",
+    "comparaison avec une suite arithmétique"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction de la variable réelle",
+    "somme finie",
+    "dérivée première"
+  ],
+  "content_hash": "6d366cb2d5386cfaad42e504d4bc0cd45da9e9a067887f74a34758c117b05d90",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:26:15.376Z"
+}

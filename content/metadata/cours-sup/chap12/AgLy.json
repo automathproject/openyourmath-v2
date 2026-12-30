@@ -1,0 +1,24 @@
+{
+  "uuid": "AgLy",
+  "source_path": "cours-sup/chap12/AgLy.tex",
+  "summary": "Démontrer une inégalité encadrant la différence des logarithmes de deux entiers consécutifs. L'exercice s'inscrit dans le cadre de l'analyse réelle et de l'étude des fonctions dérivables.",
+  "concepts": [
+    "inégalité des accroissements finis",
+    "dérivabilité",
+    "monotonie de la dérivée",
+    "logarithme népérien"
+  ],
+  "methods": [
+    "application du théorème des accroissements finis",
+    "calcul de la dérivée",
+    "détermination des extrema de la dérivée sur un intervalle"
+  ],
+  "objects": [
+    "fonction logarithme",
+    "intervalle compact",
+    "dérivée première"
+  ],
+  "content_hash": "0baf061434ab5aa0c8e978ec17c21e02fbf5beaf6180de6411ea8d3d2f4ad725",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:16:22.945Z"
+}

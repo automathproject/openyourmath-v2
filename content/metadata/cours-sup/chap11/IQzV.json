@@ -1,0 +1,27 @@
+{
+  "uuid": "IQzV",
+  "source_path": "cours-sup/chap11/IQzV.tex",
+  "summary": "Déterminer un équivalent simple d'une fonction définie comme la différence de deux exponentielles lorsque la variable tend vers 1. L'exercice s'inscrit dans le cadre de l'étude des limites et des fonctions équivalentes en analyse réelle.",
+  "concepts": [
+    "équivalent de fonction",
+    "limite finie",
+    "développement limité",
+    "continuité de l'exponentielle",
+    "changement de variable"
+  ],
+  "methods": [
+    "changement de variable",
+    "décomposition en somme de termes négligeables",
+    "utilisation d'équivalents standards",
+    "analyse du quotient"
+  ],
+  "objects": [
+    "différence d'exponentielles",
+    "fonction composée",
+    "logarithme népérien",
+    "fonction sinus"
+  ],
+  "content_hash": "6322f648c508ea308b1b6061c503a31f9f5ee9b376337bc7cb340bc92885d044",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:33:37.763Z"
+}

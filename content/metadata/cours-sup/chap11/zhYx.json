@@ -1,0 +1,29 @@
+{
+  "uuid": "zhYx",
+  "source_path": "cours-sup/chap11/zhYx.tex",
+  "summary": "Déterminer le domaine de définition et les points de continuité de quatre fonctions réelles, puis les prolonger par continuité aux points où elles ne sont pas définies lorsque c'est possible. L'exercice implique l'analyse des limites en des points singuliers, y compris les limites à gauche et à droite.",
+  "concepts": [
+    "domaine de définition",
+    "continuité d'une fonction",
+    "prolongement par continuité",
+    "limite à gauche",
+    "limite à droite",
+    "équivalent infinitésimal",
+    "théorème des gendarmes"
+  ],
+  "methods": [
+    "calcul de limites",
+    "utilisation d'équivalents",
+    "changement de variable",
+    "analyse des limites latérales"
+  ],
+  "objects": [
+    "fonction exponentielle composée",
+    "produit de fonctions",
+    "fonction logarithmique",
+    "fraction de fonctions hyperboliques"
+  ],
+  "content_hash": "4d75d22093e1a62c08d427969de431b5eea705aacf0877ea25df5908c259d129",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:55:56.065Z"
+}

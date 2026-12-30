@@ -1,26 +1,28 @@
 {
   "uuid": "vQ9N",
   "source_path": "exo7/2-L1/vQ9N.tex",
-  "summary": "L'exercice demande de prouver que toute fonction convexe et bornée définie sur ℝ⁺ est décroissante, et que toute fonction convexe et bornée définie sur ℝ est constante.",
+  "summary": "Démontrer qu'une fonction convexe et bornée sur l'ensemble des réels positifs est nécessairement décroissante. Montrer ensuite qu'une fonction convexe et bornée sur l'ensemble des réels est nécessairement constante.",
   "concepts": [
-    "fonction convexe",
+    "convexité",
     "bornitude",
     "monotonie",
-    "fonction constante",
-    "propriétés des fonctions convexes"
+    "croissance des pentes",
+    "propriété des fonctions convexes"
   ],
   "methods": [
-    "utilisation de la définition de convexité",
-    "analyse des limites",
-    "raisonnement par l'absurde"
+    "raisonnement par l'absurde",
+    "analyse asymptotique",
+    "symétrie de la fonction",
+    "restriction du domaine"
   ],
   "objects": [
-    "fonction définie sur ℝ⁺",
-    "fonction définie sur ℝ"
+    "fonction réelle d'une variable",
+    "fonction convexe",
+    "fonction bornée"
   ],
-  "content_hash": "d7aa53891560a2164b7dc01dd7c8e31a2bde2b9540787fe346933f5893a37c69",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:23:08.481Z",
+  "content_hash": "88b20f5040845f382dc57ed437f6037e754d8f571b0e489f0fa7556a527b762f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:44:22.207Z",
   "previous_content_hash": "6176e3cc81586cd86424a901ca95ff36bea675d705e6d32a87c562da31740f3d",
   "revalidated_at": "2026-09-01T13:56:32.748Z"
 }

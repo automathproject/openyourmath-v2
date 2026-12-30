@@ -1,0 +1,25 @@
+{
+  "uuid": "jXRn",
+  "source_path": "cours-sup/chap08/jXRn.tex",
+  "summary": "Déterminer le nombre d'années supérieures à 2000 qui peuvent être formées en utilisant chacun des chiffres de l'ensemble {0, 1, 2, 3, 4} au plus une fois. L'exercice implique de compter les configurations valides en respectant les contraintes de position des chiffres (pas de zéro en tête, borne inférieure de l'année).",
+  "concepts": [
+    "dénombrement",
+    "arrangements",
+    "cardinal d'un ensemble fini",
+    "principe d'addition",
+    "principe de multiplication"
+  ],
+  "methods": [
+    "décomposition en cas disjoints",
+    "calcul du nombre d'arrangements",
+    "comptage avec contraintes de position"
+  ],
+  "objects": [
+    "ensemble de chiffres",
+    "nombre entier",
+    "p-liste d'éléments distincts"
+  ],
+  "content_hash": "f49fdcd0ce4acc0aa1255ca79af2638764cf222cdb810d96faebba1235252afc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:09:16.803Z"
+}

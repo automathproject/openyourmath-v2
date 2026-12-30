@@ -1,26 +1,26 @@
 {
   "uuid": "VHMU",
   "source_path": "exo7/2-L1/VHMU.tex",
-  "summary": "Calculer la limite d'une suite impliquant des factoriels et une exponentielle, lorsque n tend vers l'infini.",
+  "summary": "L'exercice demande le calcul de la limite d'une suite numérique définie par un quotient impliquant des factorielles et une puissance n-ième.",
   "concepts": [
-    "factorielle",
     "limite de suite",
-    "comparaison asymptotique",
-    "croissance exponentielle"
+    "somme de Riemann",
+    "intégrale définie",
+    "continuité de la fonction exponentielle"
   ],
   "methods": [
-    "développement asymptotique",
-    "approximation de Stirling",
-    "comparaison de termes dominants"
+    "passage au logarithme",
+    "intégration par parties",
+    "transformation d'un produit en somme"
   ],
   "objects": [
     "suite numérique",
     "factorielle",
-    "exponentielle"
+    "fonction logarithme népérien"
   ],
-  "content_hash": "a0b80f41326d19606d0847902c6c595fec66b581f04f8ef280032f813c6da1a5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:41:25.792Z",
+  "content_hash": "b4631a9e02939f3f32b14837f66d1758f76f4aac1d1feb972204722d84ca7026",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:41:21.599Z",
   "previous_content_hash": "b035ddc3c7ffa3b4b1c751906789b69e0d888c53451110d54711e154eaca590b",
   "revalidated_at": "2026-09-01T13:56:29.990Z"
 }

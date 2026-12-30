@@ -1,27 +1,29 @@
 {
   "uuid": "0CLQ",
   "source_path": "exo7/2-L1/0CLQ.tex",
-  "summary": "L'exercice demande de démontrer une double inégalité pour la fonction logarithme naturel et d'en déduire la limite d'un produit de termes lorsque n tend vers l'infini.",
+  "summary": "L'exercice demande d'établir un encadrement de la fonction logarithme népérien pour x positif. Cet encadrement doit ensuite être utilisé pour déterminer la limite d'un produit fini de termes de la forme (1 + k/n²).",
   "concepts": [
-    "fonction logarithme",
-    "inégalité",
+    "encadrement",
     "limite de suite",
-    "produit infini",
-    "comparaison de fonctions"
+    "croissance d'une fonction",
+    "continuité",
+    "propriétés du logarithme népérien"
   ],
   "methods": [
-    "encadrement",
-    "limite de produit",
-    "approximation affine"
+    "étude de fonction",
+    "calcul de dérivée",
+    "théorème des gendarmes",
+    "sommation de suites"
   ],
   "objects": [
-    "fonction ln(1+x)",
+    "fonction logarithme",
+    "produit fini",
     "suite numérique",
-    "produit de termes"
+    "somme de carrés"
   ],
-  "content_hash": "0bb89442a1f624fa943d856d5e24cede35346a10bc172c3d67f574982648a196",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:12:24.841Z",
+  "content_hash": "c7c631edb302750f77d6318d601156f5669b183295bb26cc3a0e2554b6158f73",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:52:35.811Z",
   "previous_content_hash": "59a7763fca2660b6f1fed3eb0705c3717762d0116d3d6b440da462ddb65089ee",
   "revalidated_at": "2026-09-01T13:56:27.709Z"
 }

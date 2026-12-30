@@ -1,27 +1,26 @@
 {
   "uuid": "1jkx",
   "source_path": "exo7/2-L1/1jkx.tex",
-  "summary": "Calculer une limite impliquant la fonction arccosinus et une racine carrée en utilisant un changement de variable.",
+  "summary": "Calcul de la limite d'un quotient impliquant l'arc cosinus et une racine carrée lorsque la variable tend vers zéro par la droite. L'exercice s'inscrit dans l'étude des fonctions circulaires inverses et de leurs comportements asymptotiques.",
   "concepts": [
-    "fonction arccosinus",
-    "limite de fonction",
-    "changement de variable",
-    "développement limité",
-    "fonction circulaire inverse"
+    "fonctions circulaires inverses",
+    "limite d'une fonction",
+    "continuité",
+    "limite trigonométrique fondamentale"
   ],
   "methods": [
     "changement de variable",
-    "développement limité",
-    "standardisation"
+    "utilisation d'identités trigonométriques",
+    "normalisation par la limite trigonométrique"
   ],
   "objects": [
-    "limite de fonction",
-    "fonction arccosinus",
+    "quotient de fonctions",
+    "fonction arc cosinus",
     "racine carrée"
   ],
-  "content_hash": "b8516fda732071933060cffcbda4b7298828c3d0e5e91c739bc529632d1aa479",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:54:10.970Z",
+  "content_hash": "ca7f42789257729c527f209634f0e95e5d6909a9dcbc80b26e60ecdda3b91c04",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:18:38.407Z",
   "previous_content_hash": "006a405968cccb809ab6ad290e03aa7b393676500437c305e773c82c698f476e",
   "revalidated_at": "2026-09-01T13:56:27.825Z"
 }

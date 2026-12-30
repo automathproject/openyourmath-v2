@@ -1,24 +1,26 @@
 {
   "uuid": "FDqW",
   "source_path": "exo7/2-L1/FDqW.tex",
-  "summary": "On considère une fonction uniformément continue de ℝ dans ℝ qui tend vers l'infini en les entiers. On demande de montrer que cette fonction tend vers l'infini en l'infini.",
+  "summary": "Démontrer que la croissance d'une fonction uniformément continue sur les entiers naturels implique sa croissance sur l'ensemble des réels positifs. L'exercice porte sur la propagation de la propriété de divergence vers l'infini d'une suite à la fonction entière, dans le cadre de l'analyse réelle.",
   "concepts": [
     "continuité uniforme",
-    "limite de fonction",
-    "limite en l'infini",
-    "fonction réelle"
+    "limite infinie",
+    "croissance d'une fonction",
+    "partie entière"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité uniforme"
+    "découpage d'intervalle",
+    "inégalité triangulaire",
+    "estimation par comparaison"
   ],
   "objects": [
     "fonction réelle",
-    "suite d'entiers"
+    "suite numérique",
+    "intervalle"
   ],
-  "content_hash": "403fbedc833e097cc648f0ab1b77016656d559bc72c8748c106bf7f20ea5ed6b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:15:44.600Z",
+  "content_hash": "1e4e8105b1768cee13af8ab5315bdacf34b042cbcd168347f362db3dc73c69c6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:10:10.686Z",
   "previous_content_hash": "396abd70c508a8a1f24552718f32c0c9b22b723eb3e48cc5838cd160087aec4b",
   "revalidated_at": "2026-09-01T13:56:28.733Z"
 }

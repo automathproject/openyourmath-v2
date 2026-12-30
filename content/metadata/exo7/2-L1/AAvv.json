@@ -1,22 +1,25 @@
 {
   "uuid": "AAvv",
   "source_path": "exo7/2-L1/AAvv.tex",
-  "summary": "L'exercice demande d'analyser les propriétés d'une fonction périodique et croissante, sans préciser le contexte concret.",
+  "summary": "Démontrer qu'une fonction réelle périodique et croissante est nécessairement constante. L'exercice demande d'exploiter les propriétés de monotonie et de périodicité pour établir l'égalité des valeurs de la fonction sur tout son domaine.",
   "concepts": [
-    "fonction périodique",
-    "fonction croissante",
-    "limite de fonction",
-    "continuité"
+    "périodicité",
+    "monotonie",
+    "fonction constante",
+    "propriété d'Archimède"
   ],
   "methods": [
-    "analyse des propriétés des fonctions"
+    "raisonnement par encadrement",
+    "utilisation de la périodicité pour translaté les arguments"
   ],
   "objects": [
-    "fonction réelle"
+    "fonction réelle",
+    "période",
+    "intervalle"
   ],
-  "content_hash": "bf6061c37e0cf74d0208dc4d6f12e740e2f9fe06fce720b296a0b96fceb553fd",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:15:01.030Z",
+  "content_hash": "073d3eb094fe341c04d62973aa6394755b232b98304b63494e666f51c38b8578",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:07:09.861Z",
   "previous_content_hash": "3c6329911f9aecc9bba8e717992c1696acb1be18fec37902c6656ab01190ddbf",
   "revalidated_at": "2026-09-01T13:56:28.365Z"
 }

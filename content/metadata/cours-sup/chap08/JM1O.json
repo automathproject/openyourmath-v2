@@ -1,0 +1,26 @@
+{
+  "uuid": "JM1O",
+  "source_path": "cours-sup/chap08/JM1O.tex",
+  "summary": "Calculer une somme pondérée des coefficients binomiaux d'ordre pair en utilisant une fonction génératrice ad hoc. L'exercice s'inscrit dans le cadre du binôme de Newton et des techniques de dérivation pour extraire des coefficients spécifiques.",
+  "concepts": [
+    "binôme de Newton",
+    "fonction génératrice",
+    "coefficients binomiaux",
+    "dérivation de fonctions",
+    "série entière"
+  ],
+  "methods": [
+    "développement par le binôme de Newton",
+    "dérivation terme à terme",
+    "multiplication par la variable",
+    "évaluation en un point"
+  ],
+  "objects": [
+    "somme de coefficients binomiaux",
+    "fonction polynomiale",
+    "dérivées successives"
+  ],
+  "content_hash": "ef4a586c110af0128ca9a2626d75a5cfccdcc6c4c70f1b806fd7c407d18ecb4b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:07:01.767Z"
+}

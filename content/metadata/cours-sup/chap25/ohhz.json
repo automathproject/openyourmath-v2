@@ -1,0 +1,28 @@
+{
+  "uuid": "ohhz",
+  "source_path": "cours-sup/chap25/ohhz.tex",
+  "summary": "Résolution de systèmes d'équations linéaires à trois inconnues en déterminant la nature de l'ensemble des solutions (unique, infini ou vide). L'exercice demande d'utiliser le calcul des déterminants pour évaluer le rang de la matrice des coefficients et vérifier la compatibilité du système.",
+  "concepts": [
+    "déterminant",
+    "rang d'une matrice",
+    "compatibilité d'un système linéaire",
+    "système linéaire homogène",
+    "système linéaire non homogène",
+    "espace des solutions"
+  ],
+  "methods": [
+    "calcul de déterminants",
+    "détermination du rang par les mineurs",
+    "vérification de la compatibilité par les déterminants",
+    "paramétrage de l'ensemble des solutions"
+  ],
+  "objects": [
+    "système d'équations linéaires",
+    "matrice carrée",
+    "matrice augmentée",
+    "vecteur solution"
+  ],
+  "content_hash": "d916c8ff466709694f83470d8d51b7564a9a9baa86e909536d6fc702b92b045b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:58:52.064Z"
+}

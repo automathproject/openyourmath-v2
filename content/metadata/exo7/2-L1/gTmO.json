@@ -1,29 +1,31 @@
 {
   "uuid": "gTmO",
   "source_path": "exo7/2-L1/gTmO.tex",
-  "summary": "L'exercice demande de démontrer trois égalités impliquant des fonctions hyperboliques et trigonométriques, à partir d'une relation de changement de variable entre x et y.",
+  "summary": "Démontrer trois identités reliant les fonctions hyperboliques (tangente, cosinus) à des fonctions trigonométriques classiques, à partir d'une relation logarithmique définissant la variable x en fonction de y. L'exercice s'inscrit dans l'étude des fonctions réelles et des transformations entre variables.",
   "concepts": [
     "fonctions hyperboliques",
     "fonctions trigonométriques",
-    "changement de variable",
     "identités trigonométriques",
-    "identités hyperboliques",
-    "limites de fonctions"
+    "logarithme népérien",
+    "formules de duplication",
+    "formules de l'angle double"
   ],
   "methods": [
-    "substitution",
-    "simplification d'expressions",
-    "utilisation de propriétés des fonctions hyperboliques et trigonométriques"
+    "substitution de variable",
+    "simplification d'expressions algébriques",
+    "utilisation des formules de récurrence des fonctions hyperboliques",
+    "manipulation des fractions rationnelles"
   ],
   "objects": [
-    "fonction hyperbolique tangente",
-    "fonction trigonométrique tangente",
-    "fonction hyperbolique cosinus",
-    "fonction trigonométrique sinus"
+    "fonction tangente hyperbolique",
+    "fonction cosinus hyperbolique",
+    "fonction tangente",
+    "fonction sinus",
+    "fonction cosinus"
   ],
-  "content_hash": "80ea0816613940d8b6de83668f750a3e409b66770eb5e8b090b992e5af6c6145",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:22:15.456Z",
+  "content_hash": "d3c92b5fb9c029e995b62d193a1bec66e5f33bd1d151401da909cc315739dd08",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:18:00.186Z",
   "previous_content_hash": "6911ee39b55ab903917f443568aca6f61e42ed23754df2283936d7caadd6051c",
   "revalidated_at": "2026-09-01T13:56:31.156Z"
 }

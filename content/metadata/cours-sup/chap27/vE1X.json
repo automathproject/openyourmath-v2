@@ -1,0 +1,28 @@
+{
+  "uuid": "vE1X",
+  "source_path": "cours-sup/chap27/vE1X.tex",
+  "summary": "Démontrer l'existence d'une base d'un espace euclidien de dimension n composée de vecteurs unitaires dont les distances mutuelles sont toutes égales à 1. L'exercice consiste à construire explicitement cette base en déterminant les coefficients appropriés par rapport à une base orthonormale.",
+  "concepts": [
+    "espace euclidien",
+    "produit scalaire",
+    "norme euclidienne",
+    "base orthonormale",
+    "liberté d'une famille de vecteurs",
+    "géométrie du simplexe régulier"
+  ],
+  "methods": [
+    "développement du carré de la norme",
+    "résolution d'un système d'équations algébriques",
+    "construction par combinaison linéaire",
+    "preuve de la liberté par produit scalaire"
+  ],
+  "objects": [
+    "vecteurs unitaires",
+    "base orthonormale",
+    "système d'équations polynomiales",
+    "famille de vecteurs"
+  ],
+  "content_hash": "a18006f024c4839d4fa227c85d3617f134bad0d28f6f66631a7e8631b0e43a0d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:44:46.225Z"
+}

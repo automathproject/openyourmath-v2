@@ -1,29 +1,29 @@
 {
   "uuid": "a671",
   "source_path": "exo7/2-L1/a671.tex",
-  "summary": "L'exercice demande de déterminer la limite d'une suite de fonctions lorsque x tend vers 0, où la suite est définie comme la racine x-ième de la moyenne des puissances x-ièmes des entiers de 1 à n.",
+  "summary": "Calcul de la limite d'une suite de fonctions définie par la moyenne arithmétique des puissances des entiers naturels, élevée à une puissance tendant vers l'infini. L'exercice consiste à déterminer la valeur limite lorsque l'exponentielle tend vers zéro, ce qui revient à identifier la moyenne géométrique des premiers entiers naturels.",
   "concepts": [
     "développement limité",
-    "limite de fonctions",
-    "suite de fonctions",
-    "moyenne arithmétique",
-    "puissance d'un entier",
-    "racine x-ième"
+    "limite d'une fonction",
+    "moyenne géométrique",
+    "asymptotique",
+    "logarithme népérien"
   ],
   "methods": [
-    "développement limité",
-    "approximation affine",
-    "limite de suites"
+    "développement limité à l'ordre un",
+    "linéarisation du logarithme",
+    "somme de termes logarithmiques",
+    "passage à la limite"
   ],
   "objects": [
     "suite de fonctions",
-    "moyenne arithmétique",
-    "puissance d'un entier",
-    "racine x-ième"
+    "somme de puissances",
+    "factorielle",
+    "moyenne arithmétique"
   ],
-  "content_hash": "5413070f472a7b894cc020a6332e7468bb6b3548ccb1a5f78bb5d789cced0018",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:34:30.059Z",
+  "content_hash": "62a78e716db84c7faf5aacae50e839ac32ba4fc13966393537214c17c652172f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:13:24.275Z",
   "previous_content_hash": "d4411b29dec2d0400a837819c9f02f60e42fe6bb052ec594b2b547bb9f94c2c6",
   "revalidated_at": "2026-09-01T13:56:30.391Z"
 }

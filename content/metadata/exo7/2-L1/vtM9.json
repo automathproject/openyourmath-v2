@@ -1,33 +1,28 @@
 {
   "uuid": "vtM9",
   "source_path": "exo7/2-L1/vtM9.tex",
-  "summary": "L'exercice demande de démontrer deux inégalités impliquant des expressions exponentielles et polynomiales, puis de calculer deux intégrales impropres en les exprimant en fonction d'une intégrale de cosinus à puissance. Enfin, il s'agit d'utiliser une approximation asymptotique pour calculer l'intégrale gaussienne.",
+  "summary": "L'exercice demande de démontrer des encadrements de la fonction exponentielle par des suites de fonctions, puis de calculer l'intégrale de Gauss sur un demi-axe positif en utilisant des intégrales de Wallis.",
   "concepts": [
-    "inégalité exponentielle",
     "intégrale impropre",
-    "approximation asymptotique",
-    "fonction cosinus",
-    "intégrale de Wallis",
-    "limite de suite",
-    "comparaison de fonctions"
+    "convergence d'intégrale",
+    "équivalent",
+    "théorème des gendarmes",
+    "intégrale de Wallis"
   ],
   "methods": [
     "changement de variable",
-    "comparaison terme à terme",
-    "approximation de Stirling",
-    "intégration par parties",
-    "passage à la limite"
+    "encadrement",
+    "développement limité",
+    "comparaison de fonctions"
   ],
   "objects": [
-    "intégrale impropre",
-    "fonction exponentielle",
-    "fonction polynomiale",
-    "intégrale de cosinus",
-    "suite numérique"
+    "intégrale de Gauss",
+    "suite d'intégrales",
+    "fonction exponentielle"
   ],
-  "content_hash": "cfe8d45ff613dc0cb27946c250c0b6edffdf904e038a1ad282da35d1169c78f3",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:36:29.840Z",
+  "content_hash": "e771c8bf565cdc7f9dcde4679ea48bda56d5e5f5dcb5034a6a29cf6d1438e7a3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:16.508Z",
   "previous_content_hash": "0a179663441fe161e2099fbefca4ccd116e09305422e5ca0f55e5d65606482b8",
   "revalidated_at": "2026-09-01T13:56:32.788Z"
 }

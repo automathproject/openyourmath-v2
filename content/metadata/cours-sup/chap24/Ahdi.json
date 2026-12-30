@@ -1,0 +1,26 @@
+{
+  "uuid": "Ahdi",
+  "source_path": "cours-sup/chap24/Ahdi.tex",
+  "summary": "Démontrer qu'une droite vectorielle et un hyperplan d'un espace vectoriel de dimension finie sont supplémentaires sous l'hypothèse que la droite n'est pas contenue dans l'hyperplan. L'exercice porte sur la structure des sous-espaces vectoriels et leurs relations d'inclusion.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "hyperplan",
+    "droite vectorielle",
+    "supplémentarité",
+    "dimension d'un espace vectoriel",
+    "formule de Grassmann"
+  ],
+  "methods": [
+    "argument par l'absurde",
+    "calcul de dimension",
+    "analyse de l'inclusion de sous-espaces"
+  ],
+  "objects": [
+    "espace vectoriel de dimension finie",
+    "somme de sous-espaces vectoriels",
+    "intersection de sous-espaces vectoriels"
+  ],
+  "content_hash": "37ff9d43c795908bfcb77e827d1b0a4534d77baa51764d9c28b893d664a7305d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:48:55.190Z"
+}

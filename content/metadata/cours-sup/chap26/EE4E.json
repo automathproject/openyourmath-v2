@@ -1,0 +1,24 @@
+{
+  "uuid": "EE4E",
+  "source_path": "cours-sup/chap26/EE4E.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée de dimension 2p dont les coefficients non nuls sont situés sur les deux diagonales principales. L'exercice met en jeu la structure par blocs de la matrice et la dépendance du résultat par rapport aux paramètres a et b.",
+  "concepts": [
+    "déterminant",
+    "matrice par blocs",
+    "opérations élémentaires sur les colonnes",
+    "matrice triangulaire",
+    "continuité"
+  ],
+  "methods": [
+    "combinaison linéaire de colonnes",
+    "triangularisation",
+    "argument de continuité"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant"
+  ],
+  "content_hash": "1e0de124da4c681de081af0871bf302d8a971ae792b615d05f3364be7bbc3c9c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:50:42.734Z"
+}

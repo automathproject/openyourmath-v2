@@ -1,0 +1,26 @@
+{
+  "uuid": "HffH",
+  "source_path": "cours-sup/chap24/HffH.tex",
+  "summary": "Démontrer que si un hyperplan est inclus dans un sous-espace vectoriel, alors ce sous-espace est soit égal à l'hyperplan, soit égal à l'espace vectoriel entier. L'exercice porte sur la structure des sous-espaces et la notion de dimension dans un espace vectoriel.",
+  "concepts": [
+    "hyperplan",
+    "sous-espace vectoriel",
+    "somme directe",
+    "dimension",
+    "complémentaire"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "décomposition d'un vecteur par somme directe",
+    "génération d'un espace par un vecteur"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "hyperplan",
+    "sous-espace vectoriel",
+    "vecteur"
+  ],
+  "content_hash": "603fd47465df8b2fe8226a2571ac6516a81d6eed67c816e9d52e8693859e7c3b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:51:35.550Z"
+}

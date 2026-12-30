@@ -1,0 +1,28 @@
+{
+  "uuid": "p2KH",
+  "source_path": "cours-sup/chap11/p2KH.tex",
+  "summary": "Déterminer les intervalles de continuité de fonctions réelles définies par morceaux, en analysant spécifiquement le comportement aux points de raccordement. L'exercice implique de vérifier l'existence et la valeur des limites en ces points singuliers pour conclure sur la continuité globale.",
+  "concepts": [
+    "continuité d'une fonction",
+    "limite de fonction",
+    "théorème des gendarmes",
+    "caractérisation séquentielle de la continuité",
+    "fonctions définies par morceaux",
+    "quotient de fonctions continues"
+  ],
+  "methods": [
+    "simplification algébrique de fractions rationnelles",
+    "encadrement de fonction",
+    "construction de suite contredictionnelle",
+    "calcul de limites latérales"
+  ],
+  "objects": [
+    "fonction définie par morceaux",
+    "fraction rationnelle",
+    "fonction trigonométrique composée",
+    "suite numérique"
+  ],
+  "content_hash": "3fa0390ff6399b69e7cfe08e6297ad27600b37d187db5f49d0ae0b9cd99394ea",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:49:01.754Z"
+}

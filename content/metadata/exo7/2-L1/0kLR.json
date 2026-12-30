@@ -1,27 +1,30 @@
 {
   "uuid": "0kLR",
   "source_path": "exo7/2-L1/0kLR.tex",
-  "summary": "On définit une fonction f(x) = sin(x) - (3x/π) + (4x³/π³). L'exercice demande de montrer que cette fonction est positive pour tout x ≥ 0, en étudiant le signe de sa quatrième dérivée.",
+  "summary": "Démontrer l'inégalité $f(x) \\ge 0$ pour une fonction définie par une combinaison d'une fonction trigonométrique et d'un polynôme, sur l'ensemble des réels positifs. L'exercice implique une analyse fine du signe de la fonction via l'étude de ses dérivées successives et une majoration sur l'infini.",
   "concepts": [
     "dérivabilité",
+    "monotonie d'une fonction",
+    "étude du signe d'une fonction",
     "dérivées successives",
-    "fonction trigonométrique",
-    "inégalité fonctionnelle",
-    "analyse des variations"
+    "majoration de fonction"
   ],
   "methods": [
-    "calcul des dérivées",
-    "analyse du signe",
-    "étude des variations"
+    "calcul des dérivées successives",
+    "analyse du signe des dérivées",
+    "étude de la convexité",
+    "changement de variable",
+    "majoration par une fonction polynomiale"
   ],
   "objects": [
-    "fonction réelle",
-    "dérivée quatrième",
-    "inégalité"
+    "fonction trigonométrique",
+    "polynôme",
+    "dérivées successives",
+    "intervalle"
   ],
-  "content_hash": "10c7c70b3b6d32b3810fcfb799d4361aae41fda59f7f2349030d69603e63d750",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:53:38.186Z",
+  "content_hash": "0c33b0ce5a6435cd800af041af59b25af4e1c05c5b1d166c9bc785f6d56c345b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:11:53.586Z",
   "previous_content_hash": "b2877cc1dc66a6a195919d299b3b0e8d23320f4445ac777ceb087507d49cb0d6",
   "revalidated_at": "2026-09-01T13:56:27.750Z"
 }

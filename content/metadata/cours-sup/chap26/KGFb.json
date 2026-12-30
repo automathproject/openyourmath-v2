@@ -1,0 +1,25 @@
+{
+  "uuid": "KGFb",
+  "source_path": "cours-sup/chap26/KGFb.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée d'ordre n dont les coefficients diagonaux sont les entiers de 1 à n et les coefficients hors diagonale sont tous égaux à 2. L'exercice s'inscrit dans le cadre de l'algèbre linéaire de niveau L1, spécifiquement dans le calcul de déterminants de matrices à structure particulière.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "développement par ligne",
+    "matrice carrée",
+    "invariance du déterminant par combinaison linéaire de lignes"
+  ],
+  "methods": [
+    "opérations élémentaires sur les lignes",
+    "développement successif par rapport aux lignes",
+    "factorisation du déterminant"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant",
+    "produit factorisé"
+  ],
+  "content_hash": "03e6ce201de20f0ca47d5386db69ece88ef598291140f613752463ebe2a59947",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:52:20.135Z"
+}

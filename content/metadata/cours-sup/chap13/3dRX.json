@@ -1,0 +1,24 @@
+{
+  "uuid": "3dRX",
+  "source_path": "cours-sup/chap13/3dRX.tex",
+  "summary": "L'exercice demande le calcul de l'intégrale définie de la fonction $f(x) = x\text{sqrt}((x-a)(b-x))$ sur l'intervalle $[a, b]$.",
+  "concepts": [
+    "intégrale définie",
+    "linéarité de l'intégrale",
+    "symétrie",
+    "aire d'un disque"
+  ],
+  "methods": [
+    "changement de variable",
+    "décomposition de l'intégrande",
+    "interprétation géométrique"
+  ],
+  "objects": [
+    "intégrale abélienne",
+    "fonction racine carrée",
+    "intervalle réel"
+  ],
+  "content_hash": "a768fdb545caf77563608925259b5635e66786396b90b55a5c286476e10d26a0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:30:10.147Z"
+}

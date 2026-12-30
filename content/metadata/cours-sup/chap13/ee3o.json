@@ -1,0 +1,24 @@
+{
+  "uuid": "ee3o",
+  "source_path": "cours-sup/chap13/ee3o.tex",
+  "summary": "L'exercice demande la détermination de la primitive d'une fonction rationnelle composée de fonctions hyperboliques. Il s'agit de calculer l'intégrale indéfinie de la fraction sh(x) / (3 + sh²(x)).",
+  "concepts": [
+    "primitive",
+    "fonction hyperbolique",
+    "relation fondamentale des fonctions hyperboliques",
+    "intégrale de fonction rationnelle"
+  ],
+  "methods": [
+    "changement de variable",
+    "linéarisation",
+    "utilisation de la dérivée de l'arctangente"
+  ],
+  "objects": [
+    "fonction hyperbolique sinus",
+    "fonction hyperbolique cosinus",
+    "fraction rationnelle"
+  ],
+  "content_hash": "37ff1f6568290d40b4abac9a710100d7c44048cd5f0e0b8aa8cae3d62a7791c0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:43:46.807Z"
+}

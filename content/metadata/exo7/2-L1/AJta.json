@@ -1,28 +1,28 @@
 {
   "uuid": "AJta",
   "source_path": "exo7/2-L1/AJta.tex",
-  "summary": "Soient deux fonctions continues de ℝ dans ℝ telles que pour tout x rationnel, f(x) < g(x). On demande de montrer que f ≤ g sur ℝ, puis que cette inégalité stricte n'est pas nécessairement vraie pour tout réel.",
+  "summary": "Démontrer que si deux fonctions réelles continues sont telles que l'une est strictement inférieure à l'autre sur l'ensemble des nombres rationnels, alors la première est inférieure ou égale à la seconde sur tout l'ensemble des réels. L'exercice demande également de fournir un contre-exemple montrant que l'inégalité stricte ne se conserve pas nécessairement sur les irrationnels.",
   "concepts": [
-    "continuité",
-    "densité des rationnels",
-    "inégalité fonctionnelle",
-    "propriété locale et globale",
-    "limite de fonctions"
+    "continuité des fonctions",
+    "densité des rationnels dans les réels",
+    "limite d'une suite",
+    "inégalité non stricte",
+    "contre-exemple"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la densité des rationnels",
-    "continuité et passage à la limite"
+    "passage à la limite le long d'une suite",
+    "construction d'un contre-exemple",
+    "utilisation de la densité d'un sous-ensemble"
   ],
   "objects": [
-    "fonctions continues",
-    "inégalités",
-    "réels",
-    "rationnels"
+    "fonctions réelles continues",
+    "suite de nombres rationnels",
+    "ensemble des nombres réels",
+    "ensemble des nombres rationnels"
   ],
-  "content_hash": "401db2d860e5f35cb85ac73bf50eba32d3ac15fe5a02b07b583b78fb6f9d51d0",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:44:12.511Z",
+  "content_hash": "cbbd38a5fb5787767b92cef1d87c7020f064da4b1b81b0d20324b06a93b3ad45",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:07:22.285Z",
   "previous_content_hash": "1a2e961af470a88e0c965cd244651ded334d4d9c0faa87ddadb4513cad8fb765",
   "revalidated_at": "2026-09-01T13:56:28.372Z"
 }

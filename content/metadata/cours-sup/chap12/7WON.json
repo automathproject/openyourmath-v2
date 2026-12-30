@@ -1,0 +1,25 @@
+{
+  "uuid": "7WON",
+  "source_path": "cours-sup/chap12/7WON.tex",
+  "summary": "Démontrer une formule d'erreur d'interpolation pour une fonction de classe C^3 s'annulant en trois points distincts. L'exercice consiste à établir l'existence d'un point c tel que la valeur de la fonction en un point x soit liée à sa troisième dérivée en c via un polynôme de degré trois.",
+  "concepts": [
+    "théorème de Rolle",
+    "interpolation polynomiale",
+    "dérivabilité",
+    "fonction auxiliaire",
+    "erreur d'interpolation"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "application itérée du théorème de Rolle",
+    "détermination d'une constante par condition aux limites"
+  ],
+  "objects": [
+    "fonction de classe C^3",
+    "polynôme de degré trois",
+    "dérivée troisième"
+  ],
+  "content_hash": "a3747c11f04b8a1d0e1976a808ae914d183d72267d6749504c3480e3c372d171",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:14:34.896Z"
+}

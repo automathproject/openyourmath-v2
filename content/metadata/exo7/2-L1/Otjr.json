@@ -1,24 +1,25 @@
 {
   "uuid": "Otjr",
   "source_path": "exo7/2-L1/Otjr.tex",
-  "summary": "Calculer une intégrale définie de la fonction logarithme à la puissance n par récurrence sur n.",
+  "summary": "L'exercice demande le calcul d'une suite d'intégrales $J_n$ définies par l'intégrale de la puissance $n$-ième du logarithme népérien sur l'intervalle [1, e]. La résolution doit être effectuée par un raisonnement récurrent.",
   "concepts": [
     "intégrale définie",
-    "fonction logarithme",
-    "récurrence",
-    "intégration par parties"
+    "raisonnement par récurrence",
+    "formule d'intégration par parties",
+    "suite numérique"
   ],
   "methods": [
-    "récurrence",
-    "intégration par parties"
+    "intégration par parties",
+    "établissement d'une relation de récurrence",
+    "sommation"
   ],
   "objects": [
-    "intégrale définie",
-    "fonction logarithme"
+    "intégrale d'une fonction puissance de logarithme",
+    "suite d'intégrales"
   ],
-  "content_hash": "2beb3330f2cf6b4cb593aad554e49b66b1800dff1bd25bf6ab86575dcc881454",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:37:22.358Z",
+  "content_hash": "17eafc2ca4a1c4c20c16a5ed7f69673fc1c984bf718bcb9ff46e081a746a0661",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:38:54.848Z",
   "previous_content_hash": "f4cb4de82779a6cdee5e19824d3f3d60c276e668330c6afd6c549fd9fb1e6671",
   "revalidated_at": "2026-09-01T13:56:29.486Z"
 }

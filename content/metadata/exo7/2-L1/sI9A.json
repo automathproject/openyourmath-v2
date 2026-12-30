@@ -1,24 +1,26 @@
 {
   "uuid": "sI9A",
   "source_path": "exo7/2-L1/sI9A.tex",
-  "summary": "Démontrer qu'un polynôme de la forme P(X) = X^n - d admet au moins une racine réelle en utilisant le théorème des valeurs intermédiaires.",
+  "summary": "Démontrer l'existence d'une racine réelle pour le polynôme de la forme X^n - d, où n est un entier naturel non nul et d un réel strictement positif. L'exercice s'appuie sur l'application du théorème des valeurs intermédiaires à une fonction polynomiale continue sur un intervalle borné.",
   "concepts": [
     "théorème des valeurs intermédiaires",
-    "polynôme",
-    "racine réelle",
-    "continuité",
-    "limite"
+    "continuité des fonctions polynomiales",
+    "existence de racine réelle",
+    "propriété de signe"
   ],
   "methods": [
+    "évaluation de la fonction aux bornes d'un intervalle",
+    "vérification du changement de signe",
     "application du théorème des valeurs intermédiaires"
   ],
   "objects": [
-    "polynôme P(X) = X^n - d",
-    "racine réelle"
+    "polynôme",
+    "fonction réelle d'une variable",
+    "intervalle borné"
   ],
-  "content_hash": "6417d0302509d8339912a2c66e167fa2aab51a21504d175985f77b7c3bdaaa0c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:26:10.154Z",
+  "content_hash": "077343a43a46377b65e41114feffbd4afef74dd22f46995113d61aa4bcdda6f1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:51:25.350Z",
   "previous_content_hash": "be442d4d6c0f6a70145d57cac25703ea7a6d436beeb457011c4f7b680903cbdd",
   "revalidated_at": "2026-09-01T13:56:32.536Z"
 }

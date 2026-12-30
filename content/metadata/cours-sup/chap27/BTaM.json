@@ -1,0 +1,28 @@
+{
+  "uuid": "BTaM",
+  "source_path": "cours-sup/chap27/BTaM.tex",
+  "summary": "Démontrer l'équivalence de quatre propriétés concernant la somme de deux projecteurs orthogonaux dans un espace préhilbertien réel. L'exercice relie la nature de la somme comme projecteur orthogonal à l'orthogonalité de leurs images et à l'annulation de leurs compositions.",
+  "concepts": [
+    "projecteur orthogonal",
+    "espace préhilbertien",
+    "endomorphisme symétrique",
+    "orthogonalité de sous-espaces",
+    "image et noyau d'un endomorphisme",
+    "idempotence"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "calcul de composition d'endomorphismes",
+    "utilisation de la relation entre image et noyau d'un projecteur orthogonal",
+    "vérification de la symétrie d'un endomorphisme"
+  ],
+  "objects": [
+    "somme de projecteurs",
+    "endomorphisme linéaire",
+    "sous-espace vectoriel",
+    "produit scalaire"
+  ],
+  "content_hash": "f0ba476fa4f7bfae6311191a264ffa5a3a1542aac53127e69a1521216a480dcc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:38:49.740Z"
+}

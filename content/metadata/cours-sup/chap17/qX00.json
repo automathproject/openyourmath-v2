@@ -1,0 +1,26 @@
+{
+  "uuid": "qX00",
+  "source_path": "cours-sup/chap17/qX00.tex",
+  "summary": "Déterminer l'ensemble des fonctions de classe C1 solutions d'une équation aux dérivées partielles du premier ordre à deux variables. L'exercice impose l'utilisation d'un changement de variables linéaire spécifique pour simplifier l'équation différentielle.",
+  "concepts": [
+    "équation aux dérivées partielles du premier ordre",
+    "changement de variables",
+    "règle de la chaîne pour les fonctions de plusieurs variables",
+    "dérivées partielles",
+    "classe de régularité C1"
+  ],
+  "methods": [
+    "application de la règle de la chaîne",
+    "réduction à une équation différentielle ordinaire",
+    "intégration à paramètre constant",
+    "vérification de la solution"
+  ],
+  "objects": [
+    "fonction de deux variables réelles",
+    "système de changement de variables",
+    "fonction arbitraire de classe C1"
+  ],
+  "content_hash": "6264cab9fecfbb681513d5d02da1cd718ecfb11fa2378ab9688e831f6302a6a9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:36:04.911Z"
+}

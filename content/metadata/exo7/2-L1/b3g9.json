@@ -1,26 +1,29 @@
 {
   "uuid": "b3g9",
   "source_path": "exo7/2-L1/b3g9.tex",
-  "summary": "L'exercice demande de prouver l'existence de points fixes pour des fonctions sur des intervalles donnés, en utilisant des translations. Il explore aussi la construction d'une fonction sans points fixes sur un intervalle spécifique.",
+  "summary": "Démontrer l'existence de points distincts séparés par un pas fixe où une fonction continue sur un intervalle fermé prend des valeurs égales, sous la condition que les valeurs aux extrémités sont identiques. L'exercice inclut la construction d'un contre-exemple pour un pas spécifique et l'établissement d'un rayon de validité pour cette propriété.",
   "concepts": [
-    "continuité",
     "théorème des valeurs intermédiaires",
-    "fonction périodique",
-    "point fixe",
-    "intervalle réel",
-    "fonction réelle"
+    "continuité",
+    "existence de zéro",
+    "propriété de la valeur intermédiaire",
+    "fonction trigonométrique",
+    "périodicité"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "application du théorème des valeurs intermédiaires",
-    "construction explicite de fonction"
+    "construction d'une fonction auxiliaire",
+    "somme télescopique",
+    "argument par signes opposés",
+    "construction d'un contre-exemple",
+    "étude des extrema"
   ],
   "objects": [
     "fonction continue",
-    "intervalle borné",
-    "point d'égalité de fonction"
+    "intervalle fermé",
+    "somme finie",
+    "fonction sinusoïdale"
   ],
-  "content_hash": "a2a07937b625fffebccb9b94fa2f91dca00d992c568f371136dbbeb29b407d75",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:46:28.502Z"
+  "content_hash": "1b10db149c0a66d3b867324c999ed7dd1319ef3ad2c3da013956f1efefc9ae51",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:28:10.987Z"
 }

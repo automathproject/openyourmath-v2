@@ -1,0 +1,27 @@
+{
+  "uuid": "X0kC",
+  "source_path": "cours-sup/chap27/X0kC.tex",
+  "summary": "Démontrer une inégalité bornant le carré de l'intégrale d'une fonction continue par son carré intégral, sous la contrainte d'orthogonalité à la fonction $1-x^n$. L'exercice se situe dans le cadre des espaces euclidiens de fonctions continues sur un intervalle.",
+  "concepts": [
+    "espace euclidien",
+    "produit scalaire",
+    "orthogonalité",
+    "décomposition orthogonale",
+    "relation de Pythagore",
+    "sous-espace vectoriel de dimension finie"
+  ],
+  "methods": [
+    "décomposition en somme directe orthogonale",
+    "calcul explicite du produit scalaire",
+    "projection orthogonale"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale définie",
+    "sous-espace vectoriel engendré par deux fonctions",
+    "orthogonal d'un sous-espace"
+  ],
+  "content_hash": "65de92413f4845d61ceae150121476711ecbaba89881a9afa961d4797b78f75c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:42:09.956Z"
+}

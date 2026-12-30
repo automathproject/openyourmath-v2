@@ -1,0 +1,25 @@
+{
+  "uuid": "G2Lk",
+  "source_path": "cours-sup/chap25/G2Lk.tex",
+  "summary": "Déterminer les conditions sur les paramètres réels pour que trois polynômes du second degré, définis par des carrés de binômes, forment une base de l'espace vectoriel des polynômes de degré au plus 2. L'exercice consiste à analyser la linéarité indépendante de cette famille via le calcul de son déterminant.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "indépendance linéaire",
+    "matrice de passage",
+    "déterminant de Vandermonde",
+    "espace vectoriel des polynômes"
+  ],
+  "methods": [
+    "construction de la matrice des coordonnées",
+    "calcul de déterminant",
+    "factorisation du déterminant"
+  ],
+  "objects": [
+    "famille de polynômes",
+    "matrice carrée 3x3",
+    "paramètres réels"
+  ],
+  "content_hash": "3d17a0bae643f6bf05a2827e2bbe0712a53f21394dcdcf0fa2b73391e4e491d9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:50:54.798Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "AsTH",
+  "source_path": "cours-sup/chap24/AsTH.tex",
+  "summary": "Démontrer qu'une famille de vecteurs définie par les sommes partielles d'une base donnée constitue une base de l'espace vectoriel. Exprimer ensuite les coordonnées d'un vecteur dans cette nouvelle base en fonction de ses coordonnées dans la base initiale.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "liberté d'une famille de vecteurs",
+    "coordonnées d'un vecteur",
+    "changement de base",
+    "dimension d'un espace vectoriel"
+  ],
+  "methods": [
+    "résolution d'un système d'équations linéaires triangulaire",
+    "expression linéaire des vecteurs",
+    "déduction par soustraction successive"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "sommes partielles",
+    "système d'équations linéaires",
+    "vecteur de l'espace"
+  ],
+  "content_hash": "cfed10383fc06a0ced64847597bdc90d81cd55b30850539506691e3fc000083b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:49:08.313Z"
+}

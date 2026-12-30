@@ -1,0 +1,28 @@
+{
+  "uuid": "iEva",
+  "source_path": "cours-sup/chap26/iEva.tex",
+  "summary": "L'exercice demande de caractériser les noyaux d'une fonction multiplicative non nulle sur l'ensemble des matrices carrées réelles. Il s'agit de démontrer que l'annulation de cette fonction est équivalente à la singularité de la matrice, c'est-à-dire à la nullité de son déterminant.",
+  "concepts": [
+    "fonction multiplicative",
+    "matrice inversible",
+    "matrice nilpotente",
+    "équivalence de matrices",
+    "rang d'une matrice",
+    "déterminant"
+  ],
+  "methods": [
+    "utilisation de la propriété multiplicative",
+    "décomposition par équivalence",
+    "argument par nilpotence",
+    "raisonnement par contraposée"
+  ],
+  "objects": [
+    "matrice carrée",
+    "matrice identité",
+    "matrice nilpotente",
+    "matrice inversible"
+  ],
+  "content_hash": "a6f593a64a4469d683ab0550d43bd91d4f0c2d1e792cbf60faecaed7f987ca4c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:56:52.140Z"
+}

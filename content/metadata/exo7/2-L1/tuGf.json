@@ -1,26 +1,28 @@
 {
   "uuid": "tuGf",
   "source_path": "exo7/2-L1/tuGf.tex",
-  "summary": "L'exercice demande de prouver qu'une fonction vérifiant la propriété des valeurs intermédiaires et injective est nécessairement continue, puis de fournir un exemple de fonction discontinue ayant cette propriété.",
+  "summary": "Démontrer qu'une fonction réelle injective vérifiant la propriété des valeurs intermédiaires est nécessairement continue, et fournir un contre-exemple de fonction discontinue possédant cette propriété. L'exercice explore la relation entre l'injectivité, la continuité et le théorème des valeurs intermédiaires.",
   "concepts": [
     "propriété des valeurs intermédiaires",
+    "continuité d'une fonction",
     "injectivité",
-    "continuité",
     "théorème des valeurs intermédiaires",
-    "limite de suite",
-    "discontinuité"
+    "discontinuité",
+    "preuve par contraposée"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "construction de suite",
-    "analyse des antécédents"
+    "preuve par contraposée",
+    "construction d'une suite convergente",
+    "extraction d'une sous-suite",
+    "construction d'un contre-exemple"
   ],
   "objects": [
     "fonction réelle",
-    "suite convergente",
-    "valeur limite"
+    "suite numérique",
+    "intervalle fermé",
+    "fonction sinus"
   ],
-  "content_hash": "795f2fe72fa12c733153b652d8815be94ada8377b98b6838ce7756e56b27d8ca",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:48:06.263Z"
+  "content_hash": "6e45d4c4a24891d478e8b386bdacfcbe7338b39da86a3399437246c45ea0cc75",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:53:26.747Z"
 }

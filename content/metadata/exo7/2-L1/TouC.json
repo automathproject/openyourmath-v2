@@ -1,25 +1,28 @@
 {
   "uuid": "TouC",
   "source_path": "exo7/2-L1/TouC.tex",
-  "summary": "L'exercice demande de démontrer trois propriétés d'une fonction réelle : sa bornitude, l'existence d'un maximum ou d'un minimum absolu (sans garantie des deux), et sa continuité uniforme.",
+  "summary": "Démontrer qu'une fonction continue sur un intervalle semi-infini, admettant une limite finie à l'infini, est bornée, atteint un extremum absolu et est uniformément continue. L'exercice s'inscrit dans l'étude des propriétés topologiques et analytiques des fonctions réelles sur des domaines non compacts.",
   "concepts": [
+    "continuité",
+    "limite finie à l'infini",
+    "bornitude",
+    "théorème des valeurs extrêmes",
     "continuité uniforme",
-    "bornitude des fonctions",
-    "maximum absolu",
-    "minimum absolu",
-    "théorème de Heine",
-    "fermeture d'un intervalle"
+    "théorème de Heine"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité uniforme",
-    "application du théorème des valeurs intermédiaires"
+    "décomposition du domaine en compact et semi-infini",
+    "argument epsilon-delta",
+    "contradiction par contre-exemple",
+    "majoration par la limite"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle fermé borné"
+    "fonction réelle d'une variable",
+    "intervalle semi-infini",
+    "limite finie",
+    "extremum absolu"
   ],
-  "content_hash": "8462ef2c0702969f41a18dc2f869153faece817bbcd69feec13d2233164f4454",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:45:41.836Z"
+  "content_hash": "95139b1a8526bef3a96bf3cdfcec8f6436a6e003c06fd7f0283cefb8955f8a94",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:23:27.903Z"
 }

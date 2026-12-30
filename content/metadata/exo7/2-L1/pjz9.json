@@ -1,29 +1,29 @@
 {
   "uuid": "pjz9",
   "source_path": "exo7/2-L1/pjz9.tex",
-  "summary": "Calculer trois limites de fonctions réelles lorsque x tend vers 0. Les fonctions impliquent des combinaisons de fonctions exponentielles, logarithmiques et trigonométriques.",
+  "summary": "Calcul de trois limites de fonctions réelles en zéro impliquant des formes indéterminées avec des fonctions trigonométriques, logarithmiques et exponentielles. L'exercice demande de déterminer la valeur de la limite ou de démontrer son inexistence, notamment en étudiant le comportement asymétrique d'une expression contenant une exponentielle de type 1/x.",
   "concepts": [
-    "limite de fonctions réelles",
-    "développement limité",
-    "fonctions exponentielles",
-    "fonctions logarithmiques",
-    "fonctions trigonométriques",
-    "croissance comparée"
+    "limites de fonctions",
+    "équivalents infinitésimaux",
+    "dérivabilité",
+    "comportement asymptotique",
+    "théorème des accroissements finis"
   ],
   "methods": [
     "développement limité",
-    "comparaison de croissance",
-    "simplification algébrique"
+    "changement de variable",
+    "étude de la limite à gauche et à droite",
+    "application du théorème des accroissements finis"
   ],
   "objects": [
-    "limite de fonction",
-    "fonction exponentielle",
+    "fonction trigonométrique",
     "fonction logarithmique",
-    "fonction trigonométrique"
+    "fonction exponentielle",
+    "fraction rationnelle"
   ],
-  "content_hash": "5966de9f46dad5139cabfd719809ac27515e53bf96701f63fe25658d10ce9786",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:19:42.846Z",
+  "content_hash": "8b4906a688b0589be93dae6176203d31226bf11c0f8e22548614583af9bce2b3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:40:59.545Z",
   "previous_content_hash": "f647901f449e304aa1fde08c0eb411fe54663ca7ac36daa57314d7e2bf2f64ba",
   "revalidated_at": "2026-09-01T13:56:32.325Z"
 }

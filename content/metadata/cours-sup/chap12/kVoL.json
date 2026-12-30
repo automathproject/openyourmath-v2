@@ -1,0 +1,28 @@
+{
+  "uuid": "kVoL",
+  "source_path": "cours-sup/chap12/kVoL.tex",
+  "summary": "Analyse de la régularité d'une fonction définie par morceaux impliquant un logarithme, en vérifiant sa dérivabilité, sa classe C1 et son existence de dérivée seconde au point de raccordement. L'exercice demande de déterminer si la fonction est deux fois dérivable sur l'ensemble des réels.",
+  "concepts": [
+    "dérivabilité",
+    "classe C1",
+    "taux d'accroissement",
+    "limite en un point",
+    "continuité",
+    "dérivabilité seconde"
+  ],
+  "methods": [
+    "calcul du taux d'accroissement",
+    "calcul de limites indéterminées",
+    "règles de dérivation (produit, composée)",
+    "étude de la continuité de la dérivée"
+  ],
+  "objects": [
+    "fonction définie par morceaux",
+    "produit d'une puissance et d'un logarithme",
+    "dérivée première",
+    "dérivée seconde"
+  ],
+  "content_hash": "3ba50d4a786b307b257ff1ef4423b821741a20197b25ef1a13187c80a616d736",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:37:00.378Z"
+}

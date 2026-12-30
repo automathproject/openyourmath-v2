@@ -1,0 +1,24 @@
+{
+  "uuid": "kG5p",
+  "source_path": "cours-sup/annexeC/kG5p.tex",
+  "summary": "Démontrer que la fonction de deux variables définie par le rapport du sinus du produit des coordonnées sur la somme des carrés est bornée sur le plan. L'exercice s'inscrit dans l'étude des propriétés de base des fonctions de plusieurs variables, spécifiquement la majoration de leur norme.",
+  "concepts": [
+    "fonction de deux variables",
+    "bornitude",
+    "inégalités classiques",
+    "majoration"
+  ],
+  "methods": [
+    "majoration par une constante",
+    "utilisation de l'inégalité |sin u| <= |u|",
+    "utilisation de l'inégalité arithmético-géométrique"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "expression trigonométrique",
+    "norme euclidienne"
+  ],
+  "content_hash": "1ff1e36f75f438ed59a7c14196d80696827e3fd72d3c27c13e2e57a230e4eadf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:15:33.196Z"
+}

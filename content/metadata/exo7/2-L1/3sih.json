@@ -1,26 +1,27 @@
 {
   "uuid": "3sih",
   "source_path": "exo7/2-L1/3sih.tex",
-  "summary": "Étude des branches infinies des fonctions f(x) = x² arctan(1/(1 + x²)) et g(x) = x √((x-1)/(3x + 1)) en utilisant les développements limités.",
+  "summary": "Étude des branches infinies de deux fonctions réelles, impliquant la détermination des asymptotes horizontales et obliques ainsi que la position de la courbe par rapport à ces droites. L'exercice s'appuie sur l'analyse du comportement asymptotique à l'infini et aux singularités.",
   "concepts": [
     "développement limité",
-    "branche infinie",
-    "limite en l'infini",
-    "fonction composée",
-    "racine carrée",
-    "fonction rationnelle"
+    "asymptote horizontale",
+    "asymptote oblique",
+    "asymptote verticale",
+    "position de la courbe par rapport à l'asymptote",
+    "comportement asymptotique"
   ],
   "methods": [
-    "développement limité à l'ordre 1",
-    "approximation affine",
-    "simplification de termes dominants"
+    "changement de variable",
+    "développement limité de fonctions composées",
+    "analyse du signe de la différence entre la fonction et l'asymptote"
   ],
   "objects": [
-    "fonction f(x) = x² arctan(1/(1 + x²))",
-    "fonction g(x) = x √((x-1)/(3x + 1))",
-    "développement limité"
+    "fonction réelle d'une variable",
+    "racine carrée",
+    "arctangente",
+    "fraction rationnelle"
   ],
-  "content_hash": "4ba7fa10dfd5246931569ec20fd89d075fcbec6cc8136ab6941aa636dde46f9f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:22:13.307Z"
+  "content_hash": "9890d7fb4b69099d3c875c47a35dea88329d04b2b4c35dcf69de0a87ab6dc705",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:02:22.772Z"
 }

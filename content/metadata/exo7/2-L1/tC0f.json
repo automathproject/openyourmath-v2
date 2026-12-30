@@ -1,28 +1,29 @@
 {
   "uuid": "tC0f",
   "source_path": "exo7/2-L1/tC0f.tex",
-  "summary": "Calcul de valeurs d'intégrales impropres de fonctions continues sur un intervalle non borné ou avec singularité. Les intégrales impliquent des fonctions logarithmiques, trigonométriques, et des substitutions spécifiques.",
+  "summary": "L'exercice propose le calcul de plusieurs intégrales, dont certaines sont impropres. Il s'agit de déterminer la valeur exacte de diverses expressions impliquant des fonctions logarithmiques, trigonométriques et exponentielles.",
   "concepts": [
     "intégrale impropre",
-    "fonction continue",
-    "changement de variable",
-    "fonction logarithme",
-    "fonction trigonométrique"
+    "convergence d'intégrale",
+    "primitive",
+    "symétrie",
+    "intégrale de Riemann"
   ],
   "methods": [
     "changement de variable",
     "intégration par parties",
+    "calcul de primitive",
     "substitution trigonométrique"
   ],
   "objects": [
-    "intégrale impropre",
-    "fonction continue",
     "fonction logarithme",
-    "fonction trigonométrique"
+    "fonction trigonométrique",
+    "fonction exponentielle",
+    "intégrale généralisée"
   ],
-  "content_hash": "d018458912c27afd711125def1974e3243202ae594d6d1b672ceff056b6deaf7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:49:26.994Z",
+  "content_hash": "3dea788aec2175ae7947c8dd2283c291b06bf6410ae293d2c7d66f899e0eff60",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:01.909Z",
   "previous_content_hash": "2cb5c2a47b31dd0eff3254332efb352384c467d2868d35bc9e89e6fd4bba33b9",
   "revalidated_at": "2026-09-01T13:56:32.591Z"
 }

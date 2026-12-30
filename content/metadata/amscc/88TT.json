@@ -1,29 +1,29 @@
 {
   "uuid": "88TT",
   "source_path": "amscc/88TT.tex",
-  "summary": "L'exercice étudie une fonction de deux variables définie sur un domaine borné de ℝ². Il demande d'identifier graphiquement le domaine, d'analyser ses propriétés topologiques, de trouver les points critiques, et d'étudier les extremums locaux et globaux de la fonction.",
+  "summary": "Étude complète d'une fonction polynomiale de deux variables sur un domaine compact défini par une norme infinie. L'exercice demande d'identifier la nature topologique du domaine, de déterminer les points critiques, de classifier les extremums locaux via la matrice hessienne et de calculer le maximum global en analysant le bord du domaine.",
   "concepts": [
-    "fonction de plusieurs variables",
+    "extremums locaux",
+    "maximum global",
     "point critique",
-    "extremum local",
-    "extremum global",
-    "domaine borné",
-    "topologie de ℝ²",
-    "optimisation"
+    "matrice hessienne",
+    "topologie de l'espace euclidien",
+    "théorème de Weierstrass",
+    "fonction de plusieurs variables"
   ],
   "methods": [
-    "calcul des dérivées partielles",
-    "analyse des points critiques",
-    "comparaison des valeurs",
-    "étude des propriétés topologiques"
+    "calcul du gradient",
+    "analyse du signe du déterminant de la matrice hessienne",
+    "étude de fonction d'une variable sur un intervalle",
+    "restriction de la fonction au bord du domaine"
   ],
   "objects": [
-    "fonction de deux variables",
-    "domaine borné de ℝ²",
-    "points critiques",
-    "extremums locaux et globaux"
+    "fonction polynomiale de deux variables",
+    "domaine compact",
+    "matrice hessienne",
+    "sommet de polygone"
   ],
-  "content_hash": "dcbfe6ec4381f444b35724ccf22802dbf3d2612c863b222a22dced43ccf26e81",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T22:45:17.984Z"
+  "content_hash": "ff6fdefe3ce2f4cde79d0ce4140366d29c87b718dda0f43f66a70db9a83479ad",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:10:37.460Z"
 }

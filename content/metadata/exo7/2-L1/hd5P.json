@@ -1,30 +1,30 @@
 {
   "uuid": "hd5P",
   "source_path": "exo7/2-L1/hd5P.tex",
-  "summary": "L'exercice demande de démontrer par récurrence la formule de Leibniz pour la dérivée d'ordre n du produit de deux fonctions dérivables à l'ordre n, puis d'appliquer ce résultat pour calculer les dérivées successives de quatre fonctions données.",
+  "summary": "Démontrer par récurrence la formule de Leibniz pour la dérivée d'ordre n du produit de deux fonctions, puis l'appliquer pour calculer les dérivées successives de quatre fonctions spécifiques (produits de polynômes, exponentielles, logarithmes et fractions rationnelles).",
   "concepts": [
-    "dérivabilité",
-    "dérivée d'ordre n",
     "formule de Leibniz",
+    "dérivabilité d'ordre supérieur",
     "récurrence",
-    "fonction dérivable"
+    "binôme de Newton",
+    "dérivées successives"
   ],
   "methods": [
-    "récurrence",
-    "calcul de dérivées successives",
-    "application de la formule de Leibniz"
+    "démonstration par récurrence",
+    "application de la formule de Leibniz",
+    "simplification algébrique",
+    "calcul de sommes finies"
   ],
   "objects": [
     "produit de fonctions",
-    "dérivée d'ordre n",
-    "fonctions polynomiales",
-    "fonctions exponentielles",
-    "fonctions rationnelles",
-    "fonctions logarithmiques"
+    "fonction exponentielle",
+    "fonction logarithme",
+    "fraction rationnelle",
+    "polynôme"
   ],
-  "content_hash": "9b28cdccf8a370b3bd097fb8e18f72a84f8c015f58fcc02844ce40cd64b66df5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:16:10.648Z",
+  "content_hash": "6799365de79c0602aafa753cae09aff07d7d7b36cef19b65999f39ea130d4168",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:35:44.677Z",
   "previous_content_hash": "ce72ec05e159adfafcfaede879b3923089d35023a0f8cc34952ed5844d4db00c",
   "revalidated_at": "2026-09-01T13:56:31.377Z"
 }

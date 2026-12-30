@@ -1,0 +1,24 @@
+{
+  "uuid": "tXcB",
+  "source_path": "cours-sup/chap25/tXcB.tex",
+  "summary": "Déterminer les valeurs d'un paramètre réel pour lesquelles une famille de trois vecteurs de l'espace vectoriel R3 forme une base. L'exercice consiste à analyser la condition d'indépendance linéaire de cette famille paramétrée.",
+  "concepts": [
+    "indépendance linéaire",
+    "base d'un espace vectoriel",
+    "déterminant",
+    "rang d'une famille de vecteurs"
+  ],
+  "methods": [
+    "calcul de déterminant",
+    "factorisation de polynôme",
+    "étude des racines"
+  ],
+  "objects": [
+    "famille de vecteurs paramétrée",
+    "matrice carrée",
+    "polynôme en une variable"
+  ],
+  "content_hash": "fcb392b91e83102fa5b50b0a8f8df17ba59485ead45c32ccc8bf1b3219530bc4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:59:25.224Z"
+}

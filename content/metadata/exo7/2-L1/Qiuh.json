@@ -1,28 +1,27 @@
 {
   "uuid": "Qiuh",
   "source_path": "exo7/2-L1/Qiuh.tex",
-  "summary": "On considère une fonction convexe définie sur ℝ dont la courbe représentative admet une asymptote en +∞. On demande de prouver que la courbe est située au-dessus de cette asymptote.",
+  "summary": "Démontrer que la courbe représentative d'une fonction convexe est située au-dessus de son asymptote oblique en l'infini. L'exercice s'appuie sur l'étude du signe de la différence entre la fonction et son asymptote.",
   "concepts": [
-    "fonction convexe",
-    "asymptote",
-    "courbe représentative",
-    "inégalité de convexité",
-    "limite en l'infini",
-    "tangente"
+    "convexité",
+    "asymptote oblique",
+    "croissance des pentes",
+    "monotonie",
+    "limite en l'infini"
   ],
   "methods": [
-    "utilisation de la définition de la convexité",
-    "comparaison avec la tangente",
-    "analyse des limites"
+    "étude de la différence avec l'asymptote",
+    "argument par l'absurde",
+    "analyse de la monotonie"
   ],
   "objects": [
     "fonction convexe",
-    "asymptote",
+    "fonction affine",
     "courbe représentative"
   ],
-  "content_hash": "d57e08379d37397df6372b0362a5deaf03d6488d474d113db883776c671dc279",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:08:33.728Z",
+  "content_hash": "74406e7e543aa070974160e948b1de8ebdfbef26baf9ea59b6b4033bb406ca31",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:26:40.495Z",
   "previous_content_hash": "68c56fdf396a43b38e87d563a69b6d05ec01d422fa82987f38a6bb76b29da626",
   "revalidated_at": "2026-09-01T13:56:29.635Z"
 }

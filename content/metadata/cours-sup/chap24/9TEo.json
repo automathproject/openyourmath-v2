@@ -1,0 +1,28 @@
+{
+  "uuid": "9TEo",
+  "source_path": "cours-sup/chap24/9TEo.tex",
+  "summary": "Démontrer qu'une famille de polynômes définie par des expressions binomiales constitue une base de l'espace vectoriel des polynômes de degré au plus n. L'exercice demande ensuite d'extraire un critère général de base fondé sur les degrés des polynômes et de l'appliquer à une autre famille de polynômes.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "espace vectoriel des polynômes",
+    "degré d'un polynôme",
+    "formule du binôme",
+    "matrice de passage",
+    "matrice triangulaire"
+  ],
+  "methods": [
+    "développement par la formule du binôme",
+    "analyse du degré des polynômes",
+    "construction de la matrice de passage dans la base canonique",
+    "vérification de l'inversibilité par la structure triangulaire"
+  ],
+  "objects": [
+    "famille de polynômes",
+    "polynôme de degré k",
+    "matrice carrée",
+    "base canonique"
+  ],
+  "content_hash": "7051c484ced45167622aded3b4c567e1477e0939d613b12db7c710af1eb62764",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:48:19.172Z"
+}

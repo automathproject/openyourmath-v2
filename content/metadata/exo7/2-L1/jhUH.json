@@ -1,26 +1,26 @@
 {
   "uuid": "jhUH",
   "source_path": "exo7/2-L1/jhUH.tex",
-  "summary": "Démontrer l'existence d'un intervalle autour d'un point où la valeur absolue d'une fonction est bornée inférieurement par la moitié de sa limite positive en ce point.",
+  "summary": "Démontrer que si la limite d'une fonction en un point est strictement positive, alors la fonction est bornée inférieurement par une constante positive dans un voisinage de ce point. L'exercice porte sur la caractérisation locale du signe d'une fonction à partir de sa limite.",
   "concepts": [
-    "limite de fonction",
-    "continuité",
-    "valeur absolue",
-    "bornes inférieures",
-    "intervalle ouvert"
+    "limite d'une fonction",
+    "définition epsilon-delta",
+    "voisinage",
+    "bornes locales"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la limite"
+    "choix du paramètre epsilon",
+    "inégalité triangulaire",
+    "raisonnement par contraposée implicite via la définition"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle contenant un point",
-    "valeur absolue de la fonction"
+    "fonction réelle d'une variable",
+    "limite finie",
+    "intervalle ouvert"
   ],
-  "content_hash": "dc9942db7a881d8b9290aa98da5e53f4c0ae5bf535ffd8163ec484c40a23aa7b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:23:41.750Z",
+  "content_hash": "22365a3745635ce088f1aeef580e6d48ad1660e43f00ce099ba55e3575b623df",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:44:24.497Z",
   "previous_content_hash": "560cd0ddcc696744c17fe263190531e1caf05960e2237b7eb6593c243cd40bd0",
   "revalidated_at": "2026-09-01T13:56:31.687Z"
 }

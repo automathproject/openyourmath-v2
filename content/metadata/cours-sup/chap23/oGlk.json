@@ -1,0 +1,27 @@
+{
+  "uuid": "oGlk",
+  "source_path": "cours-sup/chap23/oGlk.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des suites réelles vérifiant une relation de récurrence linéaire d'ordre 2 constitue un sous-espace vectoriel de l'espace des suites. Il s'agit ensuite de déterminer la condition nécessaire et suffisante pour qu'une suite géométrique de raison donnée appartienne à cet ensemble.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "stabilité par combinaison linéaire",
+    "relation de récurrence linéaire",
+    "suite géométrique",
+    "polynôme caractéristique"
+  ],
+  "methods": [
+    "vérification des axiomes d'un sous-espace vectoriel",
+    "substitution dans la relation de récurrence",
+    "factorisation par un terme commun",
+    "résolution d'une équation polynomiale"
+  ],
+  "objects": [
+    "espace vectoriel des suites réelles",
+    "suite récurrente linéaire d'ordre 2",
+    "suite géométrique",
+    "polynôme du second degré"
+  ],
+  "content_hash": "69fef3529ebec0ddfb583f7213be71c02f216d3cdea6da5f996a9104ae0af139",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:03:59.955Z"
+}

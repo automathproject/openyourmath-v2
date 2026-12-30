@@ -1,0 +1,28 @@
+{
+  "uuid": "dmdX",
+  "source_path": "cours-sup/chap13/dmdX.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction définie par une intégrale dépendant de la borne supérieure est solution d'une équation différentielle linéaire du second ordre à coefficients constants, puis de déterminer l'ensemble des solutions de cette équation. Le contexte est purement analytique, sans application concrète.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "équation différentielle linéaire du second ordre",
+    "dérivabilité d'une fonction définie par une intégrale",
+    "solution particulière",
+    "solution homogène",
+    "continuité des fonctions"
+  ],
+  "methods": [
+    "décomposition trigonométrique de l'intégrande",
+    "calcul de primitives",
+    "dérivation de fonctions composées",
+    "superposition des solutions"
+  ],
+  "objects": [
+    "intégrale dépendant d'un paramètre",
+    "fonction continue",
+    "équation différentielle y'' + y = g(x)",
+    "combinaison linéaire de sinus et cosinus"
+  ],
+  "content_hash": "3050e6e21458b993ae23c025c89082602ffa97702c26290d317c1f547c09dfd6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:33:01.035Z"
+}

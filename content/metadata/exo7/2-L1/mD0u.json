@@ -1,28 +1,28 @@
 {
   "uuid": "mD0u",
   "source_path": "exo7/2-L1/mD0u.tex",
-  "summary": "Calculer trois intégrales définies impliquant des fonctions trigonométriques et des racines carrées. Les intégrales présentent des structures variées nécessitant des techniques d'intégration adaptées.",
+  "summary": "L'exercice demande le calcul de trois intégrales définies impliquant des fonctions trigonométriques et des racines carrées de polynômes.",
   "concepts": [
     "intégrale définie",
-    "fonctions trigonométriques",
-    "fonctions rationnelles",
-    "intégration de fonctions composées",
-    "simplification d'intégrandes"
+    "périodicité",
+    "expression conjuguée",
+    "primitive",
+    "substitution trigonométrique"
   ],
   "methods": [
-    "intégration par parties",
     "changement de variable",
-    "rationalisation",
-    "décomposition en fractions partielles"
+    "intégration par parties",
+    "linéarisation",
+    "simplification algébrique"
   ],
   "objects": [
-    "intégrale de fonction trigonométrique",
-    "intégrale de fonction rationnelle",
-    "intégrale de fonction composée"
+    "fonction trigonométrique",
+    "fonction irrationnelle",
+    "intégrale"
   ],
-  "content_hash": "3fec53fc4c0ffe37049876c1e47a442d7e54f4372a3c930a047271fe4d91e726",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:36:13.463Z",
+  "content_hash": "b3a2b32f6a09a8aae3c2a0cc75fa1e74eca5a71640f62f942b95880957c8edaa",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:45:44.896Z",
   "previous_content_hash": "219b729bcc9b3e44aea31395d73407c08824c3b617289284b6cac928a3455f87",
   "revalidated_at": "2026-09-01T13:56:31.980Z"
 }

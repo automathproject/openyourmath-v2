@@ -1,27 +1,25 @@
 {
   "uuid": "1BJb",
   "source_path": "exo7/2-L1/1BJb.tex",
-  "summary": "Étude de la limite en l'infini d'un quotient de deux polynômes réels, selon leurs degrés et leurs coefficients.",
+  "summary": "L'exercice demande l'étude de la limite à l'infini du quotient de deux polynômes à coefficients réels. Le résultat doit être déterminé en fonction des degrés et des coefficients dominants des deux polynômes.",
   "concepts": [
-    "limite de fonctions réelles",
+    "limite de fonction",
     "polynôme",
-    "degré d'un polynôme",
+    "équivalence de fonctions",
     "comportement asymptotique",
-    "comparaison des degrés"
+    "coefficient dominant"
   ],
   "methods": [
-    "analyse des degrés",
-    "comparaison des termes dominants",
-    "étude des coefficients"
+    "factorisation du terme de plus haut degré",
+    "comparaison des degrés"
   ],
   "objects": [
-    "polynôme P",
-    "polynôme Q",
-    "quotient P(x)/Q(x)"
+    "quotient de polynômes",
+    "fonction rationnelle"
   ],
-  "content_hash": "38ed8df528a0744aa91548ed3c1d9208d36450d1ecb00004f057711dd09df6de",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:13:31.590Z",
+  "content_hash": "ec5241d024e92756d4877ce451bc5dfb5178a2259c6df1193c7496bf2e52b0ee",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:52:58.550Z",
   "previous_content_hash": "dde5aefece57c824ec504ca699ef2b51c45bd22707cb43770049874a98893468",
   "revalidated_at": "2026-09-01T13:56:27.787Z"
 }

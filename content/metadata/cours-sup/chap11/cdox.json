@@ -1,0 +1,27 @@
+{
+  "uuid": "cdox",
+  "source_path": "cours-sup/chap11/cdox.tex",
+  "summary": "Déterminer les limites de six fonctions réelles en un point donné (0 ou 1) en utilisant les équivalents infinitésimaux des fonctions usuelles. L'exercice porte sur le calcul de limites de fractions et de sommes impliquant des fonctions trigonométriques, hyperboliques et logarithmiques.",
+  "concepts": [
+    "équivalent infinitésimal",
+    "limite de fonction",
+    "fonctions usuelles",
+    "indétermination",
+    "asymptote"
+  ],
+  "methods": [
+    "développement limité au premier ordre",
+    "changement de variable",
+    "linéarité des équivalents",
+    "addition de termes équivalents"
+  ],
+  "objects": [
+    "fraction de fonctions",
+    "fonction trigonométrique",
+    "fonction hyperbolique",
+    "fonction logarithmique"
+  ],
+  "content_hash": "dcd1c302f728fe004567eaf1de6679e2c0d175c5b8665e504232215373c96ba2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:44:52.194Z"
+}

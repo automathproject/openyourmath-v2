@@ -1,0 +1,27 @@
+{
+  "uuid": "e7Sp",
+  "source_path": "cours-sup/chap12/e7Sp.tex",
+  "summary": "Démontrer l'existence d'un point c dans l'intervalle ouvert ]a,b[ tel que l'écart entre la moyenne des valeurs aux extrémités et la valeur au centre soit égal à un terme impliquant la dérivée seconde en c. L'exercice s'inscrit dans le cadre de l'analyse des fonctions réelles de classe C² sur un segment.",
+  "concepts": [
+    "théorème de Rolle",
+    "théorème des accroissements finis",
+    "dérivabilité",
+    "fonction de classe C²",
+    "existence d'un point critique"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "application itérée du théorème de Rolle",
+    "application du théorème des accroissements finis",
+    "détermination d'une constante par condition aux limites"
+  ],
+  "objects": [
+    "fonction réelle de deux variables",
+    "dérivée seconde",
+    "segment fermé",
+    "moyenne arithmétique"
+  ],
+  "content_hash": "698f12978b3e69c4db249325b2de458e4a4ce859f72bb1df0a31b2897a739b01",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:32:47.847Z"
+}

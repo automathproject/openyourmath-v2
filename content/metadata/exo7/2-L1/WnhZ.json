@@ -1,23 +1,27 @@
 {
   "uuid": "WnhZ",
   "source_path": "exo7/2-L1/WnhZ.tex",
-  "summary": "Calcul des fonctions hyperboliques composées ch(a+b), sh(a+b) et tanh(a+b) à partir des valeurs en a et b.",
+  "summary": "Démontrer les formules d'addition pour les fonctions hyperboliques cosinus, sinus et tangente. L'exercice consiste à exprimer les valeurs de ces fonctions en a+b à partir de leurs valeurs respectives en a et en b.",
   "concepts": [
     "fonctions hyperboliques",
     "formules d'addition",
-    "trigonométrie hyperbolique"
+    "définition par l'exponentielle",
+    "propriétés algébriques des fonctions"
   ],
   "methods": [
-    "formules d'addition",
-    "identités hyperboliques"
+    "développement du produit",
+    "demi-somme et demi-différence",
+    "division par le cosinus hyperbolique"
   ],
   "objects": [
-    "fonctions hyperboliques",
-    "expressions algébriques"
+    "fonction cosinus hyperbolique",
+    "fonction sinus hyperbolique",
+    "fonction tangente hyperbolique",
+    "exponentielle"
   ],
-  "content_hash": "32f9891127f51d7f0bd37db8febd3c270400a90e1729308fd66344c736afd9b7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:19:33.528Z",
+  "content_hash": "72f366396398e967494f488dceba7a11ba786fcb27e9ea95dd6f72e553b6b121",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:43:22.979Z",
   "previous_content_hash": "848dcd8a517415cf4472eaca71ed1ded98fe59c889c7691acd971954f122f987",
   "revalidated_at": "2026-09-01T13:56:30.154Z"
 }

@@ -1,0 +1,26 @@
+{
+  "uuid": "FMk9",
+  "source_path": "cours-sup/chap23/FMk9.tex",
+  "summary": "Déterminer si quatre ensembles définis par des équations ou inéquations dans le plan sont des sous-espaces vectoriels de R². L'exercice demande d'appliquer les critères de stabilité par combinaison linéaire ou d'identifier la nature géométrique des ensembles (droite vectorielle, cercle, demi-plan).",
+  "concepts": [
+    "sous-espace vectoriel",
+    "stabilité par combinaison linéaire",
+    "espace vectoriel",
+    "droite vectorielle",
+    "élément neutre"
+  ],
+  "methods": [
+    "vérification de la stabilité par addition et multiplication scalaire",
+    "recherche d'un contre-exemple",
+    "vérification de l'appartenance du vecteur nul"
+  ],
+  "objects": [
+    "partie de R²",
+    "ensemble défini par une inéquation",
+    "ensemble défini par une équation",
+    "vecteur nul"
+  ],
+  "content_hash": "68d091fdb6b0c054de288f38c7309cb9037fcf394d6663afbe7db1dc628800c2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:50:30.864Z"
+}

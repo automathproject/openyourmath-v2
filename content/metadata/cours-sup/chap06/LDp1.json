@@ -1,0 +1,28 @@
+{
+  "uuid": "LDp1",
+  "source_path": "cours-sup/chap06/LDp1.tex",
+  "summary": "Étude complète et construction de la courbe définie par l'équation polaire rho = 1 - tan(2theta). L'exercice demande de déterminer le domaine de définition, d'exploiter la périodicité et les symétries pour restreindre l'étude, d'analyser les variations et d'identifier les asymptotes de la branche infinie.",
+  "concepts": [
+    "coordonnées polaires",
+    "périodicité des fonctions trigonométriques",
+    "symétrie par rotation",
+    "asymptote oblique",
+    "taux d'accroissement",
+    "équivalents infinitésimaux"
+  ],
+  "methods": [
+    "étude des variations par dérivée",
+    "calcul de la limite de la pente",
+    "calcul de la distance à la droite asymptote",
+    "développement asymptotique"
+  ],
+  "objects": [
+    "courbe polaire",
+    "fonction trigonométrique",
+    "branche infinie",
+    "droite asymptote"
+  ],
+  "content_hash": "90c3ebf2f6f1e4aab4e322c6155b1c948364c9b087ba0cdf9bfc9cdb270a7e30",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:59:13.281Z"
+}

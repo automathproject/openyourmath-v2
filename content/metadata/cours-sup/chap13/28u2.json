@@ -1,0 +1,27 @@
+{
+  "uuid": "28u2",
+  "source_path": "cours-sup/chap13/28u2.tex",
+  "summary": "L'exercice demande de calculer la limite d'une suite d'intégrales dépendant d'un entier n et d'établir une relation de récurrence entre ces termes. L'objectif final est d'en déduire la limite de la somme partielle de la série des inverses des factorielles.",
+  "concepts": [
+    "intégrale définie",
+    "limite de suite",
+    "théorème des gendarmes",
+    "somme télescopique",
+    "convergence de série",
+    "nombre e"
+  ],
+  "methods": [
+    "intégration par parties",
+    "majoration",
+    "calcul de limite"
+  ],
+  "objects": [
+    "suite d'intégrales",
+    "somme partielle",
+    "fonction exponentielle",
+    "factorielle"
+  ],
+  "content_hash": "f5ad35d4f4d58b346ff3642567aac440852db0641c8b127b1fbfa13c9399870b",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:29:35.012Z"
+}

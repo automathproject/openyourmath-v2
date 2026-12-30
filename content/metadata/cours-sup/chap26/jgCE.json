@@ -1,0 +1,27 @@
+{
+  "uuid": "jgCE",
+  "source_path": "cours-sup/chap26/jgCE.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée d'ordre 3 dont les éléments sont des sommes de puissances de trois variables. L'exercice met en jeu la structure algébrique de la matrice pour simplifier le calcul du déterminant.",
+  "concepts": [
+    "multilinéarité du déterminant",
+    "alternance du déterminant",
+    "déterminant de Vandermonde",
+    "propriété multiplicative du déterminant",
+    "décomposition matricielle"
+  ],
+  "methods": [
+    "développement par multilinéarité",
+    "factorisation de matrice",
+    "mise en évidence de facteurs communs",
+    "reconnaissance de la forme de Vandermonde"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 3",
+    "déterminant",
+    "vecteurs colonnes",
+    "polynôme symétrique"
+  ],
+  "content_hash": "d5e383251f94e5b864be4144dab9d85aaff40c98927aecd8f9874f234e37726b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:57:34.282Z"
+}

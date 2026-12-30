@@ -1,26 +1,29 @@
 {
   "uuid": "wL9v",
   "source_path": "exo7/2-L1/wL9v.tex",
-  "summary": "L'exercice demande de prouver deux égalités impliquant des fonctions circulaires inverses. La première égalité concerne la relation entre des arctangentes et π/4, tandis que la seconde implique une somme d'arcsines égale à π/2.",
+  "summary": "Démontrer deux identités trigonométriques impliquant des combinaisons linéaires d'arctangentes et d'arcsinus de fractions rationnelles. L'exercice consiste à prouver que ces expressions valent respectivement pi/4 et pi/2.",
   "concepts": [
-    "fonction circulaire inverse",
-    "identité trigonométrique",
-    "relation entre arctangente et arcsine",
-    "valeur remarquable"
+    "fonctions circulaires inverses",
+    "formules de l'angle double",
+    "formules d'addition des angles",
+    "bijection des fonctions trigonométriques",
+    "relation entre arcsinus et arccosinus"
   ],
   "methods": [
-    "simplification d'expression",
-    "utilisation de formules d'addition",
-    "comparaison d'angles"
+    "calcul de la tangente d'une somme ou différence d'angles",
+    "détermination de l'angle par sa tangente et son intervalle de définition",
+    "calcul du cosinus d'une somme d'angles",
+    "utilisation de la relation complémentaire arcsinus-arccosinus"
   ],
   "objects": [
-    "arctangente",
-    "arcsine",
-    "angle remarquable"
+    "somme d'arctangentes",
+    "somme d'arcsinus",
+    "fraction rationnelle",
+    "constante pi"
   ],
-  "content_hash": "e18c9166fbb074900f2086c9e49c46e3b9dab57e6ae58ff27737872374130c40",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:07:59.872Z",
+  "content_hash": "78fcd927acc7d89440576bd9aedb4205d016dff4465b458ee24cad2b0c9781a4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:31:31.814Z",
   "previous_content_hash": "2a866255ddc258fc363eee97bccef90fcffbc01812555bd076d8043833507698",
   "revalidated_at": "2026-09-01T13:56:32.817Z"
 }

@@ -1,0 +1,28 @@
+{
+  "uuid": "ePdo",
+  "source_path": "cours-sup/chap05/ePdo.tex",
+  "summary": "Résolution de sept équations différentielles linéaires du premier ordre à coefficients variables sur l'ensemble des réels. L'exercice demande de déterminer l'ensemble des solutions générales pour chaque équation donnée.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "solution générale",
+    "solution particulière",
+    "équation homogène associée",
+    "coefficients variables"
+  ],
+  "methods": [
+    "normalisation de l'équation différentielle",
+    "résolution de l'équation homogène",
+    "variation de la constante",
+    "intégration immédiate"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction inconnue",
+    "fonctions trigonométriques",
+    "fonctions hyperboliques",
+    "exponentielle"
+  ],
+  "content_hash": "18d0b669e12708b8190a304b3abdf4119e6e5e7d43996c46f8728ec644ccdf26",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:33:12.159Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "lcbR",
+  "source_path": "cours-sup/chap08/lcbR.tex",
+  "summary": "Calcul de huit sommes de coefficients binomiaux pondérés par des puissances de k, des termes alternés ou des fractions. L'exercice s'inscrit dans le cadre du dénombrement et de l'algèbre combinatoire, en exploitant les propriétés algébriques du binôme de Newton.",
+  "concepts": [
+    "formule du binôme de Newton",
+    "coefficient binomial",
+    "somme de coefficients binomiaux",
+    "dérivation des polynômes",
+    "intégration des polynômes",
+    "propriétés de symétrie des coefficients binomiaux"
+  ],
+  "methods": [
+    "substitution de valeurs dans le développement du binôme",
+    "dérivation terme à terme",
+    "intégration terme à terme",
+    "combinaison linéaire de sommes"
+  ],
+  "objects": [
+    "somme de coefficients binomiaux",
+    "polynôme (1+x)^n",
+    "somme alternée",
+    "somme pondérée par k ou k^2"
+  ],
+  "content_hash": "df4980def0684f6bde98f78442879be294ec123359e59e110de69bd5019c9b23",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:09:54.897Z"
+}

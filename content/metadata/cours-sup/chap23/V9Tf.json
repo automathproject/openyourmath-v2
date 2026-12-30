@@ -1,0 +1,25 @@
+{
+  "uuid": "V9Tf",
+  "source_path": "cours-sup/chap23/V9Tf.tex",
+  "summary": "Démontrer que si un sous-espace vectoriel C contient un facteur A d'une somme directe E = A ⊕ B, alors C est lui-même la somme directe de A et de l'intersection B ∩ C. L'exercice porte sur la structure des sous-espaces supplémentaires dans un espace vectoriel.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "supplémentaire",
+    "intersection de sous-espaces",
+    "décomposition unique"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "décomposition d'un vecteur selon une somme directe",
+    "analyse de l'intersection"
+  ],
+  "objects": [
+    "sous-espace vectoriel",
+    "somme directe",
+    "intersection de sous-espaces"
+  ],
+  "content_hash": "84632ff8332c72e0ad707d05a9d1ee3b4c27d9ce414ff3a82e5cd47717f09732",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:56:27.463Z"
+}

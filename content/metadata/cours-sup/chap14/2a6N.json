@@ -1,0 +1,27 @@
+{
+  "uuid": "2a6N",
+  "source_path": "cours-sup/chap14/2a6N.tex",
+  "summary": "Déterminer un équivalent asymptotique de trois suites numériques dont le terme général implique des fonctions élémentaires (exponentielle, logarithme, racine carrée) et des indices entiers. L'exercice se situe dans le cadre de l'analyse asymptotique en L1, nécessitant l'identification du terme dominant lorsque n tend vers l'infini.",
+  "concepts": [
+    "équivalent asymptotique",
+    "développement limité",
+    "convergence de suites",
+    "croissances comparées",
+    "asymptotique"
+  ],
+  "methods": [
+    "développement limité en zéro",
+    "factorisation du terme dominant",
+    "changement de variable",
+    "analyse des termes négligeables"
+  ],
+  "objects": [
+    "suite numérique",
+    "fonction exponentielle",
+    "fonction logarithme",
+    "racine carrée"
+  ],
+  "content_hash": "5388a3a2d7e2d2749689db186ed241216c12f84f826d2f44b2b56342e391ef4c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:01:40.121Z"
+}

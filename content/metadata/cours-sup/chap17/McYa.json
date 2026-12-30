@@ -1,0 +1,29 @@
+{
+  "uuid": "McYa",
+  "source_path": "cours-sup/chap17/McYa.tex",
+  "summary": "Déterminer l'existence et la valeur des limites en l'origine de six fonctions de deux variables réelles, incluant des expressions trigonométriques, hyperboliques et rationnelles. L'exercice met en jeu l'analyse du comportement asymptotique de ces fonctions lorsque les variables tendent simultanément vers zéro.",
+  "concepts": [
+    "limite de fonction de deux variables",
+    "coordonnées polaires",
+    "équivalents infinitésimaux",
+    "majoration de fonction",
+    "non-existence de limite",
+    "fonctions trigonométriques hyperboliques"
+  ],
+  "methods": [
+    "changement de coordonnées polaires",
+    "majoration par une fonction tendant vers zéro",
+    "étude de la restriction le long de courbes",
+    "développement asymptotique",
+    "utilisation d'identités trigonométriques"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "fraction rationnelle",
+    "produit de fonctions hyperboliques",
+    "expression trigonométrique"
+  ],
+  "content_hash": "6bb96f05a02c13740c5ab7d890efb3b8ea1deead01c65422a2276e735c59cda9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:12:22.846Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "TcRY",
+  "source_path": "cours-sup/chap17/TcRY.tex",
+  "summary": "L'exercice demande de prouver la régularité d'une fonction définie par changement de coordonnées polaires et d'établir les formules de transformation des dérivées partielles dans les deux sens. Il s'agit de relier les dérivées partielles d'une fonction de deux variables en coordonnées cartésiennes à celles de sa représentation en coordonnées polaires.",
+  "concepts": [
+    "dérivées partielles",
+    "règle de la chaîne",
+    "fonction composée",
+    "classe C1",
+    "coordonnées polaires",
+    "changement de variables"
+  ],
+  "methods": [
+    "application de la règle de la chaîne",
+    "résolution de système linéaire",
+    "combinaison linéaire d'équations"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivées partielles",
+    "coordonnées polaires"
+  ],
+  "content_hash": "36da1469c7b92f4402f23c611a84c8df283ef5fe7393f0110c8f271a7c61cc67",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:13:04.519Z"
+}

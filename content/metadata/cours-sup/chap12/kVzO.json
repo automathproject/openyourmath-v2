@@ -1,0 +1,29 @@
+{
+  "uuid": "kVzO",
+  "source_path": "cours-sup/chap12/kVzO.tex",
+  "summary": "Déterminer les extrema éventuels de trois fonctions réelles de variable réelle sur des domaines spécifiques (intervalle fermé, ensemble des réels). L'exercice met en évidence les cas où l'existence d'un extremum dépend de la compacité du domaine, de la monotonie ou de la non-dérivabilité en un point.",
+  "concepts": [
+    "extremum local et global",
+    "monotonie d'une fonction",
+    "dérivabilité",
+    "continuité",
+    "limite à l'infini",
+    "point critique"
+  ],
+  "methods": [
+    "étude des variations",
+    "analyse des limites aux bornes du domaine",
+    "vérification de la dérivabilité",
+    "identification des points non dérivables"
+  ],
+  "objects": [
+    "fonction rationnelle",
+    "polynôme",
+    "fonction valeur absolue",
+    "intervalle fermé",
+    "ensemble des réels"
+  ],
+  "content_hash": "221bb21af2b20b1753604b639aa02422be787bc35d7d85750e34ff677e79b6a1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:37:13.987Z"
+}

@@ -1,0 +1,27 @@
+{
+  "uuid": "xBik",
+  "source_path": "cours-sup/chap14/xBik.tex",
+  "summary": "Déterminer le développement asymptotique d'une fonction définie comme le produit d'une arctangente et d'un logarithme au voisinage de l'infini. En déduire l'équation de la courbe asymptote simple et la position relative de la courbe par rapport à cette asymptote.",
+  "concepts": [
+    "développement limité",
+    "développement asymptotique",
+    "courbe asymptote",
+    "position relative de courbes",
+    "propriété de l'arctangente"
+  ],
+  "methods": [
+    "changement de variable",
+    "développement limité en zéro",
+    "produit de développements limités",
+    "analyse du terme dominant"
+  ],
+  "objects": [
+    "fonction composée",
+    "produit de fonctions",
+    "logarithme népérien",
+    "arctangente"
+  ],
+  "content_hash": "fe096f7afe2cdf23a1a6c0a5ac53286715fad60bf34f4b303b338dc76f65b316",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:22:24.316Z"
+}

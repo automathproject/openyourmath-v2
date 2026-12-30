@@ -1,27 +1,27 @@
 {
   "uuid": "gGZ0",
   "source_path": "exo7/2-L1/gGZ0.tex",
-  "summary": "L'exercice demande de démontrer deux limites de fonctions réelles en utilisant la définition formelle de la limite. La première partie concerne une fonction trigonométrique avec un argument dépendant linéairement de x, et la seconde une fonction exponentielle avec un argument tendant vers l'infini négatif.",
+  "summary": "Démontrer l'existence de deux limites de fonctions réelles en utilisant strictement la définition epsilon-delta. L'exercice porte sur une fonction oscillante bornée et une fonction impliquant l'exponentielle, sans recourir aux théorèmes de composition ou aux équivalents.",
   "concepts": [
-    "limite de fonction",
-    "définition ε-δ de la limite",
-    "fonction continue",
-    "fonction trigonométrique",
-    "fonction exponentielle"
+    "définition epsilon-delta de la limite",
+    "borne supérieure",
+    "inégalité triangulaire",
+    "monotonie de la fonction exponentielle",
+    "limite à droite"
   ],
   "methods": [
-    "raisonnement par ε-δ",
-    "encadrement",
-    "approximation affine"
+    "encadrement par une fonction plus simple",
+    "choix du delta en fonction de epsilon",
+    "majoration de l'expression absolue"
   ],
   "objects": [
-    "fonction réelle",
-    "limite en un point",
-    "limite infinie"
+    "fonction trigonométrique composée",
+    "fonction exponentielle",
+    "valeur absolue"
   ],
-  "content_hash": "01809343e231e196587db2609ed92ee0b7fe7ec06a2fee3b5d4bb7a5e55b5032",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:22:03.139Z",
+  "content_hash": "2f18b5fa2b9073800afe272f8ffdf8acf677bf689e87b7ee27aa71fdbf650ae8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:11:40.713Z",
   "previous_content_hash": "c673d41f43e9ea859c94e8a8effedc2a0ec6a30ed21db7c320b6827d4443f612",
   "revalidated_at": "2026-09-01T13:56:31.137Z"
 }

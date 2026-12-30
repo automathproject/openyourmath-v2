@@ -1,0 +1,28 @@
+{
+  "uuid": "W2nX",
+  "source_path": "cours-sup/chap24/W2nX.tex",
+  "summary": "Calculer la dimension de l'intersection de deux hyperplans distincts dans un espace vectoriel de dimension finie. L'exercice s'appuie sur la structure des sous-espaces vectoriels et la relation entre les dimensions des sommes et intersections.",
+  "concepts": [
+    "hyperplan",
+    "formule de Grassmann",
+    "dimension d'un espace vectoriel",
+    "forme linéaire",
+    "noyau d'une application linéaire",
+    "sous-espace vectoriel"
+  ],
+  "methods": [
+    "application de la formule de Grassmann",
+    "raisonnement par l'absurde",
+    "restriction d'une forme linéaire",
+    "identification d'un hyperplan comme noyau"
+  ],
+  "objects": [
+    "espace vectoriel de dimension finie",
+    "intersection de sous-espaces",
+    "somme de sous-espaces",
+    "dual d'un espace vectoriel"
+  ],
+  "content_hash": "8afd91de9aeca360c62895c2c7406eab4e2eed04158bb3d207ea661549c1030c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:56:39.748Z"
+}

@@ -1,27 +1,27 @@
 {
   "uuid": "BhBw",
   "source_path": "exo7/2-L1/BhBw.tex",
-  "summary": "On étudie la convergence d'une intégrale impropre de la forme ∫(f(t)/t) dt de T à +∞, où f est une fonction continue et périodique. L'énoncé demande de montrer l'équivalence entre cette convergence et la condition m=0, où m est la moyenne de f sur une période.",
+  "summary": "L'exercice demande de déterminer la condition nécessaire et suffisante sur la valeur moyenne d'une fonction continue et périodique pour que l'intégrale impropre de cette fonction pondérée par l'inverse de la variable converge sur l'intervalle $[T, +\\infty[$.",
   "concepts": [
     "intégrale impropre",
-    "fonction périodique",
-    "moyenne d'une fonction",
     "convergence d'intégrale",
-    "critère de convergence"
+    "fonction périodique",
+    "valeur moyenne d'une fonction",
+    "fonction bornée"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "utilisation de la périodicité",
-    "analyse de la moyenne"
+    "intégration par parties",
+    "décomposition d'une fonction",
+    "étude de la convergence"
   ],
   "objects": [
     "fonction continue",
-    "intégrale impropre",
-    "moyenne périodique"
+    "intégrale généralisée",
+    "primitive d'une fonction périodique"
   ],
-  "content_hash": "ad87b82d6d169050e2b3000308f4890938c55b4b60190c2be1cae31216160475",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:31:40.605Z",
+  "content_hash": "2e3f7be65b6b42d0b283adea76cb5f6bf48480c961ceae152360da241c7eacb7",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:33:26.816Z",
   "previous_content_hash": "7081069e21223c5319afeef03ec817a792152255e6c24bc2854a9c6426a7aa1c",
   "revalidated_at": "2026-09-01T13:56:28.441Z"
 }

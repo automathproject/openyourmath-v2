@@ -1,0 +1,28 @@
+{
+  "uuid": "gsyZ",
+  "source_path": "cours-sup/chap11/gsyZ.tex",
+  "summary": "L'exercice demande de caractériser l'ensemble des fonctions continues sur [0,1] satisfaisant une équation fonctionnelle de Jensen (conservation du milieu). Il s'agit de démontrer que cet ensemble forme un sous-espace vectoriel, que la seule fonction nulle aux bornes est la fonction identiquement nulle, et que les seules solutions sont les fonctions affines.",
+  "concepts": [
+    "équation fonctionnelle",
+    "sous-espace vectoriel",
+    "densité d'un sous-ensemble",
+    "continuité",
+    "fonction affine",
+    "image continue d'une suite"
+  ],
+  "methods": [
+    "vérification de la stabilité par combinaison linéaire",
+    "récurrence sur les dyadiques",
+    "argument de densité",
+    "construction d'une fonction auxiliaire"
+  ],
+  "objects": [
+    "ensemble de fonctions continues",
+    "fonction affine",
+    "ensemble des nombres dyadiques",
+    "suite convergente"
+  ],
+  "content_hash": "2e98cfa9dac7224f948ec56c74fe23e44ac9f08d2c0ab4181efab2b5a8db361a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:35:59.686Z"
+}

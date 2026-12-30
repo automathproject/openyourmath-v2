@@ -1,27 +1,30 @@
 {
   "uuid": "Dg5I",
   "source_path": "exo7/2-L1/Dg5I.tex",
-  "summary": "Tracer les courbes des fonctions f(x) = sin(Arcsin x) et f(x) = Arcsin(sin x). L'énoncé demande de visualiser graphiquement ces fonctions circulaires inverses.",
+  "summary": "L'exercice demande de tracer les courbes représentatives des fonctions composées sin(Arcsin x) et Arcsin(sin x). Il s'agit de déterminer l'expression analytique de ces fonctions sur leurs domaines de définition respectifs afin de visualiser leurs propriétés géométriques.",
   "concepts": [
-    "fonction circulaire inverse",
-    "fonction sinus",
-    "fonction Arcsinus",
-    "graphique de fonction",
+    "fonction réciproque",
+    "périodicité",
+    "parité",
     "domaine de définition",
-    "parité d'une fonction"
+    "composition de fonctions",
+    "propriétés trigonométriques"
   ],
   "methods": [
-    "tracé de courbe",
-    "analyse de la parité",
-    "étude du domaine de définition"
+    "analyse par intervalles",
+    "utilisation de la périodicité",
+    "identification de la fonction identité",
+    "construction de courbe par morceaux"
   ],
   "objects": [
-    "fonction f(x) = sin(Arcsin x)",
-    "fonction f(x) = Arcsin(sin x)"
+    "fonction sinus",
+    "fonction arcsinus",
+    "fonction composée",
+    "courbe représentative"
   ],
-  "content_hash": "f850b2347e5964ab80b2d6f65ab8fa3637a28ce47ead18724309338c2e237d87",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:56:37.782Z",
+  "content_hash": "4a036bb0ac6f69222d3ee3ef04a01582b9f6a8cedfe7728eb4ccaa7f24b10bc0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:21:16.004Z",
   "previous_content_hash": "34e414d122265834065c2d00922cba5f033f9edc717c082d83fdcefceceba3bb",
   "revalidated_at": "2026-09-01T13:56:28.621Z"
 }

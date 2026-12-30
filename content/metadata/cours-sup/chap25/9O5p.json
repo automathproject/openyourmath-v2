@@ -1,0 +1,27 @@
+{
+  "uuid": "9O5p",
+  "source_path": "cours-sup/chap25/9O5p.tex",
+  "summary": "Calcul de six déterminants d'ordre 3 en utilisant diverses techniques algébriques. L'exercice met en pratique la règle de Sarrus, le développement par cofacteurs et les opérations élémentaires sur les lignes ou colonnes pour simplifier la matrice avant le calcul final.",
+  "concepts": [
+    "déterminant",
+    "propriétés des déterminants",
+    "développement par cofacteurs",
+    "règle de Sarrus",
+    "opérations élémentaires sur les lignes",
+    "opérations élémentaires sur les colonnes"
+  ],
+  "methods": [
+    "application de la règle de Sarrus",
+    "développement suivant une ligne ou une colonne",
+    "combinaison linéaire de lignes",
+    "combinaison linéaire de colonnes",
+    "mise en évidence de zéros"
+  ],
+  "objects": [
+    "matrice carrée d'ordre 3",
+    "déterminant"
+  ],
+  "content_hash": "14c5eaeae87f2586f872afee18ab13b693390fbee06790694abdc1952da4d800",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:49:06.097Z"
+}

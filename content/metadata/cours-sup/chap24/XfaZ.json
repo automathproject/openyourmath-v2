@@ -1,0 +1,26 @@
+{
+  "uuid": "XfaZ",
+  "source_path": "cours-sup/chap24/XfaZ.tex",
+  "summary": "Démontrer que des familles spécifiques de nombres complexes constituent une base de l'espace vectoriel C selon le corps scalaire (R ou C). L'exercice implique de vérifier les propriétés de liberté et de génération pour déterminer la dimension de l'espace.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "liberté d'une famille de vecteurs",
+    "génération d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "structure d'espace vectoriel sur un corps"
+  ],
+  "methods": [
+    "vérification de la liberté par combinaison linéaire nulle",
+    "vérification de la génération par écriture d'un vecteur général",
+    "argument de dimension pour la génération"
+  ],
+  "objects": [
+    "famille de nombres complexes",
+    "espace vectoriel C",
+    "corps scalaire R",
+    "corps scalaire C"
+  ],
+  "content_hash": "b5b7c99258c06a2611b0dc7dce85bfdc1fc18531e79a629e5831848658e31195",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:57:22.148Z"
+}

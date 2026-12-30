@@ -1,30 +1,30 @@
 {
   "uuid": "CS7i",
   "source_path": "exo7/2-L1/CS7i.tex",
-  "summary": "Calcul des dérivées de quatre fonctions réelles de la variable x, dont certaines impliquent des compositions de fonctions trigonométriques, exponentielles et logarithmiques.",
+  "summary": "Calculer les dérivées de quatre fonctions réelles de variable réelle, impliquant des compositions de fonctions élémentaires (racine carrée, exponentielle, logarithme, puissance). L'exercice nécessite de déterminer les domaines de dérivabilité et d'appliquer les règles de dérivation des fonctions composées et des fractions.",
   "concepts": [
     "dérivabilité",
     "fonction composée",
-    "fonction exponentielle",
-    "fonction trigonométrique",
-    "fonction logarithmique",
-    "fonction puissance"
+    "règle de dérivation des fractions",
+    "dérivée de la fonction logarithme",
+    "dérivée de la fonction exponentielle",
+    "dérivée de la fonction racine carrée",
+    "dérivée de la fonction puissance"
   ],
   "methods": [
-    "dérivation de fonctions composées",
-    "règle de dérivation des quotients",
-    "dérivation des fonctions exponentielles",
-    "dérivation des fonctions trigonométriques"
+    "règle de dérivation de la fonction composée",
+    "simplification algébrique",
+    "analyse du domaine de définition",
+    "calcul de la dérivée d'une fraction"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction composée",
-    "fonction exponentielle",
-    "fonction trigonométrique",
-    "fonction logarithmique",
-    "fonction puissance"
+    "fonction réelle de variable réelle",
+    "expression trigonométrique",
+    "fraction rationnelle en exponentielle",
+    "logarithme d'une expression trigonométrique",
+    "racine cubique d'un polynôme"
   ],
-  "content_hash": "08f728e48efbd7e54db9491708e5ea34953abb0c5df5f35f167b0226f0be9eda",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:00:04.303Z"
+  "content_hash": "fdee58d90b0ebb13246a48a6ced0250f31dc74ff22ed8235f98b564af4651f2e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:17:44.887Z"
 }

@@ -1,32 +1,28 @@
 {
   "uuid": "pp5x",
   "source_path": "exo7/2-L1/pp5x.tex",
-  "summary": "Calculer les primitives de six fonctions différentes impliquant des combinaisons de polynômes, exponentielles, trigonométriques et hyperboliques.",
+  "summary": "L'exercice demande le calcul de primitives pour six fonctions différentes impliquant des expressions exponentielles, trigonométriques et hyperboliques.",
   "concepts": [
-    "primitive d'une fonction",
-    "intégration de fonctions trigonométriques",
-    "intégration de fonctions hyperboliques",
-    "changement de variable",
-    "intégration par parties",
-    "décomposition de fraction rationnelle"
+    "primitive",
+    "fonction trigonométrique",
+    "fonction hyperbolique",
+    "fonction rationnelle",
+    "linéarisation"
   ],
   "methods": [
     "changement de variable",
-    "intégration par parties",
-    "décomposition de fraction rationnelle",
-    "identités trigonométriques",
-    "identités hyperboliques"
+    "décomposition en éléments simples",
+    "substitution trigonométrique",
+    "utilisation d'identités trigonométriques"
   ],
   "objects": [
-    "fonction polynomiale",
-    "fonction exponentielle",
-    "fonction trigonométrique",
-    "fonction hyperbolique",
-    "primitive"
+    "fonction réelle",
+    "expression rationnelle",
+    "fonction composée"
   ],
-  "content_hash": "d420e4b8878c5a944a3a2e5fee0dc505c6c48399d4ba4722170dc516f535893d",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:36:21.070Z",
+  "content_hash": "c45ba8703af2a9145dd536ccf3c573ff7148497f69baae5c1a5b5ba04e90fe9d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:46:57.742Z",
   "previous_content_hash": "ffa13458c811d5999dc17978720d04fdf8e1115be8e5b02c7696ff2500fd603c",
   "revalidated_at": "2026-09-01T13:56:32.336Z"
 }

@@ -1,25 +1,28 @@
 {
   "uuid": "NZXq",
   "source_path": "exo7/2-L1/NZXq.tex",
-  "summary": "L'exercice demande de prouver une propriété sur les zéros des dérivées successives d'une fonction infiniment dérivable et bornée, puis d'en déduire un résultat sur le nombre minimal de zéros de ces dérivées.",
+  "summary": "Démontrer que si une fonction de classe C^infini bornée possède une dérivée d'ordre k admettant un nombre fini de zéros, alors les dérivées intermédiaires tendent vers zéro à l'infini. En déduire par récurrence que cette dérivée d'ordre k s'annule au moins k-1 fois sur la droite réelle.",
   "concepts": [
-    "fonction de classe C^∞",
-    "dérivée d'ordre k",
-    "zéro d'une fonction",
-    "limite en ±∞",
-    "bornitude"
+    "théorème de Rolle",
+    "monotonie",
+    "limite à l'infini",
+    "dérivabilité",
+    "récurrence",
+    "propriété des valeurs intermédiaires"
   ],
   "methods": [
-    "analyse des zéros des dérivées",
-    "raisonnement par l'absurde",
-    "utilisation de la bornitude"
+    "raisonnement par récurrence",
+    "analyse de la monotonie des dérivées",
+    "application du théorème des accroissements finis",
+    "étude des limites par propagation"
   ],
   "objects": [
-    "fonction réelle",
+    "fonction de classe C^infini",
     "dérivées successives",
-    "zéros de fonctions"
+    "zéros d'une fonction",
+    "fonction bornée"
   ],
-  "content_hash": "2e8ef46b7fd1827db123e6d48fb7f09d36537b323987d13b24b479ac87573139",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:06:49.088Z"
+  "content_hash": "6d471d1d7595eca3389111cf7ca7d3a74d2154162a7a8a4ab793e05bc43ee095",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:24:12.261Z"
 }

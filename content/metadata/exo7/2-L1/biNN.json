@@ -1,31 +1,32 @@
 {
   "uuid": "biNN",
   "source_path": "exo7/2-L1/biNN.tex",
-  "summary": "L'exercice demande de fournir des exemples de fonctions avec des propriétés de continuité spécifiques : une fonction continue non lipschitzienne sur [0,1], une fonction continue en un seul point, une fonction discontinue sur les rationnels et continue sur les irrationnels, une fonction continue avec des valeurs irrationnelles sauf en 0 et sur les rationnels non nuls, et d'analyser la continuité d'une fonction vérifiant une condition de limite.",
+  "summary": "Cet exercice demande de construire des contre-exemples précis pour illustrer les nuances de la continuité, la lipschitzianité et la régularité des fonctions réelles. Il inclut la recherche de fonctions continues sur des ensembles spécifiques (rationnels, irrationnels), la vérification de conditions de symétrie locale et la construction d'une bijection discontinue partout.",
   "concepts": [
-    "continuité",
-    "fonction lipschitzienne",
-    "continuité en un point",
+    "continuité d'une fonction",
+    "condition de Lipschitz",
+    "densité des rationnels dans les réels",
     "discontinuité",
-    "rationnels",
-    "irrationnels",
     "bijection",
-    "limite"
+    "limite d'une fonction"
   ],
   "methods": [
-    "analyse des propriétés de continuité",
-    "construction d'exemples"
+    "construction de contre-exemples",
+    "argument par suites",
+    "analyse de la bornitude du taux d'accroissement",
+    "vérification de la condition epsilon-delta",
+    "décomposition par morceaux"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle [0,1]",
-    "rationnels",
-    "irrationnels",
+    "fonction réelle d'une variable réelle",
+    "ensemble des nombres rationnels",
+    "ensemble des nombres irrationnels",
+    "intervalle fermé",
     "bijection"
   ],
-  "content_hash": "c25666cc6098b8e6b85994131660d35fa5cd12367061e12662a102286fda64df",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:20:41.647Z",
+  "content_hash": "9ef3faf0089e542b132ad6f2dae24e1d196ef11e8b64cd192db3f51f7856cdb8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:34:17.744Z",
   "previous_content_hash": "b8b478135a115b546d934d5affc78bf00bddee181c931abf6cf9c90b2e767c79",
   "revalidated_at": "2026-09-01T13:56:30.558Z"
 }

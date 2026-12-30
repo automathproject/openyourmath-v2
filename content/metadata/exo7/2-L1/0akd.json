@@ -1,27 +1,26 @@
 {
   "uuid": "0akd",
   "source_path": "exo7/2-L1/0akd.tex",
-  "summary": "L'exercice demande de prouver deux équivalents asymptotiques de fonctions lorsque f tend vers 0 en un point a : ln(1 + f) équivalent à f et e^f - 1 équivalent à f.",
+  "summary": "L'exercice demande de démontrer que les fonctions $\\ln(1+f)$ et $e^f-1$ sont équivalentes à la fonction $f$ au voisinage d'un point $a$, sachant que $f$ tend vers $0$ en ce point.",
   "concepts": [
-    "limite de fonctions",
-    "équivalence asymptotique",
-    "fonction logarithme",
-    "fonction exponentielle",
-    "développement limité"
+    "équivalence de fonctions",
+    "limite de fonction",
+    "continuité",
+    "dérivabilité",
+    "composition de fonctions"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de limites",
-    "utilisation de la définition d'équivalence asymptotique"
+    "étude de la limite du quotient",
+    "utilisation du nombre dérivé"
   ],
   "objects": [
-    "fonction ln(1 + f)",
-    "fonction e^f - 1",
-    "limite en un point"
+    "fonction logarithme népérien",
+    "fonction exponentielle",
+    "fonction réelle"
   ],
-  "content_hash": "240e95555632abde02ffb1f322e095af5537417fa2631a738690b2bd56706478",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:13:10.050Z",
+  "content_hash": "44b720f508ba99a12fcb25a28bac86edb099c1a72d2c0db554d20e304c5e2237",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:52:51.876Z",
   "previous_content_hash": "d005a803bd61631088506318a4b5844d0e4f0e1f866535bddd7bd2cfe63379c0",
   "revalidated_at": "2026-09-01T13:56:27.743Z"
 }

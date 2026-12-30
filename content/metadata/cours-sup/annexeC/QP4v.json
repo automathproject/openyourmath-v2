@@ -1,0 +1,27 @@
+{
+  "uuid": "QP4v",
+  "source_path": "cours-sup/annexeC/QP4v.tex",
+  "summary": "Calculer le développement limité à l'ordre 13 en 0 d'une fonction définie comme le produit d'une puissance de la fonction sinus hyperbolique et d'une puissance du logarithme. L'exercice met en jeu la manipulation algébrique des développements limités pour déterminer les coefficients des termes dominants.",
+  "concepts": [
+    "développement limité",
+    "produit de développements limités",
+    "puissance d'un développement limité",
+    "fonctions usuelles",
+    "asymptotique"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "élévation à une puissance entière",
+    "multiplication de séries formelles",
+    "truncation des termes d'ordre supérieur"
+  ],
+  "objects": [
+    "fonction sinus hyperbolique",
+    "fonction logarithme",
+    "produit de fonctions",
+    "polynôme tronqué"
+  ],
+  "content_hash": "ec58d3ff8dc45bc56b8387dbae9d0080688bbfa9321b67da3ef3447ffcf0b4fb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:10:42.665Z"
+}

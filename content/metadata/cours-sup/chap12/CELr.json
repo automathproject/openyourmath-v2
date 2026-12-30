@@ -1,0 +1,25 @@
+{
+  "uuid": "CELr",
+  "source_path": "cours-sup/chap12/CELr.tex",
+  "summary": "Démontrer l'équivalence de la convexité d'une fonction deux fois dérivable et de celle d'une fonction transformée par l'application t -> t f(1/t). L'exercice porte sur la relation entre la convexité et le signe de la dérivée seconde sous un changement de variable.",
+  "concepts": [
+    "convexité",
+    "dérivabilité",
+    "dérivée seconde",
+    "changement de variable",
+    "équivalence logique"
+  ],
+  "methods": [
+    "calcul de la dérivée seconde",
+    "règle de dérivation en chaîne",
+    "analyse du signe de la dérivée seconde"
+  ],
+  "objects": [
+    "fonction réelle de variable réelle",
+    "fonction composée",
+    "intervalle ouvert"
+  ],
+  "content_hash": "8de92455133315e587342bcaf57c3f31b5a63dad10e9842ca9ad60b77aeba3bf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:17:29.638Z"
+}

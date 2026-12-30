@@ -1,28 +1,28 @@
 {
   "uuid": "QBuB",
   "source_path": "exo7/2-L1/QBuB.tex",
-  "summary": "L'exercice demande de tracer le graphe d'une fonction f, d'étudier sa continuité sur l'intervalle [0,1], puis de démontrer qu'elle est bijective de [0,1] sur [0,1]. Une expression explicite de f est donnée en utilisant la fonction partie entière E.",
+  "summary": "L'exercice porte sur l'étude d'une fonction définie par morceaux sur l'intervalle [0,1], incluant le tracé de son graphe et l'analyse de sa continuité aux points de rupture. Il demande ensuite de démontrer que cette fonction est une bijection de [0,1] sur lui-même et de l'exprimer à l'aide de la fonction partie entière.",
   "concepts": [
     "continuité d'une fonction",
+    "limites latérales",
     "bijection",
     "fonction partie entière",
-    "graphe d'une fonction",
-    "limite d'une fonction",
-    "théorème des valeurs intermédiaires"
+    "fonction définie par morceaux",
+    "involution"
   ],
   "methods": [
-    "étude de continuité par intervalles",
-    "démonstration de bijectivité",
-    "utilisation de la fonction partie entière",
-    "tracé de graphe"
+    "calcul de limites latérales",
+    "vérification de l'identité f∘f = id",
+    "analyse par cas selon les intervalles de définition",
+    "évaluation de la partie entière"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle [0,1]",
-    "fonction partie entière E",
-    "graphe de fonction"
+    "fonction réelle d'une variable",
+    "intervalle fermé [0,1]",
+    "graphe de fonction",
+    "expression algébrique avec partie entière"
   ],
-  "content_hash": "8b93d01c5202b6ef9b8ca0fc1860a1582db02adfed60f53096e241e398e418ac",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:45:23.590Z"
+  "content_hash": "be7566feef21469f35340ca32142f0785fe011601636cee85b249636463f0675",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:51:01.580Z"
 }

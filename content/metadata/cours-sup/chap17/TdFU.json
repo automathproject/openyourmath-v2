@@ -1,0 +1,23 @@
+{
+  "uuid": "TdFU",
+  "source_path": "cours-sup/chap17/TdFU.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction de deux variables, définie par une expression rationnelle avec une valeur nulle à l'origine, admet une dérivée directionnelle en ce point pour tout vecteur directeur. Il s'agit ensuite de montrer que cette propriété ne garantit pas la continuité de la fonction en l'origine, en fournissant un contre-exemple.",
+  "concepts": [
+    "dérivée directionnelle",
+    "continuité d'une fonction de plusieurs variables",
+    "contre-exemple",
+    "limite le long d'une courbe"
+  ],
+  "methods": [
+    "calcul de la limite du taux d'accroissement",
+    "étude de la limite le long de chemins spécifiques"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "vecteur directeur",
+    "point singulier"
+  ],
+  "content_hash": "3be56f2af38fbf7dd21bbb98cb0578f0982741ef0a2587cf1cd803d3b93a7c32",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:13:16.711Z"
+}

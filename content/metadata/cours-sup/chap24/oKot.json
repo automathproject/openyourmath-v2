@@ -1,0 +1,24 @@
+{
+  "uuid": "oKot",
+  "source_path": "cours-sup/chap24/oKot.tex",
+  "summary": "Démontrer que le système des sommes partielles d'une famille de vecteurs libre est lui-même libre. L'exercice se situe dans le cadre de l'algèbre linéaire, plus précisément dans l'étude des systèmes de vecteurs et de leurs propriétés de dépendance.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "combinaison linéaire",
+    "espace vectoriel",
+    "système de vecteurs"
+  ],
+  "methods": [
+    "développement de la combinaison linéaire",
+    "identification des coefficients",
+    "récurrence descendante"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "sommes partielles",
+    "vecteurs"
+  ],
+  "content_hash": "9c1b0f03cf48ae44e3d90dd36bba725acb39a56272618b3bfb19d51718ee7b06",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:04:23.184Z"
+}

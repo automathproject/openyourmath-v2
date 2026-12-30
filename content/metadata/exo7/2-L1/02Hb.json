@@ -1,27 +1,26 @@
 {
   "uuid": "02Hb",
   "source_path": "exo7/2-L1/02Hb.tex",
-  "summary": "Calculer la limite d'une intégrale de la fonction e^t/(1+t^n) sur [0,1] quand n tend vers l'infini. Optionnellement, donner un développement limité en 1/n.",
+  "summary": "L'exercice demande le calcul de la limite quand $n$ tend vers l'infini d'une intégrale dépendant d'un paramètre $n$. Il est également demandé d'en déterminer le développement limité à l'ordre 1 en $1/n$.",
   "concepts": [
-    "intégrale impropre",
-    "limite de fonctions",
+    "convergence d'intégrales",
     "développement limité",
-    "convergence uniforme",
-    "théorème de convergence dominée"
+    "limite de suite",
+    "majoration d'intégrale"
   ],
   "methods": [
-    "changement de variable",
+    "intégration par parties",
     "comparaison d'intégrales",
-    "approximation de fonctions"
+    "calcul de limite"
   ],
   "objects": [
+    "intégrale définie",
     "fonction exponentielle",
-    "intégrale dépendant d'un paramètre",
-    "limite de suite"
+    "suite d'intégrales"
   ],
-  "content_hash": "30df8e4542696679ccd462a713fd212332cff34e56dd880e9f58930bdb320c5e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:27:02.206Z",
+  "content_hash": "89e22f3211ef46efbd03b12bbba2184badb04c6de0dbb2318ff16b3f1a3dc1ad",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:28:56.142Z",
   "previous_content_hash": "240f1459201e3f067464ba1eb935d761c3c4d0e16a6bd366f6cbf5ac8156af94",
   "revalidated_at": "2026-09-01T13:56:27.684Z"
 }

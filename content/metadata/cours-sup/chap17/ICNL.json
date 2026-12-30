@@ -1,0 +1,28 @@
+{
+  "uuid": "ICNL",
+  "source_path": "cours-sup/chap17/ICNL.tex",
+  "summary": "Démontrer le théorème du développement limité d'ordre 1 pour une fonction de deux variables réelles de classe C¹. L'exercice consiste à établir l'expression de l'incrément de la fonction en termes de ses dérivées partielles et d'un terme d'erreur négligeable.",
+  "concepts": [
+    "développement limité d'ordre 1",
+    "différentiabilité",
+    "classe C¹",
+    "dérivées partielles",
+    "continuité des dérivées partielles",
+    "formule de Taylor avec reste intégral"
+  ],
+  "methods": [
+    "paramétrisation du segment",
+    "théorème de composition des fonctions",
+    "calcul de l'intégrale du reste",
+    "majoration par la continuité"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "dérivées partielles",
+    "reste intégral",
+    "voisinage de l'origine"
+  ],
+  "content_hash": "6e6369ff3399ed50978a0fc15d0df9a6543bb43bbf000e98412507400add4ad6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:12:05.893Z"
+}

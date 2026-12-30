@@ -1,27 +1,27 @@
 {
   "uuid": "nG4z",
   "source_path": "exo7/2-L1/nG4z.tex",
-  "summary": "Étude de la dérivabilité sur ℝ de trois fonctions réelles : f(x) = x|x|, g(x) = x/(1+|x|), et h(x) = 1/(1+|x|).",
+  "summary": "Étude de la dérivabilité sur l'ensemble des réels de trois fonctions définies à l'aide de la valeur absolue. L'exercice consiste à vérifier la dérivabilité en chaque point, avec une attention particulière portée au point d'annulation de la valeur absolue où la fonction n'est pas lisse.",
   "concepts": [
     "dérivabilité",
-    "fonction continue",
-    "fonction composée",
+    "valeur absolue",
     "limite",
-    "valeur absolue"
+    "dérivée au sens de la définition",
+    "dérivabilité à gauche et à droite"
   ],
   "methods": [
-    "calcul de limite",
-    "définition de la dérivée",
-    "étude de cas par cas"
+    "calcul de la limite du taux d'accroissement",
+    "dérivation par morceaux",
+    "analyse des limites latérales"
   ],
   "objects": [
-    "fonction réelle",
+    "fonction réelle d'une variable",
     "valeur absolue",
-    "limite de fonction"
+    "quotient"
   ],
-  "content_hash": "637cc73ea5a8714a08bcd0e63c3afd71e11e9dc62b0e16c1e047d2eca050143a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:18:24.034Z",
+  "content_hash": "71d3db22aa345cabc7030d836d9d9573c3defc3792f6da58b62ee73506e7cc4e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:38:50.205Z",
   "previous_content_hash": "81a5a8b7bde969ae6782323d82a68992d9d378bdcb507f8246f9b6f064b58e9b",
   "revalidated_at": "2026-09-01T13:56:32.071Z"
 }

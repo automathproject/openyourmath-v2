@@ -1,0 +1,30 @@
+{
+  "uuid": "qcZO",
+  "source_path": "cours-sup/chap27/qcZO.tex",
+  "summary": "Identifier la nature géométrique d'un endomorphisme orthogonal de l'espace euclidien R3 à partir de sa matrice dans la base canonique. L'exercice demande de démontrer que cet endomorphisme est la composée d'une rotation et d'une réflexion, en déterminant l'axe de rotation et l'angle associé.",
+  "concepts": [
+    "matrice orthogonale",
+    "endomorphisme orthogonal",
+    "rotation dans l'espace euclidien",
+    "réflexion orthogonale",
+    "déterminant d'une matrice",
+    "trace d'une matrice",
+    "base orthonormale"
+  ],
+  "methods": [
+    "vérification de l'orthogonalité d'une matrice",
+    "calcul du déterminant par cofacteurs",
+    "détermination de l'axe de rotation par vecteur propre",
+    "calcul de l'angle de rotation via la trace",
+    "décomposition en produit de transformations géométriques"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "endomorphisme de R3",
+    "vecteur directeur d'axe",
+    "angle de rotation"
+  ],
+  "content_hash": "2d78d78c6bb07f7efabde7ce49d0199b7f4b5fc5f1f7492bef5cf7a9a45f708e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:26:03.443Z"
+}

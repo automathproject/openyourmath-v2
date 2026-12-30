@@ -1,0 +1,25 @@
+{
+  "uuid": "ZdPg",
+  "source_path": "cours-sup/chap11/ZdPg.tex",
+  "summary": "Calculer la limite en l'infini d'une fonction réelle définie par la différence entre une racine cubique d'un polynôme et un polynôme du premier degré. L'exercice met en jeu la résolution d'une forme indéterminée de type infini moins infini.",
+  "concepts": [
+    "limite de fonction",
+    "forme indéterminée",
+    "équivalent",
+    "développement limité",
+    "croissance comparée"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "utilisation d'un équivalent",
+    "linéarisation de la fonction puissance"
+  ],
+  "objects": [
+    "racine cubique",
+    "polynôme",
+    "fonction réelle"
+  ],
+  "content_hash": "687221d53f3c9e715df2d95ea8d11879141d5448f37455dbbb1409332cae6ce3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:12:10.434Z"
+}

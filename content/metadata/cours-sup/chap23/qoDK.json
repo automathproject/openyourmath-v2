@@ -1,0 +1,26 @@
+{
+  "uuid": "qoDK",
+  "source_path": "cours-sup/chap23/qoDK.tex",
+  "summary": "Démontrer qu'une partie spécifique d'un espace vectoriel, définie comme l'union du complémentaire d'un sous-espace propre et non nul avec le vecteur nul, ne constitue pas un sous-espace vectoriel. L'exercice porte sur la structure algébrique des sous-espaces et la vérification des axiomes de stabilité.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "complémentaire d'un sous-espace",
+    "stabilité par addition",
+    "stabilité par multiplication scalaire",
+    "raisonnement par l'absurde"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "analyse des cas",
+    "utilisation des propriétés de stabilité"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "sous-espace vectoriel",
+    "vecteur nul",
+    "union de parties"
+  ],
+  "content_hash": "73ffec57e6365740ecd57bee4b026c66bc5ec197371d7ca542c01b5d7a1eb873",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:05:16.915Z"
+}

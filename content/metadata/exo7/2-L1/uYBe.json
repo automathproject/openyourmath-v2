@@ -1,27 +1,25 @@
 {
   "uuid": "uYBe",
   "source_path": "exo7/2-L1/uYBe.tex",
-  "summary": "Calculer la limite d'une somme discrète lorsque n tend vers l'infini. La somme est composée de termes rationnels dépendant de n et k.",
+  "summary": "L'exercice demande de calculer la limite d'une somme dépendant de n lorsque n tend vers l'infini. Il s'agit d'étudier la convergence d'une expression sous forme de somme.",
   "concepts": [
-    "somme discrète",
+    "somme de Riemann",
     "limite de suite",
-    "intégrale de Riemann",
-    "convergence",
-    "passage de la somme à l'intégrale"
+    "intégrale définie",
+    "primitive"
   ],
   "methods": [
-    "approximation par intégrale",
-    "changement de variable",
-    "estimation d'erreur"
+    "approximation d'une somme par une intégrale",
+    "calcul de primitive"
   ],
   "objects": [
-    "somme de termes rationnels",
-    "limite infinie",
-    "fonction continue"
+    "somme finie",
+    "suite numérique",
+    "fonction rationnelle"
   ],
-  "content_hash": "755489197879fed29d38d7c27879dd9866363309d7fa90c2eb2af2ecf365ae6c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:50:40.067Z",
+  "content_hash": "9d71046ff5dfc80c40a37b1030c63878e41498945b88349196e5603cef2bc6ad",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:46.158Z",
   "previous_content_hash": "17fe1b9b107ff14c9c88f3015031301bd6a672ebb1010cc1e594a4e04bc2cba1",
   "revalidated_at": "2026-09-01T13:56:32.690Z"
 }

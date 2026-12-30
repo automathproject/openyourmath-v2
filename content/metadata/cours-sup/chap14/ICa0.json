@@ -1,0 +1,28 @@
+{
+  "uuid": "ICa0",
+  "source_path": "cours-sup/chap14/ICa0.tex",
+  "summary": "L'exercice demande de déterminer le domaine de définition d'une fonction rationnelle impliquant des fonctions trigonométriques et arctangente, puis de montrer qu'elle admet un prolongement continu et dérivable en zéro. Il s'agit ensuite de déterminer l'équation de la tangente au graphe en ce point et d'analyser la position relative du graphe par rapport à cette tangente.",
+  "concepts": [
+    "développement limité",
+    "prolongement par continuité",
+    "dérivabilité en un point",
+    "tangente à une courbe",
+    "position relative d'une courbe et de sa tangente",
+    "asymptotique"
+  ],
+  "methods": [
+    "calcul de développement limité",
+    "simplification d'expressions fractionnaires",
+    "développement limité de l'inverse",
+    "analyse du signe du reste"
+  ],
+  "objects": [
+    "fonction réelle d'une variable réelle",
+    "développement limité à l'ordre 2",
+    "tangente",
+    "graphe d'une fonction"
+  ],
+  "content_hash": "90214f4d66ed45e634cfc6088f383dd081b41857c3bd0be1b9a44e700b6357e2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:07:14.781Z"
+}

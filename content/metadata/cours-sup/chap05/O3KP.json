@@ -1,0 +1,25 @@
+{
+  "uuid": "O3KP",
+  "source_path": "cours-sup/chap05/O3KP.tex",
+  "summary": "Démontrer qu'une fonction de classe C² satisfaisant une inégalité différentielle du second ordre atteint son maximum aux extrémités de l'intervalle. L'exercice porte sur l'analyse des propriétés d'extrémum local d'une fonction réelle.",
+  "concepts": [
+    "principe du maximum",
+    "conditions nécessaires d'optimalité",
+    "dérivée seconde",
+    "continuité sur un compact",
+    "extremum local"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "analyse du signe de la dérivée",
+    "étude du comportement local de la fonction"
+  ],
+  "objects": [
+    "fonction de classe C²",
+    "intervalle fermé borné",
+    "inégalité différentielle"
+  ],
+  "content_hash": "89f37f35ab4e58d598f96e56b6bc9ab8b817f6772b56d08435407c911f634fa4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:29:37.626Z"
+}

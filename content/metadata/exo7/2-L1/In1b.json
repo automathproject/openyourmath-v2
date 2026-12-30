@@ -1,27 +1,24 @@
 {
   "uuid": "In1b",
   "source_path": "exo7/2-L1/In1b.tex",
-  "summary": "Calcul des primitives de fonctions impliquant des polynômes en cosinus. Les intervalles d'étude doivent être déterminés pour chaque fonction.",
+  "summary": "L'exercice demande de déterminer les intervalles de définition et de calculer les primitives de deux fonctions composées de polynômes en cosinus et de la variable x.",
   "concepts": [
-    "primitive de fonction",
-    "polynôme trigonométrique",
-    "intégration de fonctions trigonométriques",
-    "changement de variable",
-    "intégration par parties"
+    "primitive",
+    "continuité",
+    "linéarisation",
+    "formules de duplication du cosinus"
   ],
   "methods": [
     "intégration par parties",
-    "changement de variable",
-    "identités trigonométriques"
+    "linéarisation du cosinus"
   ],
   "objects": [
     "fonction trigonométrique",
-    "polynôme en cosinus",
-    "primitive"
+    "fonction produit"
   ],
-  "content_hash": "aa805b1d3d874e28c97e16a8d8089d92cdfa55d588fbd195215ae9f324935f33",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:34:32.809Z",
+  "content_hash": "1e5b917432f2edc70b03eb6f81ff8f7949be9ea042aed188fc4ed651b12027ed",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:36:37.975Z",
   "previous_content_hash": "a7a928f70af7be7ebf3f79efc8a70e3f30508b3702b9776d5805ee2ac6370847",
   "revalidated_at": "2026-09-01T13:56:28.993Z"
 }

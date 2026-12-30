@@ -1,31 +1,26 @@
 {
   "uuid": "6ds2",
   "source_path": "exo7/2-L1/6ds2.tex",
-  "summary": "L'exercice demande de démontrer une inégalité liant la différence des inverses de deux réels et leur différence, puis d'en déduire la continuité de la fonction inverse en tout point de ℝ*.",
+  "summary": "L'exercice demande de démontrer une inégalité sur la différence des inverses de deux réels bornés loin de zéro. Ce résultat est ensuite utilisé pour prouver la continuité de la fonction inverse sur son domaine de définition.",
   "concepts": [
-    "limite de fonctions",
     "continuité",
-    "inégalité",
-    "fonction inverse",
-    "valeur absolue",
-    "prolongement par continuité"
+    "limite de fonction",
+    "définition epsilon-alpha de la limite",
+    "valeur absolue"
   ],
   "methods": [
     "majoration",
-    "raisonnement par l'absurde",
-    "définition de continuité",
-    "utilisation de la définition de limite"
+    "choix d'un voisinage",
+    "preuve directe"
   ],
   "objects": [
     "fonction inverse",
-    "nombre réel strictement positif",
-    "couple de réels",
     "intervalle",
-    "inégalité"
+    "nombre réel"
   ],
-  "content_hash": "d6652a576d7820187273bf3c35feaa71ec84a68c5e1b81d52ba3c0590a995d8f",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:43:54.884Z",
+  "content_hash": "3b7c109821d3e34390aae4c93fcc09cd92f87efb0dd594fc53bceaddc31771f2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:53:57.622Z",
   "previous_content_hash": "350338d28b6f6a52054d89c0c69c729266b29b0c12d1c6592144cb798c8cd41b",
   "revalidated_at": "2026-09-01T13:56:28.155Z"
 }

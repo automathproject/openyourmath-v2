@@ -1,0 +1,26 @@
+{
+  "uuid": "7Pqt",
+  "source_path": "cours-sup/chap25/7Pqt.tex",
+  "summary": "Résolution d'un système d'équations linéaires à trois inconnues dépendant de deux paramètres réels. L'exercice demande de déterminer les valeurs des paramètres pour lesquelles le système est compatible et d'exprimer l'ensemble des solutions dans chaque cas.",
+  "concepts": [
+    "système linéaire",
+    "déterminant",
+    "compatibilité",
+    "rang d'une matrice",
+    "paramètres"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "combinaisons linéaires de lignes",
+    "analyse de cas",
+    "description paramétrique de l'ensemble solution"
+  ],
+  "objects": [
+    "matrice carrée",
+    "système d'équations linéaires",
+    "paramètres réels"
+  ],
+  "content_hash": "5cd4b97075b39a6f5f9742151814c04cb1d23bfd274cbb43e11a7b3314ece549",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:47:53.838Z"
+}

@@ -1,28 +1,26 @@
 {
   "uuid": "AhZO",
   "source_path": "exo7/2-L1/AhZO.tex",
-  "summary": "On considère une fonction dérivable sur un intervalle [a, b] avec des valeurs nulles en ses extrémités. L'exercice demande de prouver l'existence d'une tangente au graphe de cette fonction passant par un point donné en dehors de l'intervalle.",
+  "summary": "Démontrer l'existence d'une tangente à la courbe représentative d'une fonction dérivable sur un intervalle fermé, passant par un point extérieur à cet intervalle sur l'axe des abscisses. L'exercice suppose que la fonction s'annule aux bornes de l'intervle.",
   "concepts": [
+    "théorème de Rolle",
     "dérivabilité",
-    "tangente à une courbe",
-    "fonction continue",
-    "théorème des valeurs intermédiaires",
-    "fonction auxiliaire"
+    "équation de la tangente",
+    "propriété de l'existence d'un point critique"
   ],
   "methods": [
-    "construction de fonction auxiliaire",
-    "application du théorème des valeurs intermédiaires",
-    "analyse de la dérivée"
+    "construction d'une fonction auxiliaire",
+    "application du théorème de Rolle",
+    "calcul de la dérivée d'un quotient"
   ],
   "objects": [
-    "fonction dérivable",
-    "tangente",
-    "graphe de fonction",
-    "point extérieur à l'intervalle"
+    "fonction réelle d'une variable",
+    "tangente à une courbe",
+    "point critique"
   ],
-  "content_hash": "649425bfc3302a71c5d5dda964cc0fa0ebe4b5598ce11f88d6bba6cbf8e173bf",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:59:16.383Z",
+  "content_hash": "768c771dbd3cca14b10bd9f6e47575e77076b9c04e21980387a39b13577839b9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:16:33.787Z",
   "previous_content_hash": "9e58ff917e09b2883659a94bcd27fa046e205ffa87d9ebdd4d9f30ad13421fae",
   "revalidated_at": "2026-09-01T13:56:28.395Z"
 }

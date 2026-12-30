@@ -1,0 +1,26 @@
+{
+  "uuid": "l4lC",
+  "source_path": "cours-sup/chap08/l4lC.tex",
+  "summary": "Déterminer le nombre de diagonales d'un polygone convexe à n côtés, puis calculer le nombre de points d'intersection intérieurs formés par ces diagonales sous des hypothèses de généralité (aucune parallèle, aucune concurrence).",
+  "concepts": [
+    "dénombrement",
+    "combinaisons",
+    "principe d'inclusion-exclusion",
+    "géométrie combinatoire",
+    "cardinal d'un ensemble"
+  ],
+  "methods": [
+    "comptage par choix de sommets",
+    "soustraction des cas indésirables",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "polygone convexe",
+    "diagonales",
+    "points d'intersection",
+    "sommets"
+  ],
+  "content_hash": "38420b3dbf6032f741e9cf0854f6164d7ad873c33cb59b5fcae2811d89ba2734",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:09:39.504Z"
+}

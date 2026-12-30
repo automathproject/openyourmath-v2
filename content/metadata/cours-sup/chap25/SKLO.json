@@ -1,0 +1,22 @@
+{
+  "uuid": "SKLO",
+  "source_path": "cours-sup/chap25/SKLO.tex",
+  "summary": "Démontrer l'égalité entre deux déterminants de matrices 3x3 en utilisant les propriétés de permutation des colonnes. L'exercice met en jeu le calcul du déterminant d'une matrice diagonale et l'effet d'une permutation sur la valeur du déterminant.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "permutation de colonnes",
+    "matrice diagonale"
+  ],
+  "methods": [
+    "calcul de déterminant par développement",
+    "application des propriétés de permutation"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "déterminant"
+  ],
+  "content_hash": "cda8609cfde8fb03c3b0630c429d22b100dc10400a55fa35ffc648ca3f495389",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:53:54.343Z"
+}

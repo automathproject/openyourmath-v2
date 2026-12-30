@@ -1,32 +1,30 @@
 {
   "uuid": "z1QF",
   "source_path": "exo7/2-L1/z1QF.tex",
-  "summary": "Calculer sept intégrales définies impliquant des fonctions polynomiales, logarithmiques, exponentielles, trigonométriques et des racines carrées. Les intégrales couvrent divers cas d'intégration par parties et changements de variable.",
+  "summary": "L'exercice demande le calcul de plusieurs intégrales définies impliquant des fonctions puissances, logarithmiques, trigonométriques, hyperboliques et rationnelles.",
   "concepts": [
-    "intégration par parties",
-    "changement de variable",
-    "fonction composée",
-    "fonction racine carrée",
-    "fonction logarithme",
-    "fonction exponentielle",
-    "fonction trigonométrique"
+    "intégrale définie",
+    "primitive",
+    "linéarité de l'intégrale",
+    "fonctions élémentaires",
+    "formules de trigonométrie"
   ],
   "methods": [
     "intégration par parties",
     "changement de variable",
-    "décomposition en fractions partielles",
-    "simplification d'expression"
+    "décomposition en éléments simples",
+    "linéarisation",
+    "forme canonique d'un trinôme"
   ],
   "objects": [
-    "intégrale définie",
-    "fonction polynomiale",
-    "fonction logarithmique",
-    "fonction exponentielle",
-    "fonction trigonométrique"
+    "intégrale de fonction rationnelle",
+    "intégrale de fonction trigonométrique",
+    "intégrale de fonction logarithmique",
+    "intégrale de fonction exponentielle"
   ],
-  "content_hash": "651e62887c0f24f0d2b17f9d3d59fa1cdc35f88a02a704c3356a1f197fdfd169",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:36:46.139Z",
+  "content_hash": "36af8e79986b57ae883dd5d915eb62bb9bd5e2e220096ab90349b506690194c6",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:50:18.799Z",
   "previous_content_hash": "6d5a8a31edc9b3df4f2c56d2cd23dec3bd711717eeab44d21d528f02589ce265",
   "revalidated_at": "2026-09-01T13:56:33.067Z"
 }

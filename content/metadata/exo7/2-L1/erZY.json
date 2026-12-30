@@ -1,26 +1,28 @@
 {
   "uuid": "erZY",
   "source_path": "exo7/2-L1/erZY.tex",
-  "summary": "L'exercice demande de démontrer que la fonction f, définie par deux propriétés fonctionnelles, est croissante puis qu'elle est égale à l'identité sur ℝ.",
+  "summary": "L'exercice demande de démontrer qu'une fonction réelle non nulle satisfaisant simultanément les équations fonctionnelles de l'additivité et de la multiplicativité est nécessairement l'identité sur les réels. Il s'agit de prouver d'abord la monotonie de la fonction, puis d'en déduire son expression explicite.",
   "concepts": [
-    "fonction additive",
-    "fonction multiplicative",
-    "fonction croissante",
-    "fonction identité",
-    "équations fonctionnelles"
+    "équation fonctionnelle",
+    "monotonie",
+    "densité des rationnels dans les réels",
+    "continuité",
+    "propriété algébrique des fonctions"
   ],
   "methods": [
-    "résolution d'équations fonctionnelles",
-    "analyse des propriétés algébriques",
-    "étude de la monotonie"
+    "démonstration par l'absurde",
+    "extension algébrique aux rationnels",
+    "argument de pinçage par suites",
+    "utilisation de la densité"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction non identiquement nulle"
+    "fonction de R dans R",
+    "ensemble des nombres rationnels",
+    "ensemble des nombres réels"
   ],
-  "content_hash": "7a81d0389b2f11c163dd59fee8b9ba6e3dab5afba705d94e53cb5e24f0caa175",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:21:34.680Z",
+  "content_hash": "4545937b4bf06fc2bccada5f1ec02e7f5933fb46d749cc046526423711c3be1b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:56:32.006Z",
   "previous_content_hash": "d5d6dd1d689dc4bb73e6993844738d844dfcc38c3f962860d3956e4ccb2f4c89",
   "revalidated_at": "2026-09-01T13:56:30.913Z"
 }

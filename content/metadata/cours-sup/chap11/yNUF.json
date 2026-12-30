@@ -1,0 +1,26 @@
+{
+  "uuid": "yNUF",
+  "source_path": "cours-sup/chap11/yNUF.tex",
+  "summary": "L'exercice demande de caractériser les fonctions réelles continues vérifiant l'équation fonctionnelle de l'exponentielle, en montrant d'abord leur positivité puis en déterminant leur forme générale. Il s'agit de prouver que toute telle fonction est soit nulle, soit une exponentielle de la forme e^(ax).",
+  "concepts": [
+    "équation fonctionnelle",
+    "continuité",
+    "densité des rationnels dans les réels",
+    "logarithme népérien",
+    "fonction exponentielle"
+  ],
+  "methods": [
+    "déduction par l'identité fonctionnelle",
+    "changement de variable logarithmique",
+    "extension par densité et continuité",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "fonction réelle continue",
+    "équation fonctionnelle additive",
+    "fonction exponentielle"
+  ],
+  "content_hash": "3a4c0a81012086bf2f54f74d1736e989027910c46c9368e807f5d73e772d305e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:55:28.063Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "xPQA",
+  "source_path": "cours-sup/annexeC/xPQA.tex",
+  "summary": "Calcul de sept limites de fonctions réelles présentant des formes indéterminées, impliquant des expressions exponentielles, logarithmiques et trigonométriques. L'exercice se situe dans le cadre de l'analyse de premier cycle, en application des développements limités et des équivalents.",
+  "concepts": [
+    "développement limité",
+    "équivalent",
+    "forme indéterminée",
+    "limite de fonction",
+    "asymptotique"
+  ],
+  "methods": [
+    "changement de variable",
+    "linéarisation par logarithme",
+    "développement limité au premier ordre",
+    "développement limité au second ordre",
+    "reduction au même dénominateur"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "fonction logarithmique",
+    "fonction trigonométrique",
+    "fraction rationnelle"
+  ],
+  "content_hash": "bbab18166ec3c140d123b7caadda910a45c54a6ad9e7ec71630508e540bd3eac",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:22:48.080Z"
+}

@@ -1,27 +1,28 @@
 {
   "uuid": "6gfl",
   "source_path": "exo7/2-L1/6gfl.tex",
-  "summary": "On considère une fonction dérivable définie sur les réels positifs dont la dérivée tend vers une limite l en l'infini. On demande de montrer que le rapport de la fonction par sa variable tend vers cette même limite l.",
+  "summary": "Démontrer que si la dérivée d'une fonction dérivable sur l'intervalle des réels positifs admet une limite finie ou infinie à l'infini, alors le quotient de la fonction par sa variable tend vers la même limite. L'exercice porte sur l'analyse asymptotique du comportement d'une fonction réelle à partir de celui de sa dérivée.",
   "concepts": [
-    "limite de fonction",
     "dérivabilité",
-    "théorème de l'hôpital",
-    "limite de suite",
-    "fonction réelle"
+    "limite à l'infini",
+    "théorème des accroissements finis",
+    "convergence de suites",
+    "estimation d'erreur"
   ],
   "methods": [
-    "utilisation du théorème de l'hôpital",
-    "analyse des limites",
-    "manipulation de dérivées"
+    "application du théorème des accroissements finis",
+    "démonstration par epsilon",
+    "majoration de l'expression",
+    "division par la variable"
   ],
   "objects": [
-    "fonction dérivable",
-    "limite de dérivée",
-    "rapport fonction/variable"
+    "fonction réelle dérivable",
+    "dérivée première",
+    "quotient fonction par variable"
   ],
-  "content_hash": "7e8a67c79d783e7408ddda9c3025d42f69a1b076cb6a8cc5ff78880c94acf1ac",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:57:11.571Z",
+  "content_hash": "62e50e240a448367377bd3db398006b6a0aaf2d425f8ab09b0afb0a18400cb1d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:13:23.870Z",
   "previous_content_hash": "ddff79a268b4ab688bc49bf32a9adce9423d7bb3c243ce18a9c06ebdc2d21677",
   "revalidated_at": "2026-09-01T13:56:28.158Z"
 }

@@ -1,0 +1,26 @@
+{
+  "uuid": "1sJt",
+  "source_path": "cours-sup/chap25/1sJt.tex",
+  "summary": "Vérifier si des ensembles spécifiques de matrices (matrices diagonales singulières et matrices symétriques) forment un groupe sous la multiplication usuelle. L'exercice exige de tester les axiomes de groupe, en particulier la propriété de fermeture (loi interne) et l'existence d'un élément neutre.",
+  "concepts": [
+    "groupe",
+    "loi de composition interne",
+    "élément neutre",
+    "matrice symétrique",
+    "matrice diagonale",
+    "groupe abélien"
+  ],
+  "methods": [
+    "vérification des axiomes de groupe",
+    "contre-exemple",
+    "calcul du produit matriciel"
+  ],
+  "objects": [
+    "ensemble de matrices",
+    "matrice carrée d'ordre 2",
+    "matrice symétrique"
+  ],
+  "content_hash": "f339cc8782a4dd187ad5db7af4b251242c082c770257a56ade8cc2ec0b495605",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:33:07.386Z"
+}

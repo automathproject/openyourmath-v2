@@ -1,29 +1,27 @@
 {
   "uuid": "6jxs",
   "source_path": "exo7/2-L1/6jxs.tex",
-  "summary": "Soit P(X) un polynôme à coefficients complexes de degré 3 ayant trois racines distinctes. Montrer que les racines de P' sont dans le triangle ayant pour sommet les racines de P.",
+  "summary": "Démontrer que les racines de la dérivée d'un polynôme de degré trois à coefficients complexes sont situées à l'intérieur du triangle formé par les racines du polynôme initial. L'exercice s'inscrit dans le cadre de la géométrie complexe et des propriétés des polynômes.",
   "concepts": [
-    "polynôme de degré 3",
-    "racines d'un polynôme",
-    "dérivée d'un polynôme",
-    "géométrie des racines",
-    "convexité",
-    "théorème de Gauss-Lucas"
+    "logarithme dérivé",
+    "barycentre complexe",
+    "géométrie du plan complexe",
+    "propriété de convexité",
+    "polynôme à coefficients complexes"
   ],
   "methods": [
-    "analyse des racines",
-    "géométrie des nombres complexes",
-    "utilisation des propriétés des polynômes"
+    "décomposition en éléments simples",
+    "utilisation du conjugué complexe",
+    "représentation barycentrique"
   ],
   "objects": [
-    "polynôme P(X)",
-    "dérivée P'(X)",
-    "racines complexes",
-    "triangle géométrique"
+    "polynôme de degré trois",
+    "racines d'un polynôme",
+    "triangle"
   ],
-  "content_hash": "7bc19dca1631312d887f6a2cc75171f9d21f0dae23674fb8ecb82868f694c294",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:57:24.013Z",
+  "content_hash": "188e891d6cafaf0fbabaac2e5c03dcc0a96a15e8d1aadb89c341beae67d1791e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:13:35.671Z",
   "previous_content_hash": "8387083c8e1107ab31be90ab7d16168cdfd6558b2b6c54265813ba033527bde5",
   "revalidated_at": "2026-09-01T13:56:28.160Z"
 }

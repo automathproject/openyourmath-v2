@@ -1,0 +1,25 @@
+{
+  "uuid": "tRnJ",
+  "source_path": "cours-sup/chap05/tRnJ.tex",
+  "summary": "Démontrer que deux fonctions continues sur un intervalle, qui sont mutuellement primitives l'une de l'autre, sont nécessairement nulles. L'exercice s'inscrit dans le cadre de l'analyse réelle et des équations différentielles linéaires du second ordre.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "équation différentielle linéaire du second ordre",
+    "équation intégrale",
+    "dérivabilité",
+    "fonctions hyperboliques"
+  ],
+  "methods": [
+    "différenciation d'une intégrale à borne variable",
+    "résolution d'équation différentielle linéaire",
+    "substitution dans l'équation intégrale"
+  ],
+  "objects": [
+    "fonctions continues",
+    "intégrale définie",
+    "système d'équations fonctionnelles"
+  ],
+  "content_hash": "2aa21574570074d8e1275e98480a074b8e22dcaa15c92c54f0defe31be05b65e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:37:09.166Z"
+}

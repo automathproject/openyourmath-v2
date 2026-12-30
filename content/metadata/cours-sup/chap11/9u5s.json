@@ -1,0 +1,27 @@
+{
+  "uuid": "9u5s",
+  "source_path": "cours-sup/chap11/9u5s.tex",
+  "summary": "Démontrer rigoureusement, à l'aide de la définition formelle de la limite, que la fonction réciproque tend vers zéro à l'infini et vers l'infini près de zéro, ainsi que la continuité de la fonction racine carrée en un point strictement positif. L'exercice se concentre sur la manipulation des quantificateurs et des inégalités pour établir ces propriétés fondamentales de l'analyse réelle.",
+  "concepts": [
+    "définition de la limite",
+    "limite infinie",
+    "continuité d'une fonction",
+    "quantification",
+    "inégalité"
+  ],
+  "methods": [
+    "démonstration par la définition epsilon-delta",
+    "résolution d'inéquations",
+    "choix du paramètre de voisinage",
+    "majoration de la valeur absolue"
+  ],
+  "objects": [
+    "fonction réciproque",
+    "fonction racine carrée",
+    "voisinage d'un point",
+    "réel strictement positif"
+  ],
+  "content_hash": "530e818ea242bc8aadad51e2b4e1dcfcac4152b64e55f3ce09a6fc56302e092a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:06:59.455Z"
+}

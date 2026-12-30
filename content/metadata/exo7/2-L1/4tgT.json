@@ -1,27 +1,28 @@
 {
   "uuid": "4tgT",
   "source_path": "exo7/2-L1/4tgT.tex",
-  "summary": "L'exercice demande d'appliquer le théorème des accroissements finis à la fonction ln(ln(x)) sur un intervalle [k, k+1] pour démontrer la divergence de la série de terme général 1/(k ln k).",
+  "summary": "L'exercice demande d'appliquer le théorème des accroissements finis à la fonction logarithme composé sur des intervalles entiers successifs. L'objectif est d'établir une majoration ou minoration des termes de la série pour en déduire la divergence.",
   "concepts": [
     "théorème des accroissements finis",
-    "fonction logarithme",
-    "série numérique",
-    "divergence de série",
-    "dérivabilité"
+    "dérivabilité",
+    "monotonie",
+    "divergence d'une série",
+    "somme partielle"
   ],
   "methods": [
     "application du théorème des accroissements finis",
-    "estimation de dérivée",
-    "analyse de convergence"
+    "encadrement de termes",
+    "somme télescopique",
+    "passage à la limite"
   ],
   "objects": [
-    "fonction ln(ln(x))",
-    "série de terme général 1/(k ln k)",
-    "intervalle [k, k+1]"
+    "fonction logarithme composé",
+    "série numérique",
+    "intervalle fermé"
   ],
-  "content_hash": "fd531bdab16cff766e27a31f5791ede1195adbce65b1ab8d9a74ec1f502a8711",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:56:29.636Z",
+  "content_hash": "d18e073487269d5784b8ce7e1ba9b3a67c31cfe0ffc9e83ccd0dcdeb0272e8b0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:12:57.530Z",
   "previous_content_hash": "6f71768065179c6d68b5f56d8deb0b5f51d5f45d931523e472b8886dc7603280",
   "revalidated_at": "2026-09-01T13:56:28.036Z"
 }

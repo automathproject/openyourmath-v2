@@ -1,0 +1,25 @@
+{
+  "uuid": "oH50",
+  "source_path": "cours-sup/chap23/oH50.tex",
+  "summary": "L'exercice demande de démontrer que des ensembles définis par des équations linéaires ou paramétriques dans le plan sont des sous-espaces vectoriels. Il s'agit de les identifier comme des droites vectorielles en les exprimant sous la forme de l'ensemble des combinaisons linéaires d'un vecteur directeur.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "droite vectorielle",
+    "générateur",
+    "système de vecteurs",
+    "espace vectoriel de dimension 2"
+  ],
+  "methods": [
+    "paramétrage d'une droite vectorielle",
+    "identification d'un vecteur directeur",
+    "écriture sous la forme Vect(F)"
+  ],
+  "objects": [
+    "ensemble défini par une équation linéaire",
+    "ensemble paramétré",
+    "vecteur de R^2"
+  ],
+  "content_hash": "d268a27f1b0b9e2461af0aec1251da4d1fd0c59c3e41ffccd7d89f81871a5458",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:04:12.531Z"
+}

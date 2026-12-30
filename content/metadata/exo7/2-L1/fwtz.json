@@ -1,27 +1,28 @@
 {
   "uuid": "fwtz",
   "source_path": "exo7/2-L1/fwtz.tex",
-  "summary": "On étudie la dérivabilité en 0 d'une fonction continue f:ℝ→ℝ à partir d'une condition de limite sur une différence quotient modifiée. L'objectif est de prouver la dérivabilité et d'identifier la valeur de la dérivée en 0.",
+  "summary": "Démontrer qu'une fonction continue est dérivable en zéro et déterminer sa dérivée, à partir de l'existence de la limite du quotient de différence f(2t)-f(t) par t. L'exercice met en jeu la relation entre la régularité locale et le comportement asymptotique de la fonction.",
   "concepts": [
     "dérivabilité",
+    "continuité",
     "limite de fonction",
-    "fonction continue",
-    "différence quotient",
-    "dérivée en un point"
+    "somme géométrique",
+    "majoration d'erreur"
   ],
   "methods": [
-    "étude de la limite",
-    "comparaison de différences quotients",
-    "utilisation de la continuité"
+    "somme télescopique",
+    "changement de variable",
+    "passage à la limite",
+    "argument epsilon-delta"
   ],
   "objects": [
-    "fonction réelle",
-    "dérivée en 0",
-    "limite de suite"
+    "fonction réelle d'une variable",
+    "quotient de différence",
+    "suite numérique"
   ],
-  "content_hash": "2433f900ed7a0caea78791c621c0943edbf2dc9954583550e1b7c1c26fe05fdb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:15:20.175Z",
+  "content_hash": "ad739e68e7ff323d15b88b6abe755a6f3c8d00bbfcab6b68d14c721dff431ee1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:34:18.978Z",
   "previous_content_hash": "27418d45216f27feeff0bbd98b6fdc38f683fc512defd2f6fbc00fa776de899d",
   "revalidated_at": "2026-09-01T13:56:31.089Z"
 }

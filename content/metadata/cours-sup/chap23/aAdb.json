@@ -1,0 +1,25 @@
+{
+  "uuid": "aAdb",
+  "source_path": "cours-sup/chap23/aAdb.tex",
+  "summary": "Démontrer l'égalité entre le sous-espace vectoriel engendré par la réunion de deux parties d'un espace vectoriel et la somme de leurs sous-espaces engendrés respectifs. L'exercice porte sur les propriétés fondamentales des sous-espaces engendrés et de la somme de sous-espaces.",
+  "concepts": [
+    "sous-espace vectoriel engendré",
+    "somme de sous-espaces vectoriels",
+    "combinaison linéaire",
+    "inclusion de sous-espaces",
+    "générateur d'un sous-espace"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "utilisation de la définition du sous-espace engendré",
+    "décomposition d'un vecteur en somme de combinaisons linéaires"
+  ],
+  "objects": [
+    "parties d'un espace vectoriel",
+    "sous-espace engendré",
+    "somme de sous-espaces"
+  ],
+  "content_hash": "d6dcba8125bce0c35c18100d1257e767ea81ffea2e7c21b45a4e228782b669de",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:58:10.797Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "fKq0",
+  "source_path": "cours-sup/chap05/fKq0.tex",
+  "summary": "Déterminer les fonctions continues réelles satisfaisant une équation intégrale de Volterra du second type. L'exercice consiste à transformer cette relation en une équation différentielle linéaire du second ordre à coefficients constants, puis à résoudre celle-ci en utilisant des conditions initiales déduites de l'énoncé.",
+  "concepts": [
+    "équation intégrale de Volterra",
+    "théorème fondamental de l'analyse",
+    "équation différentielle linéaire du second ordre",
+    "coefficients constants",
+    "conditions initiales",
+    "classe de régularité C2"
+  ],
+  "methods": [
+    "différenciation de l'intégrale à borne variable",
+    "résolution d'équation différentielle linéaire",
+    "détermination des constantes par conditions initiales",
+    "vérification a posteriori"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale à borne variable",
+    "solution générale d'équation différentielle",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "b37076eaeb7848e37a97c3887ea9bafc75be5cbc547fa1c9eba4d9979d8757e4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:33:38.886Z"
+}

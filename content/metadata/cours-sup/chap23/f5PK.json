@@ -1,0 +1,26 @@
+{
+  "uuid": "f5PK",
+  "source_path": "cours-sup/chap23/f5PK.tex",
+  "summary": "Démontrer que la somme de deux sous-espaces vectoriels est égale à la somme directe de leur intersection et de la somme de leurs supplémentaires respectives. L'exercice s'inscrit dans le cadre de l'algèbre linéaire de niveau L1, portant sur la structure des sous-espaces et les décompositions directes.",
+  "concepts": [
+    "somme directe",
+    "supplémentaire",
+    "intersection de sous-espaces",
+    "somme de sous-espaces",
+    "décomposition d'un vecteur"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "utilisation de l'unicité de la décomposition dans une somme directe",
+    "argument par contradiction sur l'intersection"
+  ],
+  "objects": [
+    "sous-espace vectoriel",
+    "somme de sous-espaces",
+    "intersection de sous-espaces",
+    "supplémentaire"
+  ],
+  "content_hash": "a69ea01ba65b9a5b4725105edfd7ec16588f6e1caba56aaa7c9bb73e41bfde21",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:00:05.111Z"
+}

@@ -1,36 +1,29 @@
 {
   "uuid": "CPgC",
   "source_path": "amscc/CPgC.tex",
-  "summary": "L'exercice demande de démontrer des propriétés algébriques et différentielles des fonctions hyperboliques cosinus et sinus hyperboliques, d'étudier les courbes paramétrées associées, et d'établir une équation paramétrique pour une chaînette. Il aborde aussi les bijections réciproques des fonctions hyperboliques et leurs dérivées.",
+  "summary": "L'exercice porte sur l'étude des fonctions hyperboliques (cosinus et sinus hyperboliques) et leur application à la géométrie de la chaînette. Il demande de démontrer les propriétés fondamentales de ces fonctions, d'établir l'analogie avec les fonctions trigonométriques via les courbes paramétrées, et de calculer la longueur d'arc ainsi que la paramétrisation explicite de la chaînette.",
   "concepts": [
     "fonctions hyperboliques",
-    "identité fondamentale des hyperboliques",
     "courbes paramétrées",
-    "chaînette",
-    "bijection réciproque",
-    "dérivation",
-    "intégration",
-    "équation cartésienne",
-    "paramétrisation de courbe"
+    "longueur d'arc",
+    "bijection et fonction réciproque",
+    "dérivabilité des fonctions réciproques",
+    "équation cartésienne de la chaînette"
   ],
   "methods": [
-    "développement algébrique",
-    "dérivation",
-    "intégration",
-    "utilisation de l'identité hyperbolique fondamentale",
-    "résolution d'équation différentielle",
-    "changement de variable",
-    "calcul de primitive"
+    "démonstration par développement algébrique",
+    "calcul de la dérivée",
+    "intégration pour le calcul de la longueur d'arc",
+    "dérivation implicite de la fonction réciproque",
+    "identification par comparaison de dérivées et de valeurs initiales"
   ],
   "objects": [
-    "fonctions cosinus hyperbolique",
-    "fonctions sinus hyperbolique",
-    "courbe paramétrée",
-    "chaînette",
-    "fonctions réciproques hyperboliques",
-    "intégrale de longueur d'arc"
+    "fonctions cosinus hyperbolique et sinus hyperbolique",
+    "courbe paramétrée de la chaînette",
+    "fonctions réciproques Argch et Argsh",
+    "intégrale définie"
   ],
-  "content_hash": "783a54d254a3355c393471aba4f62cd8e033f7011f77ec8482a1433d7aede32f",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-08-25T12:24:22.351Z"
+  "content_hash": "e7fb038b4f2cd99bf142356d4c76aba2ec83cb10b4e5234be1318b26b18dd356",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:11:13.266Z"
 }

@@ -1,0 +1,28 @@
+{
+  "uuid": "X9kM",
+  "source_path": "cours-sup/chap12/X9kM.tex",
+  "summary": "Démonstration de la règle de l'Hospital à partir du théorème de Rolle, suivie de l'application de cette règle au calcul de limites indéterminées de fonctions usuelles. L'exercice se conclut par la déduction d'équivalents asymptotiques liés au développement limité d'une fonction de classe C^n.",
+  "concepts": [
+    "théorème de Rolle",
+    "règle de l'Hospital",
+    "limite de fonction",
+    "équivalent asymptotique",
+    "dérivabilité",
+    "développement limité"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "application du théorème de Rolle",
+    "calcul de dérivées successives",
+    "récurrence"
+  ],
+  "objects": [
+    "fonctions réelles de classe C^n",
+    "quotient de fonctions",
+    "limite indéterminée",
+    "polynôme de Taylor"
+  ],
+  "content_hash": "fa502acc791ffcd52b229b5b07d3b11fee2b66e0238093a793a24164ec5e5bd9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:29:50.395Z"
+}

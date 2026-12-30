@@ -1,28 +1,27 @@
 {
   "uuid": "eXrS",
   "source_path": "exo7/2-L1/eXrS.tex",
-  "summary": "On considère un polygone convexe à n côtés inscrit dans un cercle. L'exercice demande de prouver que son périmètre est maximal si et seulement si le polygone est régulier.",
+  "summary": "Démontrer que le périmètre d'un polygone convexe inscrit dans un cercle est maximal si et seulement si le polygone est régulier. L'exercice s'appuie sur la paramétrisation des côtés du polygone par les angles au centre et l'optimisation de la somme des longueurs des cordes.",
   "concepts": [
-    "polygone convexe",
-    "polygone régulier",
-    "périmètre maximal",
-    "géométrie euclidienne",
-    "optimisation géométrique",
-    "inégalité isopérimétrique"
+    "concavité stricte",
+    "inégalité de Jensen",
+    "optimisation sous contrainte",
+    "géométrie du cercle",
+    "polygone régulier"
   ],
   "methods": [
-    "symétrisation",
-    "utilisation des angles inscrits",
-    "comparaison des longueurs de côtés"
+    "paramétrisation par les angles au centre",
+    "application de l'inégalité de Jensen",
+    "analyse de la condition d'égalité"
   ],
   "objects": [
-    "polygone convexe",
-    "cercle circonscrit",
-    "périmètre"
+    "polygone convexe inscrit",
+    "somme de sinus",
+    "contrainte de somme d'angles"
   ],
-  "content_hash": "91c5747636a553614cca9b43f49e4f39b00b6a2f0c7a9edd25b28aafaf857eec",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:14:14.044Z",
+  "content_hash": "48fec12fa4e9346dd0c754bde61d3616c38d1685d36cfa4f5680802d3c26febd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:33:13.742Z",
   "previous_content_hash": "f6f3aad8159fe28c020977f61878a68950fac04bb093cc1fdc397a1b02f51a55",
   "revalidated_at": "2026-09-01T13:56:30.881Z"
 }

@@ -1,0 +1,27 @@
+{
+  "uuid": "2up5",
+  "source_path": "cours-sup/chap08/2up5.tex",
+  "summary": "Déterminer le nombre de mains de poker de 5 cartes issues d'un jeu de 32 cartes satisfaisant des conditions spécifiques de composition (paire, deux paires, brelan, full, carré, couleur). L'exercice se situe dans le cadre du dénombrement combinatoire appliqué à un jeu de cartes.",
+  "concepts": [
+    "dénombrement",
+    "combinaisons",
+    "principe multiplicatif",
+    "cardinal d'un ensemble",
+    "comptage avec contraintes"
+  ],
+  "methods": [
+    "choix successif d'éléments",
+    "utilisation du coefficient binomial",
+    "exclusion de configurations indésirables",
+    "décomposition en cas disjoints"
+  ],
+  "objects": [
+    "main de cartes",
+    "jeu de cartes",
+    "hauteur de carte",
+    "couleur de carte"
+  ],
+  "content_hash": "eab0684461525c3dedaafb358de3479fed3834eaecdd9815bef19c37d0543ad4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:04:20.654Z"
+}

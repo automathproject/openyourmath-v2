@@ -1,27 +1,28 @@
 {
   "uuid": "rBMH",
   "source_path": "exo7/2-L1/rBMH.tex",
-  "summary": "On considère une fonction continue sur [0,1] avec f(0)=0. On demande de prouver que la limite d'une intégrale de f(t^n) tend vers 0 quand n tend vers l'infini. On généralise ensuite au cas où f(0) est quelconque.",
+  "summary": "L'exercice demande de déterminer la limite de l'intégrale de la fonction composée $f(t^n)$ sur l'intervalle $[0, 1]$ quand $n$ tend vers l'infini. Il s'agit d'abord de prouver que cette limite est nulle si $f(0)=0$, puis de généraliser le résultat pour toute valeur de $f(0)$.",
   "concepts": [
     "continuité",
-    "limite de fonctions",
+    "limite de suite",
     "intégrale de Riemann",
-    "fonction puissance",
-    "théorème de convergence dominée"
+    "convergence",
+    "majorant"
   ],
   "methods": [
-    "passage à la limite sous le signe intégrale",
-    "comparaison de fonctions",
-    "utilisation de la continuité"
+    "décomposition de l'intégrale",
+    "majoration",
+    "utilisation de la définition de la continuité"
   ],
   "objects": [
     "fonction continue",
-    "intégrale sur [0,1]",
-    "fonction puissance t^n"
+    "intégrale définie",
+    "suite d'intégrales",
+    "intervalle fermé borné"
   ],
-  "content_hash": "96652e1b0d3052bf193c298a154961ffc8802be787bfaabdd5a6c75d5d4ffba5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:48:20.867Z",
+  "content_hash": "634cdfe2382b6dfeaf7c8720cbd2beb45f6320b1a04f26c723952e8721c4749f",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:32.491Z",
   "previous_content_hash": "66001e03d6a087f213835287d97b9671b346eba610c8462d443790de762b269c",
   "revalidated_at": "2026-09-01T13:56:32.442Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "QpVI",
+  "source_path": "cours-sup/chap24/QpVI.tex",
+  "summary": "L'exercice demande de démontrer qu'un ensemble défini par un système d'équations linéaires homogènes est un sous-espace vectoriel de R^3. Il s'agit ensuite de déterminer une base de ce sous-espace et d'en déduire sa dimension.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "droite vectorielle",
+    "système d'équations linéaires"
+  ],
+  "methods": [
+    "résolution de système linéaire",
+    "paramétrage de la solution",
+    "vérification des axiomes de sous-espace vectoriel"
+  ],
+  "objects": [
+    "sous-espace vectoriel de R^3",
+    "vecteur directeur",
+    "famille génératrice"
+  ],
+  "content_hash": "8399dd733137dd3533b62551459b626f40561d7701061bf8bc29ba79d9fd4028",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:54:11.049Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "jqrs",
+  "source_path": "cours-sup/chap27/jqrs.tex",
+  "summary": "Démontrer l'égalité de la médiane (ou identité du parallélogramme) dans un espace euclidien, puis en déduire une identité algébrique reliant les normes de sommes et de différences de trois vecteurs. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et de la géométrie euclidienne.",
+  "concepts": [
+    "espace euclidien",
+    "produit scalaire",
+    "norme euclidienne",
+    "égalité de la médiane",
+    "identité du parallélogramme",
+    "linéarité du produit scalaire"
+  ],
+  "methods": [
+    "développement par le produit scalaire",
+    "addition membre à membre d'égalités",
+    "substitution et simplification algébrique",
+    "application itérative d'une identité"
+  ],
+  "objects": [
+    "vecteurs",
+    "somme de vecteurs",
+    "différence de vecteurs",
+    "norme au carré"
+  ],
+  "content_hash": "7c372e75c27316cabc6e2a123b0b0619a912b29c84f6fe3d33e2a800804a7478",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:43:07.386Z"
+}

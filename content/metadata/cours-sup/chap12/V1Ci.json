@@ -1,0 +1,25 @@
+{
+  "uuid": "V1Ci",
+  "source_path": "cours-sup/chap12/V1Ci.tex",
+  "summary": "Analyse de la continuité et de la dérivabilité d'une fonction définie par morceaux sur l'ensemble des réels, avec un point de raccordement en zéro. L'exercice demande de vérifier la continuité en ce point et de déterminer l'ensemble des points où la fonction est dérivable, en calculant explicitement la dérivée.",
+  "concepts": [
+    "continuité d'une fonction",
+    "dérivabilité d'une fonction",
+    "fonction définie par morceaux",
+    "limite à gauche et à droite",
+    "dérivée d'une fonction"
+  ],
+  "methods": [
+    "calcul de limites unilatérales",
+    "calcul de la dérivée par opérations",
+    "étude de la dérivabilité en un point de raccordement"
+  ],
+  "objects": [
+    "fonction définie par morceaux",
+    "exponentielle",
+    "logarithme népérien"
+  ],
+  "content_hash": "099eb9381f0a946e4511cf9c0cd47bb1c3e0d91d4f4d74215233ed2a30175afe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:29:20.539Z"
+}

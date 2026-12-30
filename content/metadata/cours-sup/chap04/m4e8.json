@@ -1,0 +1,28 @@
+{
+  "uuid": "m4e8",
+  "source_path": "cours-sup/chap04/m4e8.tex",
+  "summary": "Étude complète de la fonction définie par la composition de l'arcsinus avec une fraction rationnelle impliquant une racine carrée. L'exercice demande de déterminer le domaine de définition, la dérivabilité et d'établir l'identité trigonométrique reliant cette fonction à l'arctangente.",
+  "concepts": [
+    "fonctions circulaires inverses",
+    "dérivabilité d'une fonction composée",
+    "théorème des fonctions composées",
+    "identité trigonométrique",
+    "monotonie",
+    "unicité de la solution d'une équation trigonométrique"
+  ],
+  "methods": [
+    "calcul de dérivée par la règle de la chaîne",
+    "analyse du domaine de définition",
+    "substitution trigonométrique",
+    "identification par la dérivée"
+  ],
+  "objects": [
+    "fonction composée",
+    "arcsinus",
+    "arctangente",
+    "fraction rationnelle"
+  ],
+  "content_hash": "5bf47f817b1e1ed8ece107d31f9d8a9df4d6e9102370e40a429c2a44334a6fc7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:30:04.710Z"
+}

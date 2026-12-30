@@ -1,23 +1,25 @@
 {
   "uuid": "D70J",
   "source_path": "amscc/D70J.tex",
-  "summary": "On définit une fonction F(t) comme une composition de fonctions u(t) et h(x,y). L'exercice demande de vérifier la dérivabilité de F et d'exprimer sa dérivée en fonction de u(t) et u'(t).",
+  "summary": "L'exercice demande de vérifier la différentiabilité d'une fonction scalaire définie par composition d'une fonction de deux variables avec une application paramétrée, puis d'exprimer sa dérivée. Le contexte est l'analyse des fonctions de plusieurs variables en classe C1.",
   "concepts": [
-    "fonction de classe C^1",
-    "dérivabilité",
-    "composition de fonctions",
-    "dérivée partielle"
+    "règle de la chaîne",
+    "dérivée partielle",
+    "classe C1",
+    "différentiabilité",
+    "composition de fonctions"
   ],
   "methods": [
-    "calcul de dérivée",
-    "règle de dérivation en chaîne"
+    "application de la règle de la chaîne",
+    "calcul de la dérivée d'une fonction composée",
+    "évaluation des dérivées partielles"
   ],
   "objects": [
-    "fonction réelle d'une variable",
-    "fonction réelle de deux variables",
-    "fonction composée"
+    "fonction de deux variables",
+    "fonction paramétrée",
+    "dérivée partielle"
   ],
-  "content_hash": "510107cdd940b285325c80408e4b0096f4a089e982d888358dd5af918b7a5c90",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T22:49:50.630Z"
+  "content_hash": "088ab932a10ae4750f02d112f04c3401cf3f7707fb1b7b33c1996713df856199",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:11:38.870Z"
 }

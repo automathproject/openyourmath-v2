@@ -1,27 +1,24 @@
 {
   "uuid": "l4Jc",
   "source_path": "exo7/2-L1/l4Jc.tex",
-  "summary": "On considère une fonction positive et dérivable sur ℝ⁺ dont la dérivée est minorée par une constante strictement positive. On demande de prouver la divergence d'une intégrale impropre de la forme f(t)/t entre 1 et l'infini.",
+  "summary": "L'exercice demande de démontrer la divergence d'une intégrale impropre généralisée sur un intervalle non borné. La fonction intégrée est définie à partir d'une fonction de classe $\\mathcal{C}^1$ dont la dérivée est minorée par une constante positive.",
   "concepts": [
     "intégrale impropre",
-    "fonction dérivable",
-    "inégalité différentielle",
-    "croissance exponentielle",
-    "comparaison d'intégrales"
+    "divergence d'intégrale",
+    "inégalité des accroissements finis",
+    "critère de comparaison pour les intégrales"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "majoration de fonction",
-    "utilisation de l'inégalité de la dérivée"
+    "minoration de fonction",
+    "intégration d'une constante"
   ],
   "objects": [
-    "fonction de classe C¹",
-    "intégrale impropre",
-    "dérivée minorée"
+    "fonction de classe C1",
+    "intégrale généralisée"
   ],
-  "content_hash": "34a08341252296da1c40b97511616ed7c100ef3133093141bfeae87885a06d18",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:45:35.059Z",
+  "content_hash": "6d5c567fbb9a79748a1c7572795332eae28c2fe913ac95bf8af9fcc023457abf",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:45:30.523Z",
   "previous_content_hash": "6619d212771b422e818f4ec883f72518ca35a2d4c38b41fbb1a887f00c47bac3",
   "revalidated_at": "2026-09-01T13:56:31.868Z"
 }

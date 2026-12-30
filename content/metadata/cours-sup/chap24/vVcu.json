@@ -1,0 +1,27 @@
+{
+  "uuid": "vVcu",
+  "source_path": "cours-sup/chap24/vVcu.tex",
+  "summary": "Déterminer la dimension d'un sous-espace vectoriel de R^4 engendré par une famille de vecteurs donnée. Extraire une base de ce sous-espace à partir de la famille initiale, puis compléter cette base pour obtenir une base de l'espace ambiant.",
+  "concepts": [
+    "sous-espace vectoriel engendré",
+    "indépendance linéaire",
+    "dimension d'un espace vectoriel",
+    "complétion d'une base",
+    "base d'un espace vectoriel"
+  ],
+  "methods": [
+    "vérification de l'indépendance linéaire",
+    "identification de relations linéaires",
+    "complétion par des vecteurs de la base canonique",
+    "vérification de la liberté d'une famille"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "sous-espace vectoriel",
+    "base incomplète",
+    "base de l'espace ambiant"
+  ],
+  "content_hash": "666d2ba33907740d40c349e6afce0c07cca69a5c72516ce2f4f88089fc0fb271",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:07:42.124Z"
+}

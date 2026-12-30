@@ -1,0 +1,25 @@
+{
+  "uuid": "ws7K",
+  "source_path": "cours-sup/chap27/ws7K.tex",
+  "summary": "Démontrer une minoration d'un quotient de sommes pondérées par des indices entiers, pour une suite de réels strictement positifs. L'exercice s'inscrit dans le cadre des espaces euclidiens et des inégalités de norme.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "produit scalaire",
+    "norme euclidienne",
+    "majoration de somme par intégrale",
+    "inégalité triangulaire"
+  ],
+  "methods": [
+    "application de l'inégalité de Cauchy-Schwarz",
+    "comparaison de somme et d'intégrale",
+    "estimation de la somme harmonique"
+  ],
+  "objects": [
+    "somme pondérée",
+    "suite de réels positifs",
+    "quotient de sommes"
+  ],
+  "content_hash": "35c2f6e9ee490feda2553a285c6463ddf531b4c241f984454c668a28c1165d0f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:44:57.471Z"
+}

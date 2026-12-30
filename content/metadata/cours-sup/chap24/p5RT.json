@@ -1,0 +1,28 @@
+{
+  "uuid": "p5RT",
+  "source_path": "cours-sup/chap24/p5RT.tex",
+  "summary": "L'exercice porte sur l'étude des suites de noyaux et d'images itérés d'un endomorphisme en dimension finie. Il demande de démontrer la stabilisation de ces suites et d'établir que l'espace vectoriel est la somme directe du noyau et de l'image à l'indice de stabilisation.",
+  "concepts": [
+    "endomorphisme",
+    "noyau",
+    "image",
+    "théorème du rang",
+    "somme directe",
+    "dimension finie",
+    "sous-espace vectoriel"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "inclusion de sous-espaces",
+    "comparaison de dimensions",
+    "caractérisation de la somme directe"
+  ],
+  "objects": [
+    "espace vectoriel",
+    "suite de sous-espaces",
+    "application linéaire"
+  ],
+  "content_hash": "4762b5d41a890acd62f9c6a81eeb1fe3659ddc6415c164a0ace4cd626dd618a2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:25:12.835Z"
+}

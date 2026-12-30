@@ -1,0 +1,26 @@
+{
+  "uuid": "QUXC",
+  "source_path": "cours-sup/chap14/QUXC.tex",
+  "summary": "Déterminer le développement asymptotique d'une suite définie par une intégrale dépendant d'un paramètre, à une précision donnée. L'exercice consiste à évaluer l'intégrale en utilisant les propriétés locales de la fonction intégrande près de l'origine.",
+  "concepts": [
+    "développement limité",
+    "développement asymptotique",
+    "théorème fondamental de l'analyse",
+    "primitivation",
+    "continuité"
+  ],
+  "methods": [
+    "développement limité au voisinage de zéro",
+    "primitivation terme à terme",
+    "substitution de variable"
+  ],
+  "objects": [
+    "suite numérique",
+    "intégrale définie",
+    "fonction exponentielle",
+    "fraction rationnelle"
+  ],
+  "content_hash": "abff642316161919e0cb08b861eebbf795ede612adedfa90dbe13d9f12fa8881",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:10:53.814Z"
+}

@@ -1,0 +1,29 @@
+{
+  "uuid": "xpyI",
+  "source_path": "cours-sup/chap23/xpyI.tex",
+  "summary": "L'exercice demande de démontrer qu'une application $\\varphi$ définie sur l'espace des fonctions continues sur $\\mathbb{R}$ est un automorphisme. Il s'agit de vérifier que l'application est bien définie, linéaire, injective et surjective.",
+  "concepts": [
+    "application linéaire",
+    "endomorphisme",
+    "automorphisme",
+    "noyau",
+    "image",
+    "continuité",
+    "prolongement par continuité"
+  ],
+  "methods": [
+    "développement limité",
+    "étude de la limite",
+    "recherche du noyau",
+    "détermination de l'image",
+    "construction d'une application réciproque"
+  ],
+  "objects": [
+    "espace vectoriel de fonctions continues",
+    "fonction hyperbolique sinus",
+    "application linéaire"
+  ],
+  "content_hash": "51aba9018b440389cdb1cdb15dcadb6d2c909600378d1831eae3b229d1b3303d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:26:16.612Z"
+}

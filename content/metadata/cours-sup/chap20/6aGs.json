@@ -1,0 +1,25 @@
+{
+  "uuid": "6aGs",
+  "source_path": "cours-sup/chap20/6aGs.tex",
+  "summary": "L'exercice demande de prouver l'existence d'un couple d'entiers $(a_n, b_n)$ tel que $(1+\\sqrt{2})^n = a_n + \\sqrt{2}b_n$ pour tout entier naturel non nul. Il s'agit ensuite de démontrer que ces deux entiers sont premiers entre eux.",
+  "concepts": [
+    "nombres premiers entre eux",
+    "théorème de Bézout",
+    "irrationalité de racine de 2",
+    "famille libre",
+    "espace vectoriel"
+  ],
+  "methods": [
+    "formule du binôme de Newton",
+    "identification de coefficients",
+    "calcul de produit"
+  ],
+  "objects": [
+    "couple d'entiers",
+    "puissance d'un nombre irrationnel",
+    "combinaison linéaire"
+  ],
+  "content_hash": "5239e488cf21a4493f1c32e488c2656fda907d41391994f860c71df2bb43312d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:26:54.843Z"
+}

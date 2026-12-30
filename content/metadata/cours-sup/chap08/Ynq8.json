@@ -1,0 +1,27 @@
+{
+  "uuid": "Ynq8",
+  "source_path": "cours-sup/chap08/Ynq8.tex",
+  "summary": "L'exercice demande de développer le produit de deux binômes de la forme (1+x)^{2n}(1-x)^{2n} de deux manières distinctes afin d'identifier le coefficient de la puissance x^{2n}. L'objectif est d'en déduire une identité arithmétique concernant la somme alternée des carrés des coefficients binomiaux.",
+  "concepts": [
+    "formule du binôme",
+    "coefficients binomiaux",
+    "produit de polynômes",
+    "identification des coefficients",
+    "symétrie des coefficients binomiaux"
+  ],
+  "methods": [
+    "développement par la formule du binôme",
+    "calcul du coefficient d'une puissance dans un produit de séries",
+    "changement d'indice de sommation",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "polynôme",
+    "somme alternée",
+    "coefficient binomial",
+    "produit de deux polynômes"
+  ],
+  "content_hash": "b0471d25fe43b2be3a0757b192193728724251d87d8c14d4ff280fdbe68d80fc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:08:02.684Z"
+}

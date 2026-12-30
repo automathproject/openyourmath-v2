@@ -1,0 +1,25 @@
+{
+  "uuid": "gHDs",
+  "source_path": "cours-sup/chap23/gHDs.tex",
+  "summary": "Démontrer que la réunion de deux sous-espaces vectoriels est elle-même un sous-espace vectoriel si et seulement si l'un est inclus dans l'autre. L'exercice porte sur la caractérisation structurelle de la réunion de sous-espaces dans un espace vectoriel.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "stabilité par combinaison linéaire",
+    "inclusion de sous-espaces",
+    "preuve par contraposée",
+    "équivalence logique"
+  ],
+  "methods": [
+    "preuve par contraposée",
+    "raisonnement par l'absurde",
+    "construction de contre-exemple vectoriel"
+  ],
+  "objects": [
+    "réunion de deux sous-espaces vectoriels",
+    "vecteurs non nuls",
+    "espace vectoriel"
+  ],
+  "content_hash": "f36e366076fd744b489f1f4eee228820a955efee4d632b079539523a226ca905",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:00:26.651Z"
+}

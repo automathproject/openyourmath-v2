@@ -1,0 +1,28 @@
+{
+  "uuid": "6huZ",
+  "source_path": "cours-sup/chap27/6huZ.tex",
+  "summary": "Démontrer l'équivalence entre la propriété d'être un projecteur orthogonal et la condition de non-augmentation de la norme pour tout vecteur de l'espace euclidien. L'exercice s'inscrit dans le cadre de l'algèbre linéaire sur les espaces euclidiens, en reliant la géométrie de la projection à l'analyse de la norme.",
+  "concepts": [
+    "projecteur orthogonal",
+    "espace euclidien",
+    "décomposition orthogonale",
+    "image et noyau d'une application linéaire",
+    "produit scalaire",
+    "norme euclidienne"
+  ],
+  "methods": [
+    "décomposition en somme orthogonale",
+    "analyse de la norme au carré",
+    "argument par l'absurde",
+    "étude de la fonction quadratique en une variable réelle"
+  ],
+  "objects": [
+    "projecteur linéaire",
+    "vecteur de l'espace euclidien",
+    "sous-espace vectoriel",
+    "norme"
+  ],
+  "content_hash": "fa7bf2f76ad34d2d0220275ee0ded28b3842909015e0efdda415157aa890dd5c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:37:59.855Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "G6F8",
+  "source_path": "cours-sup/chap11/G6F8.tex",
+  "summary": "Démontrer qu'une fonction réelle qui satisfait une condition de Lipschitz locale sur des intervalles de longueur bornée est globalement lipschitzienne sur tout le domaine. L'exercice consiste à étendre une propriété locale à une propriété globale en utilisant une partition de l'intervalle reliant deux points arbitraires.",
+  "concepts": [
+    "fonction lipschitzienne",
+    "inégalité triangulaire",
+    "continuité",
+    "propriété locale et globale"
+  ],
+  "methods": [
+    "partition de l'intervalle",
+    "somme des accroissements",
+    "estimation par inégalité triangulaire"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "constante de Lipschitz",
+    "intervalle réel"
+  ],
+  "content_hash": "b41d9d5a64a8e74677995ebe63badf384599ed6c2a5015a1330a1248732ca165",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:17:27.065Z"
+}

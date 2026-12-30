@@ -1,0 +1,28 @@
+{
+  "uuid": "gI7u",
+  "source_path": "cours-sup/chap05/gI7u.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients constants avec un second membre trigonométrique, en fonction d'un paramètre réel. L'exercice exige de déterminer l'ensemble des solutions pour toutes les valeurs du paramètre, en distinguant les cas selon la nature des racines de l'équation caractéristique.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "équation caractéristique",
+    "paramètre réel",
+    "solution particulière",
+    "solution homogène",
+    "discriminant réduit"
+  ],
+  "methods": [
+    "analyse des cas selon le signe du discriminant",
+    "recherche de solution particulière par ansatz trigonométrique",
+    "résolution de l'équation caractéristique",
+    "construction de la solution générale"
+  ],
+  "objects": [
+    "équation différentielle à paramètre",
+    "second membre cosinus",
+    "ensemble des solutions",
+    "fonctions exponentielles et trigonométriques"
+  ],
+  "content_hash": "ff8aeda292b2957f261b24e91e1d79370463368b80c04cf4528fe73cac4221f0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:33:52.451Z"
+}

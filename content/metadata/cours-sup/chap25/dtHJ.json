@@ -1,0 +1,28 @@
+{
+  "uuid": "dtHJ",
+  "source_path": "cours-sup/chap25/dtHJ.tex",
+  "summary": "L'exercice demande de définir un produit scalaire sur l'espace des matrices réelles carrées via la trace de la transposée, puis de vérifier ses propriétés fondamentales (symétrie, positivité, bilinéarité) et de démontrer l'inégalité de Cauchy-Schwarz associée. Le contexte est l'algèbre linéaire de niveau L1, appliquée à l'espace vectoriel des matrices.",
+  "concepts": [
+    "produit scalaire",
+    "espace euclidien",
+    "norme",
+    "bilinearité",
+    "inégalité de Cauchy-Schwarz",
+    "trace d'une matrice"
+  ],
+  "methods": [
+    "développement par les coefficients",
+    "linéarité de la trace",
+    "analyse du discriminant d'un trinôme",
+    "preuve par contradiction via la positivité de la norme"
+  ],
+  "objects": [
+    "matrice carrée",
+    "transposée d'une matrice",
+    "somme double d'indices",
+    "polynôme du second degré"
+  ],
+  "content_hash": "1bc82d26568549332691ac7bb6f9a51c9b8a095a3d8619aedef71a639c0071bf",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:42:52.235Z"
+}

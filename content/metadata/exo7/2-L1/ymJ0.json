@@ -1,29 +1,29 @@
 {
   "uuid": "ymJ0",
   "source_path": "exo7/2-L1/ymJ0.tex",
-  "summary": "L'exercice demande de montrer qu'une fonction donnée admet une réciproque et de l'expliciter, puis de déterminer un intervalle pour lequel une autre fonction admet une réciproque, en précisant son domaine et son image.",
+  "summary": "L'exercice demande de démontrer l'existence de la fonction réciproque de deux fonctions réelles données et d'en déterminer l'expression analytique. Il s'agit d'identifier les domaines de définition appropriés garantissant la bijectivité et de calculer explicitement les images réciproques.",
   "concepts": [
-    "fonction réciproque",
     "bijectivité",
+    "monotonie stricte",
     "continuité",
-    "monotonie",
-    "limite de fonction",
-    "théorème des valeurs intermédiaires"
+    "fonction réciproque",
+    "image d'un intervalle"
   ],
   "methods": [
-    "étude de la dérivée",
-    "recherche de l'image",
-    "détermination du domaine de définition",
-    "inversion de fonction"
+    "étude de la monotonie par dérivation ou composition",
+    "résolution d'équation pour isoler la variable",
+    "composition de fonctions inversibles",
+    "détermination du domaine de définition"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction composée",
-    "fonction trigonométrique"
+    "fonction rationnelle",
+    "fonction trigonométrique composée",
+    "intervalle réel",
+    "expression analytique de la réciproque"
   ],
-  "content_hash": "6cf3c86ebbbf710ba6b4ca212fa8f4da65e7003281932ea1b5cf56805cb18e40",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:48:18.580Z",
+  "content_hash": "68f676e5e15d137cdd8723cb8e1f322fd6a6d92deb61eb316c92157d6609493a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:55:42.394Z",
   "previous_content_hash": "e9b0874bce951a6c0b28c3e3dd9bc57e37f726771826f5aa346eaf4471bebe2f",
   "revalidated_at": "2026-09-01T13:56:33.043Z"
 }

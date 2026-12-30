@@ -1,0 +1,25 @@
+{
+  "uuid": "RSIv",
+  "source_path": "cours-sup/chap24/RSIv.tex",
+  "summary": "Démontrer que la famille de vecteurs définie par des combinaisons linéaires d'une base est libre, sachant que la famille initiale est libre. L'exercice consiste à établir l'indépendance linéaire d'un nouveau système de vecteurs dans un espace vectoriel.",
+  "concepts": [
+    "liberté d'une famille de vecteurs",
+    "combinaison linéaire",
+    "espace vectoriel",
+    "système linéaire homogène",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "développement de la combinaison linéaire",
+    "résolution de système linéaire",
+    "utilisation de la liberté de la famille de référence"
+  ],
+  "objects": [
+    "famille de vecteurs",
+    "vecteurs de l'espace vectoriel",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "de1e3fd7ed943c319d7abbf109bb071a9d66e9a1e1b605d35c50fc46211f62e5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:54:44.618Z"
+}

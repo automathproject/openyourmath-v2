@@ -1,0 +1,29 @@
+{
+  "uuid": "hS73",
+  "source_path": "cours-sup/chap14/hS73.tex",
+  "summary": "Calcul de limites de fonctions réelles présentant des formes indéterminées, en mobilisant des développements limités au voisinage de zéro ou de l'infini. L'exercice couvre des expressions impliquant des logarithmes, des fonctions trigonométriques, des exponentielles et des racines carrées.",
+  "concepts": [
+    "développement limité",
+    "limite de fonction",
+    "forme indéterminée",
+    "équivalent infinitésimal",
+    "continuité de la fonction exponentielle"
+  ],
+  "methods": [
+    "développement limité au voisinage de zéro",
+    "développement limité au voisinage de l'infini",
+    "changement de variable",
+    "linéarisation par logarithme",
+    "simplification par équivalent"
+  ],
+  "objects": [
+    "fonction logarithmique",
+    "fonction trigonométrique",
+    "fonction exponentielle",
+    "racine carrée",
+    "fraction rationnelle"
+  ],
+  "content_hash": "99cd0f0750d5ca932154ca1ddccffca38e68d7abc4b42e4bb735861ff4447505",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:17:35.065Z"
+}

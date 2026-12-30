@@ -1,0 +1,25 @@
+{
+  "uuid": "XypU",
+  "source_path": "cours-sup/chap24/XypU.tex",
+  "summary": "Démontrer qu'une famille de trois polynômes de degré au plus 2 constitue une base de l'espace vectoriel des polynômes réels de degré inférieur ou égal à 2. L'exercice consiste à établir la liberté de la famille et à utiliser la dimension de l'espace pour conclure à la propriété de base.",
+  "concepts": [
+    "famille libre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "combinaison linéaire",
+    "espace vectoriel des polynômes"
+  ],
+  "methods": [
+    "démonstration de la liberté par combinaison linéaire nulle",
+    "évaluation de polynômes en un point",
+    "argument de dimension"
+  ],
+  "objects": [
+    "famille de polynômes",
+    "polynôme de degré 2",
+    "espace vectoriel R_2[X]"
+  ],
+  "content_hash": "5ed9c228224d60d2a2f4a72dd32c96d7210172799e65e3c496143bf373196919",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:57:33.873Z"
+}

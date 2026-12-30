@@ -1,0 +1,26 @@
+{
+  "uuid": "izEi",
+  "source_path": "cours-sup/annexeB/izEi.tex",
+  "summary": "Calcul de la valeur d'un déterminant 3x3 à coefficients trigonométriques en utilisant la dérivée par rapport à un paramètre. L'exercice demande de montrer que cette fonction est constante en démontrant que sa dérivée est nulle, puis de déterminer sa valeur en évaluant le déterminant pour une valeur spécifique du paramètre.",
+  "concepts": [
+    "déterminant",
+    "multilinearité du déterminant",
+    "dérivation d'une fonction matricielle",
+    "propriétés trigonométriques",
+    "fonction constante"
+  ],
+  "methods": [
+    "dérivation terme à terme",
+    "combinaison linéaire de colonnes",
+    "développement du déterminant",
+    "simplification trigonométrique"
+  ],
+  "objects": [
+    "déterminant 3x3",
+    "fonction trigonométrique",
+    "paramètre réel"
+  ],
+  "content_hash": "23586d7f97e7809be5af3491cecd2a3fb43206d41fe89ed097f4e35de1ace95f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:57:20.642Z"
+}

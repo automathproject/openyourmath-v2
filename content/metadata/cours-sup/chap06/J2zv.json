@@ -1,0 +1,29 @@
+{
+  "uuid": "J2zv",
+  "source_path": "cours-sup/chap06/J2zv.tex",
+  "summary": "Étude complète et tracé de la courbe polaire définie par l'équation rho = 1 + tan(theta/2). L'exercice demande de déterminer le domaine de définition, d'analyser les branches infinies pour identifier l'asymptote horizontale, et de calculer les coordonnées cartésiennes du point double de la courbe.",
+  "concepts": [
+    "courbe polaire",
+    "asymptote",
+    "point double",
+    "passage au pôle",
+    "périodicité",
+    "développement asymptotique"
+  ],
+  "methods": [
+    "étude de signe et de variation",
+    "changement de variable",
+    "développement limité",
+    "résolution d'équation algébrique",
+    "conversion coordonnées polaires-cartésiennes"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "courbe plane",
+    "point double",
+    "droite asymptote"
+  ],
+  "content_hash": "af7568c89eb6623f461a0db7cbd8f3ac8bbe231889530c0a68e48ef88acde9aa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:58:42.252Z"
+}

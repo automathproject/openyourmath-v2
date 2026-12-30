@@ -1,24 +1,27 @@
 {
   "uuid": "l3gw",
   "source_path": "exo7/2-L1/l3gw.tex",
-  "summary": "Montrer une inégalité impliquant la fonction arcsinus sur l'intervalle ]-1,1[.",
+  "summary": "Démontrer une inégalité bornant la valeur absolue de l'arc sinus par une expression trigonométrique sur l'intervalle ouvert ]-1, 1[. L'exercice consiste à établir cette majoration en reliant la fonction inverse à la tangente.",
   "concepts": [
-    "fonction arcsinus",
-    "inégalité",
-    "bornes de fonctions",
-    "intervalle ouvert"
+    "fonctions circulaires inverses",
+    "monotonie d'une fonction",
+    "dérivabilité",
+    "inégalité trigonométrique",
+    "parité d'une fonction"
   ],
   "methods": [
-    "manipulation d'inégalités",
-    "analyse de fonctions"
+    "changement de variable trigonométrique",
+    "étude de signe de la dérivée",
+    "construction d'une fonction auxiliaire"
   ],
   "objects": [
-    "fonction arcsinus",
-    "intervalle ]-1,1["
+    "fonction arc sinus",
+    "fonction tangente",
+    "fonction dérivable"
   ],
-  "content_hash": "01c922c7c7552d25f4ca6f6dee6a7a4736c876a77f1b4dc0b7af4c78c48441f2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:05:13.024Z",
+  "content_hash": "5077ce4028ba4b9327c9046e52ee5ec4dd71ffb70c38c63d2ad9e92410662ba2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:29:49.517Z",
   "previous_content_hash": "a98f1fac1afc96e90685e29f06db707577e826fee524721f14dbfa25d2654f71",
   "revalidated_at": "2026-09-01T13:56:31.865Z"
 }

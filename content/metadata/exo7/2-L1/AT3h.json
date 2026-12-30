@@ -1,30 +1,26 @@
 {
   "uuid": "AT3h",
   "source_path": "exo7/2-L1/AT3h.tex",
-  "summary": "L'exercice demande de montrer la convergence d'une intégrale impropre de la forme ∫(f(t+a)−f(t))dt de 0 à +∞, puis de calculer une intégrale spécifique de cette forme avec f(t)=arctan(t).",
+  "summary": "L'exercice demande de démontrer la convergence d'une intégrale impropre impliquant la différence de deux fonctions translatées. Il propose ensuite une application numérique avec la fonction arc tangente.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
-    "fonction continue",
-    "limite en +∞",
-    "théorème de convergence dominée",
-    "propriété de Cauchy pour les intégrales"
+    "limite de fonction",
+    "continuité"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "calcul de limite",
+    "changement de variable",
     "linéarité de l'intégrale",
-    "changement de variable"
+    "calcul de limite"
   ],
   "objects": [
-    "fonction continue positive",
-    "intégrale impropre",
-    "fonction arctangente",
-    "différence de fonctions"
+    "fonction continue",
+    "intégrale généralisée",
+    "fonction arc tangente"
   ],
-  "content_hash": "1b01b76997fb3c9d59f79f9560f6a7874b5feecad9860832740ad8ec210147ad",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:31:04.495Z",
+  "content_hash": "80ff5a32c4ff831c2957ae81c8202e401cf760be42d7a31f067ab6037e374d52",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:33:02.090Z",
   "previous_content_hash": "57feafc01a1e863134899a0f7aa38b35fc9ef36e757951303d89810ddb667aa1",
   "revalidated_at": "2026-09-01T13:56:28.381Z"
 }

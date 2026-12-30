@@ -1,0 +1,28 @@
+{
+  "uuid": "TBGG",
+  "source_path": "cours-sup/chap24/TBGG.tex",
+  "summary": "L'exercice demande de démontrer que l'application linéaire associant un polynôme de degré inférieur ou égal à 3 à un quadruplet de valeurs de ses dérivées successives est un isomorphisme. Il s'agit ensuite d'utiliser ce résultat pour prouver l'existence et l'unicité d'un polynôme d'interpolation satisfaisant quatre conditions données.",
+  "concepts": [
+    "isomorphisme",
+    "application linéaire",
+    "noyau",
+    "injectivité",
+    "bijectivité",
+    "théorème du rang",
+    "dimension d'un espace vectoriel",
+    "racine multiple"
+  ],
+  "methods": [
+    "étude du noyau",
+    "comparaison de dimensions",
+    "caractérisation des racines d'un polynôme"
+  ],
+  "objects": [
+    "espace des polynômes",
+    "espace vectoriel",
+    "application linéaire"
+  ],
+  "content_hash": "1d6a146e11620bbeb23c3344da5671562db5f381e589a787f8dead1c78e3e780",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:21:48.608Z"
+}

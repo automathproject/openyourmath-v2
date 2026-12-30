@@ -1,30 +1,27 @@
 {
   "uuid": "pgyM",
   "source_path": "exo7/2-L1/pgyM.tex",
-  "summary": "Étudier la convergence ou la divergence de l'intégrale impropre $\\int_{0}^{\\infty}\\frac{\\sin t}{t^{\\alpha}}dt$ selon la valeur du paramètre réel $\\alpha$.",
+  "summary": "L'exercice demande d'étudier la nature de l'intégrale impropre de la fonction t puissance moins alpha multipliée par sinus de t sur l'intervalle [0, infinity[. L'étude doit être menée en fonction du paramètre réel alpha.",
   "concepts": [
     "intégrale impropre",
+    "convergence simple",
     "convergence absolue",
-    "convergence conditionnelle",
-    "fonction oscillante",
-    "critère de comparaison",
-    "intégrale de Dirichlet"
+    "équivalent",
+    "critère de comparaison"
   ],
   "methods": [
     "intégration par parties",
-    "changement de variable",
-    "comparaison d'intégrales",
-    "analyse de la décroissance"
+    "étude du comportement aux bornes",
+    "comparaison avec une intégrale de Riemann"
   ],
   "objects": [
-    "intégrale paramétrique",
-    "fonction sinus",
-    "puissance de variable",
-    "intervalle infini"
+    "intégrale généralisée",
+    "paramètre réel",
+    "fonction trigonométrique"
   ],
-  "content_hash": "8be0fca9a25ef9af79f0cf46272936481757d4d3bfeeff8691b88388cf3d71da",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:47:34.513Z",
+  "content_hash": "7bcab9b7e88bb0681870c727528220ac9287d83300fea94cb61efdeba77be30e",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:46:54.402Z",
   "previous_content_hash": "2de08a5d38be6451c1cf669f58e3613d510774258ba1dd33c1b403c46f863f16",
   "revalidated_at": "2026-09-01T13:56:32.321Z"
 }

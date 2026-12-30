@@ -1,27 +1,25 @@
 {
   "uuid": "RzV2",
   "source_path": "exo7/2-L1/RzV2.tex",
-  "summary": "L'exercice demande de prouver une égalité d'intégrales en utilisant un changement de variable, puis d'en déduire la valeur d'une intégrale spécifique impliquant des fonctions trigonométriques.",
+  "summary": "L'exercice demande de démontrer une propriété de symétrie pour l'intégrale d'un produit d'une variable linéaire et d'une fonction du sinus sur l'intervalle $[0, π]$. Cette propriété est ensuite appliquée au calcul d'une intégrale définie spécifique.",
   "concepts": [
-    "changement de variable",
-    "intégrale de Riemann",
-    "fonction continue",
-    "fonction trigonométrique",
-    "identité trigonométrique"
+    "intégrale définie",
+    "linéarité de l'intégrale",
+    "symétrie d'une fonction",
+    "primitive"
   ],
   "methods": [
     "changement de variable",
-    "intégration par parties",
-    "simplification d'expression"
+    "substitution",
+    "calcul d'intégrale"
   ],
   "objects": [
     "fonction continue",
-    "intégrale définie",
-    "fonction trigonométrique"
+    "intégrale d'une fonction composée"
   ],
-  "content_hash": "11777ba6bcf066f1ea1d5652cf80129285c2d1b3abfb61814aa9efcdfae697e5",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:39:16.627Z",
+  "content_hash": "d2f8daeca0e9b05de7dcae421d7463257b6be97beea9787741658716fa85ebb3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:00.836Z",
   "previous_content_hash": "8432af7b34dedcbddf0b4c57215a85a03f2eb668d80e0932e8f4200ebab5a0d8",
   "revalidated_at": "2026-09-01T13:56:29.729Z"
 }

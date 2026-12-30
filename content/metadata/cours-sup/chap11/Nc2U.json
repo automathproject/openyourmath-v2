@@ -1,0 +1,25 @@
+{
+  "uuid": "Nc2U",
+  "source_path": "cours-sup/chap11/Nc2U.tex",
+  "summary": "Démontrer qu'une fonction continue sur l'ensemble des réels, tendant vers l'infini aux deux bornes, admet un minimum global. L'exercice s'appuie sur la restriction de la fonction à un segment compact pour garantir l'existence de ce minimum.",
+  "concepts": [
+    "continuité sur un segment",
+    "théorème des valeurs extrêmes",
+    "limite infinie",
+    "existence d'un minimum global",
+    "compacité"
+  ],
+  "methods": [
+    "restriction à un compact",
+    "argument par contradiction",
+    "utilisation de la définition de la limite"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "segment fermé",
+    "minimum global"
+  ],
+  "content_hash": "e4034c379b3ada79ebdd0353156e67f9da0ff00754e457644740d43cb24217a6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:37:03.661Z"
+}

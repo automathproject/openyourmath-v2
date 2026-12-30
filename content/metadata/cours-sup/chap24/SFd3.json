@@ -1,0 +1,26 @@
+{
+  "uuid": "SFd3",
+  "source_path": "cours-sup/chap24/SFd3.tex",
+  "summary": "L'exercice demande de démontrer qu'un sous-ensemble de R^4 défini par une équation linéaire homogée est un sous-espace vectoriel, puis d'en déterminer une base. Il s'agit de caractériser la structure vectorielle d'un hyperplan dans un espace de dimension finie.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "hyperplan",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "liberté d'une famille de vecteurs",
+    "génération d'un sous-espace"
+  ],
+  "methods": [
+    "paramétrage par les variables libres",
+    "expression comme enveloppe vectorielle",
+    "vérification de la liberté par résolution d'un système linéaire"
+  ],
+  "objects": [
+    "sous-espace vectoriel de R^4",
+    "famille de vecteurs",
+    "système d'équations linéaires"
+  ],
+  "content_hash": "38693828b41867431c7c3acc64842bb46a5350eb17f575e8125eae51ff0fbcd0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:55:24.603Z"
+}

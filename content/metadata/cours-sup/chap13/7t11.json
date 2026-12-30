@@ -1,0 +1,25 @@
+{
+  "uuid": "7t11",
+  "source_path": "cours-sup/chap13/7t11.tex",
+  "summary": "L'exercice demande de déterminer la limite quand $n$ tend vers l'infini de la racine $n$-ième de l'intégrale de la puissance $n$-ième d'une fonction continue et positive sur un segment $[a,b]$.",
+  "concepts": [
+    "continuité",
+    "borne supérieure",
+    "théorème des valeurs extrêmes",
+    "limite de suite",
+    "intégrale de Riemann"
+  ],
+  "methods": [
+    "encadrement",
+    "critère epsilon-delta",
+    "comparaison d'intégrales"
+  ],
+  "objects": [
+    "fonction continue positive",
+    "suite numérique",
+    "segment"
+  ],
+  "content_hash": "79f9cf989091471b7302fa9439f463c3d24f53ac271c0c7104f5cb617bd01ed1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:32:18.092Z"
+}

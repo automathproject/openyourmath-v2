@@ -1,26 +1,27 @@
 {
   "uuid": "ACHS",
   "source_path": "exo7/2-L1/ACHS.tex",
-  "summary": "L'exercice demande de démontrer la deux fois dérivabilité d'une fonction convexe et dérivable en un point, à partir d'une condition sur son développement limité. On étudie aussi le cas où le développement limité inclut un terme quadratique.",
+  "summary": "Démontrer qu'une fonction convexe dérivable possédant un développement limité d'ordre 2 en un point est deux fois dérivable en ce point, et déterminer la valeur de sa dérivée seconde. L'exercice demande d'exploiter les propriétés de convexité et les taux d'accroissement pour établir la dérivabilité de la dérivée.",
   "concepts": [
-    "fonction convexe",
+    "convexité",
     "développement limité",
     "dérivabilité",
     "taux d'accroissement",
-    "développement limité d'ordre 2"
+    "monotonie de la dérivée"
   ],
   "methods": [
-    "comparaison des taux d'accroissement",
-    "analyse du développement limité"
+    "encadrement par les taux d'accroissement",
+    "analyse asymptotique",
+    "symétrie fonctionnelle"
   ],
   "objects": [
-    "fonction dérivable",
-    "développement limité",
-    "taux d'accroissement"
+    "fonction convexe",
+    "dérivée seconde",
+    "développement limité en un point"
   ],
-  "content_hash": "77503429f3f5310a336bc8a1df121397692eaf7ddd24a589cce6a822d97076ae",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:25:54.813Z",
+  "content_hash": "0b4239b05b6f8739b6e607d10a1670e0adcd9532cfd250bdfc80ba3f2435be6c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:04:45.825Z",
   "previous_content_hash": "c508fda9c4ad012ac2967a2cf5b0320b11d3c2e754e6a61524e6966ec5078323",
   "revalidated_at": "2026-09-01T13:56:28.367Z"
 }

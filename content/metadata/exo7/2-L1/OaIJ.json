@@ -1,28 +1,26 @@
 {
   "uuid": "OaIJ",
   "source_path": "exo7/2-L1/OaIJ.tex",
-  "summary": "L'exercice demande d'abord de déterminer la valeur d'une limite L d'une fonction f(x) lorsque x tend vers l'infini, puis de fournir un exemple où cette limite n'existe pas. Enfin, il s'agit de prouver que si f est décroissante, alors xf(x) tend vers 0 en +∞.",
+  "summary": "L'exercice étudie les propriétés d'une fonction continue dont l'intégrale généralisée sur [0, +∞[ converge. Il s'agit de déterminer la limite de la fonction en l'infini sous certaines conditions et d'illustrer l'absence de lien systématique entre convergence d'intégrale et existence de limite.",
   "concepts": [
-    "limite de fonction",
     "intégrale impropre",
-    "fonction décroissante",
-    "comportement asymptotique",
-    "théorème de comparaison",
-    "limite infinie"
+    "convergence d'intégrale",
+    "limite de fonction",
+    "critère de comparaison",
+    "monotonie"
   ],
   "methods": [
-    "étude de limite",
     "raisonnement par l'absurde",
-    "utilisation de la décroissance",
-    "comparaison de termes"
+    "intégration par parties",
+    "majoration",
+    "étude de la convergence"
   ],
   "objects": [
-    "fonction réelle",
-    "limite en +∞",
-    "produit de fonctions",
-    "exemple de fonction"
+    "fonction continue",
+    "intégrale généralisée",
+    "fonction décroissante"
   ],
-  "content_hash": "af61eae742bb5ec49f9fc4ca24fca94884afea4b6c71f356f8e6f8c53e11ad2d",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:32:41.384Z"
+  "content_hash": "4a5725d5b56743358cd1aa3031c3bacbe040e83027bc6adb76037eb171c29ee6",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:38:40.839Z"
 }

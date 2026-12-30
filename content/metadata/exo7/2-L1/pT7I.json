@@ -1,27 +1,28 @@
 {
   "uuid": "pT7I",
   "source_path": "exo7/2-L1/pT7I.tex",
-  "summary": "Soit une fonction dérivable de la droite réelle dans elle-même. On demande de prouver que sa valeur absolue admet en tout point une dérivée à droite et une dérivée à gauche.",
+  "summary": "Démontrer que la valeur absolue d'une fonction dérivable admet une dérivée à droite et une dérivée à gauche en tout point. L'exercice distingue le cas où la fonction s'annule du cas contraire pour établir l'existence de ces dérivées unilatérales.",
   "concepts": [
     "dérivabilité",
-    "fonction dérivable",
-    "valeur absolue",
     "dérivée à droite",
     "dérivée à gauche",
-    "continuité"
+    "continuité",
+    "valeur absolue",
+    "limite"
   ],
   "methods": [
-    "étude de cas par cas",
-    "limites unilatérales",
-    "utilisation de la dérivabilité"
+    "analyse par cas",
+    "calcul de la limite du taux d'accroissement",
+    "argument de continuité locale"
   ],
   "objects": [
-    "fonction réelle",
-    "valeur absolue"
+    "fonction réelle dérivable",
+    "valeur absolue d'une fonction",
+    "taux d'accroissement"
   ],
-  "content_hash": "7a47c0a1301344ed029b1838186024ca9cbbaa8f565168d354cb5ee818548d8b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:19:18.629Z",
+  "content_hash": "71575d58fae3832f6181d4b609ca28ebfbd0c425af4082a43b13a90b54745331",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:40:45.871Z",
   "previous_content_hash": "cb4b4d211c26e9cc734f2ce64128db109d7776188ae60f64c4108270345b4c20",
   "revalidated_at": "2026-09-01T13:56:32.300Z"
 }

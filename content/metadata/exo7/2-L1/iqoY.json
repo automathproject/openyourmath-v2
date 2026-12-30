@@ -1,26 +1,27 @@
 {
   "uuid": "iqoY",
   "source_path": "exo7/2-L1/iqoY.tex",
-  "summary": "Démontrer une inégalité impliquant une fonction convexe et l'intégrale d'une fonction continue sur un intervalle.",
+  "summary": "L'exercice demande de démontrer l'inégalité de Jensen pour les intégrales. Il s'agit de prouver que l'image de la valeur moyenne d'une fonction continue par une fonction convexe est inférieure ou égale à la valeur moyenne de la composée de ces deux fonctions.",
   "concepts": [
-    "fonction convexe",
-    "intégrale de Riemann",
+    "convexité",
     "inégalité de Jensen",
+    "intégrale de Riemann",
     "continuité",
-    "fonction continue"
+    "valeur moyenne d'une fonction"
   ],
   "methods": [
-    "utilisation de l'inégalité de Jensen",
-    "intégration de fonctions continues"
+    "sommes de Riemann",
+    "passage à la limite",
+    "approximation par des sommes"
   ],
   "objects": [
     "fonction continue",
     "fonction convexe",
-    "intégrale"
+    "intégrale définie"
   ],
-  "content_hash": "85fbd85bfa7d7f308bd1c67d89d2f7b2194f2c63b58500f3f42538f0aefb4ed3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:44:43.194Z",
+  "content_hash": "db298ebd6741c26bb7ccc3ebf4f528f47058ebf48fcf3410fdcefa97fe0286d3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:55.252Z",
   "previous_content_hash": "7b8341d2ccbbbe561c7b6f60c4818a9592877cb19f1cf52620549ec54f8925e8",
   "revalidated_at": "2026-09-01T13:56:31.554Z"
 }

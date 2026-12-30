@@ -1,0 +1,25 @@
+{
+  "uuid": "15wb",
+  "source_path": "cours-sup/chap14/15wb.tex",
+  "summary": "Étude des branches infinies de la courbe représentative de la fonction y = x arctan(x/(x-1)). L'exercice demande de déterminer les asymptotes obliques en l'infini et la position de la courbe par rapport à ces droites.",
+  "concepts": [
+    "développement asymptotique",
+    "asymptote oblique",
+    "limite en l'infini",
+    "continuité de la fonction arctangente",
+    "développement limité"
+  ],
+  "methods": [
+    "changement de variable",
+    "développement limité au voisinage de zéro",
+    "analyse du signe du reste"
+  ],
+  "objects": [
+    "fonction composée",
+    "courbe représentative",
+    "droite asymptote"
+  ],
+  "content_hash": "79fff5e48376c270188d829eb41e7c692adea9e14a094b3bfe76290414c23f8f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:00:56.893Z"
+}

@@ -1,24 +1,25 @@
 {
   "uuid": "7mIi",
   "source_path": "amscc/7mIi.tex",
-  "summary": "L'exercice demande de montrer qu'une matrice 3x3 donnée est inversible en calculant son déterminant, puis de calculer son inverse. Ensuite, il s'agit de résoudre un système linéaire de trois équations à trois inconnues.",
+  "summary": "L'exercice demande de démontrer l'inversibilité d'une matrice carrée d'ordre 3 en calculant son déterminant, puis de déterminer sa matrice inverse. Il s'agit ensuite d'appliquer cette inverse pour résoudre un système linéaire de trois équations à trois inconnues.",
   "concepts": [
-    "déterminant d'une matrice",
+    "déterminant",
     "inversibilité d'une matrice",
+    "matrice inverse",
     "système linéaire",
-    "rang d'une matrice",
-    "matrice inverse"
+    "matrice des coefficients"
   ],
   "methods": [
-    "calcul du déterminant par la méthode du développement",
-    "calcul de la matrice inverse"
+    "développement par les cofacteurs",
+    "formule de l'inverse par la matrice comatrice",
+    "multiplication matricielle"
   ],
   "objects": [
-    "matrice 3x3",
-    "système linéaire de trois équations",
-    "inconnues x, y, z"
+    "matrice carrée 3x3",
+    "vecteur colonne",
+    "système d'équations linéaires"
   ],
-  "content_hash": "6140b26e2ed33c4fab3b514f6636f724c2cce09a15292f5270c337cfa7494918",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:34:16.507Z"
+  "content_hash": "1b771c3e2be2df22301d15b776e66af003f4f53f3a43c6a6ab1af530ccac1e6e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:48:16.703Z"
 }

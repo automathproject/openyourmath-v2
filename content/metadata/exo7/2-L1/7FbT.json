@@ -1,27 +1,26 @@
 {
   "uuid": "7FbT",
   "source_path": "exo7/2-L1/7FbT.tex",
-  "summary": "L'exercice demande de prouver qu'une fonction définie sur un intervalle privé d'un point admet une limite en ce point si et seulement si ses limites à droite et à gauche en ce point existent et sont égales.",
+  "summary": "L'exercice demande de démontrer que l'existence et l'égalité des limites à gauche et à droite d'une fonction en un point impliquent l'existence de la limite de cette fonction en ce même point.",
   "concepts": [
-    "limite d'une fonction",
-    "limite à droite",
+    "limite de fonction",
     "limite à gauche",
-    "continuité",
-    "fonction réelle",
-    "intervalle réel"
+    "limite à droite",
+    "voisinage",
+    "valeur infinie"
   ],
   "methods": [
-    "raisonnement par définition",
-    "utilisation des limites unilatérales"
+    "définition formelle de la limite",
+    "raisonnement par epsilon-delta"
   ],
   "objects": [
     "fonction réelle",
-    "intervalle réel",
-    "point d'accumulation"
+    "intervalle",
+    "point réel"
   ],
-  "content_hash": "e50aa659af12ae72c3e1b2ee4c7ad39ea68cbbe3ac206fe0a37b040ac5fc4068",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:14:28.439Z",
+  "content_hash": "333e4b5edca2e373af14de484b8e550141edca703296e13688667d2d89f35bb2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:54:00.968Z",
   "previous_content_hash": "61a6e3d03e2e96c6f4a8014b0897521fa11f22f5e7789622c07e3674c563c34b",
   "revalidated_at": "2026-09-01T13:56:28.195Z"
 }

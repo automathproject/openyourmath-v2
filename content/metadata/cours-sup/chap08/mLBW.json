@@ -1,0 +1,28 @@
+{
+  "uuid": "mLBW",
+  "source_path": "cours-sup/chap08/mLBW.tex",
+  "summary": "Calculer la somme des cardinaux des réunions de toutes les paires de parties d'un ensemble fini. L'exercice s'inscrit dans le cadre du dénombrement et de la combinatoire sur les ensembles finis.",
+  "concepts": [
+    "dénombrement",
+    "cardinal d'un ensemble",
+    "ensemble des parties",
+    "formule du binôme",
+    "somme de binômes",
+    "combinatoire"
+  ],
+  "methods": [
+    "comptage par classes d'équivalence",
+    "décomposition en cas",
+    "utilisation de l'identité de Vandermonde",
+    "simplification algébrique de sommes"
+  ],
+  "objects": [
+    "ensemble fini",
+    "partie d'un ensemble",
+    "réunion de deux ensembles",
+    "somme double"
+  ],
+  "content_hash": "f3fe5016fe3105e39fddcd8586a5168dfde5b29ffc31891e145ef5fa39155667",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:10:18.774Z"
+}

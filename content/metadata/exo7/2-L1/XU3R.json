@@ -1,27 +1,28 @@
 {
   "uuid": "XU3R",
   "source_path": "exo7/2-L1/XU3R.tex",
-  "summary": "L'exercice demande de montrer que la fonction f(x) = x / (1 + |x|) est strictement croissante, puis d'établir l'existence et l'unicité d'un antécédent pour tout y dans l'intervalle ]-1, 1[.",
+  "summary": "Démontrer que la fonction réelle définie par f(x) = x/(1+|x|) est strictement croissante sur R. Ensuite, prouver que cette fonction est une bijection de R sur l'intervalle ouvert ]-1, 1[ en établissant l'existence et l'unicité de l'antécédent pour toute image donnée.",
   "concepts": [
-    "fonction réelle",
-    "croissance stricte",
-    "bijectivité",
-    "théorème des valeurs intermédiaires",
-    "continuité"
+    "monotonie stricte",
+    "parité d'une fonction",
+    "bijection",
+    "existence et unicité",
+    "propriété de l'absolue valeur"
   ],
   "methods": [
-    "étude du signe de la dérivée",
-    "démonstration par l'absurde",
-    "application du théorème des valeurs intermédiaires"
+    "étude de la monotonie par décomposition",
+    "résolution d'équation avec valeur absolue",
+    "construction explicite de l'antécédent",
+    "vérification de la réciproque"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle ouvert",
-    "antécédent"
+    "fonction réelle d'une variable",
+    "valeur absolue",
+    "intervalle ouvert"
   ],
-  "content_hash": "0f81d65092e3e35cffbbdc054656c5e4f1e98f7e31bfb45f6d6c163c57ad65d0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:19:55.709Z",
+  "content_hash": "f03703068e8311f07a62c972409f82ab9462bbd9e6947ddbd70cd507dde661ab",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:52:34.694Z",
   "previous_content_hash": "ff136b0a136450974ca48a338f396fd758441fda9c772824c6b0ba49430f2723",
   "revalidated_at": "2026-09-01T13:56:30.198Z"
 }

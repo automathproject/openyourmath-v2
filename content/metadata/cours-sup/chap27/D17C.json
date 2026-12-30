@@ -1,0 +1,28 @@
+{
+  "uuid": "D17C",
+  "source_path": "cours-sup/chap27/D17C.tex",
+  "summary": "Démontrer les relations fondamentales entre l'orthogonal d'une somme et d'une intersection de sous-espaces vectoriels dans un espace euclidien. L'exercice demande également d'établir l'équivalence entre la décomposition en somme directe de deux sous-espaces et celle de leurs orthogonaux.",
+  "concepts": [
+    "espace euclidien",
+    "sous-espace vectoriel",
+    "orthogonal d'un sous-espace",
+    "somme directe",
+    "dualité des sous-espaces",
+    "linéarité du produit scalaire"
+  ],
+  "methods": [
+    "démonstration par double inclusion",
+    "utilisation de la linéarité du produit scalaire",
+    "application de la propriété de l'orthogonal d'une somme",
+    "réciprocité par changement de variables"
+  ],
+  "objects": [
+    "sous-espaces vectoriels",
+    "orthogonal d'un sous-espace",
+    "somme de sous-espaces",
+    "intersection de sous-espaces"
+  ],
+  "content_hash": "d116a1cba377b176cbb2e19f7ef531c24bd8f0fcf8690e026941f2dcbeab8539",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:39:15.318Z"
+}

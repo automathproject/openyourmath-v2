@@ -1,0 +1,25 @@
+{
+  "uuid": "D13s",
+  "source_path": "cours-sup/chap23/D13s.tex",
+  "summary": "Déterminer l'expression analytique du sous-espace vectoriel engendré par deux vecteurs de l'espace vectoriel R^3. L'exercice consiste à identifier l'équation cartésienne du plan vectoriel correspondant.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "générateur",
+    "plan vectoriel",
+    "équation cartésienne",
+    "indépendance linéaire"
+  ],
+  "methods": [
+    "calcul du produit vectoriel",
+    "détermination d'une équation linéaire homogène",
+    "paramétrage d'un sous-espace vectoriel"
+  ],
+  "objects": [
+    "vecteurs de R^3",
+    "sous-espace vectoriel",
+    "plan vectoriel"
+  ],
+  "content_hash": "2e4c9c6df4c1f7c91c22a2b106ccba89fca0cb4c7fde205c7ee851a98292a666",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:49:39.074Z"
+}

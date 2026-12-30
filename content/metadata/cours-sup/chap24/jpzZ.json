@@ -1,0 +1,28 @@
+{
+  "uuid": "jpzZ",
+  "source_path": "cours-sup/chap24/jpzZ.tex",
+  "summary": "L'exercice demande de démontrer que la famille des polynômes binomiaux constitue une base de l'espace vectoriel des polynômes de degré au plus n, puis de caractériser l'ensemble des polynômes à coefficients réels qui prennent des valeurs entières sur l'ensemble des entiers relatifs.",
+  "concepts": [
+    "base d'un espace vectoriel",
+    "famille échelonnée",
+    "polynôme à valeurs entières",
+    "coefficient binomial",
+    "coordonnées dans une base",
+    "induction"
+  ],
+  "methods": [
+    "critère de liberté par échelonnement",
+    "décomposition en cas selon le signe de l'entière",
+    "récurrence sur les coefficients",
+    "évaluation polynomiale"
+  ],
+  "objects": [
+    "polynôme de degré n",
+    "famille de polynômes",
+    "coefficient entier",
+    "ensemble des entiers relatifs"
+  ],
+  "content_hash": "a2b17c1b1c82daae9d703e359404ca15b67f7cab467e824a45cbc0da01a57396",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:01:16.674Z"
+}

@@ -1,28 +1,27 @@
 {
   "uuid": "FNXI",
   "source_path": "exo7/2-L1/FNXI.tex",
-  "summary": "On considère deux fonctions continues sur un intervalle [a,b], l'une décroissante et l'autre bornée entre 0 et 1. On définit une fonction G comme l'intégrale de g à partir de a. L'exercice demande de démontrer une inégalité entre deux intégrales impliquant ces fonctions.",
+  "summary": "L'exercice demande de démontrer une inégalité entre l'intégrale du produit de deux fonctions $f$ et $g$ et l'intégrale de la fonction $f$ sur un intervalle dont la borne supérieure dépend de $g$. Les fonctions sont définies sur un segment $[a,b]$ avec des contraintes de monotonie et de bornage.",
   "concepts": [
     "intégrale de Riemann",
-    "fonction continue",
-    "fonction décroissante",
-    "inégalité intégrale",
-    "théorème de la moyenne",
-    "changement de variable"
+    "théorème fondamental de l'analyse",
+    "fonction monotone",
+    "dérivabilité d'une intégrale",
+    "sens de variation"
   ],
   "methods": [
-    "intégration par parties",
-    "comparaison d'intégrales",
-    "utilisation de la décroissance"
+    "étude de fonction",
+    "calcul de dérivée",
+    "comparaison d'intégrales"
   ],
   "objects": [
     "fonction continue",
-    "intégrale définie",
-    "fonction G"
+    "fonction décroissante",
+    "primitive"
   ],
-  "content_hash": "a6ccea80dd674d13d82d6215ae30de3bfb557421a7eea57d8fb7e1f9bebaac70",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:33:06.342Z",
+  "content_hash": "790341f5746b0190b0c23efa68786f5b043bd6628755e32ed6a9fdfc5b4ae900",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:35:02.323Z",
   "previous_content_hash": "c111ecca955cc46318c092ee8c06fa5c575b4fc62783bf5c1b64ef8a0e262edd",
   "revalidated_at": "2026-09-01T13:56:28.748Z"
 }

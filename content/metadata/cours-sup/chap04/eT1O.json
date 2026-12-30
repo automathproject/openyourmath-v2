@@ -1,0 +1,26 @@
+{
+  "uuid": "eT1O",
+  "source_path": "cours-sup/chap04/eT1O.tex",
+  "summary": "Simplification d'expressions composées impliquant des fonctions hyperboliques et leurs réciproques. L'exercice consiste à réduire des compositions de type sh(argsh x), ch(argch x) ou th(argth x) en expressions algébriques élémentaires en x.",
+  "concepts": [
+    "fonctions hyperboliques",
+    "fonctions hyperboliques réciproques",
+    "identités hyperboliques fondamentales",
+    "formules d'addition",
+    "domaine de définition"
+  ],
+  "methods": [
+    "substitution par la définition de la fonction réciproque",
+    "utilisation des identités trigonométriques hyperboliques",
+    "application des formules d'addition",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "composition de fonctions",
+    "expression algébrique",
+    "variable réelle"
+  ],
+  "content_hash": "6a274a846797ed35653946a7167236c00302e1d50232650170945ffc11e33b47",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:28:11.413Z"
+}

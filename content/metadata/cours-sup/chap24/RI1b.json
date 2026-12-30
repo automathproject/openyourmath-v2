@@ -1,0 +1,28 @@
+{
+  "uuid": "RI1b",
+  "source_path": "cours-sup/chap24/RI1b.tex",
+  "summary": "L'exercice demande de déterminer les dimensions de deux sous-espaces vectoriels de R^4 définis par des générateurs et par des équations linéaires. Il s'agit ensuite de démontrer que leur intersection est réduite au vecteur nul et d'en déduire qu'ils forment une somme directe de l'espace ambiant.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "somme directe",
+    "formule de Grassmann",
+    "indépendance linéaire",
+    "système générateur"
+  ],
+  "methods": [
+    "vérification de l'indépendance linéaire",
+    "résolution de système d'équations linéaires",
+    "calcul de dimension",
+    "application de la formule de Grassmann"
+  ],
+  "objects": [
+    "sous-espace vectoriel de R^4",
+    "système de vecteurs",
+    "intersection de sous-espaces",
+    "somme de sous-espaces"
+  ],
+  "content_hash": "5abc25e140d06d52f543f1f73b9347a12701a38492b48e469199cdde771299f8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:54:32.930Z"
+}

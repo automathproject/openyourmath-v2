@@ -1,0 +1,26 @@
+{
+  "uuid": "aEe2",
+  "source_path": "cours-sup/annexeC/aEe2.tex",
+  "summary": "Démontrer une double inégalité encadrant la fonction logarithme népérien pour tout réel positif. L'exercice consiste à établir des bornes inférieure et supérieure de ln(1+x) en utilisant l'étude de la monotonie de fonctions auxiliaires.",
+  "concepts": [
+    "monotonie d'une fonction",
+    "dérivabilité",
+    "étude de fonction",
+    "inégalité",
+    "logarithme népérien"
+  ],
+  "methods": [
+    "construction de fonctions auxiliaires",
+    "calcul de dérivée",
+    "analyse du signe de la dérivée",
+    "déduction du sens de variation"
+  ],
+  "objects": [
+    "fonction logarithmique",
+    "polynôme",
+    "intervalle [0, +infini["
+  ],
+  "content_hash": "7abaf9c2cd478346a17daebd9371f9f3d3cb5de9819d44b94cb940e0b5913541",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:14:53.742Z"
+}

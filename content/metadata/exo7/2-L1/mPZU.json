@@ -1,25 +1,27 @@
 {
   "uuid": "mPZU",
   "source_path": "exo7/2-L1/mPZU.tex",
-  "summary": "L'exercice demande de montrer l'existence d'une fonction réelle f telle que chaque fonction fn d'une suite de fonctions réelles est négligeable devant f lorsque t tend vers l'infini.",
+  "summary": "Démontrer l'existence d'une fonction réelle majorante qui domine asymptotiquement une suite donnée de fonctions réelles. L'exercice consiste à construire explicitement une fonction $f$ telle que chaque terme de la suite soit négligeable devant $f$ lorsque la variable tend vers l'infini.",
   "concepts": [
-    "fonction réelle",
+    "asymptotique",
+    "fonction négligeable",
     "suite de fonctions",
-    "négligeabilité",
-    "limite en l'infini",
-    "fonction majorante"
+    "majoration",
+    "limite en l'infini"
   ],
   "methods": [
-    "comparaison asymptotique",
-    "analyse de comportement à l'infini"
+    "construction explicite",
+    "majoration par une somme partielle",
+    "estimation de la partie entière"
   ],
   "objects": [
     "suite de fonctions réelles",
-    "fonction réelle"
+    "fonction majorante",
+    "somme finie de valeurs absolues"
   ],
-  "content_hash": "5d7b1041d2299fb0b4dc0362e5e0360c65a104f502fc7b32dc4113a465751f16",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:24:35.778Z",
+  "content_hash": "577a9c9ac21098edc9b85ead32489eac11848e8b16cdc986325c6e645337b990",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:46:52.550Z",
   "previous_content_hash": "b59c155dfbb16fcc721b385188f0bb5ab8679e9a7b280bc2b24ac0c8a4a7632d",
   "revalidated_at": "2026-09-01T13:56:31.992Z"
 }

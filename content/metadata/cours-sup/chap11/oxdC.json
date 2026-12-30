@@ -1,0 +1,27 @@
+{
+  "uuid": "oxdC",
+  "source_path": "cours-sup/chap11/oxdC.tex",
+  "summary": "Déterminer un équivalent simple d'une fonction définie par la somme d'une exponentielle de sinus et d'un cosinus lorsque la variable tend vers pi. L'exercice s'inscrit dans le cadre de l'étude des limites et des fonctions négligeables en analyse réelle.",
+  "concepts": [
+    "équivalent de fonction",
+    "négligeabilité",
+    "développement limité",
+    "changement de variable",
+    "limites locales"
+  ],
+  "methods": [
+    "changement de variable",
+    "décomposition additive",
+    "comparaison d'ordres de grandeur",
+    "utilisation d'équivalents standards"
+  ],
+  "objects": [
+    "fonction composée",
+    "somme de fonctions",
+    "exponentielle",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "595ba322674053ba68aef1412571cdead214ad5e8355f63dfefce0e4b4a72bf1",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:48:46.983Z"
+}

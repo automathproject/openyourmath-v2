@@ -1,0 +1,25 @@
+{
+  "uuid": "fVoD",
+  "source_path": "cours-sup/chap12/fVoD.tex",
+  "summary": "Démontrer une formule d'interpolation de type trapèzes avec un terme d'erreur exact pour une fonction trois fois continûment dérivable. L'exercice consiste à établir l'existence d'un point intermédiaire tel que la différence des valeurs de la fonction soit égale à la moyenne des dérivées aux bornes moins un terme proportionnel à la troisième dérivée.",
+  "concepts": [
+    "théorème de Rolle",
+    "accroissements finis",
+    "dérivabilité",
+    "fonction auxiliaire",
+    "formule des trapèzes"
+  ],
+  "methods": [
+    "construction de fonction auxiliaire",
+    "application itérée du théorème de Rolle",
+    "calcul de dérivées successives"
+  ],
+  "objects": [
+    "fonction trois fois continûment dérivable",
+    "dérivées successives",
+    "intervalle fermé"
+  ],
+  "content_hash": "d77b4293afe0ce81fc6617d6b9b12e4d276e2004c66ecd309d8ace9821ad2b42",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:33:52.594Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "qOY3",
+  "source_path": "cours-sup/chap27/qOY3.tex",
+  "summary": "L'exercice demande de vérifier qu'une forme bilinéaire définie par évaluation en trois points constitue un produit scalaire sur l'espace des polynômes de degré au plus 2, puis de déterminer une base orthonormale associée. Le contexte est l'algèbre linéaire dans un espace euclidien de dimension finie.",
+  "concepts": [
+    "produit scalaire",
+    "espace euclidien",
+    "base orthonormale",
+    "définitude positive",
+    "polynômes à coefficients réels"
+  ],
+  "methods": [
+    "vérification des axiomes du produit scalaire",
+    "procédé de Gram-Schmidt",
+    "normalisation des vecteurs",
+    "calcul de projections orthogonales"
+  ],
+  "objects": [
+    "espace vectoriel des polynômes de degré inférieur ou égal à 2",
+    "base canonique",
+    "forme bilinéaire symétrique"
+  ],
+  "content_hash": "795d7d6ff55d0c2a09b942e42291caea971a76e8891cef4dc45cb815c383038c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:44:19.051Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "ToKy",
+  "source_path": "cours-sup/chap17/ToKy.tex",
+  "summary": "Démontrer que la fonction définie par une norme sur R^2 n'admet pas de dérivée directionnelle en l'origine pour tout vecteur non nul. L'exercice met en évidence la non-différentiabilité de la norme à l'origine en comparant les limites latérales du taux d'accroissement.",
+  "concepts": [
+    "dérivée directionnelle",
+    "norme vectorielle",
+    "non-différentiabilité",
+    "limite latérale",
+    "fonction de plusieurs variables"
+  ],
+  "methods": [
+    "calcul du taux d'accroissement",
+    "étude des limites latérales",
+    "propriété d'homogénéité de la norme"
+  ],
+  "objects": [
+    "norme sur R^2",
+    "vecteur directionnel",
+    "fonction scalaire"
+  ],
+  "content_hash": "259662b3a147e2375719767f24234701626f62240f3d944628cc75d0b4bba2e7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:13:29.115Z"
+}

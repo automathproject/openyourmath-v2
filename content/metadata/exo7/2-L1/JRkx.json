@@ -1,24 +1,25 @@
 {
   "uuid": "JRkx",
   "source_path": "exo7/2-L1/JRkx.tex",
-  "summary": "Calcul de la somme de trois fonctions Arctan de fractions simples.",
+  "summary": "Calculer la valeur exacte d'une somme de trois arctangentes de fractions rationnelles. L'exercice consiste à simplifier cette expression trigonométrique pour obtenir un résultat numérique précis.",
   "concepts": [
-    "fonction Arctan",
-    "formule d'addition des Arctan",
-    "angles remarquables",
-    "trigonométrie"
+    "fonctions circulaires inverses",
+    "formule de l'addition des arctangentes",
+    "propriétés algébriques des fonctions trigonométriques"
   ],
   "methods": [
-    "formule d'addition",
-    "simplification d'expression"
+    "application de la formule de l'addition des arctangentes",
+    "simplification d'expressions fractionnaires",
+    "vérification des conditions de validité de la formule"
   ],
   "objects": [
-    "fonction Arctan",
-    "somme de fonctions circulaires inverses"
+    "somme d'arctangentes",
+    "fractions rationnelles",
+    "nombre réel"
   ],
-  "content_hash": "477b15a4d0a12f52e71b1188f704631a48f19a87e9ab300785402d83bff6dfba",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:58:49.272Z",
+  "content_hash": "9e42364e46b6ce2ab2de96777c85971e6e15f14320c76aff0e37672ac3e3e91b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:23:21.935Z",
   "previous_content_hash": "0e0eec0941ae92dd600326f2e2aee18068312a7093584eb5c9fe8aa92cc121c0",
   "revalidated_at": "2026-09-01T13:56:29.034Z"
 }

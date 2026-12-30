@@ -1,29 +1,27 @@
 {
   "uuid": "OTk2",
   "source_path": "exo7/2-L1/OTk2.tex",
-  "summary": "On considère une fonction infiniment dérivable vérifiant des conditions sur ses dérivées en 0 et leur bornitude. On demande de montrer que cette fonction est identiquement nulle sur un intervalle centré en 0, puis sur tout ℝ.",
+  "summary": "Démontrer qu'une fonction de classe C^infini, dont toutes les dérivées s'annulent en un point et dont les dérivées sont majorées par une constante fois la factorielle de l'ordre, est identiquement nulle sur tout son domaine de définition. L'exercice s'appuie sur une estimation locale via le développement limité puis une extension globale par propagation.",
   "concepts": [
-    "développement limité",
-    "formule de Taylor",
-    "fonction infiniment dérivable",
-    "dérivées successives",
-    "bornitude des dérivées",
-    "fonction nulle"
+    "formule de Taylor-Lagrange",
+    "majoration des dérivées",
+    "rayon de convergence",
+    "unicité analytique",
+    "récurrence"
   ],
   "methods": [
-    "utilisation de la formule de Taylor",
-    "analyse des dérivées en un point",
-    "majoration des restes"
+    "majoration du reste de Taylor",
+    "passage à la limite",
+    "argument de récurrence"
   ],
   "objects": [
-    "fonction de classe C^∞",
+    "fonction de classe C^infini",
     "dérivées successives",
-    "intervalle de nullité",
-    "fonction nulle"
+    "suite numérique"
   ],
-  "content_hash": "14aad86bd56dc3d61da1e6c3a350e491006a8bc1ba9ae487b9e517453b9ea21f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:29:55.159Z",
+  "content_hash": "38518b9035ba34d5e93d78a012fe0a026ebbe1b22baabe8596320b9c493c2a5a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:09:48.706Z",
   "previous_content_hash": "ae65022832ada19543c213c1b4f3187072c2f3d932295c53f8639bd1519cbb69",
   "revalidated_at": "2026-09-01T13:56:29.460Z"
 }

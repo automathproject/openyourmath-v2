@@ -1,27 +1,26 @@
 {
   "uuid": "hf7J",
   "source_path": "exo7/2-L1/hf7J.tex",
-  "summary": "L'exercice demande de démontrer l'existence d'un point α dans l'intervalle ]0,2[ tel que la relation donnée lie la fonction f et sa dérivée seconde en un point intermédiaire.",
+  "summary": "Démontrer une forme exacte du théorème des accroissements finis d'ordre deux pour une fonction deux fois dérivable, reliant la différence finie seconde à la dérivée seconde en un point intermédiaire. L'exercice s'appuie sur la construction d'une fonction auxiliaire pour appliquer successivement le théorème des accroissements finis.",
   "concepts": [
     "théorème des accroissements finis",
-    "dérivée seconde",
-    "fonction dérivable",
-    "fonction auxiliaire",
-    "point intermédiaire"
+    "dérivabilité",
+    "différence finie seconde",
+    "théorème de Rolle"
   ],
   "methods": [
-    "construction de fonction auxiliaire",
-    "application du théorème des accroissements finis",
-    "calcul de dérivée"
+    "introduction d'une fonction auxiliaire",
+    "application itérée du théorème des accroissements finis",
+    "combinaison linéaire de dérivées"
   ],
   "objects": [
     "fonction deux fois dérivable",
-    "intervalle",
-    "point intermédiaire"
+    "intervalle fermé",
+    "dérivée seconde"
   ],
-  "content_hash": "da80dc417e363e679a610d6605277be61d0e53b40d8175d1d8f28f513de137c9",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:16:20.743Z",
+  "content_hash": "319b20082381f28b64f32d36b0b120662d00e320c21b57aba3c112e6f3aa5de4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:35:56.747Z",
   "previous_content_hash": "d6ac7d20ed742c054e74cbe131a617f0e1291d373bd6b05703830cff2ed00095",
   "revalidated_at": "2026-09-01T13:56:31.381Z"
 }

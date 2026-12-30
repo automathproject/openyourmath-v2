@@ -1,0 +1,28 @@
+{
+  "uuid": "ZmCc",
+  "source_path": "cours-sup/chap27/ZmCc.tex",
+  "summary": "Déterminer les conditions sur les coefficients d'une matrice symétrique de type circulant pour qu'elle soit orthogonale. Caractériser ensuite la nature géométrique de l'endomorphisme associé (rotation ou symétrie) dans le repère canonique.",
+  "concepts": [
+    "matrice orthogonale",
+    "endomorphisme orthogonal",
+    "rotation dans l'espace euclidien",
+    "symétrie orthogonale",
+    "produit scalaire",
+    "trace d'une matrice"
+  ],
+  "methods": [
+    "calcul du produit scalaire des colonnes",
+    "résolution d'équations algébriques",
+    "détermination de l'axe de rotation par vecteur propre",
+    "calcul de l'angle de rotation via la trace"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "vecteurs colonnes",
+    "sous-espace vectoriel propre",
+    "plan de symétrie"
+  ],
+  "content_hash": "50d2f469b754ff9efaf96b4bcadf751c7a14e0dfebee1a524918b92aa3e83958",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:25:12.149Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "59JX",
+  "source_path": "cours-sup/chap23/59JX.tex",
+  "summary": "Vérifier si deux sous-espaces vectoriels de l'espace des fonctions de R dans R sont supplémentaires. L'exercice consiste à démontrer que leur intersection est réduite à la fonction nulle et que leur somme est égale à l'espace total.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "espace vectoriel",
+    "fonction linéaire",
+    "générateur"
+  ],
+  "methods": [
+    "vérification de l'intersection triviale",
+    "décomposition d'un vecteur",
+    "identification d'un sous-espace engendré"
+  ],
+  "objects": [
+    "espace des fonctions",
+    "sous-espace vectoriel",
+    "fonction linéaire"
+  ],
+  "content_hash": "f981beca729a27bc703733d2c001cffb9e0bf210f27c115534a6106a0420f29d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:47:03.552Z"
+}

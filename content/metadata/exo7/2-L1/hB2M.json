@@ -1,28 +1,27 @@
 {
   "uuid": "hB2M",
   "source_path": "exo7/2-L1/hB2M.tex",
-  "summary": "On considère une fonction infiniment dérivable dont toutes les dérivées successives sont strictement positives. On demande de montrer que le quotient de cette fonction par une puissance de x tend vers l'infini quand x tend vers l'infini.",
+  "summary": "Démontrer que le rapport entre une fonction de classe C^infty à dérivées strictement positives et une puissance de la variable tend vers l'infini lorsque la variable tend vers l'infini. L'exercice s'inscrit dans le cadre de l'analyse asymptotique et des propriétés de croissance des fonctions.",
   "concepts": [
-    "développement limité",
-    "formule de Taylor",
-    "croissance comparée",
-    "limite de fonctions",
+    "formule de Taylor-Lagrange",
     "dérivées successives",
-    "fonction de classe C^∞"
+    "croissance asymptotique",
+    "majoration et minoration",
+    "fonction de classe C^infty"
   ],
   "methods": [
-    "comparaison de croissance",
-    "utilisation de Taylor-Lagrange",
-    "analyse des dérivées"
+    "développement limité avec reste de Lagrange",
+    "extraction d'un terme positif du développement",
+    "comparaison de limites"
   ],
   "objects": [
-    "fonction infiniment dérivable",
-    "dérivées successives",
-    "quotient de fonctions"
+    "fonction réelle d'une variable réelle",
+    "dérivées d'ordre supérieur",
+    "rapport fonction/puissance"
   ],
-  "content_hash": "8d77d24eedf4c6065516f35f660bbc0439e3f28a4a2f01ea074022d38308a0f4",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:37:41.575Z",
+  "content_hash": "1a60c35e4431e6f5d35de71355d479bcfeeb36f26e43006274eb3e06b6bd71c5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:17:21.055Z",
   "previous_content_hash": "3e0666ac681fcec82c32afe5ef2e54544f7fbefa2afe602202f5150124a0f148",
   "revalidated_at": "2026-09-01T13:56:31.289Z"
 }

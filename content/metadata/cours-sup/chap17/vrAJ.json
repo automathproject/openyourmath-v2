@@ -1,0 +1,26 @@
+{
+  "uuid": "vrAJ",
+  "source_path": "cours-sup/chap17/vrAJ.tex",
+  "summary": "Déterminer la limite en l'origine d'une fonction de deux variables définie par un quotient impliquant des fonctions hyperboliques et des valeurs absolues. L'exercice se situe dans le cadre de l'analyse des fonctions de plusieurs variables, nécessitant l'évaluation du comportement asymptotique près d'un point singulier.",
+  "concepts": [
+    "limite d'une fonction de deux variables",
+    "continuité",
+    "coordonnées polaires",
+    "encadrement",
+    "fonctions hyperboliques"
+  ],
+  "methods": [
+    "factorisation du quotient",
+    "changement de variables en coordonnées polaires",
+    "majoration par une fonction radiale",
+    "théorème des gendarmes"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "produit de fonctions continues",
+    "expression trigonométrique bornée"
+  ],
+  "content_hash": "9853dd6489a6e8e915a2808433cfaf1c9bc6eadce498e06d9a026cd2b1442caa",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:18:15.813Z"
+}

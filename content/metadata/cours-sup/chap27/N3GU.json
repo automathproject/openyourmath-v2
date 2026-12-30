@@ -1,0 +1,28 @@
+{
+  "uuid": "N3GU",
+  "source_path": "cours-sup/chap27/N3GU.tex",
+  "summary": "L'exercice demande de vérifier qu'une forme bilinéaire définie par une intégrale pondérée constitue un produit scalaire sur l'espace des polynômes. Il s'agit ensuite de construire une base orthonormale d'un sous-espace de polynômes de degré inférieur ou égal à 2 et de déterminer le projeté orthogonal d'un polynôme de degré 3 sur ce sous-espace.",
+  "concepts": [
+    "produit scalaire",
+    "espace euclidien",
+    "base orthonormale",
+    "projection orthogonale",
+    "orthogonalité",
+    "espace vectoriel de polynômes"
+  ],
+  "methods": [
+    "vérification des axiomes du produit scalaire",
+    "procédé de Gram-Schmidt",
+    "calcul de coefficients de projection",
+    "intégration de polynômes"
+  ],
+  "objects": [
+    "espace des polynômes réels de degré inférieur ou égal à n",
+    "sous-espace des polynômes de degré inférieur ou égal à 2",
+    "polynôme de degré 3",
+    "forme bilinéaire définie par intégrale"
+  ],
+  "content_hash": "088ea9dc71773eebf4fd4204670d7c5184a5745c8454b48389fb82c5d411c253",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:40:30.339Z"
+}

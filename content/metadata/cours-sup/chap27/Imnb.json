@@ -1,0 +1,27 @@
+{
+  "uuid": "Imnb",
+  "source_path": "cours-sup/chap27/Imnb.tex",
+  "summary": "Démontrer l'équivalence entre la nullité de la forme quadratique associée à une matrice réelle et l'antisymétrie de cette matrice. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et des espaces euclidiens, en reliant les propriétés algébriques de la transposée à l'annulation sur les vecteurs colonnes.",
+  "concepts": [
+    "matrice antisymétrique",
+    "forme quadratique",
+    "transposée d'une matrice",
+    "produit scalaire",
+    "base canonique",
+    "matrice carrée"
+  ],
+  "methods": [
+    "démonstration par équivalence",
+    "développement de la forme quadratique",
+    "utilisation de la base canonique",
+    "transposition de produit matriciel"
+  ],
+  "objects": [
+    "matrice carrée",
+    "vecteur colonne",
+    "vecteurs de la base canonique"
+  ],
+  "content_hash": "ac03d647e2b46cba6078cefafaf5454fc1e62dc9bf4d7fc37545da1b4014cca5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:39:52.388Z"
+}

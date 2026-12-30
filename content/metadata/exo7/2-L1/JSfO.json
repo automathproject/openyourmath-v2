@@ -1,29 +1,31 @@
 {
   "uuid": "JSfO",
   "source_path": "exo7/2-L1/JSfO.tex",
-  "summary": "L'exercice demande de trouver les primitives de fonctions variées, certaines impliquant des fonctions trigonométriques inverses, des logarithmes et des exponentielles.",
+  "summary": "L'exercice propose de déterminer les primitives de plusieurs fonctions réelles, allant de formes simples à des expressions plus complexes impliquant des fonctions transcendantes.",
   "concepts": [
-    "primitive d'une fonction",
-    "fonction trigonométrique inverse",
-    "fonction logarithme",
-    "fonction exponentielle",
-    "intégration par parties",
-    "changement de variable"
+    "primitive",
+    "intégration",
+    "linéarité de l'intégrale",
+    "fonctions élémentaires",
+    "nombres complexes"
   ],
   "methods": [
     "intégration par parties",
     "changement de variable",
-    "décomposition en éléments simples"
+    "linéarisation",
+    "décomposition en éléments simples",
+    "identification de coefficients"
   ],
   "objects": [
     "fonction rationnelle",
-    "fonction trigonométrique inverse",
+    "fonction logarithme",
     "fonction exponentielle",
-    "fonction polynomiale"
+    "fonction trigonométrique",
+    "fonction trigonométrique inverse"
   ],
-  "content_hash": "d4f21310476608c3abf64bad0d61ae7f0045025a079534cb17d8a70f42cf73dd",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:35:06.446Z",
+  "content_hash": "cf9f82553bd36df9b7703a5dcdb4abb88da289c510bb535769118e3a6a136a70",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:37:14.946Z",
   "previous_content_hash": "8fd9f407f9d7db182c30f7f0573b25c866539d4df6a1415d5480963b608af20f",
   "revalidated_at": "2026-09-01T13:56:29.035Z"
 }

@@ -1,31 +1,27 @@
 {
   "uuid": "hOtt",
   "source_path": "exo7/2-L1/hOtt.tex",
-  "summary": "L'exercice demande de déterminer six limites de fonctions réelles en utilisant des techniques adaptées à chaque cas.",
+  "summary": "Calcul de limites de fonctions réelles présentant des formes indéterminées, notamment des différences de racines carrées ou des fractions rationnelles. L'exercice couvre des limites à l'infini et en points singuliers.",
   "concepts": [
-    "limite de fonctions réelles",
-    "limite infinie",
-    "limite en un point",
-    "limite à droite",
-    "limite à l'infini",
-    "rationalisation",
-    "conjugué"
+    "limite de fonction",
+    "forme indéterminée",
+    "continuité",
+    "opérations sur les limites"
   ],
   "methods": [
-    "rationalisation",
-    "conjugaison",
-    "simplification algébrique",
-    "approximation polynomiale"
+    "multiplication par la quantité conjuguée",
+    "mise au même dénominateur",
+    "analyse asymptotique",
+    "simplification algébrique"
   ],
   "objects": [
-    "fonction polynomiale",
-    "fonction rationnelle",
     "fonction racine carrée",
+    "fraction rationnelle",
     "expression algébrique"
   ],
-  "content_hash": "e0c2c981e431ddd9ae3374f790d4179856451555b22c62cad0d4e531aacfbb3b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:23:11.047Z",
+  "content_hash": "2e047e978414c6fef5b528a8223e9eda4063263d09a0c6995f0f3a467c7a8623",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:42:55.622Z",
   "previous_content_hash": "3d02dfc95c0cb7956f382b308693ec5dc622b7aecded9cfeec0608ef2484a133",
   "revalidated_at": "2026-09-01T13:56:31.331Z"
 }

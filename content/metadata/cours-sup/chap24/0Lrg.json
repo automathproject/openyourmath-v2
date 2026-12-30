@@ -1,0 +1,26 @@
+{
+  "uuid": "0Lrg",
+  "source_path": "cours-sup/chap24/0Lrg.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des polynômes réels de degré au plus 4 s'annulant en deux points fixes constitue un sous-espace vectoriel de l'espace des polynômes. Il s'agit ensuite de déterminer une base de cet espace et d'en calculer la dimension.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "espace vectoriel",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "liberté d'une famille de vecteurs",
+    "racine d'un polynôme"
+  ],
+  "methods": [
+    "factorisation par les racines",
+    "construction d'une famille génératrice",
+    "vérification de la liberté par intégrité de l'anneau des polynômes"
+  ],
+  "objects": [
+    "polynôme de degré au plus 4",
+    "famille de polynômes",
+    "sous-espace vectoriel"
+  ],
+  "content_hash": "2a2f217a3f28e00434ed0bdb79e89e8f4c87f49156b0192503f31692d0e41b92",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:45:32.321Z"
+}

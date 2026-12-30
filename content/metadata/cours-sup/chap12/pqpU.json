@@ -1,0 +1,25 @@
+{
+  "uuid": "pqpU",
+  "source_path": "cours-sup/chap12/pqpU.tex",
+  "summary": "Démontrer une inégalité impliquant une expression de la forme x^x(1-x)^(1-x) sur l'intervalle ]0,1[. L'exercice s'appuie sur les propriétés de concavité de la fonction logarithme pour établir une minoration.",
+  "concepts": [
+    "concavité",
+    "fonction logarithme",
+    "inégalité de Jensen",
+    "monotonie de l'exponentielle",
+    "fonctions convexes"
+  ],
+  "methods": [
+    "application de l'inégalité de Jensen",
+    "linéarisation par logarithme",
+    "exponentiation d'une inégalité"
+  ],
+  "objects": [
+    "fonction logarithme",
+    "inégalité numérique",
+    "combinaison convexe"
+  ],
+  "content_hash": "9723390ed530a87c3258eb4175bf35ff39ddcc849357e2cc85c7bc012ec82a92",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:41:21.602Z"
+}

@@ -1,27 +1,26 @@
 {
   "uuid": "w5R9",
   "source_path": "exo7/2-L1/w5R9.tex",
-  "summary": "Montrer l'uniforme continuité d'une fonction définie comme une intégrale impropre de Fourier, dans le cas où l'intégrale de la fonction de base existe.",
+  "summary": "L'exercice demande de démontrer que la fonction $F$, définie comme l'intégrale de produit d'une fonction continue intégrable et d'un cosinus, est uniformément continue sur $\\mathbb{R}$.",
   "concepts": [
+    "continuité uniforme",
     "intégrale impropre",
-    "fonction continue",
-    "uniforme continuité",
-    "transformée de Fourier",
-    "intégrale à paramètre"
+    "intégrabilité",
+    "convergence absolue"
   ],
   "methods": [
-    "étude de la différence de la fonction",
-    "majoration de l'intégrale",
-    "utilisation de la continuité de la fonction de base"
+    "majoration d'intégrale",
+    "décomposition de l'intervalle d'intégration",
+    "utilisation d'inégalités trigonométriques"
   ],
   "objects": [
-    "fonction F(x)",
-    "intégrale impropre",
-    "fonction f(t)"
+    "fonction continue",
+    "intégrale généralisée",
+    "fonction définie par une intégrale"
   ],
-  "content_hash": "233cbc2a5bbdcea944c49926fb1cec2a8cb7bdf7db838f9bcfbf5f29ea4d028d",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:51:32.219Z",
+  "content_hash": "12710be54080eef0d8519f8cfee9c3d886b3ac247b32850e72e9fbc17c1f90af",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:20.018Z",
   "previous_content_hash": "98c89e7ede9b3fa5d5031e779f966edf66ccdf41a806e0e605e94777e7193fe1",
   "revalidated_at": "2026-09-01T13:56:32.794Z"
 }

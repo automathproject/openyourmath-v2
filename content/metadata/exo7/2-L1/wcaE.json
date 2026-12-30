@@ -1,30 +1,26 @@
 {
   "uuid": "wcaE",
   "source_path": "exo7/2-L1/wcaE.tex",
-  "summary": "On considère une fonction de classe C¹ sur un intervalle [a,b] avec f(a)=f(b)=0. On demande de majorer l'intégrale de f sur [a,b] en utilisant la borne supérieure de sa dérivée.",
+  "summary": "L'exercice demande de démontrer une majoration de la valeur absolue de l'intégrale d'une fonction de classe $C^1$ sur un segment $[a,b]$, sachant que la fonction s'annule aux bornes et que sa dérivée est bornée par $M$.",
   "concepts": [
-    "intégrale",
-    "fonction de classe C¹",
-    "borne supérieure",
-    "inégalité de majoration",
-    "théorème de Taylor-Lagrange",
-    "développement limité"
+    "intégrale de Riemann",
+    "inégalité des accroissements finis",
+    "fonction de classe C1",
+    "valeur absolue",
+    "borne supérieure"
   ],
   "methods": [
-    "développement limité",
-    "majoration",
-    "utilisation de la dérivée",
-    "intégration"
+    "majoration d'intégrale",
+    "décomposition de l'intervalle d'intégration"
   ],
   "objects": [
     "fonction dérivable",
-    "intégrale",
-    "dérivée",
-    "intervalle"
+    "intégrale définie",
+    "segment réel"
   ],
-  "content_hash": "555e073cb73802359154f20df0b04c7fe99a41114481a322c332516e3f9f4c21",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:52:54.786Z",
+  "content_hash": "2eefd7c3c5f1b062223c40df3b28ff78b7c1404633412a3de100f8adbad5c1ac",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:35.942Z",
   "previous_content_hash": "24c4ed1886c86ae07d43b1175e3b5ba81dd4057518f0182db0121961ace4b917",
   "revalidated_at": "2026-09-01T13:56:32.841Z"
 }

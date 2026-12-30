@@ -1,25 +1,25 @@
 {
   "uuid": "fRkA",
   "source_path": "amscc/fRkA.tex",
-  "summary": "L'exercice demande de décomposer une fonction rationnelle en éléments simples et d'utiliser cette décomposition pour calculer une intégrale. Il introduit ensuite une intégrale impliquant un logarithme et demande de la calculer par intégration par parties.",
+  "summary": "L'exercice demande de décomposer une fonction rationnelle en éléments simples pour calculer une intégrale définie. Il sollicite ensuite le calcul d'une seconde intégrale impliquant un logarithme en utilisant le résultat précédent.",
   "concepts": [
     "décomposition en éléments simples",
-    "intégration de fonctions rationnelles",
-    "intégration par parties",
+    "primitive",
     "fonction rationnelle",
-    "fonction logarithme"
+    "fonction logarithme népérien",
+    "intégrale définie"
   ],
   "methods": [
-    "décomposition en éléments simples",
-    "intégration directe",
-    "intégration par parties"
+    "identification de coefficients",
+    "intégration par parties",
+    "linéarité de l'intégrale"
   ],
   "objects": [
-    "fonction rationnelle",
-    "intégrale définie",
-    "fonction logarithme"
+    "fraction rationnelle",
+    "intégrale de fonction rationnelle",
+    "intégrale de produit de fonctions"
   ],
-  "content_hash": "9f54b5ecc45c45232b09bb37c62aa3ef2c3fe115378c98e129e6022407c9a43c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T04:43:34.395Z"
+  "content_hash": "4147321248673d193441c28030e5d2c56c1a0861f2e0a4286436b49f025b6ee3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:02.993Z"
 }

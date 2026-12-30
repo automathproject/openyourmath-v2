@@ -1,0 +1,25 @@
+{
+  "uuid": "cZFY",
+  "source_path": "cours-sup/chap13/cZFY.tex",
+  "summary": "L'exercice demande de démontrer l'existence d'un prolongement continu d'une fonction définie par un quotient indéterminé aux bornes de son intervalle de définition. Le contexte est l'analyse de la limite d'une expression impliquant une fonction lisse et une fonction trigonométrique.",
+  "concepts": [
+    "formule de Taylor-Young",
+    "prolongement par continuité",
+    "limite d'une fonction",
+    "développement limité",
+    "fonction de classe C^infini"
+  ],
+  "methods": [
+    "développement asymptotique au premier ordre",
+    "factorisation du terme dominant",
+    "calcul de limite par équivalents"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "quotient de fonctions",
+    "fonction sinus"
+  ],
+  "content_hash": "a59001199d92b55ae181d2695ae1c4cf35d841382ff384945117c3ce38893550",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:14:14.453Z"
+}

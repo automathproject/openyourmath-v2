@@ -1,0 +1,27 @@
+{
+  "uuid": "rn6u",
+  "source_path": "cours-sup/chap27/rn6u.tex",
+  "summary": "L'exercice demande de déterminer une base du plan euclidien orienté dans laquelle la matrice d'un endomorphisme donné représente une rotation. Il s'agit de trouver les coordonnées des vecteurs de base en utilisant les propriétés métriques de la transformation.",
+  "concepts": [
+    "rotation du plan",
+    "endomorphisme linéaire",
+    "produit scalaire",
+    "norme euclidienne",
+    "matrice d'un endomorphisme",
+    "base non orthonormée"
+  ],
+  "methods": [
+    "résolution d'un système d'équations algébriques",
+    "calcul de la trace et du déterminant",
+    "expression des normes et produits scalaires en coordonnées",
+    "vérification de l'orientation par le produit vectoriel"
+  ],
+  "objects": [
+    "matrice 2x2",
+    "vecteurs de base",
+    "endomorphisme du plan"
+  ],
+  "content_hash": "91082bea4cbfb342afc30fb4f4b7e90ff9effdc6caf2eea4761cb78a7e66b1e9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:26:17.768Z"
+}

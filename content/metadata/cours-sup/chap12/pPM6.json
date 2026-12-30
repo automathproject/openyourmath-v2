@@ -1,0 +1,24 @@
+{
+  "uuid": "pPM6",
+  "source_path": "cours-sup/chap12/pPM6.tex",
+  "summary": "Démontrer qu'une fonction dérivable dont la dérivée ne s'annule jamais ne peut pas être périodique. L'exercice s'inscrit dans le cadre de l'analyse réelle et de l'étude des propriétés des fonctions dérivables.",
+  "concepts": [
+    "théorème de Rolle",
+    "dérivabilité",
+    "périodicité",
+    "continuité",
+    "raisonnement par l'absurde"
+  ],
+  "methods": [
+    "application du théorème de Rolle",
+    "contradiction"
+  ],
+  "objects": [
+    "fonction réelle dérivable",
+    "dérivée",
+    "période"
+  ],
+  "content_hash": "aca96b9cca11d14ca9995541ef845596ef59e5ef5a06ee7762b02398f172630c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:40:34.853Z"
+}

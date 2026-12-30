@@ -1,0 +1,25 @@
+{
+  "uuid": "SF52",
+  "source_path": "cours-sup/annexeB/SF52.tex",
+  "summary": "Calcul du déterminant d'une matrice compagnon généralisée de taille n, dont la dernière colonne contient les coefficients d'un polynôme et la diagonale principale est remplie de -x. L'exercice vise à exprimer ce déterminant sous la forme d'un polynôme en x.",
+  "concepts": [
+    "déterminant",
+    "matrice compagnon",
+    "développement de Laplace",
+    "matrice triangulaire",
+    "polynôme"
+  ],
+  "methods": [
+    "développement selon une colonne",
+    "calcul de déterminant triangulaire",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "matrice carrée",
+    "polynôme",
+    "mineur"
+  ],
+  "content_hash": "100214924e91c016b1d3950f53502ae82392bf784b81bfaf88a5a381cc3eb293",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:53:44.971Z"
+}

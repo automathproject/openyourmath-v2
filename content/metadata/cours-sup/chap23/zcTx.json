@@ -1,0 +1,26 @@
+{
+  "uuid": "zcTx",
+  "source_path": "cours-sup/chap23/zcTx.tex",
+  "summary": "L'exercice demande de démontrer que l'espace vectoriel $E$ est la somme directe de deux sous-espaces définis par les valeurs propres de l'endomorphisme $f$ vérifiant $f^2 = -\\mathrm{id}_E$. Il s'agit ensuite de déterminer l'expression du projecteur associé à cette décomposition.",
+  "concepts": [
+    "endomorphisme",
+    "espace vectoriel complexe",
+    "sous-espace vectoriel",
+    "somme directe",
+    "projecteur",
+    "valeur propre"
+  ],
+  "methods": [
+    "décomposition d'un vecteur",
+    "vérification de l'intersection nulle",
+    "calcul de projecteur"
+  ],
+  "objects": [
+    "endomorphisme",
+    "sous-espace vectoriel",
+    "identité"
+  ],
+  "content_hash": "359e957468a3d3853a484473100c102234e12152d0f155e80426eb4424dbcbac",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:26:37.053Z"
+}

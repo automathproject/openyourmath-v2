@@ -1,27 +1,29 @@
 {
   "uuid": "pEYd",
   "source_path": "exo7/2-L1/pEYd.tex",
-  "summary": "L'exercice demande de déterminer un équivalent simple en l'infini positif de l'expression (ln(1+x)/ln(x))^x - 1.",
+  "summary": "Déterminer un équivalent simple d'une expression de la forme puissance moins un lorsque la variable tend vers l'infini. L'exercice porte sur l'analyse asymptotique d'une fonction combinant logarithmes et exponentiation.",
   "concepts": [
-    "fonctions équivalentes",
+    "équivalent asymptotique",
     "limite en l'infini",
-    "comparaison asymptotique",
-    "fonctions logarithmes",
-    "croissance comparée"
+    "développement asymptotique",
+    "croissance comparée des fonctions",
+    "propriété locale de l'exponentielle"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de termes dominants",
-    "simplification d'expression"
+    "factorisation du logarithme",
+    "linéarisation de l'exponentielle",
+    "changement de variable pour isoler le terme négligeable",
+    "composition d'équivalents"
   ],
   "objects": [
-    "fonction réelle",
-    "expression algébrique",
-    "limite infinie"
+    "fonction logarithmique",
+    "fonction exponentielle",
+    "expression de type puissance",
+    "terme négligeable"
   ],
-  "content_hash": "2672b6e3a59da7903f5a73fc21f9d94484bdfffa97f5d827004161ead6c6c31b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:25:03.076Z",
+  "content_hash": "96875b6b94e49590ada3d67e9656f90f7bb3411750dfd9b2c5cf7dbf0d25517e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:49:23.652Z",
   "previous_content_hash": "6daaa6c1fb76926f6aa3c13d84aa536e41a815a154ed7690959ba4f552fecf80",
   "revalidated_at": "2026-09-01T13:56:32.292Z"
 }

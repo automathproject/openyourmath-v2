@@ -1,25 +1,27 @@
 {
   "uuid": "j8Ez",
   "source_path": "exo7/2-L1/j8Ez.tex",
-  "summary": "Soient deux fonctions continues sur un intervalle [a, b] avec f(x) > g(x) > 0 pour tout x dans [a, b]. Montrer l'existence d'un réel k > 1 tel que f soit strictement supérieur à k fois g.",
+  "summary": "Démontrer l'existence d'une constante strictement supérieure à 1 qui sépare strictement deux fonctions continues positives sur un segment compact, sous l'hypothèse que l'une est strictement supérieure à l'autre en tout point. L'exercice s'inscrit dans le cadre de la théorie de la continuité et des propriétés des fonctions sur des ensembles compacts.",
   "concepts": [
     "continuité",
-    "fonction réelle",
-    "inégalité",
-    "existence"
+    "théorème des valeurs extrêmes",
+    "compacité",
+    "quotient de fonctions continues",
+    "inégalité stricte"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la borne inférieure"
+    "étude du minimum d'une fonction continue",
+    "construction d'une constante intermédiaire",
+    "argument par contradiction implicite via le minimum"
   ],
   "objects": [
     "fonctions continues",
-    "intervalle borné",
-    "réel strictement positif"
+    "segment compact",
+    "quotient de fonctions"
   ],
-  "content_hash": "a5b431d555899bfd82d2ee180c0dd2c182aeb8ccc0490ad46e93ff8215801271",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:23:20.578Z",
+  "content_hash": "36032931a1b2f6ee76d95b5d960f9b6e9869fd1dd734547dc6eee14a46c84e5f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:43:49.039Z",
   "previous_content_hash": "1d02c50745a72ad8e1dfeb9cda9da0153adf31a01bdfd582e368097508b014a3",
   "revalidated_at": "2026-09-01T13:56:31.601Z"
 }

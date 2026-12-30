@@ -1,0 +1,23 @@
+{
+  "uuid": "EW26",
+  "source_path": "cours-sup/chap20/EW26.tex",
+  "summary": "L'exercice demande de déterminer un nombre entier de quatre chiffres de la forme aabb qui soit un carré parfait.",
+  "concepts": [
+    "carré parfait",
+    "divisibilité",
+    "décomposition en facteurs premiers",
+    "critère de divisibilité par 11"
+  ],
+  "methods": [
+    "écriture décimale d'un entier",
+    "analyse des exposants de la décomposition primaire",
+    "recherche par essais successifs"
+  ],
+  "objects": [
+    "entier naturel",
+    "nombre à quatre chiffres"
+  ],
+  "content_hash": "c1b08b4b7b14dca997ae075856433ee888f5b865fc70e868b9d23fb41f54efae",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:27:26.372Z"
+}

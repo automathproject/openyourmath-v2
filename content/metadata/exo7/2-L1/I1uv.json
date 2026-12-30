@@ -1,32 +1,28 @@
 {
   "uuid": "I1uv",
   "source_path": "exo7/2-L1/I1uv.tex",
-  "summary": "L'exercice demande de démontrer l'absence de limite de la fonction sin(1/x) en 0, puis la continuité de la fonction f(x) = x sin(1/x) en 0. Il s'appuie sur des propriétés de la fonction sinus et des inégalités impliquant des entiers.",
+  "summary": "L'exercice demande de démontrer l'absence de limite de la fonction sinus de l'inverse en zéro en utilisant la propriété archimédienne et la construction de suites de valeurs opposées. Il s'agit ensuite de prouver la continuité de la fonction produit de la variable et du sinus de son inverse sur l'ensemble des réels.",
   "concepts": [
-    "limite de fonction",
-    "continuité en un point",
-    "fonction sinus",
-    "inégalité",
-    "valeur absolue",
-    "densité des rationnels",
-    "propriété de l'oscillation"
+    "propriété archimédienne",
+    "limite d'une fonction",
+    "continuité d'une fonction",
+    "bornes d'une fonction",
+    "critère de non-existence de limite"
   ],
   "methods": [
+    "construction de contre-exemples",
     "raisonnement par l'absurde",
-    "utilisation de la densité des rationnels",
-    "approximation par des entiers",
-    "définition de la continuité"
+    "encadrement par l'inégalité triangulaire",
+    "majoration par une fonction tendant vers zéro"
   ],
   "objects": [
-    "fonction sin(1/x)",
-    "fonction f(x) = x sin(1/x)",
-    "nombre réel ε",
-    "entier n",
-    "intervalle ]-ε,ε["
+    "fonction sinus de l'inverse",
+    "fonction produit de la variable et du sinus de l'inverse",
+    "voisinage de zéro"
   ],
-  "content_hash": "85c06f32bee03d4c05d85506e342916a285842a1644b77c2fae64b438fd00d3e",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:37:59.600Z",
+  "content_hash": "1a091090180217f96cc83013f11018302bbe0e1fed3cbb6bfdf142755210c377",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:33:19.695Z",
   "previous_content_hash": "05dd3f9f5b5ada059b77aff55cceae8af6b166c6a7f6a68b9a014c7119f93ec0",
   "revalidated_at": "2026-09-01T13:56:28.949Z"
 }

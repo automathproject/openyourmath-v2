@@ -1,0 +1,29 @@
+{
+  "uuid": "QorL",
+  "source_path": "cours-sup/chap25/QorL.tex",
+  "summary": "Résolution de huit systèmes d'équations linéaires à trois inconnues dans R^3. L'exercice demande de déterminer l'ensemble des solutions (unique, infini ou vide) en utilisant des méthodes adaptées à la structure de chaque système.",
+  "concepts": [
+    "système linéaire",
+    "compatibilité d'un système",
+    "rang d'une matrice",
+    "déterminant",
+    "espace des solutions",
+    "paramétrage d'une droite",
+    "paramétrage d'un plan"
+  ],
+  "methods": [
+    "pivot de Gauss",
+    "formules de Cramer",
+    "substitution",
+    "analyse du rang"
+  ],
+  "objects": [
+    "système linéaire carré",
+    "système linéaire non carré",
+    "matrice des coefficients",
+    "vecteur colonne"
+  ],
+  "content_hash": "b2dc104fcfd277cd466baddab77cbd1fdbbfcb8e67e8b7c80ef97decc6033a98",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:53:34.059Z"
+}

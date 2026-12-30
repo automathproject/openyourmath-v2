@@ -1,29 +1,28 @@
 {
   "uuid": "koDI",
   "source_path": "exo7/2-L1/koDI.tex",
-  "summary": "Calcul des développements limités de fonctions composées ou rationnelles en 0, à des ordres variés (4, 6, 3). Les fonctions concernées incluent des combinaisons de cosinus, logarithme, arcsinus, hyperbolique sinus, et puissances rationnelles.",
+  "summary": "Calcul des développements limités en zéro de cinq fonctions élémentaires ou composées, incluant des produits, des quotients et des puissances, jusqu'à un ordre précis. L'exercice met en œuvre la manipulation algébrique des séries entières pour déterminer les coefficients successifs.",
   "concepts": [
     "développement limité",
-    "fonction composée",
-    "fonction rationnelle",
-    "ordre de développement",
-    "fonction hyperbolique",
-    "fonction trigonométrique inverse"
+    "asymptotique",
+    "fonctions composées",
+    "série entière",
+    "opérations sur les développements limités"
   ],
   "methods": [
-    "développement limité de fonctions usuelles",
+    "multiplication de développements limités",
     "composition de développements limités",
-    "division de séries formelles",
-    "approximation polynomiale"
+    "inversion de développement limité",
+    "linéarisation par logarithme et exponentielle",
+    "division par une puissance de la variable"
   ],
   "objects": [
-    "fonction cosinus",
-    "fonction logarithme",
-    "fonction arcsinus",
-    "fonction hyperbolique sinus",
-    "fonction puissance rationnelle"
+    "produit de fonctions trigonométriques et logarithmiques",
+    "quotient de fonctions hyperboliques",
+    "puissance de fonction",
+    "fonction composée arcsinus-logarithme"
   ],
-  "content_hash": "3b236a13f4fbafe8d5f7ce2551b088a78ea78919d14ccd86ae579bb6a9c72aba",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:39:23.587Z"
+  "content_hash": "800a631ff242f1792979638bd63156ba183fe5595019b1941a422ed6d0b9088f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:18:15.839Z"
 }

@@ -1,27 +1,26 @@
 {
   "uuid": "4k4R",
   "source_path": "exo7/2-L1/4k4R.tex",
-  "summary": "Calculer trois limites impliquant des sommes de Riemann. La première concerne la moyenne des racines carrées des entiers de 1 à n, la deuxième une somme de fractions rationnelles, et la troisième une somme de logarithmes de polynômes.",
+  "summary": "L'exercice demande le calcul de trois limites de suites définies par des sommes. Il s'agit de transformer ces expressions pour les interpréter comme des sommes de Riemann.",
   "concepts": [
     "somme de Riemann",
-    "intégrale impropre",
-    "convergence de suites",
-    "limite de suites",
-    "fonction continue"
+    "intégrale définie",
+    "convergence de suite",
+    "fonction continue",
+    "inégalité des accroissements finis"
   ],
   "methods": [
-    "approximation par intégrale",
-    "changement de variable",
-    "linéarisation",
-    "simplification algébrique"
+    "calcul d'intégrale",
+    "linéarisation de logarithme",
+    "approximation d'une somme par une intégrale"
   ],
   "objects": [
     "suite numérique",
-    "somme finie",
-    "fonction de variable réelle",
-    "polynôme"
+    "somme de termes",
+    "fonction rationnelle",
+    "fonction logarithme"
   ],
-  "content_hash": "01ab7893dbb1150df4b971925ec4480be3846aa675fc615db66ffeb2f8eb36a7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:30:13.262Z"
+  "content_hash": "304456d2f4128f4e0eeaf3288dd2fba4d99a6c2d7ee64168323bf8804e95dadb",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:30:39.885Z"
 }

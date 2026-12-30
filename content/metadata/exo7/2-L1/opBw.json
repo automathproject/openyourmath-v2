@@ -1,27 +1,29 @@
 {
   "uuid": "opBw",
   "source_path": "exo7/2-L1/opBw.tex",
-  "summary": "On considère une fonction dérivable sur un intervalle [a, b] s'annulant en ses extrémités et dont les dérivées en ces points sont strictement positives. On demande de prouver l'existence d'un point intérieur où la fonction s'annule à nouveau et où sa dérivée est négative ou nulle.",
+  "summary": "Démontrer l'existence d'un point intérieur à un intervalle fermé où une fonction dérivable s'annule et dont la dérivée est négative ou nulle, sous l'hypothèse que la fonction s'annule aux extrémités avec des dérivées strictement positives. L'exercice s'appuie sur l'analyse du signe local de la fonction près des bornes pour construire un intervalle contenant une racine.",
   "concepts": [
-    "fonction dérivable",
-    "théorème de Rolle",
+    "dérivabilité",
     "théorème des valeurs intermédiaires",
-    "extremum local",
-    "dérivée en un point"
+    "propriété locale de la dérivée",
+    "borne inférieure",
+    "continuité"
   ],
   "methods": [
-    "analyse des variations",
-    "recherche d'extremum",
-    "application du théorème de Rolle"
+    "analyse du signe local via le taux d'accroissement",
+    "construction d'un ensemble de zéros",
+    "utilisation de la borne inférieure",
+    "calcul de la dérivée par limite du taux d'accroissement"
   ],
   "objects": [
-    "fonction réelle",
-    "intervalle fermé borné",
-    "point critique"
+    "fonction réelle dérivable",
+    "intervalle fermé",
+    "ensemble de zéros",
+    "taux d'accroissement"
   ],
-  "content_hash": "503dd1884ea092f0ddda9bfe6522a879d6534abeb200f1f5741a44654974a1d8",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:19:09.032Z",
+  "content_hash": "34d0203a4ad22a3182ef38a6686ce013dd158fe78a324c51266283717e8a6389",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:39:48.610Z",
   "previous_content_hash": "fd0b18a58507704e9b79bc1d7cd9f357e296f7056a81897b903eff0534832403",
   "revalidated_at": "2026-09-01T13:56:32.269Z"
 }

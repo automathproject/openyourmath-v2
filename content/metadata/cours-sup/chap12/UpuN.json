@@ -1,0 +1,25 @@
+{
+  "uuid": "UpuN",
+  "source_path": "cours-sup/chap12/UpuN.tex",
+  "summary": "Déterminer les valeurs de deux paramètres réels pour qu'une fonction définie par morceaux soit dérivable sur tout son domaine. L'exercice consiste à imposer la continuité et l'égalité des dérivées à gauche et à droite au point de raccordement.",
+  "concepts": [
+    "dérivabilité",
+    "continuité",
+    "dérivée à gauche",
+    "dérivée à droite",
+    "fonction définie par morceaux"
+  ],
+  "methods": [
+    "raccordement de fonctions",
+    "résolution d'un système d'équations",
+    "calcul de dérivée"
+  ],
+  "objects": [
+    "fonction réelle",
+    "paramètres réels",
+    "point de raccordement"
+  ],
+  "content_hash": "568c189b6d344690a83503408895b9c263060cff1c84d9d5c7fc37c4343d8c8b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:29:08.407Z"
+}

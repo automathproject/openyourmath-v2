@@ -1,0 +1,28 @@
+{
+  "uuid": "vtKw",
+  "source_path": "cours-sup/chap27/vtKw.tex",
+  "summary": "L'exercice demande de démontrer qu'une matrice définie par une combinaison linéaire de l'identité et du produit extérieur d'un vecteur unitaire appartient au groupe orthogonal, puis d'identifier la transformation géométrique qu'elle représente. Le contexte est l'algèbre linéaire en dimension n, spécifiquement l'étude des endomorphismes orthogonaux.",
+  "concepts": [
+    "groupe orthogonal",
+    "matrice symétrique",
+    "symétrie orthogonale",
+    "produit scalaire",
+    "vecteur unitaire",
+    "endomorphisme linéaire"
+  ],
+  "methods": [
+    "calcul matriciel",
+    "vérification de l'orthogonalité",
+    "analyse de l'action sur une base adaptée",
+    "décomposition en sous-espaces orthogonaux"
+  ],
+  "objects": [
+    "matrice carrée",
+    "vecteur colonne",
+    "matrice identité",
+    "sous-espace orthogonal"
+  ],
+  "content_hash": "24e2ea1e2b11ab61b563c52675b95a1cbd411b216e861d449395f1a70864e5bb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:26:31.550Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "Sdfc",
+  "source_path": "cours-sup/chap05/Sdfc.tex",
+  "summary": "Démontrer une inégalité impliquant la somme d'une fonction et de sa translation de pi, sous l'hypothèse que la somme de la fonction et de sa dérivée seconde est positive. L'exercice se situe dans le cadre de l'analyse des équations différentielles linéaires du second ordre.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "solution particulière",
+    "solution générale",
+    "inégalité intégrale",
+    "positivité d'une fonction"
+  ],
+  "methods": [
+    "variation des constantes",
+    "représentation intégrale de la solution",
+    "changement de variable dans l'intégrale",
+    "analyse du signe d'une intégrale"
+  ],
+  "objects": [
+    "fonction de classe C2",
+    "intégrale définie",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "b26bc144fb2dc7fedaf2c97c1be3f434a43e6985fb1816174f72703f18169c24",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:30:18.351Z"
+}

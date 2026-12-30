@@ -1,0 +1,25 @@
+{
+  "uuid": "teny",
+  "source_path": "cours-sup/chap13/teny.tex",
+  "summary": "L'exercice demande de déterminer la limite quand $n$ tend vers l'infini d'une suite définie par l'intégrale d'une puissance de la fonction arcsinus, pondérée par l'inverse d'une factorielle.",
+  "concepts": [
+    "limite de suite",
+    "croissances comparées",
+    "intégrale de Riemann",
+    "encadrement",
+    "théorème des gendarmes"
+  ],
+  "methods": [
+    "majoration",
+    "calcul de limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "intégrale définie",
+    "fonction arcsinus",
+    "factorielle"
+  ],
+  "content_hash": "604ee3be83b7b3b628559b78dab09f5a92e0e185c156c73eb9c4236b48aeecc0",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:48:05.285Z"
+}

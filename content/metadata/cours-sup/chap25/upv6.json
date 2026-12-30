@@ -1,0 +1,25 @@
+{
+  "uuid": "upv6",
+  "source_path": "cours-sup/chap25/upv6.tex",
+  "summary": "Démontrer la divisibilité d'un déterminant d'ordre 3 par un nombre premier donné, en exploitant la structure numérique de ses éléments. L'exercice s'appuie sur une manipulation algébrique des colonnes pour factoriser le déterminant et appliquer un théorème d'arithmétique.",
+  "concepts": [
+    "déterminant",
+    "divisibilité",
+    "lemme de Gauss",
+    "propriétés multilinéaires du déterminant",
+    "arithmétique des entiers"
+  ],
+  "methods": [
+    "combinaison linéaire de colonnes",
+    "factorisation d'un déterminant",
+    "application du lemme de Gauss"
+  ],
+  "objects": [
+    "déterminant d'ordre 3",
+    "matrice carrée",
+    "entiers relatifs"
+  ],
+  "content_hash": "061318f65e6e12db05bb4226a2c5ee0f20c2cd08045c157e794c1452c5fb3fab",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:00:10.021Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "Aifa",
+  "source_path": "cours-sup/chap12/Aifa.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction définie sur un intervalle fermé est une bijection vers un intervalle précis, puis de prouver que sa fonction réciproque est continue et dérivable sur tout cet intervalle. Le contexte implique l'étude de la dérivabilité aux bornes de l'intervalle d'arrivée.",
+  "concepts": [
+    "bijection",
+    "théorème de la bijection",
+    "dérivabilité de la fonction réciproque",
+    "continuité",
+    "monotonie stricte",
+    "limite"
+  ],
+  "methods": [
+    "étude de la monotonie par dérivation",
+    "calcul de la dérivée de la fonction réciproque",
+    "calcul de limite",
+    "équivalence asymptotique"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "fonction réciproque",
+    "intervalle fermé",
+    "dérivée"
+  ],
+  "content_hash": "4319d0de0ea35b856f468e6cf02154ca8c1bc672bc7cc17272dabf72f49e18c6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:16:48.235Z"
+}

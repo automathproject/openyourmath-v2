@@ -1,0 +1,30 @@
+{
+  "uuid": "ofhu",
+  "source_path": "cours-sup/chap22/ofhu.tex",
+  "summary": "L'exercice porte sur la recherche de solutions rationnelles d'une équation différentielle de Riccati du premier ordre. Il s'agit de déterminer les conditions sur les polynômes du numérateur et du dénominateur, d'expliciter ces polynômes via une relation de récurrence, et d'en déduire la solution générale de l'équation.",
+  "concepts": [
+    "équation de Riccati",
+    "équation différentielle non linéaire",
+    "fraction rationnelle",
+    "polynôme",
+    "premier entre eux",
+    "dégré d'un polynôme",
+    "récurrence"
+  ],
+  "methods": [
+    "changement de variable",
+    "analyse du degré des polynômes",
+    "identification des coefficients",
+    "récurrence sur les coefficients",
+    "intégration par séparation des variables"
+  ],
+  "objects": [
+    "équation différentielle",
+    "polynôme",
+    "fraction rationnelle",
+    "suite de coefficients"
+  ],
+  "content_hash": "31d914fe7ebf327d9e59c3df6897fd0d6b6d188f7e20a58e9f0a3033173e117d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:35:51.459Z"
+}

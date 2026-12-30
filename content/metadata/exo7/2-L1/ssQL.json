@@ -1,27 +1,29 @@
 {
   "uuid": "ssQL",
   "source_path": "exo7/2-L1/ssQL.tex",
-  "summary": "On considère une fonction continue sur [0,1] vérifiant f(0)=f(1). On demande de montrer qu'il existe pour tout entier naturel n non nul un réel x_n dans [0,1-1/n] tel que f(x_n + 1/n) = f(x_n).",
+  "summary": "Démontrer l'existence d'un point où une fonction continue sur un intervalle fermé prend des valeurs égales à une distance fixe, sous la condition que les valeurs aux extrémités de l'intervalle soient identiques. L'exercice s'inscrit dans le cadre de l'étude des propriétés topologiques des fonctions réelles continues.",
   "concepts": [
     "continuité",
-    "fonction réelle",
     "théorème des valeurs intermédiaires",
-    "propriété de Darboux",
-    "fonction périodique"
+    "théorème des bornes atteintes",
+    "propriété de l'intervalle",
+    "fonction réelle d'une variable"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation du théorème des valeurs intermédiaires",
-    "construction explicite de suite"
+    "construction d'une fonction auxiliaire",
+    "somme télescopique",
+    "argument par les bornes",
+    "application du théorème des valeurs intermédiaires"
   ],
   "objects": [
     "fonction continue",
-    "intervalle [0,1]",
-    "suite (x_n)"
+    "intervalle fermé",
+    "somme finie",
+    "minimum et maximum"
   ],
-  "content_hash": "6b0c9dfbf919ef0cdb05faead629ad9fac116d9426c65f07187263fc4bb09d4b",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:26:44.234Z",
+  "content_hash": "b1c5c103dd0952ef50a93eb0ecc4ce5d50ccffce4180ee6a05f241ea4bb79c3e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:52:14.458Z",
   "previous_content_hash": "3107edfdfd9e8a97e15592ea6ff10e899a4856e455dd3927841db9e319e35ba8",
   "revalidated_at": "2026-09-01T13:56:32.569Z"
 }

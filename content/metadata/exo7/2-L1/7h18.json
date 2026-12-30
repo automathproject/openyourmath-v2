@@ -1,28 +1,26 @@
 {
   "uuid": "7h18",
   "source_path": "exo7/2-L1/7h18.tex",
-  "summary": "Soient deux fonctions intégrables sur un intervalle [a, b], l'une monotone et l'autre positive. Montrer l'existence d'un point c tel que l'intégrale du produit des deux fonctions se décompose en une combinaison linéaire d'intégrales de la fonction positive.",
+  "summary": "L'exercice demande de démontrer l'existence d'un point $c$ dans l'intervalle $[a,b]$ tel qu'une intégrale du produit de deux fonctions $f$ et $g$ soit égale à une combinaison linéaire d'intégrales de $g$ sur $[a,c]$ et $[c,b]$.",
   "concepts": [
-    "intégrabilité",
-    "fonction monotone",
-    "fonction positive",
-    "intégrale de Riemann",
-    "théorème de la valeur intermédiaire",
-    "décomposition d'intégrale"
+    "théorème des valeurs intermédiaires",
+    "fonction intégrable",
+    "monotonie",
+    "continuité",
+    "intégrale de Riemann"
   ],
   "methods": [
-    "définition d'une fonction auxiliaire",
-    "utilisation de la continuité",
-    "application du théorème des valeurs intermédiaires"
+    "étude de fonction",
+    "encadrement d'intégrale"
   ],
   "objects": [
-    "fonction intégrable",
-    "intervalle borné",
-    "point c"
+    "fonction monotone",
+    "fonction positive",
+    "intégrale définie"
   ],
-  "content_hash": "92a6d4cc138529f002ff749638c0197838672fe825a6c36d678b4223877f1b24",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:29:57.491Z",
+  "content_hash": "ac8ec47ce3fd86bd07a24577b877cf8a32b5509efbaf2dbfece9b479ffcee0c8",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:32:02.856Z",
   "previous_content_hash": "20b748c1e11e427f01717a5f4cdce534b6c7160775888e87ac76704ed068cf2d",
   "revalidated_at": "2026-09-01T13:56:28.231Z"
 }

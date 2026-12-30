@@ -1,0 +1,26 @@
+{
+  "uuid": "Oolb",
+  "source_path": "cours-sup/chap11/Oolb.tex",
+  "summary": "Démontrer l'existence et l'unicité d'un point fixe pour une fonction continue et décroissante définie sur l'ensemble des réels. L'exercice s'appuie sur l'étude des propriétés de la fonction associée à la différence entre la fonction initiale et l'identité.",
+  "concepts": [
+    "point fixe",
+    "continuité",
+    "monotonie",
+    "injectivité",
+    "théorème des valeurs intermédiaires",
+    "comportement asymptotique"
+  ],
+  "methods": [
+    "réduction à l'étude des zéros d'une fonction",
+    "raisonnement par l'absurde",
+    "analyse du signe d'une fonction continue"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "fonction identité",
+    "ensemble des nombres réels"
+  ],
+  "content_hash": "163b9a92e5b0b06d9f5a298f4ee8c44c244e0188ab85dce332919a79256aef2f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:50:19.625Z"
+}

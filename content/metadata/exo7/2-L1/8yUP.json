@@ -1,26 +1,28 @@
 {
   "uuid": "8yUP",
   "source_path": "exo7/2-L1/8yUP.tex",
-  "summary": "Calculer la limite d'une somme de valeurs d'une fonction dérivable sur [0,1] avec f(0)=0, lorsque le nombre de termes tend vers l'infini.",
+  "summary": "Calcul de la limite d'une somme de valeurs d'une fonction dérivable évaluées en des points tendant vers zéro. L'exercice s'inscrit dans le cadre de l'analyse des suites numériques et de la dérivabilité en un point.",
   "concepts": [
-    "fonction dérivable",
-    "limite de suite",
-    "somme de Riemann",
-    "intégrale de Riemann",
-    "théorème fondamental de l'analyse"
+    "dérivabilité",
+    "développement limité",
+    "convergence de suite",
+    "majoration d'erreur",
+    "continuité"
   ],
   "methods": [
-    "approximation par intégrale",
+    "linéarisation locale",
+    "estimation de la somme des entiers",
+    "majoration par epsilon-delta",
     "passage à la limite"
   ],
   "objects": [
-    "fonction continue et dérivable",
-    "somme de Riemann",
-    "limite de suite"
+    "somme finie",
+    "fonction réelle",
+    "suite numérique"
   ],
-  "content_hash": "dff930b069d4c2a61aa827d9d722059721af0733ffdbfbcebccc8fe4f075871c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:57:55.856Z",
+  "content_hash": "281f4f9cf74b75ea62882ac1d0ed58d82d401eabd9e090031f374c0359dfb190",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:15:01.932Z",
   "previous_content_hash": "d6f11c50c36298552c058b37a44fa9fd45889247393ebf8074f8e02c81bce42b",
   "revalidated_at": "2026-09-01T13:56:28.300Z"
 }

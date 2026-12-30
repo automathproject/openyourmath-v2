@@ -1,0 +1,28 @@
+{
+  "uuid": "OZpU",
+  "source_path": "cours-sup/chap25/OZpU.tex",
+  "summary": "Résolution et discussion de la compatibilité de quatre systèmes d'équations linéaires à quatre inconnues, paramétrés par un second membre. L'exercice consiste à déterminer les conditions sur les paramètres pour l'existence de solutions et à exprimer l'ensemble des solutions selon le rang du système.",
+  "concepts": [
+    "système linéaire",
+    "compatibilité",
+    "rang d'une matrice",
+    "théorème du rang",
+    "espace des solutions",
+    "paramétrage de l'ensemble des solutions"
+  ],
+  "methods": [
+    "réduction de Gauss",
+    "calcul du rang",
+    "analyse des conditions de compatibilité",
+    "expression paramétrique des solutions"
+  ],
+  "objects": [
+    "système linéaire carré",
+    "matrice des coefficients",
+    "second membre paramétré",
+    "vecteur de solutions"
+  ],
+  "content_hash": "825dc38b1c4de2832b160073ebe13bfc8091fc1829641e20d04ad10af26fa3b8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:52:44.210Z"
+}

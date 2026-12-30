@@ -1,0 +1,27 @@
+{
+  "uuid": "ND7v",
+  "source_path": "cours-sup/chap20/ND7v.tex",
+  "summary": "L'exercice porte sur l'étude de la somme de deux sous-groupes de l'ensemble des entiers relatifs. Il demande de prouver que cette somme est le plus petit sous-groupe contenant l'union des deux sous-groupes, d'en calculer un exemple concret et d'interpréter une inclusion en termes de divisibilité.",
+  "concepts": [
+    "sous-groupe",
+    "groupe additif de Z",
+    "plus petit sous-groupe contenant une partie",
+    "plus grand commun diviseur",
+    "théorème de Bézout",
+    "divisibilité"
+  ],
+  "methods": [
+    "preuve par double inclusion",
+    "caractérisation des éléments d'un sous-groupe de Z",
+    "utilisation de l'identité de Bézout"
+  ],
+  "objects": [
+    "sous-groupe de Z",
+    "union de sous-groupes",
+    "somme de sous-groupes",
+    "entier relatif"
+  ],
+  "content_hash": "332d06083987214bedc6ba532ed1bc9944b71250f09c330a12d8ab04e8f857ca",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:27:36.911Z"
+}

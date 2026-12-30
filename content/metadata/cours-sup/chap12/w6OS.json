@@ -1,0 +1,28 @@
+{
+  "uuid": "w6OS",
+  "source_path": "cours-sup/chap12/w6OS.tex",
+  "summary": "Démontrer l'existence d'un point c dans un intervalle ouvert tel que le rapport des valeurs d'une fonction en deux bornes s'exprime via l'exponentielle de la dérivée en ce point. L'exercice s'inscrit dans le cadre de l'analyse réelle, spécifiquement l'application du théorème des accroissements finis à une fonction auxiliaire logarithmique.",
+  "concepts": [
+    "théorème des accroissements finis",
+    "dérivabilité",
+    "continuité",
+    "logarithme népérien",
+    "fonction auxiliaire",
+    "théorème de Rolle"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "application du théorème des accroissements finis",
+    "changement de variable logarithmique",
+    "passage à l'exponentielle"
+  ],
+  "objects": [
+    "fonction réelle dérivable",
+    "fonction logarithmique",
+    "intervalle compact",
+    "rapport de valeurs fonctionnelles"
+  ],
+  "content_hash": "bb307a8621d5a95d30f72277cf1c0c4173527d122bb1a475c7d85087e5d88b49",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:45:15.590Z"
+}

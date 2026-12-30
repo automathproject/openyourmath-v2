@@ -1,0 +1,27 @@
+{
+  "uuid": "J6va",
+  "source_path": "cours-sup/chap14/J6va.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du premier ordre sur des intervalles délimités par des singularités, puis étude de l'existence de solutions globales définies sur l'ensemble des réels. L'exercice implique de vérifier la continuité et la dérivabilité de la solution aux points de raccordement en utilisant des développements limités.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "singularités de l'équation différentielle",
+    "continuité et dérivabilité",
+    "développement limité",
+    "théorème d'unicité des solutions"
+  ],
+  "methods": [
+    "variation de la constante",
+    "décomposition en éléments simples",
+    "calcul de limites",
+    "développement limité au voisinage d'un point singulier"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction solution",
+    "intervalle ouvert",
+    "point singulier"
+  ],
+  "content_hash": "14055ff0a7c5d2d78b0a38262da9f5fb9cf182a44646f729904ab9ad6f8e1052",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:28:44.748Z"
+}

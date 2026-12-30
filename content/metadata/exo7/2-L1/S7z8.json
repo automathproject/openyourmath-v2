@@ -1,29 +1,27 @@
 {
   "uuid": "S7z8",
   "source_path": "exo7/2-L1/S7z8.tex",
-  "summary": "L'exercice demande de démontrer deux propriétés liées aux ensembles négligeables et à l'intégration de Riemann. D'abord, montrer qu'une réunion dénombrable d'ensembles négligeables est négligeable. Ensuite, prouver qu'une fonction bornée sur un intervalle est intégrable si et seulement si l'ensemble de ses points de discontinuité est négligeable.",
+  "summary": "L'exercice demande de démontrer que la réunion dénombrable d'ensembles négligeables est négligeable. Il s'agit ensuite d'établir la caractérisation de l'intégrabilité au sens de Riemann d'une fonction bornée en fonction de la négligeabilité de l'ensemble de ses points de discontinuité.",
   "concepts": [
     "ensemble négligeable",
     "intégrabilité au sens de Riemann",
-    "fonction bornée",
     "continuité",
     "réunion dénombrable",
     "mesure de Lebesgue",
-    "théorème de caractérisation de l'intégrabilité"
+    "critère de Lebesgue pour l'intégrabilité"
   ],
   "methods": [
-    "raisonnement par densité",
-    "utilisation de la mesure de Lebesgue",
-    "caractérisation des ensembles négligeables",
-    "analyse des points de discontinuité"
+    "recouvrement par des intervalles",
+    "sommation de séries géométriques",
+    "bijection entre N² et N"
   ],
   "objects": [
+    "partie du réel",
+    "suite d'intervalles",
     "fonction bornée",
-    "ensemble de points de discontinuité",
-    "intervalle borné",
-    "réunion dénombrable d'ensembles"
+    "ensemble des points de discontinuité"
   ],
-  "content_hash": "bdd3c9d4e3d0b2bda7953b435fca10ddff32a57638810ba1aaa3f46b226f8ba0",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:33:04.938Z"
+  "content_hash": "a5f4bfac44138b3361bacbcb5f1ede45bf2ad1fb360fac2ca3b18fd7f0771ce1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:09.804Z"
 }

@@ -1,24 +1,24 @@
 {
   "uuid": "i3Sk",
   "source_path": "amscc/i3Sk.tex",
-  "summary": "Calcul de deux intégrales définies par la méthode de primitivation. La première intégrale implique un polynôme et une fonction rationnelle, la seconde combine une fonction exponentielle et un polynôme.",
+  "summary": "L'exercice demande le calcul de deux intégrales définies. La première porte sur une somme de fonctions puissances et la seconde sur un produit d'un polynôme par une fonction exponentielle.",
   "concepts": [
     "intégrale définie",
-    "primitive d'une fonction",
-    "fonction polynomiale",
-    "fonction exponentielle",
-    "intégration par parties"
+    "primitive",
+    "théorème fondamental de l'analyse",
+    "linéarité de l'intégrale"
   ],
   "methods": [
     "primitivation",
-    "intégration par parties"
+    "reconnaissance de forme",
+    "calcul de primitive"
   ],
   "objects": [
-    "intégrale définie",
     "fonction polynomiale",
-    "fonction exponentielle"
+    "fonction exponentielle",
+    "intégrale"
   ],
-  "content_hash": "a8fdc572ac74bc29d3fbe018fb9586d65036cfa9cd5178389f8b562c06be0d27",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T04:45:52.075Z"
+  "content_hash": "2267be1bca9aed022ba5dc5651bedff9124c4791ff1265f72fbbad6b09b7f5d3",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:38.294Z"
 }

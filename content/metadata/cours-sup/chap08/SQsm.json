@@ -1,0 +1,27 @@
+{
+  "uuid": "SQsm",
+  "source_path": "cours-sup/chap08/SQsm.tex",
+  "summary": "Déterminer le nombre de classements possibles d'une course de voitures en tenant compte des contraintes d'arrivée et de la présence éventuelle d'ex-aequo. L'exercice porte sur le dénombrement de permutations avec restrictions spécifiques sur les positions et les égalités de rang.",
+  "concepts": [
+    "dénombrement",
+    "permutations",
+    "combinaisons",
+    "principe multiplicatif",
+    "cardinal d'un ensemble fini"
+  ],
+  "methods": [
+    "choix d'un sous-ensemble",
+    "permutation d'éléments distincts",
+    "fixation de contraintes positionnelles",
+    "application du principe multiplicatif"
+  ],
+  "objects": [
+    "classement",
+    "ensemble fini",
+    "permutation avec répétitions",
+    "sous-ensemble"
+  ],
+  "content_hash": "85575ea085966806efc75908873d931960c24e07d0f7e557e29b07fbb41ce258",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:07:24.965Z"
+}

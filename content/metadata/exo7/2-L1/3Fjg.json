@@ -1,24 +1,28 @@
 {
   "uuid": "3Fjg",
   "source_path": "exo7/2-L1/3Fjg.tex",
-  "summary": "Montrer que l'intégrale impropre d'une fonction exponentielle complexe, dont l'argument est une fonction uniformément continue, n'existe pas.",
+  "summary": "L'exercice demande de démontrer que l'intégrale impropre de la fonction exponentielle complexe $\\exp(if(t))$ diverge sur l'intervalle $[0, +\\infty[$ sous l'hypothèse que la fonction $f$ est uniformément continue.",
   "concepts": [
     "intégrale impropre",
-    "fonction uniformément continue",
-    "fonction exponentielle complexe",
-    "convergence d'intégrale"
+    "continuité uniforme",
+    "convergence d'intégrale",
+    "nombre complexe",
+    "module d'un nombre complexe"
   ],
   "methods": [
-    "analyse de convergence d'intégrale",
-    "utilisation de la continuité uniforme"
+    "raisonnement par l'absurde",
+    "majoration",
+    "minoration",
+    "critère de Cauchy pour les intégrales"
   ],
   "objects": [
-    "fonction de variable réelle positive",
-    "intégrale sur l'intervalle [0, ∞)"
+    "fonction uniformément continue",
+    "intégrale d'une fonction complexe",
+    "intervalle non borné"
   ],
-  "content_hash": "e0ca7091959eb6ffd0e8ae276bce2bbe9b3e7b188cd19d9fd2281aadffac38a3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:28:45.268Z",
+  "content_hash": "2fed76e2ccb43ffcdd69012cd3b09dcd1eb44ba412c888618243e3a2d0373f1a",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:30:06.091Z",
   "previous_content_hash": "fb4e972936f0b8480d6b50e20dad106358d982c7f39db21a56845f36b7777cd3",
   "revalidated_at": "2026-09-01T13:56:27.934Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "FUFa",
+  "source_path": "cours-sup/chap14/FUFa.tex",
+  "summary": "Analyse locale de courbes planes paramétrées au voisinage d'un point stationnaire pour déterminer la nature géométrique de ce point. L'exercice consiste à identifier s'il s'agit d'un point de rebroussement et à en préciser l'espèce.",
+  "concepts": [
+    "courbe paramétrée",
+    "point stationnaire",
+    "point de rebroussement",
+    "développement limité",
+    "géométrie différentielle des courbes planes"
+  ],
+  "methods": [
+    "calcul de développement limité",
+    "analyse des ordres de vanissement des coordonnées",
+    "classification des points singuliers"
+  ],
+  "objects": [
+    "courbe paramétrée",
+    "point stationnaire",
+    "point de rebroussement de première espèce"
+  ],
+  "content_hash": "19ec1bad5cd03b1cce37a057ccdfb19f93f5186bbebe8cd7199f93f3841762bc",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:57:44.303Z"
+}

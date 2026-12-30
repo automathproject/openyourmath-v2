@@ -1,29 +1,28 @@
 {
   "uuid": "IqMo",
   "source_path": "exo7/2-L1/IqMo.tex",
-  "summary": "L'exercice demande de déterminer la nature (convergente ou divergente) de cinq intégrales impropres impliquant des fonctions trigonométriques et exponentielles.",
+  "summary": "L'exercice demande de déterminer la nature (convergence ou divergence) de cinq intégrales impropres définies sur des intervalles non bornés ou présentant des singularités.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
-    "fonctions trigonométriques",
-    "fonctions exponentielles",
-    "limite infinie",
-    "changement de variable"
+    "développement limité",
+    "critère de comparaison",
+    "intégrale de Riemann"
   ],
   "methods": [
-    "comparaison d'intégrales",
+    "intégration par parties",
     "changement de variable",
-    "analyse de comportement asymptotique"
+    "étude du comportement asymptotique",
+    "majoration"
   ],
   "objects": [
-    "intégrale impropre",
-    "fonction sinus",
+    "fonction trigonométrique",
     "fonction exponentielle",
-    "fonction cosinus"
+    "intégrale généralisée"
   ],
-  "content_hash": "aa165a38be9ccd49af993e149532a7a16a98866866d611cd26ce6720bee0cd87",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:34:43.633Z",
+  "content_hash": "05e17ffc264ec59035870cdd2df4feb88452c300a0e895770363f5b1850364d8",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:36:41.776Z",
   "previous_content_hash": "8caa7c23b17596bed2353ecd88c6c4fd9eb4265c38bb0dc7bf76d9604a35d262",
   "revalidated_at": "2026-09-01T13:56:29.001Z"
 }

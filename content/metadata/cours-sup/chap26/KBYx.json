@@ -1,0 +1,25 @@
+{
+  "uuid": "KBYx",
+  "source_path": "cours-sup/chap26/KBYx.tex",
+  "summary": "Démontrer l'existence de points d'évaluation permettant de construire une matrice inversible à partir d'une famille libre de fonctions réelles. L'exercice relie la notion de liberté vectorielle dans l'espace des fonctions à l'inversibilité d'une matrice d'évaluation.",
+  "concepts": [
+    "famille libre",
+    "matrice inversible",
+    "déterminant",
+    "espace vectoriel des fonctions",
+    "matrice d'évaluation"
+  ],
+  "methods": [
+    "récurrence",
+    "raisonnement par l'absurde",
+    "développement du déterminant par colonne"
+  ],
+  "objects": [
+    "famille de fonctions",
+    "matrice carrée",
+    "vecteur de points d'évaluation"
+  ],
+  "content_hash": "6f0225242adf15145af0b4cd9e85aba4f6d3a660fd2e6336792bd438fc2c63b4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:52:07.561Z"
+}

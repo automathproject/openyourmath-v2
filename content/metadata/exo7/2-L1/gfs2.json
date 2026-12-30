@@ -1,25 +1,27 @@
 {
   "uuid": "gfs2",
   "source_path": "exo7/2-L1/gfs2.tex",
-  "summary": "L'exercice demande d'étudier la dérivabilité en 0 de la fonction x → cos(√x).",
+  "summary": "Déterminer si la fonction composée $x \\mapsto \\cos(\\sqrt{x})$ est dérivable en 0 et calculer son nombre dérivé. L'exercice met en évidence la dérivabilité à droite et la possibilité d'une dérivabilité de la composée malgré la non-dérivabilité de la fonction interne.",
   "concepts": [
     "dérivabilité",
+    "dérivabilité à droite",
+    "équivalent infinitésimal",
     "fonction composée",
-    "limite de fonction",
-    "continuité"
+    "nombre dérivé"
   ],
   "methods": [
-    "calcul de dérivée",
-    "limite de suite",
-    "changement de variable"
+    "calcul de la limite du taux d'accroissement",
+    "utilisation d'équivalents",
+    "développement limité"
   ],
   "objects": [
-    "fonction réelle",
-    "point de dérivabilité"
+    "fonction trigonométrique",
+    "racine carrée",
+    "fonction réelle d'une variable"
   ],
-  "content_hash": "6efc7ca10428ada737c694aaf2011ad22a55e258134624237bd980fa81da663e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:15:58.307Z",
+  "content_hash": "9d875fd5271d907efc3af63e27db6bfde52b77b6094b32dbde5cb7632ff26770",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:35:20.695Z",
   "previous_content_hash": "de1045bfc84ea80c186a0017f86ff6e990600dce5b10b1aca159e0d3f02f9330",
   "revalidated_at": "2026-09-01T13:56:31.194Z"
 }

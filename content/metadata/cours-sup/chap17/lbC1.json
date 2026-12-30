@@ -1,0 +1,28 @@
+{
+  "uuid": "lbC1",
+  "source_path": "cours-sup/chap17/lbC1.tex",
+  "summary": "L'exercice demande d'analyser les propriétés d'une fonction polynomiale de deux variables : démontrer sa différentiabilité, identifier son unique point critique et qualifier ce point comme minimum local. Il s'agit ensuite de prouver que cette fonction ne possède pas de minimum global en étudiant son comportement asymptotique.",
+  "concepts": [
+    "classe C1",
+    "point critique",
+    "minimum local",
+    "minimum global",
+    "dérivées partielles",
+    "comportement asymptotique"
+  ],
+  "methods": [
+    "calcul des dérivées partielles",
+    "résolution du système d'annulation du gradient",
+    "étude du signe de la différence avec la valeur au point critique",
+    "analyse de la limite le long d'une courbe paramétrée"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "polynôme",
+    "point critique",
+    "gradient"
+  ],
+  "content_hash": "c9c1735a9cf802991e13aa5d295eb5bb2667fc0062933213c13be9a4010a8a17",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:16:14.483Z"
+}

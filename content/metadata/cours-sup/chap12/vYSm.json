@@ -1,0 +1,28 @@
+{
+  "uuid": "vYSm",
+  "source_path": "cours-sup/chap12/vYSm.tex",
+  "summary": "Étude de la régularité d'une fonction définie par morceaux impliquant une puissance de puissance, en vérifiant la dérivabilité, la continuité de la dérivée et l'existence de la dérivée seconde au point de raccordement. L'exercice demande de déterminer si la fonction est de classe C1 et deux fois dérivable sur l'ensemble des réels.",
+  "concepts": [
+    "dérivabilité",
+    "classe C1",
+    "taux d'accroissement",
+    "limites en un point",
+    "fonctions composées",
+    "dérivabilité à gauche et à droite"
+  ],
+  "methods": [
+    "calcul de la dérivée par dérivation logarithmique",
+    "étude de la limite du taux d'accroissement",
+    "vérification de la continuité de la dérivée",
+    "analyse asymptotique"
+  ],
+  "objects": [
+    "fonction définie par morceaux",
+    "dérivée première",
+    "dérivée seconde",
+    "limite en zéro"
+  ],
+  "content_hash": "2f3b6df359361a5b0ab9b525286d8fb3fbbcc061b7a2aded71035dbdf4f1b287",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:44:37.559Z"
+}

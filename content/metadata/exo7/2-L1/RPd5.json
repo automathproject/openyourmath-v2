@@ -1,27 +1,30 @@
 {
   "uuid": "RPd5",
   "source_path": "exo7/2-L1/RPd5.tex",
-  "summary": "L'exercice demande de démontrer une inégalité entre deux fonctions impliquant le logarithme naturel et une puissance de x, puis d'en déduire la limite de cette fonction lorsque x tend vers l'infini.",
+  "summary": "Démontrer une inégalité majorant le logarithme naturel par une puissance de la variable, puis en déduire la limite nulle du rapport logarithme sur puissance lorsque la variable tend vers l'infini. L'exercice s'inscrit dans l'étude des limites de fonctions réelles et la comparaison de croissance entre fonctions logarithmiques et polynomiales.",
   "concepts": [
-    "limite de fonctions",
+    "limite de fonction",
+    "croissance comparée",
     "inégalité",
-    "fonction logarithme",
-    "fonction puissance",
-    "comparaison asymptotique"
+    "théorème des gendarmes",
+    "minimum local",
+    "dérivabilité"
   ],
   "methods": [
-    "comparaison de termes dominants",
-    "utilisation de la croissance comparée",
-    "passage à la limite"
+    "changement de variable",
+    "étude de fonction par dérivation",
+    "majoration par une fonction tendant vers zéro",
+    "application du théorème des gendarmes"
   ],
   "objects": [
-    "fonction ln(x)/x^α",
-    "inégalité",
-    "limite en +∞"
+    "fonction logarithme",
+    "fonction puissance",
+    "quotient de fonctions",
+    "paramètre réel strictement positif"
   ],
-  "content_hash": "597efd314ea13ed4a020c6a70ac2b1cea4d084b914a0040a906cfaed3ff5b3eb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:18:10.001Z",
+  "content_hash": "a44ea4e497e4169303d9872904e180ecaac1f79129786f400b198273e4a019b2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:02:47.730Z",
   "previous_content_hash": "aee83caca19ae240df2383057e95986e158daaf81357d2f39d9d59fda52023b7",
   "revalidated_at": "2026-09-01T13:56:29.697Z"
 }

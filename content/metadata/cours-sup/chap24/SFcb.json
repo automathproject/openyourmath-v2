@@ -1,0 +1,27 @@
+{
+  "uuid": "SFcb",
+  "source_path": "cours-sup/chap24/SFcb.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des polynômes de degré inférieur ou égal à n s'annulant en un point réel donné est un sous-espace vectoriel. Il s'agit ensuite d'en déterminer la dimension et d'en trouver un supplémentaire dans l'espace des polynômes.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "application linéaire",
+    "noyau",
+    "théorème du rang",
+    "dimension",
+    "sous-espaces supplémentaires",
+    "somme directe"
+  ],
+  "methods": [
+    "caractérisation du noyau",
+    "calcul de dimension",
+    "vérification de la somme directe"
+  ],
+  "objects": [
+    "espace vectoriel de polynômes",
+    "forme linéaire",
+    "polynôme"
+  ],
+  "content_hash": "b38cda94a25729a1edc03c00ad5d7fc47fd41d6a9214ff6ffbfca932d00aa5f1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:21:28.806Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "aWzS",
+  "source_path": "cours-sup/chap08/aWzS.tex",
+  "summary": "Démontrer que le quotient du coefficient binomial central par k+1 est un entier naturel pour tout entier k. L'exercice porte sur l'intégrité arithmétique des nombres de Catalan dans le cadre du dénombrement.",
+  "concepts": [
+    "nombres de Catalan",
+    "coefficient binomial",
+    "intégrité arithmétique",
+    "propriété de la fraction",
+    "entier naturel"
+  ],
+  "methods": [
+    "manipulation algébrique des fractions",
+    "identité combinatoire",
+    "cas particulier k=0"
+  ],
+  "objects": [
+    "coefficient binomial",
+    "quotient fractionnaire",
+    "entier naturel"
+  ],
+  "content_hash": "020e0a03cf67ef6efd579c7c76e306af4ebe5a5bd54ed122e6a95d4c9a39d6f5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:08:37.126Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "XqQm",
+  "source_path": "cours-sup/chap12/XqQm.tex",
+  "summary": "Déterminer la dérivée n-ième de la fonction définie par le produit d'une puissance de x et du logarithme népérien de x+1. L'exercice impose d'utiliser un raisonnement par récurrence pour établir la formule générale de cette dérivée.",
+  "concepts": [
+    "dérivée n-ième",
+    "formule de Leibniz",
+    "récurrence",
+    "dérivabilité",
+    "continuité",
+    "factorielle"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "application de la formule de Leibniz",
+    "simplification algébrique",
+    "calcul de limite par continuité"
+  ],
+  "objects": [
+    "fonction produit",
+    "logarithme népérien",
+    "puissance entière",
+    "factielle"
+  ],
+  "content_hash": "fc1840801dad5e1e3341bc7d1cb57c5c46b384c36c296ca5ef05b58e26b9af16",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:30:17.946Z"
+}

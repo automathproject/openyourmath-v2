@@ -1,28 +1,31 @@
 {
   "uuid": "di6Q",
   "source_path": "exo7/2-L1/di6Q.tex",
-  "summary": "L'exercice demande de déterminer la convergence ou la divergence de quatre intégrales impropres sans les calculer explicitement. Les intégrales portent sur des intervalles infinis ou en présence de singularités.",
+  "summary": "L'exercice demande de déterminer la nature (convergence ou divergence) de quatre intégrales impropres sans en effectuer le calcul explicite.",
   "concepts": [
     "intégrale impropre",
     "convergence d'intégrale",
-    "critère de comparaison",
-    "comportement asymptotique",
-    "singularité intégrale"
+    "équivalent",
+    "intégrabilité",
+    "comparaison d'intégrales",
+    "bornitude"
   ],
   "methods": [
-    "analyse du comportement aux bornes",
-    "comparaison avec intégrales de référence",
-    "décomposition en parties simples"
+    "étude du comportement asymptotique",
+    "critère de comparaison",
+    "calcul d'équivalents",
+    "recherche de primitive"
   ],
   "objects": [
-    "intégrale de fonction rationnelle",
-    "intégrale de fonction logarithmique",
-    "intégrale de fonction trigonométrique",
-    "intégrale de fonction hyperbolique"
+    "intégrale généralisée",
+    "fonction rationnelle",
+    "fonction logarithme",
+    "fonction argument cosinus hyperbolique",
+    "fonction sinus"
   ],
-  "content_hash": "0f5df37da547192296a226462e7cb419573818b847e11da176652afbf159fd4b",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-06-05T14:36:05.621Z",
+  "content_hash": "6a329a2e3680376c6d9d6dc5fc2bfa5d8bb2e64e2a54e57bfac79df6ad8accf8",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:43:22.479Z",
   "previous_content_hash": "800f542856088fc00b92f67d84b7c5c828d7cade76be643c55a3e84e62162ddc",
   "revalidated_at": "2026-09-01T13:56:30.755Z"
 }

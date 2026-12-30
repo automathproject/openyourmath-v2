@@ -1,29 +1,29 @@
 {
   "uuid": "4aRh",
   "source_path": "exo7/2-L1/4aRh.tex",
-  "summary": "L'exercice demande d'établir une formule de factorisation pour la différence de puissances n-èmes, puis d'en déduire une inégalité de majoration. Enfin, il s'agit de prouver la continuité de la fonction x ↦ x^n en utilisant cette inégalité, et de déterminer son domaine de définition.",
+  "summary": "L'exercice demande de démontrer une identité algébrique sur la différence de deux puissances n-ièmes pour établir la continuité de la fonction puissance et étudier les limites d'une fonction rationnelle associée.",
   "concepts": [
-    "factorisation de x^n - y^n",
-    "inégalité de majoration",
-    "continuité en un point",
+    "continuité",
     "limite de fonction",
-    "domaine de définition"
+    "inégalité triangulaire",
+    "domaine de définition",
+    "somme télescopique"
   ],
   "methods": [
-    "développement algébrique",
+    "raisonnement par récurrence",
     "majoration",
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité"
+    "définition formelle de la limite",
+    "calcul de limite"
   ],
   "objects": [
-    "fonction polynomiale",
-    "inégalité",
-    "limite",
-    "domaine de définition"
+    "fonction puissance",
+    "somme finie",
+    "fonction rationnelle",
+    "entier naturel"
   ],
-  "content_hash": "e34be2be89a8271f0907bef66a1199e35068b1931f7a8db0ac9418a5b3055a55",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:43:40.916Z",
+  "content_hash": "bb3f73bd82edd007c97babb352c84dbbd0987d204aab1d4fba311a5cb0b69dfb",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:53:35.243Z",
   "previous_content_hash": "b8cbe57ebede45a2de5deb5811c9371cd2f3cbe0751e454c96e33d192d6c4d4a",
   "revalidated_at": "2026-09-01T13:56:28.020Z"
 }

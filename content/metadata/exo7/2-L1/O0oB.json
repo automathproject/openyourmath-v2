@@ -1,26 +1,29 @@
 {
   "uuid": "O0oB",
   "source_path": "exo7/2-L1/O0oB.tex",
-  "summary": "On considère une fonction dérivable sur un intervalle infini, tendant vers sa valeur en un point fini. On demande de prouver l'existence d'un point où sa dérivée s'annule.",
+  "summary": "Démontrer l'existence d'un point critique pour une fonction de classe C1 définie sur un intervalle semi-infini, sous l'hypothèse que la fonction tend vers sa valeur initiale à l'infini. L'exercice s'appuie sur l'analyse du comportement asymptotique pour localiser un extremum intérieur.",
   "concepts": [
-    "théorème des accroissements finis",
-    "limite de fonction",
-    "fonction dérivable",
+    "théorème de Rolle",
+    "théorème des valeurs extrêmes",
+    "dérivabilité",
     "continuité",
-    "théorème de Rolle"
+    "limite à l'infini",
+    "point critique"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "application du théorème de Rolle"
+    "argument par l'absurde",
+    "localisation d'un extremum sur un compact",
+    "condition d'optimalité du premier ordre",
+    "réduction au cas strictement positif"
   ],
   "objects": [
-    "fonction de classe C^1",
-    "limite infinie",
-    "dérivée"
+    "fonction réelle de classe C1",
+    "intervalle semi-infini",
+    "dérivée première"
   ],
-  "content_hash": "63b0ab6ca42b821f99c15d638ae4a236982e3b499a2b86c8d2cf7b8d173e84ec",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:06:59.452Z",
+  "content_hash": "1c29340d1655eb501beb9a7f96157bc1e90967898bfb73c2b77a257418a16c3f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:24:39.096Z",
   "previous_content_hash": "61e03bea0073de28e2725af903e7dadc1d4510b8dd047eb722e1794591b4f529",
   "revalidated_at": "2026-09-01T13:56:29.408Z"
 }

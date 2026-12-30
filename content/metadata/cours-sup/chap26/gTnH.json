@@ -1,0 +1,25 @@
+{
+  "uuid": "gTnH",
+  "source_path": "cours-sup/chap26/gTnH.tex",
+  "summary": "Calculer le déterminant d'une matrice carrée d'ordre n dont les coefficients sont définis par deux valeurs constantes selon la position par rapport à la diagonale principale. L'exercice s'inscrit dans le cadre de l'algèbre linéaire de niveau L1, portant sur les propriétés des déterminants et les matrices à structure particulière.",
+  "concepts": [
+    "déterminant",
+    "matrice triangulaire",
+    "opérations élémentaires sur les colonnes",
+    "développement par rapport à une ligne",
+    "invariance du déterminant par combinaison linéaire de colonnes"
+  ],
+  "methods": [
+    "soustraction de colonnes",
+    "développement par rapport à une ligne",
+    "calcul du déterminant d'une matrice triangulaire"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant",
+    "colonne de matrice"
+  ],
+  "content_hash": "5ac8823ca9125dce1288b387f84509a3c6490abe1a9d1d83909f42bbcf3ccc82",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:56:00.375Z"
+}

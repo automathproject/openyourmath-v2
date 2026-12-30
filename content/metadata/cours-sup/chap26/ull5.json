@@ -1,0 +1,25 @@
+{
+  "uuid": "ull5",
+  "source_path": "cours-sup/chap26/ull5.tex",
+  "summary": "Démontrer que le déterminant du produit d'une matrice rectangulaire de format n par p et d'une matrice rectangulaire de format p par n est nul, sous la condition que n est strictement supérieur à p. L'exercice s'inscrit dans le cadre de l'algèbre linéaire et des applications du déterminant.",
+  "concepts": [
+    "déterminant",
+    "rang d'une matrice",
+    "théorème du rang",
+    "matrice par blocs",
+    "matrice carrée"
+  ],
+  "methods": [
+    "majoration du rang d'un produit de matrices",
+    "décomposition en blocs",
+    "complétion par des zéros"
+  ],
+  "objects": [
+    "matrice rectangulaire",
+    "produit de matrices",
+    "matrice carrée"
+  ],
+  "content_hash": "f93df8ddb280ad598d1cc598d55e47a3273e27fe43a58b6788a3e55566eda4b6",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:59:57.860Z"
+}

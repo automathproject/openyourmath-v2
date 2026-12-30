@@ -1,33 +1,28 @@
 {
   "uuid": "D82Z",
   "source_path": "exo7/2-L1/D82Z.tex",
-  "summary": "L'exercice demande de montrer que le polynôme P_n et ses dérivées prennent des valeurs entières en 0 et a/b, puis d'étudier la limite d'une intégrale impliquant P_n et sin(t) lorsque n tend vers l'infini. Enfin, il propose de démontrer l'irrationalité de π par l'absurde.",
+  "summary": "L'exercice demande de démontrer l'irrationalité du nombre $\\pi$ en utilisant une suite de polynômes spécifiques et l'étude d'une intégrale associée.",
   "concepts": [
-    "polynôme",
-    "dérivée",
+    "nombre irrationnel",
+    "raisonnement par l'absurde",
+    "convergence de suite",
     "valeur entière",
-    "intégrale",
-    "limite de suite",
-    "irrationalité",
-    "méthode d'absurde"
+    "polynôme"
   ],
   "methods": [
-    "calcul de dérivées successives",
-    "évaluation de polynômes",
     "intégration par parties",
-    "étude de limite",
-    "raisonnement par l'absurde"
+    "majoration",
+    "dérivation successive",
+    "étude de signe"
   ],
   "objects": [
-    "polynôme P_n",
-    "dérivées de P_n",
-    "intégrale I_n",
-    "fonction sin(t)",
-    "nombre π"
+    "intégrale définie",
+    "polynôme de degré 2n",
+    "suite numérique"
   ],
-  "content_hash": "809738be314368dcfc968719bb0198c6882d0de24097b921a27da7daa435238d",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:31:21.827Z",
+  "content_hash": "4e349f5c3ed9c0519d960cebcb6fb3e6ec56dc30ded83003f24959f976244035",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:33:59.202Z",
   "previous_content_hash": "7783e688fc21d5713ce10ceeea4e81e5d288436ee842668ef3c5383c9bed4b31",
   "revalidated_at": "2026-09-01T13:56:28.588Z"
 }

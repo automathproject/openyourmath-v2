@@ -1,29 +1,29 @@
 {
   "uuid": "XUzu",
   "source_path": "exo7/2-L1/XUzu.tex",
-  "summary": "Calcul de trois limites de fonctions réelles : une limite infinie d'une fonction logarithmique, une limite nulle d'une fraction impliquant une fonction trigonométrique, et une limite positive d'une fonction exponentielle.",
+  "summary": "Calcul de trois limites de fonctions réelles impliquant des formes indéterminées et des comportements asymptotiques. L'exercice porte sur l'évaluation de limites en l'infini et en zéro, nécessitant l'analyse fine des termes dominants et des équivalents.",
   "concepts": [
-    "limite de fonctions réelles",
-    "limite infinie",
-    "limite nulle",
-    "limite positive",
-    "fonction exponentielle",
-    "fonction logarithmique",
-    "fonction trigonométrique"
+    "limite de fonction",
+    "équivalent asymptotique",
+    "forme indéterminée",
+    "croissance comparée",
+    "continuité de la fonction exponentielle"
   ],
   "methods": [
-    "comparaison de croissance comparée",
-    "changement de variable",
-    "approximation au voisinage de l'infini"
+    "utilisation d'équivalents",
+    "encadrement par le théorème des gendarmes",
+    "linéarisation par logarithme",
+    "développement asymptotique"
   ],
   "objects": [
-    "fonction composée",
-    "fonction rationnelle",
-    "fonction exponentielle"
+    "fonction logarithme",
+    "fonction exponentielle",
+    "fonction sinus",
+    "expression de type puissance variable"
   ],
-  "content_hash": "d68f102dd59e94e8c3e2cdba727436f0d85bcb19fe1837b1191a95de5c43c87e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:20:07.858Z",
+  "content_hash": "9dac406861365ede3bd59b58718ac6b2807f361fde2c1fe1bbc615aaeaab4f1a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:55:26.837Z",
   "previous_content_hash": "c7e37ecd0124ae60caa8ff7600b6808ceccd6c6bb68789bc0c2d988b379a23fc",
   "revalidated_at": "2026-09-01T13:56:30.200Z"
 }

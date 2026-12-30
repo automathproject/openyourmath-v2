@@ -1,28 +1,27 @@
 {
   "uuid": "vjHz",
   "source_path": "exo7/2-L1/vjHz.tex",
-  "summary": "L'exercice demande d'étudier la continuité de cinq fonctions réelles définies par morceaux, dont certaines impliquent des expressions oscillantes ou des parties entières.",
+  "summary": "Étude de la continuité de cinq fonctions réelles définies par morceaux ou impliquant des fonctions élémentaires et la partie entière. L'exercice demande de vérifier la continuité sur les domaines de définition et d'analyser le comportement aux points singuliers ou de discontinuité potentielle.",
   "concepts": [
     "continuité d'une fonction",
     "limite en un point",
-    "fonction définie par morceaux",
-    "partie entière",
-    "fonction oscillante",
-    "théorème des gendarmes"
+    "fonction partie entière",
+    "majoration de fonction",
+    "limite à gauche et à droite"
   ],
   "methods": [
-    "calcul de limite",
-    "étude de continuité en un point",
-    "utilisation de la partie entière",
-    "comparaison de fonctions"
+    "théorème des limites",
+    "majoration par une fonction tendant vers zéro",
+    "calcul de limites latérales",
+    "analyse par intervalles"
   ],
   "objects": [
-    "fonction réelle",
-    "partie entière",
     "fonction définie par morceaux",
-    "limite en 0"
+    "produit de fonctions",
+    "fonction composée",
+    "fonction partie entière"
   ],
-  "content_hash": "04c6e55fbcaf64e03490c6a099a4f06d1767b9ddd163ce33f6d2356d237db658",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:48:11.550Z"
+  "content_hash": "e12f2965e5bb3f3e391192365ae88ed70d667f023c867b309bd401b520df678a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:55:03.439Z"
 }

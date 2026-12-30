@@ -1,0 +1,26 @@
+{
+  "uuid": "hFHi",
+  "source_path": "cours-sup/chap04/hFHi.tex",
+  "summary": "Démontrer l'identité entre la somme de l'arctangente d'une variable et de celle de son inverse, ainsi que la somme de l'arcsinus et de l'arccosinus d'une même variable. L'exercice consiste à établir que ces sommes sont constantes sur leurs domaines de définition respectifs.",
+  "concepts": [
+    "fonctions circulaires inverses",
+    "dérivabilité",
+    "théorème des accroissements finis",
+    "fonction constante",
+    "limite en l'infini"
+  ],
+  "methods": [
+    "calcul de dérivée",
+    "étude de la dérivée nulle",
+    "évaluation par limite",
+    "évaluation par point particulier"
+  ],
+  "objects": [
+    "somme de fonctions inverses",
+    "fonction de dérivée nulle",
+    "intervalle de définition"
+  ],
+  "content_hash": "b4c322f26cf7e4a81a3d336002e3826bbf1046efa190b4daf125a8599584217b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:28:52.220Z"
+}

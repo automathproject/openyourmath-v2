@@ -1,0 +1,25 @@
+{
+  "uuid": "lHNJ",
+  "source_path": "cours-sup/chap11/lHNJ.tex",
+  "summary": "Démontrer l'existence d'un point dont l'image par une fonction continue est égale à la moyenne arithmétique des images d'un ensemble fini de points. L'exercice s'inscrit dans le cadre de l'analyse réelle et de la théorie de la continuité.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "moyenne arithmétique",
+    "raisonnement par l'absurde",
+    "image d'un intervalle"
+  ],
+  "methods": [
+    "encadrement par le minimum et le maximum",
+    "addition d'inégalités",
+    "application du théorème des valeurs intermédiaires"
+  ],
+  "objects": [
+    "fonction continue",
+    "moyenne de valeurs",
+    "ensemble fini de réels"
+  ],
+  "content_hash": "09188daac1b590d891435429814bd0331af2b4ab1489ba8e5e910356ffb2769a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:46:04.220Z"
+}

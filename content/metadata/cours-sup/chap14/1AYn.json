@@ -1,0 +1,25 @@
+{
+  "uuid": "1AYn",
+  "source_path": "cours-sup/chap14/1AYn.tex",
+  "summary": "L'exercice demande de montrer que la fonction définie par une puissance de cosinus est prolongeable par continuité en zéro, puis d'étudier la dérivabilité de ce prolongement. Le contexte est l'analyse de la régularité d'une fonction indéterminée au voisinage de l'origine.",
+  "concepts": [
+    "développement limité",
+    "prolongement par continuité",
+    "dérivabilité",
+    "taux d'accroissement",
+    "limite d'une fonction"
+  ],
+  "methods": [
+    "linéarisation par logarithme",
+    "composition de développements limités",
+    "calcul de la limite du taux d'accroissement"
+  ],
+  "objects": [
+    "fonction exponentielle composée",
+    "fonction logarithmique",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "e8aa8cb40d339a93005b94353ece1be2b6d84b9f43bce29ba7ff8dc93077e6cb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:01:09.073Z"
+}

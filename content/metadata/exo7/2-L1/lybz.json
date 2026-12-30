@@ -1,24 +1,27 @@
 {
   "uuid": "lybz",
   "source_path": "exo7/2-L1/lybz.tex",
-  "summary": "Montrer que la limite d'une fonction exponentielle divisée par une puissance d'une variable tend vers l'infini quand la variable tend vers l'infini.",
+  "summary": "Démontrer que la fonction exponentielle croît plus vite que toute puissance de la variable lorsque celle-ci tend vers l'infini. L'exercice consiste à établir la limite infinie du quotient de l'exponentielle par une puissance entière de la variable.",
   "concepts": [
-    "limite de fonctions",
     "croissance comparée",
-    "fonction exponentielle",
-    "puissance d'une variable"
+    "formule de Taylor-Lagrange",
+    "limite infinie",
+    "majoration et minoration",
+    "fonction exponentielle"
   ],
   "methods": [
-    "comparaison de croissance",
-    "développement limité"
+    "développement limité",
+    "minoration par un terme du développement",
+    "analyse asymptotique"
   ],
   "objects": [
+    "quotient de fonctions",
     "fonction exponentielle",
-    "puissance d'une variable"
+    "puissance entière"
   ],
-  "content_hash": "889d5e2a1919009e8af17a3c4dc8ec54be2e20a5faf8f72e1f94267cd242d82a",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:39:45.430Z",
+  "content_hash": "171fcca120b67445efaa5f629c7ed41b2c6dca7301993582a4f94a6abaaa8ae0",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:18:39.937Z",
   "previous_content_hash": "c6be6b89a46dd81fd5991380761b945ea33055b73cfbc8566bdcc2994b60a2b1",
   "revalidated_at": "2026-09-01T13:56:31.956Z"
 }

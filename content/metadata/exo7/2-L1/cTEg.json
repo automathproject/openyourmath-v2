@@ -1,27 +1,27 @@
 {
   "uuid": "cTEg",
   "source_path": "exo7/2-L1/cTEg.tex",
-  "summary": "L'exercice demande d'établir une double inégalité pour tout x réel strictement positif, impliquant des expressions avec des racines carrées et des puissances fractionnaires.",
+  "summary": "Démontrer une inégalité encadrant la différence des puissances 3/2 de deux réels consécutifs. L'exercice s'appuie sur l'analyse locale d'une fonction de la forme t^(3/2) sur un intervalle de longueur unité.",
   "concepts": [
-    "développement limité",
-    "inégalités",
-    "fonctions puissances",
-    "racines carrées",
-    "limites"
+    "formule de Taylor-Lagrange",
+    "dérivabilité",
+    "monotonie de la fonction inverse",
+    "encadrement d'une quantité",
+    "dérivées successives"
   ],
   "methods": [
-    "approximation locale",
-    "comparaison de termes dominants",
-    "développement de Taylor"
+    "application de la formule de Taylor-Lagrange à l'ordre 2",
+    "encadrement par les bornes de l'intervalle",
+    "calcul des dérivées premières et secondes"
   ],
   "objects": [
-    "fonction de variable réelle",
-    "expression algébrique",
-    "inégalité"
+    "fonction puissance",
+    "différence de valeurs d'une fonction",
+    "intervalle réel"
   ],
-  "content_hash": "7f6a33f097ce70c118b5e4b0574ff2e12f3c0a627f9fb057a38cd4ba9f7e4838",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:35:28.217Z",
+  "content_hash": "21b21ca6ba4f36bf95b838828d55f74dd759bcd0f2a9310920534c7ed32d826f",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:14:01.654Z",
   "previous_content_hash": "8076d015d68dff6fbe1373f2c169412b9469bf64f8d49bc596429afbf3fc9b22",
   "revalidated_at": "2026-09-01T13:56:30.621Z"
 }

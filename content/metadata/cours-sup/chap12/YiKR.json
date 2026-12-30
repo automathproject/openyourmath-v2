@@ -1,0 +1,28 @@
+{
+  "uuid": "YiKR",
+  "source_path": "cours-sup/chap12/YiKR.tex",
+  "summary": "Calcul de la dérivée n-ième de la fonction définie par le produit d'une puissance de x et du logarithme népérien. L'exercice s'inscrit dans le cadre de l'analyse réelle et des calculs de dérivabilité.",
+  "concepts": [
+    "formule de Leibniz",
+    "dérivée n-ième",
+    "classe de régularité C-infini",
+    "coefficients binomiaux",
+    "dérivées successives du logarithme",
+    "dérivées successives de la fonction puissance"
+  ],
+  "methods": [
+    "application de la formule de Leibniz",
+    "calcul des dérivées successives",
+    "simplification algébrique de sommes",
+    "utilisation de l'identité de binôme de Newton"
+  ],
+  "objects": [
+    "produit de fonctions",
+    "somme finie",
+    "factielle",
+    "fonction logarithme"
+  ],
+  "content_hash": "d1a4905820a7034db965099912dfa9b13778e56522a3f36ea4f7017669fcc35c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:30:57.581Z"
+}

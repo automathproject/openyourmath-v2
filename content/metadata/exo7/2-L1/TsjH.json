@@ -1,26 +1,30 @@
 {
   "uuid": "TsjH",
   "source_path": "exo7/2-L1/TsjH.tex",
-  "summary": "Calculer la dérivée d'une fonction composée impliquant le logarithme naturel et la fonction cosinus.",
+  "summary": "Calculer la dérivée d'une fonction composée impliquant le logarithme népérien, la fonction cosinus et une fraction rationnelle. L'exercice met en évidence la nécessité de vérifier le domaine de définition et la positivité de l'argument du logarithme avant d'appliquer les règles de dérivation.",
   "concepts": [
-    "fonction composée",
-    "dérivée",
-    "fonction logarithme",
-    "fonction cosinus",
-    "règles de dérivation"
+    "dérivabilité des fonctions réelles",
+    "dérivation des fonctions composées",
+    "dérivée du logarithme népérien",
+    "dérivée de la fonction cosinus",
+    "domaine de définition",
+    "propriétés trigonométriques"
   ],
   "methods": [
-    "dérivation en chaîne",
-    "dérivation des fonctions trigonométriques",
-    "dérivation des fonctions logarithmiques"
+    "règle de dérivation en chaîne",
+    "simplification algébrique de l'argument",
+    "analyse du signe de la fonction",
+    "calcul de la dérivée d'une fraction rationnelle"
   ],
   "objects": [
-    "fonction réelle",
-    "fonction dérivée"
+    "fonction composée",
+    "logarithme népérien",
+    "fraction rationnelle",
+    "fonction trigonométrique"
   ],
-  "content_hash": "1281c7b8609c67e582a0cc0f96d4914c0d49a99d1d94c4e9105f767d34b507f2",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:09:54.535Z",
+  "content_hash": "f43ee9708fac4201fe24ad9b95105e44a9d07e7d56b349469592adeb7de4ac07",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:28:14.753Z",
   "previous_content_hash": "1956aef1b8aaf465fa275449a4b9dd60e6e20f1cc105ebbc56e797b0d55a12b2",
   "revalidated_at": "2026-09-01T13:56:29.885Z"
 }

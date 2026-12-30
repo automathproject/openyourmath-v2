@@ -1,0 +1,29 @@
+{
+  "uuid": "PXDB",
+  "source_path": "cours-sup/chap12/PXDB.tex",
+  "summary": "Déterminer le domaine de définition et le domaine de dérivabilité de six fonctions réelles de variable réelle, puis calculer leur dérivée. Les fonctions impliquent des compositions de fonctions élémentaires, des puissances, des logarithmes et des fonctions hyperboliques inverses.",
+  "concepts": [
+    "dérivabilité",
+    "domaine de définition",
+    "dérivée d'une composée",
+    "règle de la chaîne",
+    "dérivée d'un produit",
+    "fonctions élémentaires"
+  ],
+  "methods": [
+    "analyse du domaine de définition",
+    "application de la règle de la chaîne",
+    "application de la règle de dérivation d'un produit",
+    "linéarisation de la dérivée"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "fonction exponentielle",
+    "fonction logarithmique",
+    "fonction racine carrée",
+    "fonction arc-tangente hyperbolique"
+  ],
+  "content_hash": "bb88ca41fc9712e04d175a15a4175142be4d89966bdfb82f3af6fd3518ec1dc3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:25:18.948Z"
+}

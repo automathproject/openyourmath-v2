@@ -1,0 +1,26 @@
+{
+  "uuid": "lpSc",
+  "source_path": "cours-sup/chap25/lpSc.tex",
+  "summary": "L'exercice demande d'expliquer pourquoi les déterminants de six matrices 3x3 sont nuls sans effectuer de calculs explicites. Il s'agit d'identifier des propriétés structurelles des colonnes ou de la forme de la matrice qui impliquent l'annulation du déterminant.",
+  "concepts": [
+    "déterminant",
+    "colones linéairement dépendantes",
+    "matrice triangulaire",
+    "propriétés multilinéaires du déterminant",
+    "colones proportionnelles"
+  ],
+  "methods": [
+    "identification de colones nulles",
+    "reconnaissance de colones proportionnelles",
+    "combinaison linéaire de colones",
+    "lecture du déterminant d'une matrice triangulaire"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "colones d'une matrice",
+    "termes diagonaux"
+  ],
+  "content_hash": "91d879828aa183bd505cfde66f91674f0ee5970c33ad389404a438a214021429",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:58:14.660Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "dK5L",
+  "source_path": "cours-sup/chap05/dK5L.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du premier ordre sur des intervalles délimités par des points singuliers. L'exercice demande de déterminer la solution générale sur chaque intervalle maximal de définition et d'analyser la possibilité de raccordement des solutions aux points où les coefficients ne sont plus continus.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "solution générale",
+    "solution particulière",
+    "singularité régulière",
+    "continuité des coefficients",
+    "unicité de la solution"
+  ],
+  "methods": [
+    "variation de la constante",
+    "normalisation de l'équation",
+    "analyse de la dérivabilité",
+    "intégration immédiate"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction solution",
+    "intervalle de définition",
+    "point singulier"
+  ],
+  "content_hash": "ae2566ce5ba2184bd163fc8ffa083f7e4eb254d242f6d90b7c261ecd9cd18f8e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:32:46.037Z"
+}

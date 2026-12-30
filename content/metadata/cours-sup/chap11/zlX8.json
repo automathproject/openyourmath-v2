@@ -1,0 +1,25 @@
+{
+  "uuid": "zlX8",
+  "source_path": "cours-sup/chap11/zlX8.tex",
+  "summary": "L'exercice demande de démontrer que la fonction définie par la borne supérieure glissante d'une fonction continue bornée sur un intervalle est croissante et continue. Le contexte est l'analyse réelle de base, portant sur les propriétés de régularité des fonctions construites à partir de suprema.",
+  "concepts": [
+    "borne supérieure",
+    "continuité d'une fonction",
+    "monotonie",
+    "propriété epsilon-delta",
+    "fonction bornée"
+  ],
+  "methods": [
+    "preuve par passage à la borne supérieure",
+    "estimation par majorants et minorants",
+    "argumentation par cas"
+  ],
+  "objects": [
+    "fonction de borne supérieure glissante",
+    "fonction continue bornée",
+    "intervalle compact"
+  ],
+  "content_hash": "006ae5de8f84b97ae08fdbbe1dae7859994cb209e8d3c2c214640ed1e28af165",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:56:09.036Z"
+}

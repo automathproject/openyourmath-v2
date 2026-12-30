@@ -1,0 +1,24 @@
+{
+  "uuid": "eFei",
+  "source_path": "cours-sup/chap26/eFei.tex",
+  "summary": "Calcul du déterminant d'une matrice carrée d'ordre n dont les coefficients sont définis par la somme de 1 et le produit de deux paramètres réels. L'exercice demande de déterminer la valeur de ce déterminant en fonction de la dimension n et des paramètres.",
+  "concepts": [
+    "déterminant",
+    "propriétés multilinéaires du déterminant",
+    "colones proportionnelles",
+    "matrice symétrique"
+  ],
+  "methods": [
+    "combinaison linéaire de colonnes",
+    "mise en facteur",
+    "développement par ligne ou colonne"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant d'ordre n",
+    "paramètres réels"
+  ],
+  "content_hash": "f5908b6326d10dae4509e8d94efd007eb39a4588d3f261cc4cbccab9c52d7a78",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:55:36.340Z"
+}

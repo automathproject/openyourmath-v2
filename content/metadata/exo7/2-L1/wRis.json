@@ -1,31 +1,29 @@
 {
   "uuid": "wRis",
   "source_path": "exo7/2-L1/wRis.tex",
-  "summary": "L'exercice demande de déterminer les limites de différentes expressions algébriques ou trigonométriques lorsque la variable tend vers une valeur spécifique. Les expressions impliquent des fonctions exponentielles, logarithmiques, trigonométriques et des puissances.",
+  "summary": "Calcul de limites de fonctions de la forme $f(x)^{g(x)}$ lorsque $x$ tend vers une valeur finie ou infinie, souvent impliquant des formes indéterminées. L'exercice demande de déterminer la valeur limite en utilisant des développements asymptotiques ou des équivalents.",
   "concepts": [
+    "limite de fonction",
+    "forme indéterminée",
+    "équivalent asymptotique",
     "développement limité",
-    "limite de fonctions",
-    "fonctions exponentielles",
-    "fonctions trigonométriques",
-    "fonctions logarithmiques",
-    "équivalents asymptotiques"
+    "limite de la forme exponentielle"
   ],
   "methods": [
-    "développement limité",
-    "comparaison de termes dominants",
-    "approximation locale",
-    "utilisation de l'exponentielle"
+    "linéarisation par logarithme",
+    "changement de variable",
+    "utilisation d'équivalents standards",
+    "développement limité au premier ordre"
   ],
   "objects": [
-    "limites de fonctions",
-    "expressions algébriques",
-    "fonctions trigonométriques",
-    "fonctions exponentielles",
-    "fonctions logarithmiques"
+    "fonction exponentielle composée",
+    "fonction trigonométrique",
+    "fonction logarithme",
+    "produit de fonctions"
   ],
-  "content_hash": "23427b70edf2b54566c754c23a3eb2a76f26020b00927325ee59520f31066fbb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T18:43:39.482Z",
+  "content_hash": "3c7a56c7807c4bf28de4d20f78c7a4642c4a5f40b4bba7d6c4651bb57756e712",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:22:12.200Z",
   "previous_content_hash": "8ce1257c3ea8c7cfdf76e2447ef5b0edb4a8c5b1d8453a0f702c687b0027463a",
   "revalidated_at": "2026-09-01T13:56:32.826Z"
 }

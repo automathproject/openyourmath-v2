@@ -1,27 +1,27 @@
 {
   "uuid": "eTVx",
   "source_path": "exo7/2-L1/eTVx.tex",
-  "summary": "Calcul de deux intégrales impropres de fonctions rationnelles exponentielles et hyperboliques. Le premier intégrale porte sur une fraction rationnelle en e^t, le second sur une fraction impliquant des fonctions hyperboliques.",
+  "summary": "L'exercice demande le calcul de deux intégrales impropres dont les intégrands sont des fonctions rationnelles de fonctions exponentielles et hyperboliques.",
   "concepts": [
     "intégrale impropre",
-    "fonctions hyperboliques",
     "décomposition en éléments simples",
-    "changement de variable",
-    "intégration de fractions rationnelles"
-  ],
-  "methods": [
-    "décomposition en éléments simples",
-    "changement de variable",
-    "intégration par parties"
-  ],
-  "objects": [
-    "intégrale impropre",
-    "fonction exponentielle",
+    "primitive de fonction rationnelle",
     "fonctions hyperboliques"
   ],
-  "content_hash": "02cff5f6d451959522e233e6ed866746f5fa4959f22d56f628d2e70f998fff72",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:43:16.268Z",
+  "methods": [
+    "changement de variable",
+    "décomposition en éléments simples",
+    "calcul de limite"
+  ],
+  "objects": [
+    "intégrale généralisée",
+    "fonction rationnelle",
+    "fonction exponentielle",
+    "fonction tangente hyperbolique"
+  ],
+  "content_hash": "a2415844ea81dcb271c1fdee5fff258ecf3deb43f8f91d9916d1def102ffe411",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:43:43.050Z",
   "previous_content_hash": "db10f8a0a66e5c31d88118f28055f0b5f33ac1121f2a9e150a7da7edacf39b2f",
   "revalidated_at": "2026-09-01T13:56:30.873Z"
 }

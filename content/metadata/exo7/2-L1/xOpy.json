@@ -1,28 +1,27 @@
 {
   "uuid": "xOpy",
   "source_path": "exo7/2-L1/xOpy.tex",
-  "summary": "Étude de la fonction f définie comme une intégrale impropre dépendant d'un paramètre. On demande un équivalent de f en 0 et en +∞.",
+  "summary": "L'exercice demande l'étude d'une fonction définie par une intégrale dont la borne supérieure est variable. Il s'agit notamment de déterminer les équivalents de cette fonction au voisinage de 0 et en plus l'infini.",
   "concepts": [
     "intégrale impropre",
-    "équivalent asymptotique",
-    "fonction définie par une intégrale",
-    "comportement asymptotique",
-    "limite de fonction"
+    "équivalent",
+    "prolongement par continuité",
+    "branche parabolique",
+    "intégrabilité"
   ],
   "methods": [
-    "développement limité",
+    "intégration par parties",
+    "étude de fonction",
     "comparaison d'intégrales",
-    "changement de variable",
-    "théorème de convergence dominée"
+    "développement limité"
   ],
   "objects": [
-    "fonction d'une variable réelle",
-    "intégrale paramétrique",
-    "limite en 0 et en +∞"
+    "fonction définie par une intégrale",
+    "intégrale à borne variable"
   ],
-  "content_hash": "50c2c1975c449213adf5e9a439b49d38a0c23cbd06a0c3541b72c16316b745bf",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:53:33.307Z",
+  "content_hash": "630315796f321906c4939eca625c0505e0e8c2e94b31a354553fcf9b7847f689",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:49:46.318Z",
   "previous_content_hash": "9c92b88791e876223574b42e91443cc1059fcea4bf5c846231eb3ee6226a7aae",
   "revalidated_at": "2026-09-01T13:56:32.919Z"
 }

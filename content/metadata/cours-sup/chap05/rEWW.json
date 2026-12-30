@@ -1,0 +1,27 @@
+{
+  "uuid": "rEWW",
+  "source_path": "cours-sup/chap05/rEWW.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients variables sur l'ensemble des réels. L'exercice impose l'utilisation d'un changement de fonction inconnue pour réduire l'ordre de l'équation et déterminer l'ensemble des solutions.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "équation différentielle linéaire du premier ordre",
+    "changement de fonction inconnue",
+    "solution générale",
+    "équation différentielle à coefficients variables"
+  ],
+  "methods": [
+    "factorisation de l'expression différentielle",
+    "résolution d'équation différentielle du premier ordre",
+    "intégration de l'équation réduite",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "équation différentielle du second ordre",
+    "fonction inconnue",
+    "fonction auxiliaire",
+    "famille de solutions paramétrée"
+  ],
+  "content_hash": "aff573f88f21ca748f671d35945c31f9b477d13a0feb336c9af012192b1471e9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:36:17.989Z"
+}

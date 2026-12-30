@@ -1,0 +1,24 @@
+{
+  "uuid": "06sa",
+  "source_path": "cours-sup/chap26/06sa.tex",
+  "summary": "Déterminer la signature d'une permutation spécifique de l'ensemble des entiers de 1 à 2n, définie par une formule explicite qui intercale les nombres impairs et pairs. L'exercice consiste à calculer le nombre d'inversions de cette permutation pour en déduire son signe.",
+  "concepts": [
+    "groupe symétrique",
+    "signature d'une permutation",
+    "nombre d'inversions",
+    "parité d'une permutation"
+  ],
+  "methods": [
+    "comptage des inversions",
+    "analyse cas par cas",
+    "somme arithmétique"
+  ],
+  "objects": [
+    "permutation",
+    "ensemble fini",
+    "formule explicite"
+  ],
+  "content_hash": "b899cb267c0051c13a486de8ac905536ec7c3820b9bc8befa81f7f67d6e737e4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:32:23.513Z"
+}

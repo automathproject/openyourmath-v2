@@ -1,30 +1,27 @@
 {
   "uuid": "Yo4I",
   "source_path": "exo7/2-L1/Yo4I.tex",
-  "summary": "L'exercice demande de montrer qu'une inégalité sur |x-1| implique une inégalité sur |x² + x - 2|, puis d'en déduire deux limites de fonctions en x=1.",
+  "summary": "Démontrer la convergence d'une fonction polynomiale vers zéro en utilisant la définition epsilon-delta, puis en déduire les limites de fonctions dérivées par opérations algébriques et produit avec une fonction bornée.",
   "concepts": [
-    "limite de fonction",
-    "continuité",
-    "inégalité",
-    "approximation affine",
-    "valeur absolue",
-    "fonction polynomiale"
+    "définition epsilon-delta de la limite",
+    "limite d'une fonction",
+    "opérations sur les limites",
+    "théorème des gendarmes",
+    "majoration de fonction"
   ],
   "methods": [
-    "développement limité",
-    "majoration",
-    "raisonnement par implication",
-    "évaluation de limite"
+    "factorisation du polynôme",
+    "majoration par encadrement",
+    "démonstration par l'absolue valeur"
   ],
   "objects": [
-    "fonction polynomiale",
-    "limite de fonction",
-    "inégalité",
-    "valeur absolue"
+    "polynôme du second degré",
+    "produit de fonctions",
+    "fonction trigonométrique"
   ],
-  "content_hash": "1397d2bfdd3e50c7e33675ab608ab8cdb2d578929cba96fb67239266bc8889a1",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:46:13.138Z",
+  "content_hash": "4012932a7b0b991943d7d7112a74f40eb1c378d47aa333ee20101d0b31a5d26b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T10:06:23.868Z",
   "previous_content_hash": "f6adbbc152d6598607cd3095287b71c338f6edd428665c6df7312f7bac88cc73",
   "revalidated_at": "2026-09-01T13:56:30.309Z"
 }

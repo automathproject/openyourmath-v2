@@ -1,0 +1,26 @@
+{
+  "uuid": "TKj9",
+  "source_path": "cours-sup/chap13/TKj9.tex",
+  "summary": "L'exercice demande de démontrer qu'une fonction continue sur un intervalle fermé, orthogonale à l'ensemble des polynômes de degré inférieur ou égal à n, possède au moins n+1 zéros sur cet intervalle.",
+  "concepts": [
+    "linéarité de l'intégrale",
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "orthogonalité",
+    "polynôme"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "raisonnement par l'absurde",
+    "construction d'un polynôme"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale définie",
+    "polynôme de degré n",
+    "intervalle fermé"
+  ],
+  "content_hash": "154cb62dd861ec6465506081304c43d5975dbbd1374dabbaf8910c88095e1f8d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:40:49.528Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "n4ZU",
+  "source_path": "cours-sup/chap11/n4ZU.tex",
+  "summary": "Démontrer que toute application continue de l'ensemble des réels vers l'ensemble des entiers relatifs est nécessairement constante. L'exercice s'appuie sur la contradiction entre la propriété de connexité de l'image d'un intervalle et la nature discrète de l'ensemble des entiers.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "continuité",
+    "raisonnement par l'absurde",
+    "ensemble discret",
+    "image d'un intervalle"
+  ],
+  "methods": [
+    "preuve par l'absurde",
+    "application du théorème des valeurs intermédiaires",
+    "construction d'un contre-exemple par valeur intermédiaire"
+  ],
+  "objects": [
+    "application continue",
+    "ensemble des entiers relatifs",
+    "application constante"
+  ],
+  "content_hash": "9159292f585c31c8900a7e5d25e997594927fdb960c100ab580fb4a03927d110",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:47:29.974Z"
+}

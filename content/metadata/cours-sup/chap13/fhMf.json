@@ -1,0 +1,25 @@
+{
+  "uuid": "fhMf",
+  "source_path": "cours-sup/chap13/fhMf.tex",
+  "summary": "L'exercice demande de démontrer une inégalité portant sur le produit des intégrales de deux fonctions continues et positives sur l'intervalle [0,1], sachant que leur produit ponctuel est minoré par 1. Il convient également de déterminer les conditions nécessaires et suffisantes pour que l'égalité soit vérifiée.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "intégrale de Riemann",
+    "continuité",
+    "cas d'égalité de Cauchy-Schwarz",
+    "propriété de l'intégrale d'une fonction positive"
+  ],
+  "methods": [
+    "majoration",
+    "utilisation de racines carrées",
+    "étude du cas d'égalité"
+  ],
+  "objects": [
+    "fonction continue positive",
+    "intégrale définie",
+    "intervalle fermé borné"
+  ],
+  "content_hash": "7a969d7130d309ce6a13eb60d5601759a12415af1ecdeeadf88eddf34268a25d",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:44:07.131Z"
+}

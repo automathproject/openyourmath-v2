@@ -1,24 +1,25 @@
 {
   "uuid": "M1SN",
   "source_path": "exo7/2-L1/M1SN.tex",
-  "summary": "On considère une fonction continue sur [0,1] dont l'intégrale vaut 1/2. On demande de prouver l'existence d'un point a dans ]0,1[ où la fonction prend la valeur a.",
+  "summary": "L'exercice demande de démontrer l'existence d'un point fixe pour une fonction continue sur l'intervalle [0, 1] dont l'intégrale est égale à 1/2.",
   "concepts": [
-    "fonction continue",
-    "intégrale de Riemann",
+    "continuité",
     "théorème des valeurs intermédiaires",
-    "équation fonctionnelle"
+    "intégrale de Riemann",
+    "point fixe"
   ],
   "methods": [
-    "application du TVI",
-    "raisonnement par l'absurde"
+    "raisonnement par l'absurde",
+    "étude de signe",
+    "linéarité de l'intégrale"
   ],
   "objects": [
     "fonction continue",
-    "point fixe"
+    "intervalle réel"
   ],
-  "content_hash": "56ae9ef7bec4e4f8364863e82b66264b14da3fabd2de68fde01766292b47c50f",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:36:15.903Z",
+  "content_hash": "6e0cd2dd0953d71878ef4ed0b795a7170225bd0fee71693833661d8c3f4bedc1",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:37:55.987Z",
   "previous_content_hash": "a8ec02b670a5b29bc5c3daf4efebec0699b72b7ec8b334bb1ba990243b010fdf",
   "revalidated_at": "2026-09-01T13:56:29.246Z"
 }

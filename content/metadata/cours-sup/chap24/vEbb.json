@@ -1,0 +1,25 @@
+{
+  "uuid": "vEbb",
+  "source_path": "cours-sup/chap24/vEbb.tex",
+  "summary": "L'exercice demande de démontrer que l'ensemble des solutions d'une équation différentielle linéaire homogène du premier ordre constitue un sous-espace vectoriel de l'espace des fonctions indéfiniment dérivables. Il s'agit ensuite de déterminer une base de cet espace vectoriel.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "équation différentielle linéaire homogène du premier ordre",
+    "base d'un espace vectoriel",
+    "dimension d'un espace vectoriel",
+    "espace vectoriel des fonctions indéfiniment dérivables"
+  ],
+  "methods": [
+    "vérification des axiomes d'un sous-espace vectoriel",
+    "résolution de l'équation différentielle par séparation des variables",
+    "identification de la forme générale des solutions"
+  ],
+  "objects": [
+    "ensemble des solutions d'une équation différentielle",
+    "fonction exponentielle",
+    "espace vectoriel de fonctions"
+  ],
+  "content_hash": "0d6630f3941d704b9df493599d2d865a6b7434bf8a914cde982f9f058d7bef1e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:07:29.006Z"
+}

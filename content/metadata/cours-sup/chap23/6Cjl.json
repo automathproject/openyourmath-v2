@@ -1,0 +1,25 @@
+{
+  "uuid": "6Cjl",
+  "source_path": "cours-sup/chap23/6Cjl.tex",
+  "summary": "Vérifier si un plan vectoriel et une droite vectorielle de l'espace R^3 sont supplémentaires. L'exercice consiste à démontrer que leur intersection est réduite à l'origine et que leur somme est égale à l'espace ambiant.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "intersection de sous-espaces",
+    "plan vectoriel",
+    "droite vectorielle"
+  ],
+  "methods": [
+    "résolution de système d'équations linéaires",
+    "vérification de l'inclusion",
+    "calcul de l'intersection"
+  ],
+  "objects": [
+    "plan vectoriel",
+    "droite vectorielle",
+    "espace vectoriel R^3"
+  ],
+  "content_hash": "474428e68bd7c70722cbcecd4e072c16f6bb8646a254617c7ab9282b54d54a8a",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:47:23.756Z"
+}

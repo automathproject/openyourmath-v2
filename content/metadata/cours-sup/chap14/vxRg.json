@@ -1,0 +1,29 @@
+{
+  "uuid": "vxRg",
+  "source_path": "cours-sup/chap14/vxRg.tex",
+  "summary": "Déterminer un équivalent de fonctions réelles au voisinage de points singuliers ou à l'infini, incluant des formes indéterminées et des fonctions composées. L'exercice porte sur l'analyse asymptotique de combinaisons d'exponentielles, de fonctions trigonométriques et hyperboliques.",
+  "concepts": [
+    "développement limité",
+    "équivalent",
+    "fonctions composées",
+    "asymptotique",
+    "limites en zéro",
+    "limites à l'infini"
+  ],
+  "methods": [
+    "développement limité en zéro",
+    "changement de variable",
+    "composition de développements limités",
+    "annulation des termes dominants"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "fonction trigonométrique",
+    "fonction hyperbolique",
+    "fraction rationnelle",
+    "racine carrée"
+  ],
+  "content_hash": "cdd25ae29fad60bea855b139d8485968ec049b486aee339727c7991763a33bca",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:21:57.965Z"
+}

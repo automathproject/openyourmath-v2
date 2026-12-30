@@ -1,27 +1,27 @@
 {
   "uuid": "phV9",
   "source_path": "exo7/2-L1/phV9.tex",
-  "summary": "L'exercice demande de démontrer l'équivalence entre deux propriétés d'une fonction continue : la limite en l'infini de la valeur absolue de la fonction tend vers l'infini et l'image réciproque de toute partie bornée est bornée.",
+  "summary": "Démontrer l'équivalence entre la divergence de la norme d'une fonction réelle vers l'infini et la propriété de bornitude de l'image réciproque de tout ensemble borné. L'exercice porte sur la caractérisation topologique de la croissance à l'infini pour une fonction continue de R dans R.",
   "concepts": [
+    "limite à l'infini",
     "continuité",
-    "limite en l'infini",
     "image réciproque",
-    "partie bornée",
-    "fonction réelle"
+    "ensemble borné",
+    "équivalence logique"
   ],
   "methods": [
+    "démonstration par l'absurde",
     "raisonnement par contraposée",
-    "utilisation de la définition de la continuité",
-    "analyse des limites"
+    "utilisation de la définition de la limite"
   ],
   "objects": [
-    "fonction continue",
-    "limite infinie",
+    "fonction réelle",
+    "partie bornée de R",
     "image réciproque"
   ],
-  "content_hash": "f319db8c731c21588360636df055504225f02642ec53e56caf6d141dbfd2df8e",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:25:21.285Z",
+  "content_hash": "99fd0a33195c3f5149501f38db114d1e1cb4a8d024436b06613e4521a96ef255",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:49:58.620Z",
   "previous_content_hash": "5d77809033fd521f908305911aa2daf0c67e64ffdca1045c3cb008a4f77aa779",
   "revalidated_at": "2026-09-01T13:56:32.322Z"
 }

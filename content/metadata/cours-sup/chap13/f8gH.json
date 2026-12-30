@@ -1,0 +1,23 @@
+{
+  "uuid": "f8gH",
+  "source_path": "cours-sup/chap13/f8gH.tex",
+  "summary": "L'exercice demande de démontrer une inégalité reliant les moments d'une fonction continue sur le segment [0,1]. Il s'agit de prouver que le carré du moment d'ordre $p+q$ est inférieur ou égal au produit des moments d'ordres $2p$ et $2q$.",
+  "concepts": [
+    "inégalité de Cauchy-Schwarz",
+    "intégrale de Riemann",
+    "continuité",
+    "moment d'une fonction"
+  ],
+  "methods": [
+    "décomposition d'un produit sous l'intégrale",
+    "application de l'inégalité de Cauchy-Schwarz"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale définie",
+    "entier naturel"
+  ],
+  "content_hash": "89b3a5fe3ac1620cb61cd620a52ecf768aa8e037c6c22c65523f600dfe71a655",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:43:54.790Z"
+}

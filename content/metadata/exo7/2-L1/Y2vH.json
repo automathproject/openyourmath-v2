@@ -1,27 +1,30 @@
 {
   "uuid": "Y2vH",
   "source_path": "exo7/2-L1/Y2vH.tex",
-  "summary": "On considère une fonction uniformément continue sur ℝ et on définit une nouvelle fonction g(x) comme la borne supérieure de l'image de f sur l'intervalle [x, x+1]. On demande de montrer que g est continue, puis de généraliser le résultat à une fonction simplement continue.",
+  "summary": "Démontrer la continuité d'une fonction définie comme le supremum d'une fonction donnée sur un intervalle glissant de longueur fixe. L'exercice distingue le cas où la fonction initiale est uniformément continue sur tout le domaine réel et le cas où elle est seulement continue, en exploitant la compacité des segments.",
   "concepts": [
     "continuité uniforme",
-    "continuité",
-    "borne supérieure",
-    "fonction réelle",
-    "supremum"
+    "continuité locale",
+    "supremum",
+    "théorème de Heine",
+    "compacité",
+    "bornes supérieures"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité",
-    "approximation par des points"
+    "estimation par epsilon-delta",
+    "majoration par le supremum",
+    "localisation sur un segment compact",
+    "symétrie des variables"
   ],
   "objects": [
-    "fonction définie sur ℝ",
-    "intervalle [x, x+1]",
-    "fonction g(x)"
+    "fonction réelle d'une variable",
+    "fonction de type glissement",
+    "intervalle fermé",
+    "supremum sur un compact"
   ],
-  "content_hash": "93f3b78fc2328186d4acccd2aa819102c6566207b6db1034a86f53e9362cf579",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:20:19.708Z",
+  "content_hash": "e1bb1f3b815401e0655f20a44209da609a499e15b4d68a876475c2d3741140f5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T09:58:34.054Z",
   "previous_content_hash": "2ea5190ae47b6000da22612c116c748c0ef07752acf4735800d40dab3619ea07",
   "revalidated_at": "2026-09-01T13:56:30.238Z"
 }

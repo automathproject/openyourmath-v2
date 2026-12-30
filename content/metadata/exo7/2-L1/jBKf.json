@@ -1,30 +1,30 @@
 {
   "uuid": "jBKf",
   "source_path": "exo7/2-L1/jBKf.tex",
-  "summary": "L'exercice demande de déterminer les limites de sept fonctions réelles en des points spécifiques, incluant des cas où la limite est en 0 ou en π/2.",
+  "summary": "Détermination des limites de sept fonctions réelles de variable réelle au voisinage de points singuliers ou de points réguliers. Les expressions impliquent des fonctions trigonométriques, des racines carrées et des polynômes, nécessitant l'analyse du comportement asymptotique.",
   "concepts": [
     "limite de fonction",
-    "fonction trigonométrique",
-    "indétermination",
-    "rationalisation",
-    "changement de variable"
+    "équivalent infinitésimal",
+    "croissance comparée",
+    "continuité des fonctions trigonométriques",
+    "dénominateur tendant vers zéro"
   ],
   "methods": [
+    "encadrement",
+    "factorisation par le facteur commun",
     "rationalisation",
-    "standardisation",
-    "changement de variable",
-    "factorisation",
-    "approximation polynomiale"
+    "développement limité au premier ordre",
+    "changement de variable"
   ],
   "objects": [
-    "fonction rationnelle",
-    "fonction trigonométrique",
-    "indétermination de type 0/0",
-    "limite en un point"
+    "fraction rationnelle",
+    "fonction trigonométrique composée",
+    "expression avec racine carrée",
+    "polynôme"
   ],
-  "content_hash": "3fbef0879263bdd6f63f4088619bc4145e8e72dfdcb53f2593f2af8dde022e26",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:23:31.801Z",
+  "content_hash": "530ea7d8a885725b1658413df4d426cbb3121eb8a082477832af7ea29f3e41e3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:44:03.064Z",
   "previous_content_hash": "17f245d1dae8595199840bdbc042156b787f5684244200b2d9176c2332e619db",
   "revalidated_at": "2026-09-01T13:56:31.607Z"
 }

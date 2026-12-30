@@ -1,0 +1,25 @@
+{
+  "uuid": "zyE3",
+  "source_path": "cours-sup/chap12/zyE3.tex",
+  "summary": "Démontrer que si une fonction est continue en un point non nul et que le produit de cette fonction par la variable est dérivable en ce point, alors la fonction initiale est dérivable en ce point. L'exercice consiste à établir l'existence de la dérivée et à en donner l'expression.",
+  "concepts": [
+    "dérivabilité",
+    "continuité",
+    "taux d'accroissement",
+    "limite d'une fonction",
+    "règle de dérivation du produit"
+  ],
+  "methods": [
+    "manipulation algébrique du taux d'accroissement",
+    "passage à la limite",
+    "isolation du quotient de différence"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "produit de fonctions",
+    "quotient de différence"
+  ],
+  "content_hash": "25546057a6585aefb912fc5ea7db59528962a1032599e4b321c82e143d4a2259",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:46:46.757Z"
+}

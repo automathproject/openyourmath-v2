@@ -1,0 +1,26 @@
+{
+  "uuid": "fr1F",
+  "source_path": "cours-sup/chap12/fr1F.tex",
+  "summary": "Démontrer qu'une fonction de classe C1, prenant une valeur négative à l'origine et tendant vers l'infini, possède une dérivée qui s'annule au moins deux fois si la fonction elle-même s'annule au moins deux fois. L'exercice s'appuie sur l'analyse du comportement asymptotique et de la monotonie pour contraindre le nombre de racines de la dérivée.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "monotonie d'une fonction",
+    "injectivité",
+    "continuité",
+    "signe de la dérivée",
+    "comportement asymptotique"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "analyse du tableau de variations",
+    "étude du signe de la dérivée"
+  ],
+  "objects": [
+    "fonction de classe C1",
+    "dérivée première",
+    "racines d'une fonction"
+  ],
+  "content_hash": "dee54104182c1761bd7b2e7aa18769e709d7f65ddeeb3a56587cdbb2a1b62cc2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:34:06.794Z"
+}

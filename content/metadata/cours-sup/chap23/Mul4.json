@@ -1,0 +1,26 @@
+{
+  "uuid": "Mul4",
+  "source_path": "cours-sup/chap23/Mul4.tex",
+  "summary": "L'exercice porte sur l'étude d'une application d'évaluation en un point $\\theta_a$ définie de l'ensemble des fonctions de $X$ vers un espace vectoriel $E$ vers cet espace $E$. Il s'agit de démontrer sa linéarité et de caractériser son image et son noyau pour en déduire sa surjectivité et son injectivité.",
+  "concepts": [
+    "application linéaire",
+    "noyau",
+    "image",
+    "surjectivité",
+    "injectivité",
+    "espace vectoriel"
+  ],
+  "methods": [
+    "vérification de la linéarité",
+    "caractérisation du noyau",
+    "preuve de surjectivité par construction d'un antécédent"
+  ],
+  "objects": [
+    "application d'évaluation",
+    "espace des fonctions",
+    "espace vectoriel"
+  ],
+  "content_hash": "d7314e35e3a7487ba22155c7813f2536aaad9e62add0b1c71a76c0ec24e6b0b2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:20:31.825Z"
+}

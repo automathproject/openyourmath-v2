@@ -1,25 +1,28 @@
 {
   "uuid": "6hGD",
   "source_path": "exo7/2-L1/6hGD.tex",
-  "summary": "On considère une fonction continue positive sur [0,1] et son intégrale A. L'exercice demande de démontrer une double inégalité impliquant l'intégrale de la racine carrée de 1 plus le carré de la fonction.",
+  "summary": "L'exercice demande de démontrer une double inégalité encadrant l'intégrale d'une fonction de la forme $\\sqrt{1+f^2(t)}$ sur l'intervalle $[0,1]$, en fonction de l'intégrale de la fonction $f$ elle-même.",
   "concepts": [
     "intégrale de Riemann",
-    "fonction continue",
-    "inégalité intégrale",
-    "fonction positive"
+    "convexité",
+    "inégalité de Jensen",
+    "propriété de la tangente à une fonction convexe",
+    "linéarité de l'intégrale"
   ],
   "methods": [
-    "comparaison d'intégrales",
-    "utilisation de l'inégalité de Cauchy-Schwarz"
+    "majoration",
+    "minoration",
+    "étude de la dérivée seconde",
+    "intégration"
   ],
   "objects": [
     "fonction continue positive",
-    "intégrale de fonction",
-    "inégalité"
+    "intégrale définie",
+    "fonction convexe"
   ],
-  "content_hash": "6a89f826c5875c14b8a9ac5cac7da341f3e23d3de4d777ac98c63568c1bc93fb",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:29:28.081Z",
+  "content_hash": "e6658abe2d282b419688e1ed9a7ebd3d7a3ce2d695070fb81c709eeb3758f06c",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:31:28.924Z",
   "previous_content_hash": "fafc038b83733a84a6dde42c64a724045a30f8a2355d69c15d17ea7946b1f2dd",
   "revalidated_at": "2026-09-01T13:56:28.159Z"
 }

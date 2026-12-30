@@ -1,26 +1,27 @@
 {
   "uuid": "kbfe",
   "source_path": "exo7/2-L1/kbfe.tex",
-  "summary": "On étudie deux fonctions strictement positives et équivalentes au voisinage d'un point a. On demande de montrer que si l'une d'elles admet une limite différente de 1 en a, alors leurs logarithmes sont équivalents en a.",
+  "summary": "Démontrer que si deux fonctions strictement positives sont équivalentes au voisinage d'un point et si l'une d'elles admet une limite non nulle et différente de 1, alors leurs logarithmes sont équivalents. L'exercice s'inscrit dans l'étude des asymptotiques et des équivalences de fonctions réelles.",
   "concepts": [
-    "fonctions équivalentes",
-    "limite de fonction",
-    "fonction strictement positive",
-    "logarithme",
-    "limite dans la droite réelle achevée"
+    "équivalence de fonctions",
+    "limite d'une fonction",
+    "propriété locale des fonctions",
+    "continuité de la fonction logarithme",
+    "asymptotique"
   ],
   "methods": [
-    "comparaison de limites",
-    "utilisation de la définition d'équivalence de fonctions"
+    "décomposition du quotient",
+    "analyse de la limite d'un quotient",
+    "utilisation de la continuité de la fonction logarithme"
   ],
   "objects": [
-    "fonctions réelles",
-    "limite en un point",
-    "logarithme de fonction"
+    "fonction logarithme",
+    "quotient de fonctions",
+    "fonctions strictement positives"
   ],
-  "content_hash": "2f3a3d19503bb6cfad7652f93ca6f8911ca884e37a55f39744ce547303a0f2a7",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:24:14.092Z",
+  "content_hash": "76b8a3a66d0eca3dabe45833e47f02cb2f71a374776b92cf2eb6e3c05ff58042",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:45:41.433Z",
   "previous_content_hash": "caae95fc585b4ce80ab530d31cc19036387a8a843afc67911fc48fab8e4a5a1b",
   "revalidated_at": "2026-09-01T13:56:31.797Z"
 }

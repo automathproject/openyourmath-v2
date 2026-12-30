@@ -1,0 +1,25 @@
+{
+  "uuid": "EDvH",
+  "source_path": "cours-sup/chap13/EDvH.tex",
+  "summary": "Calcul de la limite d'une expression rationnelle impliquant la fonction exponentielle lorsque la variable tend vers zéro. L'exercice consiste à déterminer la valeur limite d'un quotient dont le numérateur et le dénominateur s'annulent en zéro.",
+  "concepts": [
+    "formule de Taylor-Young",
+    "développement limité",
+    "équivalent infinitésimal",
+    "limite d'une fonction",
+    "fonction exponentielle"
+  ],
+  "methods": [
+    "développement limité au voisinage de zéro",
+    "identification de l'équivalent dominant",
+    "simplification par le terme d'ordre le plus bas"
+  ],
+  "objects": [
+    "fonction exponentielle",
+    "quotient de fonctions",
+    "polynôme de Taylor"
+  ],
+  "content_hash": "88c14fc254754b5879da30333c95f08fa4564802028a76479ad7efeade70fc15",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:05:49.806Z"
+}

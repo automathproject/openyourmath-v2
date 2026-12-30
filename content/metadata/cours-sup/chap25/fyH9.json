@@ -1,0 +1,28 @@
+{
+  "uuid": "fyH9",
+  "source_path": "cours-sup/chap25/fyH9.tex",
+  "summary": "Déterminer l'ensemble des solutions d'un système linéaire de trois équations à trois inconnues dépendant de paramètres réels. L'exercice exige d'analyser la compatibilité du système et d'exprimer les solutions en fonction des valeurs des paramètres.",
+  "concepts": [
+    "système linéaire",
+    "matrice des coefficients",
+    "rang d'une matrice",
+    "théorème de Cramer",
+    "compatibilité d'un système",
+    "sous-espace vectoriel"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "analyse du rang selon les paramètres",
+    "résolution par Cramer",
+    "description paramétrique de l'ensemble des solutions"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "système linéaire à paramètre",
+    "vecteur colonne",
+    "ensemble de solutions"
+  ],
+  "content_hash": "bf04e9f06867831c798ecf774cc5b3fbdace7d8ee423fb21c0970bac6df96c6d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:55:48.702Z"
+}

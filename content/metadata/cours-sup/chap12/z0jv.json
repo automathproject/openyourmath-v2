@@ -1,0 +1,28 @@
+{
+  "uuid": "z0jv",
+  "source_path": "cours-sup/chap12/z0jv.tex",
+  "summary": "Déterminer le domaine de définition et le domaine de dérivabilité de six fonctions réelles de variable réelle, puis calculer leur dérivée. Les fonctions impliquent des compositions de logarithmes, d'arcsinus, d'arcosinus et de fonctions hyperboliques, ainsi qu'une fonction de la forme u(x) à la puissance v(x).",
+  "concepts": [
+    "domaine de définition",
+    "domaine de dérivabilité",
+    "dérivée d'une composée",
+    "fonctions hyperboliques",
+    "dérivation logarithmique",
+    "règle de la chaîne"
+  ],
+  "methods": [
+    "analyse des conditions de définition",
+    "application de la règle de la chaîne",
+    "dérivation logarithmique",
+    "simplification algébrique"
+  ],
+  "objects": [
+    "fonction composée",
+    "logarithme népérien",
+    "fonction hyperbolique",
+    "fonction trigonométrique inverse"
+  ],
+  "content_hash": "491e78877943ad7c839d274f46005933942550ef3a90a2db9c8e84b7392c23e8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:46:24.039Z"
+}

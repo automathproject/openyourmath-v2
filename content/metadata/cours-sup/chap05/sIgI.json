@@ -1,0 +1,28 @@
+{
+  "uuid": "sIgI",
+  "source_path": "cours-sup/chap05/sIgI.tex",
+  "summary": "Déterminer la condition initiale unique garantissant que la solution du problème de Cauchy associé à une équation différentielle linéaire du premier ordre est bornée sur l'intervalle [0, +infini). L'exercice porte sur l'analyse du comportement asymptotique des solutions d'une équation différentielle à coefficients constants.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "problème de Cauchy",
+    "solution générale",
+    "solution particulière",
+    "bornitude d'une fonction",
+    "comportement asymptotique"
+  ],
+  "methods": [
+    "recherche de solution particulière par ansatz trigonométrique",
+    "résolution de l'équation homogène associée",
+    "analyse de la croissance exponentielle",
+    "détermination de la constante d'intégration"
+  ],
+  "objects": [
+    "équation différentielle du premier ordre",
+    "solution générale",
+    "condition initiale",
+    "fonction bornée"
+  ],
+  "content_hash": "273cb443d2e80eaaae58748e32d623b905068675b226cdbe534e31fcc8bd5948",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:36:30.944Z"
+}

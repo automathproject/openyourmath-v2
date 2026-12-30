@@ -1,26 +1,28 @@
 {
   "uuid": "s4Fr",
   "source_path": "exo7/2-L1/s4Fr.tex",
-  "summary": "L'exercice demande de prouver que la fonction t ↦ sin(t²) n'est pas uniformément continue sur ℝ.",
+  "summary": "Démontrer que la fonction sinus composée avec le carré n'est pas uniformément continue sur l'ensemble des réels. L'exercice consiste à réfuter la propriété d'uniforme continuité en construisant des suites de points arbitrairement proches dont les images restent éloignées.",
   "concepts": [
-    "continuité uniforme",
-    "fonction réelle",
-    "limite",
-    "continuité"
+    "uniforme continuité",
+    "continuité",
+    "suites numériques",
+    "convergence de suites",
+    "négation d'une propriété quantifiée"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "contradiction",
-    "étude de la dérivée"
+    "construction de contre-exemple par suites",
+    "rationalisation de l'expression",
+    "calcul de limite de suite",
+    "argument par l'absurde"
   ],
   "objects": [
-    "fonction sin(t²)",
+    "fonction réelle d'une variable réelle",
     "suite de réels",
-    "intervalle de ℝ"
+    "composée de fonctions"
   ],
-  "content_hash": "7d1f0ee17b63e5bc777e2e0d8ff5aed398f39aa2e8e37ec065bacd885e6dead3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:26:01.368Z",
+  "content_hash": "29e385e434c4d980c1afbf6927236c306e67b1ef411e2c4f79ac4d3bdd74f7e3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:51:02.198Z",
   "previous_content_hash": "4f2e1525f2e07e07e7551bea75a2753104cacb8c30917bc43b7f415faabae6aa",
   "revalidated_at": "2026-09-01T13:56:32.525Z"
 }

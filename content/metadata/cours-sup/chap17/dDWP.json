@@ -1,0 +1,28 @@
+{
+  "uuid": "dDWP",
+  "source_path": "cours-sup/chap17/dDWP.tex",
+  "summary": "Déterminer les extremums locaux de neuf fonctions de deux variables définies sur le plan réel, incluant des polynômes, des fonctions exponentielles et une somme de distances. L'exercice exige l'identification des points critiques et la classification de leur nature (minimum, maximum ou point selle) pour chaque fonction.",
+  "concepts": [
+    "extremum local",
+    "point critique",
+    "point selle",
+    "dérivées partielles",
+    "développement en série de Taylor",
+    "inégalité triangulaire"
+  ],
+  "methods": [
+    "résolution de système d'équations",
+    "analyse du signe de la forme quadratique",
+    "étude de fonctions restrictées",
+    "complétion de carré"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "polynôme",
+    "fonction exponentielle",
+    "somme de normes euclidiennes"
+  ],
+  "content_hash": "bfa1e31ab51b4febdd0a37dba12050a1499b0b2d7cbb48874c3e4e7d8a512967",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:14:43.227Z"
+}

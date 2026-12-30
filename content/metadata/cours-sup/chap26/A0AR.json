@@ -1,0 +1,26 @@
+{
+  "uuid": "A0AR",
+  "source_path": "cours-sup/chap26/A0AR.tex",
+  "summary": "Calcul du déterminant d'une matrice carrée dont les éléments nuls forment un triangle inférieur gauche (matrice antitriangulaire). Détermination du signe du déterminant sous l'hypothèse que les éléments non nuls sont strictement positifs.",
+  "concepts": [
+    "déterminant",
+    "matrice antitriangulaire",
+    "propriétés du déterminant",
+    "échange de colonnes",
+    "matrice triangulaire",
+    "parité"
+  ],
+  "methods": [
+    "échange de colonnes",
+    "réduction à une matrice triangulaire",
+    "analyse de la parité de la dimension"
+  ],
+  "objects": [
+    "matrice carrée",
+    "déterminant",
+    "colonne"
+  ],
+  "content_hash": "16c9e1b29f01a692a3ae231c03f1eb2e0d0200aee859bc374f63c4756061a4fe",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:49:27.234Z"
+}

@@ -1,0 +1,30 @@
+{
+  "uuid": "DOA1",
+  "source_path": "cours-sup/chap11/DOA1.tex",
+  "summary": "Détermination des limites de six fonctions réelles de variable réelle, incluant des formes indéterminées et des limites à l'infini. L'exercice couvre des cas variés tels que les limites de fractions rationnelles, les limites trigonométriques classiques, les expressions impliquant des racines carrées et les limites de type puissance.",
+  "concepts": [
+    "limite de fonction",
+    "forme indéterminée",
+    "théorème des gendarmes",
+    "taux d'accroissement",
+    "continuité de la fonction exponentielle",
+    "limites usuelles"
+  ],
+  "methods": [
+    "factorisation par le terme dominant",
+    "multiplication par la quantité conjuguée",
+    "factorisation du numérateur et du dénominateur",
+    "écriture sous forme exponentielle",
+    "encadrement"
+  ],
+  "objects": [
+    "fraction rationnelle",
+    "fonction trigonométrique",
+    "expression avec racine carrée",
+    "fonction puissance",
+    "produit de fonctions"
+  ],
+  "content_hash": "21e0b339a101c7ebd1b21683ce49aa5cd8dfda6ac96cc2e83f07ad5c19e06467",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:09:18.664Z"
+}

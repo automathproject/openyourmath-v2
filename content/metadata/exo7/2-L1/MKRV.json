@@ -1,25 +1,28 @@
 {
   "uuid": "MKRV",
   "source_path": "exo7/2-L1/MKRV.tex",
-  "summary": "On considère une fonction dérivable sur un intervalle de la forme [a, +∞[ dont la limite en +∞ est égale à sa valeur en a. On demande de prouver l'existence d'un point où la dérivée s'annule.",
+  "summary": "Démontrer l'existence d'un point critique pour une fonction dérivable sur un demi-intervalle infini, sous l'hypothèse que la fonction converge vers la valeur prise en l'origine de l'intervalle. L'exercice s'inscrit dans le cadre de l'analyse réelle et des propriétés de dérivabilité.",
   "concepts": [
-    "limite de fonction",
-    "dérivabilité",
+    "théorème de Rolle",
     "théorème des valeurs intermédiaires",
+    "dérivabilité",
     "continuité",
-    "fonction dérivable"
+    "limite à l'infini"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation du théorème des valeurs intermédiaires"
+    "argument par l'absurde",
+    "construction de points intermédiaires",
+    "application du théorème des valeurs intermédiaires",
+    "application du théorème de Rolle"
   ],
   "objects": [
-    "fonction dérivable",
-    "intervalle [a, +∞["
+    "fonction réelle d'une variable",
+    "demi-intervalle infini",
+    "dérivée première"
   ],
-  "content_hash": "79d279a5092cfdab5d463de5214119f802dd56545f27904db11fe025fb0a53ce",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:05:38.692Z",
+  "content_hash": "18eb1524f14070ec0cd41fbe94d231971be846a051b92b893f51258c2d9299cb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:23:21.912Z",
   "previous_content_hash": "f64ead17167aea3667fa607338a05406590f32d6d3eaaab4aba8af86cf94ac2c",
   "revalidated_at": "2026-09-01T13:56:29.292Z"
 }

@@ -1,0 +1,28 @@
+{
+  "uuid": "sWBG",
+  "source_path": "cours-sup/chap23/sWBG.tex",
+  "summary": "L'exercice demande de démontrer que cinq ensembles de vecteurs dans R^3 sont des sous-espaces vectoriels en les exprimant explicitement comme l'ensemble des combinaisons linéaires d'une famille de vecteurs. Il s'agit de passer d'une description par équations ou paramètres à une description par générateurs.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "sous-espace engendré",
+    "combinaison linéaire",
+    "système d'équations linéaires",
+    "plan vectoriel",
+    "droite vectorielle"
+  ],
+  "methods": [
+    "résolution de système d'équations linéaires",
+    "paramétrage d'un sous-espace",
+    "identification de vecteurs générateurs",
+    "écriture en combinaison linéaire"
+  ],
+  "objects": [
+    "vecteurs de R^3",
+    "famille de vecteurs",
+    "système linéaire homogène",
+    "intersection de plans"
+  ],
+  "content_hash": "0b7416fff0d434eb39213ea050920c0d493fd6c93f35aee5a37eb37aaface0fb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:06:51.710Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "n6oR",
+  "source_path": "cours-sup/chap23/n6oR.tex",
+  "summary": "Démontrer que si C est un supplémentaire de l'intersection de deux sous-espaces vectoriels A et B dans B, alors la somme A+B est une somme directe de A et C. L'exercice porte sur la structure algébrique des sous-espaces vectoriels et leurs relations d'inclusion.",
+  "concepts": [
+    "somme directe",
+    "supplémentaire",
+    "intersection de sous-espaces vectoriels",
+    "sous-espace vectoriel",
+    "décomposition unique"
+  ],
+  "methods": [
+    "démonstration par inclusion double",
+    "analyse de l'intersection",
+    "décomposition d'un vecteur"
+  ],
+  "objects": [
+    "sous-espaces vectoriels",
+    "somme de sous-espaces",
+    "vecteur"
+  ],
+  "content_hash": "f2032fa1cfb589b24227fadf1906bb9025b3428df6c6d539b57c335b5861a4f2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:03:21.665Z"
+}

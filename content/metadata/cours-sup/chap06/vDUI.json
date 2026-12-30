@@ -1,0 +1,28 @@
+{
+  "uuid": "vDUI",
+  "source_path": "cours-sup/chap06/vDUI.tex",
+  "summary": "Construction et étude complète de la courbe polaire définie par l'équation rho = sin(3theta)/sin(theta), identifiée comme la trisectrice de Ceva. L'exercice demande de déterminer le domaine de définition, d'exploiter les symétries pour restreindre l'intervalle d'étude, d'analyser les variations et les points remarquables afin de tracer la courbe.",
+  "concepts": [
+    "coordonnées polaires",
+    "symétrie de courbe",
+    "périodicité",
+    "prolongement par continuité",
+    "vecteur tangent",
+    "point stationnaire",
+    "branche infinie"
+  ],
+  "methods": [
+    "simplification trigonométrique",
+    "analyse des symétries",
+    "étude des variations par dérivée",
+    "identification des points remarquables"
+  ],
+  "objects": [
+    "courbe polaire",
+    "fonction trigonométrique",
+    "intervalle de définition"
+  ],
+  "content_hash": "661a50c949d5c818f93f398885279a09ffde8dffe7d4507fcf083188b1d2251e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:03:53.202Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "3wjb",
+  "source_path": "cours-sup/chap19/3wjb.tex",
+  "summary": "Démontrer que l'ensemble des réels strictement compris entre -1 et 1, muni de la loi de composition interne définie par la formule (x+y)/(1+xy), forme un groupe abélien. L'exercice s'appuie sur l'identification de cette loi avec la formule d'addition des tangentes hyperboliques.",
+  "concepts": [
+    "groupe abélien",
+    "loi de composition interne",
+    "tangente hyperbolique",
+    "fonction réciproque",
+    "élément neutre",
+    "élément inverse"
+  ],
+  "methods": [
+    "changement de variable",
+    "utilisation de la formule d'addition des tangentes hyperboliques",
+    "vérification des axiomes de groupe"
+  ],
+  "objects": [
+    "ensemble des réels strictement compris entre -1 et 1",
+    "loi de composition interne",
+    "tangente hyperbolique"
+  ],
+  "content_hash": "c23315328d7904ae28c8d92d48d5f5e341f042f06b3346141efd71645a91c678",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:33:34.039Z"
+}

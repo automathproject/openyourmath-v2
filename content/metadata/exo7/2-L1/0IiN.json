@@ -1,24 +1,24 @@
 {
   "uuid": "0IiN",
   "source_path": "exo7/2-L1/0IiN.tex",
-  "summary": "Montrer que la continuité d'une fonction en un point implique la continuité de sa valeur absolue en ce point, puis prouver que la réciproque est fausse.",
+  "summary": "L'exercice demande de démontrer que la continuité d'une fonction réelle en un point implique la continuité de sa valeur absolue en ce même point. Il demande également de fournir un contre-exemple pour montrer que la réciproque est fausse.",
   "concepts": [
-    "continuité d'une fonction",
+    "continuité en un point",
     "valeur absolue",
-    "réciproque d'une implication",
-    "fonction réelle"
+    "inégalité triangulaire",
+    "fonction constante"
   ],
   "methods": [
-    "raisonnement par l'absurde",
-    "utilisation de la définition de la continuité"
+    "définition epsilon-delta",
+    "raisonnement par contre-exemple"
   ],
   "objects": [
-    "fonction définie sur un sous-ensemble de ℝ",
-    "point de continuité"
+    "fonction réelle",
+    "valeur absolue d'une fonction"
   ],
-  "content_hash": "c501f709ecb9bbac1ce12a3bb1c94976d2c4840eb1f2c5e2e27ba485701f4454",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:12:34.232Z",
+  "content_hash": "ab3b2febd4eab17b67f1a4ff6a7b672e5c3905222167bd666f80e813967b5f57",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:52:39.006Z",
   "previous_content_hash": "357e2302796708c13ffc66241eccc55410b6e18670d31515d409045f1bfad68a",
   "revalidated_at": "2026-09-01T13:56:27.715Z"
 }

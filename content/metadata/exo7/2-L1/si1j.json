@@ -1,31 +1,29 @@
 {
   "uuid": "si1j",
   "source_path": "exo7/2-L1/si1j.tex",
-  "summary": "L'exercice demande de trouver une fonction de classe C^1 bijective de ]0,+∞[ sur ]0,+∞[ dont la dérivée est l'inverse de la fonction, sous la forme x ↦ c x^m. Il faut ensuite étudier les propriétés de cette fonction, notamment sa limite en 0, sa régularité, et l'unicité de son point fixe.",
+  "summary": "L'exercice étudie l'ensemble des fonctions de classe C^1 bijectives de l'intervalle ]0, +infini[ sur lui-même dont la dérivée est égale à la fonction réciproque. Il s'agit de déterminer une solution de type puissance, d'analyser les propriétés de régularité et de bijectivité, et de démontrer l'unicité du point fixe ainsi que son indépendance vis-à-vis de l'élément choisi dans l'ensemble.",
   "concepts": [
-    "fonction bijective",
-    "dérivée",
-    "inverse d'une fonction",
+    "fonction réciproque",
+    "difféomorphisme",
     "point fixe",
     "théorème des accroissements finis",
-    "limite de fonction",
-    "difféomorphisme"
+    "récurrence",
+    "monotonie",
+    "limite en un point"
   ],
   "methods": [
-    "résolution d'équation différentielle",
-    "étude de la limite",
-    "analyse de la bijectivité",
-    "démonstration par l'absurde",
-    "utilisation du théorème des accroissements finis"
+    "identification de coefficients",
+    "démonstration par récurrence",
+    "argument par l'absurde",
+    "analyse de la monotonie"
   ],
   "objects": [
     "fonction de classe C^1",
-    "fonction bijective",
-    "point fixe",
-    "limite de fonction",
-    "difféomorphisme"
+    "fonction puissance",
+    "ensemble de fonctions",
+    "point fixe"
   ],
-  "content_hash": "3f797d380adf54da2bcf4d7d5296a1b76bcb7c56cb48eab85b7e8228795535ea",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:21:29.250Z"
+  "content_hash": "a5200ed53241067ab92f590d5166436a1549cdf24d4d7858ae1421e33f3f47fd",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:42:37.933Z"
 }

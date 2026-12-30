@@ -1,25 +1,25 @@
 {
   "uuid": "AHS6",
   "source_path": "exo7/2-L1/AHS6.tex",
-  "summary": "On considère une fonction positive, bornée et deux fois dérivable sur ℝ+ vérifiant une inégalité différentielle impliquant sa dérivée seconde. On demande de prouver que sa dérivée première admet une limite en +∞, puis que la fonction elle-même est décroissante et tend vers 0 en +∞.",
+  "summary": "L'exercice demande de démontrer que la dérivée d'une fonction bornée, deux fois dérivable et vérifiant une inégalité différentielle impliquant sa dérivée seconde, tend vers zéro à l'infini. Il s'agit ensuite d'en déduire que la fonction elle-même est décroissante et converge vers zéro.",
   "concepts": [
-    "inégalité différentielle",
     "dérivabilité",
-    "limite de fonction",
-    "fonction bornée",
-    "croissance décroissance"
+    "monotonie",
+    "limite à l'infini",
+    "bornitude",
+    "inégalité différentielle"
   ],
   "methods": [
-    "analyse asymptotique",
-    "utilisation de l'inégalité différentielle",
-    "étude des limites"
+    "raisonnement par l'absurde",
+    "analyse du signe de la dérivée",
+    "estimation de la croissance par intégration"
   ],
   "objects": [
-    "fonction dérivable",
-    "dérivée seconde",
-    "limite en +∞"
+    "fonction réelle de variable réelle",
+    "dérivée première",
+    "dérivée seconde"
   ],
-  "content_hash": "789d8fca62b02e21a6dc7277582585bd1ce6553e9b56bb5977d2cfa8b1dd81f7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-09-15T18:26:30.941Z"
+  "content_hash": "8e28b9b1dc0d6a8d5feb37ae0430b5169e61fdfac5dba7aa186947b5adfecac9",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:16:12.595Z"
 }

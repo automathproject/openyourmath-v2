@@ -1,0 +1,27 @@
+{
+  "uuid": "K7aE",
+  "source_path": "cours-sup/chap14/K7aE.tex",
+  "summary": "Calculer le développement limité à l'ordre 4 en 0 de la fonction définie par la puissance d'une fonction trigonométrique par une autre fonction trigonométrique. L'exercice s'inscrit dans le cadre de l'analyse de fonctions composées et de la manipulation de formes indéterminées via la forme exponentielle.",
+  "concepts": [
+    "développement limité",
+    "forme exponentielle",
+    "logarithme népérien",
+    "fonctions composées",
+    "asymptotique"
+  ],
+  "methods": [
+    "linéarisation par logarithme",
+    "multiplication de développements limités",
+    "composition de développements limités",
+    "truncation à l'ordre demandé"
+  ],
+  "objects": [
+    "fonction trigonométrique",
+    "exponentielle",
+    "logarithme",
+    "polynôme"
+  ],
+  "content_hash": "0fc7af870ff34088a41b99ac8603698af49b614f5250eed2519d8f12af403d1d",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:07:54.509Z"
+}

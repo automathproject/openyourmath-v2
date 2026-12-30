@@ -1,0 +1,28 @@
+{
+  "uuid": "JAXX",
+  "source_path": "cours-sup/chap11/JAXX.tex",
+  "summary": "Démontrer l'existence et l'unicité d'une suite de points fixes pour une fonction continue sur un intervalle, où la condition de point fixe dépend de l'indice de la suite. Dans le cas d'une fonction strictement décroissante, étudier la convergence de cette suite implicite.",
+  "concepts": [
+    "théorème des valeurs intermédiaires",
+    "théorème de la limite monotone",
+    "continuité",
+    "monotonie stricte",
+    "bijection",
+    "point fixe"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "étude de la monotonie d'une suite",
+    "preuve par l'absurde",
+    "passage à la limite"
+  ],
+  "objects": [
+    "fonction continue",
+    "suite numérique",
+    "fonction de deux variables",
+    "intervalle compact"
+  ],
+  "content_hash": "150fe6d952341dc53a737c2a7c2bb3d07236a07905831b575ff9f466e05fd79e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:33:52.872Z"
+}

@@ -1,25 +1,27 @@
 {
   "uuid": "vMON",
   "source_path": "exo7/2-L1/vMON.tex",
-  "summary": "L'exercice demande de prouver l'existence de points a, b, c dans [0,1] où la dérivée d'une fonction f prend des valeurs intermédiaires u, v, w respectivement comprises entre f'(0) et p, f'(1) et p, f'(0) et f'(1). La fonction f est dérivable sur un intervalle I contenant [0,1].",
+  "summary": "Démontrer que la dérivée d'une fonction dérivable sur un intervalle possède la propriété des valeurs intermédiaires, même en l'absence de continuité. L'exercice demande de prouver l'existence d'un point où la dérivée prend une valeur intermédiaire entre les dérivées aux extrémités de l'intervalle.",
   "concepts": [
+    "théorème de Darboux",
+    "théorème des accroissements finis",
     "théorème des valeurs intermédiaires",
-    "dérivabilité",
-    "fonction continue",
-    "valeur intermédiaire",
-    "théorème de Rolle"
+    "propriété des valeurs intermédiaires",
+    "dérivabilité"
   ],
   "methods": [
-    "application du théorème des valeurs intermédiaires",
-    "étude de la dérivée",
-    "construction de fonctions auxiliaires"
+    "construction d'une fonction auxiliaire",
+    "étude de la continuité d'une fonction",
+    "application du théorème des accroissements finis",
+    "raisonnement par cas"
   ],
   "objects": [
     "fonction dérivable",
-    "intervalle ouvert",
-    "valeurs intermédiaires de la dérivée"
+    "fonction dérivée",
+    "intervalle fermé",
+    "quotient de fonctions"
   ],
-  "content_hash": "fdf09db6e818e93468378a2eb33282b93d3f632dffed6d752623ad8716979202",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T17:22:57.879Z"
+  "content_hash": "295f215ec3ad62ea9fe08a01e59e598fea0c734d4785673abb4ec3c8cae83190",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:44:12.160Z"
 }

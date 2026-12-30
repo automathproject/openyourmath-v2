@@ -1,0 +1,26 @@
+{
+  "uuid": "f9PU",
+  "source_path": "cours-sup/chap05/f9PU.tex",
+  "summary": "Déterminer l'ensemble des fonctions de classe C1 vérifiant une équation fonctionnelle reliant la dérivée de la fonction à sa valeur en un point symétrique. L'exercice consiste à résoudre cette relation en la transformant en une équation différentielle linéaire du second ordre.",
+  "concepts": [
+    "équation fonctionnelle",
+    "équation différentielle linéaire du second ordre",
+    "dérivabilité",
+    "solution générale d'une équation différentielle",
+    "condition de régularité"
+  ],
+  "methods": [
+    "dérivation de l'équation fonctionnelle",
+    "résolution d'une équation différentielle homogène",
+    "substitution dans l'équation initiale",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "fonction de classe C1",
+    "fonction trigonométrique",
+    "paramètre réel"
+  ],
+  "content_hash": "eb5e252800a582ccf81bd3780cd7e98386ba49e51d10e7756169393ffbe94aeb",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:33:23.659Z"
+}

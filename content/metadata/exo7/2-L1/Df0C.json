@@ -1,28 +1,26 @@
 {
   "uuid": "Df0C",
   "source_path": "exo7/2-L1/Df0C.tex",
-  "summary": "L'exercice demande de montrer qu'une fonction bornée sur un intervalle implique que son intégrale est bornée par le produit de la borne supérieure et de la longueur de l'intervalle. Il s'ensuit la continuité de la fonction intégrale, puis sa dérivabilité en un point si la fonction originale y est continue.",
+  "summary": "L'exercice demande de démontrer que toute fonction intégrable au sens de Riemann est bornée. Il s'agit ensuite d'établir la continuité de sa primitive et sa dérivabilité en un point où la fonction est continue.",
   "concepts": [
-    "bornitude d'une fonction",
-    "intégrale bornée",
-    "continuité d'une fonction",
+    "intégrabilité au sens de Riemann",
+    "fonction en escalier",
+    "continuité",
     "dérivabilité",
-    "théorème fondamental de l'analyse",
-    "inégalité de l'intégrale"
+    "continuité lipschitzienne",
+    "théorème fondamental de l'analyse"
   ],
   "methods": [
-    "utilisation de la borne supérieure",
-    "estimation d'intégrale",
-    "application du théorème fondamental de l'analyse",
-    "limite de la différence quotient"
+    "encadrement",
+    "utilisation de la définition de la continuité",
+    "calcul de limite du taux d'accroissement"
   ],
   "objects": [
-    "fonction bornée",
-    "intégrale définie",
-    "fonction intégrale",
-    "point de continuité"
+    "fonction intégrable",
+    "primitive",
+    "intervalle fermé borné"
   ],
-  "content_hash": "a5205759fc68cd4f53e9bc9e48d28e566bbacad22f72f5a4625c7ee212f405c7",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:31:24.629Z"
+  "content_hash": "2472df73c5ec0e40b61ab478eb75ebb53d35e77dbe69f4e88026d5e5df4ae455",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:34:24.263Z"
 }

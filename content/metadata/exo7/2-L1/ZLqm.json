@@ -1,28 +1,30 @@
 {
   "uuid": "ZLqm",
   "source_path": "exo7/2-L1/ZLqm.tex",
-  "summary": "L'exercice demande de prouver deux identités impliquant des fonctions circulaires inverses. La première identité concerne la somme de l'arctangente d'une variable réelle et du double de l'arctangente d'une expression impliquant cette variable. La seconde identité implique une combinaison de l'arctangente et de l'arcsinus d'expressions dépendant d'une variable dans l'intervalle ]0,1].",
+  "summary": "Démontrer deux identités trigonométriques impliquant les fonctions arctangente et arcsinus pour des variables réelles spécifiques. L'exercice consiste à vérifier que la somme de ces fonctions inverses est constante et égale à pi sur deux.",
   "concepts": [
-    "fonction arctangente",
-    "fonction arcsinus",
-    "identités trigonométriques",
     "fonctions circulaires inverses",
-    "équations trigonométriques"
+    "identités trigonométriques",
+    "propriétés de l'arctangente",
+    "propriétés de l'arcsinus",
+    "formules de l'angle double",
+    "formules de transformation d'angle"
   ],
   "methods": [
+    "substitution trigonométrique",
     "simplification d'expressions trigonométriques",
-    "utilisation de propriétés des fonctions circulaires inverses",
-    "résolution d'équations trigonométriques"
+    "utilisation des formules de l'angle double",
+    "analyse du domaine de définition"
   ],
   "objects": [
     "fonction arctangente",
     "fonction arcsinus",
-    "variable réelle",
-    "expression algébrique"
+    "expression algébrique avec racine carrée",
+    "constante pi"
   ],
-  "content_hash": "226ddc8842c0f1f5d131210d83906f541f023662ea1a4ab0f3ead2cf7b575754",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:02:48.781Z",
+  "content_hash": "19ee0e03398bb72ecf1ad49b8120c4d12799e9d7fe9999cd288dc6a650935de4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:27:00.995Z",
   "previous_content_hash": "dd3b56030ea21828f39f5c3abdc0a25a54b67d7ff19f2dcb1c0c64d368f94aa9",
   "revalidated_at": "2026-09-01T13:56:30.350Z"
 }

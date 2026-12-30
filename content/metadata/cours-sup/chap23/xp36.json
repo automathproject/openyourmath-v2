@@ -1,0 +1,25 @@
+{
+  "uuid": "xp36",
+  "source_path": "cours-sup/chap23/xp36.tex",
+  "summary": "Vérifier si deux sous-espaces vectoriels de l'espace des polynômes de degré au plus 2 sont supplémentaires. L'exercice consiste à démontrer que leur intersection est réduite au zéro et que leur somme couvre tout l'espace vectoriel.",
+  "concepts": [
+    "somme directe",
+    "sous-espace vectoriel",
+    "intersection de sous-espaces",
+    "générateur d'un sous-espace",
+    "base de l'espace vectoriel"
+  ],
+  "methods": [
+    "détermination de l'intersection",
+    "vérification de la somme des sous-espaces",
+    "analyse des générateurs"
+  ],
+  "objects": [
+    "espace des polynômes de degré au plus 2",
+    "sous-espace des polynômes constants",
+    "sous-espace engendré par X et X^2"
+  ],
+  "content_hash": "6a464eb63509d37bbd8653065e5e8422c75e2cb1442398df9a8521de41a3c6e2",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:08:08.757Z"
+}

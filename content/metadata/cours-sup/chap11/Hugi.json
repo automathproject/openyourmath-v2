@@ -1,0 +1,26 @@
+{
+  "uuid": "Hugi",
+  "source_path": "cours-sup/chap11/Hugi.tex",
+  "summary": "Démontrer que la limite du quotient f(x)/x est nulle en 0, sachant que f est continue en 0, s'annule en 0 et que la différence f(2x)-f(x) est négligeable devant x. L'exercice s'inscrit dans l'étude des limites de fonctions réelles et la manipulation de définitions epsilon-delta.",
+  "concepts": [
+    "limite de fonction",
+    "continuité",
+    "somme géométrique",
+    "inégalité des accroissements finis",
+    "convergence de suite"
+  ],
+  "methods": [
+    "démonstration par epsilon-delta",
+    "somme de termes successifs",
+    "passage à la limite",
+    "encadrement"
+  ],
+  "objects": [
+    "fonction réelle",
+    "quotient de fonctions",
+    "suite numérique"
+  ],
+  "content_hash": "18f5f7e9119e7ce60afdca8f3a4a34d79c0115f70496500a5e7c04e80b9b3202",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:33:01.106Z"
+}

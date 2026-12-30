@@ -1,29 +1,29 @@
 {
   "uuid": "qTo2",
   "source_path": "exo7/2-L1/qTo2.tex",
-  "summary": "Calculer la somme de deux intégrales impliquant une fonction continue, bijective et strictement croissante et son inverse, en s'aidant d'un dessin et en commençant par le cas où la fonction est de classe C^1.",
+  "summary": "L'exercice demande de calculer la somme des intégrales d'une fonction continue, bijective et strictement croissante sur un intervalle fermé et de son inverse. Le résultat doit être exprimé en fonction des bornes des intervalles de définition et d'arrivée.",
   "concepts": [
-    "fonction bijective",
-    "fonction strictement croissante",
-    "fonction continue",
-    "fonction inverse",
     "intégrale de Riemann",
-    "théorème de la bijection"
+    "fonction réciproque",
+    "bijection",
+    "continuité uniforme",
+    "somme de Riemann"
   ],
   "methods": [
-    "changement de variable",
     "intégration par parties",
-    "utilisation de la dérivée",
-    "analyse graphique"
+    "changement de variable",
+    "interprétation géométrique",
+    "passage à la limite"
   ],
   "objects": [
     "fonction continue",
-    "fonction inverse",
-    "intégrale définie"
+    "fonction de classe C1",
+    "intervalle fermé",
+    "subdivision régulière"
   ],
-  "content_hash": "332dc18cc47c86b7f52a409d77b3958b1c188235e9638809b0b243bffc0d5384",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:48:08.663Z",
+  "content_hash": "f5857bf13af7bf5adf42e3b352185518f82d14210e851b8dabbd1a43ce9add00",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:08.702Z",
   "previous_content_hash": "a825ad4ef00ccb0d45afce31124ed95d4d3d008b8e24f5d3c52e27f4a8247779",
   "revalidated_at": "2026-09-01T13:56:32.394Z"
 }

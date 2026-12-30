@@ -1,0 +1,27 @@
+{
+  "uuid": "InDt",
+  "source_path": "cours-sup/chap14/InDt.tex",
+  "summary": "Calcul des développements limités en zéro de diverses fonctions élémentaires et composées, incluant des produits et des compositions. L'exercice demande de déterminer les termes jusqu'à l'ordre spécifié pour des expressions impliquant des fonctions trigonométriques, exponentielles et algébriques.",
+  "concepts": [
+    "développement limité",
+    "fonctions élémentaires",
+    "asymptotique",
+    "primitivation",
+    "composition de fonctions"
+  ],
+  "methods": [
+    "produit de développements limités",
+    "composition de développements limités",
+    "primitivation terme à terme",
+    "utilisation de formules usuelles"
+  ],
+  "objects": [
+    "produit de fonctions",
+    "fonction composée",
+    "fonction algébrique",
+    "fonction trigonométrique"
+  ],
+  "content_hash": "a7ff35e47ed91617003755496aaef70563cd8b1867b9a91795b7a91d0b8797b7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:07:28.095Z"
+}

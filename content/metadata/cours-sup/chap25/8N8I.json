@@ -1,0 +1,26 @@
+{
+  "uuid": "8N8I",
+  "source_path": "cours-sup/chap25/8N8I.tex",
+  "summary": "Résolution d'un système linéaire carré à trois inconnues dépendant de deux paramètres réels. L'exercice demande de déterminer la nature du système (compatible ou incompatible) et l'ensemble des solutions en fonction des valeurs des paramètres.",
+  "concepts": [
+    "déterminant",
+    "système linéaire",
+    "compatibilité",
+    "rang",
+    "paramètre"
+  ],
+  "methods": [
+    "calcul du déterminant",
+    "discrimination selon les valeurs des paramètres",
+    "combinaison linéaire des équations",
+    "paramétrage de l'ensemble des solutions"
+  ],
+  "objects": [
+    "matrice carrée",
+    "système d'équations linéaires",
+    "ensemble des solutions"
+  ],
+  "content_hash": "4c7a9f16ccdd62f50fa9cb2c55a9c3ec8f843bbd93c489a33df93143442f2d35",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:48:40.824Z"
+}

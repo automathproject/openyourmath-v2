@@ -1,0 +1,27 @@
+{
+  "uuid": "6lwD",
+  "source_path": "cours-sup/chap05/6lwD.tex",
+  "summary": "Résolution d'une équation différentielle linéaire du second ordre à coefficients variables sur l'ensemble des réels. L'exercice impose l'utilisation d'un changement de variable spécifique impliquant la fonction arctangente pour transformer l'équation en une forme à coefficients constants.",
+  "concepts": [
+    "équation différentielle linéaire du second ordre",
+    "changement de variable",
+    "dérivation de fonctions composées",
+    "équation différentielle à coefficients constants",
+    "solution générale"
+  ],
+  "methods": [
+    "substitution de variable",
+    "calcul des dérivées successives par la règle de la chaîne",
+    "résolution d'une équation différentielle homogène du second ordre",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "équation différentielle",
+    "fonction arctangente",
+    "fonction trigonométrique",
+    "solution générale"
+  ],
+  "content_hash": "d3b2e958ec89e75a5bac6f77d69909a9405f8c7e8626637b2b79a774d55e8e83",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:28:06.057Z"
+}

@@ -1,0 +1,24 @@
+{
+  "uuid": "DMA5",
+  "source_path": "cours-sup/chap23/DMA5.tex",
+  "summary": "Démontrer les propriétés fondamentales du sous-espace engendré par une partie d'un espace vectoriel, notamment l'inclusion lorsque la partie est contenue dans une autre, l'identité lorsque la partie est déjà un sous-espace, et l'idempotence de l'opération d'engendrement.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "sous-espace engendré",
+    "inclusion d'ensembles",
+    "propriété minimale du sous-espace engendré"
+  ],
+  "methods": [
+    "argument par minimalité",
+    "démonstration par inclusion",
+    "application de résultat précédent"
+  ],
+  "objects": [
+    "partie d'un espace vectoriel",
+    "sous-espace vectoriel",
+    "sous-espace engendré"
+  ],
+  "content_hash": "570dd4058d58379a66919a54487c57a81e6bbacfa59e7671559f4f72772e8ece",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:49:49.350Z"
+}

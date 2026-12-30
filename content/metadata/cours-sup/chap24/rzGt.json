@@ -1,0 +1,29 @@
+{
+  "uuid": "rzGt",
+  "source_path": "cours-sup/chap24/rzGt.tex",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité de polynômes d'interpolation de Lagrange et de Hermite. Il s'agit de prouver que certaines applications linéaires associant un polynôme à ses valeurs (et dérivées) en des points donnés sont des isomorphismes.",
+  "concepts": [
+    "isomorphisme",
+    "application linéaire",
+    "noyau",
+    "image",
+    "théorème du rang",
+    "dimension d'un espace vectoriel",
+    "racine de polynôme",
+    "racine multiple"
+  ],
+  "methods": [
+    "étude de l'injectivité",
+    "comparaison de dimensions",
+    "caractérisation du noyau"
+  ],
+  "objects": [
+    "espace des polynômes",
+    "polynôme interpolateur de Lagrange",
+    "polynôme interpolateur de Hermite",
+    "application linéaire"
+  ],
+  "content_hash": "ed4679b27dd8bc955a4ada07faedbf5ad92e4faa2c2e6dd23d28dca5017e31a9",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:25:40.944Z"
+}

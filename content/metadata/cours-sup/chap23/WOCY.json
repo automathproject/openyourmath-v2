@@ -1,0 +1,28 @@
+{
+  "uuid": "WOCY",
+  "source_path": "cours-sup/chap23/WOCY.tex",
+  "summary": "L'exercice demande de déterminer si deux structures algébriques spécifiques, définies par des lois de composition interne et externe non standard, satisfont les axiomes d'un espace vectoriel sur le corps des réels. Il s'agit de vérifier la validité de la structure vectorielle pour l'ensemble des réels strictement positifs muni d'une loi de multiplication et d'une loi de puissance, ainsi que pour le plan euclidien muni d'une addition usuelle et d'une multiplication par un scalaire modifiée.",
+  "concepts": [
+    "espace vectoriel",
+    "loi de composition interne",
+    "loi de composition externe",
+    "axiomes de l'espace vectoriel",
+    "groupe commutatif",
+    "distributivité"
+  ],
+  "methods": [
+    "vérification des axiomes",
+    "contre-exemple",
+    "calcul de l'élément neutre",
+    "vérification de l'existence de l'inverse"
+  ],
+  "objects": [
+    "ensemble des réels strictement positifs",
+    "plan euclidien",
+    "loi de composition interne",
+    "loi de composition externe"
+  ],
+  "content_hash": "efce3e5d8010644344abc24543487e19a540a4f4e64b0e44fe70fde9549a5161",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:56:55.928Z"
+}

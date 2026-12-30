@@ -1,0 +1,28 @@
+{
+  "uuid": "rW2o",
+  "source_path": "cours-sup/chap04/rW2o.tex",
+  "summary": "Calculer la somme finie des valeurs du cosinus hyperbolique et du sinus hyperbolique sur une progression arithmétique. L'exercice demande d'exprimer ces sommes sous forme fermée en fonction des paramètres réels et de l'indice de sommation.",
+  "concepts": [
+    "fonctions hyperboliques",
+    "somme géométrique",
+    "relations entre exponentielle et fonctions hyperboliques",
+    "limite d'une fonction",
+    "dérivabilité"
+  ],
+  "methods": [
+    "décomposition en parties réelle et imaginaire via l'exponentielle",
+    "somme de suite géométrique",
+    "factorisation par le terme central",
+    "analyse de la limite pour le cas dégénéré"
+  ],
+  "objects": [
+    "somme finie",
+    "progression arithmétique",
+    "fonction exponentielle",
+    "cosinus hyperbolique",
+    "sinus hyperbolique"
+  ],
+  "content_hash": "f90de4a00d3e5c08c9b2e762484abb39efcbcc600b9e22b84021d95dd6c39798",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:30:59.014Z"
+}

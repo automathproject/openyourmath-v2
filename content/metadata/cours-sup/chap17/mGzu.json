@@ -1,0 +1,25 @@
+{
+  "uuid": "mGzu",
+  "source_path": "cours-sup/chap17/mGzu.tex",
+  "summary": "Déterminer la limite en l'origine d'une fonction de deux variables définie par un quotient impliquant des valeurs absolues. L'exercice se situe dans le cadre de l'analyse des fonctions de plusieurs variables.",
+  "concepts": [
+    "limite d'une fonction de deux variables",
+    "coordonnées polaires",
+    "théorème des gendarmes",
+    "compacité",
+    "continuité"
+  ],
+  "methods": [
+    "changement de variable en coordonnées polaires",
+    "majoration par une fonction radiale",
+    "étude du minimum d'une fonction continue sur un compact"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "quotient",
+    "valeurs absolues"
+  ],
+  "content_hash": "b0933862b92455dc797edc7fd47f6bbdf1a840b24ae4d9cf48c884f72a20252b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:16:25.240Z"
+}

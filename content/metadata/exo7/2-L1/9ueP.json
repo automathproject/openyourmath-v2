@@ -1,25 +1,27 @@
 {
   "uuid": "9ueP",
   "source_path": "exo7/2-L1/9ueP.tex",
-  "summary": "L'exercice demande de prouver qu'un polynôme P(x) ne peut croiser la fonction exponentielle e^x qu'en un nombre fini de points réels.",
+  "summary": "Démontrer que l'équation définie par l'égalité entre un polynôme et la fonction exponentielle admet au plus un nombre fini de solutions réelles. L'exercice s'inscrit dans l'étude de la dérivabilité et des propriétés globales des fonctions réelles.",
   "concepts": [
-    "fonction polynomiale",
+    "théorème de Rolle",
+    "dérivabilité",
+    "polynôme",
     "fonction exponentielle",
-    "croissance comparée",
-    "limite en l'infini",
-    "dérivabilité"
+    "dérivées successives"
   ],
   "methods": [
-    "analyse asymptotique",
-    "comparaison des taux de croissance"
+    "récurrence sur l'ordre de la dérivée",
+    "argument par l'absurde",
+    "analyse du nombre de zéros d'une fonction"
   ],
   "objects": [
     "polynôme",
-    "fonction exponentielle"
+    "fonction exponentielle",
+    "dérivée d'ordre supérieur"
   ],
-  "content_hash": "0c5cda72685925dabe05726891bd6f83e00ca73552f97fda6141b19d5fdd6ac0",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T16:58:51.133Z",
+  "content_hash": "cda3fbe5a6b87e63be00efcf1d8650bb6db79bc05f35061f1aced7accf8e6453",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:15:48.231Z",
   "previous_content_hash": "42567c6f8b38277c5876b6159929f2452840cc1f8d39208f2af94c8886c6fece",
   "revalidated_at": "2026-09-01T13:56:28.350Z"
 }

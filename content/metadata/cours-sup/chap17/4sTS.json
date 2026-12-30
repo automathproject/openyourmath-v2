@@ -1,0 +1,26 @@
+{
+  "uuid": "4sTS",
+  "source_path": "cours-sup/chap17/4sTS.tex",
+  "summary": "Déterminer les valeurs du paramètre réel strictement positif pour lesquelles la fonction de deux variables définie par la puissance de la valeur absolue du produit des coordonnées est de classe C¹ sur le plan. L'exercice exige d'analyser la régularité de cette fonction, notamment au voisinage de l'origine et des axes.",
+  "concepts": [
+    "classe C¹",
+    "dérivabilité",
+    "dérivées partielles",
+    "composition de fonctions",
+    "valeur absolue",
+    "fonction de deux variables"
+  ],
+  "methods": [
+    "étude de la dérivabilité de la fonction unidimensionnelle de la valeur absolue",
+    "application du théorème de composition",
+    "contre-exemple par restriction à une droite"
+  ],
+  "objects": [
+    "fonction de deux variables",
+    "paramètre réel",
+    "dérivées partielles"
+  ],
+  "content_hash": "c6e68e3f2316f6f9f9d945ae7084a59a78ab838b3b195ab486fb64f18896b9ed",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:09:30.733Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "t9By",
+  "source_path": "cours-sup/chap17/t9By.tex",
+  "summary": "Déterminer les extremums locaux de la fonction de deux variables $f(x,y)=x^3+x^2+y^2$. L'exercice consiste à identifier les points critiques et à classifier leur nature (minimum local, maximum local ou point selle) en analysant le comportement de la fonction dans un voisinage de ces points.",
+  "concepts": [
+    "extremum local",
+    "point critique",
+    "gradient",
+    "point selle",
+    "fonction de plusieurs variables"
+  ],
+  "methods": [
+    "résolution du système d'équations du gradient nul",
+    "changement de variables",
+    "étude du signe de la fonction sur des droites passant par le point critique",
+    "analyse locale par restriction à des axes"
+  ],
+  "objects": [
+    "fonction polynomiale de deux variables",
+    "vecteur gradient",
+    "voisinage d'un point critique"
+  ],
+  "content_hash": "ad83ebc470728c6ca0e8999c5f11191c3b508248d010f7aaa103e29fa711f058",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:17:51.416Z"
+}

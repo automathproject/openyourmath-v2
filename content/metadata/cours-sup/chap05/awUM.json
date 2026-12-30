@@ -1,0 +1,28 @@
+{
+  "uuid": "awUM",
+  "source_path": "cours-sup/chap05/awUM.tex",
+  "summary": "Résolution de six équations différentielles linéaires du premier ordre à coefficients variables ou constants sur l'ensemble des réels. L'exercice demande de déterminer l'ensemble des solutions en identifiant une solution particulière adaptée à la forme du second membre et en la combinant avec la solution de l'équation homogène associée.",
+  "concepts": [
+    "équation différentielle linéaire du premier ordre",
+    "solution homogène",
+    "solution particulière",
+    "principe de superposition",
+    "méthode de variation de la constante",
+    "résonance"
+  ],
+  "methods": [
+    "résolution de l'équation homogène",
+    "recherche de solution particulière par identification",
+    "intégration de l'équation homogène",
+    "combinaison linéaire des solutions"
+  ],
+  "objects": [
+    "équation différentielle du premier ordre",
+    "fonction exponentielle",
+    "fonction trigonométrique",
+    "fonction hyperbolique"
+  ],
+  "content_hash": "95c219b56e399b72cba7927086db136a3bd87e929d5c5a5caf5a5daac166e691",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:31:51.635Z"
+}

@@ -1,0 +1,30 @@
+{
+  "uuid": "msmr",
+  "source_path": "cours-sup/chap04/msmr.tex",
+  "summary": "Étude complète de la fonction réelle définie par le produit d'une variable et d'une racine carrée de fraction rationnelle. L'exercice demande de déterminer le domaine de définition, d'analyser les variations via la dérivée, de calculer les limites aux bornes du domaine et à l'infini, et d'identifier les asymptotes obliques et verticales pour tracer le graphe.",
+  "concepts": [
+    "domaine de définition",
+    "dérivabilité",
+    "tableau de variations",
+    "limites en un point",
+    "limites à l'infini",
+    "asymptote oblique",
+    "asymptote verticale"
+  ],
+  "methods": [
+    "tableau de signes",
+    "calcul de dérivée",
+    "étude du signe d'un trinôme",
+    "multiplication par les quantités conjuguées",
+    "développement asymptotique"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "racine carrée",
+    "fraction rationnelle",
+    "graphe de fonction"
+  ],
+  "content_hash": "a6c3075d108adbfb4c6991a0c62ee929bcc28c487959517931a69e011ef2c15c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:47:18.761Z"
+}

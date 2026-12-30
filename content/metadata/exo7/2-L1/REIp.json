@@ -1,28 +1,28 @@
 {
   "uuid": "REIp",
   "source_path": "exo7/2-L1/REIp.tex",
-  "summary": "L'exercice demande de prouver la convergence de deux types de limites : celle d'une suite $\\frac{f(n)}{n}$ vers $a$ quand $n$ tend vers l'infini, et celle d'une fonction $\\frac{f(x)}{x}$ vers $a$ quand $x$ tend vers l'infini.",
+  "summary": "L'exercice demande de démontrer que si la différence finie d'une fonction continue tend vers une limite (finie ou infinie), alors le quotient de la fonction par sa variable tend vers la même limite. Il s'agit d'établir ce résultat d'abord pour les entiers naturels, puis de l'étendre à la variable réelle.",
   "concepts": [
-    "limite de suite",
+    "théorème de Cesàro",
     "limite de fonction",
     "continuité",
-    "théorème des gendarmes",
-    "comparaison asymptotique",
-    "croissance comparée"
+    "bornitude locale",
+    "convergence de suite",
+    "limite infinie"
   ],
   "methods": [
-    "comparaison de termes",
-    "utilisation de la définition de la limite",
-    "majoration/minoration",
-    "passage à la limite"
+    "somme de telescoping",
+    "démonstration par epsilon",
+    "décomposition de la variable réelle en partie entière et fractionnaire",
+    "majoration par inégalités"
   ],
   "objects": [
+    "fonction continue réelle",
     "suite numérique",
-    "fonction réelle",
-    "limite infinie",
-    "rapport de fonctions"
+    "quotient de fonction",
+    "différence finie"
   ],
-  "content_hash": "86377ed374cc4fa926c2454ab54a794da8362dd4e805d044b04a0959ecf897c2",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:45:26.142Z"
+  "content_hash": "30f9e6229774cf954db5c43989ece9c80ee63b2f39fe4600397eb41c177eb253",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:56:37.066Z"
 }

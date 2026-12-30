@@ -1,0 +1,25 @@
+{
+  "uuid": "Ns8y",
+  "source_path": "cours-sup/chap27/Ns8y.tex",
+  "summary": "Déterminer la matrice du projecteur orthogonal sur un plan de l'espace euclidien R^3 défini comme l'orthogonal d'un vecteur donné. Calculer ensuite la distance d'un point à ce sous-espace vectoriel.",
+  "concepts": [
+    "projecteur orthogonal",
+    "produit scalaire",
+    "orthogonalité",
+    "distance à un sous-espace vectoriel",
+    "matrice de projection"
+  ],
+  "methods": [
+    "formule de projection sur un hyperplan",
+    "calcul matriciel",
+    "norme euclidienne"
+  ],
+  "objects": [
+    "vecteur de R^3",
+    "plan vectoriel",
+    "matrice carrée 3x3"
+  ],
+  "content_hash": "a42517a621dbe621527eee9db1d89517d4bdbcc605497353b9632b0dd81fe26e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:40:40.186Z"
+}

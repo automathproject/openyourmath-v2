@@ -1,27 +1,31 @@
 {
   "uuid": "r78d",
   "source_path": "exo7/2-L1/r78d.tex",
-  "summary": "L'exercice demande de montrer deux inégalités impliquant une suite de fonctions $u_n(x)$ et une fonction $M(x)$, puis d'en déduire la convergence de $u_n(x)$ vers $M(x)$ lorsque $n$ tend vers l'infini. La continuité de $f$ est utilisée dans la démonstration.",
+  "summary": "L'exercice propose plusieurs problèmes d'intégration : l'étude des propriétés de la fonction Gamma, le calcul de primitives de fractions rationnelles via des substitutions trigonométriques, l'évaluation d'une limite d'intégrale impropre et l'étude de la convergence de la norme $L^n$ vers la norme infinie pour une fonction continue.",
   "concepts": [
     "intégrale impropre",
-    "convergence de suites de fonctions",
+    "fonction Gamma",
+    "primitive",
     "continuité",
-    "inégalités",
-    "limite de suite"
+    "maximum d'une fonction",
+    "convergence de suite",
+    "norme infinie"
   ],
   "methods": [
-    "utilisation de la continuité",
-    "majoration",
-    "minoration",
-    "passage à la limite"
+    "intégration par parties",
+    "récurrence",
+    "changement de variable",
+    "substitution trigonométrique",
+    "encadrement",
+    "théorème des gendarmes"
   ],
   "objects": [
-    "suite de fonctions $u_n(x)$",
-    "fonction $M(x)$",
-    "fonction $f$",
-    "limite"
+    "fonction continue positive",
+    "intégrale généralisée",
+    "fraction rationnelle",
+    "suite de fonctions"
   ],
-  "content_hash": "a3a2b7868af38a9bd13df36141d4108d1356ef79e4534eb96985b4b8b99cacb3",
-  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-  "indexed_at": "2026-04-25T21:35:37.628Z"
+  "content_hash": "4bc732265c2930ff18b38f008acf0ebf24444ad69b53701c3a9d966c6fd1c101",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:47:24.430Z"
 }

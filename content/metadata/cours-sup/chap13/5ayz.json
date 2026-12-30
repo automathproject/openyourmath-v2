@@ -1,0 +1,26 @@
+{
+  "uuid": "5ayz",
+  "source_path": "cours-sup/chap13/5ayz.tex",
+  "summary": "L'exercice demande d'étudier la limite quand $n$ tend vers l'infini d'une suite définie par l'intégrale du produit d'une fonction de classe $\\mathcal{C}^2$ et d'une puissance de $x$ sur le segment $[0,1]$, pondérée par $n^2$.",
+  "concepts": [
+    "limite de suite",
+    "intégrale définie",
+    "fonction de classe C2",
+    "théorème de majoration",
+    "équivalence de suites",
+    "continuité sur un segment"
+  ],
+  "methods": [
+    "intégration par parties",
+    "majoration d'intégrale",
+    "calcul de limite"
+  ],
+  "objects": [
+    "suite numérique",
+    "intégrale",
+    "fonction dérivable"
+  ],
+  "content_hash": "2cfb12dcc4511980505f7372b1048074a9e40e8743787a405cde5b4a8abb6064",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:30:58.982Z"
+}

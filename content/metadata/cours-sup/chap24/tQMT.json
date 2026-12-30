@@ -1,0 +1,29 @@
+{
+  "uuid": "tQMT",
+  "source_path": "cours-sup/chap24/tQMT.tex",
+  "summary": "L'exercice demande de démontrer que les homothéties sont les seuls endomorphismes d'un espace vectoriel de dimension finie qui commutent avec tous les autres endomorphismes. Il passe par une étape intermédiaire consistant à caractériser les homothéties par la liaison systématique du couple (x, f(x)).",
+  "concepts": [
+    "endomorphisme",
+    "homothétie",
+    "famille liée",
+    "commutation",
+    "projection",
+    "espace vectoriel de dimension finie",
+    "colinéarité"
+  ],
+  "methods": [
+    "raisonnement par l'absurde",
+    "utilisation de la linéarité",
+    "construction d'un projecteur",
+    "caractérisation par les vecteurs propres"
+  ],
+  "objects": [
+    "endomorphisme",
+    "vecteur",
+    "scalaire",
+    "sous-espace vectoriel de dimension 1"
+  ],
+  "content_hash": "ac768c26c908b768863c0a52be38e480d3037506d3370bbbd5b7eb5c028191ce",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:25:50.326Z"
+}

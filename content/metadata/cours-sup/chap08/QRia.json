@@ -1,0 +1,27 @@
+{
+  "uuid": "QRia",
+  "source_path": "cours-sup/chap08/QRia.tex",
+  "summary": "Démontrer la relation de récurrence liant le nombre d'arrangements de p éléments parmi n à ceux de rangs inférieurs. L'exercice demande de justifier cette identité par un argument combinatoire fondé sur la partition de l'ensemble des injections.",
+  "concepts": [
+    "dénombrement",
+    "arrangements",
+    "injections",
+    "partition d'un ensemble",
+    "bijection",
+    "coefficient binomial"
+  ],
+  "methods": [
+    "argument combinatoire",
+    "partition en classes disjointes",
+    "construction de bijections",
+    "additivité des coefficients binomiaux"
+  ],
+  "objects": [
+    "ensemble fini",
+    "ensemble des injections",
+    "p-listes d'éléments distincts"
+  ],
+  "content_hash": "9098cb7d56ea26c027cc5df2bd5aa4933f9d64c4da3c9d662a4ba706d6af9eb5",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:07:12.950Z"
+}

@@ -1,0 +1,28 @@
+{
+  "uuid": "qWLW",
+  "source_path": "cours-sup/chap27/qWLW.tex",
+  "summary": "Identifier la nature géométrique d'un endomorphisme de l'espace euclidien orienté de dimension 3 à partir de sa matrice dans la base canonique. Déterminer l'axe de rotation et l'angle associé en utilisant les propriétés algébriques et géométriques de la matrice.",
+  "concepts": [
+    "endomorphisme orthogonal",
+    "rotation de l'espace euclidien",
+    "matrice orthogonale",
+    "trace d'une matrice",
+    "produit vectoriel",
+    "déterminant"
+  ],
+  "methods": [
+    "vérification de l'orthogonalité des colonnes",
+    "calcul du produit vectoriel",
+    "détermination de l'axe par recherche de vecteur propre",
+    "calcul de l'angle via la trace et le produit vectoriel"
+  ],
+  "objects": [
+    "matrice carrée 3x3",
+    "vecteur propre",
+    "plan orthogonal à l'axe",
+    "angle de rotation"
+  ],
+  "content_hash": "a2dd4479972cce3e7e02d743a2ee4861e6aeb3cf6323f296a42edd6641134b79",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:25:47.325Z"
+}

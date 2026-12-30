@@ -1,0 +1,26 @@
+{
+  "uuid": "yddX",
+  "source_path": "cours-sup/chap24/yddX.tex",
+  "summary": "Démontrer que l'espace vectoriel des suites réelles et l'espace vectoriel des fonctions de R dans R sont de dimension infinie. L'exercice s'appuie sur la construction de familles de vecteurs linéairement indépendantes de cardinal arbitrairement grand.",
+  "concepts": [
+    "dimension infinie",
+    "indépendance linéaire",
+    "espace vectoriel",
+    "famille libre",
+    "base de Hamel"
+  ],
+  "methods": [
+    "construction de famille libre",
+    "raisonnement par l'absurde",
+    "vérification de l'indépendance linéaire"
+  ],
+  "objects": [
+    "espace des suites réelles",
+    "espace des fonctions de R dans R",
+    "vecteurs de base canonique",
+    "famille de vecteurs"
+  ],
+  "content_hash": "bdb46521c7a17d1091183b841f9cc801d8a1dd54bf8a75aeb2b1d94d67426990",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:08:22.705Z"
+}

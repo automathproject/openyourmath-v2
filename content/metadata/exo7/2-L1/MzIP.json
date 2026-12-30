@@ -1,25 +1,29 @@
 {
   "uuid": "MzIP",
   "source_path": "exo7/2-L1/MzIP.tex",
-  "summary": "Simplifier trois expressions impliquant la fonction Arctan et des fonctions trigonométriques, avec des intervalles de définition spécifiques.",
+  "summary": "Simplification d'expressions trigonométriques impliquant l'arc tangente et des fonctions circulaires, en tenant compte des restrictions de domaine et des branches de la fonction inverse. L'exercice demande de déterminer la valeur exacte de ces expressions sur des intervalles spécifiques en utilisant les propriétés de périodicité et de parité.",
   "concepts": [
-    "fonction Arctan",
-    "fonction tangente",
-    "fonction cosinus",
-    "fonction racine carrée",
-    "simplification d'expressions trigonométriques"
+    "fonctions circulaires inverses",
+    "périodicité des fonctions trigonométriques",
+    "domaine de définition",
+    "identités trigonométriques",
+    "propriétés de parité"
   ],
   "methods": [
-    "simplification algébrique",
-    "utilisation des propriétés des fonctions circulaires inverses"
+    "analyse par intervalles",
+    "utilisation des formules de l'angle double",
+    "changement de variable trigonométrique",
+    "réduction à l'intervalle principal"
   ],
   "objects": [
     "expression trigonométrique",
-    "intervalle de définition"
+    "fonction arc tangente",
+    "fonction cosinus",
+    "fonction sinus"
   ],
-  "content_hash": "f8ca98528479f0deda5a6e323d1371727a6f6efb2bbe10f5316c913eba9c7c16",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T23:59:41.174Z",
+  "content_hash": "a27459fda1ff018e1d3229ddc346d5da0d7e2c9ff836c14f3c4712328e5d25a7",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:24:02.038Z",
   "previous_content_hash": "f8fd70d97ddbd487db425de8cda941b5fabe4f385f88c8f11050640f60a0b813",
   "revalidated_at": "2026-09-01T13:56:29.344Z"
 }

@@ -1,0 +1,25 @@
+{
+  "uuid": "FzLI",
+  "source_path": "cours-sup/chap12/FzLI.tex",
+  "summary": "Démontrer l'existence d'un point où la dérivée seconde d'une fonction est égale à la fonction elle-même, sous des conditions aux limites spécifiques sur la fonction et sa dérivée première. L'exercice s'inscrit dans le cadre de l'analyse réelle et de l'étude des propriétés des fonctions dérivables.",
+  "concepts": [
+    "théorème de Rolle",
+    "dérivabilité",
+    "fonction de classe C2",
+    "conditions aux limites",
+    "existence d'un point critique"
+  ],
+  "methods": [
+    "construction d'une fonction auxiliaire",
+    "application du théorème de Rolle",
+    "calcul de dérivée d'un produit"
+  ],
+  "objects": [
+    "fonction réelle de classe C2",
+    "dérivée seconde",
+    "fonction exponentielle"
+  ],
+  "content_hash": "ff1388f7d3af4a0d490e87c2423e4de62bb89bd0593e6d31e22839b01ddab42e",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T12:19:35.134Z"
+}

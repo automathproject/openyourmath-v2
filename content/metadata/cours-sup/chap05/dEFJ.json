@@ -1,0 +1,26 @@
+{
+  "uuid": "dEFJ",
+  "source_path": "cours-sup/chap05/dEFJ.tex",
+  "summary": "Déterminer l'ensemble des fonctions continues sur [0, +infini[ satisfaisant une relation fonctionnelle reliant la fonction à son intégrale définie. L'exercice consiste à transformer cette équation intégrale en une équation différentielle du premier ordre pour en déduire la forme générale de la solution.",
+  "concepts": [
+    "théorème fondamental de l'analyse",
+    "équation intégrale",
+    "équation différentielle du premier ordre",
+    "continuité",
+    "dérivabilité",
+    "primitive"
+  ],
+  "methods": [
+    "différenciation de l'intégrale définie",
+    "résolution d'équation différentielle à coefficients variables",
+    "vérification de la réciproque"
+  ],
+  "objects": [
+    "fonction continue",
+    "intégrale définie",
+    "équation différentielle linéaire"
+  ],
+  "content_hash": "74c81f90737193680ee166fa593ff814d1364a0092f3982d3b23d4539dcd7545",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:32:32.690Z"
+}

@@ -1,0 +1,25 @@
+{
+  "uuid": "NDfJ",
+  "source_path": "cours-sup/chap20/NDfJ.tex",
+  "summary": "L'exercice demande de démontrer que le coefficient binomial $\\binom{p}{k}$ est divisible par $p$ pour tout $k$ compris entre 1 et $p-1$ lorsque $p$ est premier. Cette propriété est ensuite utilisée pour établir le petit théorème de Fermat.",
+  "concepts": [
+    "petit théorème de Fermat",
+    "divisibilité",
+    "nombre premier",
+    "coefficient binomial",
+    "lemme de Gauss"
+  ],
+  "methods": [
+    "raisonnement par récurrence",
+    "formule du binôme de Newton",
+    "preuve par l'absurde"
+  ],
+  "objects": [
+    "entier relatif",
+    "nombre premier",
+    "coefficient binomial"
+  ],
+  "content_hash": "bbe48aa99555b377ad276d375d9bec7e6a5b12605c9d5d2ce19460a6e21e8778",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:27:40.901Z"
+}

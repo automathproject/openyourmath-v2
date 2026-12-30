@@ -1,26 +1,25 @@
 {
   "uuid": "W3S5",
   "source_path": "exo7/2-L1/W3S5.tex",
-  "summary": "On considère une fonction deux fois dérivable vérifiant une inégalité différentielle. On demande de prouver une inégalité fonctionnelle pour tout réel.",
+  "summary": "L'exercice demande de démontrer une inégalité portant sur la somme de $f(x)$ et $f(x+\\pi)$ pour toute fonction de classe $C^2$ vérifiant l'inégalité différentielle $f + f'' \\geq 0$.",
   "concepts": [
-    "fonction de classe C²",
     "inégalité différentielle",
-    "inégalité fonctionnelle",
-    "analyse réelle"
+    "linéarité de l'intégrale",
+    "positivité de l'intégrale",
+    "fonction de classe C2"
   ],
   "methods": [
-    "analyse de l'inégalité différentielle",
-    "étude des solutions",
-    "utilisation de la périodicité"
+    "intégration par parties",
+    "utilisation d'une fonction poids"
   ],
   "objects": [
     "fonction réelle",
-    "dérivée seconde",
-    "inégalité"
+    "intégrale définie",
+    "dérivée seconde"
   ],
-  "content_hash": "4a993f8cce60fc430d0f15bd085581481332864d2762a42e5b7b9ba57f623353",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:41:34.866Z",
+  "content_hash": "bf8d7f09178c695edf42cf8f4441c3c375739cf6af0e0d6a4ff01b30f7eac4a2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:41:29.059Z",
   "previous_content_hash": "9e6ea97bc36aa0d91175d3a4c0ea264eb50f31db5d04ebb2370bc137fd2d7f4f",
   "revalidated_at": "2026-09-01T13:56:30.079Z"
 }

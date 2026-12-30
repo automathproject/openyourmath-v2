@@ -1,0 +1,25 @@
+{
+  "uuid": "jedy",
+  "source_path": "cours-sup/chap11/jedy.tex",
+  "summary": "Démontrer que la fonction sinus de l'inverse de la variable n'admet pas de limite en zéro. L'exercice s'appuie sur la construction d'une suite tendant vers zéro dont l'image par la fonction est divergente.",
+  "concepts": [
+    "limite de fonction",
+    "théorème de composition d'une suite par une fonction",
+    "divergence de suite",
+    "bornitude d'une fonction",
+    "limite infinie"
+  ],
+  "methods": [
+    "construction d'une suite de test",
+    "analyse de la convergence d'une suite",
+    "argument par l'absurde"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "suite numérique",
+    "composition de fonctions"
+  ],
+  "content_hash": "0f5df9841b99dabecaa260d665a2f654b0751ec3f41f8fbdebe2df79493c1a54",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:44:13.619Z"
+}

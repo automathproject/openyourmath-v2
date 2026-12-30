@@ -1,29 +1,29 @@
 {
   "uuid": "FdTF",
   "source_path": "exo7/2-L1/FdTF.tex",
-  "summary": "L'exercice étudie la suite définie par u₀ ∈ ℝ et uₙ₊₁ = cos(uₙ) pour déterminer une valeur approchée à 10⁻⁵ près de l'unique solution réelle de l'équation cos(x) = x.",
+  "summary": "L'exercice demande de déterminer une valeur approchée de la solution unique de l'équation fixe cos(x) = x en étudiant la convergence de la suite définie par la récurrence u_{n+1} = cos(u_n). Il s'agit d'appliquer les propriétés de continuité et de dérivabilité pour garantir l'existence et l'unicité de la solution, puis d'estimer la vitesse de convergence pour atteindre une précision de 10^{-5}.",
   "concepts": [
-    "suite numérique",
-    "convergence",
     "point fixe",
-    "fonction cosinus",
-    "limite de suite",
-    "continuité"
+    "théorème des accroissements finis",
+    "convergence de suite",
+    "monotonie stricte",
+    "dérivabilité",
+    "borne supérieure"
   ],
   "methods": [
-    "méthode du point fixe",
-    "approximation numérique",
-    "itération",
-    "calcul de limite"
+    "estimation de l'erreur de convergence",
+    "démonstration d'unicité par dérivée",
+    "encadrement par changement de signe",
+    "calcul itératif"
   ],
   "objects": [
     "suite récurrente",
     "fonction cosinus",
-    "solution de l'équation cos(x) = x"
+    "équation transcendante"
   ],
-  "content_hash": "39c37c26f1f801b177535d093f6f5bee57d3cd4791b5b2a2509975c636e564f3",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T15:16:06.268Z",
+  "content_hash": "061e68ac96c32cf098270575cdfa830b39e7720b597bca5101016e061e67fe4b",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:11:29.010Z",
   "previous_content_hash": "8502be00b17fe77ddc7c46708860a636b3a1c1f54e6733632cf7c21b5e014584",
   "revalidated_at": "2026-09-01T13:56:28.768Z"
 }

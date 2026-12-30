@@ -1,13 +1,12 @@
 {
   "uuid": "8QU1",
   "source_path": "exo7/2-L1/8QU1.tex",
-  "summary": "Calculer deux intégrales impliquant la fonction arctangente et déterminer leurs limites en +∞. L'énoncé demande d'évaluer I(x) et J(x) pour x > 0.",
+  "summary": "L'exercice demande le calcul de deux intégrales définies, $I(x)$ et $J(x)$, impliquant la fonction arc tangente. Il s'agit ensuite de déterminer les limites de ces deux expressions lorsque $x$ tend vers l'infini.",
   "concepts": [
+    "primitive",
     "intégrale définie",
     "limite de fonction",
-    "fonction arctangente",
-    "intégration par parties",
-    "changement de variable"
+    "décomposition en éléments simples"
   ],
   "methods": [
     "intégration par parties",
@@ -15,13 +14,13 @@
     "calcul de limite"
   ],
   "objects": [
-    "intégrale de fonction rationnelle",
-    "fonction arctangente",
-    "limite infinie"
+    "fonction arc tangente",
+    "fonction rationnelle",
+    "intégrale dépendant d'un paramètre"
   ],
-  "content_hash": "9b8c429d8ca6242c5a976dc5742756b5acca97930b00d9c6500aa77386973d0c",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-28T14:30:34.890Z",
+  "content_hash": "fa78e0406a9f87a175f36665dd7e17cfc3137b3d2d60d0f97e62e7bed84b55d2",
+  "model": "openweight-medium",
+  "indexed_at": "2026-12-30T07:32:26.051Z",
   "previous_content_hash": "508a69f5907d21061c14037c6ee1132d5ad5377e8253d7899a93a67229af452f",
   "revalidated_at": "2026-09-01T13:56:28.277Z"
 }

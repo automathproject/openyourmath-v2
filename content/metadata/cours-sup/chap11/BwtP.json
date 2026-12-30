@@ -1,0 +1,27 @@
+{
+  "uuid": "BwtP",
+  "source_path": "cours-sup/chap11/BwtP.tex",
+  "summary": "L'exercice demande de démontrer l'existence et l'unicité d'un point fixe pour une fonction contractante définie sur une réunion de deux segments. Il s'agit de prouver que la fonction distance à la diagonale atteint un minimum nul sur cet ensemble non connexe, en utilisant la continuité et une contradiction.",
+  "concepts": [
+    "point fixe",
+    "fonction contractante",
+    "théorème des valeurs extrêmes",
+    "continuité",
+    "raisonnement par l'absurde",
+    "unicité"
+  ],
+  "methods": [
+    "étude de la continuité d'une fonction composée",
+    "décomposition sur des sous-ensembles compacts",
+    "contradiction par inégalité stricte",
+    "preuve d'unicité par l'absurde"
+  ],
+  "objects": [
+    "réunion de deux segments",
+    "fonction continue",
+    "fonction distance à la diagonale"
+  ],
+  "content_hash": "550f868a506c0af97ab692a692b2daae779c90575aac0eb9172e53217c8a08c3",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:08:50.392Z"
+}

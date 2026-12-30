@@ -1,0 +1,26 @@
+{
+  "uuid": "B5r8",
+  "source_path": "cours-sup/chap11/B5r8.tex",
+  "summary": "Déterminer l'ensemble des fonctions réelles continues sur [0, +∞[ satisfaisant à l'équation fonctionnelle f(x²) = f(x). L'exercice consiste à prouver que seules les fonctions constantes vérifient cette condition.",
+  "concepts": [
+    "équation fonctionnelle",
+    "continuité",
+    "convergence de suite",
+    "constance d'une suite",
+    "limite en un point"
+  ],
+  "methods": [
+    "construction d'une suite récurrente",
+    "étude de la convergence d'une suite",
+    "passage à la limite",
+    "argument de continuité"
+  ],
+  "objects": [
+    "fonction réelle d'une variable",
+    "suite numérique",
+    "fonction constante"
+  ],
+  "content_hash": "1cac3d4ef1e208deef37d01d35481d98fbd5d6b6963c3974275fe9dac4326217",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T08:08:26.094Z"
+}

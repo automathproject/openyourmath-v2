@@ -1,0 +1,26 @@
+{
+  "uuid": "mRi1",
+  "source_path": "cours-sup/chap11/mRi1.tex",
+  "summary": "Déterminer l'ensemble des fonctions réelles continues satisfaisant une relation de récurrence fonctionnelle reliant la valeur en un point à celle en son double. L'exercice s'appuie sur l'analyse de la limite de la fonction en zéro pour contraindre sa valeur sur tout le domaine.",
+  "concepts": [
+    "équation fonctionnelle",
+    "continuité",
+    "limite d'une suite",
+    "convergence",
+    "fonction nulle"
+  ],
+  "methods": [
+    "construction d'une suite convergente",
+    "récurrence sur les itérations de la fonction",
+    "passage à la limite",
+    "argument par contradiction"
+  ],
+  "objects": [
+    "fonction réelle",
+    "suite numérique",
+    "relation de récurrence"
+  ],
+  "content_hash": "f9bf083a134767b0c9886231ce2f9c00d3225e37a21e9903d3de3f8a814132d8",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T11:47:04.253Z"
+}

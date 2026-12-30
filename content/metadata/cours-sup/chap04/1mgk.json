@@ -1,0 +1,27 @@
+{
+  "uuid": "1mgk",
+  "source_path": "cours-sup/chap04/1mgk.tex",
+  "summary": "Démontrer des identités trigonométriques impliquant l'arctangente, notamment la formule de Machin, en utilisant les formules d'addition et les multiples angles. L'exercice demande d'exprimer la tangente d'un multiple d'un angle en fonction de la tangente de l'angle initial pour ensuite établir des égalités de la forme pi/4.",
+  "concepts": [
+    "formules d'addition",
+    "formules de multiplication d'angles",
+    "propriétés de l'arctangente",
+    "bijectivité de la tangente",
+    "identités trigonométriques"
+  ],
+  "methods": [
+    "application des formules d'addition de la tangente",
+    "dérivation de la formule de la tangente du quadruple angle",
+    "calcul de la tangente d'une somme ou différence d'angles",
+    "détermination de l'angle par sa tangente et son intervalle de définition"
+  ],
+  "objects": [
+    "arctangente",
+    "tangente",
+    "identités trigonométriques",
+    "formule de Machin"
+  ],
+  "content_hash": "e415f5b7fcdc4a16a7fca4164a9a26694495ca97ca2f7fa3f01f6a37c59fe35c",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:18:54.867Z"
+}

@@ -1,0 +1,26 @@
+{
+  "uuid": "ZanB",
+  "source_path": "cours-sup/chap23/ZanB.tex",
+  "summary": "L'exercice demande de démontrer que quatre ensembles spécifiques de suites réelles (constantes, arithmétiques, géométriques de raison 2, et nulles à partir du rang 3) sont des sous-espaces vectoriels. Il s'agit de les caractériser en identifiant un système de générateurs explicites.",
+  "concepts": [
+    "sous-espace vectoriel",
+    "sous-espace engendré",
+    "système de générateurs",
+    "suite arithmétique",
+    "suite géométrique",
+    "famille de vecteurs"
+  ],
+  "methods": [
+    "identification d'une base",
+    "décomposition linéaire",
+    "vérification de la stabilité par combinaison linéaire"
+  ],
+  "objects": [
+    "suite réelle",
+    "vecteur de l'espace des suites",
+    "famille finie de vecteurs"
+  ],
+  "content_hash": "58ab1cdf32671131b2138a97514474bdaf9f61d4d05392eadffdc69f284834ee",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T13:57:59.202Z"
+}

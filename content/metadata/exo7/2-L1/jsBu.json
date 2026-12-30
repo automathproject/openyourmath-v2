@@ -1,25 +1,31 @@
 {
   "uuid": "jsBu",
   "source_path": "exo7/2-L1/jsBu.tex",
-  "summary": "Vérification de deux égalités impliquant les fonctions hyperboliques inverses Argth et Argsh. La première égalité concerne la relation entre Argth et la tangente, la seconde entre Argsh et une expression polynomiale.",
+  "summary": "Vérifier deux identités fonctionnelles impliquant les fonctions hyperboliques inverses (Argth et Argsh) et leurs arguments trigonométriques ou polynomiaux. L'exercice consiste à établir l'équivalence entre une expression composée et une forme simplifiée en utilisant les propriétés algébriques des fonctions hyperboliques.",
   "concepts": [
     "fonctions hyperboliques inverses",
-    "identités trigonométriques hyperboliques",
-    "fonctions circulaires inverses",
-    "fonctions hyperboliques"
+    "fonctions hyperboliques",
+    "formules de duplication",
+    "formules de triplication",
+    "domaine de définition",
+    "bijection"
   ],
   "methods": [
-    "vérification d'égalité",
-    "simplification d'expression"
+    "substitution de variable",
+    "utilisation des formules de duplication",
+    "utilisation des formules de triplication",
+    "vérification de la définition des expressions"
   ],
   "objects": [
-    "fonction Argth",
-    "fonction Argsh",
-    "expression polynomiale"
+    "fonction arc-tangente hyperbolique",
+    "fonction arc-sinus hyperbolique",
+    "tangente",
+    "sinus",
+    "polynôme de degré 3"
   ],
-  "content_hash": "326db8d38a9b6be617c24b53da47deb6d50e8308071a40d90b73d71be4bb9b57",
-  "model": "mistral-small3.2:24b",
-  "indexed_at": "2026-04-29T00:05:05.797Z",
+  "content_hash": "8d6704253b33b046609b5482ed875d7db0b27faef50b8cb4ef5c31daaf8b32e4",
+  "model": "qwen3.8:27b",
+  "indexed_at": "2026-12-30T14:29:20.144Z",
   "previous_content_hash": "e507a71e4ff1cfb80e4ab5c19083217696c327572dd016e626052ac397676136",
   "revalidated_at": "2026-09-01T13:56:31.704Z"
 }
