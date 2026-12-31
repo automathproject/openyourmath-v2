@@ -70,6 +70,12 @@ export const MACRO_REGISTRY = [
   { name: "Ker", value: "\\mathrm{Ker}" },
   { name: "id", value: "\\mathrm{id}" },
   { name: "Id", value: "\\mathrm{Id}" },
+  // Algèbre linéaire, sources amscc. \operatorname plutôt que \mathrm : il
+  // ménage l'espace de « \rg f » et de « \Tr A ».
+  { name: "rg", value: "\\operatorname{rg}" },
+  { name: "Mat", value: "\\operatorname{Mat}" },
+  { name: "Tr", value: "\\operatorname{Tr}" },
+  { name: "Sp", value: "\\operatorname{Sp}" },
 
   // Fonctions trigonométriques / hyperboliques
   { name: "cotan", value: "\\mathrm{cotan}" },
