@@ -46,18 +46,29 @@ export function tests(tirages, lignes) {
 
 const TEMPS = { x: [0, 3], pasX: 0.5, nom: "t, en minutes" };
 
-export function courbeRepartition(f) {
-  const cadre = { ...TEMPS, y: [-0.2, 1.4], pasY: 0.2 };
-  return repere({ ...cadre, description: "Courbe de votre formule entre 0 et 3 minutes" }, (X, Y) =>
-    f ? graphe(f, cadre.x, cadre.y, X, Y, "courbe") : "");
+// Courbe de la formule d’un défi, sans la courbe à obtenir. connue : courbe que l’élève a déjà calculée.
+export function courbeEssai(f, { x, pasX, nom, description, connue }) {
+  const y = [-0.2, 1.4];
+  return repere({ x, y, pasX, pasY: 0.2, nom, description }, (X, Y) =>
+    (connue ? graphe(connue, x, y, X, Y, "reference") : "") + (f ? graphe(f, x, y, X, Y, "courbe") : ""));
 }
-
-// Lecture d’un tirage : de U, sur l’axe vertical, à l’instant t où F(t) = U.
 export function lectureInverse(F, u, t) {
   const cadre = { ...TEMPS, y: [0, 1], pasY: 0.2 };
   return repere({ ...cadre, description: `Pour U = ${fr(u)}, la courbe de F donne t = ${fr(t)}` }, (X, Y) =>
     graphe(F, cadre.x, [0, 1.001], X, Y, "reference") +
     `<path class="lu" d="M${X(0)} ${Y(u)}H${X(t)}V${Y(0)}"/><circle class="point" cx="${X(t)}" cy="${Y(u)}" r="4"/>`);
+}
+// points : couples (U, instant lu) ; ceux dont l’instant est dans [a, b[ ressortent.
+export function lectureReguliere(F, points, [a, b]) {
+  const cadre = { ...TEMPS, y: [0, 1], pasY: 0.2 };
+  return repere({ ...cadre, description: `${points.length} valeurs de U lues sur la courbe de F ; fenêtre de ${fr(a)} à ${fr(b)} minutes` }, (X, Y) => {
+    const dedans = ([, t]) => t >= a && t < b;
+    const trait = ([v, t], classe) => `<path class="${classe}" d="M${X(0)} ${Y(v).toFixed(1)}H${X(t).toFixed(1)}V${Y(0)}"/>`;
+    return `<rect class="fenetre" x="${X(a)}" y="${Y(1)}" width="${X(b) - X(a)}" height="${Y(0) - Y(1)}"/>` +
+      points.map((p) => trait(p, dedans(p) ? "lu plein" : "lu pale")).join("") +
+      `<rect class="bande" x="${X(0) - 3}" y="${Y(F(b))}" width="6" height="${Y(F(a)) - Y(F(b))}"/>` +
+      graphe(F, cadre.x, [0, 1.001], X, Y, "reference");
+  });
 }
 // Solution de F(t) = u par dichotomie : la page ne contient pas la formule cherchée.
 export function inverser(F, u) {

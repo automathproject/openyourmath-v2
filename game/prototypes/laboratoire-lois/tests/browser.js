@@ -20,7 +20,10 @@ try {
   const erreurs = [];
   const page = async (viewport) => {
     const p = await browser.newPage({ viewport });
-    p.on("pageerror", (e) => erreurs.push(e.message));
+    p.on("pageerror", (e) => {
+      erreurs.push(e.message);
+      console.error("Erreur dans la page :", e.message);
+    });
     p.on("console", (m) => m.type() === "error" && !/400/.test(m.text()) && erreurs.push(m.text()));
     p.setDefaultTimeout(9000);
     await p.goto(url);
@@ -61,6 +64,7 @@ try {
     await p.click(`.cartes [data-atelier=${id}]`);
     await p.locator("#tous").waitFor();
   };
+  const nombre = async (p, selecteur) => parseFloat((await p.locator(selecteur).innerText()).replace(/\s/g, "").replace(",", "."));
   const secret = async (p) => {
     await p.click("#personal");
     await p.waitForSelector("#secret:not([hidden])");
@@ -71,15 +75,19 @@ try {
   const a = await page({ width: 1200, height: 800 });
   await capture(a, "accueil");
   await ouvrir(a, "attente");
-  await a.waitForSelector("math-field");
-  await capture(a, "repartition-vide");
-  await valider(a, "e^-2t");
-  await a.getByText(/événement contraire/).waitFor();
-  assert(await a.isDisabled("#valider"), "Une réponse refusée ne se renvoie pas");
-  await capture(a, "repartition-refus");
-  await valider(a, "1-e^-2t");
-  await a.locator("[data-id=simulateur]").waitFor();
-  assert.equal(await a.innerText("#score"), "8");
+  await a.waitForSelector("#choix");
+  assert.match(await a.innerText("#valeurFenetre"), /De 0,0 à 0,5 min : 13 instants sur 20\. Bande sur l’axe de U : de 0,00 à 0,63/);
+  await capture(a, "lecture");
+  await a.fill("#depart", "1.5");
+  assert.match(await a.innerText("#valeurFenetre"), /De 1,5 à 2,0 min : 1 instant sur 20/);
+  await a.locator("#choix label", { hasText: "est croissante" }).click();
+  await a.click("#choix button.primary");
+  await a.getByText(/est croissante elle aussi/).waitFor();
+  await capture(a, "lecture-refus");
+  await a.locator("#choix label", { hasText: "tombe entre" }).click();
+  await a.click("#choix button.primary");
+  await a.locator("[data-id=simulateur] math-field").waitFor();
+  assert.equal(await a.innerText("#score"), "4");
   await essayer(a, "0,5");
   await a.getByText(/ne contient pas U/).waitFor();
   await valider(a, "-2ln(1-U)");
@@ -94,7 +102,7 @@ try {
   await b.getByText("Reprendre avec un code").click();
   await b.fill("#resumePlayer input", cle);
   await b.click("#resumePlayer button");
-  await b.getByText("En cours, étape 2 sur 3").waitFor();
+  await b.getByText("En cours, étape 2 sur 4").waitFor();
   await capture(b, "cartes-mobile");
   await ouvrir(b, "attente");
   await b.waitForSelector("math-field");
@@ -111,9 +119,41 @@ try {
   await capture(b, "preuve-mobile");
   await b.locator("#choix label", { hasText: "est uniforme sur" }).click();
   await b.click("#choix button.primary");
+  await b.locator("[data-id=aberrantes] math-field").waitFor();
+  await b.setViewportSize({ width: 1200, height: 800 });
+  await valider(b, "tan(U)");
+  await b.getByText(/1,56/).first().waitFor();
+  await capture(b, "aberrantes-refus");
+  await essayer(b, "tan(pi(U-1/2>))");
+  const dehors = await nombre(b, ".mesures tbody tr:nth-child(3) td:nth-child(2)");
+  assert(Math.abs(dehors - 3.2) < 0.9, String(dehors));
+  assert.equal(await nombre(b, ".mesures tbody tr:nth-child(3) td:nth-child(3)"), 3.2);
+  await capture(b, "aberrantes");
+  await b.setViewportSize({ width: 375, height: 760 });
+  await capture(b, "aberrantes-mobile");
+  await b.click("#valider");
   await b.waitForSelector("#bilan");
-  assert.equal(await b.innerText("#score"), "26");
+  assert.equal(await b.innerText("#score"), "30");
   await capture(b, "bilan-mobile");
+
+  // Défi de l’atelier 2 : coût annoncé avant chaque indication, points à part, loi visée absente.
+  await b.locator("[data-id=sachant] math-field").waitFor();
+  await b.getByText(/pour une indication\s: coûte 2 points/).waitFor();
+  await b.click("#indication");
+  await b.getByText("8 points en jeu").waitFor();
+  await b.getByText(/plus précise\s: coûte 2 points/).waitFor();
+  await valider(b, "-ln(1-U)/2");
+  await b.getByText(/sans condition/).waitFor();
+  assert.equal(await b.locator("[data-id=sachant] path.reference").count(), 0);
+  await capture(b, "defi-sachant-mobile");
+  await b.setViewportSize({ width: 1200, height: 800 });
+  await essayer(b, "-ln(1-(1-e^-2>)U)/2");
+  assert(Math.abs(await nombre(b, "[data-id=sachant] .mesures tbody tr:nth-child(2) td:last-child") - 1) < 0.02);
+  await capture(b, "defi-sachant");
+  await b.click("#valider");
+  await b.getByText("6 points", { exact: true }).waitFor();
+  assert.equal(await b.innerText("#score"), "30");
+  await b.setViewportSize({ width: 375, height: 760 });
 
   // Atelier 3, au téléphone puis sur grand écran.
   await ouvrir(b, "moyenne");
@@ -147,6 +187,11 @@ try {
   await c.waitForSelector("#bilan");
   assert.equal(await c.innerText("#score"), "28");
   await capture(c, "bilan2");
+  await essayer(c, "e^-x");
+  await capture(c, "defi-maximum-refus");
+  await valider(c, "e^-e^-x");
+  await c.getByText(/loi de Gumbel/).waitFor();
+  await capture(c, "defi-maximum");
   // Le bouton Retour ramène aux cartes, sans perdre la partie ; Suivant revient à l’atelier.
   await c.goBack();
   await c.getByText("Terminé", { exact: true }).waitFor();
@@ -202,6 +247,13 @@ try {
   await d.waitForSelector("#bilan");
   assert.equal(await d.innerText("#score"), "26");
   await capture(d, "bilan3");
+  await essayer(d, "2racine1+(1+2U)^3");
+  await capture(d, "defi-antithetique-essai");
+  await essayer(d, "racine1+(1+2U)^3>>+racine1+(3-2U)^3");
+  assert(Math.abs(await nombre(d, "[data-id=antithetique] .mesures tbody tr:nth-child(2) td:nth-child(2)") - 0.21) < 0.02);
+  await capture(d, "defi-antithetique");
+  await d.click("#valider");
+  await d.getByText(/méthode des variables antithétiques/).waitFor();
 
   // Atelier 5 : distance au téléphone, le reste sur grand écran.
   await d.setViewportSize({ width: 375, height: 760 });
@@ -237,10 +289,17 @@ try {
   await d.click("#choix button.primary");
   await d.waitForSelector("#bilan");
   await capture(d, "bilan4-mobile");
+  await valider(d, "G^2");
+  await d.getByText(/choisis d’avance/).waitFor();
+  await capture(d, "defi-deux-mobile");
+  await d.setViewportSize({ width: 1200, height: 800 });
+  await essayer(d, "3G^2>-2G^3");
+  await capture(d, "defi-deux");
+  await d.click("#valider");
+  await d.getByText(/loi binomiale/).waitFor();
 
   // Atelier 1, ouvert à l’arrivée.
   const e = await page({ width: 1200, height: 800 });
-  const nombre = async (p, selecteur) => parseFloat((await p.locator(selecteur).innerText()).replace(/\s/g, "").replace(",", "."));
   await ouvrir(e, "premieres");
   await e.locator("[data-id=uniforme] math-field").waitFor();
   await capture(e, "uniforme-vide");
@@ -286,23 +345,16 @@ try {
     await capture(e, "proportion-" + n);
   }
   await e.click("#valider");
-  await e.locator("[data-id=aberrantes] math-field").waitFor();
-  await valider(e, "tan(U)");
-  await e.getByText(/1,56/).first().waitFor();
-  await capture(e, "aberrantes-refus");
-  await essayer(e, "tan(pi(U-1/2>))");
-  const dehors = await nombre(e, ".mesures tbody tr:nth-child(3) td:nth-child(2)");
-  assert(Math.abs(dehors - 3.2) < 0.9, String(dehors));
-  assert.equal(await nombre(e, ".mesures tbody tr:nth-child(3) td:nth-child(3)"), 3.2);
-  await capture(e, "aberrantes");
   await e.setViewportSize({ width: 375, height: 760 });
-  await capture(e, "aberrantes-mobile");
-  await e.click("#valider");
   await e.waitForSelector("#bilan");
-  assert.equal(await e.innerText("#score"), "33");
+  assert.equal(await e.innerText("#score"), "25");
   assert.match(await e.locator("[data-id=uniforme] pre").innerText(), /^U = rand\(\)\nX = 15 \+ 25\*U$/);
-  assert.equal(await e.locator(".bon pre").count(), 4);
+  assert.equal(await e.locator(".bon pre").count(), 3);
   await capture(e, "bilan1-mobile");
+  await essayer(e, "15+25U");
+  await capture(e, "defi-dernier-mobile");
+  await valider(e, "15+25racineU");
+  await e.getByText(/Un seul tirage suffit donc/).waitFor();
 
   // Atelier 6 : programmes lus au téléphone, puis sur grand écran.
   await ouvrir(e, "programme");
@@ -340,6 +392,21 @@ try {
   assert.equal(await e.innerText("#score"), "36,5");
   await e.getByText("1,5 point", { exact: true }).waitFor();
   await capture(e, "bilan6-mobile");
+  for (const n of [1, 2, 3]) {
+    await e.click("#indication");
+    await e.waitForFunction((k) => document.querySelectorAll(".appel .parle").length === k, n);
+  }
+  await e.getByText("4 points en jeu").waitFor();
+  await capture(e, "defi-memoire-mobile");
+  await e.locator("#choix label", { hasText: "La loi exponentielle" }).filter({ hasNotText: "décalée" }).click();
+  await e.click("#choix button.primary");
+  await e.getByText(/absence de mémoire/).waitFor();
+  await e.click("#tous");
+  await e.getByText("Défi : 4 / 10").waitFor();
+  await e.waitForFunction(() => [...document.querySelectorAll(".carte img")].every((i) => i.naturalWidth > 0));
+  await capture(e, "cartes-defis-mobile");
+  await e.setViewportSize({ width: 1200, height: 800 });
+  await capture(e, "cartes-defis");
 
   // Classe : deux élèves, l’enseignant suit et clôture. Un sondage ne gêne pas la saisie.
   const prof = await page({ width: 1200, height: 800 });
@@ -368,16 +435,20 @@ try {
   await capture(eleves[1], "attente-ouverture-mobile");
   await eleves[0].click("#indication");
   await eleves[0].locator(".appel .parle").waitFor();
-  await valider(eleves[0], "2e^-2t");
-  await valider(eleves[1], "1-e^-2t");
-  // Attendre l’étape suivante : sinon la saisie part dans le champ qui va disparaître.
+  const choisir = async (p, texte) => {
+    await p.locator("#choix label", { hasText: texte }).click();
+    await p.click("#choix button.primary");
+  };
+  await capture(eleves[1], "lecture-mobile");
+  await choisir(eleves[0], "sont les plus fréquentes");
+  await choisir(eleves[1], "tombe entre");
   await eleves[1].locator("[data-id=simulateur] math-field").waitFor();
   await essayer(eleves[1], "U");
   await taper(eleves[1], "-ln(1-");
   const brouillon = await contenu(eleves[1]);
   await eleves[1].waitForTimeout(3500);
   assert.equal(await contenu(eleves[1]), brouillon);
-  await prof.getByText(/C’est la densité/).waitFor();
+  await prof.getByText(/aucune valeur n’est favorisée/).waitFor();
   await prof.getByText(/1 erreur, 1 indication/).waitFor();
   await capture(prof, "enseignant");
   await prof.click("[data-atelier=programme]");
@@ -410,11 +481,11 @@ try {
   const secours = await browser.newPage({ viewport: { width: 1000, height: 800 } });
   await secours.route("**/mathlive.min.js", (route) => route.abort());
   await secours.goto(url);
-  await secours.click("[data-atelier=attente]");
-  await secours.fill("#champ input", "1-e^(-2t)");
+  await secours.click("[data-atelier=premieres]");
+  await secours.fill("#champ input", "15+25*U");
   await secours.press("#champ input", "Enter");
   await secours.click("#valider");
-  await secours.locator("[data-id=simulateur]").waitFor();
+  await secours.locator("[data-id=bernoulli] #choix").waitFor();
   assert.equal(await secours.innerText("#score"), "10");
   await capture(secours, "secours");
   console.log("Laboratoire des lois · clavier, refus, reprise, téléphone, classe, clavier à l’écran et champ de secours vérifiés.");

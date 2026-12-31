@@ -1,6 +1,6 @@
 # Fiche pédagogique
 
-**Prérequis, atelier 1 :** loi uniforme, variance d’une somme de variables indépendantes, primitive de $\frac{1}{1+x^2}$. **Atelier 2 :** densité, fonction de répartition, loi exponentielle, logarithme. **Atelier 3 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement). **Atelier 4 :** théorème de transfert, loi des grands nombres, théorème central limite, table de la loi normale. **Atelier 5 :** densité d’un couple, coordonnées polaires, inversion (atelier 2), intervalle de confiance (atelier 4).
+**Prérequis, atelier 1 :** loi uniforme, variance d’une somme de variables indépendantes. **Atelier 2 :** densité, fonction de répartition, loi exponentielle, logarithme, primitive de $\frac{1}{1+x^2}$. **Atelier 3 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement). **Atelier 4 :** théorème de transfert, loi des grands nombres, théorème central limite, table de la loi normale. **Atelier 5 :** densité d’un couple, coordonnées polaires, inversion (atelier 2), intervalle de confiance (atelier 4).
 **Matériel :** un écran par élève ou par binôme, du papier. **Durée prévue :** 15 à 20 min par atelier (non mesurée).
 
 ## Déroulement
@@ -17,9 +17,6 @@
 | $15+40U$ | Borne supérieure confondue avec la longueur de l’intervalle |
 | « L’équipe A seulement » | Le test $U<p$ appris comme une recette, sans calcul de probabilité |
 | $0{,}16/n$ ou $0{,}4\sqrt n$ | Variance prise pour l’écart type, ou nombre $K$ pris pour la proportion $K/n$ |
-| $\frac1\pi\arctan(U)+\frac12$ | $F$ appliquée à $U$, au lieu de $F^{-1}$ |
-
-**Étape 4 :** elle utilise l’inversion, que l’atelier 2 fait découvrir pas à pas. La question rappelle le résultat. Avec un groupe peu à l’aise, faire l’atelier 2 d’abord et revenir ensuite : les ateliers gardent leur avancement.
 
 **À retenir :** un programme juste ne donne presque jamais la valeur exacte. On juge un écart en le comparant à l’écart type.
 
@@ -27,11 +24,16 @@
 
 | Réponse | Ce qu’elle révèle |
 |---|---|
-| $e^{-2t}$ pour $F$ | Confusion entre $\mathrm P(T>t)$ et $\mathrm P(T\le t)$ |
+| « Les valeurs de $U$ proches de $0$ sont les plus fréquentes » | Le resserrement des instants attribué au hasard, et non à la pente de $F$ |
+| « $F$ est croissante » | Propriété vraie, mais qui ne donne pas la loi : $T=U$ est croissante aussi |
 | $1-e^{-2U}$ | $F$ appliquée à $U$ au lieu de son inverse |
 | $-2\ln(1-U)$ | Paramètre et moyenne confondus, ou équation mal résolue |
 | $\frac12\ln(1-U)$ | Signe de $\ln$ sur $]0,1[$ |
 | « Même moyenne, donc même loi » | $T=U$ a aussi pour moyenne $0{,}5$ |
+| $\frac1\pi\arctan(U)+\frac12$ | $F$ appliquée à $U$, au lieu de $F^{-1}$ |
+| $\tan(\frac{\pi U}2)$ | $F$ calculée en intégrant depuis $0$ : la moitié négative est oubliée |
+
+**Étape 1 :** elle porte l’idée de l’atelier. Projeter la figure, placer la fenêtre entre 0 et 0,5 min, puis entre 1,5 et 2 min : même durée, mais la bande sur l’axe de $U$ passe de 0,63 à 0,03. **Étape 4 :** la méthode n’est pas rappelée. Un élève bloqué doit revenir à l’équation $F(t)=U$ de l’étape 2.
 
 **À retenir :** l’histogramme repère une erreur, il ne prouve pas la loi. La page ne corrige pas la rédaction.
 
@@ -100,7 +102,24 @@ Le laboratoire se passe avant le départ : on y programme le simulateur que le C
 
 ## Indications
 
-Chaque question a deux ou trois indications : la première rappelle une idée, la dernière décrit la méthode. Aucune ne donne la réponse. Elles coûtent en tout 10 % des points de la question, quel que soit le nombre d’indications ouvertes : 1 point sur 10, ou 0,5 sur 5. C’est assez pour chercher d’abord, et moins cher qu’une réponse fausse : un élève bloqué a intérêt à demander de l’aide plutôt qu’à deviner. Le tableau de suivi montre combien chacun en a ouvert : si la moitié de la classe ouvre la dernière, mieux vaut une explication au tableau.
+Chaque question a deux ou trois indications : la première rappelle une idée, la dernière décrit la méthode. Aucune ne donne la réponse. Hors défis, elles coûtent en tout 10 % des points de la question, quel que soit le nombre d’indications ouvertes : 1 point sur 10, ou 0,5 sur 5. C’est assez pour chercher d’abord, et moins cher qu’une réponse fausse : un élève bloqué a intérêt à demander de l’aide plutôt qu’à deviner. Le tableau de suivi montre combien chacun en a ouvert : si la moitié de la classe ouvre la dernière, mieux vaut une explication au tableau.
+
+Dans les défis, les trois indications coûtent 2 points **chacune** et vont plus loin : l’idée, l’équation, puis le dernier calcul. Avec les trois, il reste 4 points sur 10 pour une réponse juste du premier coup.
+
+## Défis
+
+Chaque atelier se termine par une question facultative, sur 10 points comptés à part. Elle s’ouvre quand les autres étapes sont finies. La loi visée n’est pas affichée : demander le calcul sur papier.
+
+| Atelier | Réponse | Erreur à discuter |
+|---|---|---|
+| 1 | $15+25\sqrt U$ | $15+25U^2$ : fonction de répartition appliquée au lieu d’être inversée |
+| 2 | $-\frac12\ln\left(1-(1-e^{-2})U\right)$ | $-\frac12\ln(1-U)$ : condition oubliée |
+| 3 | $e^{-e^{-x}}$ | Attendre une loi normale : le théorème central limite parle de sommes, pas de maximums |
+| 4 | $h(1+2U)+h(3-2U)$ | Somme de deux estimateurs de $I$ au lieu de leur moyenne |
+| 5 | $3G^2-2G^3$ | $3G^2(1-G)$ : le cas des trois réussites oublié |
+| 6 | Loi exponentielle de paramètre $2$ | « Plus étalée, car on ne garde que les longues attentes » |
+
+Le défi 3 est le plus difficile. Il utilise la caractérisation de la convergence en loi par les fonctions de répartition.
 
 ## Ordre conseillé
 

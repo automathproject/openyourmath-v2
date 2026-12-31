@@ -1,6 +1,6 @@
 // Atelier 1, les premières lois. Référence mathématique : exercice Pr5u.
 import references from "../../exercices/references.json" with { type: "json" };
-import { jugerCauchy, jugerEcartProportion, jugerUniforme } from "../jugement.js";
+import { jugerEcartProportion, jugerUniforme } from "../jugement.js";
 import { choix, formule } from "../types.js";
 
 const { bornes, p } = references.premieres;
@@ -11,12 +11,11 @@ export default {
   ouverture: { qui: "La colonelle", texte: "La machine ne sait tirer qu’un nombre entre $0$ et $1$. Ce soir, il me faut des heures d’arrivée et des contrôles. Fabriquez-les." },
   situation: {
     texte: [
-      "Vous programmez un simulateur d’entraînement pour un poste de contrôle routier : heure d’arrivée d’un convoi, choix des véhicules à contrôler, mesures aberrantes.",
+      "Vous programmez un simulateur d’entraînement pour un poste de contrôle routier : heure d’arrivée d’un convoi, choix des véhicules à contrôler.",
       "L’ordinateur ne sait produire qu’une chose : un nombre $U$, uniforme entre $0$ et $1$. Tout le reste se fabrique à partir de lui. En Python, l’instruction `U = rand()` donne un tirage de $U$.",
     ],
     bornes,
     p,
-    densite: "1/(π(1+x^2))",
   },
   etapes: [
     formule({
@@ -96,36 +95,7 @@ proportion = K / n`,
         texte: "$K$ suit la loi binomiale $\\mathcal B(n\\,;0{,}2)$, de variance $n\\times 0{,}2\\times 0{,}8=0{,}16\\,n$. Donc $\\mathrm{Var}(K/n)=\\frac{0{,}16}{n}$ et $\\sigma_n=\\frac{0{,}4}{\\sqrt n}$. Pour $n=10\\,000$, $\\sigma_n=0{,}004$ : une proportion de $0{,}206$ n’a rien d’anormal, alors que $0{,}22$, à $5$ écarts types, signalerait une erreur de programme.",
       },
     }),
-    formule({
-      id: "aberrantes",
-      titre: "Des mesures aberrantes",
-      question: "Pour éprouver le programme, on veut des mesures parfois énormes, de loi de Cauchy. Rappel : si une fonction de répartition $F$ est continue et strictement croissante, la solution $x$ de $F(x)=U$ a pour fonction de répartition $F$. Calculez $F$ sur papier, puis écrivez la formule en $U$.",
-      variable: "U",
-      saisie: { touches: ["calcul", "fonctions"], lettres: ["U"] },
-      membre: "X=",
-      juger: (x) =>
-        jugerCauchy(x, {
-          degres: "Ici, les angles sont en radians.",
-          erreurs: [
-            { formule: "arctan(U)/π+1/2", message: "Vous avez appliqué $F$ à $U$ : vos valeurs restent entre $0{,}5$ et $0{,}75$. Il faut faire l’inverse, trouver $x$ pour lequel $F(x)=U$." },
-            { formule: "arctan(U)/π", message: "Vous avez appliqué une primitive de $f$ à $U$. Il faut faire l’inverse, trouver $x$ pour lequel $F(x)=U$." },
-            { formule: "1/(π(1+U^2))", message: "Vous avez appliqué la densité à $U$. Partez plutôt de l’équation $F(x)=U$." },
-            { formule: "tan(U)", message: "Vos valeurs restent entre $0$ et $1{,}56$. Reprenez $F$ : par quoi l’arctangente est-elle divisée, et que vaut $F(0)$ ?" },
-            { formule: "tan(U-1/2)", message: "Vos valeurs restent entre $-0{,}55$ et $0{,}55$. Dans $F$, l’arctangente est divisée par un nombre que vous avez perdu." },
-            { formule: "tan((U-1/2)/π)", message: "Vos valeurs restent proches de $0$. Pour isoler l’arctangente, faut-il diviser ou multiplier ?" },
-            { formule: "πtan(U-1/2)", message: "Vos valeurs restent entre $-1{,}72$ et $1{,}72$. Isolez d’abord l’arctangente, et prenez la tangente en dernier." },
-            { formule: "tan(πU/2)", message: "Toutes vos valeurs sont positives. $F(x)$ s’obtient en intégrant depuis $-\\infty$, pas depuis $0$ : que vaut $F(0)$ ?" },
-            { formule: "arctan(π(U-1/2))", message: "L’équation est bien résolue jusqu’à $\\arctan(x)$. Il reste à trouver $x$." },
-          ],
-        }),
-      correction: {
-        formule: "tan(π(U-1/2))",
-        python: `U = rand()
-X = tan(pi*(U - 1/2))`,
-        texte: "$F(x)=\\displaystyle\\int_{-\\infty}^x\\frac{\\mathrm{d}s}{\\pi(1+s^2)}=\\frac1\\pi\\arctan(x)+\\frac12$. L’équation $F(x)=U$ donne $\\arctan(x)=\\pi\\left(U-\\frac12\\right)$, puis $x=\\tan\\left(\\pi\\left(U-\\frac12\\right)\\right)$. Image : un projecteur placé à $1$ m d’un mur s’arrête dans une direction au hasard ; $x$ est la position de la tache sur le mur. Près de la parallèle au mur, elle part très loin.",
-      },
-    }),
   ],
-  cloture: { qui: "Le sergent", texte: "Tout ça avec `rand()` ? Je garde la recette : étirer, décaler, comparer, inverser." },
-  bilan: "Sur papier et sans regarder les corrections : écrivez comment simuler la loi uniforme sur $[a,b]$, la loi de Bernoulli de paramètre $p$ et la loi binomiale. Calculez ensuite la proportion des valeurs d’une loi de Cauchy qui sortent de $[-20,20]$, et comparez-la à celle de la page.",
+  cloture: { qui: "Le sergent", texte: "Tout ça avec `rand()` ? Je garde la recette : étirer, décaler, comparer." },
+  bilan: "Sur papier et sans regarder les corrections : écrivez comment simuler la loi uniforme sur $[a,b]$, la loi de Bernoulli de paramètre $p$ et la loi binomiale. Calculez ensuite l’écart type de $K/n$ pour un paramètre $p$ quelconque. Que devient-il si $n$ est multiplié par $4$ ?",
 };

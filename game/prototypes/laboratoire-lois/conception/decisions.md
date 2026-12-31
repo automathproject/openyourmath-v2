@@ -39,6 +39,13 @@
 | D36 | Accès aux ateliers par six cartes illustrées, sur l’accueil et pendant la partie, à la place de la liste et des onglets. L’enseignant garde ses onglets | Demande d’une interface plus imagée par le concepteur ; forme proposée par l’IA | À valider à l’écran |
 | D37 | Une carte de l’accueil ouvre directement une partie dans l’atelier choisi. Une partie reprise ou une séance de classe s’ouvre sur les cartes | Proposition de l’IA | À valider à l’écran |
 | D38 | « Lire un programme » : le sergent ouvre avec l’erreur courante (« aucun message d’erreur, donc c’est bon »), la colonelle conclut toute la série | Proposition de l’IA | À valider à l’écran |
+| D39 | Atelier 2 refait autour de l’inversion : comprendre la méthode, l’appliquer, comparer deux formules, puis la réutiliser seul pour la loi de Cauchy, déplacée depuis l’atelier 1 (qui passe à trois étapes, sur 30). Remplace D22 sur ce point | Insatisfaction du concepteur ; diagnostic et plan proposés par l’IA, acceptés | Validé |
+| D40 | Le calcul de $F$ pour la loi exponentielle n’est plus noté : il se récitait. L’élève calcule celle de la loi de Cauchy | Proposition de l’IA, acceptée | Validé |
+| D41 | Les points de l’étape retirée restent acquis dans les parties commencées en ligne | Proposition de l’IA | Proposé |
+| D42 | Des questions plus difficiles, car le jeu est plus facile d’accès que le notebook | Demande du concepteur | Validé |
+| D43 | Un défi facultatif à la fin de chaque atelier, 10 points à part, sans la loi visée à l’écran | Proposition de l’IA, acceptée avec les six questions | Validé |
+| D44 | Les indications des défis coûtent plus cher que les autres et aident à résoudre la question | Demande du concepteur | Validé |
+| D45 | Trois indications par défi, 2 points chacune : l’idée, l’équation, puis le dernier calcul. Réussir rapporte toujours au moins 1 point | Proposition de l’IA | Hypothèse, à éprouver en classe |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

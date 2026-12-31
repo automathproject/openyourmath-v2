@@ -364,6 +364,21 @@ svg text {
   stroke-dasharray: 5 4;
   fill: none;
 }
+.lu.plein {
+  stroke-dasharray: none;
+  stroke-width: 1.6;
+}
+.lu.pale {
+  stroke: var(--barres);
+  stroke-dasharray: none;
+  stroke-width: 1;
+}
+.fenetre {
+  fill: var(--fond);
+}
+.bande {
+  fill: var(--accent);
+}
 .point {
   fill: var(--accent);
 }
@@ -554,6 +569,9 @@ nav button[aria-current] {
 }
 .fait {
   color: var(--juste);
+}
+.bonus {
+  color: var(--accent);
 }
 .carte.finie {
   border-color: var(--juste);

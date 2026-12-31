@@ -7,16 +7,18 @@
       "uniforme": "la loi uniforme sur $[15,40]$",
       "bernoulli": "Quelles équipes simulent la bonne loi",
       "proportion": "l'écart type de la proportion $K/n$",
-      "aberrantes": "loi de Cauchy"
+      "dernier": "l'heure d'arrivée du dernier des deux"
     }
   },
   "attente": {
     "uuid": "Lb2x",
     "taux": 2,
     "etapes": {
-      "repartition": "fonction de répartition $F$",
+      "lecture": "la même loi que $T$",
       "simulateur": "fonction de $U$ qui a la même loi",
-      "preuve": "Un autre élève utilise"
+      "preuve": "Un autre élève utilise",
+      "aberrantes": "loi de Cauchy",
+      "sachant": "la loi de $T$ sachant que $T\\leq 1$"
     }
   },
   "moyenne": {
@@ -25,7 +27,8 @@
     "etapes": {
       "standardiser": "converge en loi vers la loi $\\mathcal N(0,1)$",
       "borne": "le plus grand réel $b(n)$",
-      "cauchy": "loi de Cauchy"
+      "cauchy": "loi de Cauchy",
+      "maximum": "la plus longue des $n$ attentes"
     }
   },
   "integrale": {
@@ -34,7 +37,8 @@
     "etapes": {
       "estimateur": "dont l'espérance est $I$",
       "intervalle": "la demi-largeur $e$",
-      "rejet": "Méthode du rejet"
+      "rejet": "Méthode du rejet",
+      "antithetique": "Variables antithétiques"
     }
   },
   "largage": {
@@ -44,7 +48,8 @@
     "etapes": {
       "distance": "$G(r)=\\mathrm{P}(D\\leq r)$",
       "impact": "la même loi que le couple $(X,Y)$",
-      "couple": "les deux écarts avec le cosinus"
+      "couple": "les deux écarts avec le cosinus",
+      "deux": "au moins deux d'entre eux"
     }
   },
   "programme": {
@@ -57,7 +62,8 @@
       "normalisation": "\\texttt{density=True}",
       "cumul": "moyennes successives",
       "fonction": "Comment définir \\texttt{Y}",
-      "appels": "de nouveaux tirages pour le second écart"
+      "appels": "de nouveaux tirages pour le second écart",
+      "memoire": "tant que $T<1$"
     }
   }
 }

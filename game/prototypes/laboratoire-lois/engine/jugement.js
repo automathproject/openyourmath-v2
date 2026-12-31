@@ -6,7 +6,6 @@ import { verifier } from "../public/vendor/maths.min.js";
 
 const N = 10_000;
 const uniformes = Float64Array.from({ length: N }, (_, k) => (k + 0.5) / N);
-const instants = Array.from({ length: 101 }, (_, k) => k / 20);
 export const TOLERANCE = 0.002;
 
 // La loi de la formule : ses valeurs, rangées, sur une grille régulière de ]0,1[.
@@ -43,18 +42,6 @@ function comparer(texte, { attendue, variables, erreurs }) {
   if (statut === "juste") return { juste: true };
   if (statut !== "faux") throw Error(message);
   if (erreurs.some((e) => e.message === message)) return { juste: false, message };
-}
-
-export function jugerRepartition(texte, { attendue, erreurs }) {
-  const formule = lire(texte, VARIABLES.t);
-  const valeurs = instants.map(formule.evaluer);
-  if (!valeurs.every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certains instants t ≥ 0.");
-  const verdict = comparer(texte, { attendue, erreurs, variables: { t: [0, 5] } });
-  if (verdict) return verdict;
-  if (Math.abs(valeurs[0]) > 0.001) return { juste: false, message: "Une attente est toujours positive. Que doit valoir $F(0)$ ? Et votre formule en $t=0$ ?" };
-  if (valeurs.some((y, k) => k && y < valeurs[k - 1] - 1e-9)) return { juste: false, message: "Votre courbe descend. Une fonction de répartition est croissante." };
-  if (valeurs.some((y) => y > 1.001)) return { juste: false, message: "Votre courbe dépasse $1$. Or $F(t)$ est une probabilité." };
-  return { juste: false, message: "Votre courbe part bien de $0$, mais sa dérivée n’est pas la densité de l’énoncé. Dérivez votre formule pour comparer." };
 }
 
 export function jugerSimulateur(texte, { repartition, esperance, erreurs }) {
@@ -291,4 +278,52 @@ export function jugerImpact(texte, { sigma, degres, erreurs }) {
   if (Math.abs(m) > 0.02 * sigma || Math.abs(s - sigma) > 0.01 * sigma)
     return { juste: false, message: `Votre formule a pour moyenne ${texteNombre(m)} et pour écart type ${texteNombre(s)}, au lieu de $0$ et $${sigma}$. Reprenez la distance, puis l’angle.` };
   return { juste: false, message: "La moyenne et l’écart type sont bons, mais la loi n’est pas normale. Comparez la forme de l’histogramme à la densité." };
+}
+
+// ---- Défis ----------------------------------------------------------------
+
+// repartition : fonction de répartition visée ; sinon : message, à partir des valeurs rangées.
+export function jugerLoi(texte, { repartition, erreurs, sinon }) {
+  const valeurs = loi(lireU(texte));
+  if (ecart(valeurs, repartition) <= TOLERANCE) return { juste: true };
+  return { juste: false, message: erreurDeLoi(valeurs, erreurs)?.message ?? sinon(valeurs) };
+}
+
+const abscisses = Array.from({ length: 121 }, (_, k) => (k - 40) / 10);
+export function jugerLimite(texte, { attendue, erreurs }) {
+  const valeurs = abscisses.map(lire(texte, VARIABLES.x).evaluer);
+  if (!valeurs.every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certains réels $x$.");
+  const verdict = comparer(texte, { attendue, erreurs, variables: { x: [-2, 5] } });
+  if (verdict) return verdict;
+  const refus = (message) => ({ juste: false, message });
+  if (valeurs.some((y) => y < -0.001 || y > 1.001)) return refus("Votre formule sort de $[0,1]$. Or $H(x)$ est une probabilité.");
+  if (valeurs.some((y, k) => k && y < valeurs[k - 1] - 1e-9)) return refus("Votre formule diminue quand $x$ augmente. Une fonction de répartition est croissante.");
+  return refus("Ce n’est pas la bonne limite. Écrivez d’abord $\\mathrm P(2L_n-\\ln n\\le x)$ pour $n$ fixé, puis faites tendre $n$ vers $+\\infty$.");
+}
+
+export function jugerAntithetique(texte, { reference, gain, erreurs }) {
+  const formule = lireU(texte), valeurs = loi(formule), W = lire(reference, VARIABLES.U);
+  if (valeurs[N - 1] - valeurs[0] < 1e-9) throw Error("Votre formule donne la même valeur à chaque tirage. Elle doit dépendre de $U$.");
+  const I = esperance(W), m = esperance(formule);
+  if (Math.abs(m - I) < 1e-6) {
+    const sigma = (v) => Math.sqrt(moyenne(v.map((x) => (x - I) ** 2)));
+    const [s, sW] = [sigma(valeurs), sigma(loi(W))];
+    if (s <= sW / gain) return { juste: true };
+    return { juste: false, message: `L’espérance est la bonne, mais l’écart type vaut ${texteNombre(s)}, contre ${texteNombre(sW)} pour $W$. Cherchez deux termes dont les erreurs se compensent.` };
+  }
+  const connue = erreurDeLoi(valeurs, erreurs);
+  if (connue) return { juste: false, message: connue.message };
+  if (Math.abs(m - I) < 0.005 * I) return { juste: false, message: "La moyenne est très proche de $I$, mais pas égale. N’utilisez pas de valeur arrondie." };
+  return { juste: false, message: `En moyenne, votre formule donne ${texteNombre(m)} au lieu de $6{,}23$. Quelle est l’espérance de chacun de vos termes ?` };
+}
+
+const probabilites = Array.from({ length: 101 }, (_, k) => k / 100);
+export function jugerReussite(texte, { attendue, erreurs }) {
+  const valeurs = probabilites.map(lire(texte, VARIABLES.G).evaluer);
+  if (!valeurs.every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certains $G$ entre $0$ et $1$.");
+  const verdict = comparer(texte, { attendue, erreurs, variables: { G: [0, 1] } });
+  if (verdict) return verdict;
+  if (valeurs.some((y) => y < -0.001 || y > 1.001)) return { juste: false, message: "Votre formule sort de $[0,1]$ pour certaines valeurs de $G$. Or c’est une probabilité." };
+  if (Math.abs(valeurs[100] - 1) > 0.001) return { juste: false, message: "Si $G=1$, les trois colis tombent assez près et la mission réussit toujours. Que donne votre formule ?" };
+  return { juste: false, message: "Ce n’est pas la bonne probabilité. Dressez la liste des cas de réussite, puis ajoutez leurs probabilités." };
 }

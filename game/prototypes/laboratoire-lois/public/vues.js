@@ -2,7 +2,7 @@
 // bouton : son essai. exige : [variable indispensable, message]. rappel(atelier) : une ligne d’énoncé.
 // essayer(f) : l’expérience ; dessiner(zone, essai, atelier) : ses figures.
 import { lire, VARIABLES } from "./formule.js";
-import { aireSousCourbe, courbeRepartition, histogramme, horsCadre, impacts, intervalles, inverser, lectureInverse, moyennesCourantes, nuage, tests } from "./figures.js";
+import { aireSousCourbe, courbeEssai, histogramme, horsCadre, impacts, intervalles, inverser, lectureInverse, lectureReguliere, moyennesCourantes, nuage, tests } from "./figures.js";
 import { attente, cauchy, densiteNormale, ecartNormal, integrale, largeurCentrale, moyennes, normale, repartitionNormale, resumes } from "./lois.js";
 import { math } from "./kit/math.js";
 
@@ -84,35 +84,26 @@ const proportion = {
   },
 };
 
-const aberrantes = {
-  bouton: `Tirer ${entier(TIRAGES)} mesures`,
-  exige: uniforme.exige,
-  rappel: () => "Densité : $f(x)=\\dfrac{1}{\\pi(1+x^2)}$ pour $x\\in\\mathbb{R}$",
-  essayer: uniforme.essayer,
-  dessiner(zone, essai, atelier) {
-    const densite = lire(atelier.situation.densite, { lettres: ["x"], ailleurs: {} }).evaluer;
-    const cadre = { debut: -20, fin: 20, classes: 80, pasX: 5, hauteur: 0.35, plafond: 1.2, densite, nom: "mesure X", description: "Histogramme de vos mesures et densité à obtenir" };
-    const finies = essai?.valeurs.filter(Number.isFinite);
-    const entre = (m) => finies.filter((x) => Math.abs(x) <= m).length / TIRAGES, exacte = (m) => integrale(densite, -m, m, 4000);
-    zone.innerHTML = `<figure><figcaption>${essai ? `Vos mesures : ${math(essai.tex)}` : "Vos mesures s’afficheront ici"}</figcaption>
- ${histogramme(finies, cadre)}${legende(["", "densité à obtenir"], essai && ["b", "vos tirages"])}
- ${essai ? tableau(["", "Vos tirages", "Loi voulue"], [
-   ["Valeurs positives", pourcent(finies.filter((x) => x > 0).length / TIRAGES), pourcent(0.5)],
-   ["Entre −1 et 1", pourcent(entre(1)), pourcent(exacte(1))],
-   ["Hors de [−20 ; 20]", pourcent(1 - entre(20)), pourcent(1 - exacte(20))],
-   ["Plus grand écart à 0", fr(Math.max(...finies.map(Math.abs)), 1), "sans limite"],
- ]) : ""}</figure>`;
-  },
-};
-
 // ---- Atelier 2 ------------------------------------------------------------
 
-const repartition = {
-  bouton: "Tracer la courbe",
-  rappel: ({ situation }) => `Densité : $${situation.densiteTex}$`,
-  dessiner(zone, essai) {
-    zone.innerHTML = `<figure><figcaption>${essai ? `Votre courbe : ${math(essai.tex)}` : "Votre courbe s’affichera ici"}</figcaption>${courbeRepartition(essai?.f)}</figure>
- ${essai ? tableau(null, [0, 3].map((t) => [`Valeur en t = ${t}`, fr(essai.f(t), 3)])) : ""}`;
+// Vingt valeurs de U régulièrement espacées, lues sur la courbe de F, et une fenêtre d’une demi-minute.
+const REGULIERES = Array.from({ length: 20 }, (_, k) => (k + 0.5) / 20), FENETRE = 0.5;
+let depart = 0;
+const lecture = {
+  dessiner(zone, _, atelier) {
+    const F = lire(atelier.situation.repartition, VARIABLES.t).evaluer;
+    const points = REGULIERES.map((v) => [v, inverser(F, v)]);
+    zone.innerHTML = `<figure class="etroite"><figcaption>20 valeurs de U, lues sur la courbe de F</figcaption><div id="reguliere"></div>
+ <label for="depart" id="valeurFenetre"></label><input id="depart" type="range" min="0" max="2.5" step="0.1" value="${depart}"></figure>`;
+    const curseur = zone.querySelector("#depart");
+    const montrer = () => {
+      depart = Number(curseur.value);
+      const [a, b] = [depart, depart + FENETRE], n = points.filter(([, t]) => t >= a && t < b).length;
+      zone.querySelector("#reguliere").innerHTML = lectureReguliere(F, points, [a, b]);
+      zone.querySelector("#valeurFenetre").textContent = `De ${fr(a, 1)} à ${fr(b, 1)} min : ${pluriel(n, "instant")} sur 20. Bande sur l’axe de U : de ${fr(F(a))} à ${fr(F(b))}.`;
+    };
+    curseur.oninput = montrer;
+    montrer();
   },
 };
 
@@ -123,7 +114,7 @@ const simulateur = {
   essayer: (f) => ({ valeurs: Array.from({ length: TIRAGES }, () => f(Math.random())) }),
   dessiner(zone, essai, atelier) {
     const { densite, esperance } = atelier.situation;
-    const F = lire(formuleDe(atelier, "repartition"), VARIABLES.t).evaluer;
+    const F = lire(atelier.situation.repartition, VARIABLES.t).evaluer;
     const cadre = { debut: -1, fin: 3, classes: 40, pasX: 0.5, hauteur: 2.25, plafond: 6, support: [0, 3], densite: lire(densite, VARIABLES.t).evaluer, nom: "t, en minutes", description: "Histogramme de vos attentes et densité à obtenir" };
     zone.innerHTML = `<figure><figcaption>${essai ? `Vos attentes : ${math(essai.tex)}` : "Vos attentes s’afficheront ici"}</figcaption>
  ${histogramme(essai?.valeurs, cadre)}${legende(["", "densité à obtenir"], essai && ["b", "vos tirages"])}${essai ? mesuresAttente(essai.valeurs, esperance, F, cadre) : ""}</figure>
@@ -151,6 +142,27 @@ function mesuresAttente(valeurs, esperance, F, cadre) {
   ])}
  ${absentes ? `<p>${pluriel(absentes, "tirage")} sans valeur : la formule n’est pas définie pour tous les U.</p>` : ""}${dehors(finies, cadre)}`;
 }
+
+const aberrantes = {
+  bouton: `Tirer ${entier(TIRAGES)} mesures`,
+  exige: uniforme.exige,
+  rappel: () => "Densité : $f(x)=\\dfrac{1}{\\pi(1+x^2)}$ pour $x\\in\\mathbb{R}$",
+  essayer: uniforme.essayer,
+  dessiner(zone, essai, atelier) {
+    const densite = lire(atelier.situation.densiteCauchy, { lettres: ["x"], ailleurs: {} }).evaluer;
+    const cadre = { debut: -20, fin: 20, classes: 80, pasX: 5, hauteur: 0.35, plafond: 1.2, densite, nom: "mesure X", description: "Histogramme de vos mesures et densité à obtenir" };
+    const finies = essai?.valeurs.filter(Number.isFinite);
+    const entre = (m) => finies.filter((x) => Math.abs(x) <= m).length / TIRAGES, exacte = (m) => integrale(densite, -m, m, 4000);
+    zone.innerHTML = `<figure><figcaption>${essai ? `Vos mesures : ${math(essai.tex)}` : "Vos mesures s’afficheront ici"}</figcaption>
+ ${histogramme(finies, cadre)}${legende(["", "densité à obtenir"], essai && ["b", "vos tirages"])}
+ ${essai ? tableau(["", "Vos tirages", "Loi voulue"], [
+   ["Valeurs positives", pourcent(finies.filter((x) => x > 0).length / TIRAGES), pourcent(0.5)],
+   ["Entre −1 et 1", pourcent(entre(1)), pourcent(exacte(1))],
+   ["Hors de [−20 ; 20]", pourcent(1 - entre(20)), pourcent(1 - exacte(20))],
+   ["Plus grand écart à 0", fr(Math.max(...finies.map(Math.abs)), 1), "sans limite"],
+ ]) : ""}</figure>`;
+  },
+};
 
 // ---- Atelier 3 ------------------------------------------------------------
 
@@ -400,4 +412,65 @@ const couple = {
   },
 };
 
-export const vues = { uniforme, bernoulli, proportion, aberrantes, repartition, simulateur, standardiser, borne, cauchy: duel, estimateur, intervalle, rejet, distance, impact, couple };
+// ---- Défis ----------------------------------------------------------------
+// L’élève voit ce que produit sa formule, jamais la loi à obtenir : il faut calculer.
+
+const sansCible = "La loi à obtenir n’est pas affichée : à vous de la calculer.";
+const essaiSeul = ({ bouton, vide, titre, cadre, lignes, note = sansCible }) => ({
+  bouton,
+  exige: uniforme.exige,
+  essayer: uniforme.essayer,
+  dessiner(zone, essai, atelier) {
+    const finies = essai?.valeurs.filter(Number.isFinite);
+    zone.innerHTML = `<figure><figcaption>${essai ? `${titre} : ${math(essai.tex)}` : vide}</figcaption>${histogramme(finies, cadre)}${
+      essai ? tableau(...lignes(finies, atelier)) + dehors(finies, cadre) : ""}<p><small>${note}</small></p></figure>`;
+  },
+});
+const extremes = (v, n) => [["Plus petite valeur", fr(Math.min(...v), n)], ["Plus grande valeur", fr(Math.max(...v), n)], ["Moyenne", fr(moyenne(v), n)]];
+const dernier = essaiSeul({
+  bouton: uniforme.bouton,
+  vide: "Vos heures s’afficheront ici",
+  titre: "Vos heures",
+  cadre: { debut: 0, fin: 60, classes: 60, pasX: 10, hauteur: 0.06, plafond: 0.3, nom: "X, en minutes après 8 h", description: "Histogramme de vos heures" },
+  lignes: (v) => [null, extremes(v, 1)],
+});
+const sachant = essaiSeul({
+  bouton: simulateur.bouton,
+  vide: "Vos attentes s’afficheront ici",
+  titre: "Vos attentes",
+  cadre: { debut: -0.5, fin: 2, classes: 50, pasX: 0.5, hauteur: 1.5, plafond: 6, nom: "t, en minutes", description: "Histogramme de vos attentes" },
+  lignes: (v) => [null, extremes(v, 2)],
+});
+const antithetique = essaiSeul({
+  bouton: estimateur.bouton,
+  vide: "Vos valeurs s’afficheront ici",
+  titre: "Vos valeurs",
+  note: "But : la même moyenne que W, avec un écart type au moins cinq fois plus petit.",
+  cadre: { debut: 0, fin: 14, classes: 56, pasX: 2, hauteur: 0.3, plafond: 5, nom: "valeur de A", description: "Histogramme de vos valeurs" },
+  lignes(v, atelier) {
+    const { I } = cibleDe(atelier), W = lire(formuleDe(atelier, "estimateur"), VARIABLES.U).evaluer, w = Array.from({ length: TIRAGES }, () => W(Math.random()));
+    return [["", "Votre formule", "W"], [["Moyenne", fr(moyenne(v)), fr(moyenne(w))], ["Écart type", fr(ecartType(v)), fr(ecartType(w))], ["Valeur cherchée", fr(I), fr(I)]]];
+  },
+});
+const maximum = {
+  bouton: "Tracer la courbe",
+  exige: ["x", "Votre formule ne contient pas $x$ : elle donnerait toujours la même valeur."],
+  dessiner(zone, essai) {
+    zone.innerHTML = `<figure><figcaption>${essai ? `Votre courbe : ${math(essai.tex)}` : "Votre courbe s’affichera ici"}</figcaption>
+ ${courbeEssai(essai?.f, { x: [-4, 8], pasX: 2, nom: "x", description: "Courbe de votre formule entre −4 et 8" })}
+ ${essai ? tableau(null, [-4, 0, 8].map((x) => [`Valeur en x = ${String(x).replace("-", "−")}`, fr(essai.f(x), 3)])) : ""}<p><small>${sansCible}</small></p></figure>`;
+  },
+};
+const deux = {
+  bouton: "Tracer la courbe",
+  exige: ["G", "Votre formule ne contient pas $G$ : la probabilité serait la même pour toutes les distances."],
+  dessiner(zone, essai, atelier) {
+    const G = lire(formuleDe(atelier, "distance"), VARIABLES.r).evaluer;
+    zone.innerHTML = `<figure><figcaption>${essai ? `Votre probabilité de réussite : ${math(essai.tex)}` : "Votre courbe s’affichera ici"}</figcaption>
+ ${courbeEssai(essai && ((r) => essai.f(G(r))), { x: [0, 150], pasX: 25, nom: "r, en mètres", description: "Probabilité pour un colis, et la vôtre pour la mission", connue: G })}
+ ${legende(["", "un seul colis, G(r)"], essai && ["a", "votre formule"])}
+ ${tableau(["r, en mètres", "G(r)", ...(essai ? ["Votre formule"] : [])], RAYONS.map((r) => [r, pourcent(G(r)), ...(essai ? [pourcent(essai.f(G(r)))] : [])]))}<p><small>${sansCible.replace("La loi", "La probabilité")}</small></p></figure>`;
+  },
+};
+
+export const vues = { uniforme, bernoulli, proportion, lecture, simulateur, aberrantes, standardiser, borne, cauchy: duel, estimateur, intervalle, rejet, distance, impact, couple, dernier, sachant, maximum, antithetique, deux };

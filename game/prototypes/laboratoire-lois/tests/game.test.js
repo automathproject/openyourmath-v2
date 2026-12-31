@@ -6,8 +6,8 @@ import { play } from "../engine/game.js";
 import { ateliers, etape, etapes } from "../engine/etapes.js";
 import { statSync } from "node:fs";
 
-const PROGRAMMES = etapes.filter((e) => e.code || ["logarithme", "cumul"].includes(e.id)).map((e) => e.id);
-const F = "1-exp(-2t)", G = "-ln(1-U)/2";
+const PROGRAMMES = etapes.filter((e) => !e.defi).filter((e) => e.code || ["logarithme", "cumul"].includes(e.id)).map((e) => e.id);
+const G = "-ln(1-U)/2";
 function setup(t) {
   const store = openStore(":memory:");
   t.after(() => store.close());
@@ -17,83 +17,83 @@ const joueur = (send, { code, token }) => ({
   repondre: (i, x) => send("answer", { code, token, i, values: { x }, score: 999 }),
   corriger: (i) => send("correction", { code, token, i }),
 });
-const rang = (vue, juste) => vue.ateliers[1].etapes[2].options.findIndex((o) => (o === etape("preuve").propositions[0].texte) === juste);
+// Rang affiché de la proposition k d’une question à choix ; la bonne est la première.
+const rang = (vue, id, k = 0) => vue.ateliers.flatMap((a) => a.etapes).find((e) => e.id === id).options.indexOf(etape(id).propositions[k].texte);
 
 test("Solo : ordre des étapes, essais, barème et secret des solutions", async (t) => {
   const send = setup(t);
   const debut = await send("solo");
   const { repondre } = joueur(send, debut);
-  assert.deepEqual(debut.ateliers[1].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee"]);
-  const secret = (vue) => {
-    const texte = JSON.stringify(vue);
-    return !texte.includes("1-exp(-2t)") && !texte.includes("ln(1-U)");
-  };
-  assert.ok(secret(debut));
+  const cache = (vue, motif) => !motif.test(JSON.stringify(vue));
+  assert.deepEqual(debut.ateliers[1].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee", "fermee", "fermee"]);
+  assert.ok(cache(debut, /ln\(1-U\)|arctan|tan\(|P\}\(a</));
   await assert.rejects(repondre("simulateur", G), /pas ouverte/);
-  await assert.rejects(repondre("repartition", "1-log(t)"), /ln/);
-  await assert.rejects(repondre("repartition", 3), /Saisissez/);
-  let vue = await repondre("repartition", "exp(-2t)");
+  let vue = await repondre("lecture", rang(debut, "lecture", 2));
   assert.equal(vue.me.errors, 1);
-  assert.match(vue.ateliers[1].etapes[0].refus.message, /contraire/);
-  assert.ok(secret(vue));
-  await assert.rejects(repondre("repartition", " exp(-2t) "), /déjà essayé/);
-  vue = await repondre("repartition", F);
-  assert.equal(vue.me.score, 8);
-  assert.equal(vue.ateliers[1].etapes[0].correction.formule, F);
-  assert.ok(!JSON.stringify(vue).includes("ln(1-U)"));
-  await assert.rejects(repondre("repartition", F), /pas ouverte/);
+  assert.match(vue.ateliers[1].etapes[0].refus.message, /T=U/);
+  await assert.rejects(repondre("lecture", rang(vue, "lecture", 2)), /déjà essayé/);
+  vue = await repondre("lecture", rang(vue, "lecture"));
+  assert.equal(vue.me.score, 4);
+  assert.match(vue.ateliers[1].etapes[0].correction.texte, /inversion/);
+  assert.ok(cache(vue, /ln\(1-U\)/));
+  await assert.rejects(repondre("lecture", 0), /pas ouverte/);
+  await assert.rejects(repondre("simulateur", "log(U)"), /ln/);
+  await assert.rejects(repondre("simulateur", 3), /Saisissez/);
   vue = await repondre("simulateur", G);
-  assert.equal(vue.me.score, 18);
-  assert.ok(!JSON.stringify(vue).includes("l’est aussi"));
-  vue = await repondre("preuve", rang(vue, true));
-  assert.equal(vue.me.score, 28);
-  assert.equal(vue.me.done, 3);
+  assert.equal(vue.me.score, 14);
+  assert.ok(cache(vue, /l’est aussi/));
+  vue = await repondre("preuve", rang(vue, "preuve"));
+  assert.equal(vue.me.score, 24);
+  assert.equal(vue.ateliers[1].bilan, undefined);
+  assert.ok(cache(vue, /arctan|\\tan/));
+  vue = await repondre("aberrantes", "tan(π(U-1/2))");
+  assert.deepEqual([vue.me.score, vue.me.done], [34, 4]);
   assert.match(vue.ateliers[1].bilan, /Sur papier/);
   assert.equal(vue.ateliers[2].bilan, undefined);
 });
-test("Correction : après trois erreurs, sans point ; justification en deux essais", async (t) => {
+test("Correction : après trois erreurs, sans point ; question à choix en deux essais", async (t) => {
   const send = setup(t);
-  const { repondre, corriger } = joueur(send, await send("solo"));
-  for (const x of ["t", "2t", "3t"]) {
-    await assert.rejects(corriger("repartition"), /pas encore/);
-    await repondre("repartition", x);
+  let vue = await send("solo");
+  const { repondre, corriger } = joueur(send, vue);
+  for (const x of ["U", "2U", "3U"]) {
+    await assert.rejects(corriger("uniforme"), /pas encore/);
+    await repondre("uniforme", x);
   }
-  let vue = await corriger("repartition");
-  assert.deepEqual([vue.me.score, vue.ateliers[1].etapes[0].etat, vue.ateliers[1].etapes[1].etat], [0, "finie", "ouverte"]);
+  vue = await corriger("uniforme");
+  assert.deepEqual([vue.me.score, vue.ateliers[0].etapes[0].etat, vue.ateliers[0].etapes[1].etat], [0, "finie", "ouverte"]);
+  await repondre("lecture", rang(vue, "lecture", 1));
+  vue = await repondre("lecture", rang(vue, "lecture", 3));
+  assert.deepEqual([vue.me.score, vue.ateliers[1].etapes[0].etat, vue.ateliers[1].etapes[0].points], [0, "finie", 0]);
   for (const x of ["U", "2U", "3U", "4U", "5U", "6U"]) await repondre("simulateur", x);
   vue = await repondre("simulateur", G);
   assert.equal(vue.me.score, 2);
-  const faux = [0, 1, 2, 3].filter((k) => k !== rang(vue, true));
-  await repondre("preuve", faux[0]);
-  vue = await repondre("preuve", faux[1]);
-  assert.deepEqual([vue.me.score, vue.ateliers[1].etapes[2].etat, vue.ateliers[1].etapes[2].points], [2, "finie", 0]);
 });
 test("Brouillon et reprise par code", async (t) => {
   const send = setup(t);
   const { code, token, me } = await send("solo");
-  await send("saveDraft", { code, token, i: "repartition", version: 0, values: { x: "1-exp(" } });
+  await send("saveDraft", { code, token, i: "uniforme", version: 0, values: { x: "15+(" } });
   await assert.rejects(send("saveDraft", { code, token, i: "preuve", version: 0, values: { x: "1" } }));
   const autre = await send("resumePlayer", await send("playerCode", { code, token }));
   assert.equal(autre.me.id, me.id);
-  assert.equal(autre.progress.drafts.repartition.values.x, "1-exp(");
+  assert.equal(autre.progress.drafts.uniforme.values.x, "15+(");
 });
 test("Classe : départ, suivi, réponses refusées regroupées, clôture", async (t) => {
   const send = setup(t);
   const prof = await send("create"), { code } = prof;
   const a = await send("join", { code, name: "Lou" }), b = await send("join", { code, name: "Sam" });
   assert.equal(a.ateliers, undefined);
-  await assert.rejects(joueur(send, a).repondre("repartition", F), /pas démarré/);
+  await assert.rejects(joueur(send, a).repondre("uniforme", "15+25U"), /pas démarré/);
   await assert.rejects(send("start", a));
   await send("start", { code, token: prof.token });
-  await Promise.all([joueur(send, a).repondre("repartition", "exp(-2t)"), joueur(send, b).repondre("repartition", "e^(-2t)")]);
-  const vue = await joueur(send, a).repondre("repartition", F);
+  await Promise.all([joueur(send, a).repondre("uniforme", "15+40U"), joueur(send, b).repondre("uniforme", "40U+15")]);
+  const vue = await joueur(send, a).repondre("uniforme", "15+25U");
   assert.ok(!("players" in vue || "refus" in vue || "log" in vue));
   const suivi = await send("close", { code, token: prof.token });
   // Deux écritures de la même erreur ne font qu’une ligne.
-  assert.deepEqual(suivi.refus.map((r) => [r.id, r.n]), [["repartition", 2]]);
-  assert.deepEqual(suivi.players.map((p) => [p.name, p.score, p.etapes.find((e) => e.id === "repartition").etat]), [["Lou", 8, "reussie"], ["Sam", 0, "ouverte"]]);
+  assert.deepEqual(suivi.refus.map((r) => [r.id, r.n]), [["uniforme", 2]]);
+  assert.deepEqual(suivi.players.map((p) => [p.name, p.score, p.etapes.find((e) => e.id === "uniforme").etat]), [["Lou", 8, "reussie"], ["Sam", 0, "ouverte"]]);
   assert.ok(suivi.players.every((p) => !("token" in p || "progress" in p || "ordres" in p)));
-  await assert.rejects(joueur(send, b).repondre("repartition", F), /terminée/);
+  await assert.rejects(joueur(send, b).repondre("uniforme", "15+25U"), /terminée/);
 });
 test("Atelier 3 : ouvert dès le départ, indépendant, solutions cachées", async (t) => {
   const send = setup(t);
@@ -104,8 +104,8 @@ test("Atelier 3 : ouvert dès le départ, indépendant, solutions cachées", asy
   await assert.rejects(repondre("borne", "-√n"), /pas ouverte/);
   await assert.rejects(repondre("inconnue", "1"), /pas ouverte/);
   let vue = await repondre("standardiser", "2√n(M-0,5)");
-  assert.deepEqual(vue.ateliers[2].etapes.map((e) => e.etat), ["finie", "ouverte", "fermee"]);
-  assert.deepEqual(vue.ateliers[1].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee"]);
+  assert.deepEqual(vue.ateliers[2].etapes.map((e) => e.etat), ["finie", "ouverte", "fermee", "fermee"]);
+  assert.deepEqual(vue.ateliers[1].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee", "fermee", "fermee"]);
   assert.ok(!JSON.stringify(vue).includes("-\\\\sqrt n"));
   vue = await repondre("borne", "-√n");
   const bonne = vue.ateliers[2].etapes[2].options.indexOf(etape("cauchy").propositions[0].texte);
@@ -113,7 +113,7 @@ test("Atelier 3 : ouvert dès le départ, indépendant, solutions cachées", asy
   assert.deepEqual([vue.me.score, vue.me.done], [30, 3]);
   assert.match(vue.ateliers[2].bilan, /Sur papier/);
   // L’atelier 2 reste jouable après coup.
-  vue = await repondre("repartition", F);
+  vue = await repondre("lecture", rang(vue, "lecture"));
   assert.equal(vue.me.score, 40);
 });
 
@@ -160,9 +160,7 @@ test("Atelier 1 : solutions cachées, puis parcours complet", async (t) => {
   vue = await repondre("bernoulli", vue.ateliers[0].etapes[1].options.indexOf(etape("bernoulli").propositions[0].texte));
   assert.ok(!montre(vue, /sqrt n|√n|arctan/));
   vue = await repondre("proportion", "0,4/√n");
-  assert.ok(!montre(vue, /arctan|\\tan/));
-  vue = await repondre("aberrantes", "tan(π(U-1/2))");
-  assert.deepEqual([vue.me.score, vue.me.done], [38, 4]);
+  assert.deepEqual([vue.me.score, vue.me.done], [28, 3]);
   assert.match(vue.ateliers[0].bilan, /Sur papier/);
 });
 test("Atelier 6 : programmes visibles, corrections cachées, barème sur 40", async (t) => {
@@ -170,7 +168,7 @@ test("Atelier 6 : programmes visibles, corrections cachées, barème sur 40", as
   let vue = await send("solo");
   const { repondre } = joueur(send, vue);
   const atelier = () => vue.ateliers[5];
-  assert.deepEqual([PROGRAMMES.length, atelier().sur, vue.ateliers[0].sur, vue.ateliers[1].sur], [8, 40, 40, 30]);
+  assert.deepEqual([PROGRAMMES.length, atelier().sur, vue.ateliers[0].sur, vue.ateliers[1].sur], [8, 40, 30, 40]);
   assert.match(atelier().etapes[0].code, /^seed/);
   for (const [k, id] of PROGRAMMES.entries()) {
     const e = atelier().etapes[k];
@@ -215,8 +213,9 @@ test("Indications : jamais plus de 10 % des points, même après des erreurs", a
   const trouver = (id) => vue.ateliers.flatMap((a) => a.etapes).find((e) => e.id === id);
   const demander = async (i, rang) => (vue = await send("indication", { code, token, i, rang }));
   // Question à 5 points : un demi-point, dont le total tient compte.
-  assert.equal(trouver("graine").coutIndications, 0.5);
+  assert.equal(trouver("graine").coutIndication, 0.5);
   await demander("graine", 0);
+  assert.equal(trouver("graine").coutIndication, 0);
   await demander("graine", 1);
   assert.equal(trouver("graine").enJeu, 4.5);
   vue = await repondre("graine", trouver("graine").options.indexOf(etape("graine").propositions[0].texte));
@@ -246,18 +245,17 @@ test("Une partie commencée avant l’atelier 4 s’ouvre et se poursuit", () =>
   let { state, response } = play(undefined, { action: "solo" });
   const { token } = response;
   const jouer = (q) => ({ state, response } = play(state, { token, ...q })).response;
-  jouer({ action: "answer", i: "repartition", values: { x: F } });
-  // Telle qu’enregistrée par la version 2026.12.31-1.
+  // Telle qu’enregistrée par la version 2026.12.31-1 : deux ateliers, dont l’ancienne étape 1 de l’atelier 2.
   const [p] = state.players;
-  for (const id of ["uniforme", "bernoulli", "proportion", "aberrantes", "estimateur", "intervalle", "rejet", "distance", "impact", "couple", ...PROGRAMMES]) delete p.etapes[id];
-  for (const id of PROGRAMMES) delete p.ordres[id];
-  delete p.ordres.bernoulli;
-  delete p.ordres.rejet;
-  delete p.ordres.couple;
+  const connues = ["simulateur", "preuve", "standardiser", "borne", "cauchy"];
+  for (const { id } of etapes) if (!connues.includes(id)) delete p.etapes[id], delete p.ordres[id];
+  p.etapes.repartition = { errors: 0, essais: [], result: { at: 1, delta: 10, texte: "1-exp(-2t)" } };
   state = JSON.parse(JSON.stringify(state));
   let vue = jouer({ action: "state" });
-  assert.deepEqual([vue.me.score, vue.me.done], [10, 1]);
-  assert.deepEqual(vue.ateliers[3].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee"]);
+  // Les points de l’étape retirée restent ; la nouvelle étape 1 est à faire.
+  assert.deepEqual([vue.me.score, vue.me.done], [10, 0]);
+  assert.deepEqual(vue.ateliers[1].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee", "fermee", "fermee"]);
+  assert.deepEqual(vue.ateliers[3].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee", "fermee"]);
   assert.throws(() => jouer({ action: "answer", i: "estimateur", values: { x: "(" } }));
   jouer({ action: "saveDraft", i: "estimateur", version: 0, values: { x: "2" } });
   jouer({ action: "answer", i: "estimateur", values: { x: "2racine(1+(1+2U)^3)" } });
@@ -266,4 +264,52 @@ test("Une partie commencée avant l’atelier 4 s’ouvre et se poursuit", () =>
   assert.deepEqual(jouer({ action: "state" }).ateliers[3].etapes[2].options, options);
   vue = jouer({ action: "answer", i: "rejet", values: { x: options.indexOf(etape("rejet").propositions[0].texte) } });
   assert.equal(vue.me.score, 40);
+  // L’atelier 2 se termine, même si l’élève avait déjà réussi son simulateur.
+  state.players[0].etapes.simulateur = { errors: 0, essais: [], result: { at: 2, delta: 10, texte: G } };
+  vue = jouer({ action: "answer", i: "lecture", values: { x: rang(vue, "lecture") } });
+  assert.deepEqual(vue.ateliers[1].etapes.map((e) => e.etat), ["finie", "finie", "ouverte", "fermee", "fermee"]);
+  vue = jouer({ action: "answer", i: "preuve", values: { x: rang(vue, "preuve") } });
+  vue = jouer({ action: "answer", i: "aberrantes", values: { x: "tan(πU)" } });
+  assert.deepEqual([vue.me.score, vue.ateliers[1].etapes.filter((e) => !e.defi).every((e) => e.etat === "finie")], [80, true]);
+});
+test("Défi : facultatif, compté à part, jouable une fois tout le reste fini", async (t) => {
+  const send = setup(t);
+  let vue = await send("solo");
+  const { code, token } = vue, { repondre, corriger } = joueur(send, vue);
+  const defi = (k) => vue.ateliers[k].etapes.at(-1);
+  const demander = async (i, rang) => (vue = await send("indication", { code, token, i, rang }));
+  assert.ok(vue.ateliers.every((a) => a.etapes.at(-1).defi && a.etapes.filter((e) => e.defi).length === 1));
+  assert.ok(!/racine\(U\)|sqrt U|Gumbel|antithétiques/.test(JSON.stringify(vue)));
+  assert.equal(defi(0).question, undefined);
+  await assert.rejects(repondre("dernier", "15+25racine(U)"), /pas ouverte/);
+  // Toutes les étapes obligatoires, sans aucun défi.
+  for (const { etapes: liste } of ateliers)
+    for (const e of liste.filter((x) => !x.defi)) vue = await repondre(e.id, e.type === "choix" ? rang(vue, e.id) : e.correction.formule);
+  assert.deepEqual([vue.me.score, vue.me.done], [200, 24]);
+  assert.ok(vue.ateliers.every((a) => a.bilan && a.cloture));
+  assert.deepEqual(vue.ateliers.map((a) => a.sur), [30, 40, 30, 30, 30, 40]);
+  assert.ok(vue.ateliers.every((a) => a.etapes.at(-1).etat === "ouverte"));
+  // Chaque indication coûte 2 points ; après une erreur et trois indications, il en reste 2.
+  assert.deepEqual([defi(0).enJeu, defi(0).coutIndication, defi(0).indicationsRestantes], [10, 2, 3]);
+  for (const k of [0, 1, 2]) {
+    await demander("dernier", k);
+    assert.equal(defi(0).enJeu, 8 - 2 * k);
+  }
+  vue = await repondre("dernier", "15+25U");
+  assert.equal(defi(0).enJeu, 2);
+  vue = await repondre("dernier", "15+25racine(U)");
+  assert.deepEqual([vue.me.score, defi(0).points, vue.me.done], [202, 2, 24]);
+  // Réussir rapporte toujours 1 point, et le coût annoncé s’arrête là.
+  for (const x of ["U", "2U", "3U"]) vue = await repondre("sachant", x);
+  assert.equal(defi(1).enJeu, 4);
+  await demander("sachant", 0);
+  assert.deepEqual([defi(1).enJeu, defi(1).coutIndication], [2, 1]);
+  await demander("sachant", 1);
+  await demander("sachant", 2);
+  assert.deepEqual([defi(1).enJeu, defi(1).coutIndication], [1, 0]);
+  vue = await corriger("sachant");
+  assert.deepEqual([vue.me.score, defi(1).points], [202, 0]);
+  // Question à choix : deux erreurs ferment le défi, sans point.
+  for (const k of [1, 2]) vue = await repondre("memoire", rang(vue, "memoire", k));
+  assert.deepEqual([vue.me.score, defi(5).etat, defi(5).points], [202, "finie", 0]);
 });

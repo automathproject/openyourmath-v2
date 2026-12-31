@@ -5,7 +5,12 @@ import { indications } from "./indications.js";
 import { atelierDe, ateliers, etape, etapes } from "./etapes.js";
 
 const route = etapes.map((e) => e.id);
+// Sans les défis, facultatifs : ce qu’il faut finir.
+const requises = etapes.filter((e) => !e.defi).map((e) => e.id);
+const terminees = (p, liste) => liste.every((id) => suiviDe(p, id).result);
 const GARDES = 20;
+// Étape retirée après la version 2026.12.31-1 : ses points restent acquis dans les parties commencées.
+const RETIREES = ["repartition"];
 // Une partie commencée avant l’ajout d’un atelier n’en contient pas les étapes : elles sont vierges.
 const suiviDe = (p, id) => p.etapes[id] ?? { errors: 0, essais: [] };
 const tirerOrdre = (e, r) => shuffled(r, [...e.propositions.keys()]);
@@ -14,24 +19,25 @@ const ordreDe = (p, e) => (e.type === "choix" ? (p.ordres[e.id] ?? tirerOrdre(e,
 const courante = (p, atelier) => atelier.etapes.find((e) => !suiviDe(p, e.id).result)?.id;
 const ouverte = (p, id) => route.includes(id) && courante(p, atelierDe(id)) === id;
 const points = (_, p) =>
-  totalScore([...(p.adjustments ?? []), ...route.flatMap((id) => suiviDe(p, id).result ?? [])]);
+  totalScore([...(p.adjustments ?? []), ...[...route, ...RETIREES].flatMap((id) => suiviDe(p, id).result ?? [])]);
 const summary = (p) => ({
   id: p.id,
   name: p.name,
   score: points(null, p),
-  done: route.filter((id) => suiviDe(p, id).result).length,
+  done: requises.filter((id) => suiviDe(p, id).result).length,
   errors: route.reduce((n, id) => n + suiviDe(p, id).errors, 0),
   time: 0,
 });
 
 // La première indication ouverte coûte 10 % des points de la question ; les suivantes, rien.
-const coutIndications = (e) => e.bareme(0) / 10;
-const enJeu = (e, { errors, indications: vues }) => e.bareme(errors) - (vues ? coutIndications(e) : 0);
+// Dans un défi, elles vont jusqu’à la méthode complète : 2 points chacune. Réussir rapporte toujours 1 point.
+const cout = (e, vues) => (e.defi ? 2 * vues : vues && e.bareme(0) / 10);
+const enJeu = (e, { errors, indications: vues = 0 }) => Math.max(e.defi ? 1 : 0, e.bareme(errors) - cout(e, vues));
 
 // Une étape à venir n’a que son titre. La correction n’est jointe qu’une fois l’étape finie.
 function publier(p, e) {
   const { errors, essais, result, indications: vues = 0 } = suiviDe(p, e.id);
-  const base = { id: e.id, titre: e.titre, type: e.type };
+  const base = { id: e.id, titre: e.titre, type: e.type, ...(e.defi && { defi: true }) };
   if (!result && !ouverte(p, e.id)) return { ...base, etat: "fermee" };
   return {
     ...base,
@@ -43,7 +49,7 @@ function publier(p, e) {
       : { variable: e.variable, membre: e.membre, saisie: e.saisie }),
     errors,
     refus: essais.at(-1),
-    ...(!result && { indications: indications[e.id].slice(0, vues), indicationsRestantes: indications[e.id].length - vues, coutIndications: coutIndications(e) }),
+    ...(!result && { indications: indications[e.id].slice(0, vues), indicationsRestantes: indications[e.id].length - vues, coutIndication: enJeu(e, { errors, indications: vues }) - enJeu(e, { errors, indications: vues + 1 }) }),
     enJeu: enJeu(e, { errors, indications: vues }),
     correctionPossible: !result && errors >= (e.correctionApres ?? Infinity),
     ...(result && { points: result.delta, reponse: result.texte, correction: e.correction }),
@@ -52,7 +58,7 @@ function publier(p, e) {
 const sommaire = (a) => ({
   id: a.id,
   titre: a.titre,
-  etapes: a.etapes.map(({ id, titre, type }) => ({ id, titre, type })),
+  etapes: a.etapes.map(({ id, titre, type, defi }) => ({ id, titre, type, ...(defi && { defi }) })),
 });
 const suivi = (p) => ({
   ...summary(p),
@@ -94,7 +100,7 @@ export const scenario = {
     p.ordres = Object.fromEntries(etapes.filter((e) => e.type === "choix").map((e) => [e.id, tirerOrdre(e, Math.random)]));
   },
   points,
-  complete: (_, p) => route.every((id) => suiviDe(p, id).result),
+  complete: (_, p) => terminees(p, requises),
   draftFields(_, p, i) {
     if (ouverte(p, i) && etape(i).type === "formule") return ["x"];
   },
@@ -140,12 +146,12 @@ export const scenario = {
         ateliers: ateliers.map((a) => ({
           id: a.id,
           titre: a.titre,
-          sur: a.etapes.reduce((n, e) => n + e.bareme(0), 0),
+          sur: a.etapes.reduce((n, e) => n + (e.defi ? 0 : e.bareme(0)), 0),
           situation: a.situation,
           // L’habillage : une réplique à l’ouverture, une autre à la fin.
           ouverture: a.ouverture,
           etapes: a.etapes.map((e) => publier(who, e)),
-          ...(!courante(who, a) && { bilan: a.bilan, cloture: a.cloture }),
+          ...(terminees(who, a.etapes.filter((e) => !e.defi).map((e) => e.id)) && { bilan: a.bilan, cloture: a.cloture }),
         })),
       }),
     };

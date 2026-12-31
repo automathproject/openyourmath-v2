@@ -20,6 +20,8 @@ export const VARIABLES = {
   Mn: { lettres: ["M", "n"], ailleurs: { x: MetN, U: MetN, t: MetN, Z: "C’est $Z$ que l’on cherche : écrivez une formule avec $M$ et $n$.", ...grecques } },
   Sn: { lettres: ["S", "n"], ailleurs: { M: SetN, W: SetN, U: SetN, x: SetN, I: "$I$ est inconnue : la demi-largeur ne peut pas en dépendre.", lambda: chiffres, sigma: "L’écart type exact $\\sigma$ est inconnu : utilisez $S$, celui que l’on observe." } },
   r: { lettres: ["r"], ailleurs: { D: "Ici, la variable est le nombre $r$.", x: rayon, y: rayon, t: rayon, U: rayon, ...grecques } },
+  x: { lettres: ["x"], ailleurs: { n: "La limite ne dépend plus de $n$. Écrivez-la avec $x$.", t: "Ici, la variable est $x$.", U: "Ici, la variable est $x$.", ...grecques } },
+  G: { lettres: ["G"], ailleurs: { r: "Écrivez la probabilité avec $G$, sans remplacer $G(r)$ par son expression.", p: "Ici, la variable est $G$.", n: "Il y a trois colis : remplacez $n$ par $3$.", ...grecques } },
   UV: { lettres: ["U", "V"], ailleurs: { r: UetV, x: UetV, y: UetV, t: UetV, D: UetV, n: UetV, theta: "Exprimez l’angle avec $V$.", ...grecques } },
   K: { lettres: ["n"], ailleurs: { p: "Remplacez $p$ par sa valeur, $0{,}2$.", K: "$K$ change à chaque simulation : l’écart type ne dépend que de $n$.", U: "Ici, la variable est $n$.", N: "Ici, la variable est $n$.", ...grecques } },
   n: { lettres: ["n"], ailleurs: { M: "La borne ne doit dépendre que de $n$. Quelles valeurs $M$ peut-elle prendre ?", ...grecques } },

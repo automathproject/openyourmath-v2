@@ -36,4 +36,7 @@
 \question{Pour simuler deux écarts normaux indépendants par la méthode de Box-Müller, une équipe fait de nouveaux tirages pour le second écart, au lieu de réutiliser ceux du premier. Le couple a-t-il la bonne loi ?}
 \indication{Quelle est la loi de chaque écart ? Ont-ils des tirages en commun ?}
 \reponse{Oui. Chaque écart a la bonne loi normale, et ils sont indépendants car leurs tirages le sont. Le programme fait seulement deux fois trop de tirages : avec les mêmes $U$ et $V$, le cosinus et le sinus donnent déjà deux écarts indépendants.}
+\question{Une fonction tire des valeurs de $T$, de loi exponentielle de paramètre $2$, tant que $T<1$, puis renvoie $T-1$. Quelle est la loi du nombre renvoyé ?}
+\indication{Quelle condition vérifie la valeur de $T$ à la sortie de la boucle ?}
+\reponse{La loi exponentielle de paramètre $2$. À la sortie de la boucle, $T$ suit la loi exponentielle sachant que $T\geq 1$. Pour $t\geq 0$, $\mathrm{P}(T-1>t\mid T\geq 1)=\frac{e^{-2(1+t)}}{e^{-2}}=e^{-2t}$ : la loi exponentielle est sans mémoire.}
 }

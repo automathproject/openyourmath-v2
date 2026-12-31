@@ -26,8 +26,8 @@ const { parler, animer, oublier } = personnages(
 const decor = (nom) => `<img class="decor" src="decors/${nom}.webp" alt="" />`;
 // Les cartes d’accès : titre et promesse de chaque atelier. Image : decors/<id>-carte.webp.
 const CARTES = {
-  premieres: ["Premières lois", "Fabriquer une heure d’arrivée, un tirage au sort et des mesures aberrantes."],
-  attente: ["Fabriquer une attente", "Simuler le temps qui passe avant le prochain véhicule."],
+  premieres: ["Premières lois", "Fabriquer une heure d’arrivée et un tirage au sort, puis juger un écart."],
+  attente: ["Fabriquer une attente", "Lire une fonction de répartition à l’envers pour simuler un temps d’attente."],
   moyenne: ["Moyennes d’attentes", "Mettre le théorème central limite à l’épreuve."],
   integrale: ["Estimer une intégrale", "Compter les véhicules attendus et dire à combien près."],
   largage: ["Viser juste", "Simuler un largage autour d’un but."],
@@ -174,8 +174,10 @@ function player() {
  <div class="situation"><div><h1 tabindex="-1">${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div>
  <p class="points"><b id="score">${nombre(gagnes(atelier))}</b> / ${atelier.sur} points</p></div>
  ${atelier.ouverture ? parler(atelier.ouverture) : ""}
- ${etapes.map((e, k) => section(e, k + 1, jouable)).join("")}
- ${atelier.bilan ? `<section class="etape" id="bilan">${atelier.cloture ? parler(atelier.cloture) : ""}<h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p>${suivant ? `<h2>Atelier suivant</h2>${carte(suivant.id, avancement(suivant), "seule")}` : ""}</section>` : ""}
+ ${requises(atelier).map((e, k) => section(e, k + 1, jouable)).join("")}
+ ${atelier.bilan ? `<section class="etape" id="bilan">${atelier.cloture ? parler(atelier.cloture) : ""}<h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p></section>` : ""}
+ ${section(defiDe(atelier), 0, jouable)}
+ ${atelier.bilan && suivant ? `<section class="etape"><h2>Atelier suivant</h2>${carte(suivant.id, avancement(suivant), "seule")}</section>` : ""}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
   $("#tous").onclick = () => ouvrir();
   brancherCartes();
@@ -196,13 +198,17 @@ function player() {
 
 // ---- Choix de l’atelier ---------------------------------------------------
 
-const finies = (a) => a.etapes.filter((e) => e.etat === "finie").length;
-const fini = (a) => finies(a) === a.etapes.length;
-const gagnes = (a) => a.etapes.reduce((n, e) => n + (e.points ?? 0), 0);
+// Le défi, facultatif, ne compte ni dans l’avancement ni dans les points de l’atelier.
+const requises = (a) => a.etapes.filter((e) => !e.defi);
+const defiDe = (a) => a.etapes.find((e) => e.defi);
+const finies = (a) => requises(a).filter((e) => e.etat === "finie").length;
+const fini = (a) => finies(a) === requises(a).length;
+const gagnes = (a) => requises(a).reduce((n, e) => n + (e.points ?? 0), 0);
 const avancement = (a) => {
-  const commence = a.etapes.some((e) => e.etat === "finie" || e.errors || e.indications?.length);
-  const ou = fini(a) ? '<b class="fait">Terminé</b>' : commence ? `En cours, étape ${finies(a) + 1} sur ${a.etapes.length}` : pluriel(a.etapes.length, "étape");
-  return `<span>${ou}</span><span>${nombre(gagnes(a))} / ${a.sur} points</span>`;
+  const commence = requises(a).some((e) => e.etat === "finie" || e.errors || e.indications?.length), defi = defiDe(a), n = requises(a).length;
+  const ou = fini(a) ? '<b class="fait">Terminé</b>' : commence ? `En cours, étape ${finies(a) + 1} sur ${n}` : pluriel(n, "étape") + " et un défi";
+  const bonus = fini(a) ? `<span class="bonus">${defi.etat === "finie" ? `Défi : ${nombre(defi.points)} / 10` : "Défi à relever"}</span>` : "";
+  return `<span>${ou}</span><span>${nombre(gagnes(a))} / ${a.sur} points</span>${bonus}`;
 };
 function choix() {
   const { ateliers, status } = data, n = ateliers.filter(fini).length;
@@ -254,20 +260,20 @@ function brancherOnglets(afficher) {
 // Les indications arrivent par radio : le sergent donne une piste, l’adjudante précise la méthode.
 const ONDES = `<svg class="ondes" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.5 18.5a9.2 9.2 0 0 1 0-13M18.5 5.5a9.2 9.2 0 0 1 0 13"/><circle cx="12" cy="12" r="2"/></svg>`;
 const voix = (rang) => (rang ? "L’adjudante" : "Le sergent");
-const aides = ({ indications: vues, indicationsRestantes: reste, coutIndications: cout }) => {
+const aides = ({ indications: vues, indicationsRestantes: reste, coutIndication: cout, defi }) => {
   const n = vues.length;
   return `<div class="aides">${n ? `<section class="appel" aria-label="Indications"><h3>${ONDES}Appel radio</h3>${vues.map((texte, k) => parler({ qui: voix(k), texte })).join("")}</section>` : ""}${
     reste
       ? `<button type="button" id="indication">${ONDES}${n > 1 ? "Rappeler l’adjudante" : n ? "Appeler l’adjudante" : "Appeler le sergent"}</button> <small>${
-          n ? "une autre indication, sans autre perte de points" : `pour une indication : coûte ${pluriel(cout, "point")}, une seule fois pour toute la question`
+          defi ? `pour une indication${n ? " plus précise" : ""} : ${cout ? `coûte ${pluriel(cout, "point")}` : "sans autre perte de points"}` : n ? "une autre indication, sans autre perte de points" : `pour une indication : coûte ${pluriel(cout, "point")}, une seule fois pour toute la question`
         }</small>`
       : ""
   }</div>`;
 };
 
 function section(e, n, jouable) {
-  const titre = (droite = "") => `<div class="titre"><h2>${n}. ${esc(e.titre)}</h2><span class="gris">${droite}</span></div>`;
-  if (e.etat === "fermee") return `<section class="etape fermee">${titre()}</section>`;
+  const titre = (droite = "") => `<div class="titre"><h2>${e.defi ? `<span class="bonus">Défi facultatif</span> ` : `${n}. `}${esc(e.titre)}</h2><span class="gris">${droite}</span></div>`;
+  if (e.etat === "fermee") return `<section class="etape fermee">${titre(e.defi ? "après les autres étapes" : "")}</section>`;
   if (e.etat === "finie") {
     const reponse = e.reponse === undefined ? "" : e.type === "choix" ? math(e.reponse) : math(`$${e.membre}${e.reponse}$`);
     return `<section class="etape" data-id="${e.id}">${titre(e.points ? pluriel(e.points, "point") : "Corrigée, 0 point")}
@@ -306,7 +312,7 @@ const AIDES = {
   texte: "Champ simplifié. Exemple d’écriture : 3*sqrt(n)/2 ou e^(n+1).",
 };
 async function brancherFormule(e, vue, dessiner) {
-  const libelle = "Votre formule, " + { t: "en fonction de t", U: "en fonction de U", Mn: "en fonction de M et n", Sn: "en fonction de S et n", n: "en fonction de n", K: "en fonction de n", r: "en fonction de r", UV: "en fonction de U et V" }[e.variable];
+  const libelle = "Votre formule, " + { x: "en fonction de x", G: "en fonction de G", U: "en fonction de U", Mn: "en fonction de M et n", Sn: "en fonction de S et n", n: "en fonction de n", K: "en fonction de n", r: "en fonction de r", UV: "en fonction de U et V" }[e.variable];
   let texte = cache.read(auth.token + "." + e.id)?.x ?? "";
   const dire = (message) => ($("#lecture").innerHTML = message ? `<p class="refus"><b>À reprendre.</b> ${math(message)}</p>` : "");
   // On valide ce que l’on a regardé : la formule doit avoir été essayée telle quelle.
@@ -389,7 +395,7 @@ function dashboard() {
   $("#game").innerHTML = `<h1>Séance <span id="code">${data.code}</span></h1>
  ${data.status === "closed" ? "<p>Séance terminée.</p>" : `<p><button id="manage" class="primary">${action === "start" ? "Démarrer" : "Clôturer"}</button></p>`}
  ${onglets(data.ateliers)}
- <div class="tableau"><table><thead><tr><th>Élève</th>${etapes.map((e) => `<th>${esc(e.titre)}</th>`).join("")}<th>Total des ateliers</th></tr></thead>
+ <div class="tableau"><table><thead><tr><th>Élève</th>${etapes.map((e) => `<th>${e.defi ? "Défi : " : ""}${esc(e.titre)}</th>`).join("")}<th>Total des ateliers</th></tr></thead>
  <tbody>${data.players.map((p) => `<tr><td>${esc(p.name)}</td>${p.etapes.filter((e) => etape(e.id)).map((e) => `<td>${cellule(e)}</td>`).join("")}<td>${pluriel(p.score, "point")}</td></tr>`).join("") || `<tr><td colspan="${etapes.length + 2}">Aucun élève pour l’instant.</td></tr>`}</tbody></table></div>
  ${refus.length ? `<h2>Réponses refusées, à discuter</h2><div class="tableau"><table><thead><tr><th>Élèves</th><th>Étape</th><th>Réponse</th><th>Commentaire reçu</th></tr></thead><tbody>${refus
    .map((r) => `<tr><td>${r.n}</td><td>${esc(etape(r.id).titre)}</td><td>${reponse(r.id, r.texte)}</td><td>${math(r.message)}</td></tr>`)

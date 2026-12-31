@@ -1,6 +1,6 @@
 // Atelier 2, l’inversion. Référence mathématique : exercice Lb2x.
 import references from "../../exercices/references.json" with { type: "json" };
-import { jugerRepartition, jugerSimulateur } from "../jugement.js";
+import { jugerCauchy, jugerSimulateur } from "../jugement.js";
 import { choix, formule } from "../types.js";
 
 const { taux } = references.attente;
@@ -12,32 +12,24 @@ const situation = {
     "L’ordinateur ne sait produire qu’une chose : un nombre $U$, uniforme entre $0$ et $1$. À vous de transformer $U$ en attente.",
   ],
   densite: "2exp(-2t)",
-  densiteTex: "f(t)=2\\,e^{-2t}\\quad(t\\ge 0)",
+  repartition: F,
+  densiteCauchy: "1/(π(1+x^2))",
   esperance: 1 / taux,
 };
 
 const etapes = [
-  formule({
-    id: "repartition",
-    titre: "Fonction de répartition",
-    question: "Calculez $F(t)=\\mathrm{P}(T\\le t)$ pour $t\\ge 0$.",
-    variable: "t",
-    saisie: { lettres: ["t"] },
-    membre: "F(t)=",
-    juger: (x) =>
-      jugerRepartition(x, {
-        attendue: F,
-        erreurs: [
-          { formule: "exp(-2t)", message: "C’est $\\mathrm{P}(T>t)$ : votre courbe descend de $1$ vers $0$. On cherche la probabilité de l’événement contraire." },
-          { formule: "2exp(-2t)", message: "C’est la densité $f$. La répartition s’obtient en intégrant $f$ entre $0$ et $t$." },
-          { formule: "-exp(-2t)", message: "C’est bien une primitive de $f$. Il reste à prendre sa valeur entre $0$ et $t$ : que vaut-elle en $0$ ?" },
-          { formule: "1-exp(-t/2)", message: "Votre courbe monte trop lentement : c’est la loi de moyenne $2$ minutes. Ici, $2$ est le paramètre, pas la moyenne." },
-          { formule: "1-2exp(-2t)", message: "Votre formule vaut $-1$ en $t=0$. Vérifiez la primitive de $2e^{-2t}$." },
-        ],
-      }),
+  choix({
+    id: "lecture",
+    titre: "Lire la courbe",
+    question: "La fonction de répartition de $T$ est $F(t)=1-e^{-2t}$ pour $t\\ge 0$. À chaque valeur de $U$, on associe l’instant $t$ où $F(t)=U$. La figure le fait pour $20$ valeurs régulièrement espacées : les instants sont serrés près de $0$, puis de plus en plus écartés. Quand $U$ est tiré au hasard, pourquoi l’instant obtenu a-t-il la même loi que $T$ ?",
+    propositions: [
+      { texte: "L’instant tombe entre $a$ et $b$ quand $U$ tombe entre $F(a)$ et $F(b)$, donc avec la probabilité $F(b)-F(a)$." },
+      { texte: "Les valeurs de $U$ proches de $0$ sont les plus fréquentes, et elles donnent les attentes courtes.", message: "$U$ est uniforme : aucune valeur n’est favorisée. Si les instants se resserrent, cela vient de la courbe : où monte-t-elle le plus vite ?" },
+      { texte: "$F$ est croissante : plus $U$ est grand, plus l’attente est longue.", message: "C’est vrai, mais cela ne suffit pas : la formule $T=U$ est croissante elle aussi, et ne donne pas la bonne loi. Quelle est la probabilité que l’instant tombe entre $0$ et $0{,}5$ min ?" },
+      { texte: "$F(t)$ varie entre $0$ et $1$, exactement comme $U$.", message: "Toutes les fonctions de répartition varient entre $0$ et $1$. Ce fait permet de résoudre $F(t)=U$, mais il ne dit pas quelle loi on obtient. Déplacez la fenêtre et comparez avec la bande sur l’axe de $U$." },
+    ],
     correction: {
-      formule: F,
-      texte: "$F(t)=\\displaystyle\\int_0^t 2e^{-2s}\\,\\mathrm{d}s=\\left[-e^{-2s}\\right]_0^t=1-e^{-2t}$. La courbe part de $0$ et monte vers $1$.",
+      texte: "$F$ est continue et strictement croissante sur $[0,+\\infty[$ : l’instant est entre $a$ et $b$ exactement quand $U$ est entre $F(a)$ et $F(b)$. Comme $U$ est uniforme, cela arrive avec la probabilité $F(b)-F(a)=\\mathrm{P}(a<T\\le b)$. Là où la courbe monte vite, une même durée reçoit donc plus de tirages. Le raisonnement vaut pour toute fonction de répartition continue et strictement croissante : c’est la méthode de l’inversion.",
     },
   }),
   formule({
@@ -72,7 +64,7 @@ T = -log(1 - U)/2`,
   }),
   choix({
     id: "preuve",
-    titre: "Justification",
+    titre: "Deux formules",
     question: "Une équipe utilise $-\\frac12\\ln(1-U)$, une autre $-\\frac12\\ln(U)$. Pour un même $U$, elles n’obtiennent pas la même attente. Pourtant, les deux simulateurs sont corrects. Pourquoi ?",
     propositions: [
       { texte: "$1-U$ est uniforme sur $]0,1[$, comme $U$ : les deux formules ont donc la même loi." },
@@ -84,6 +76,35 @@ T = -log(1 - U)/2`,
       texte: "Si $U$ est uniforme sur $]0,1[$, $1-U$ l’est aussi. La même fonction, appliquée à deux variables de même loi, donne deux variables de même loi. Les valeurs diffèrent à chaque tirage, mais la loi est la même.",
     },
   }),
+  formule({
+    id: "aberrantes",
+    titre: "Des mesures aberrantes",
+    question: "Pour éprouver le simulateur, on veut aussi des mesures parfois énormes, de loi de Cauchy. Reprenez votre méthode : tout se prépare sur papier, puis écrivez la formule en $U$.",
+    variable: "U",
+    saisie: { touches: ["calcul", "fonctions"], lettres: ["U"] },
+    membre: "X=",
+    juger: (x) =>
+      jugerCauchy(x, {
+        degres: "Ici, les angles sont en radians.",
+        erreurs: [
+          { formule: "arctan(U)/π+1/2", message: "Vous avez appliqué $F$ à $U$ : vos valeurs restent entre $0{,}5$ et $0{,}75$. Il faut faire l’inverse, trouver $x$ pour lequel $F(x)=U$." },
+          { formule: "arctan(U)/π", message: "Vous avez appliqué une primitive de $f$ à $U$. Il faut faire l’inverse, trouver $x$ pour lequel $F(x)=U$." },
+          { formule: "1/(π(1+U^2))", message: "Vous avez appliqué la densité à $U$. Partez plutôt de l’équation $F(x)=U$." },
+          { formule: "tan(U)", message: "Vos valeurs restent entre $0$ et $1{,}56$. Reprenez $F$ : par quoi l’arctangente est-elle divisée, et que vaut $F(0)$ ?" },
+          { formule: "tan(U-1/2)", message: "Vos valeurs restent entre $-0{,}55$ et $0{,}55$. Dans $F$, l’arctangente est divisée par un nombre que vous avez perdu." },
+          { formule: "tan((U-1/2)/π)", message: "Vos valeurs restent proches de $0$. Pour isoler l’arctangente, faut-il diviser ou multiplier ?" },
+          { formule: "πtan(U-1/2)", message: "Vos valeurs restent entre $-1{,}72$ et $1{,}72$. Isolez d’abord l’arctangente, et prenez la tangente en dernier." },
+          { formule: "tan(πU/2)", message: "Toutes vos valeurs sont positives. $F(x)$ s’obtient en intégrant depuis $-\\infty$, pas depuis $0$ : que vaut $F(0)$ ?" },
+          { formule: "arctan(π(U-1/2))", message: "L’équation est bien résolue jusqu’à $\\arctan(x)$. Il reste à trouver $x$." },
+        ],
+      }),
+    correction: {
+      formule: "tan(π(U-1/2))",
+      python: `U = rand()
+X = tan(pi*(U - 1/2))`,
+      texte: "$F(x)=\\displaystyle\\int_{-\\infty}^x\\frac{\\mathrm{d}s}{\\pi(1+s^2)}=\\frac1\\pi\\arctan(x)+\\frac12$. L’équation $F(x)=U$ donne $\\arctan(x)=\\pi\\left(U-\\frac12\\right)$, puis $x=\\tan\\left(\\pi\\left(U-\\frac12\\right)\\right)$. Image : un projecteur placé à $1$ m d’un mur s’arrête dans une direction au hasard ; $x$ est la position de la tache sur le mur. Près de la parallèle au mur, elle part très loin.",
+    },
+  }),
 ];
 
 export default {
@@ -92,6 +113,6 @@ export default {
   ouverture: { qui: "La colonelle", texte: "Je veux voir mille nuits avant de risquer celle-ci. Passez au poste de contrôle : le simulateur doit savoir y faire attendre." },
   situation,
   etapes,
-  cloture: { qui: "L’adjudante", texte: "Deux formules, une seule loi. C’est la démonstration qui le garantit, pas l’histogramme. Je la veux par écrit." },
-  bilan: "Sur papier et sans regarder les corrections : montrez en trois lignes que $-\\frac12\\ln(1-U)$ suit la loi exponentielle de paramètre $2$. Dites ensuite ce que l’histogramme apporte, et ce qu’il ne démontre pas.",
+  cloture: { qui: "L’adjudante", texte: "Une attente, puis des mesures aberrantes : la même méthode. C’est la démonstration qui le garantit, pas l’histogramme. Je la veux par écrit." },
+  bilan: "Sur papier et sans regarder les corrections : montrez en trois lignes que $-\\frac12\\ln(1-U)$ suit la loi exponentielle de paramètre $2$. Refaites la démonstration pour une fonction de répartition $F$ continue et strictement croissante sur $\\mathbb{R}$. Calculez enfin la proportion des valeurs d’une loi de Cauchy qui sortent de $[-20,20]$, et comparez-la à celle de la page.",
 };

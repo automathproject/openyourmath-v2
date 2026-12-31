@@ -1,5 +1,6 @@
 // Indications de chaque question, de la plus légère à la plus précise. Aucune ne donne la réponse.
-// L’élève les ouvre une par une, pour 10 % des points au plus en tout (engine/game.js). Entre `…` : du code.
+// L’élève les ouvre une par une, pour 10 % des points au plus en tout (engine/game.js).
+// Celles des défis coûtent 2 points chacune et mènent jusqu’au dernier calcul. Entre `…` : du code.
 export const indications = {
   // Atelier 1, Premières lois
   uniforme: [
@@ -15,15 +16,15 @@ export const indications = {
     "Les $n$ variables sont indépendantes : leurs variances s’ajoutent. Vous obtenez la variance de $K$.",
     "$\\mathrm{Var}\\left(\\dfrac Kn\\right)=\\dfrac{\\mathrm{Var}(K)}{n^2}$. Il reste à passer de la variance à l’écart type.",
   ],
-  aberrantes: [
-    "$F(x)=\\displaystyle\\int_{-\\infty}^x f(s)\\,\\mathrm ds$. Quelle fonction a pour dérivée $\\dfrac{1}{1+s^2}$ ?",
-    "Contrôlez votre $F$ : elle tend vers $0$ en $-\\infty$ et vers $1$ en $+\\infty$. Par symétrie, $F(0)=\\frac12$.",
-    "Dans l’équation $F(x)=U$, isolez d’abord l’arctangente, puis appliquez la fonction réciproque.",
+  dernier: [
+    "Le dernier convoi est arrivé avant $x$ quand les deux convois le sont. Traduisez cette phrase en probabilités.",
+    "Les arrivées sont indépendantes : la fonction de répartition du dernier est le carré de celle d’un convoi, soit $\\left(\\dfrac{x-15}{25}\\right)^2$ sur $[15,40]$.",
+    "Posez $\\left(\\dfrac{x-15}{25}\\right)^2=U$. Prenez la racine carrée des deux membres, puis isolez $x$.",
   ],
   // Atelier 2, Fabriquer une attente
-  repartition: [
-    "Une attente est positive, donc $F(t)=\\displaystyle\\int_0^t f(s)\\,\\mathrm ds$.",
-    "Une primitive de $e^{-2s}$ est $-\\frac12e^{-2s}$. Pensez à retrancher sa valeur en $s=0$.",
+  lecture: [
+    "Déplacez la fenêtre de temps. Combien d’instants contient-elle, et quelle est la hauteur de la bande sur l’axe de $U$ ?",
+    "$U$ est uniforme : avec quelle probabilité tombe-t-il dans une bande donnée ? Écrivez ensuite $\\mathrm P(a<T\\le b)$ avec $F$.",
   ],
   simulateur: [
     "Déplacez le curseur : il part d’une valeur de $U$, sur l’axe vertical, et lit l’instant $t$ où la courbe de $F$ atteint cette hauteur.",
@@ -33,6 +34,16 @@ export const indications = {
   preuve: [
     "Posez $V=1-U$. Dans quel intervalle $V$ se trouve-t-elle ? Calculez $\\mathrm P(V\\le x)$ pour $x$ entre $0$ et $1$.",
     "On applique la même fonction à deux variables. Que faut-il savoir sur elles pour que les résultats aient la même loi ?",
+  ],
+  aberrantes: [
+    "Pour l’attente, on est parti de l’équation $F(t)=U$. Que faut-il donc calculer d’abord ?",
+    "$F(x)=\\displaystyle\\int_{-\\infty}^x f(s)\\,\\mathrm ds$, et on cherche une fonction de dérivée $\\dfrac{1}{1+s^2}$. Contrôlez votre $F$ : elle tend vers $0$ en $-\\infty$ et vers $1$ en $+\\infty$, et $F(0)=\\frac12$ par symétrie.",
+    "Dans l’équation $F(x)=U$, isolez d’abord l’arctangente, puis appliquez la fonction réciproque.",
+  ],
+  sachant: [
+    "Pour $t$ entre $0$ et $1$, écrivez $\\mathrm P(T\\le t\\mid T\\le 1)$ comme un quotient de deux probabilités.",
+    "Ce quotient vaut $\\dfrac{F(t)}{F(1)}$, avec $F(t)=1-e^{-2t}$. C’est la nouvelle fonction de répartition, et $F(1)$ est un simple nombre.",
+    "Résolvez $F(t)=F(1)\\,U$. C’est l’équation de l’étape 2, où $U$ est remplacé par $F(1)\\,U$ : reprenez votre formule et faites le même remplacement.",
   ],
   // Atelier 3, Moyennes d’attentes
   standardiser: [
@@ -47,6 +58,11 @@ export const indications = {
   cauchy: [
     "Écrivez les hypothèses du théorème central limite, puis vérifiez-les une par une.",
     "Quand $x$ est grand, $xf(x)$ se comporte comme $\\dfrac{1}{\\pi x}$. Que peut-on dire de son intégrale jusqu’à $+\\infty$ ?",
+  ],
+  maximum: [
+    "La plus longue attente est inférieure à $s$ quand toutes le sont. Écrivez $\\mathrm P(L_n\\le s)$ pour $n$ attentes indépendantes.",
+    "$2L_n-\\ln n\\le x$ équivaut à $L_n\\le\\dfrac{x+\\ln n}{2}$. Remplacez $s$ par cette valeur dans $(1-e^{-2s})^n$, puis simplifiez $e^{-(x+\\ln n)}$.",
+    "Vous devez trouver $\\left(1-\\dfrac{e^{-x}}{n}\\right)^n$. Rappel : pour tout réel $a$, $\\left(1+\\dfrac an\\right)^n$ tend vers $e^a$. Que vaut $a$ ici ?",
   ],
   // Atelier 4, Estimer une intégrale
   estimateur: [
@@ -63,6 +79,11 @@ export const indications = {
     "Fixez une abscisse $x$. Le calcul simple utilise directement $h(x)$. Et le rejet, que retient-il du point tiré ?",
     "Les deux méthodes ont la même moyenne. Combien de nombres au hasard chacune utilise-t-elle pour un point ?",
   ],
+  antithetique: [
+    "$W$ est grand quand $U$ est proche de $1$, et petit quand $U$ est proche de $0$. Que donne la même formule si l’on y remplace $U$ par $1-U$ ?",
+    "Notez $W'$ la variable obtenue en remplaçant $U$ par $1-U$ dans $W$. $W$ et $W'$ ont la même espérance $I$, et l’une est grande quand l’autre est petite. Quelle combinaison des deux garde l’espérance $I$ ?",
+    "Prenez la moyenne : $A=\\dfrac{W+W'}{2}$. Pour $W'$, le point de calcul est $1+2(1-U)=3-2U$. Il reste à remplacer $h$ par son expression.",
+  ],
   // Atelier 5, Viser juste
   distance: [
     "$X$ et $Y$ sont indépendants : la densité du couple est le produit des deux densités. Elle ne dépend que de $x^2+y^2$.",
@@ -77,6 +98,11 @@ export const indications = {
   couple: [
     "Comparez les deux nuages. Pour l’équipe B, quelle relation y a-t-il entre $X$ et $Y$ ?",
     "« Tomber à moins de $60$ m » s’écrit $X^2+Y^2\\le 3600$. Peut-on calculer cette probabilité en regardant $X$ seul, puis $Y$ seul ?",
+  ],
+  deux: [
+    "Chaque colis réussit avec la probabilité $G$, indépendamment des autres. Quelle est la loi du nombre de colis assez proches ?",
+    "« Au moins deux », c’est exactement deux ou exactement trois. Calculez les deux probabilités, puis ajoutez-les.",
+    "Exactement deux : trois choix pour le colis manqué, donc $3G^2(1-G)$. Il reste à ajouter la probabilité que les trois réussissent.",
   ],
   // Atelier 6, Lire un programme
   graine: [
@@ -110,5 +136,10 @@ export const indications = {
   appels: [
     "Regardez chaque ligne séparément : est-ce bien la formule de Box-Müller, avec ses deux tirages ?",
     "Les deux lignes ont-elles un tirage en commun ? Qu’en déduit-on pour `X` et `Y` ?",
+  ],
+  memoire: [
+    "La boucle recommence tant que `T` est inférieur à $1$. Quelle condition vérifie donc le `T` qui en sort ?",
+    "Pour $t\\ge 0$, il faut calculer $\\mathrm P(T-1>t\\mid T\\ge 1)=\\dfrac{\\mathrm P(T>1+t)}{\\mathrm P(T\\ge 1)}$.",
+    "Avec $\\mathrm P(T>s)=e^{-2s}$, ce quotient vaut $\\dfrac{e^{-2(1+t)}}{e^{-2}}$. Simplifiez, puis comparez à $\\mathrm P(T>t)$.",
   ],
 };
