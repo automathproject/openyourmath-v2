@@ -94,6 +94,10 @@ Les corrections des étapes de simulation donnent le code correspondant, à reco
 - `U = rand()` garde le tirage ; écrire `rand()` deux fois donne deux tirages différents. `U*(1-U)` ne dépasse jamais $0{,}25$, `rand()*(1-rand())` peut le faire.
 - `log` est le logarithme népérien, et `rand()` peut renvoyer $0$ : on écrit `log(1 - U)`, ou `U = 1 - rand()`.
 
+## Indications
+
+Chaque question a deux ou trois indications : la première rappelle une idée, la dernière décrit la méthode. Aucune ne donne la réponse. Elles coûtent en tout 10 % des points de la question, quel que soit le nombre d’indications ouvertes : 1 point sur 10, ou 0,5 sur 5. C’est assez pour chercher d’abord, et moins cher qu’une réponse fausse : un élève bloqué a intérêt à demander de l’aide plutôt qu’à deviner. Le tableau de suivi montre combien chacun en a ouvert : si la moitié de la classe ouvre la dernière, mieux vaut une explication au tableau.
+
 ## Ordre conseillé
 
 Les ateliers sont tous ouverts dès le départ. L’ordre 1 à 6 suit les besoins : l’atelier 4 utilise le théorème de l’atelier 3, et l’atelier 5 utilise l’inversion de l’atelier 2 et l’intervalle de l’atelier 4. L’atelier 6 montre du code qui contient les formules des autres : le garder pour la fin.

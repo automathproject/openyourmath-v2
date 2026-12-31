@@ -182,6 +182,52 @@ test("Atelier 6 : programmes visibles, corrections cachées, barème sur 40", as
   assert.deepEqual([vue.me.score, vue.me.done], [37, 8]);
   assert.match(atelier().bilan, /notebook/);
 });
+test("Indications : une par une, 10 % des points au plus, visibles par l’enseignant seulement en nombre", async (t) => {
+  const send = setup(t);
+  const { code, token } = await send("create"), a = await send("join", { code, name: "Lou" });
+  await send("start", { code, token });
+  const demander = (i, rang) => send("indication", { code, token: a.token, i, rang });
+  const premiere = (vue) => vue.ateliers[0].etapes[0];
+  let vue = await send("state", { code, token: a.token });
+  assert.deepEqual([premiere(vue).indications, premiere(vue).indicationsRestantes], [[], 2]);
+  assert.ok(!JSON.stringify(vue).includes("Étirez"));
+  await assert.rejects(demander("uniforme", 1));
+  await assert.rejects(demander("bernoulli", 0), /pas ouverte/);
+  vue = await demander("uniforme", 0);
+  assert.equal(premiere(vue).indications.length, 1);
+  assert.ok(!JSON.stringify(vue).includes("Étirez"));
+  // Un double clic redemande la même : elle ne s’ouvre pas deux fois.
+  await assert.rejects(demander("uniforme", 0), /déjà ouverte/);
+  vue = await demander("uniforme", 1);
+  assert.deepEqual([premiere(vue).indicationsRestantes, premiere(vue).enJeu], [0, 9]);
+  await assert.rejects(demander("uniforme", 2));
+  vue = await joueur(send, a).repondre("uniforme", "15+25U");
+  assert.deepEqual([vue.me.score, premiere(vue).points, premiere(vue).indications], [9, 9, undefined]);
+  const prof = await send("state", { code, token });
+  assert.equal(prof.players[0].etapes[0].indications, 2);
+  assert.ok(!JSON.stringify(prof).includes("Étirez"));
+});
+test("Indications : jamais plus de 10 % des points, même après des erreurs", async (t) => {
+  const send = setup(t);
+  let vue = await send("solo");
+  const { repondre } = joueur(send, vue), { code, token } = vue;
+  const trouver = (id) => vue.ateliers.flatMap((a) => a.etapes).find((e) => e.id === id);
+  const demander = async (i, rang) => (vue = await send("indication", { code, token, i, rang }));
+  // Question à 5 points : un demi-point, dont le total tient compte.
+  assert.equal(trouver("graine").coutIndications, 0.5);
+  await demander("graine", 0);
+  await demander("graine", 1);
+  assert.equal(trouver("graine").enJeu, 4.5);
+  vue = await repondre("graine", trouver("graine").options.indexOf(etape("graine").propositions[0].texte));
+  assert.deepEqual([vue.me.score, trouver("graine").points], [4.5, 4.5]);
+  // Le plancher de 2 points reste positif : 1 point, puis 0 si l’on demande la correction.
+  for (const x of ["U", "2U", "3U", "4U", "5U"]) vue = await repondre("uniforme", x);
+  assert.equal(trouver("uniforme").enJeu, 2);
+  await demander("uniforme", 0);
+  assert.equal(trouver("uniforme").enJeu, 1);
+  vue = await send("correction", { code, token, i: "uniforme" });
+  assert.deepEqual([vue.me.score, trouver("uniforme").points], [4.5, 0]);
+});
 test("Une partie commencée avant l’atelier 4 s’ouvre et se poursuit", () => {
   let { state, response } = play(undefined, { action: "solo" });
   const { token } = response;

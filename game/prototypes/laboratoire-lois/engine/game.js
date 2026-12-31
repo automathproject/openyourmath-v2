@@ -1,6 +1,7 @@
 // Règles du laboratoire : ateliers indépendants, étapes ouvertes une à une dans chacun,
 // essais, points et vues.
 import { createGame, must, random, rank, setDraft, shuffled, totalScore } from "../../../commun/engine/index.js";
+import { indications } from "./indications.js";
 import { atelierDe, ateliers, etape, etapes } from "./etapes.js";
 
 const route = etapes.map((e) => e.id);
@@ -23,9 +24,13 @@ const summary = (p) => ({
   time: 0,
 });
 
+// La première indication ouverte coûte 10 % des points de la question ; les suivantes, rien.
+const coutIndications = (e) => e.bareme(0) / 10;
+const enJeu = (e, { errors, indications: vues }) => e.bareme(errors) - (vues ? coutIndications(e) : 0);
+
 // Une étape à venir n’a que son titre. La correction n’est jointe qu’une fois l’étape finie.
 function publier(p, e) {
-  const { errors, essais, result } = suiviDe(p, e.id);
+  const { errors, essais, result, indications: vues = 0 } = suiviDe(p, e.id);
   const base = { id: e.id, titre: e.titre, type: e.type };
   if (!result && !ouverte(p, e.id)) return { ...base, etat: "fermee" };
   return {
@@ -38,7 +43,8 @@ function publier(p, e) {
       : { variable: e.variable, membre: e.membre, saisie: e.saisie }),
     errors,
     refus: essais.at(-1),
-    enJeu: e.bareme(errors),
+    ...(!result && { indications: indications[e.id].slice(0, vues), indicationsRestantes: indications[e.id].length - vues, coutIndications: coutIndications(e) }),
+    enJeu: enJeu(e, { errors, indications: vues }),
     correctionPossible: !result && errors >= (e.correctionApres ?? Infinity),
     ...(result && { points: result.delta, reponse: result.texte, correction: e.correction }),
   };
@@ -51,10 +57,11 @@ const sommaire = (a) => ({
 const suivi = (p) => ({
   ...summary(p),
   etapes: route.map((id) => {
-    const { errors, essais, result } = suiviDe(p, id);
+    const { errors, essais, result, indications: vues = 0 } = suiviDe(p, id);
     return {
       id,
       errors,
+      indications: vues,
       etat: result ? (result.delta ? "reussie" : "corrigee") : ouverte(p, id) ? "ouverte" : "fermee",
       dernier: result?.texte ?? essais.at(-1)?.texte,
     };
@@ -92,12 +99,19 @@ export const scenario = {
     if (ouverte(p, i) && etape(i).type === "formule") return ["x"];
   },
   act(_, p, q, now) {
-    must(["answer", "correction"].includes(q.action) && ouverte(p, q.i), "Cette étape n’est pas ouverte.");
+    must(["answer", "correction", "indication"].includes(q.action) && ouverte(p, q.i), "Cette étape n’est pas ouverte.");
     const e = etape(q.i), ordre = ordreDe(p, e), suivi = (p.etapes[q.i] ??= suiviDe(p, q.i));
     const finir = (delta, texte) => {
       suivi.result = { at: now, delta, ...(texte !== undefined && { texte }) };
       if (e.type === "formule") setDraft(p, e.id, {});
     };
+    if (q.action === "indication") {
+      // rang : celle que l’élève demande ; un double clic n’en ouvre pas deux.
+      const vues = suivi.indications ?? 0;
+      must(q.rang === vues && vues < indications[e.id].length, "Cette indication est déjà ouverte.");
+      suivi.indications = vues + 1;
+      return;
+    }
     if (q.action === "correction") {
       must(suivi.errors >= (e.correctionApres ?? Infinity), "La correction n’est pas encore disponible.");
       return finir(0);
@@ -106,7 +120,7 @@ export const scenario = {
     must(e.type === "choix" || typeof x === "string", "Saisissez une formule.");
     const { juste, message } = e.juger(ordre, x);
     const texte = e.ecrire(ordre, x);
-    if (juste) return finir(e.bareme(suivi.errors), texte);
+    if (juste) return finir(enJeu(e, suivi), texte);
     must(!suivi.essais.some((r) => r.texte === texte), "Vous avez déjà essayé cette réponse.");
     suivi.errors++;
     suivi.essais = [...suivi.essais, { texte, message }].slice(-GARDES);

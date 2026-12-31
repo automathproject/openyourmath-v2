@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import references from "../exercices/references.json" with { type: "json" };
 import { ecriture, lire, LONGUEUR, VARIABLES } from "../public/formule.js";
 import { ecart, esperance, loi, loiCouple, moyenne } from "../engine/jugement.js";
-import { atelierDe, ateliers, etape } from "../engine/etapes.js";
+import { atelierDe, ateliers, etape, etapes } from "../engine/etapes.js";
+import { indications } from "../engine/indications.js";
 import { attente, cauchy, ecartNormal, integrale, largeurCentrale, moyennes, normale, repartitionNormale, repartitionSomme, resumes } from "../public/lois.js";
 import { random } from "../../../commun/engine/index.js";
 import { inverser } from "../public/figures.js";
@@ -302,6 +303,20 @@ test("Atelier 1 : chaque erreur prévue reçoit son commentaire, sans la répons
       assert.ok(!/25U|\\tan|\{,\}4\}?\{?\\sqrt/.test(message), "réponse donnée : " + x);
     }
   for (const e of etape("bernoulli").propositions.slice(1)) assert.ok(e.message);
+});
+test("Indications : au moins deux par question, sans la réponse", () => {
+  assert.deepEqual(Object.keys(indications), etapes.map((e) => e.id));
+  const reponses = { uniforme: /15|25/, proportion: /0\{,\}4|0\{,\}16|0\{,\}8/, aberrantes: /\\tan/, repartition: /1-e/, simulateur: /\\ln/, standardiser: /0\{,\}5|\\sqrt/, borne: /\\sqrt/, estimateur: /1\+2U|2\\,h/, intervalle: /1\{,\}96/, distance: /1-e|3200/, impact: /\\sqrt|2\\pi/ };
+  for (const [id, liste] of Object.entries(indications)) {
+    assert.ok(liste.length >= 2 && new Set(liste).size === liste.length, id);
+    for (const t of liste) {
+      assert.equal(t.split("$").length % 2, 1, t);
+      assert.equal(t.split("`").length % 2, 1, t);
+      if (reponses[id]) assert.doesNotMatch(t, reponses[id], id);
+      else assert.ok(!t.includes(etape(id).propositions[0].texte), id);
+    }
+  }
+  assert.deepEqual(Object.keys(reponses), etapes.filter((e) => e.type === "formule").map((e) => e.id));
 });
 test("Python : dans les étapes de simulation, jamais avant la correction", () => {
   for (const e of atelierDe("graine").etapes) assert.ok(e.propositions.length === 4 && e.propositions.slice(1).every((p) => p.message), e.id);

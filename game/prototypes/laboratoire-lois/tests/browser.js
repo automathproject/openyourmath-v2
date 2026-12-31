@@ -230,6 +230,18 @@ try {
   await e.click("#solo");
   await e.locator("[data-id=uniforme] math-field").waitFor();
   await capture(e, "uniforme-vide");
+  // Le coût est annoncé, payé une fois, et la formule en cours reste.
+  await e.getByText("coûte 1 point, une seule fois pour toute la question").waitFor();
+  await taper(e, "15+");
+  await e.click("#indication");
+  await e.locator(".aides li").waitFor();
+  await e.locator("math-field").waitFor();
+  assert.equal(await contenu(e), "15+");
+  await e.click("#indication");
+  await e.getByText(/Étirez d’abord/).waitFor();
+  assert.equal(await e.locator("#indication").count(), 0);
+  await e.getByText("9 points en jeu").waitFor();
+  await capture(e, "indications");
   await valider(e, "15+40U");
   await e.getByText(/finissent trop tard/).waitFor();
   await capture(e, "uniforme-refus");
@@ -270,7 +282,7 @@ try {
   await capture(e, "aberrantes-mobile");
   await e.click("#valider");
   await e.waitForSelector("#bilan");
-  assert.equal(await e.innerText("#score"), "34");
+  assert.equal(await e.innerText("#score"), "33");
   assert.match(await e.locator("[data-id=uniforme] pre").innerText(), /^U = rand\(\)\nX = 15 \+ 25\*U$/);
   assert.equal(await e.locator(".bon pre").count(), 4);
   await capture(e, "bilan1-mobile");
@@ -281,6 +293,7 @@ try {
   const fond = await e.locator("pre.python").evaluate((x) => getComputedStyle(x).backgroundColor);
   assert.equal(fond, "rgb(12, 12, 12)");
   assert.equal(await e.locator("pre.python .py-fonction").count(), 5);
+  await e.getByText("coûte 0,5 point, une seule fois").waitFor();
   await capture(e, "graine-mobile");
   const repondre = async (texte, suivante) => {
     await e.locator("#choix label", { hasText: texte }).click();
@@ -288,6 +301,8 @@ try {
     await e.locator(suivante).first().waitFor();
   };
   await repondre("est un autre tirage", "[data-id=boucle] #choix");
+  await e.click("#indication");
+  await e.locator(".aides li").waitFor();
   await capture(e, "boucle-mobile");
   await repondre("il fallait écrire", "#refus");
   await capture(e, "boucle-refus-mobile");
@@ -305,7 +320,8 @@ try {
   await e.setViewportSize({ width: 375, height: 760 });
   await capture(e, "appels-mobile");
   await repondre("leurs tirages le sont", "#bilan");
-  assert.equal(await e.innerText("#score"), "37");
+  assert.equal(await e.innerText("#score"), "36,5");
+  await e.getByText("1,5 point", { exact: true }).waitFor();
   await capture(e, "bilan6-mobile");
 
   // Classe : deux élèves, l’enseignant suit et clôture. Un sondage ne gêne pas la saisie.
@@ -324,6 +340,8 @@ try {
   await prof.getByText("Sam").waitFor();
   await prof.click("#manage");
   for (const p of [prof, ...eleves]) await p.click("[data-atelier=attente]");
+  await eleves[0].click("#indication");
+  await eleves[0].locator(".aides li").waitFor();
   await valider(eleves[0], "2e^-2t");
   await valider(eleves[1], "1-e^-2t");
   // Attendre l’étape suivante : sinon la saisie part dans le champ qui va disparaître.
@@ -334,6 +352,7 @@ try {
   await eleves[1].waitForTimeout(3500);
   assert.equal(await contenu(eleves[1]), brouillon);
   await prof.getByText(/C’est la densité/).waitFor();
+  await prof.getByText(/1 erreur, 1 indication/).waitFor();
   await capture(prof, "enseignant");
   await prof.click("[data-atelier=programme]");
   await capture(prof, "enseignant-programme");

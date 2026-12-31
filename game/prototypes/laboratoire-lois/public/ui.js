@@ -14,7 +14,9 @@ const book = library("oym.laboratoire-lois.");
 // Textes de la page : $…$ entoure une formule, `…` du code.
 const math = (texte) => texteEtCode(texte, formules);
 const codeDe = (e) => (e.code ? blocPython(e.code) : "");
-const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+// En français, le pluriel commence à 2 : « 1,5 point ».
+const nombre = (n) => String(n).replace(".", ",");
+const pluriel = (n, mot) => `${nombre(n)} ${mot}${n >= 2 ? "s" : ""}`;
 // essais : par étape, la dernière formule expérimentée et ce qu’elle a produit.
 // choisi : l’atelier affiché.
 const essais = new Map();
@@ -143,7 +145,7 @@ function player() {
   const points = etapes.reduce((n, e) => n + (e.points ?? 0), 0);
   $("#game").innerHTML = `${onglets(ateliers)}
  <div class="situation"><div><h1>${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div>
- <p class="points"><b id="score">${points}</b> / ${atelier.sur} points</p></div>
+ <p class="points"><b id="score">${nombre(points)}</b> / ${atelier.sur} points</p></div>
  ${etapes.map((e, k) => section(e, k + 1, jouable)).join("")}
  ${atelier.bilan ? `<section class="etape" id="bilan"><h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p></section>` : ""}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
@@ -152,6 +154,13 @@ function player() {
   const vue = vues[ouverte.id], zone = $("#figures");
   const dessiner = () => vue?.dessiner(zone, essais.get(ouverte.id), atelier);
   ouverte.type === "choix" ? brancherChoix(ouverte) : brancherFormule(ouverte, vue, dessiner);
+  if ($("#indication"))
+    $("#indication").onclick = () =>
+      command(async () => {
+        if ((await flush()) === false) return;
+        apply(await call({ ...auth, action: "indication", i: ouverte.id, rang: ouverte.indications.length }));
+        $(".aides li:last-child")?.focus();
+      });
   dessiner();
 }
 
@@ -167,12 +176,18 @@ function brancherOnglets(afficher) {
     };
 }
 
+// Les indications ouvertes, puis le bouton qui ouvre la suivante.
+const aides = ({ indications: vues, indicationsRestantes: reste, coutIndications: cout }) =>
+  `<div class="aides">${vues.length ? `<ol aria-label="Indications">${vues.map((t) => `<li tabindex="-1">${math(t)}</li>`).join("")}</ol>` : ""}${
+    reste ? `<button type="button" id="indication">${vues.length ? "Indication suivante" : "Une indication ?"}</button> <small>${vues.length ? `encore ${reste}, sans autre perte de points` : `coûte ${pluriel(cout, "point")}, une seule fois pour toute la question`}</small>` : ""
+  }</div>`;
+
 function section(e, n, jouable) {
   const titre = (droite = "") => `<div class="titre"><h2>${n}. ${esc(e.titre)}</h2><span class="gris">${droite}</span></div>`;
   if (e.etat === "fermee") return `<section class="etape fermee">${titre()}</section>`;
   if (e.etat === "finie") {
     const reponse = e.reponse === undefined ? "" : e.type === "choix" ? math(e.reponse) : math(`$${e.membre}${e.reponse}$`);
-    return `<section class="etape" data-id="${e.id}">${titre(e.points ? `${e.points} points` : "Corrigée, 0 point")}
+    return `<section class="etape" data-id="${e.id}">${titre(e.points ? pluriel(e.points, "point") : "Corrigée, 0 point")}
  <p>${math(e.question)}</p>${codeDe(e)}
  ${reponse ? `<p>Votre réponse : ${reponse}</p>` : e.type === "choix" && e.refus ? `<p class="refus"><b>Refusée.</b> ${math(e.refus.texte)}<br>${math(e.refus.message)}</p>` : ""}
  <div class="bon"><p>${math(e.correction.texte)}</p>${e.correction.python ? `<p>En Python :</p>${blocPython(e.correction.python)}` : ""}</div></section>`;
@@ -182,14 +197,15 @@ function section(e, n, jouable) {
     ? `<p class="refus" id="refus"><b>Refusée :</b> ${e.type === "choix" ? math(e.refus.texte) + "<br>" : `${math(`$${e.membre}${e.refus.texte}$`)}. `}${math(e.refus.message)}</p>`
     : "";
   if (e.type === "choix")
-    return `<section class="etape" data-id="${e.id}">${titre(`${e.enJeu} points en jeu`)}<p>${math(e.question)}</p>${codeDe(e)}<div id="figures"></div>${refus}
+    return `<section class="etape" data-id="${e.id}">${titre(`${pluriel(e.enJeu, "point")} en jeu`)}<p>${math(e.question)}</p>${codeDe(e)}<div id="figures"></div>${aides(e)}${refus}
  <form id="choix"><fieldset><legend class="gris">Une seule réponse, deux essais au plus.</legend>${e.options
    .map((o, k) => `<label><input type="radio" name="x" value="${k}" required><span>${math(o)}</span></label>`)
    .join("")}</fieldset><button class="primary">Valider</button></form></section>`;
-  return `<section class="etape" data-id="${e.id}">${titre(`${e.enJeu} points en jeu`)}
+  return `<section class="etape" data-id="${e.id}">${titre(`${pluriel(e.enJeu, "point")} en jeu`)}
  <div class="colonnes"><div>
  <p>${math(e.question)}</p>
  ${vues[e.id].rappel ? `<p>${math(vues[e.id].rappel(data.ateliers.find((a) => a.id === choisi)))}</p>` : ""}
+ ${aides(e)}
  <form id="formule"><p class="gris">Votre formule</p>
  <div class="saisie">${math(`$${e.membre}$`)}<div id="champ" class="champ">Chargement du champ…</div></div>
  <p id="aide"><small></small></p>
@@ -279,8 +295,8 @@ function dashboard() {
   const { etapes } = data.ateliers.find((a) => a.id === choisi);
   const etape = (id) => etapes.find((e) => e.id === id);
   const reponse = (id, texte) => math(etape(id).type === "choix" ? texte : `$${texte}$`);
-  const cellule = ({ id, etat, errors, dernier }) => {
-    const erreurs = errors ? `, ${pluriel(errors, "erreur")}` : "";
+  const cellule = ({ id, etat, errors, indications, dernier }) => {
+    const erreurs = (errors ? `, ${pluriel(errors, "erreur")}` : "") + (indications ? `, ${pluriel(indications, "indication")}` : "");
     if (etat === "fermee") return "";
     if (etat === "reussie") return `Réussie${erreurs}`;
     if (etat === "corrigee") return `Correction vue${erreurs}`;

@@ -30,6 +30,9 @@
 | D27 | Un atelier à part, à faire en dernier, plutôt qu’une question ajoutée à chaque atelier : les ateliers déjà terminés par des élèves ne se rouvrent pas | Proposition de l’IA | Proposé |
 | D28 | Python sur fond noir avec coloration, par un module commun à la plateforme (`commun/public/code.js`) | Demande du concepteur | Validé |
 | D29 | Les énoncés disent quelles grandeurs sont aléatoires ($T_1,\dots,T_n$, $M$, $Z$, $W$, $S$) et que $n$ est fixé | Remarque du concepteur | Validé |
+| D30 | Deux ou trois indications par question, ouvertes une par une | Demande du concepteur | Validé |
+| D31 | Les indications coûtent un peu, au plus 10 % des points de la question | Demande du concepteur | Validé |
+| D32 | Ce coût est payé une seule fois, à la première indication ouverte ; l’enseignant voit combien chaque élève en a ouvert | Proposition de l’IA | Hypothèse, à éprouver en classe |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

@@ -21,6 +21,7 @@ npm run test:labo   # parcours dans Chromium
 |---|---|
 | `exercices/dossiers/Pr5u.tex`, `Lb2x.tex`, `Mc2n.tex`, `Ig7m.tex`, `Bx3m.tex`, `Pc8k.tex` | Énoncés et corrigés de référence, un par atelier |
 | `engine/ateliers/` | Questions, erreurs prévues, corrections (privé) |
+| `engine/indications.js` | Indications de chaque question, de la plus légère à la plus précise (privé, envoyées une par une ; la première coûte 10 % des points, les autres rien) |
 | `engine/etapes.js`, `engine/types.js` | Registre des ateliers ; barème des deux sortes d’étape (privé) |
 | `engine/jugement.js` | Une formule a-t-elle la bonne loi ? (privé) |
 | `engine/game.js` | Règles, vues élève et enseignant (privé) |

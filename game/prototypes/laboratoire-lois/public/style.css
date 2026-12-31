@@ -208,6 +208,19 @@ section.etape {
 .actions {
   margin-bottom: 0.8rem;
 }
+.aides {
+  margin: 0 0 1rem;
+}
+.aides ol {
+  margin: 0 0 0.6rem;
+  padding: 0.1rem 0 0.1rem 2rem;
+  border-left: 4px solid var(--barres);
+  max-width: 50rem;
+}
+.aides li {
+  padding: 0.2rem 0;
+  outline: none;
+}
 .refus {
   border-left: 4px solid var(--alerte);
   padding: 0.1rem 0 0.1rem 0.8rem;
