@@ -144,3 +144,63 @@ export function jugerBorne(texte, erreurs) {
   if (k >= 0) return { juste: false, message: `Pour $n=${ns[k]}$, $Z$ peut passer sous votre borne, qui vaut ${texteNombre(valeurs[k])}.` };
   return { juste: false, message: "$Z$ reste toujours au-dessus de votre borne, mais une borne plus grande conviendrait aussi. Jusqu’où $M$ peut-elle descendre ?" };
 }
+
+// ---- Atelier 3 ------------------------------------------------------------
+
+// Espérance de la formule. Le changement u = v²(3-2v) resserre les points près de 0 et de 1 :
+// le calcul reste précis à 1e-8 pour une racine ou un logarithme.
+export function esperance(formule) {
+  let somme = 0;
+  for (const v of uniformes) somme += formule.evaluer(v * v * (3 - 2 * v)) * 6 * v * (1 - v);
+  return somme / N;
+}
+
+// Toute formule d’espérance I convient, quelle que soit sa loi.
+export function jugerEstimateur(texte, { reference, erreurs }) {
+  const formule = lire(texte, VARIABLES.U);
+  const valeurs = loi(formule);
+  if (!formule.contient("U") || valeurs[N - 1] - valeurs[0] < 1e-9)
+    throw Error("Votre formule donne la même valeur à chaque tirage. Elle doit dépendre de $U$.");
+  const I = esperance(lire(reference, VARIABLES.U)), m = esperance(formule);
+  if (Math.abs(m - I) < 1e-6) return { juste: true };
+  const connue = erreurs.find((e) => ecartRelatif(valeurs, loi(lire(e.formule, VARIABLES.U))) < 0.002);
+  if (connue) return { juste: false, message: connue.message };
+  if (Math.abs(m - I) < 0.005 * I)
+    return { juste: false, message: "La moyenne est très proche de $I$, mais pas égale. Remplacez les valeurs arrondies par des valeurs exactes." };
+  return {
+    juste: false,
+    message: `En moyenne, votre formule donne ${texteNombre(m)} au lieu de $6{,}23$. Construisez d’abord un point $X$ uniforme sur $[1,3]$, puis calculez l’espérance de $h(X)$.`,
+  };
+}
+
+// L’intervalle est jugé pour n grand, par la probabilité 2Φ(e√n/S)-1. On regarde d’abord
+// comment e varie avec n et avec S : cela suffit à nommer les confusions courantes.
+export function jugerDemiLargeur(texte, messages) {
+  const formule = lire(texte, VARIABLES.Sn);
+  if (!formule.contient("S")) throw Error("Votre formule ne contient pas $S$ : elle ne tient pas compte de la dispersion observée.");
+  const ns = [1e4, 1e6, 1e8], dispersions = [0.5, 2, 8];
+  const e = dispersions.map((s) => ns.map((n) => formule.evaluer(s, n)));
+  if (!e.flat().every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certains $S$ ou certains $n$.");
+  const refus = (message) => ({ juste: false, message });
+  if (e.flat().some((x) => x <= 0)) return refus(messages.signe);
+  const multiples = e.flatMap((ligne, i) => ligne.map((x, k) => (x * Math.sqrt(ns[k])) / dispersions[i]));
+  const [bas, haut] = [Math.min(...multiples), Math.max(...multiples)];
+  if (haut / bas < 1.02) {
+    const p = 2 * repartitionNormale(multiples.at(-1)) - 1;
+    if (Math.abs(p - 0.95) <= 0.005) return { juste: true };
+    if (Math.abs(multiples.at(-1) - 1) < 0.02) return refus(messages[68]);
+    if (Math.abs(p - 0.9) <= 0.005) return refus(messages[90]);
+    if (Math.abs(multiples.at(-1) - 3.92) < 0.09) return refus(messages.double);
+    return refus(`Votre demi-largeur vaut ${texteNombre(multiples.at(-1))} fois l’écart type de $M$ : l’intervalle contient $I$ dans environ ${texteNombre(100 * p)} % des cas.`);
+  }
+  const pente = (a, b, rapport) => Math.log(b / a) / Math.log(rapport);
+  const enN = pente(e[1][0], e[1][2], ns[2] / ns[0]), enS = pente(e[0][1], e[2][1], dispersions[2] / dispersions[0]);
+  const vaut = (x, y) => Math.abs(x - y) < 0.02;
+  if (vaut(enS, 2)) return refus(messages.variance);
+  if (vaut(enS, 0.5)) return refus(messages.racine);
+  if (vaut(enS, 1) && vaut(enN, 0)) return refus(messages.valeurs);
+  if (vaut(enS, 1) && vaut(enN, -1)) return refus(messages.n);
+  if (enN > -0.48) return refus("Quand $n$ grandit, votre intervalle est bien trop large. Partez de l’écart type de $M$.");
+  if (enN < -0.52) return refus("Quand $n$ grandit, votre intervalle devient trop étroit et manque $I$. Partez de l’écart type de $M$.");
+  return refus("La demi-largeur doit être proportionnelle à $S$ : si les valeurs sont deux fois plus dispersées, l’intervalle est deux fois plus large.");
+}

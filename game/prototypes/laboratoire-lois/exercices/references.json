@@ -16,5 +16,14 @@
       "borne": "le plus grand réel $b(n)$",
       "cauchy": "loi de Cauchy"
     }
+  },
+  "integrale": {
+    "uuid": "Ig7m",
+    "bornes": [1, 3],
+    "etapes": {
+      "estimateur": "dont l'espérance est $I$",
+      "intervalle": "la demi-largeur $e$",
+      "rejet": "Méthode du rejet"
+    }
   }
 }

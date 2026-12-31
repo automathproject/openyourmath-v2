@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import references from "../exercices/references.json" with { type: "json" };
 import { ecriture, lire, LONGUEUR, VARIABLES } from "../public/formule.js";
-import { ecart, loi, moyenne } from "../engine/jugement.js";
+import { ecart, esperance, loi, moyenne } from "../engine/jugement.js";
 import { atelierDe, ateliers, etape } from "../engine/etapes.js";
-import { attente, cauchy, ecartNormal, largeurCentrale, moyennes, repartitionNormale, repartitionSomme } from "../public/lois.js";
+import { attente, cauchy, ecartNormal, integrale, largeurCentrale, moyennes, repartitionNormale, repartitionSomme, resumes } from "../public/lois.js";
 import { random } from "../../../commun/engine/index.js";
 import { inverser } from "../public/figures.js";
 
@@ -41,12 +41,13 @@ test("Le TeX porte les questions, les données et les réponses du jeu", () => {
   const cles = {
     attente: ["=1-e^{-2t}$", "$G(U)=-\\frac12\\ln(1-U)$", "$1-U$ est uniforme"],
     moyenne: ["2\\sqrt n\\,(M-0{,}5)$", "$b(n)=-\\sqrt n$", "n'a donc pas d'espérance"],
+    integrale: ["$W=2\\,h(1+2U)=2\\sqrt{1+(1+2U)^3}$", "$e=1{,}96\\,\\displaystyle\\frac{S}{\\sqrt n}$", "environ $5{,}2$ fois plus de points"],
   };
   for (const { id, etapes } of ateliers) {
-    const { uuid, taux, etapes: ancres } = references[id];
+    const { uuid, taux, bornes, etapes: ancres } = references[id];
     const tex = readFileSync(new URL(`../exercices/dossiers/${uuid}.tex`, import.meta.url), "utf8");
     assert.ok(tex.includes(`\\uuid{${uuid}}`));
-    assert.ok(tex.includes(`$\\lambda=${taux}$`));
+    assert.ok(tex.includes(bornes ? `\\int_${bornes[0]}^${bornes[1]}` : `$\\lambda=${taux}$`));
     assert.deepEqual(Object.keys(ancres), etapes.map((e) => e.id));
     const questions = tex.split("\\question{").slice(1);
     Object.values(ancres).forEach((ancre, k) => assert.ok(questions[k].split("\n")[0].includes(ancre), ancre));
@@ -153,4 +154,67 @@ test("Atelier 2 : chaque erreur prévue reçoit son commentaire, sans la répons
       assert.ok(id === "borne" ? !/-\\sqrt n/.test(message) : !/\\sqrt/.test(message), "réponse donnée : " + x);
     }
   for (const e of etape("cauchy").propositions.slice(1)) assert.ok(e.message);
+});
+
+// ---- Atelier 3 ------------------------------------------------------------
+test("Intégrale : trois calculs indépendants et valeurs annoncées", () => {
+  const { h, bornes: [a, b] } = atelierDe("estimateur").situation;
+  const f = lire(h, { lettres: ["x"], ailleurs: {} }).evaluer, W = u(etape("estimateur").correction.formule);
+  const I = integrale(f, a, b);
+  // Règle du point milieu, écrite sans le moteur de lecture.
+  let milieu = 0;
+  for (let k = 0; k < 20_000; k++) milieu += Math.sqrt(1 + (1 + (k + 0.5) / 10_000) ** 3) / 10_000;
+  pres(I, milieu, 1e-8);
+  pres(esperance(W), I, 1e-7);
+  pres(I, 6.23, 5e-5);
+  const carre = integrale((x) => f(x) ** 2, a, b) * 2, m = Math.sqrt(28);
+  pres(carre, 44, 1e-9);
+  pres(f(b), m);
+  const simple = carre - I * I, rejet = 2 * m * I - I * I;
+  pres(2 * m * I, 65.9, 0.05);
+  pres(I * I, 38.8, 0.05);
+  pres(simple, 5.2, 0.05);
+  pres(rejet, 27.1, 0.05);
+  pres(rejet / simple, 5.2, 0.05);
+  pres(Math.sqrt(rejet / simple), 2.3, 0.05);
+  // Espérance d’une formule non bornée : -ln(U) vaut 1 en moyenne.
+  pres(esperance(u("-ln(U)")), 1, 1e-7);
+});
+test("Résumés d’une série : moyenne et écart type des premiers tirages", () => {
+  const valeurs = [1, 2, 4, 9];
+  let k = 0;
+  const r = resumes(1, [2, 4], () => valeurs[k++]);
+  pres(r.get(2)[0].m, 1.5);
+  pres(r.get(2)[0].s, Math.SQRT1_2);
+  pres(r.get(4)[0].m, 4);
+  pres(r.get(4)[0].s, Math.sqrt((9 + 4 + 0 + 25) / 3));
+});
+test("Estimateur : toute formule d’espérance I passe", () => {
+  for (const x of ["2racine(1+(1+2U)^3)", "2racine(1+(3-2U)^3)", "racine(1+(1+2U)^3)+racine(1+(3-2U)^3)", "2\\sqrt{1+\\left(1+2U\\right)^3}", "racine(4+4(1+2U)^3)", "4*U*racine(1+(1+2U^2)^3)"])
+    assert.equal(juger("estimateur", x).juste, true, x);
+  // Une valeur approchée recopiée depuis l’énoncé ne suffit pas.
+  assert.match(juger("estimateur", "6,23+U-0,5").message, /valeurs exactes/);
+  assert.match(juger("estimateur", "U").message, /0\{,\}5/);
+  for (const x of ["6,23", "6,23+0*U", "ln(U-1)"]) assert.throws(() => juger("estimateur", x), x);
+});
+test("Demi-largeur : 1,96 ou 2 écarts types de M, sous toutes les écritures", () => {
+  for (const x of ["1,96S/√n", "2S/√n", "1,96\\frac{S}{\\sqrt n}", "S*1,96/n^{0,5}", "1,96racine(S^2/n)", "1,96S/racine(n-1)"])
+    assert.equal(juger("intervalle", x).juste, true, x);
+  for (const x of ["1,9S/√n", "2,1S/√n"]) assert.equal(juger("intervalle", x).juste, false, x);
+  assert.throws(() => juger("intervalle", "1,96/√n"), /ne contient pas \$S/);
+  assert.throws(() => juger("intervalle", "1,96\\sigma/√n"), /inconnu/);
+});
+test("Atelier 3 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
+  const cas = {
+    estimateur: { "racine(1+U^3)": /entre \$0\$ et \$1/, "2racine(1+U^3)": /restent entre/, "racine(1+(1+2U)^3)": /hauteur moyenne/, "racine(1+(3-2U)^3)": /hauteur moyenne/, "racine(1+(1+2U)^3)/2": /densité/, "3racine(1+(1+2U)^3)": /longueur/, "racine(1+(3U)^3)": /de \$0\$ à \$3/, "2racine(1+(3U)^3)": /commence à/, "3racine(1+(3U)^3)": /entre \$0\$ et \$3/, "2racine(1+(2U)^3)": /point de départ/, "2racine(1+(1+U)^3)": /s’arrêtent/, "racine(1+(1+U)^3)": /entre \$1\$ et \$2/, "2racine(1+(1+3U)^3)": /\$1\$ à \$4/, "1+2racine(1+U^3)": /avant de calculer/ },
+    intervalle: { "S/√n": /68/, "1,645S/√n": /90/, "3,92S/√n": /largeur totale/, "2,58S/√n": /99/, "1,96S": /pas leur moyenne/, S: /pas leur moyenne/, "1,96S/n": /trop étroit/, "1,96S^2/√n": /variance \$S/, "S^2/n": /variance \$S/, "1,96racine(S/n)": /sous la racine/, "-1,96S/√n": /positive/, "S*√n": /trop large/, "S/n^2": /trop étroit/, "S/√n+1": /trop large/ },
+  };
+  for (const [id, liste] of Object.entries(cas))
+    for (const [x, motif] of Object.entries(liste)) {
+      const { juste, message } = juger(id, x);
+      assert.equal(juste, false, x);
+      assert.match(message, motif, x);
+      assert.ok(!/1\+2U|96|\\sqrt n/.test(message), "réponse donnée : " + x);
+    }
+  for (const e of etape("rejet").propositions.slice(1)) assert.ok(e.message);
 });

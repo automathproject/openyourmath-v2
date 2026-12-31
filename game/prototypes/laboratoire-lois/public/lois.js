@@ -50,3 +50,28 @@ export function largeurCentrale(valeurs) {
   const v = Float64Array.from(valeurs).sort();
   return v[Math.floor(0.75 * v.length)] - v[Math.floor(0.25 * v.length)];
 }
+
+// Intégrale de f sur [a, b] par la méthode de Simpson : la valeur de contrôle de l’atelier 3.
+export function integrale(f, a, b, n = 200) {
+  const pas = (b - a) / n;
+  let s = f(a) + f(b);
+  for (let k = 1; k < n; k++) s += (k % 2 ? 4 : 2) * f(a + k * pas);
+  return (s * pas) / 3;
+}
+// Pour chaque série et chaque taille : moyenne m et écart type s des premiers tirages.
+// tailles : croissantes. Rend une Map taille → [{ m, s }].
+export function resumes(nombre, tailles, tirer) {
+  const res = new Map(tailles.map((n) => [n, []]));
+  for (let j = 0; j < nombre; j++) {
+    let k = 0, m = 0, carres = 0;
+    for (const n of tailles) {
+      while (k < n) {
+        const x = tirer(), ecart = x - m;
+        m += ecart / ++k;
+        carres += ecart * (x - m);
+      }
+      res.get(n).push({ m, s: Math.sqrt(carres / (n - 1)) });
+    }
+  }
+  return res;
+}

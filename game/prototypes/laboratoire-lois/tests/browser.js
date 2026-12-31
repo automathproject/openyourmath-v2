@@ -45,7 +45,7 @@ try {
     await taper(p, touches);
     assert(await p.isDisabled("#valider"), "On ne valide qu’une formule essayée");
     await p.keyboard.press("Enter");
-    await p.waitForFunction(() => !document.querySelector("#valider")?.disabled || document.querySelector("#lecture")?.textContent || document.querySelector("#refus"));
+    await p.waitForFunction(() => !document.querySelector("#valider")?.disabled || document.querySelector("#lecture")?.textContent);
   };
   const valider = async (p, x) => {
     await essayer(p, x);
@@ -135,6 +135,54 @@ try {
   await c.waitForSelector("#bilan");
   assert.equal(await c.innerText("#score"), "28");
   await capture(c, "bilan2");
+
+  // Atelier 3, sur grand écran puis au téléphone.
+  const { suivante: d, code: cleD } = await (async () => {
+    await c.click("[data-atelier=integrale]");
+    await c.waitForSelector("math-field");
+    await capture(c, "estimateur-vide");
+    await valider(c, "racine1+(1+2U)^3");
+    await c.getByText(/hauteur moyenne/).waitFor();
+    await capture(c, "estimateur-refus");
+    await essayer(c, "2racine1+(1+2U)^3");
+    const m = parseFloat((await c.locator(".mesures tbody td:nth-child(2)").innerText()).replace(",", "."));
+    assert(Math.abs(m - 6.23) < 0.12, String(m));
+    await capture(c, "estimateur");
+    await c.click("#valider");
+    await c.locator("[data-id=intervalle] math-field").waitFor();
+    await capture(c, "intervalle-vide");
+    await valider(c, "S/racinen");
+    await c.getByText(/68/).first().waitFor();
+    await capture(c, "intervalle-refus");
+    return { suivante: await page({ width: 375, height: 760 }), code: await secret(c) };
+  })();
+  await d.getByText("Reprendre avec un code").click();
+  await d.fill("#resumePlayer input", cleD);
+  await d.click("#resumePlayer button");
+  await d.waitForSelector("math-field");
+  if (!(await d.locator("[data-id=intervalle]").count())) await d.click("[data-atelier=integrale]");
+  await essayer(d, "1,96S/racinen");
+  await d.click("[data-n='1000']");
+  const part = parseFloat((await d.locator(".mesures tr.vue td").last().innerText()).replace(",", "."));
+  assert(Math.abs(part - 95) < 3, String(part));
+  assert.equal(await d.locator(".intervalle").count(), 100);
+  await capture(d, "intervalle-mobile");
+  await d.click("#valider");
+  await d.waitForSelector("#choix");
+  await capture(d, "rejet-mobile");
+  await d.setViewportSize({ width: 1200, height: 800 });
+  for (const n of [10, 30, 1000, 100]) {
+    await d.click(`[data-n='${n}']`);
+    const rapport = parseFloat((await d.locator(".mesures tr.vue td").last().innerText()).replace(",", "."));
+    assert(Math.abs(rapport - 2.3) < 0.35, String(rapport));
+    if (n !== 100) await capture(d, "rejet-" + n);
+  }
+  await capture(d, "rejet");
+  await d.locator("#choix label", { hasText: "ajoute du hasard" }).click();
+  await d.click("#choix button.primary");
+  await d.waitForSelector("#bilan");
+  assert.equal(await d.innerText("#score"), "26");
+  await capture(d, "bilan3");
 
   // Classe : deux élèves, l’enseignant suit et clôture. Un sondage ne gêne pas la saisie.
   const prof = await page({ width: 1200, height: 800 });

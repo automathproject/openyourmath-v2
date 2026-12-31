@@ -1,26 +1,31 @@
 // Règles du laboratoire : ateliers indépendants, étapes ouvertes une à une dans chacun,
 // essais, points et vues.
-import { createGame, must, rank, setDraft, shuffled, totalScore } from "../../../commun/engine/index.js";
+import { createGame, must, random, rank, setDraft, shuffled, totalScore } from "../../../commun/engine/index.js";
 import { atelierDe, ateliers, etape, etapes } from "./etapes.js";
 
 const route = etapes.map((e) => e.id);
 const GARDES = 20;
-const courante = (p, atelier) => atelier.etapes.find((e) => !p.etapes[e.id].result)?.id;
+// Une partie commencée avant l’ajout d’un atelier n’en contient pas les étapes : elles sont vierges.
+const suiviDe = (p, id) => p.etapes[id] ?? { errors: 0, essais: [] };
+const tirerOrdre = (e, r) => shuffled(r, [...e.propositions.keys()]);
+// Ordre des propositions : fixe d’une lecture à l’autre, même s’il n’a pas été enregistré.
+const ordreDe = (p, e) => (e.type === "choix" ? (p.ordres[e.id] ?? tirerOrdre(e, random(`${p.id}.${e.id}`))) : undefined);
+const courante = (p, atelier) => atelier.etapes.find((e) => !suiviDe(p, e.id).result)?.id;
 const ouverte = (p, id) => route.includes(id) && courante(p, atelierDe(id)) === id;
 const points = (_, p) =>
-  totalScore([...(p.adjustments ?? []), ...route.flatMap((id) => p.etapes[id].result ?? [])]);
+  totalScore([...(p.adjustments ?? []), ...route.flatMap((id) => suiviDe(p, id).result ?? [])]);
 const summary = (p) => ({
   id: p.id,
   name: p.name,
   score: points(null, p),
-  done: route.filter((id) => p.etapes[id].result).length,
-  errors: route.reduce((n, id) => n + p.etapes[id].errors, 0),
+  done: route.filter((id) => suiviDe(p, id).result).length,
+  errors: route.reduce((n, id) => n + suiviDe(p, id).errors, 0),
   time: 0,
 });
 
 // Une étape à venir n’a que son titre. La correction n’est jointe qu’une fois l’étape finie.
 function publier(p, e) {
-  const { errors, essais, result } = p.etapes[e.id];
+  const { errors, essais, result } = suiviDe(p, e.id);
   const base = { id: e.id, titre: e.titre, type: e.type };
   if (!result && !ouverte(p, e.id)) return { ...base, etat: "fermee" };
   return {
@@ -28,7 +33,7 @@ function publier(p, e) {
     etat: result ? "finie" : "ouverte",
     question: e.question,
     ...(e.type === "choix"
-      ? { options: p.ordres[e.id].map((k) => e.propositions[k].texte) }
+      ? { options: ordreDe(p, e).map((k) => e.propositions[k].texte) }
       : { variable: e.variable, membre: e.membre, saisie: e.saisie }),
     errors,
     refus: essais.at(-1),
@@ -45,7 +50,7 @@ const sommaire = (a) => ({
 const suivi = (p) => ({
   ...summary(p),
   etapes: route.map((id) => {
-    const { errors, essais, result } = p.etapes[id];
+    const { errors, essais, result } = suiviDe(p, id);
     return {
       id,
       errors,
@@ -59,7 +64,7 @@ function refus(joueurs) {
   const compte = new Map();
   for (const p of joueurs)
     for (const id of route)
-      for (const { texte, message } of p.etapes[id].essais) {
+      for (const { texte, message } of suiviDe(p, id).essais) {
         const cle = id + "\n" + (message ?? texte);
         const vu = compte.get(cle) ?? { id, texte, message, joueurs: new Set() };
         vu.joueurs.add(p.id);
@@ -78,18 +83,16 @@ export const scenario = {
   },
   initialize(_, p) {
     p.etapes = Object.fromEntries(route.map((id) => [id, { errors: 0, essais: [] }]));
-    p.ordres = Object.fromEntries(
-      etapes.filter((e) => e.type === "choix").map((e) => [e.id, shuffled(Math.random, [...e.propositions.keys()])]),
-    );
+    p.ordres = Object.fromEntries(etapes.filter((e) => e.type === "choix").map((e) => [e.id, tirerOrdre(e, Math.random)]));
   },
   points,
-  complete: (_, p) => route.every((id) => p.etapes[id].result),
+  complete: (_, p) => route.every((id) => suiviDe(p, id).result),
   draftFields(_, p, i) {
     if (ouverte(p, i) && etape(i).type === "formule") return ["x"];
   },
   act(_, p, q, now) {
     must(["answer", "correction"].includes(q.action) && ouverte(p, q.i), "Cette étape n’est pas ouverte.");
-    const e = etape(q.i), suivi = p.etapes[q.i];
+    const e = etape(q.i), ordre = ordreDe(p, e), suivi = (p.etapes[q.i] ??= suiviDe(p, q.i));
     const finir = (delta, texte) => {
       suivi.result = { at: now, delta, ...(texte !== undefined && { texte }) };
       if (e.type === "formule") setDraft(p, e.id, {});
@@ -100,8 +103,8 @@ export const scenario = {
     }
     const x = q.values?.x;
     must(e.type === "choix" || typeof x === "string", "Saisissez une formule.");
-    const { juste, message } = e.juger(p.ordres[e.id], x);
-    const texte = e.ecrire(p.ordres[e.id], x);
+    const { juste, message } = e.juger(ordre, x);
+    const texte = e.ecrire(ordre, x);
     if (juste) return finir(e.bareme(suivi.errors), texte);
     must(!suivi.essais.some((r) => r.texte === texte), "Vous avez déjà essayé cette réponse.");
     suivi.errors++;

@@ -2,8 +2,8 @@
 // bouton : son essai. exige : [variable indispensable, message]. rappel(atelier) : une ligne d’énoncé.
 // essayer(f) : l’expérience ; dessiner(zone, essai, atelier) : ses figures.
 import { lire, VARIABLES } from "./formule.js";
-import { courbeRepartition, histogramme, horsCadre, inverser, lectureInverse } from "./figures.js";
-import { attente, cauchy, densiteNormale, ecartNormal, largeurCentrale, moyennes, repartitionNormale } from "./lois.js";
+import { aireSousCourbe, courbeRepartition, histogramme, horsCadre, intervalles, inverser, lectureInverse, moyennesCourantes, nuage } from "./figures.js";
+import { attente, cauchy, densiteNormale, ecartNormal, integrale, largeurCentrale, moyennes, repartitionNormale, resumes } from "./lois.js";
 import { math } from "./kit/math.js";
 
 const TIRAGES = 10_000;
@@ -75,7 +75,7 @@ function mesuresAttente(valeurs, esperance, F, cadre) {
 
 const TAILLES = [1, 2, 5, 10, 30, 100];
 const CADRE_Z = { debut: -4, fin: 4, classes: 40, hauteur: 0.5, plafond: 2, densite: densiteNormale, nom: "valeur de Z", description: "Histogramme de Z et densité de la loi normale centrée réduite" };
-const choisirN = (tailles, n) => `<div class="valeurs" role="group" aria-label="Nombre d’attentes n"><span>n =</span>${tailles.map((k) => `<button type="button" data-n="${k}" aria-pressed="${k === n}">${entier(k)}</button>`).join("")}</div>`;
+const choisirN = (tailles, n) => `<div class="valeurs" role="group" aria-label="Nombre n de tirages"><span>n =</span>${tailles.map((k) => `<button type="button" data-n="${k}" aria-pressed="${k === n}">${entier(k)}</button>`).join("")}</div>`;
 // Redessine à chaque choix de n, sans perdre le clavier.
 function brancherN(zone, choisir) {
   for (const b of zone.querySelectorAll("[data-n]"))
@@ -147,4 +147,103 @@ const duel = {
   },
 };
 
-export const vues = { repartition, simulateur, standardiser, borne, cauchy: duel };
+// ---- Atelier 3 ------------------------------------------------------------
+
+// La courbe, ses bornes, la hauteur du rectangle et la valeur de contrôle.
+let cible;
+const cibleDe = ({ situation: { h: texte, bornes } }) => {
+  if (cible) return cible;
+  const h = lire(texte, { lettres: ["x"], ailleurs: {} }).evaluer, [a, b] = bornes;
+  return (cible = { h, bornes, m: h(b), aire: (b - a) * h(b), I: integrale(h, a, b) });
+};
+// Une vingtaine de relevés entre deux puissances de 10.
+const RANGS = [...new Set(Array.from({ length: 61 }, (_, k) => Math.round(10 ** (1 + k / 20))))];
+const estimateur = {
+  bouton: `Tirer ${entier(TIRAGES)} valeurs`,
+  exige: simulateur.exige,
+  essayer: (f) => {
+    const suites = Array.from({ length: 3 }, () => {
+      let s = 0, k = 0;
+      return RANGS.map((n) => {
+        while (k < n) {
+          s += f(Math.random());
+          k++;
+        }
+        return s / n;
+      });
+    });
+    return { suites };
+  },
+  dessiner(zone, essai, atelier) {
+    const { h, bornes, I } = cibleDe(atelier);
+    zone.innerHTML = `<figure><figcaption>${essai ? `Moyenne des n premiers tirages : ${math(essai.tex)}` : "Vos moyennes s’afficheront ici"}</figcaption>
+ ${moyennesCourantes(essai?.suites ?? [], RANGS, I)}${legende(["c", `I ≈ ${fr(I)}`], essai && ["a", "trois séries de tirages"])}
+ ${essai ? tableau(["Série", "1", "2", "3", "I"], [[`Moyenne de ${entier(TIRAGES)} tirages`, ...essai.suites.map((s) => fr(s.at(-1))), fr(I)]]) : ""}</figure>
+ <figure><figcaption>L’aire à estimer</figcaption>${aireSousCourbe(h, bornes)}</figure>`;
+  },
+};
+
+const SERIES = 1000, TAILLES_I = [10, 30, 100, 1000], VUES = 100;
+let simples, rejets, points, nI = 100;
+const calculSimple = (atelier) => {
+  const W = lire(formuleDe(atelier, "estimateur"), VARIABLES.U).evaluer;
+  return (simples ??= resumes(SERIES, TAILLES_I, () => W(Math.random())));
+};
+const intervalle = {
+  bouton: "Construire les intervalles",
+  exige: ["S", "Votre formule ne contient pas $S$ : elle ne tient pas compte de la dispersion observée."],
+  dessiner(zone, essai, atelier) {
+    const { I } = cibleDe(atelier), series = calculSimple(atelier);
+    const avec = (n) => series.get(n).map(({ m, s }) => ({ m, e: essai?.f(s, n) }));
+    const vus = avec(nI).slice(0, VUES), manques = vus.filter(({ m, e }) => Math.abs(m - I) > e).length;
+    const demi = (5 * moyenne(series.get(nI).map(({ s }) => s))) / Math.sqrt(nI);
+    zone.innerHTML = `<figure><figcaption>${essai ? `${VUES} intervalles [M − e, M + e] : e = ${math(essai.tex)}` : `${VUES} valeurs de M, chacune calculée sur n tirages`}</figcaption>
+ ${choisirN(TAILLES_I, nI)}${intervalles(vus, I, demi)}${legende(["c", `I ≈ ${fr(I)}`], essai && ["a", "contient I"], essai && ["d", `manque I : ${manques} sur ${VUES}`])}
+ ${essai ? `<p>Sur ${entier(SERIES)} séries :</p>${tableau(["n", "Largeur moyenne", "Intervalles qui contiennent I"], TAILLES_I.map((n) => {
+   const tous = avec(n);
+   return [entier(n), fr(2 * moyenne(tous.map(({ e }) => e))), pourcent(tous.filter(({ m, e }) => Math.abs(m - I) <= e).length / SERIES)];
+ }), { vue: TAILLES_I.indexOf(nI) })}` : ""}</figure>`;
+    brancherN(zone, (n) => {
+      nI = n;
+      intervalle.dessiner(zone, essai, atelier);
+    });
+  },
+};
+
+// Largeur des classes, en nombre de points sous la courbe : les estimations par rejet
+// ne prennent que des valeurs espacées de aire/n.
+const CLASSES = { 10: 1, 30: 1, 100: 2, 1000: 6 };
+let nR = 100;
+const rejet = {
+  dessiner(zone, essai, atelier) {
+    const { h, bornes: [a, b], m, aire, I } = cibleDe(atelier), simple = calculSimple(atelier);
+    const tirer = () => [a + (b - a) * Math.random(), m * Math.random()];
+    points ??= Array.from({ length: 400 }, tirer);
+    rejets ??= resumes(SERIES, TAILLES_I, () => {
+      const [x, y] = tirer();
+      return y <= h(x) ? aire : 0;
+    });
+    const dessous = points.filter(([x, y]) => y <= h(x)).length;
+    const pas = (CLASSES[nR] * aire) / nR, centre = Math.round((I * nR) / aire);
+    // Une estimation par rejet n’est jamais négative : le cadre commence au plus tôt à 0.
+    const cotes = Math.min(Math.ceil(21 / Math.sqrt(nR) / pas), Math.floor(centre / CLASSES[nR]));
+    const debut = (aire / nR) * (centre - 0.5) - cotes * pas;
+    const cadre = { debut, fin: debut + (2 * cotes + 1) * pas, classes: 2 * cotes + 1, pasX: nR > 500 ? 0.5 : nR > 50 ? 1 : 2, hauteur: 0.2 * Math.sqrt(nR), trait: I, nom: "estimation de I" };
+    const methodes = [["Calcul simple", simple], ["Rejet", rejets]].map(([titre, r]) => [titre, new Map(TAILLES_I.map((n) => [n, r.get(n).map((x) => x.m)]))]);
+    const ecarts = (n) => methodes.map(([, r]) => ecartType(r.get(n)));
+    zone.innerHTML = `<figure class="etroite"><figcaption>Rejet, avec ${points.length} points</figcaption>${nuage(points, h, [a, b], m)}
+ <p>${dessous} points sous la courbe : estimation ${fr(aire)} × ${dessous} / ${points.length} = <b>${fr((aire * dessous) / points.length)}</b>, pour I ≈ ${fr(I)}.</p></figure>
+ <p>${entier(SERIES)} estimations de I par chaque méthode, à la même échelle :</p>
+ ${choisirN(TAILLES_I, nR)}<div class="deux">${methodes.map(([titre, r]) => `<figure><figcaption>${titre}, n = ${entier(nR)}</figcaption>${histogramme(r.get(nR), { ...cadre, description: `${titre} : histogramme de ${SERIES} estimations pour n = ${nR}` })}</figure>`).join("")}</div>
+ ${tableau(["n", "Écart type, calcul simple", "Écart type, rejet", "Rapport"], TAILLES_I.map((n) => {
+   const [s, r] = ecarts(n);
+   return [entier(n), fr(s), fr(r), fr(r / s, 1)];
+ }), { vue: TAILLES_I.indexOf(nR) })}`;
+    brancherN(zone, (n) => {
+      nR = n;
+      rejet.dessiner(zone, essai, atelier);
+    });
+  },
+};
+
+export const vues = { repartition, simulateur, standardiser, borne, cauchy: duel, estimateur, intervalle, rejet };

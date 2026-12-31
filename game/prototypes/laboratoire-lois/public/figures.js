@@ -1,13 +1,13 @@
 // Repère SVG et figures de l’atelier. Les couleurs sont dans style.css.
 const L = 460, H = 270, M = { g: 38, d: 12, h: 10, b: 36 };
-const fr = (x) => x.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+const fr = (x) => (Math.abs(x) < 1e-9 ? 0 : x).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
 
-function repere({ x: [x0, x1], y: [y0, y1], pasX, pasY, nom, description }, dessin) {
+function repere({ x: [x0, x1], y: [y0, y1], pasX, pasY, texteX = fr, nom, description }, dessin) {
   const X = (x) => M.g + ((x - x0) / (x1 - x0)) * (L - M.g - M.d);
   const Y = (y) => H - M.b - ((y - y0) / (y1 - y0)) * (H - M.h - M.b);
   let s = "";
   for (let x = Math.ceil(x0 / pasX) * pasX; x <= x1 + 1e-9; x += pasX)
-    s += `<text x="${X(x)}" y="${H - M.b + 17}" text-anchor="middle">${fr(x)}</text>`;
+    s += `<text x="${X(x)}" y="${H - M.b + 17}" text-anchor="middle">${texteX(x)}</text>`;
   for (let y = Math.ceil(y0 / pasY) * pasY; y <= y1 + 1e-9; y += pasY)
     s += `<path class="grille" d="M${M.g} ${Y(y)}H${L - M.d}"/><text x="${M.g - 6}" y="${Y(y) + 4}" text-anchor="end">${fr(y)}</text>`;
   s += dessin(X, Y);
@@ -82,3 +82,53 @@ export function histogramme(valeurs, cadre) {
     (trait >= debut && trait <= fin ? `<path class="lu" d="M${X(trait)} ${Y(0)}V${Y(vu)}"/>` : ""));
 }
 export const horsCadre = (valeurs, { debut, fin }) => valeurs.filter((v) => v < debut || v >= fin).length;
+
+// ---- Atelier 3 ------------------------------------------------------------
+
+const aire = (h, [a, b], X, Y) => {
+  const points = Array.from({ length: 101 }, (_, k) => a + ((b - a) * k) / 100);
+  return `<path class="aire" d="M${X(a)} ${Y(0)}${points.map((x) => `L${X(x).toFixed(1)} ${Y(h(x)).toFixed(1)}`).join("")}L${X(b)} ${Y(0)}Z"/>`;
+};
+const HEURES = { x: [0, 4], pasX: 1, nom: "x, en heures" };
+
+export const aireSousCourbe = (h, bornes) =>
+  repere({ ...HEURES, y: [0, 6], pasY: 1, description: `Courbe de h ; l’aire entre ${bornes.join(" et ")} est l’intégrale I` }, (X, Y) =>
+    aire(h, bornes, X, Y) + graphe(h, HEURES.x, [0, 6], X, Y, "reference"));
+
+// suites : moyennes des n premières valeurs, relevées à des n régulièrement espacés en échelle logarithmique.
+export function moyennesCourantes(suites, rangs, I) {
+  // Un peu de place à droite pour la dernière graduation.
+  const cadre = { x: [1, 4.15], y: [0, 12] };
+  return repere({ ...cadre, pasX: 1, pasY: 2, texteX: (x) => (10 ** x).toLocaleString("fr-FR"), nom: "nombre n de tirages", description: "Moyenne des n premiers tirages, pour trois séries, et valeur de I" }, (X, Y) =>
+    `<path class="lu" d="M${X(1)} ${Y(I)}H${X(4)}"/>` +
+    suites
+      .map((s) => {
+        const visibles = s.map((m, k) => [Math.log10(rangs[k]), m]).filter(([, m]) => m >= cadre.y[0] && m <= cadre.y[1]);
+        return visibles.length ? `<path class="courbe fine" d="M${visibles.map(([x, m]) => `${X(x).toFixed(1)} ${Y(m).toFixed(1)}`).join("L")}"/>` : "";
+      })
+      .join(""));
+}
+
+// Un trait vertical par série : l’intervalle [M-e, M+e]. Ceux qui manquent I sont rouges et plus épais.
+export function intervalles(series, I, demi) {
+  const pasY = [0.05, 0.1, 0.2, 0.5, 1, 2].find((pas) => demi / pas <= 3) ?? 5;
+  const y = [I - demi, I + demi], n = series.length;
+  return repere({ x: [0, n + 1], y, pasX: 20, pasY, nom: "numéro de la série", description: `${n} moyennes et leurs intervalles, comparés à I` }, (X, Y) => {
+    const Yb = (v) => Y(Math.min(y[1], Math.max(y[0], v))).toFixed(1);
+    return (
+      series
+        .map(({ m, e }, k) => {
+          const x = X(k + 1).toFixed(1);
+          const trait = Number.isFinite(e) ? `<path class="intervalle${Math.abs(m - I) > e ? " manque" : ""}" d="M${x} ${Yb(m - e)}V${Yb(m + e)}"/>` : "";
+          return trait + `<circle class="point" cx="${x}" cy="${Yb(m)}" r="1.6"/>`;
+        })
+        .join("") + `<path class="lu" d="M${X(0)} ${Y(I)}H${X(n + 1)}"/>`
+    );
+  });
+}
+
+export const nuage = (points, h, bornes, m) =>
+  repere({ ...HEURES, y: [0, 6], pasY: 1, description: `${points.length} points uniformes dans le rectangle, au-dessus ou au-dessous de la courbe` }, (X, Y) =>
+    points.map(([x, y]) => `<circle class="${y <= h(x) ? "dessous" : "dessus"}" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.2"/>`).join("") +
+    `<path class="cadre" d="M${X(bornes[0])} ${Y(0)}V${Y(m)}H${X(bornes[1])}V${Y(0)}"/>` +
+    graphe(h, bornes, [0, 6], X, Y, "reference"));

@@ -38,10 +38,11 @@ function home() {
   $("output").textContent = "";
   const recent = [...book.list(), ...book.credentials().filter((a) => a.teacher)];
   $("#game").innerHTML = `<div class="accueil">
- <h1>Deux ateliers de probabilités</h1>
- <p>Écrivez une formule, tirez des milliers de valeurs et regardez si elles suivent la loi demandée. Prévoyez du papier.</p>
+ <h1>Trois ateliers de probabilités</h1>
+ <p>Écrivez une formule, tirez des milliers de valeurs et regardez si elles se comportent comme prévu. Prévoyez du papier.</p>
  <ol><li><b>Fabriquer une attente.</b> Simuler une loi exponentielle à partir d’un nombre au hasard.</li>
- <li><b>Moyennes d’attentes.</b> Mettre le théorème central limite à l’épreuve.</li></ol>
+ <li><b>Moyennes d’attentes.</b> Mettre le théorème central limite à l’épreuve.</li>
+ <li><b>Estimer une intégrale.</b> Calculer une aire par simulation et mesurer la précision obtenue.</li></ol>
  <button class="primary" id="solo">Commencer seul</button>
  <label class="memo"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil</label>
  ${recent.length ? "<h2>Mes parties</h2>" : ""}<div id="recent"></div>
@@ -199,7 +200,7 @@ const AIDES = {
   texte: "Champ simplifié. Exemple d’écriture : 3*sqrt(n)/2 ou e^(n+1).",
 };
 async function brancherFormule(e, vue, dessiner) {
-  const libelle = "Votre formule, " + { t: "en fonction de t", U: "en fonction de U", Mn: "en fonction de M et n", n: "en fonction de n" }[e.variable];
+  const libelle = "Votre formule, " + { t: "en fonction de t", U: "en fonction de U", Mn: "en fonction de M et n", Sn: "en fonction de S et n", n: "en fonction de n" }[e.variable];
   let texte = cache.read(auth.token + "." + e.id)?.x ?? "";
   const dire = (message) => ($("#lecture").innerHTML = message ? `<p class="refus"><b>À reprendre.</b> ${math(message)}</p>` : "");
   // On valide ce que l’on a regardé : la formule doit avoir été essayée telle quelle.

@@ -10,11 +10,13 @@ const seulementU = "L’ordinateur ne connaît que $U$. Exprimez le résultat av
 const chiffres = "Remplacez les lettres $\\lambda$, $\\mu$ et $\\sigma$ par leurs valeurs.";
 const grecques = { lambda: chiffres, mu: chiffres, sigma: chiffres };
 const MetN = "Ici, les variables sont $M$ et $n$.";
+const SetN = "Ici, les variables sont $S$ et $n$.";
 // lettres, dans l’ordre des arguments de evaluer ; ailleurs : conseil pour une autre lettre.
 export const VARIABLES = {
   t: { lettres: ["t"], ailleurs: { x: "Ici, la variable est $t$.", U: "Ici, la variable est $t$.", ...grecques } },
   U: { lettres: ["U"], ailleurs: { t: seulementU, x: seulementU, ...grecques } },
   Mn: { lettres: ["M", "n"], ailleurs: { x: MetN, U: MetN, t: MetN, Z: "C’est $Z$ que l’on cherche : écrivez une formule avec $M$ et $n$.", ...grecques } },
+  Sn: { lettres: ["S", "n"], ailleurs: { M: SetN, W: SetN, U: SetN, x: SetN, I: "$I$ est inconnue : la demi-largeur ne peut pas en dépendre.", lambda: chiffres, sigma: "L’écart type exact $\\sigma$ est inconnu : utilisez $S$, celui que l’on observe." } },
   n: { lettres: ["n"], ailleurs: { M: "La borne ne doit dépendre que de $n$. Quelles valeurs $M$ peut-elle prendre ?", ...grecques } },
 };
 

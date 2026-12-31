@@ -1,6 +1,6 @@
 # Fiche pédagogique
 
-**Prérequis, atelier 1 :** densité, fonction de répartition, loi exponentielle, logarithme. **Atelier 2 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement).
+**Prérequis, atelier 1 :** densité, fonction de répartition, loi exponentielle, logarithme. **Atelier 2 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement). **Atelier 3 :** théorème de transfert, loi des grands nombres, théorème central limite, table de la loi normale.
 **Matériel :** un écran par élève ou par binôme, du papier. **Durée prévue :** 15 à 20 min par atelier (non mesurée).
 
 ## Déroulement
@@ -34,3 +34,17 @@
 **Point à faire remarquer :** pour $n=1$, $Z$ a déjà pour moyenne $0$ et pour écart type $1$, et environ $5$ % de ses valeurs dépassent $1{,}96$ en valeur absolue. Sa loi n’est pourtant pas normale : aucune valeur sous $-1$. Centrer et réduire ne rend pas normal.
 
 **À retenir :** le théorème décrit une limite et suppose une variance finie. L’écart entre $Z$ et la loi normale passe de $0{,}159$ pour $n=1$ à $0{,}024$ pour $n=30$.
+
+## Erreurs à discuter, atelier 3
+
+| Réponse | Ce qu’elle révèle |
+|---|---|
+| $\sqrt{1+(1+2U)^3}$ | Hauteur moyenne de la courbe au lieu de l’aire : facteur $b-a$ oublié |
+| $2\sqrt{1+U^3}$ | Points tirés dans $[0,1]$ au lieu de $[1,3]$ |
+| $1{,}96\,S$ | Dispersion des valeurs confondue avec celle de la moyenne |
+| $1{,}96\,S/n$ | $\mathrm V(M)=\sigma^2/n$, mais l’écart type se divise par $\sqrt n$ |
+| « L’erreur du rejet diminue moins vite » | Dispersion plus grande et vitesse de convergence confondues |
+
+**Point à faire remarquer :** avec la bonne formule, environ cinq intervalles sur cent manquent $I$, et rien ne permet de les reconnaître quand $I$ est inconnue. Pour $n=10$, il y en a plutôt huit ou neuf : $S$ est encore mal connu.
+
+**À retenir :** une simulation donne une estimation **et** sa précision. Diviser l’erreur par $10$ demande $100$ fois plus de tirages.

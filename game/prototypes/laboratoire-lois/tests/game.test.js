@@ -97,7 +97,7 @@ test("Atelier 2 : ouvert dès le départ, indépendant, solutions cachées", asy
   const send = setup(t);
   const debut = await send("solo");
   const { repondre } = joueur(send, debut);
-  assert.deepEqual(debut.ateliers.map((a) => a.etapes[0].etat), ["ouverte", "ouverte"]);
+  assert.deepEqual(debut.ateliers.map((a) => a.etapes[0].etat), ["ouverte", "ouverte", "ouverte"]);
   assert.ok(!/√n\(M|sqrt n/.test(JSON.stringify(debut)));
   await assert.rejects(repondre("borne", "-√n"), /pas ouverte/);
   await assert.rejects(repondre("inconnue", "1"), /pas ouverte/);
@@ -112,5 +112,43 @@ test("Atelier 2 : ouvert dès le départ, indépendant, solutions cachées", asy
   assert.match(vue.ateliers[1].bilan, /Sur papier/);
   // L’atelier 1 reste jouable après coup.
   vue = await repondre("repartition", F);
+  assert.equal(vue.me.score, 40);
+});
+
+test("Atelier 3 : solutions cachées, puis parcours complet", async (t) => {
+  const send = setup(t);
+  const debut = await send("solo");
+  const { repondre } = joueur(send, debut);
+  const cache = (vue) => !/1\+2U|1\{,\}96|1,96/.test(JSON.stringify(vue));
+  assert.ok(cache(debut));
+  let vue = await repondre("estimateur", "racine(1+(1+2U)^3)");
+  assert.match(vue.ateliers[2].etapes[0].refus.message, /hauteur moyenne/);
+  vue = await repondre("estimateur", "2racine(1+(1+2U)^3)");
+  assert.ok(!/1\{,\}96|1,96/.test(JSON.stringify(vue)));
+  vue = await repondre("intervalle", "1,96S/√n");
+  vue = await repondre("rejet", vue.ateliers[2].etapes[2].options.indexOf(etape("rejet").propositions[0].texte));
+  assert.deepEqual([vue.me.score, vue.me.done], [28, 3]);
+  assert.match(vue.ateliers[2].bilan, /Sur papier/);
+});
+test("Une partie commencée avant l’atelier 3 s’ouvre et se poursuit", () => {
+  let { state, response } = play(undefined, { action: "solo" });
+  const { token } = response;
+  const jouer = (q) => ({ state, response } = play(state, { token, ...q })).response;
+  jouer({ action: "answer", i: "repartition", values: { x: F } });
+  // Telle qu’enregistrée par la version 2026.12.31-1.
+  const [p] = state.players;
+  for (const id of ["estimateur", "intervalle", "rejet"]) delete p.etapes[id];
+  delete p.ordres.rejet;
+  state = JSON.parse(JSON.stringify(state));
+  let vue = jouer({ action: "state" });
+  assert.deepEqual([vue.me.score, vue.me.done], [10, 1]);
+  assert.deepEqual(vue.ateliers[2].etapes.map((e) => e.etat), ["ouverte", "fermee", "fermee"]);
+  assert.throws(() => jouer({ action: "answer", i: "estimateur", values: { x: "(" } }));
+  jouer({ action: "saveDraft", i: "estimateur", version: 0, values: { x: "2" } });
+  jouer({ action: "answer", i: "estimateur", values: { x: "2racine(1+(1+2U)^3)" } });
+  vue = jouer({ action: "answer", i: "intervalle", values: { x: "1,96S/√n" } });
+  const { options } = vue.ateliers[2].etapes[2];
+  assert.deepEqual(jouer({ action: "state" }).ateliers[2].etapes[2].options, options);
+  vue = jouer({ action: "answer", i: "rejet", values: { x: options.indexOf(etape("rejet").propositions[0].texte) } });
   assert.equal(vue.me.score, 40);
 });

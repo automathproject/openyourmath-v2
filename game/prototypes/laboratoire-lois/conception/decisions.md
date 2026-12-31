@@ -2,8 +2,8 @@
 
 | À lire à la reprise | |
 |---|---|
-| État | Ateliers 1 et 2 jouables en local, essai par des élèves **à faire** |
-| Prochaine décision | Faire essayer les deux ateliers avant d’en écrire un troisième |
+| État | Ateliers 1 et 2 en ligne (2026.12.31-1) ; atelier 3 prêt en local ; essai par des élèves **à faire** |
+| Prochaine décision | Mettre l’atelier 3 en ligne ; faire essayer les trois ateliers |
 | Interdit sans accord | Inscription au catalogue ; accord à demander avant chaque mise en ligne |
 
 | N° | Décision | Origine | État |
@@ -16,6 +16,10 @@
 | D13 | La page tire les attentes par comparaisons (von Neumann) : elle ne contient pas la réponse de l’atelier 1 | Proposition de l’IA | Proposé |
 | D14 | Les réponses s’écrivent dans le champ mathématique du site, lu par le même moteur : valeurs exactes, fractions, racines, expressions littérales. L’analyseur propre au prototype est supprimé | Demande du concepteur | Validé |
 | D15 | Tant qu’il n’est pas terminé, le laboratoire reste hors du catalogue mais doit être utilisable en production, par lien direct | Demande du concepteur | Validé |
+| D16 | Atelier 3 sur l’estimation d’une intégrale | Demande du concepteur | Validé |
+| D17 | Intégrale sans primitive usuelle, bornes $1$ et $3$ ; valeur de contrôle $6{,}23$ donnée dès l’énoncé | Proposition de l’IA | Proposé |
+| D18 | Toute formule d’espérance $I$ est acceptée, quelle que soit sa loi ; la demi-largeur accepte $1{,}96$ comme $2$ | Proposition de l’IA | Proposé |
+| D19 | L’atelier ne demande pas de nombre de tirages : la mission 11 du « Convoi » le fait déjà | Proposition de l’IA | Proposé |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

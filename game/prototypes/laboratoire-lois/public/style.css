@@ -305,6 +305,40 @@ svg text {
   border-top-style: dashed;
   border-color: var(--accent);
 }
+.legende i.a {
+  border-color: var(--accent);
+}
+.legende i.d {
+  border-top: 5px solid var(--alerte);
+}
+.aire {
+  fill: var(--barres);
+}
+.courbe.fine {
+  stroke-width: 1.5;
+}
+.intervalle {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+.intervalle.manque {
+  stroke: var(--alerte);
+  stroke-width: 3.2;
+}
+.dessous {
+  fill: var(--accent);
+}
+.dessus {
+  fill: #fff;
+  stroke: var(--gris);
+}
+.cadre {
+  fill: none;
+  stroke: var(--gris);
+}
+.etroite {
+  max-width: 34rem;
+}
 input[type="range"] {
   width: 100%;
   accent-color: var(--accent);
