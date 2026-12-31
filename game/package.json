@@ -5,8 +5,10 @@
   "engines": {"node": ">=24"},
   "scripts": {
     "start": "node dev.js",
-    "test": "node --test commun/tests/*.test.js catalogue/tests/*.test.js enquete-statistique/tests/*.test.js exemples/algebre/tests/*.test.js convoi-probabilites/tests/*.test.js",
+    "test": "node --test commun/tests/*.test.js catalogue/tests/*.test.js enquete-statistique/tests/*.test.js exemples/algebre/tests/*.test.js convoi-probabilites/tests/*.test.js prototypes/laboratoire-lois/tests/*.test.js",
     "proba": "node convoi-probabilites/server.js",
+    "labo": "node prototypes/laboratoire-lois/server.js",
+    "test:labo": "node prototypes/laboratoire-lois/tests/browser.js",
     "exemple": "node exemples/algebre/server.js",
     "test:exemple": "node exemples/algebre/tests/browser.js"
   }
