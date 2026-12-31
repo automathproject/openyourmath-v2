@@ -137,7 +137,7 @@ const CONSTANTES_COMPLEXES = {
 const LETTRES = { GoldenRatio: "varphi" };
 
 /** « X » saisi pour « x », quand une seule des deux casses est attendue. */
-function resoudre(nom, connus) {
+export function resoudre(nom, connus) {
   const lettre = LETTRES[nom] ?? nom;
   if (connus.has(lettre)) return lettre;
   const autre =
@@ -178,8 +178,12 @@ export function controler(
         );
       if (n === "Nothing") throw new ErreurSaisie("Saisissez une réponse.");
       if (!libres)
-        throw new ErreurSaisie(
-          `La lettre « ${affichage(n)} » n’est pas attendue dans cette réponse.`,
+        // `lettre` permet à l'appelant de préciser : « remplacez λ par sa valeur ».
+        throw Object.assign(
+          new ErreurSaisie(
+            `La lettre « ${affichage(n)} » n’est pas attendue dans cette réponse.`,
+          ),
+          { lettre: affichage(n) },
         );
       autres.add(LETTRES[n] ?? n);
       return;
