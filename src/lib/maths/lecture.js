@@ -59,6 +59,26 @@ const NOMMEES = new RegExp(
   "gi",
 );
 
+/**
+ * Texte tapé sans champ mathématique : « sqrt(6) », « racine(6) » et « e^(-2t) »
+ * deviennent \sqrt{6} et e^{-2t}. Une parenthèse non refermée est laissée telle
+ * quelle : verifierParentheses la signale.
+ */
+function accoler(s) {
+  const debut = /(?:(?<![\\a-zA-Z])(?:sqrt|racine)|\^)\s*\(/gi;
+  for (let m; (m = debut.exec(s));) {
+    let k = debut.lastIndex;
+    for (let ouvertes = 1; ouvertes && k < s.length; k++)
+      ouvertes += s[k] === "(" ? 1 : s[k] === ")" ? -1 : 0;
+    if (s[k - 1] !== ")" || k === debut.lastIndex) break;
+    const tete = m[0][0] === "^" ? "^{" : "\\sqrt{";
+    s = `${s.slice(0, m.index)}${tete}${s.slice(debut.lastIndex, k - 1)}}${s.slice(k)}`;
+    // Reprendre à l'intérieur : « sqrt(1+sqrt(2)) ».
+    debut.lastIndex = m.index + tete.length;
+  }
+  return s;
+}
+
 /** Réécritures communes à toutes les saisies, sans changer leur sens. */
 export function normaliser(saisie) {
   let s = String(saisie ?? "")
@@ -71,7 +91,7 @@ export function normaliser(saisie) {
     throw new ErreurSaisie("Complétez les cases vides.");
   if (!s.replace(/\\[ ,;:!]|[{}\s]/g, ""))
     throw new ErreurSaisie("Saisissez une réponse.");
-  s = s
+  s = accoler(s)
     .replace(NOMMEES, (_, nom) => `${FONCTIONS[nom.toLowerCase()]} `)
     .replace(EN_LETTRES, (_, nom) => `${FONCTIONS[nom.toLowerCase()]} `)
     .replace(
@@ -293,8 +313,9 @@ export function lire(saisie) {
       "Ajoutez des parenthèses, ou écrivez une fraction : ce quotient peut se lire de deux façons.",
     );
   }
-  // « 2^50 » tapé d'une traite : MathLive ne garde que le 5 en exposant.
-  if (/\^\s*(?:\d|\{\s*\d\s*\})\s*\d/.test(s)) {
+  // « 2^50 » ou « n^0,5 » tapé d'une traite : MathLive ne garde que le premier
+  // chiffre en exposant.
+  if (/\^\s*(?:\d|\{\s*\d\s*\})\s*(?:\{,\}\s*)?\d/.test(s)) {
     throw new ErreurSaisie(
       "Seul le premier chiffre est en exposant. Placez le curseur dans l’exposant pour écrire les suivants.",
     );

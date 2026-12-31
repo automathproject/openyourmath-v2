@@ -11,6 +11,8 @@
 import { verifier } from "./verifier.js";
 
 export { ErreurSaisie, lireMatrice, verifier } from "./verifier.js";
+export { normaliser } from "./lecture.js";
+export { compiler } from "./compiler.js";
 export { corrige, juger, questionPublique } from "./question.js";
 
 /**
