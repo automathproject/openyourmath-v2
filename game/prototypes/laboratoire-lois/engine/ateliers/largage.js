@@ -10,6 +10,7 @@ const X = "40racine(-2ln(U))cos(2πV)";
 export default {
   id: "largage",
   titre: "Viser juste",
+  ouverture: { qui: "La colonelle", texte: "Le poste isolé attend son colis. Tombera-t-il assez près du but ? Je veux une probabilité, pas un pronostic." },
   situation: {
     texte: [
       "Un colis est largué au-dessus d’un but. Au sol, il tombe à $X$ mètres vers l’est et $Y$ mètres vers le nord de ce but. Les écarts $X$ et $Y$ sont indépendants et suivent la même loi normale, d’espérance $0$ et d’écart type $\\sigma=40$ m.",
@@ -95,5 +96,6 @@ Y = 40*sqrt(-2*log(U))*sin(2*pi*V)`,
       },
     }),
   ],
+  cloture: { qui: "L’adjudante", texte: "Deux bons histogrammes, et pourtant un programme faux. Regardez toujours le couple." },
   bilan: "Sur papier et sans regarder les corrections : calculez $\\mathrm{P}(D\\le r)$ en coordonnées polaires, puis retrouvez les formules de Box-Müller. Si la zone à atteindre n’était plus un disque centré sur le but, quelle étape du calcul exact ne marcherait plus, et comment estimer quand même la probabilité, avec sa précision ?",
 };

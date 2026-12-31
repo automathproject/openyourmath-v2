@@ -2,6 +2,7 @@ import { call } from "./kit/access.js";
 import { esc } from "./kit/forms.js";
 import { blocPython, texteEtCode } from "./kit/code.js";
 import { math as formules } from "./kit/math.js";
+import { personnages } from "./kit/portrait.js";
 import { library } from "./kit/platform/library.js";
 import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
@@ -13,6 +14,30 @@ const $ = (s) => document.querySelector(s);
 const book = library("oym.laboratoire-lois.");
 // Textes de la page : $…$ entoure une formule, `…` du code.
 const math = (texte) => texteEtCode(texte, formules);
+// Les personnages du Convoi. Le sergent est pressé, l’adjudante pèse ses mots.
+const { parler, animer, oublier } = personnages(
+  {
+    "La colonelle": { feuille: "colonelle", rythme: 1 },
+    "Le sergent": { feuille: "sergent", rythme: 1.18 },
+    "L’adjudante": { feuille: "adjudante", rythme: 0.92 },
+  },
+  { rendre: math },
+);
+const decor = (nom) => `<img class="decor" src="decors/${nom}.webp" alt="" />`;
+// Les cartes d’accès : titre et promesse de chaque atelier. Image : decors/<id>-carte.webp.
+const CARTES = {
+  premieres: ["Premières lois", "Fabriquer une heure d’arrivée, un tirage au sort et des mesures aberrantes."],
+  attente: ["Fabriquer une attente", "Simuler le temps qui passe avant le prochain véhicule."],
+  moyenne: ["Moyennes d’attentes", "Mettre le théorème central limite à l’épreuve."],
+  integrale: ["Estimer une intégrale", "Compter les véhicules attendus et dire à combien près."],
+  largage: ["Viser juste", "Simuler un largage autour d’un but."],
+  programme: ["Lire un programme", "Trouver les erreurs d’un code Python. À faire en dernier."],
+};
+const carte = (id, etat = "", classe = "") => {
+  const [titre, promesse] = CARTES[id];
+  return `<button type="button" class="carte ${classe}" data-atelier="${id}"><img src="decors/${id}-carte.webp" alt="" width="720" height="480" /><span class="corps"><b>${Object.keys(CARTES).indexOf(id) + 1}. ${titre}</b><span>${promesse}</span>${etat && `<span class="etat">${etat}</span>`}</span></button>`;
+};
+const cartes = (boutons) => `<ul class="cartes">${boutons.map((b) => `<li>${b}</li>`).join("")}</ul>`;
 const codeDe = (e) => (e.code ? blocPython(e.code) : "");
 // En français, le pluriel commence à 2 : « 1,5 point ».
 const nombre = (n) => String(n).replace(".", ",");
@@ -39,22 +64,19 @@ function home() {
   if (auth?.temporary) book.remove(auth);
   auth = data = sync = cache = affiche = choisi = undefined;
   essais.clear();
+  oublier();
   demonter();
   $("footer").hidden = $("#secret").hidden = true;
   $("output").textContent = "";
   const recent = [...book.list(), ...book.credentials().filter((a) => a.teacher)];
-  $("#game").innerHTML = `<div class="accueil">
+  $("#game").innerHTML = `${decor("simulateur")}<div class="accueil">
  <h1>Six ateliers de probabilités</h1>
+ <p>Le convoi part cette nuit. Avant le départ, l’équipe veut rejouer la nuit sur ordinateur : à vous de programmer le simulateur.</p>
  <p>Écrivez une formule, tirez des milliers de valeurs et regardez si elles se comportent comme prévu. Prévoyez du papier.</p>
- <ol><li><b>Premières lois.</b> Fabriquer une heure d’arrivée, un tirage au sort et des mesures aberrantes.</li>
- <li><b>Fabriquer une attente.</b> Simuler une loi exponentielle à partir d’un nombre au hasard.</li>
- <li><b>Moyennes d’attentes.</b> Mettre le théorème central limite à l’épreuve.</li>
- <li><b>Estimer une intégrale.</b> Calculer une aire par simulation et mesurer la précision obtenue.</li>
- <li><b>Viser juste.</b> Simuler un largage autour d’un but, avec deux lois normales.</li>
- <li><b>Lire un programme.</b> Prévoir ce que fait un code Python et trouver ses erreurs.</li></ol>
- <button class="primary" id="solo">Commencer seul</button>
+ ${recent.length ? '<h2>Mes parties</h2><div id="recent"></div>' : ""}
+ <h2>${recent.length ? "Nouvelle partie : choisissez un atelier" : "Choisissez un atelier"}</h2>
  <label class="memo"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil</label>
- ${recent.length ? "<h2>Mes parties</h2>" : ""}<div id="recent"></div>
+ ${cartes(Object.keys(CARTES).map((id) => carte(id)))}
  <details><summary>Rejoindre une séance</summary>
  <form id="join"><label>Code de séance<input name="code" required maxlength="6" autocomplete="off"></label>
  <label>Pseudonyme<input name="name" required maxlength="32"></label><button>Rejoindre</button></form></details>
@@ -77,7 +99,9 @@ function home() {
     ligne.append(ouvrir, oublier);
     $("#recent").append(ligne);
   }
-  for (const action of ["solo", "create"]) $("#" + action).onclick = () => enter({ action });
+  $("#create").onclick = () => enter({ action: "create" });
+  // Une carte ouvre une partie, directement dans l’atelier choisi.
+  for (const b of document.querySelectorAll("[data-atelier]")) b.onclick = () => enter({ action: "solo" }, b.dataset.atelier);
   for (const form of document.forms)
     form.onsubmit = (e) => {
       e.preventDefault();
@@ -87,7 +111,7 @@ function home() {
     };
 }
 
-function enter(q) {
+function enter(q, atelier) {
   command(async () => {
     const fresh = await call(q);
     auth = {
@@ -107,6 +131,8 @@ function enter(q) {
             .map((e) => ({ id: e.id, fields: ["x"], editable: e.etat === "ouverte", complete: e.etat === "finie" })),
       });
     $("footer").hidden = false;
+    history.replaceState(null, "");
+    if (atelier) aller(atelier);
     apply(fresh);
     scrollTo(0, 0);
   });
@@ -137,19 +163,23 @@ function player() {
   demonter();
   const { ateliers, status } = data;
   const jouable = status === "live";
-  // À l’arrivée : le premier atelier commencé et non terminé, sinon le premier à faire.
-  const fini = (a) => a.etapes.every((e) => e.etat === "finie");
-  choisi ??= (ateliers.find((a) => !fini(a) && a.etapes.some((e) => e.etat === "finie" || e.errors)) ?? ateliers.find((a) => !fini(a)) ?? ateliers[0]).id;
-  const atelier = ateliers.find((a) => a.id === choisi), { situation, etapes } = atelier;
+  const atelier = ateliers.find((a) => a.id === choisi);
+  if (!atelier) return choix();
+  const { situation, etapes } = atelier;
   const ouverte = etapes.find((e) => e.etat === "ouverte");
-  const points = etapes.reduce((n, e) => n + (e.points ?? 0), 0);
-  $("#game").innerHTML = `${onglets(ateliers)}
- <div class="situation"><div><h1>${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div>
- <p class="points"><b id="score">${nombre(points)}</b> / ${atelier.sur} points</p></div>
+  // Une fois l’atelier fini : le prochain qui ne l’est pas, en reprenant au début après le dernier.
+  const rang = ateliers.indexOf(atelier);
+  const suivant = [...ateliers.slice(rang + 1), ...ateliers.slice(0, rang)].find((a) => !fini(a));
+  $("#game").innerHTML = `<p class="retour"><button type="button" id="tous">← Tous les ateliers</button></p>${decor(atelier.id)}
+ <div class="situation"><div><h1 tabindex="-1">${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div>
+ <p class="points"><b id="score">${nombre(gagnes(atelier))}</b> / ${atelier.sur} points</p></div>
+ ${atelier.ouverture ? parler(atelier.ouverture) : ""}
  ${etapes.map((e, k) => section(e, k + 1, jouable)).join("")}
- ${atelier.bilan ? `<section class="etape" id="bilan"><h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p></section>` : ""}
+ ${atelier.bilan ? `<section class="etape" id="bilan">${atelier.cloture ? parler(atelier.cloture) : ""}<h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p>${suivant ? `<h2>Atelier suivant</h2>${carte(suivant.id, avancement(suivant), "seule")}` : ""}</section>` : ""}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
-  brancherOnglets(player);
+  $("#tous").onclick = () => ouvrir();
+  brancherCartes();
+  animer($("#game"));
   if (!ouverte || !jouable) return;
   const vue = vues[ouverte.id], zone = $("#figures");
   const dessiner = () => vue?.dessiner(zone, essais.get(ouverte.id), atelier);
@@ -159,10 +189,55 @@ function player() {
       command(async () => {
         if ((await flush()) === false) return;
         apply(await call({ ...auth, action: "indication", i: ouverte.id, rang: ouverte.indications.length }));
-        $(".aides li:last-child")?.focus();
+        $(".appel .parle:last-child")?.focus();
       });
   dessiner();
 }
+
+// ---- Choix de l’atelier ---------------------------------------------------
+
+const finies = (a) => a.etapes.filter((e) => e.etat === "finie").length;
+const fini = (a) => finies(a) === a.etapes.length;
+const gagnes = (a) => a.etapes.reduce((n, e) => n + (e.points ?? 0), 0);
+const avancement = (a) => {
+  const commence = a.etapes.some((e) => e.etat === "finie" || e.errors || e.indications?.length);
+  const ou = fini(a) ? '<b class="fait">Terminé</b>' : commence ? `En cours, étape ${finies(a) + 1} sur ${a.etapes.length}` : pluriel(a.etapes.length, "étape");
+  return `<span>${ou}</span><span>${nombre(gagnes(a))} / ${a.sur} points</span>`;
+};
+function choix() {
+  const { ateliers, status } = data, n = ateliers.filter(fini).length;
+  $("#game").innerHTML = `<div class="situation"><div><h1 tabindex="-1">Avant le départ du convoi</h1>
+ <p>${n === ateliers.length ? "Les six ateliers sont terminés : le simulateur est prêt." : "Chaque atelier ajoute une pièce au simulateur. Commencez par celui que vous voulez ; le dernier relit le travail des autres."}</p></div>
+ <p class="points"><b>${n}</b> / ${ateliers.length} ateliers terminés</p></div>
+ ${cartes(ateliers.map((a) => carte(a.id, avancement(a), fini(a) ? "finie" : "")))}
+ ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
+  brancherCartes();
+}
+function brancherCartes() {
+  for (const b of document.querySelectorAll("[data-atelier]")) b.onclick = () => ouvrir(b.dataset.atelier);
+}
+// Le bouton Retour du navigateur ramène aux cartes au lieu de quitter la partie.
+function aller(id) {
+  choisi = id;
+  history.pushState({ atelier: id }, "");
+}
+function montrer(depuis) {
+  notify("");
+  player();
+  scrollTo(0, 0);
+  (choisi ? $("h1") : $(`[data-atelier="${depuis}"]`) ?? $("h1")).focus();
+}
+function ouvrir(id) {
+  const depuis = choisi;
+  aller(id);
+  montrer(depuis);
+}
+addEventListener("popstate", (e) => {
+  if (!data?.ateliers || data.teacher) return;
+  const depuis = choisi;
+  choisi = e.state?.atelier;
+  montrer(depuis);
+});
 
 const onglets = (ateliers) =>
   `<nav aria-label="Ateliers">${ateliers.map((a, k) => `<button data-atelier="${a.id}"${a.id === choisi ? ' aria-current="true"' : ""}>${k + 1}. ${esc(a.titre)}</button>`).join("")}</nav>`;
@@ -176,11 +251,19 @@ function brancherOnglets(afficher) {
     };
 }
 
-// Les indications ouvertes, puis le bouton qui ouvre la suivante.
-const aides = ({ indications: vues, indicationsRestantes: reste, coutIndications: cout }) =>
-  `<div class="aides">${vues.length ? `<ol aria-label="Indications">${vues.map((t) => `<li tabindex="-1">${math(t)}</li>`).join("")}</ol>` : ""}${
-    reste ? `<button type="button" id="indication">${vues.length ? "Indication suivante" : "Une indication ?"}</button> <small>${vues.length ? `encore ${reste}, sans autre perte de points` : `coûte ${pluriel(cout, "point")}, une seule fois pour toute la question`}</small>` : ""
+// Les indications arrivent par radio : le sergent donne une piste, l’adjudante précise la méthode.
+const ONDES = `<svg class="ondes" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.5 18.5a9.2 9.2 0 0 1 0-13M18.5 5.5a9.2 9.2 0 0 1 0 13"/><circle cx="12" cy="12" r="2"/></svg>`;
+const voix = (rang) => (rang ? "L’adjudante" : "Le sergent");
+const aides = ({ indications: vues, indicationsRestantes: reste, coutIndications: cout }) => {
+  const n = vues.length;
+  return `<div class="aides">${n ? `<section class="appel" aria-label="Indications"><h3>${ONDES}Appel radio</h3>${vues.map((texte, k) => parler({ qui: voix(k), texte })).join("")}</section>` : ""}${
+    reste
+      ? `<button type="button" id="indication">${ONDES}${n > 1 ? "Rappeler l’adjudante" : n ? "Appeler l’adjudante" : "Appeler le sergent"}</button> <small>${
+          n ? "une autre indication, sans autre perte de points" : `pour une indication : coûte ${pluriel(cout, "point")}, une seule fois pour toute la question`
+        }</small>`
+      : ""
   }</div>`;
+};
 
 function section(e, n, jouable) {
   const titre = (droite = "") => `<div class="titre"><h2>${n}. ${esc(e.titre)}</h2><span class="gris">${droite}</span></div>`;

@@ -33,6 +33,12 @@
 | D30 | Deux ou trois indications par question, ouvertes une par une | Demande du concepteur | Validé |
 | D31 | Les indications coûtent un peu, au plus 10 % des points de la question | Demande du concepteur | Validé |
 | D32 | Ce coût est payé une seule fois, à la première indication ouverte ; l’enseignant voit combien chaque élève en a ouvert | Proposition de l’IA | Hypothèse, à éprouver en classe |
+| D33 | Habillage dans l’univers du Convoi : couleurs, images, portraits et radio. Ni 3D, ni voix, ni choix de personnage. Le laboratoire est l’atelier où l’on programme le simulateur, avant le départ | Demande du concepteur ; niveau choisi parmi trois | Validé |
+| D34 | « Fabriquer une attente » est habillé en premier ; les cinq autres suivront après son avis. Couleurs et radio sont communes à tous | Proposition de l’IA | Validé : le concepteur fournit les images et demande la suite |
+| D35 | Ne pas parler de capteur ni de faisceau à propos de la loi de Cauchy : la mission 8 du Convoi garde son énigme | Proposition de l’IA | Proposé |
+| D36 | Accès aux ateliers par six cartes illustrées, sur l’accueil et pendant la partie, à la place de la liste et des onglets. L’enseignant garde ses onglets | Demande d’une interface plus imagée par le concepteur ; forme proposée par l’IA | À valider à l’écran |
+| D37 | Une carte de l’accueil ouvre directement une partie dans l’atelier choisi. Une partie reprise ou une séance de classe s’ouvre sur les cartes | Proposition de l’IA | À valider à l’écran |
+| D38 | « Lire un programme » : le sergent ouvre avec l’erreur courante (« aucun message d’erreur, donc c’est bon »), la colonelle conclut toute la série | Proposition de l’IA | À valider à l’écran |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

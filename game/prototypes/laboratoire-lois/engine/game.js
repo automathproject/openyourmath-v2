@@ -142,8 +142,10 @@ export const scenario = {
           titre: a.titre,
           sur: a.etapes.reduce((n, e) => n + e.bareme(0), 0),
           situation: a.situation,
+          // L’habillage : une réplique à l’ouverture, une autre à la fin.
+          ouverture: a.ouverture,
           etapes: a.etapes.map((e) => publier(who, e)),
-          ...(!courante(who, a) && { bilan: a.bilan }),
+          ...(!courante(who, a) && { bilan: a.bilan, cloture: a.cloture }),
         })),
       }),
     };

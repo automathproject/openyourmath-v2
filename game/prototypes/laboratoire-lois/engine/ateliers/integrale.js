@@ -9,6 +9,7 @@ const W = "2racine(1+(1+2U)^3)";
 export default {
   id: "integrale",
   titre: "Estimer une intégrale",
+  ouverture: { qui: "La colonelle", texte: "Combien de véhicules entre la première et la troisième heure ? Je veux un nombre, et je veux savoir à combien près." },
   situation: {
     texte: [
       "Au poste de contrôle, le débit $x$ heures après l’ouverture est $h(x)=\\sqrt{1+x^3}$, en dizaines de véhicules par heure. Entre la première et la troisième heure, on attend donc $I=\\displaystyle\\int_1^3\\sqrt{1+x^3}\\,\\mathrm{d}x$ dizaines de véhicules.",
@@ -95,5 +96,6 @@ print(M - e, M + e)`,
       },
     }),
   ],
+  cloture: { qui: "Le sergent", texte: "Moi, j’aurais lancé des points partout et compté. Avec autant de tirages, le calcul simple est plus précis. C’est noté." },
   bilan: "Sur papier et sans regarder les corrections : montrez que $\\mathrm{E}\\left(2\\sqrt{1+(1+2U)^3}\\right)=I$, puis donnez l’intervalle de confiance à $95$ % en citant le théorème utilisé. Une méthode comme celle des trapèzes serait ici bien plus précise : dans quel cas la méthode de Monte-Carlo devient-elle préférable ?",
 };

@@ -1,13 +1,18 @@
 :root {
-  color-scheme: light;
-  --bg: #fff;
-  --encre: #17202b;
-  --gris: #566271;
-  --filet: #cfd6de;
-  --fond: #f3f5f8;
-  --accent: #1d3f73;
-  --barres: #b4c3d9;
-  --alerte: #a62a1d;
+  /* Couleurs de nuit de kit/base.css, sous les noms de cette page. */
+  --encre: var(--paper);
+  --gris: var(--muted);
+  --filet: var(--line);
+  --fond: #ffffff14;
+  --accent: var(--gold);
+  --champ: #0b1830;
+  --bord: #64779a;
+  --barres: #3f6d9f;
+  --repere: #6fb7ff;
+  --juste: #7fd6a4;
+  --radio: #5fe0c8;
+  --alerte: #ff9d8a;
+  --sur-accent: #1b1403;
 }
 body {
   color: var(--encre);
@@ -21,8 +26,17 @@ header {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.8rem 0;
-  border-bottom: 2px solid var(--encre);
+  align-items: baseline;
+  border-bottom: 1px solid var(--filet);
   margin-bottom: 1.4rem;
+}
+header strong,
+h1 {
+  font-family: Cond, sans-serif;
+  font-weight: 700;
+}
+header strong {
+  font-size: 1.35rem;
 }
 header span,
 small,
@@ -30,7 +44,7 @@ small,
   color: var(--gris);
 }
 h1 {
-  font-size: 1.75rem;
+  font-size: 2.1rem;
   line-height: 1.2;
   margin: 0 0 0.6rem;
 }
@@ -50,43 +64,45 @@ input:not([type="checkbox"], [type="range"], [type="radio"]) {
   font: inherit;
   min-height: 44px;
   padding: 0.45rem 0.85rem;
-  border: 1px solid #8a97a6;
-  border-radius: 4px;
-  background: #fff;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--champ);
   color: var(--encre);
   max-width: 100%;
 }
 button {
   cursor: pointer;
   font-weight: 600;
-  color: var(--accent);
 }
 button:hover:not(:disabled) {
   background: var(--fond);
 }
 button:disabled {
-  color: #7b8794;
+  color: #8494ab;
   border-color: var(--filet);
   cursor: default;
 }
 button.primary:not(:disabled) {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--sur-accent);
 }
 button.primary:hover:not(:disabled) {
-  background: #142f58;
+  background: #ffd98a;
 }
 :focus-visible {
-  outline: 3px solid #d08a00;
+  outline: 3px solid var(--repere);
   outline-offset: 2px;
 }
 label {
   display: block;
   font-weight: 600;
 }
-.accueil {
+.accueil > * {
   max-width: 34rem;
+}
+.accueil > .cartes {
+  max-width: none;
 }
 .accueil input:not([type="checkbox"]) {
   display: block;
@@ -182,13 +198,13 @@ section.etape {
   width: 100%;
   min-height: 3.1rem;
   padding: 0.35rem 0.6rem;
-  border: 1px solid #8a97a6;
-  border-radius: 4px;
-  background: #fff;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--champ);
   color: var(--encre);
   font-size: 1.25rem;
   --caret-color: var(--accent);
-  --selection-background-color: #d5dfee;
+  --selection-background-color: #34507a;
   --placeholder-color: var(--gris);
 }
 /* Un élément interne de MathLive dépasse de deux pixels sur téléphone. */
@@ -196,8 +212,11 @@ section.etape {
   overflow: hidden;
 }
 .champ math-field:focus-within {
-  outline: 3px solid #d08a00;
+  outline: 3px solid var(--repere);
   outline-offset: 2px;
+}
+.champ math-field::part(virtual-keyboard-toggle) {
+  color: var(--repere);
 }
 .champ math-field::part(menu-toggle) {
   display: none;
@@ -211,15 +230,64 @@ section.etape {
 .aides {
   margin: 0 0 1rem;
 }
-.aides ol {
-  margin: 0 0 0.6rem;
-  padding: 0.1rem 0 0.1rem 2rem;
-  border-left: 4px solid var(--barres);
-  max-width: 50rem;
+.decor {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 22vw, 250px);
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1.2rem;
 }
-.aides li {
-  padding: 0.2rem 0;
-  outline: none;
+.situation + .parle {
+  max-width: 44rem;
+}
+/* La radio : même couleur sur le bouton et sur l’appel reçu. */
+.appel {
+  border: 2px solid var(--radio);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 50rem;
+  margin-bottom: 0.7rem;
+}
+.appel h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  background: var(--radio);
+  color: #04211c;
+}
+.appel .parle {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0;
+}
+.appel .parle + .parle {
+  border-top: 1px solid var(--filet);
+}
+.appel .portrait {
+  width: 56px;
+  height: 56px;
+}
+.ondes {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.ondes circle {
+  fill: currentColor;
+  stroke: none;
+}
+#indication {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--radio);
+  border-color: var(--radio);
 }
 .refus {
   border-left: 4px solid var(--alerte);
@@ -229,7 +297,7 @@ section.etape {
   color: var(--alerte);
 }
 .bon {
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--juste);
   padding: 0.1rem 0 0.1rem 0.8rem;
 }
 .bon .katex {
@@ -273,7 +341,7 @@ svg text {
   stroke: var(--encre);
 }
 .grille {
-  stroke: #e4e8ed;
+  stroke: #22324a;
 }
 .barre {
   fill: var(--barres);
@@ -324,6 +392,9 @@ svg text {
 .legende i.a {
   border-color: var(--accent);
 }
+.legende i.r {
+  border-color: var(--repere);
+}
 .legende i.d {
   border-top: 5px solid var(--alerte);
 }
@@ -334,7 +405,7 @@ svg text {
   stroke-width: 1.5;
 }
 .intervalle {
-  stroke: var(--accent);
+  stroke: var(--repere);
   stroke-width: 1.4;
 }
 .intervalle.manque {
@@ -345,7 +416,7 @@ svg text {
   fill: var(--accent);
 }
 .dessus {
-  fill: #fff;
+  fill: var(--bg);
   stroke: var(--gris);
 }
 .cadre {
@@ -411,6 +482,8 @@ nav {
   margin-bottom: 1.2rem;
 }
 nav button {
+  background: none;
+  color: var(--gris);
   border: 0;
   border-bottom: 3px solid transparent;
   border-radius: 0;
@@ -422,11 +495,78 @@ nav button[aria-current] {
   border-color: var(--accent);
   font-weight: 700;
 }
-.accueil ol {
-  padding-left: 1.3rem;
+/* Les six ateliers : une carte illustrée chacun. */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
 }
-.accueil li {
-  margin-bottom: 0.4rem;
+.carte {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  font-weight: 400;
+  border-radius: 12px;
+}
+.carte.seule {
+  max-width: 34rem;
+  height: auto;
+  flex-direction: row;
+}
+.carte:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.carte img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.corps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.7rem 0.9rem 0.8rem;
+}
+.corps > b {
+  font-family: Cond, sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.etat {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: var(--gris);
+  font-size: 0.93rem;
+}
+.fait {
+  color: var(--juste);
+}
+.carte.finie {
+  border-color: var(--juste);
+}
+.carte.seule img {
+  width: 11rem;
+  height: auto;
+}
+.retour {
+  margin-bottom: 0.8rem;
+}
+h1:focus {
+  outline: none;
 }
 .valeurs {
   display: flex;
@@ -442,7 +582,7 @@ nav button[aria-current] {
 .valeurs button[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--sur-accent);
 }
 .mesures td:first-child {
   min-width: 3.6rem;
@@ -464,6 +604,16 @@ nav button[aria-current] {
   gap: 0.5rem 2rem;
 }
 @media (max-width: 500px) {
+  .carte {
+    flex-direction: row;
+  }
+  .carte img,
+  .carte.seule img {
+    width: 7.5rem;
+    height: auto;
+    aspect-ratio: auto;
+    flex: none;
+  }
   svg text {
     font-size: 17px;
   }

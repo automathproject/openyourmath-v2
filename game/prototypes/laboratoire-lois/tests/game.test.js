@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { executeSession } from "../../../commun/engine/index.js";
 import { openStore } from "../../../commun/engine/server.js";
 import { play } from "../engine/game.js";
-import { etape, etapes } from "../engine/etapes.js";
+import { ateliers, etape, etapes } from "../engine/etapes.js";
+import { statSync } from "node:fs";
 
 const PROGRAMMES = etapes.filter((e) => e.code || ["logarithme", "cumul"].includes(e.id)).map((e) => e.id);
 const F = "1-exp(-2t)", G = "-ln(1-U)/2";
@@ -227,6 +228,19 @@ test("Indications : jamais plus de 10 % des points, même après des erreurs", a
   assert.equal(trouver("uniforme").enJeu, 1);
   vue = await send("correction", { code, token, i: "uniforme" });
   assert.deepEqual([vue.me.score, trouver("uniforme").points], [4.5, 0]);
+});
+test("Habillage : décor présent, personnage connu, réplique de fin gardée pour la fin", async (t) => {
+  const vue = await setup(t)("solo");
+  const attente = vue.ateliers.find((a) => a.id === "attente");
+  assert.equal(attente.ouverture.qui, "La colonelle");
+  assert.equal(attente.cloture, undefined);
+  for (const { id, ouverture, cloture } of ateliers) {
+    for (const image of [id, id + "-carte"]) assert.ok(statSync(new URL(`../public/decors/${image}.webp`, import.meta.url)).size < 150_000, image);
+    for (const { qui, texte } of [ouverture, cloture]) {
+      const feuille = { "La colonelle": "colonelle", "Le sergent": "sergent", "L’adjudante": "adjudante" }[qui];
+      assert.ok(texte && statSync(new URL(`../../../commun/public/portraits/${feuille}.webp`, import.meta.url)).size < 90_000, id);
+    }
+  }
 });
 test("Une partie commencée avant l’atelier 4 s’ouvre et se poursuit", () => {
   let { state, response } = play(undefined, { action: "solo" });

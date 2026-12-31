@@ -8,6 +8,7 @@ const { bornes, p } = references.premieres;
 export default {
   id: "premieres",
   titre: "Premières lois",
+  ouverture: { qui: "La colonelle", texte: "La machine ne sait tirer qu’un nombre entre $0$ et $1$. Ce soir, il me faut des heures d’arrivée et des contrôles. Fabriquez-les." },
   situation: {
     texte: [
       "Vous programmez un simulateur d’entraînement pour un poste de contrôle routier : heure d’arrivée d’un convoi, choix des véhicules à contrôler, mesures aberrantes.",
@@ -125,5 +126,6 @@ X = tan(pi*(U - 1/2))`,
       },
     }),
   ],
+  cloture: { qui: "Le sergent", texte: "Tout ça avec `rand()` ? Je garde la recette : étirer, décaler, comparer, inverser." },
   bilan: "Sur papier et sans regarder les corrections : écrivez comment simuler la loi uniforme sur $[a,b]$, la loi de Bernoulli de paramètre $p$ et la loi binomiale. Calculez ensuite la proportion des valeurs d’une loi de Cauchy qui sortent de $[-20,20]$, et comparez-la à celle de la page.",
 };

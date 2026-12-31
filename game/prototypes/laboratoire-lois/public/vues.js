@@ -279,7 +279,7 @@ const intervalle = {
     const vus = avec(nI).slice(0, VUES), manques = vus.filter(({ m, e }) => Math.abs(m - I) > e).length;
     const demi = (5 * moyenne(series.get(nI).map(({ s }) => s))) / Math.sqrt(nI);
     zone.innerHTML = `<figure><figcaption>${essai ? `${VUES} intervalles [M − e, M + e] : e = ${math(essai.tex)}` : `${VUES} valeurs de M, chacune calculée sur n tirages`}</figcaption>
- ${choisirN(TAILLES_I, nI)}${intervalles(vus, I, demi)}${legende(["c", `I ≈ ${fr(I)}`], essai && ["a", "contient I"], essai && ["d", `manque I : ${manques} sur ${VUES}`])}
+ ${choisirN(TAILLES_I, nI)}${intervalles(vus, I, demi)}${legende(["c", `I ≈ ${fr(I)}`], essai && ["r", "contient I"], essai && ["d", `manque I : ${manques} sur ${VUES}`])}
  ${essai ? `<p>Sur ${entier(SERIES)} séries :</p>${tableau(["n", "Largeur moyenne", "Intervalles qui contiennent I"], TAILLES_I.map((n) => {
    const tous = avec(n);
    return [entier(n), fr(2 * moyenne(tous.map(({ e }) => e))), pourcent(tous.filter(({ m, e }) => Math.abs(m - I) <= e).length / SERIES)];

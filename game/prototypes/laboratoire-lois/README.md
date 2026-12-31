@@ -21,6 +21,8 @@ npm run test:labo   # parcours dans Chromium
 |---|---|
 | `exercices/dossiers/Pr5u.tex`, `Lb2x.tex`, `Mc2n.tex`, `Ig7m.tex`, `Bx3m.tex`, `Pc8k.tex` | Énoncés et corrigés de référence, un par atelier |
 | `engine/ateliers/` | Questions, erreurs prévues, corrections (privé) |
+| `conception/decors/` | Dessins d’origine du concepteur, 1536 × 1024. Ceux de l’accueil et de « Fabriquer une attente » sont dans le [Convoi](../../convoi-probabilites/conception/references-3d/README.md) |
+| `public/decors/` | Deux recadrages par atelier : `<id>.webp` (bandeau, 1536 × 520) et `<id>-carte.webp` (carte d’accès, 720 × 480), moins de 150 Ko chacun. Les répliques, `ouverture` et `cloture`, sont dans le fichier de l’atelier |
 | `engine/indications.js` | Indications de chaque question, de la plus légère à la plus précise (privé, envoyées une par une ; la première coûte 10 % des points, les autres rien) |
 | `engine/etapes.js`, `engine/types.js` | Registre des ateliers ; barème des deux sortes d’étape (privé) |
 | `engine/jugement.js` | Une formule a-t-elle la bonne loi ? (privé) |
@@ -30,7 +32,7 @@ npm run test:labo   # parcours dans Chromium
 | `public/saisie.js` | Champ mathématique, ou champ de texte si MathLive ne se charge pas |
 | `public/lois.js` | Loi normale, tirages exponentiels, normaux et de Cauchy, résumés de séries, intégrale de contrôle |
 | `public/vues.js`, `public/figures.js` | Expérience et graphiques de chaque étape |
-| `public/ui.js` | Écrans élève et enseignant |
+| `public/ui.js` | Écrans élève et enseignant ; `CARTES` : titre et promesse de chaque atelier |
 
 La fonction de répartition et la borne sont comparées à la réponse par le moteur du site, quelle que soit l’écriture. Le simulateur et la variable centrée réduite sont jugés sur leur **loi** : leurs valeurs sur 10 000 points réguliers de $]0,1[$ sont comparées à la loi visée. Pour le théorème central limite, la comparaison se fait pour $n=2\,500$ et $n=250\,000$, avec un écart permis qui décroît en $1/\sqrt n$. Pour l’intégrale, seule compte l’**espérance** de la formule : toute variable d’espérance $I$ convient. La demi-largeur est jugée sur la probabilité que l’intervalle contienne $I$ pour $n$ grand ($0{,}95$ à $0{,}005$ près : $1{,}96$ et $2$ conviennent). L’écart de largage, fonction de deux tirages, est jugé sur 17 711 points réguliers du carré (réseau de Fibonacci). Ce contrôle est sans hasard : une formule juste n’est jamais refusée par malchance. Seuls les essais de l’élève sont aléatoires.
 

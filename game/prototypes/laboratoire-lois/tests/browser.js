@@ -55,6 +55,12 @@ try {
     await essayer(p, x);
     await p.click("#valider");
   };
+  // Depuis l’accueil, une carte ouvre une partie ; depuis un atelier, on repasse par les cartes.
+  const ouvrir = async (p, id) => {
+    if (await p.locator("#tous").count()) await p.click("#tous");
+    await p.click(`.cartes [data-atelier=${id}]`);
+    await p.locator("#tous").waitFor();
+  };
   const secret = async (p) => {
     await p.click("#personal");
     await p.waitForSelector("#secret:not([hidden])");
@@ -64,8 +70,7 @@ try {
   // Élève seul, grand écran : erreur, correction, réussite.
   const a = await page({ width: 1200, height: 800 });
   await capture(a, "accueil");
-  await a.click("#solo");
-  await a.click("[data-atelier=attente]");
+  await ouvrir(a, "attente");
   await a.waitForSelector("math-field");
   await capture(a, "repartition-vide");
   await valider(a, "e^-2t");
@@ -89,6 +94,9 @@ try {
   await b.getByText("Reprendre avec un code").click();
   await b.fill("#resumePlayer input", cle);
   await b.click("#resumePlayer button");
+  await b.getByText("En cours, étape 2 sur 3").waitFor();
+  await capture(b, "cartes-mobile");
+  await ouvrir(b, "attente");
   await b.waitForSelector("math-field");
   assert.equal(await contenu(b), saisi);
   await b.locator("math-field").focus();
@@ -108,13 +116,12 @@ try {
   await capture(b, "bilan-mobile");
 
   // Atelier 3, au téléphone puis sur grand écran.
-  await b.click("[data-atelier=moyenne]");
+  await ouvrir(b, "moyenne");
   await valider(b, "(M-0,5)/0,5");
   await b.getByText(/une seule attente/).waitFor();
   await capture(b, "standardiser-mobile");
   const c = await page({ width: 1200, height: 800 });
-  await c.click("#solo");
-  await c.click("[data-atelier=moyenne]");
+  await ouvrir(c, "moyenne");
   await essayer(c, "2racinen>(M-0,5)");
   await c.click("[data-n='1']");
   assert.equal(await c.locator(".mesures tr.vue td").first().innerText(), "1");
@@ -140,10 +147,18 @@ try {
   await c.waitForSelector("#bilan");
   assert.equal(await c.innerText("#score"), "28");
   await capture(c, "bilan2");
+  // Le bouton Retour ramène aux cartes, sans perdre la partie ; Suivant revient à l’atelier.
+  await c.goBack();
+  await c.getByText("Terminé", { exact: true }).waitFor();
+  assert.equal(await c.locator(".cartes .carte").count(), 6);
+  await c.waitForFunction(() => [...document.querySelectorAll(".carte img")].every((i) => i.naturalWidth > 0));
+  await capture(c, "cartes");
+  await c.goForward();
+  await c.waitForSelector("#bilan");
 
   // Atelier 4, sur grand écran puis au téléphone.
   const { suivante: d, code: cleD } = await (async () => {
-    await c.click("[data-atelier=integrale]");
+    await ouvrir(c, "integrale");
     await c.waitForSelector("math-field");
     await capture(c, "estimateur-vide");
     await valider(c, "racine1+(1+2U)^3");
@@ -164,8 +179,7 @@ try {
   await d.getByText("Reprendre avec un code").click();
   await d.fill("#resumePlayer input", cleD);
   await d.click("#resumePlayer button");
-  await d.waitForSelector("math-field");
-  if (!(await d.locator("[data-id=intervalle]").count())) await d.click("[data-atelier=integrale]");
+  await ouvrir(d, "integrale");
   await essayer(d, "1,96S/racinen");
   await d.click("[data-n='1000']");
   const part = parseFloat((await d.locator(".mesures tr.vue td").last().innerText()).replace(",", "."));
@@ -191,7 +205,7 @@ try {
 
   // Atelier 5 : distance au téléphone, le reste sur grand écran.
   await d.setViewportSize({ width: 375, height: 760 });
-  await d.click("[data-atelier=largage]");
+  await ouvrir(d, "largage");
   await d.waitForSelector("math-field");
   await capture(d, "distance-vide-mobile");
   await valider(d, "e^-r^2/3200");
@@ -227,20 +241,23 @@ try {
   // Atelier 1, ouvert à l’arrivée.
   const e = await page({ width: 1200, height: 800 });
   const nombre = async (p, selecteur) => parseFloat((await p.locator(selecteur).innerText()).replace(/\s/g, "").replace(",", "."));
-  await e.click("#solo");
+  await ouvrir(e, "premieres");
   await e.locator("[data-id=uniforme] math-field").waitFor();
   await capture(e, "uniforme-vide");
   // Le coût est annoncé, payé une fois, et la formule en cours reste.
   await e.getByText("coûte 1 point, une seule fois pour toute la question").waitFor();
   await taper(e, "15+");
   await e.click("#indication");
-  await e.locator(".aides li").waitFor();
+  await e.locator(".appel .parle").waitFor();
   await e.locator("math-field").waitFor();
   assert.equal(await contenu(e), "15+");
   await e.click("#indication");
   await e.getByText(/Étirez d’abord/).waitFor();
   assert.equal(await e.locator("#indication").count(), 0);
   await e.getByText("9 points en jeu").waitFor();
+  assert.deepEqual(await e.locator(".appel .parle b").allInnerTexts(), ["Le sergent", "L’adjudante"]);
+  // Le portrait est dessiné : un pixel du visage est opaque.
+  await e.waitForFunction(() => [...document.querySelectorAll(".appel canvas")].every((c) => c.getContext("2d").getImageData(120, 120, 1, 1).data[3] === 255));
   await capture(e, "indications");
   await valider(e, "15+40U");
   await e.getByText(/finissent trop tard/).waitFor();
@@ -288,7 +305,7 @@ try {
   await capture(e, "bilan1-mobile");
 
   // Atelier 6 : programmes lus au téléphone, puis sur grand écran.
-  await e.click("[data-atelier=programme]");
+  await ouvrir(e, "programme");
   await e.waitForSelector("#choix");
   const fond = await e.locator("pre.python").evaluate((x) => getComputedStyle(x).backgroundColor);
   assert.equal(fond, "rgb(12, 12, 12)");
@@ -302,7 +319,7 @@ try {
   };
   await repondre("est un autre tirage", "[data-id=boucle] #choix");
   await e.click("#indication");
-  await e.locator(".aides li").waitFor();
+  await e.locator(".appel .parle").waitFor();
   await capture(e, "boucle-mobile");
   await repondre("il fallait écrire", "#refus");
   await capture(e, "boucle-refus-mobile");
@@ -339,9 +356,18 @@ try {
   }
   await prof.getByText("Sam").waitFor();
   await prof.click("#manage");
-  for (const p of [prof, ...eleves]) await p.click("[data-atelier=attente]");
+  await prof.click("[data-atelier=attente]");
+  await eleves[1].locator(".cartes").waitFor();
+  await capture(eleves[1], "cartes-classe-mobile");
+  for (const p of eleves) await ouvrir(p, "attente");
+  for (const p of eleves) {
+    await p.getByText(/le simulateur doit savoir y faire attendre/).waitFor();
+    await p.waitForFunction(() => document.querySelector("img.decor")?.naturalWidth > 0);
+  }
+  await capture(eleves[0], "attente-ouverture");
+  await capture(eleves[1], "attente-ouverture-mobile");
   await eleves[0].click("#indication");
-  await eleves[0].locator(".aides li").waitFor();
+  await eleves[0].locator(".appel .parle").waitFor();
   await valider(eleves[0], "2e^-2t");
   await valider(eleves[1], "1-e^-2t");
   // Attendre l’étape suivante : sinon la saisie part dans le champ qui va disparaître.
@@ -367,7 +393,6 @@ try {
   const mobile = await contexte.newPage();
   mobile.setDefaultTimeout(9000);
   await mobile.goto(url);
-  await mobile.tap("#solo");
   await mobile.tap("[data-atelier=moyenne]");
   await mobile.waitForSelector("math-field");
   await mobile.locator("math-field").tap();
@@ -385,7 +410,6 @@ try {
   const secours = await browser.newPage({ viewport: { width: 1000, height: 800 } });
   await secours.route("**/mathlive.min.js", (route) => route.abort());
   await secours.goto(url);
-  await secours.click("#solo");
   await secours.click("[data-atelier=attente]");
   await secours.fill("#champ input", "1-e^(-2t)");
   await secours.press("#champ input", "Enter");

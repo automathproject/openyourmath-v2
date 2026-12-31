@@ -89,7 +89,9 @@ T = -log(1 - U)/2`,
 export default {
   id: "attente",
   titre: "Fabriquer une attente",
+  ouverture: { qui: "La colonelle", texte: "Je veux voir mille nuits avant de risquer celle-ci. Passez au poste de contrôle : le simulateur doit savoir y faire attendre." },
   situation,
   etapes,
+  cloture: { qui: "L’adjudante", texte: "Deux formules, une seule loi. C’est la démonstration qui le garantit, pas l’histogramme. Je la veux par écrit." },
   bilan: "Sur papier et sans regarder les corrections : montrez en trois lignes que $-\\frac12\\ln(1-U)$ suit la loi exponentielle de paramètre $2$. Dites ensuite ce que l’histogramme apporte, et ce qu’il ne démontre pas.",
 };

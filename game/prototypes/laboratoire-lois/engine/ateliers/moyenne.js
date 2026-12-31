@@ -7,6 +7,7 @@ const Z = "2√n(M-0,5)";
 export default {
   id: "moyenne",
   titre: "Moyennes d’attentes",
+  ouverture: { qui: "La colonelle", texte: "Une relève m’annonce une moyenne, la suivante m’en annonce une autre. Dites-moi ce que vaut ce chiffre avant que je m’en serve." },
   situation: {
     texte: [
       "Au poste de contrôle, une relève note $n$ attentes $T_1,\\dots,T_n$, en minutes. Ce sont des variables aléatoires indépendantes, de même loi exponentielle de paramètre $\\lambda=2$. Le nombre $n$, lui, est fixé.",
@@ -76,5 +77,6 @@ export default {
       },
     }),
   ],
+  cloture: { qui: "L’adjudante", texte: "Un théorème s’applique quand ses hypothèses sont vraies. Vérifiez-les avant de citer son nom." },
   bilan: "Sur papier et sans regarder les corrections : énoncez le théorème central limite avec ses hypothèses, puis montrez que $Z=2\\sqrt n\\,(M-0{,}5)$ est centrée et réduite pour tout $n$. Expliquez pourquoi cela ne suffit pas pour que $Z$ suive la loi $\\mathcal N(0,1)$.",
 };

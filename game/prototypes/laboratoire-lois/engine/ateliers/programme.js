@@ -8,6 +8,7 @@ const question = (reste) => choix({ bareme: (erreurs) => (erreurs ? 2 : 5), ...r
 export default {
   id: "programme",
   titre: "Lire un programme",
+  ouverture: { qui: "Le sergent", texte: "J’ai relu les programmes : aucun message d’erreur. Donc c’est bon, on peut partir, non ?" },
   situation: {
     texte: [
       "Un programme de simulation peut s’exécuter sans message d’erreur et donner un résultat faux. Ici, on n’écrit pas de code : on lit de courts programmes Python, on prévoit leur résultat et on cherche ce qui ne va pas.",
@@ -168,5 +169,6 @@ Y = D*sin(2*pi*V)`,
       },
     }),
   ],
+  cloture: { qui: "La colonelle", texte: "Un programme qui tourne n’est pas toujours un programme juste. Celui-ci, vous l’avez relu. Nous pouvons partir." },
   bilan: "Dans le notebook du TP : écrivez vous-même la fonction qui simule la loi binomiale, puis celle qui estime une intégrale avec sa demi-largeur. Contrôlez chacune sur un cas dont vous connaissez la réponse.",
 };
