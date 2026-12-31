@@ -1,6 +1,6 @@
 # Laboratoire des lois
 
-**Prototype local, ni publié ni inscrit au catalogue.** L’élève écrit une formule dans un champ mathématique (fractions, racines, exposants), tire des milliers de valeurs, compare l’histogramme à la loi visée, puis valide. Deux ateliers indépendants :
+**Non terminé : hors du catalogue, mais prévu pour servir en production par lien direct**, https://jeu.openyourmath.org/laboratoire-lois/ (page non indexée). Versions installées : [journal](CHANGELOG.md). L’élève écrit une formule dans un champ mathématique (fractions, racines, exposants), tire des milliers de valeurs, compare l’histogramme à la loi visée, puis valide. Deux ateliers indépendants :
 
 1. **Fabriquer une attente :** simuler la loi exponentielle de paramètre 2 par inversion.
 2. **Moyennes d’attentes :** centrer et réduire, voir ce que la loi normale ignore pour $n$ petit, puis constater l’échec avec la loi de Cauchy.
@@ -34,5 +34,7 @@ Après une modification de `src/lib/maths`, régénérer le moteur depuis la rac
 ```bash
 node scripts/build-maths-jeu.js game/prototypes/laboratoire-lois/public/vendor --saisie
 ```
+
+Mise en ligne : [guide de livraison](../../docs/livraison.md), image `laboratoire-lois`, fichiers dans [deploy/](deploy/). Ne pas ajouter de fiche au catalogue avant l’accord du concepteur.
 
 Reprise : [cahier des charges](conception/cahier-des-charges.md), [décisions](conception/decisions.md), [fiche pédagogique](pedagogie/README.md).

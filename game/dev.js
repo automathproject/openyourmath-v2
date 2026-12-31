@@ -7,10 +7,12 @@ import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 
-// Préfixe → serveur du jeu. Ajouter ici chaque nouveau jeu du catalogue.
+// Préfixe → serveur du jeu. Ajouter ici chaque nouveau jeu.
 const games = {
   "enquete-statistique": "enquete-statistique/server.js",
   "convoi-probabilites": "convoi-probabilites/server.js",
+  // Non terminé : accessible par lien direct, sans fiche au catalogue.
+  "laboratoire-lois": "prototypes/laboratoire-lois/server.js",
 };
 // Anciens préfixes, transmis au jeu qui les redirige vers le nouveau.
 const aliases = { enquete: "enquete-statistique" };

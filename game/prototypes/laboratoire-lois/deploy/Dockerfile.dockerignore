@@ -1,0 +1,15 @@
+*
+!package.json
+!commun/
+!commun/**
+commun/tests
+!prototypes/
+prototypes/*
+!prototypes/laboratoire-lois/
+prototypes/laboratoire-lois/*
+!prototypes/laboratoire-lois/engine/
+!prototypes/laboratoire-lois/public/
+!prototypes/laboratoire-lois/server.js
+!prototypes/laboratoire-lois/exercices/
+prototypes/laboratoire-lois/exercices/*
+!prototypes/laboratoire-lois/exercices/references.json

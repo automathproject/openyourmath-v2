@@ -1,18 +1,19 @@
 // Parcours dans Chromium, base en mémoire : npm run test:labo depuis game/.
-// CAPTURE=<dossier> enregistre les écrans.
+// CAPTURE=<dossier> enregistre les écrans. LABO_URL=http://127.0.0.1:3292 vise une image déjà lancée ;
+// jamais la production, où les parties d’essai resteraient dans la base.
 import { chromium } from "@playwright/test";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 
-const server = spawn(process.execPath, [join(import.meta.dirname, "../server.js")], {
+const server = process.env.LABO_URL ? undefined : spawn(process.execPath, [join(import.meta.dirname, "../server.js")], {
   env: { ...process.env, PORT: "0", LABO_DB: ":memory:" },
   stdio: ["ignore", "pipe", "inherit"],
 });
 let browser;
 try {
-  const url = String((await once(server.stdout, "data"))[0]).trim() + "/laboratoire-lois/";
+  const url = (process.env.LABO_URL ?? String((await once(server.stdout, "data"))[0]).trim()) + "/laboratoire-lois/";
   for (const chemin of ["engine/etapes.js", "exercices/references.json", "tests/game.test.js"])
     assert.equal((await fetch(url + chemin)).status, 404);
   browser = await chromium.launch();
@@ -200,5 +201,5 @@ try {
   console.log("Laboratoire des lois · clavier, refus, reprise, téléphone, classe, clavier à l’écran et champ de secours vérifiés.");
 } finally {
   await browser?.close();
-  server.kill();
+  server?.kill();
 }
