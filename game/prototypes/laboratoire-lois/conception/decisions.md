@@ -2,7 +2,7 @@
 
 | À lire à la reprise | |
 |---|---|
-| État | Ateliers 1 et 2 en ligne (2026.12.31-1) ; quatre ateliers de plus prêts en local (« Premières lois », « Estimer une intégrale », « Viser juste », « Lire un programme ») ; essai par des élèves **à faire** |
+| État | Six ateliers et leurs défis en ligne (2026.12.31-2), par lien direct, hors catalogue ; essai par des élèves **à faire** |
 | Prochaine décision | Mettre les quatre nouveaux ateliers en ligne ; faire essayer la série, puis décider de l’inscription au catalogue |
 | Interdit sans accord | Inscription au catalogue ; accord à demander avant chaque mise en ligne |
 
