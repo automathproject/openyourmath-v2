@@ -1,4 +1,4 @@
-// Atelier 1, l’inversion. Référence mathématique : exercice Lb2x.
+// Atelier 2, l’inversion. Référence mathématique : exercice Lb2x.
 import references from "../../exercices/references.json" with { type: "json" };
 import { jugerRepartition, jugerSimulateur } from "../jugement.js";
 import { choix, formule } from "../types.js";
@@ -63,6 +63,10 @@ const etapes = [
       }),
     correction: {
       formule: "-ln(1-U)/2",
+      python: `# U peut valoir 0, pas 1
+U = rand()
+# log : logarithme népérien
+T = -log(1 - U)/2`,
       texte: "On résout $F(t)=U$ : $1-e^{-2t}=U$ donne $e^{-2t}=1-U$, puis $t=-\\frac12\\ln(1-U)$. Pour $t\\ge 0$, $\\mathrm{P}\\left(-\\tfrac12\\ln(1-U)\\le t\\right)=\\mathrm{P}(U\\le F(t))=F(t)$ : c’est la loi voulue.",
     },
   }),

@@ -151,6 +151,9 @@ section.etape {
   margin: 0;
   font-weight: 500;
 }
+.titre .gris {
+  white-space: nowrap;
+}
 .titre {
   display: flex;
   justify-content: space-between;

@@ -1,6 +1,6 @@
 # Fiche pédagogique
 
-**Prérequis, atelier 1 :** densité, fonction de répartition, loi exponentielle, logarithme. **Atelier 2 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement). **Atelier 3 :** théorème de transfert, loi des grands nombres, théorème central limite, table de la loi normale.
+**Prérequis, atelier 1 :** loi uniforme, variance d’une somme de variables indépendantes, primitive de $\frac{1}{1+x^2}$. **Atelier 2 :** densité, fonction de répartition, loi exponentielle, logarithme. **Atelier 3 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement). **Atelier 4 :** théorème de transfert, loi des grands nombres, théorème central limite, table de la loi normale. **Atelier 5 :** densité d’un couple, coordonnées polaires, inversion (atelier 2), intervalle de confiance (atelier 4).
 **Matériel :** un écran par élève ou par binôme, du papier. **Durée prévue :** 15 à 20 min par atelier (non mesurée).
 
 ## Déroulement
@@ -14,6 +14,19 @@
 
 | Réponse | Ce qu’elle révèle |
 |---|---|
+| $15+40U$ | Borne supérieure confondue avec la longueur de l’intervalle |
+| « L’équipe A seulement » | Le test $U<p$ appris comme une recette, sans calcul de probabilité |
+| $0{,}16/n$ ou $0{,}4\sqrt n$ | Variance prise pour l’écart type, ou nombre $K$ pris pour la proportion $K/n$ |
+| $\frac1\pi\arctan(U)+\frac12$ | $F$ appliquée à $U$, au lieu de $F^{-1}$ |
+
+**Étape 4 :** elle utilise l’inversion, que l’atelier 2 fait découvrir pas à pas. La question rappelle le résultat. Avec un groupe peu à l’aise, faire l’atelier 2 d’abord et revenir ensuite : les ateliers gardent leur avancement.
+
+**À retenir :** un programme juste ne donne presque jamais la valeur exacte. On juge un écart en le comparant à l’écart type.
+
+## Erreurs à discuter, atelier 2
+
+| Réponse | Ce qu’elle révèle |
+|---|---|
 | $e^{-2t}$ pour $F$ | Confusion entre $\mathrm P(T>t)$ et $\mathrm P(T\le t)$ |
 | $1-e^{-2U}$ | $F$ appliquée à $U$ au lieu de son inverse |
 | $-2\ln(1-U)$ | Paramètre et moyenne confondus, ou équation mal résolue |
@@ -22,7 +35,7 @@
 
 **À retenir :** l’histogramme repère une erreur, il ne prouve pas la loi. La page ne corrige pas la rédaction.
 
-## Erreurs à discuter, atelier 2
+## Erreurs à discuter, atelier 3
 
 | Réponse | Ce qu’elle révèle |
 |---|---|
@@ -35,7 +48,7 @@
 
 **À retenir :** le théorème décrit une limite et suppose une variance finie. L’écart entre $Z$ et la loi normale passe de $0{,}159$ pour $n=1$ à $0{,}024$ pour $n=30$.
 
-## Erreurs à discuter, atelier 3
+## Erreurs à discuter, atelier 4
 
 | Réponse | Ce qu’elle révèle |
 |---|---|
@@ -48,3 +61,39 @@
 **Point à faire remarquer :** avec la bonne formule, environ cinq intervalles sur cent manquent $I$, et rien ne permet de les reconnaître quand $I$ est inconnue. Pour $n=10$, il y en a plutôt huit ou neuf : $S$ est encore mal connu.
 
 **À retenir :** une simulation donne une estimation **et** sa précision. Diviser l’erreur par $10$ demande $100$ fois plus de tirages.
+
+## Erreurs à discuter, atelier 5
+
+| Réponse | Ce qu’elle révèle |
+|---|---|
+| $\frac{r}{1600}e^{-r^2/3200}$ | Densité de $D$ donnée au lieu de sa fonction de répartition |
+| $1-e^{-r/40}$ | Loi exponentielle appliquée à $D$ ; c’est $D^2$ qui la suit |
+| $40\sqrt{-2\ln U}$ | Distance confondue avec l’écart vers l’est : la projection manque |
+| $40\sqrt{-2\ln U}\,\cos(2\pi U)$ | Même tirage pour la distance et la direction |
+| « Il faudrait un nouveau $U$ pour $Y$ » | Partager un tirage n’empêche pas l’indépendance : c’est le cas avec cosinus et sinus |
+
+**Point à faire remarquer :** l’intervalle de confiance de l’équipe B devient très étroit autour d’une valeur fausse. Il mesure l’erreur due au hasard, jamais une erreur de modèle ou de programme.
+
+**À retenir :** contrôler chaque variable ne suffit pas. Pour un couple, il faut aussi regarder le nuage de points.
+
+## Erreurs à discuter, atelier 6
+
+| Question | À faire dire |
+|---|---|
+| Tirage hors de la boucle | La moyenne est juste et la loi est fausse : contrôler une moyenne ne suffit pas |
+| `mean(rand(10000) < 0.2)` | Une proportion est la moyenne d’une indicatrice |
+| `density=True` avec `range` | Les tirages non affichés comptent quand même |
+| Facteur $b-a$ oublié | Tester la fonction avec $g=1$ avant de s’en servir |
+
+L’élève lit du code sans en écrire : prévoir ensuite au moins une fonction à programmer dans le notebook.
+
+## Passer au Python
+
+Les corrections des étapes de simulation donnent le code correspondant, à recopier dans un notebook après `from pylab import *`. Deux points à faire remarquer :
+
+- `U = rand()` garde le tirage ; écrire `rand()` deux fois donne deux tirages différents. `U*(1-U)` ne dépasse jamais $0{,}25$, `rand()*(1-rand())` peut le faire.
+- `log` est le logarithme népérien, et `rand()` peut renvoyer $0$ : on écrit `log(1 - U)`, ou `U = 1 - rand()`.
+
+## Ordre conseillé
+
+Les ateliers sont tous ouverts dès le départ. L’ordre 1 à 6 suit les besoins : l’atelier 4 utilise le théorème de l’atelier 3, et l’atelier 5 utilise l’inversion de l’atelier 2 et l’intervalle de l’atelier 4. L’atelier 6 montre du code qui contient les formules des autres : le garder pour la fin.

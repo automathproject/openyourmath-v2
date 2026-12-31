@@ -10,6 +10,8 @@ const seulementU = "L’ordinateur ne connaît que $U$. Exprimez le résultat av
 const chiffres = "Remplacez les lettres $\\lambda$, $\\mu$ et $\\sigma$ par leurs valeurs.";
 const grecques = { lambda: chiffres, mu: chiffres, sigma: chiffres };
 const MetN = "Ici, les variables sont $M$ et $n$.";
+const rayon = "Ici, la variable est $r$.";
+const UetV = "L’ordinateur ne connaît que $U$ et $V$. Exprimez le résultat avec ces deux nombres.";
 const SetN = "Ici, les variables sont $S$ et $n$.";
 // lettres, dans l’ordre des arguments de evaluer ; ailleurs : conseil pour une autre lettre.
 export const VARIABLES = {
@@ -17,6 +19,9 @@ export const VARIABLES = {
   U: { lettres: ["U"], ailleurs: { t: seulementU, x: seulementU, ...grecques } },
   Mn: { lettres: ["M", "n"], ailleurs: { x: MetN, U: MetN, t: MetN, Z: "C’est $Z$ que l’on cherche : écrivez une formule avec $M$ et $n$.", ...grecques } },
   Sn: { lettres: ["S", "n"], ailleurs: { M: SetN, W: SetN, U: SetN, x: SetN, I: "$I$ est inconnue : la demi-largeur ne peut pas en dépendre.", lambda: chiffres, sigma: "L’écart type exact $\\sigma$ est inconnu : utilisez $S$, celui que l’on observe." } },
+  r: { lettres: ["r"], ailleurs: { D: "Ici, la variable est le nombre $r$.", x: rayon, y: rayon, t: rayon, U: rayon, ...grecques } },
+  UV: { lettres: ["U", "V"], ailleurs: { r: UetV, x: UetV, y: UetV, t: UetV, D: UetV, n: UetV, theta: "Exprimez l’angle avec $V$.", ...grecques } },
+  K: { lettres: ["n"], ailleurs: { p: "Remplacez $p$ par sa valeur, $0{,}2$.", K: "$K$ change à chaque simulation : l’écart type ne dépend que de $n$.", U: "Ici, la variable est $n$.", N: "Ici, la variable est $n$.", ...grecques } },
   n: { lettres: ["n"], ailleurs: { M: "La borne ne doit dépendre que de $n$. Quelles valeurs $M$ peut-elle prendre ?", ...grecques } },
 };
 

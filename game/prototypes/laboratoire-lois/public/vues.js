@@ -2,14 +2,14 @@
 // bouton : son essai. exige : [variable indispensable, message]. rappel(atelier) : une ligne d’énoncé.
 // essayer(f) : l’expérience ; dessiner(zone, essai, atelier) : ses figures.
 import { lire, VARIABLES } from "./formule.js";
-import { aireSousCourbe, courbeRepartition, histogramme, horsCadre, intervalles, inverser, lectureInverse, moyennesCourantes, nuage } from "./figures.js";
-import { attente, cauchy, densiteNormale, ecartNormal, integrale, largeurCentrale, moyennes, repartitionNormale, resumes } from "./lois.js";
+import { aireSousCourbe, courbeRepartition, histogramme, horsCadre, impacts, intervalles, inverser, lectureInverse, moyennesCourantes, nuage, tests } from "./figures.js";
+import { attente, cauchy, densiteNormale, ecartNormal, integrale, largeurCentrale, moyennes, normale, repartitionNormale, resumes } from "./lois.js";
 import { math } from "./kit/math.js";
 
 const TIRAGES = 10_000;
 const entier = (n) => n.toLocaleString("fr-FR");
 const fr = (x, n = 2) => (Number.isFinite(x) ? x.toLocaleString("fr-FR", { minimumFractionDigits: n, maximumFractionDigits: n }).replace(/^-(?=0(,0*)?$)/, "") : "non définie");
-const pourcent = (p, n = 1) => fr(100 * p, n) + " %";
+const pourcent = (p, n = 1) => fr(100 * p, n) + "\u00a0%";
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 const moyenne = (v) => v.reduce((s, x) => s + x, 0) / (v.length || 1);
 const ecartType = (v, m = moyenne(v)) => Math.sqrt(moyenne(v.map((x) => (x - m) ** 2)));
@@ -25,6 +25,87 @@ const dehors = (valeurs, cadre) => {
 };
 
 // ---- Atelier 1 ------------------------------------------------------------
+
+const uniforme = {
+  bouton: `Tirer ${entier(TIRAGES)} heures`,
+  exige: ["U", "Votre formule ne contient pas $U$ : elle donnerait toujours la même valeur."],
+  essayer: (f) => ({ valeurs: Array.from({ length: TIRAGES }, () => f(Math.random())) }),
+  dessiner(zone, essai, atelier) {
+    const [a, b] = atelier.situation.bornes;
+    const cadre = { debut: 0, fin: 60, classes: 60, pasX: 10, hauteur: 0.06, plafond: 0.3, support: [a, b], densite: () => 1 / (b - a), nom: "X, en minutes après 8 h", description: "Histogramme de vos heures et densité à obtenir" };
+    const finies = essai?.valeurs.filter(Number.isFinite);
+    zone.innerHTML = `<figure><figcaption>${essai ? `Vos heures d’arrivée : ${math(essai.tex)}` : "Vos heures d’arrivée s’afficheront ici"}</figcaption>
+ ${histogramme(finies, cadre)}${legende(["", "densité à obtenir"], essai && ["b", "vos tirages"])}
+ ${essai ? tableau(["", "Vos tirages", "Loi voulue"], [
+   ["Plus petite valeur", fr(Math.min(...finies), 1), `≥ ${a}`],
+   ["Plus grande valeur", fr(Math.max(...finies), 1), `≤ ${b}`],
+   ["Moyenne", fr(moyenne(finies), 1), fr((a + b) / 2, 1)],
+   ["Entre 8 h 20 et 8 h 25", pourcent(finies.filter((x) => x >= 20 && x <= 25).length / TIRAGES), pourcent(5 / (b - a))],
+ ]) + dehors(finies, cadre) : ""}</figure>`;
+  },
+};
+
+const EQUIPES = [["A", (u) => u < 0.2], ["B", (u) => u > 0.8], ["C", (u) => u > 0.4 && u < 0.6]];
+let vehicules;
+const bernoulli = {
+  dessiner(zone) {
+    vehicules ??= Array.from({ length: TIRAGES }, Math.random);
+    zone.innerHTML = `<figure class="etroite"><figcaption>Les mêmes 60 véhicules pour chaque équipe</figcaption>${tests(vehicules.slice(0, 60), EQUIPES)}<small>Point plein : véhicule contrôlé.</small></figure>
+ <p>Proportion de véhicules contrôlés :</p>
+ ${tableau(["n", "Équipe A", "Équipe B", "Équipe C"], [100, 1000, TIRAGES].map((n) => [entier(n), ...EQUIPES.map(([, test]) => fr(vehicules.slice(0, n).filter(test).length / n, 4))]))}`;
+  },
+};
+
+// Largeur des classes et bord gauche : chaque classe est centrée sur des proportions possibles.
+const PROPORTIONS = new Map([[10, [0.1, -0.05]], [50, [0.02, -0.05]], [100, [0.01, -0.055]], [1000, [0.005, -0.0525]]]);
+const TAILLES_K = [...PROPORTIONS.keys()], SIMULATIONS = 5000;
+let nK = 50, proportions;
+const proportion = {
+  bouton: "Comparer aux simulations",
+  exige: ["n", "Votre formule ne contient pas $n$ : l’écart type serait le même pour $10$ et pour $1\\,000$ véhicules."],
+  essayer: () => ({ tirages: new Map(TAILLES_K.map((n) => [n, Math.floor(SIMULATIONS * Math.random())])) }),
+  dessiner(zone, essai, atelier) {
+    const { p } = atelier.situation;
+    proportions ??= new Map(TAILLES_K.map((n) => [n, moyennes(SIMULATIONS, n, () => (Math.random() < p ? 1 : 0))]));
+    const valeurs = proportions.get(nK), [largeur, debut] = PROPORTIONS.get(nK), classes = Math.round((0.6 - 2 * debut) / largeur);
+    const cadre = { debut, fin: debut + classes * largeur, classes, pasX: 0.1, hauteur: 2, trait: p, nom: "proportion K/n", description: `Histogramme de ${SIMULATIONS} proportions pour n = ${nK}` };
+    const une = essai && valeurs[essai.tirages.get(nK)], sigma = essai?.f(nK);
+    zone.innerHTML = `<figure><figcaption>${entier(SIMULATIONS)} simulations de n véhicules</figcaption>
+ ${choisirN(TAILLES_K, nK)}${histogramme(valeurs, cadre)}${legende(["b", `proportions pour n = ${entier(nK)}`], ["c", "valeur visée, 0,2"])}
+ ${tableau(["n", "Écart type observé", ...(essai ? ["Votre formule", "À moins de 2 σ de 0,2"] : [])], TAILLES_K.map((n) => {
+   const v = proportions.get(n), s = essai?.f(n);
+   return [entier(n), fr(ecartType(v), 4), ...(essai ? [fr(s, 4), Number.isFinite(s) ? pourcent(v.filter((x) => Math.abs(x - p) <= 2 * s).length / SIMULATIONS) : "–"] : [])];
+ }), { vue: TAILLES_K.indexOf(nK) })}
+ ${sigma > 0 ? `<p>Une simulation au hasard, n = ${entier(nK)} : proportion ${fr(une, 3)}, soit un écart de ${fr(Math.abs(une - p) / sigma, 1)} fois votre écart type.</p>` : ""}</figure>`;
+    brancherN(zone, (n) => {
+      nK = n;
+      proportion.dessiner(zone, essai, atelier);
+    });
+  },
+};
+
+const aberrantes = {
+  bouton: `Tirer ${entier(TIRAGES)} mesures`,
+  exige: uniforme.exige,
+  rappel: () => "Densité : $f(x)=\\dfrac{1}{\\pi(1+x^2)}$ pour $x\\in\\mathbb{R}$",
+  essayer: uniforme.essayer,
+  dessiner(zone, essai, atelier) {
+    const densite = lire(atelier.situation.densite, { lettres: ["x"], ailleurs: {} }).evaluer;
+    const cadre = { debut: -20, fin: 20, classes: 80, pasX: 5, hauteur: 0.35, plafond: 1.2, densite, nom: "mesure X", description: "Histogramme de vos mesures et densité à obtenir" };
+    const finies = essai?.valeurs.filter(Number.isFinite);
+    const entre = (m) => finies.filter((x) => Math.abs(x) <= m).length / TIRAGES, exacte = (m) => integrale(densite, -m, m, 4000);
+    zone.innerHTML = `<figure><figcaption>${essai ? `Vos mesures : ${math(essai.tex)}` : "Vos mesures s’afficheront ici"}</figcaption>
+ ${histogramme(finies, cadre)}${legende(["", "densité à obtenir"], essai && ["b", "vos tirages"])}
+ ${essai ? tableau(["", "Vos tirages", "Loi voulue"], [
+   ["Valeurs positives", pourcent(finies.filter((x) => x > 0).length / TIRAGES), pourcent(0.5)],
+   ["Entre −1 et 1", pourcent(entre(1)), pourcent(exacte(1))],
+   ["Hors de [−20 ; 20]", pourcent(1 - entre(20)), pourcent(1 - exacte(20))],
+   ["Plus grand écart à 0", fr(Math.max(...finies.map(Math.abs)), 1), "sans limite"],
+ ]) : ""}</figure>`;
+  },
+};
+
+// ---- Atelier 2 ------------------------------------------------------------
 
 const repartition = {
   bouton: "Tracer la courbe",
@@ -71,7 +152,7 @@ function mesuresAttente(valeurs, esperance, F, cadre) {
  ${absentes ? `<p>${pluriel(absentes, "tirage")} sans valeur : la formule n’est pas définie pour tous les U.</p>` : ""}${dehors(finies, cadre)}`;
 }
 
-// ---- Atelier 2 ------------------------------------------------------------
+// ---- Atelier 3 ------------------------------------------------------------
 
 const TAILLES = [1, 2, 5, 10, 30, 100];
 const CADRE_Z = { debut: -4, fin: 4, classes: 40, hauteur: 0.5, plafond: 2, densite: densiteNormale, nom: "valeur de Z", description: "Histogramme de Z et densité de la loi normale centrée réduite" };
@@ -147,7 +228,7 @@ const duel = {
   },
 };
 
-// ---- Atelier 3 ------------------------------------------------------------
+// ---- Atelier 4 ------------------------------------------------------------
 
 // La courbe, ses bornes, la hauteur du rectangle et la valeur de contrôle.
 let cible;
@@ -246,4 +327,77 @@ const rejet = {
   },
 };
 
-export const vues = { repartition, simulateur, standardiser, borne, cauchy: duel, estimateur, intervalle, rejet };
+// ---- Atelier 5 ------------------------------------------------------------
+
+const RAYONS = [20, 40, 60, 80, 100, 120], TRACES = 1000;
+let largages, cercle = 60;
+const distance = {
+  bouton: "Comparer aux impacts",
+  exige: ["r", "Votre formule ne contient pas $r$ : la probabilité serait la même pour tous les disques."],
+  dessiner(zone, essai, atelier) {
+    const { sigma } = atelier.situation;
+    largages ??= Array.from({ length: TIRAGES }, () => [sigma * normale(), sigma * normale()]);
+    const part = (r) => largages.filter(([x, y]) => Math.hypot(x, y) <= r).length / TIRAGES;
+    const proba = (p) => (Number.isFinite(p) ? pourcent(p) : "non définie");
+    zone.innerHTML = `<figure class="etroite"><figcaption>${entier(TIRAGES)} largages, dont ${entier(TRACES)} affichés</figcaption><div id="impacts"></div>
+ <label for="r" id="valeurR"></label><input id="r" type="range" min="5" max="150" step="5" value="${cercle}"></figure>
+ ${tableau(["r, en mètres", "Impacts à moins de r", ...(essai ? ["Votre formule"] : [])], RAYONS.map((r) => [r, pourcent(part(r)), ...(essai ? [proba(essai.f(r))] : [])]))}`;
+    const curseur = zone.querySelector("#r");
+    const tracer = () => {
+      cercle = Number(curseur.value);
+      zone.querySelector("#impacts").innerHTML = impacts(largages.slice(0, TRACES), cercle, `Impacts autour du but et cercle de rayon ${cercle} mètres`);
+      zone.querySelector("#valeurR").textContent = `r = ${cercle} m : ${pourcent(part(cercle))} des impacts sont dans le cercle${essai ? `, votre formule donne ${proba(essai.f(cercle))}` : ""}`;
+    };
+    curseur.oninput = tracer;
+    tracer();
+  },
+};
+
+const impact = {
+  bouton: `Tirer ${entier(TIRAGES)} écarts`,
+  essayer: (f) => ({ valeurs: Array.from({ length: TIRAGES }, () => f(Math.random(), Math.random())) }),
+  dessiner(zone, essai, atelier) {
+    const { sigma } = atelier.situation;
+    const cadre = { debut: -160, fin: 160, classes: 40, pasX: 40, hauteur: 0.012, plafond: 0.05, densite: (x) => densiteNormale(x / sigma) / sigma, nom: "écart X, en mètres", description: "Histogramme de vos écarts et densité à obtenir" };
+    const finies = essai?.valeurs.filter(Number.isFinite), absentes = essai && essai.valeurs.length - finies.length;
+    zone.innerHTML = `<figure><figcaption>${essai ? `Vos écarts : ${math(essai.tex)}` : "Vos écarts s’afficheront ici"}</figcaption>
+ ${histogramme(finies, cadre)}${legende(["", "densité à obtenir"], essai && ["b", "vos tirages"])}
+ ${essai ? tableau(["", "Vos tirages", "Loi voulue"], [
+   ["Moyenne", fr(moyenne(finies), 1) + " m", fr(0, 1) + " m"],
+   ["Écart type", fr(ecartType(finies), 1) + " m", fr(sigma, 1) + " m"],
+   ["À plus de 80 m vers l’est", pourcent(finies.filter((x) => x > 2 * sigma).length / TIRAGES), pourcent(1 - repartitionNormale(2))],
+   ["À plus de 80 m vers l’ouest", pourcent(finies.filter((x) => x < -2 * sigma).length / TIRAGES), pourcent(1 - repartitionNormale(2))],
+ ]) + (absentes ? `<p>${pluriel(absentes, "tirage")} sans valeur : la formule n’est pas définie pour tous les U et V.</p>` : "") + dehors(finies, cadre) : ""}</figure>`;
+  },
+};
+
+const ESSAIS = [100, 1000, 10_000, 100_000];
+let equipes;
+const couple = {
+  dessiner(zone, essai, atelier) {
+    const { rayon } = atelier.situation;
+    const f = lire(formuleDe(atelier, "impact"), VARIABLES.UV).evaluer;
+    const exacte = lire(formuleDe(atelier, "distance"), VARIABLES.r).evaluer(rayon);
+    // Un quart de tour en arrière change le cosinus en sinus.
+    equipes ??= [["Équipe A : cosinus et sinus", (u, v) => f(u, (v + 0.75) % 1)], ["Équipe B : deux cosinus", f]].map(([titre, second]) => ({
+      titre,
+      points: Array.from({ length: ESSAIS.at(-1) }, () => {
+        const u = Math.random(), v = Math.random();
+        return [f(u, v), second(u, v)];
+      }),
+    }));
+    const estimation = (points, n) => {
+      const p = points.slice(0, n).filter(([x, y]) => Math.hypot(x, y) <= rayon).length / n;
+      return `${fr(p, 3)} ± ${fr(1.96 * Math.sqrt((p * (1 - p)) / n), 3)}`;
+    };
+    const ecarts = (points) => [0, 1].map((k) => fr(ecartType(points.map((p) => p[k])), 1));
+    zone.innerHTML = `<div class="deux">${equipes.map(({ titre, points }) => {
+      const [x, y] = ecarts(points);
+      return `<figure><figcaption>${titre}</figcaption>${impacts(points.slice(0, TRACES), rayon, `${titre} : impacts et cercle de rayon ${rayon} mètres`)}<small>Écart type de X : ${x} m ; de Y : ${y} m.</small></figure>`;
+    }).join("")}</div>
+ <p>Probabilité de tomber à moins de ${rayon} m du but, estimée avec son intervalle de confiance à 95 % :</p>
+ ${tableau(["n", "Équipe A", "Équipe B"], ESSAIS.map((n) => [entier(n), ...equipes.map(({ points }) => estimation(points, n))]), { but: [`G(${rayon})`, fr(exacte, 3), fr(exacte, 3)] })}`;
+  },
+};
+
+export const vues = { uniforme, bernoulli, proportion, aberrantes, repartition, simulateur, standardiser, borne, cauchy: duel, estimateur, intervalle, rejet, distance, impact, couple };

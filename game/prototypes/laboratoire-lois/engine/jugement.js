@@ -21,12 +21,13 @@ export const moyenne = (valeurs) => valeurs.reduce((s, x) => s + x, 0) / valeurs
 // Plus grand écart entre la répartition visée et celle de la formule.
 export function ecart(valeurs, F) {
   let max = 0;
-  for (let i = 0; i < N; ) {
+  const n = valeurs.length;
+  for (let i = 0; i < n; ) {
     let j = i;
-    while (j < N && valeurs[j] === valeurs[i]) j++;
+    while (j < n && valeurs[j] === valeurs[i]) j++;
     const y = F(valeurs[i]);
-    // Une valeur isolée porte la masse 1/N : on compare au milieu du saut.
-    max = Math.max(max, j - i === 1 ? Math.abs(y - (i + 0.5) / N) : Math.max(Math.abs(y - i / N), Math.abs(y - j / N)));
+    // Une valeur isolée porte la masse 1/n : on compare au milieu du saut.
+    max = Math.max(max, j - i === 1 ? Math.abs(y - (i + 0.5) / n) : Math.max(Math.abs(y - i / n), Math.abs(y - j / n)));
     i = j;
   }
   return max;
@@ -76,12 +77,58 @@ export function jugerSimulateur(texte, { repartition, esperance, erreurs }) {
 // Compare deux lois par leurs quantiles, extrêmes exclus.
 function ecartRelatif(a, b) {
   let max = 0;
-  for (let k = N / 100; k < N - N / 100; k += 50)
+  const bord = Math.floor(a.length / 100);
+  for (let k = bord; k < a.length - bord; k += Math.ceil(bord / 2))
     max = Math.max(max, Math.abs(a[k] - b[k]) / (0.05 + Math.abs(b[k])));
   return max;
 }
 
-// ---- Atelier 2 ------------------------------------------------------------
+// ---- Atelier 1 ------------------------------------------------------------
+
+const lireU = (texte) => {
+  const formule = lire(texte, VARIABLES.U);
+  if (!formule.contient("U")) throw Error("Votre formule ne contient pas $U$ : elle donnerait toujours la même valeur.");
+  return formule;
+};
+const erreurDeLoi = (valeurs, erreurs) => erreurs.find((e) => ecartRelatif(valeurs, loi(lire(e.formule, VARIABLES.U))) < 0.002);
+
+export function jugerUniforme(texte, { bornes: [a, b], erreurs }) {
+  const valeurs = loi(lireU(texte));
+  if (ecart(valeurs, (x) => Math.min(1, Math.max(0, (x - a) / (b - a)))) <= TOLERANCE) return { juste: true };
+  const connue = erreurDeLoi(valeurs, erreurs);
+  if (connue) return { juste: false, message: connue.message };
+  const [bas, haut] = [valeurs[0], valeurs[N - 1]];
+  if (Math.abs(bas - a) < 0.01 * (b - a) && Math.abs(haut - b) < 0.01 * (b - a))
+    return { juste: false, message: "Vos heures vont bien de $15$ à $40$, mais elles ne sont pas uniformes : l’histogramme n’est pas plat." };
+  return { juste: false, message: `Vos heures vont de ${texteNombre(bas)} à ${texteNombre(haut)}, au lieu de $${a}$ à $${b}$. Que doit valoir $X$ pour $U=0$ ? Et pour $U=1$ ?` };
+}
+
+export function jugerEcartProportion(texte, { attendue, erreurs }) {
+  const formule = lire(texte, VARIABLES.K);
+  const [e1, e100] = [formule.evaluer(1), formule.evaluer(100)];
+  if (![e1, e100].every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certains $n$.");
+  const verdict = comparer(texte, { attendue, erreurs, variables: { n: { entier: true, min: 1, max: 200 } } });
+  if (verdict) return verdict;
+  if (e100 <= 0) return { juste: false, message: "Un écart type est positif." };
+  if (e100 >= 0.999 * e1) return { juste: false, message: "Votre écart type ne diminue pas quand $n$ augmente. Que devient une proportion observée sur beaucoup de véhicules ?" };
+  return { juste: false, message: `Pour $n=100$, votre formule donne ${texteNombre(e100)} : comparez à l’écart type observé dans le tableau. Repartez de la variance de $K$.` };
+}
+
+const repartitionCauchy = (x) => 0.5 + Math.atan(x) / Math.PI;
+export function jugerCauchy(texte, { degres, erreurs }) {
+  const valeurs = loi(lireU(texte));
+  // tan(180(U-1/2)) fait 57 demi-tours et un peu plus : sa loi est presque la bonne, par accident.
+  if (/180|360/.test(texte)) return { juste: false, message: degres };
+  if (ecart(valeurs, repartitionCauchy) <= TOLERANCE) return { juste: true };
+  const connue = erreurDeLoi(valeurs, erreurs);
+  if (connue) return { juste: false, message: connue.message };
+  const [bas, haut] = [valeurs[N / 4], valeurs[(3 * N) / 4]];
+  if (Math.abs(bas + 1) < 0.02 && Math.abs(haut - 1) < 0.02)
+    return { juste: false, message: "La moitié centrale de vos valeurs est bien placée, mais pas les autres. Comparez les valeurs qui sortent de $[-20,20]$." };
+  return { juste: false, message: `La moitié centrale de vos valeurs va de ${texteNombre(bas)} à ${texteNombre(haut)}, au lieu de $-1$ à $1$. Vérifiez $F$, puis la résolution de $F(x)=U$.` };
+}
+
+// ---- Atelier 3 ------------------------------------------------------------
 
 // Quantile de N(0,1), par dichotomie. Calculé une fois, au démarrage.
 function quantileNormal(p) {
@@ -145,7 +192,7 @@ export function jugerBorne(texte, erreurs) {
   return { juste: false, message: "$Z$ reste toujours au-dessus de votre borne, mais une borne plus grande conviendrait aussi. Jusqu’où $M$ peut-elle descendre ?" };
 }
 
-// ---- Atelier 3 ------------------------------------------------------------
+// ---- Atelier 4 ------------------------------------------------------------
 
 // Espérance de la formule. Le changement u = v²(3-2v) resserre les points près de 0 et de 1 :
 // le calcul reste précis à 1e-8 pour une racine ou un logarithme.
@@ -203,4 +250,45 @@ export function jugerDemiLargeur(texte, messages) {
   if (enN > -0.48) return refus("Quand $n$ grandit, votre intervalle est bien trop large. Partez de l’écart type de $M$.");
   if (enN < -0.52) return refus("Quand $n$ grandit, votre intervalle devient trop étroit et manque $I$. Partez de l’écart type de $M$.");
   return refus("La demi-largeur doit être proportionnelle à $S$ : si les valeurs sont deux fois plus dispersées, l’intervalle est deux fois plus large.");
+}
+
+// ---- Atelier 5 ------------------------------------------------------------
+
+const distances = Array.from({ length: 101 }, (_, k) => 2 * k);
+export function jugerRepartitionDistance(texte, { attendue, erreurs }) {
+  const formule = lire(texte, VARIABLES.r);
+  const valeurs = distances.map((r) => formule.evaluer(r));
+  if (!valeurs.every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certaines distances $r\\ge 0$.");
+  const verdict = comparer(texte, { attendue, erreurs, variables: { r: [0, 200] } });
+  if (verdict) return verdict;
+  const refus = (message) => ({ juste: false, message });
+  if (Math.abs(valeurs[0]) > 0.001) return refus("Que doit valoir $G(0)$, la probabilité de tomber exactement sur le but ? Et votre formule en $r=0$ ?");
+  if (valeurs.some((y, k) => k && y < valeurs[k - 1] - 1e-9)) return refus("Votre formule diminue quand $r$ augmente. Or un disque plus grand est plus facile à atteindre.");
+  if (valeurs.some((y) => y > 1.001)) return refus("Votre formule dépasse $1$. Or $G(r)$ est une probabilité.");
+  return refus("Votre formule part bien de $0$, mais elle ne suit pas la proportion d’impacts observée. Intégrez la densité du couple sur le disque de rayon $r$, en coordonnées polaires.");
+}
+
+// Réseau de Fibonacci : des points très réguliers du carré ]0,1[², pour une loi à deux tirages.
+const [PAS_F, N2] = [10_946, 17_711];
+const couples = Array.from({ length: N2 }, (_, k) => [(k + 0.5) / N2, ((k * PAS_F) % N2 + 0.5) / N2]);
+export function loiCouple(formule) {
+  const valeurs = Float64Array.from(couples, ([u, v]) => formule.evaluer(u, v));
+  if (!valeurs.every(Number.isFinite))
+    throw Error("Cette formule n’a pas de valeur pour certains tirages. Que vaut le signe de $\\ln(U)$ entre $0$ et $1$ ?");
+  return valeurs.sort();
+}
+export const TOLERANCE_COUPLE = 0.003;
+export function jugerImpact(texte, { sigma, degres, erreurs }) {
+  const formule = lire(texte, VARIABLES.UV);
+  if (!formule.contient("U") && !formule.contient("V")) throw Error("Votre formule ne contient ni $U$ ni $V$ : elle donnerait toujours la même valeur.");
+  const valeurs = loiCouple(formule);
+  // cos(360V) fait 57 tours et un peu plus : sa loi est presque la bonne, par accident.
+  if (/360/.test(texte)) return { juste: false, message: degres };
+  if (ecart(valeurs, (x) => repartitionNormale(x / sigma)) <= TOLERANCE_COUPLE) return { juste: true };
+  const connue = erreurs.find((e) => ecartRelatif(valeurs, loiCouple(lire(e.formule, VARIABLES.UV))) < 0.01);
+  if (connue) return { juste: false, message: connue.message };
+  const m = moyenne(valeurs), s = Math.sqrt(moyenne(valeurs.map((x) => (x - m) ** 2)));
+  if (Math.abs(m) > 0.02 * sigma || Math.abs(s - sigma) > 0.01 * sigma)
+    return { juste: false, message: `Votre formule a pour moyenne ${texteNombre(m)} et pour écart type ${texteNombre(s)}, au lieu de $0$ et $${sigma}$. Reprenez la distance, puis l’angle.` };
+  return { juste: false, message: "La moyenne et l’écart type sont bons, mais la loi n’est pas normale. Comparez la forme de l’histogramme à la densité." };
 }

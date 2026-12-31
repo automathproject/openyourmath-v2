@@ -2,8 +2,8 @@
 
 | À lire à la reprise | |
 |---|---|
-| État | Ateliers 1 et 2 en ligne (2026.12.31-1) ; atelier 3 prêt en local ; essai par des élèves **à faire** |
-| Prochaine décision | Mettre l’atelier 3 en ligne ; faire essayer les trois ateliers |
+| État | Ateliers 1 et 2 en ligne (2026.12.31-1) ; quatre ateliers de plus prêts en local (« Premières lois », « Estimer une intégrale », « Viser juste », « Lire un programme ») ; essai par des élèves **à faire** |
+| Prochaine décision | Mettre les quatre nouveaux ateliers en ligne ; faire essayer la série, puis décider de l’inscription au catalogue |
 | Interdit sans accord | Inscription au catalogue ; accord à demander avant chaque mise en ligne |
 
 | N° | Décision | Origine | État |
@@ -20,6 +20,16 @@
 | D17 | Intégrale sans primitive usuelle, bornes $1$ et $3$ ; valeur de contrôle $6{,}23$ donnée dès l’énoncé | Proposition de l’IA | Proposé |
 | D18 | Toute formule d’espérance $I$ est acceptée, quelle que soit sa loi ; la demi-largeur accepte $1{,}96$ comme $2$ | Proposition de l’IA | Proposé |
 | D19 | L’atelier ne demande pas de nombre de tirages : la mission 11 du « Convoi » le fait déjà | Proposition de l’IA | Proposé |
+| D20 | Quatrième et dernier atelier prévu : le largage, sans vent, centré sur la méthode de Box-Müller | Demande du concepteur (« termine l’ensemble des ateliers »), contenu proposé par l’IA | Proposé |
+| D21 | On juge la loi de $X$ seule : $\cos(\pi V)$ est accepté, car il a la même loi que $\cos(2\pi V)$. Un angle en degrés est refusé avec un commentaire | Proposition de l’IA | Proposé |
+| D22 | Atelier d’ouverture « Premières lois » : uniforme, Bernoulli, écart type d’une proportion, Cauchy par inversion. Quatre étapes, sur 40 | Proposition de l’IA, acceptée par le concepteur | Validé |
+| D23 | Placé en tête, il décale la numérotation : les lignes D01 à D21 emploient les anciens numéros | Proposition de l’IA | Proposé |
+| D24 | La graine et la réduction de variance restent dans le notebook : elles demandent du code | Proposition de l’IA | Proposé |
+| D25 | Les formules gardent $U$, une variable aléatoire que l’on peut réutiliser ; `rand()` donne un nouveau tirage à chaque appel. Les corrections des étapes de simulation montrent le code Python, avec les noms du TP (`pylab`) | Question du concepteur, proposition de l’IA acceptée | Validé |
+| D26 | Atelier 6 : questions à choix sur la lecture de programmes, pour compenser les questions de programmation du TP | Demande du concepteur | Validé |
+| D27 | Un atelier à part, à faire en dernier, plutôt qu’une question ajoutée à chaque atelier : les ateliers déjà terminés par des élèves ne se rouvrent pas | Proposition de l’IA | Proposé |
+| D28 | Python sur fond noir avec coloration, par un module commun à la plateforme (`commun/public/code.js`) | Demande du concepteur | Validé |
+| D29 | Les énoncés disent quelles grandeurs sont aléatoires ($T_1,\dots,T_n$, $M$, $Z$, $W$, $S$) et que $n$ est fixé | Remarque du concepteur | Validé |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

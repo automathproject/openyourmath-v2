@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import references from "../exercices/references.json" with { type: "json" };
 import { ecriture, lire, LONGUEUR, VARIABLES } from "../public/formule.js";
-import { ecart, esperance, loi, moyenne } from "../engine/jugement.js";
+import { ecart, esperance, loi, loiCouple, moyenne } from "../engine/jugement.js";
 import { atelierDe, ateliers, etape } from "../engine/etapes.js";
-import { attente, cauchy, ecartNormal, integrale, largeurCentrale, moyennes, repartitionNormale, repartitionSomme, resumes } from "../public/lois.js";
+import { attente, cauchy, ecartNormal, integrale, largeurCentrale, moyennes, normale, repartitionNormale, repartitionSomme, resumes } from "../public/lois.js";
 import { random } from "../../../commun/engine/index.js";
 import { inverser } from "../public/figures.js";
 
@@ -39,15 +39,19 @@ test("Lecture : aucun code exécuté, messages utiles", () => {
 test("Le TeX porte les questions, les données et les réponses du jeu", () => {
   assert.deepEqual(Object.keys(references), ateliers.map((a) => a.id));
   const cles = {
+    programme: ["\\texttt{a} et \\texttt{c} sont égaux", "appelé qu'une fois", "la proportion des tirages", "toujours dans $]0,1]$", "sont ignorés", "\\texttt{M = cumsum(X)/arange(1, n + 1)}", "\\texttt{Y = (b - a)*g(X)}", "Oui. Chaque écart"],
+    premieres: ["$15+25U$", "Les trois", "$\\displaystyle\\frac{0{,}4}{\\sqrt n}$", "$x=\\tan\\left(\\pi\\left(U-\\frac12\\right)\\right)$"],
     attente: ["=1-e^{-2t}$", "$G(U)=-\\frac12\\ln(1-U)$", "$1-U$ est uniforme"],
     moyenne: ["2\\sqrt n\\,(M-0{,}5)$", "$b(n)=-\\sqrt n$", "n'a donc pas d'espérance"],
     integrale: ["$W=2\\,h(1+2U)=2\\sqrt{1+(1+2U)^3}$", "$e=1{,}96\\,\\displaystyle\\frac{S}{\\sqrt n}$", "environ $5{,}2$ fois plus de points"],
+    largage: ["$G(r)=1-e^{-r^2/3200}$", "$X=40\\sqrt{-2\\ln U}\\,\\cos(2\\pi V)$", "\\approx 0{,}711$"],
   };
   for (const { id, etapes } of ateliers) {
-    const { uuid, taux, bornes, etapes: ancres } = references[id];
+    const { uuid, taux, bornes, sigma, rayon, etapes: ancres } = references[id];
     const tex = readFileSync(new URL(`../exercices/dossiers/${uuid}.tex`, import.meta.url), "utf8");
     assert.ok(tex.includes(`\\uuid{${uuid}}`));
-    assert.ok(tex.includes(bornes ? `\\int_${bornes[0]}^${bornes[1]}` : `$\\lambda=${taux}$`));
+    const donnees = { programme: ["\\texttt{from pylab import *}"], premieres: [`$[${bornes}]$`, "la probabilité $0{,}2$"], attente: [`$\\lambda=${taux}$`], moyenne: [`$\\lambda=${taux}$`], integrale: [`\\int_${bornes?.[0]}^${bornes?.[1]}`], largage: [`$\\sigma=${sigma}$`, `\\mathrm{P}(D\\leq ${rayon})`] };
+    for (const d of donnees[id]) assert.ok(tex.includes(d), d);
     assert.deepEqual(Object.keys(ancres), etapes.map((e) => e.id));
     const questions = tex.split("\\question{").slice(1);
     Object.values(ancres).forEach((ancre, k) => assert.ok(questions[k].split("\n")[0].includes(ancre), ancre));
@@ -101,7 +105,7 @@ test("Le seuil sépare des paramètres voisins, y compris pour une loi à valeur
   pres(ecart(loi(u("0,5+0*U")), F), 1 - Math.exp(-1), 1e-3);
 });
 
-// ---- Atelier 2 ------------------------------------------------------------
+// ---- Atelier 3 ------------------------------------------------------------
 test("Deux variables : ordre des valeurs, lettres présentes et conseils", () => {
   const f = (x) => lire(x, VARIABLES.Mn);
   pres(f("\\frac{M-0{,}5}{\\frac{0{,}5}{\\sqrt n}}").evaluer(0.7, 9), 1.2);
@@ -141,7 +145,7 @@ test("Borne : seule la plus grande convient", () => {
   assert.match(juger("borne", "-√n-1").message, /plus grande/);
   assert.throws(() => juger("borne", "ln(-n)"));
 });
-test("Atelier 2 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
+test("Atelier 3 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
   const cas = {
     standardiser: { "2(M-0,5)": /une seule attente/, "M-0,5": /pas réduite/, "√n(M-0,5)": /bon signe/, "4√n(M-0,5)": /variance d’une attente/, "2n(M-0,5)": /écart type \?/, "4n(M-0,5)": /variance de \$M/, "2√n*M": /centrée/, "2√n(M-2)": /paramètre/, "(M-n/2)/(√n/2)": /somme des/, "(n*M-0,5)/(0,5√n)": /Quelle est celle de la somme/ },
     borne: { "√n": /signe/, "-2√n": /aussi bas/, "-√n/2": /passe sous/, "-n": /trop basse/, "-1": /seulement/, 0: /reste au-dessus/, "-0,5": /facteur/ },
@@ -156,7 +160,7 @@ test("Atelier 2 : chaque erreur prévue reçoit son commentaire, sans la répons
   for (const e of etape("cauchy").propositions.slice(1)) assert.ok(e.message);
 });
 
-// ---- Atelier 3 ------------------------------------------------------------
+// ---- Atelier 4 ------------------------------------------------------------
 test("Intégrale : trois calculs indépendants et valeurs annoncées", () => {
   const { h, bornes: [a, b] } = atelierDe("estimateur").situation;
   const f = lire(h, { lettres: ["x"], ailleurs: {} }).evaluer, W = u(etape("estimateur").correction.formule);
@@ -204,7 +208,7 @@ test("Demi-largeur : 1,96 ou 2 écarts types de M, sous toutes les écritures", 
   assert.throws(() => juger("intervalle", "1,96/√n"), /ne contient pas \$S/);
   assert.throws(() => juger("intervalle", "1,96\\sigma/√n"), /inconnu/);
 });
-test("Atelier 3 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
+test("Atelier 4 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
   const cas = {
     estimateur: { "racine(1+U^3)": /entre \$0\$ et \$1/, "2racine(1+U^3)": /restent entre/, "racine(1+(1+2U)^3)": /hauteur moyenne/, "racine(1+(3-2U)^3)": /hauteur moyenne/, "racine(1+(1+2U)^3)/2": /densité/, "3racine(1+(1+2U)^3)": /longueur/, "racine(1+(3U)^3)": /de \$0\$ à \$3/, "2racine(1+(3U)^3)": /commence à/, "3racine(1+(3U)^3)": /entre \$0\$ et \$3/, "2racine(1+(2U)^3)": /point de départ/, "2racine(1+(1+U)^3)": /s’arrêtent/, "racine(1+(1+U)^3)": /entre \$1\$ et \$2/, "2racine(1+(1+3U)^3)": /\$1\$ à \$4/, "1+2racine(1+U^3)": /avant de calculer/ },
     intervalle: { "S/√n": /68/, "1,645S/√n": /90/, "3,92S/√n": /largeur totale/, "2,58S/√n": /99/, "1,96S": /pas leur moyenne/, S: /pas leur moyenne/, "1,96S/n": /trop étroit/, "1,96S^2/√n": /variance \$S/, "S^2/n": /variance \$S/, "1,96racine(S/n)": /sous la racine/, "-1,96S/√n": /positive/, "S*√n": /trop large/, "S/n^2": /trop étroit/, "S/√n+1": /trop large/ },
@@ -217,4 +221,104 @@ test("Atelier 3 : chaque erreur prévue reçoit son commentaire, sans la répons
       assert.ok(!/1\+2U|96|\\sqrt n/.test(message), "réponse donnée : " + x);
     }
   for (const e of etape("rejet").propositions.slice(1)) assert.ok(e.message);
+});
+
+// ---- Atelier 5 ------------------------------------------------------------
+const uv = (texte) => lire(texte, VARIABLES.UV);
+test("Largage : valeurs annoncées, par des calculs indépendants", () => {
+  const G = lire(etape("distance").correction.formule, VARIABLES.r).evaluer;
+  // Probabilité du disque, par intégration en coordonnées cartésiennes.
+  for (const r of [20, 60, 100]) {
+    const phi = (x) => repartitionNormale(x / 40);
+    pres(integrale((s) => ((Math.exp(-((r * Math.sin(s)) ** 2) / 3200) / (40 * Math.sqrt(2 * Math.PI))) * (2 * phi(r * Math.cos(s)) - 1)) * r * Math.cos(s), -Math.PI / 2, Math.PI / 2), G(r), 1e-6);
+  }
+  pres(G(60), 0.675, 5e-4);
+  pres(2 * repartitionNormale(1.5 / Math.SQRT2) - 1, 0.711, 5e-4);
+  // Couple simulé par les formules du corrigé : bonne probabilité pour A, mauvaise pour B.
+  const f = uv(etape("impact").correction.formule).evaluer, r = random("largage"), n = 200_000;
+  let a = 0, b = 0, croise = 0;
+  for (let k = 0; k < n; k++) {
+    const u = r(), v = r(), x = f(u, v), y = f(u, (v + 0.75) % 1);
+    pres(y, 40 * Math.sqrt(-2 * Math.log(u)) * Math.sin(2 * Math.PI * v), 1e-6);
+    if (Math.hypot(x, y) <= 60) a++;
+    if (Math.hypot(x, x) <= 60) b++;
+    if (x > 40 && y > 40) croise++;
+  }
+  pres(a / n, 0.6753, 0.004);
+  pres(b / n, 0.7112, 0.004);
+  pres(croise / n, (1 - repartitionNormale(1)) ** 2, 0.002);
+});
+test("Tirage normal de la page : bonne loi, sans formule d’inversion", () => {
+  const r = random("normale"), v = Array.from({ length: 40_000 }, () => normale(r)).sort((a, b) => a - b);
+  assert.ok(v.reduce((m, x, k) => Math.max(m, Math.abs(repartitionNormale(x) - (k + 0.5) / v.length)), 0) < 0.009);
+  for (const nom of ["lois", "vues", "figures", "ui"])
+    assert.ok(!/Math\.log\(|cos\(2|3200/.test(readFileSync(new URL(`../public/${nom}.js`, import.meta.url), "utf8").replace("Math.log(x / k)", "")), nom);
+});
+test("Atelier 5 : toutes les écritures justes passent", () => {
+  for (const x of ["1-exp(-r^2/3200)", "1-e^{-\\frac{r^2}{2\\cdot 40^2}}", "1-exp(-(r/40)^2/2)", "1-1/exp(r^2/3200)"]) assert.equal(juger("distance", x).juste, true, x);
+  for (const x of ["40racine(-2ln(U))cos(2πV)", "40\\sqrt{-2\\ln U}\\cos(2\\pi V)", "40racine(-2ln(V))sin(2πU)", "-40racine(-2ln(1-U))cos(2πV)", "racine(-3200ln(U))cos(2πV)", "40racine(2ln(1/U))sin(2πV)"])
+    assert.equal(juger("impact", x).juste, true, x);
+  assert.ok(ecart(loiCouple(uv("40racine(-2ln(U))cos(2πV)")), (x) => repartitionNormale(x / 40)) < 0.0015);
+  assert.equal(juger("impact", "41racine(-2ln(U))cos(2πV)").juste, false);
+  for (const x of ["40", "40racine(2ln(U))cos(2πV)", "40racine(-2ln(U))cos(θ)"]) assert.throws(() => juger("impact", x), x);
+  assert.throws(() => juger("distance", "1-exp(-r^2/(2\\sigma^2))"), /valeurs/);
+});
+test("Atelier 5 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
+  const cas = {
+    distance: { "exp(-r^2/3200)": /contraire/, "1-exp(-r^2/1600)": /devenu le/, "1-exp(-r^2/80)": /variance/, "1-exp(-r^2/2)": /\$1\$ m/, "1-exp(-r/40)": /exponentielle/, "1-exp(-r/3200)": /pas \$r/, "r/1600*exp(-r^2/3200)": /densité de \$D/, "exp(-r^2/3200)/(3200π)": /densité du couple/, "r^2/3200": /petit seulement/, "0,5": /G\(0\)/, r: /dépasse/, "r/200": /suit pas/, "sin(r)^2/2": /diminue/ },
+    impact: { "racine(-2ln(U))cos(2πV)": /écart type \$1/, "1600racine(-2ln(U))cos(2πV)": /variance/, "40racine(-ln(U))cos(2πV)": /28/, "racine(-80ln(U))cos(2πV)": /divisé/, "40racine(-2ln(U))": /distance \$D/, "-80ln(U)cos(2πV)": /revenir/, "40cos(2πV)": /seule la direction/, "40racine(-2ln(U))cos(V)": /même côté/, "40racine(-2ln(U))cos(360V)": /radians/, "40racine(-2ln(U))cos(2πU)": /même nombre/, "69,282(2U-1)": /pas normale/, U: /0\{,\}289/ },
+  };
+  for (const [id, liste] of Object.entries(cas))
+    for (const [x, motif] of Object.entries(liste)) {
+      const { juste, message } = juger(id, x);
+      assert.equal(juste, false, x);
+      assert.match(message, motif, x);
+      assert.ok(!/2\\pi|e\^\{-r|sqrt\{-2/.test(message), "réponse donnée : " + x);
+    }
+  for (const e of etape("couple").propositions.slice(1)) assert.ok(e.message);
+});
+
+// ---- Atelier 1 ------------------------------------------------------------
+test("Atelier 1 : toutes les écritures justes passent", () => {
+  const justes = {
+    uniforme: ["15+25U", "40-25U", "15+(40-15)U", "25(U+0,6)", "15(1-U)+40U"],
+    proportion: ["0,4/√n", "racine(0,16/n)", "racine(0,2*0,8/n)", "\\frac{\\sqrt{0,16n}}{n}", "\\frac{2}{5\\sqrt{n}}"],
+    aberrantes: ["tan(π(U-1/2))", "tan(πU-π/2)", "-1/tan(πU)", "tan(πU)", "\\tan\\left(\\pi\\left(U-\\frac12\\right)\\right)", "tan(π(1/2-U))"],
+  };
+  for (const [id, liste] of Object.entries(justes)) for (const x of liste) assert.equal(juger(id, x).juste, true, id + " " + x);
+  for (const [id, x] of [["uniforme", "20"], ["aberrantes", "3"], ["proportion", "racine(p(1-p)/n)"], ["proportion", "K/n"], ["proportion", "1/(n-1)"]]) assert.throws(() => juger(id, x), x);
+});
+test("Atelier 1 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
+  const cas = {
+    uniforme: { "15+40U": /longueur/, "40U": /à 8\sh\./, "25U": /longueur de l’intervalle est/, "40+15U": /8\sh\s40/, "40+25U": /8\sh\s40/, "15+U": /étirer/, "25(15+U)": /décalez avant/, "U/25": /multiplier/, "15+25U^2": /pas plat/, "15+20U": /de \$15\$ à \$35\$/ },
+    proportion: { "0,16/n": /variance de \$K\/n/, "0,16n": /variance de \$K\$/, "0,4√n": /écart type de \$K\$/, "0,4/n": /trop vite/, "0,4": /un seul véhicule/, "0,16": /variance pour un seul/, "0,16/√n": /oublié une racine/, "racine(0,2/n)": /manque un facteur/, "0,2/√n": /n’est pas \$p/, "-0,4/√n": /positif/, "n": /diminue pas/, "0,5/√n": /0\{,\}05/ },
+    aberrantes: { "arctan(U)/π+1/2": /appliqué \$F/, "arctan(U)/π": /primitive/, "1/(π(1+U^2))": /densité/, "tan(U)": /1\{,\}56/, "tan(U-1/2)": /0\{,\}55/, "tan((U-1/2)/π)": /diviser ou multiplier/, "πtan(U-1/2)": /1\{,\}72/, "tan(πU/2)": /positives/, "arctan(π(U-1/2))": /reste à trouver/, "tan(180(U-1/2))": /radians/, "2tan(π(U-1/2))": /de \$-2\$ à \$2\$/, "4U-2": /moitié centrale de vos valeurs est/ },
+  };
+  for (const [id, liste] of Object.entries(cas))
+    for (const [x, motif] of Object.entries(liste)) {
+      const { juste, message } = juger(id, x);
+      assert.equal(juste, false, id + " " + x);
+      assert.match(message, motif, x);
+      assert.ok(!/25U|\\tan|\{,\}4\}?\{?\\sqrt/.test(message), "réponse donnée : " + x);
+    }
+  for (const e of etape("bernoulli").propositions.slice(1)) assert.ok(e.message);
+});
+test("Python : dans les étapes de simulation, jamais avant la correction", () => {
+  for (const e of atelierDe("graine").etapes) assert.ok(e.propositions.length === 4 && e.propositions.slice(1).every((p) => p.message), e.id);
+  const avec = ateliers.flatMap((a) => a.etapes).filter((e) => e.correction.python).map((e) => e.id);
+  assert.deepEqual(avec, ["uniforme", "bernoulli", "proportion", "aberrantes", "simulateur", "estimateur", "intervalle", "impact", "boucle", "normalisation", "appels"]);
+  for (const id of avec) assert.ok(!/[−’^π√]|\d,\d/.test(etape(id).correction.python.replace(/#.*/g, "")), id);
+});
+test("Atelier 1 : valeurs annoncées et tirages de la page", () => {
+  const f = lire(atelierDe("uniforme").situation.densite, { lettres: ["x"], ailleurs: {} }).evaluer;
+  pres(1 - integrale(f, -20, 20, 4000), 1 - (2 / Math.PI) * Math.atan(20), 1e-9);
+  pres(1 - integrale(f, -20, 20, 4000), 0.032, 5e-4);
+  const r = random("premieres"), v = Array.from({ length: 40_000 }, () => cauchy(r)).sort((a, b) => a - b);
+  assert.ok(v.reduce((m, x, k) => Math.max(m, Math.abs(0.5 + Math.atan(x) / Math.PI - (k + 0.5) / v.length)), 0) < 0.009);
+  // Proportions simulées à partir du test U < 0,2 : l’écart type du corrigé est le bon.
+  const p = moyennes(20_000, 100, () => (r() < 0.2 ? 1 : 0)), m = moyenne([...p]);
+  pres(m, 0.2, 0.002);
+  pres(Math.sqrt(moyenne([...p].map((x) => (x - m) ** 2))), lire("0,4/√n", VARIABLES.K).evaluer(100), 0.001);
+  for (const nom of ["lois", "vues", "figures", "ui"])
+    assert.ok(!/Math\.tan|arctan|Math\.atan/.test(readFileSync(new URL(`../public/${nom}.js`, import.meta.url), "utf8")), nom);
 });

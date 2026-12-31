@@ -1,4 +1,4 @@
-// Atelier 3, l’estimation d’une intégrale. Référence mathématique : exercice Ig7m.
+// Atelier 4, l’estimation d’une intégrale. Référence mathématique : exercice Ig7m.
 import references from "../../exercices/references.json" with { type: "json" };
 import { jugerDemiLargeur, jugerEstimateur } from "../jugement.js";
 import { choix, formule } from "../types.js";
@@ -21,7 +21,7 @@ export default {
     formule({
       id: "estimateur",
       titre: "Une variable d’espérance I",
-      question: "Écrivez une formule en $U$ dont l’espérance est exactement $I$. La moyenne de nombreux tirages de $W$ donnera alors une estimation de $I$.",
+      question: "À partir du nombre au hasard $U$, construisez une variable aléatoire $W$ dont l’espérance est exactement $I$. La moyenne de nombreux tirages de $W$ donnera alors une estimation de $I$.",
       variable: "U",
       saisie: { lettres: ["U"] },
       membre: "W=",
@@ -46,13 +46,17 @@ export default {
         }),
       correction: {
         formule: W,
+        python: `# n tirages d’un seul coup
+U = rand(n)
+W = 2*sqrt(1 + (1 + 2*U)**3)
+M = mean(W)`,
         texte: "$X=1+2U$ est uniforme sur $[1,3]$, de densité $\\frac12$. D’après le théorème de transfert, $\\mathrm{E}(h(X))=\\displaystyle\\int_1^3 h(x)\\,\\frac12\\,\\mathrm{d}x=\\frac I2$. On prend donc $W=2\\,h(1+2U)=2\\sqrt{1+(1+2U)^3}$ : son espérance est $I$. D’après la loi des grands nombres, la moyenne de $n$ tirages de $W$ converge vers $I$.",
       },
     }),
     formule({
       id: "intervalle",
       titre: "Intervalle de confiance",
-      question: "On garde $W=2\\sqrt{1+(1+2U)^3}$. Sur $n$ tirages, on observe la moyenne $M$ et l’écart type $S$. Écrivez la demi-largeur $e$ pour que l’intervalle $[M-e,\\,M+e]$ contienne $I$ environ $95$ fois sur $100$ quand $n$ est grand.",
+      question: "On garde $W=2\\sqrt{1+(1+2U)^3}$. Sur $n$ tirages indépendants, on calcule la moyenne $M$ et l’écart type $S$ des valeurs obtenues. $M$ et $S$ sont aléatoires : une autre série de $n$ tirages donne d’autres valeurs. Écrivez la demi-largeur $e$ pour que l’intervalle $[M-e,\\,M+e]$ contienne $I$ environ $95$ fois sur $100$ quand $n$ est grand.",
       variable: "Sn",
       saisie: { lettres: ["S", "n"] },
       membre: "e=",
@@ -69,6 +73,10 @@ export default {
         }),
       correction: {
         formule: "1,96S/√n",
+        python: `# ddof=1 : division par n-1
+S = std(W, ddof=1)
+e = 1.96*S/sqrt(n)
+print(M - e, M + e)`,
         texte: "D’après le théorème central limite, $\\dfrac{M-I}{\\sigma/\\sqrt n}$ suit à peu près la loi $\\mathcal N(0,1)$ pour $n$ grand, où $\\sigma$ est l’écart type de $W$. On remplace $\\sigma$, inconnu, par $S$, qui en est proche. Comme $\\Phi(1{,}96)\\approx 0{,}975$, on prend $e=1{,}96\\,\\dfrac{S}{\\sqrt n}$. Une fois les tirages faits, un intervalle contient $I$ ou ne le contient pas : les $95$ % décrivent la méthode, sur un grand nombre de séries. Pour $n=10$, on reste un peu en dessous, car $S$ est encore mal connu.",
       },
     }),

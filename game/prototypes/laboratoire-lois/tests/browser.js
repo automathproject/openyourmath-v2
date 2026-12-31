@@ -29,7 +29,11 @@ try {
   const capture = async (p, nom) => {
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "débordement : " + nom);
     assert.equal(await p.locator(".katex-error").count(), 0, "formule illisible : " + nom);
-    if (process.env.CAPTURE) await p.screenshot({ path: join(process.env.CAPTURE, nom + ".png"), fullPage: true });
+    if (!process.env.CAPTURE) return;
+    // Une capture pleine page redimensionne l’écran : si le champ garde le clavier, la page
+    // défile au clic suivant, qui tombe à côté du bouton.
+    await p.evaluate(() => document.activeElement?.blur());
+    await p.screenshot({ path: join(process.env.CAPTURE, nom + ".png"), fullPage: true });
   };
   // Frappe réelle dans MathLive : « / » ouvre une fraction, « ^ » un exposant ; > sort d’une case.
   const taper = async (p, touches) => {
@@ -61,6 +65,7 @@ try {
   const a = await page({ width: 1200, height: 800 });
   await capture(a, "accueil");
   await a.click("#solo");
+  await a.click("[data-atelier=attente]");
   await a.waitForSelector("math-field");
   await capture(a, "repartition-vide");
   await valider(a, "e^-2t");
@@ -102,7 +107,7 @@ try {
   assert.equal(await b.innerText("#score"), "26");
   await capture(b, "bilan-mobile");
 
-  // Atelier 2, au téléphone puis sur grand écran.
+  // Atelier 3, au téléphone puis sur grand écran.
   await b.click("[data-atelier=moyenne]");
   await valider(b, "(M-0,5)/0,5");
   await b.getByText(/une seule attente/).waitFor();
@@ -136,7 +141,7 @@ try {
   assert.equal(await c.innerText("#score"), "28");
   await capture(c, "bilan2");
 
-  // Atelier 3, sur grand écran puis au téléphone.
+  // Atelier 4, sur grand écran puis au téléphone.
   const { suivante: d, code: cleD } = await (async () => {
     await c.click("[data-atelier=integrale]");
     await c.waitForSelector("math-field");
@@ -184,6 +189,125 @@ try {
   assert.equal(await d.innerText("#score"), "26");
   await capture(d, "bilan3");
 
+  // Atelier 5 : distance au téléphone, le reste sur grand écran.
+  await d.setViewportSize({ width: 375, height: 760 });
+  await d.click("[data-atelier=largage]");
+  await d.waitForSelector("math-field");
+  await capture(d, "distance-vide-mobile");
+  await valider(d, "e^-r^2/3200");
+  await d.locator("#refus").waitFor();
+  await essayer(d, "1-e^-r^2/3200");
+  await d.setViewportSize({ width: 1200, height: 800 });
+  await d.fill("#r", "60");
+  const [vue, calcul] = [...(await d.innerText("#valeurR")).matchAll(/([\d,]+)\s%/g)].map((x) => parseFloat(x[1].replace(",", ".")));
+  assert.equal(calcul, 67.5);
+  assert(Math.abs(vue - calcul) < 2.4, String(vue));
+  await capture(d, "distance");
+  await d.click("#valider");
+  await d.locator("[data-id=impact] math-field").waitFor();
+  await valider(d, "40racine-2lnU");
+  await d.getByText(/toujours positive/).waitFor();
+  await capture(d, "impact-refus");
+  await essayer(d, "40racine-2ln(U)>cos(2piV)");
+  const large = parseFloat((await d.locator(".mesures tbody tr:nth-child(2) td:nth-child(2)").innerText()).replace(",", "."));
+  assert(Math.abs(large - 40) < 1.6, String(large));
+  await capture(d, "impact");
+  await d.click("#valider");
+  await d.waitForSelector("#choix");
+  const derniere = await d.locator(".mesures tbody tr:nth-child(4)").innerText();
+  assert.match(derniere, /0,67\d ± 0,003[\s\S]*0,7[01]\d ± 0,003/);
+  await capture(d, "couple");
+  await d.setViewportSize({ width: 375, height: 760 });
+  await capture(d, "couple-mobile");
+  await d.locator("#choix label", { hasText: "dépend de la loi du couple" }).click();
+  await d.click("#choix button.primary");
+  await d.waitForSelector("#bilan");
+  await capture(d, "bilan4-mobile");
+
+  // Atelier 1, ouvert à l’arrivée.
+  const e = await page({ width: 1200, height: 800 });
+  const nombre = async (p, selecteur) => parseFloat((await p.locator(selecteur).innerText()).replace(/\s/g, "").replace(",", "."));
+  await e.click("#solo");
+  await e.locator("[data-id=uniforme] math-field").waitFor();
+  await capture(e, "uniforme-vide");
+  await valider(e, "15+40U");
+  await e.getByText(/finissent trop tard/).waitFor();
+  await capture(e, "uniforme-refus");
+  await essayer(e, "15+25U");
+  const heure = await nombre(e, ".mesures tbody tr:nth-child(3) td:nth-child(2)");
+  assert(Math.abs(heure - 27.5) < 0.4, String(heure));
+  await capture(e, "uniforme");
+  await e.click("#valider");
+  await e.waitForSelector("#choix");
+  await capture(e, "bernoulli");
+  await e.setViewportSize({ width: 375, height: 760 });
+  await capture(e, "bernoulli-mobile");
+  await e.locator("#choix label", { hasText: "Les trois" }).click();
+  await e.click("#choix button.primary");
+  await e.locator("[data-id=proportion] math-field").waitFor();
+  await valider(e, "0,4/n");
+  await e.getByText(/diminue trop vite/).waitFor();
+  await capture(e, "proportion-mobile");
+  await e.setViewportSize({ width: 1200, height: 800 });
+  await essayer(e, "0,4/racinen");
+  for (const n of [10, 50, 1000, 100]) {
+    await e.click(`[data-n='${n}']`);
+    const [observe, calcule] = [await nombre(e, ".mesures tr.vue td:nth-child(2)"), await nombre(e, ".mesures tr.vue td:nth-child(3)")];
+    assert(Math.abs(observe / calcule - 1) < 0.06, `${n} : ${observe} ${calcule}`);
+    await capture(e, "proportion-" + n);
+  }
+  await e.click("#valider");
+  await e.locator("[data-id=aberrantes] math-field").waitFor();
+  await valider(e, "tan(U)");
+  await e.getByText(/1,56/).first().waitFor();
+  await capture(e, "aberrantes-refus");
+  await essayer(e, "tan(pi(U-1/2>))");
+  const dehors = await nombre(e, ".mesures tbody tr:nth-child(3) td:nth-child(2)");
+  assert(Math.abs(dehors - 3.2) < 0.9, String(dehors));
+  assert.equal(await nombre(e, ".mesures tbody tr:nth-child(3) td:nth-child(3)"), 3.2);
+  await capture(e, "aberrantes");
+  await e.setViewportSize({ width: 375, height: 760 });
+  await capture(e, "aberrantes-mobile");
+  await e.click("#valider");
+  await e.waitForSelector("#bilan");
+  assert.equal(await e.innerText("#score"), "34");
+  assert.match(await e.locator("[data-id=uniforme] pre").innerText(), /^U = rand\(\)\nX = 15 \+ 25\*U$/);
+  assert.equal(await e.locator(".bon pre").count(), 4);
+  await capture(e, "bilan1-mobile");
+
+  // Atelier 6 : programmes lus au téléphone, puis sur grand écran.
+  await e.click("[data-atelier=programme]");
+  await e.waitForSelector("#choix");
+  const fond = await e.locator("pre.python").evaluate((x) => getComputedStyle(x).backgroundColor);
+  assert.equal(fond, "rgb(12, 12, 12)");
+  assert.equal(await e.locator("pre.python .py-fonction").count(), 5);
+  await capture(e, "graine-mobile");
+  const repondre = async (texte, suivante) => {
+    await e.locator("#choix label", { hasText: texte }).click();
+    await e.click("#choix button.primary");
+    await e.locator(suivante).first().waitFor();
+  };
+  await repondre("est un autre tirage", "[data-id=boucle] #choix");
+  await capture(e, "boucle-mobile");
+  await repondre("il fallait écrire", "#refus");
+  await capture(e, "boucle-refus-mobile");
+  await e.setViewportSize({ width: 1200, height: 800 });
+  await repondre("partagent le même tirage", "[data-id=tableau] #choix");
+  await repondre("La proportion des tirages", "[data-id=logarithme] #choix");
+  await capture(e, "logarithme");
+  await repondre("-log(1 - rand())", "[data-id=normalisation] #choix");
+  await capture(e, "normalisation");
+  await repondre("sont ignorés", "[data-id=cumul] #choix");
+  await repondre("arange(1, n + 1)", "[data-id=fonction] #choix");
+  await capture(e, "fonction");
+  await repondre("Y = (b - a)*g(X)", "[data-id=appels] #choix");
+  await capture(e, "appels");
+  await e.setViewportSize({ width: 375, height: 760 });
+  await capture(e, "appels-mobile");
+  await repondre("leurs tirages le sont", "#bilan");
+  assert.equal(await e.innerText("#score"), "37");
+  await capture(e, "bilan6-mobile");
+
   // Classe : deux élèves, l’enseignant suit et clôture. Un sondage ne gêne pas la saisie.
   const prof = await page({ width: 1200, height: 800 });
   await prof.getByText("Espace enseignant").click();
@@ -199,6 +323,7 @@ try {
   }
   await prof.getByText("Sam").waitFor();
   await prof.click("#manage");
+  for (const p of [prof, ...eleves]) await p.click("[data-atelier=attente]");
   await valider(eleves[0], "2e^-2t");
   await valider(eleves[1], "1-e^-2t");
   // Attendre l’étape suivante : sinon la saisie part dans le champ qui va disparaître.
@@ -210,6 +335,8 @@ try {
   assert.equal(await contenu(eleves[1]), brouillon);
   await prof.getByText(/C’est la densité/).waitFor();
   await capture(prof, "enseignant");
+  await prof.click("[data-atelier=programme]");
+  await capture(prof, "enseignant-programme");
   await prof.click("[data-atelier=moyenne]");
   assert.equal(await prof.getByText("À faire").count(), 2);
   await prof.click("#manage");
@@ -240,6 +367,7 @@ try {
   await secours.route("**/mathlive.min.js", (route) => route.abort());
   await secours.goto(url);
   await secours.click("#solo");
+  await secours.click("[data-atelier=attente]");
   await secours.fill("#champ input", "1-e^(-2t)");
   await secours.press("#champ input", "Enter");
   await secours.click("#valider");
@@ -247,6 +375,11 @@ try {
   assert.equal(await secours.innerText("#score"), "10");
   await capture(secours, "secours");
   console.log("Laboratoire des lois · clavier, refus, reprise, téléphone, classe, clavier à l’écran et champ de secours vérifiés.");
+} catch (err) {
+  // Ce que chaque page affichait au moment de l’échec.
+  for (const p of browser?.contexts().flatMap((x) => x.pages()) ?? [])
+    console.error("·", await p.evaluate(() => ["#notice", "#lecture", "#refus"].map((s) => document.querySelector(s)?.textContent.trim()).filter(Boolean).join(" | ")).catch(() => "?"));
+  throw err;
 } finally {
   await browser?.close();
   server?.kill();

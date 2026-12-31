@@ -1,4 +1,4 @@
-// Atelier 2, le théorème central limite. Référence mathématique : exercice Mc2n.
+// Atelier 3, le théorème central limite. Référence mathématique : exercice Mc2n.
 import { jugerBorne, jugerStandardisation } from "../jugement.js";
 import { choix, formule } from "../types.js";
 
@@ -9,15 +9,15 @@ export default {
   titre: "Moyennes d’attentes",
   situation: {
     texte: [
-      "Au poste de contrôle, les attentes sont indépendantes et suivent la loi exponentielle de paramètre $\\lambda=2$. Chaque relève note $n$ attentes et calcule leur moyenne $M$, en minutes.",
-      "D’une relève à l’autre, $M$ change. Le théorème central limite décrit ces variations quand $n$ est grand. Reste à savoir ce qu’il vaut quand $n$ est petit.",
+      "Au poste de contrôle, une relève note $n$ attentes $T_1,\\dots,T_n$, en minutes. Ce sont des variables aléatoires indépendantes, de même loi exponentielle de paramètre $\\lambda=2$. Le nombre $n$, lui, est fixé.",
+      "Leur moyenne $M=\\dfrac{T_1+\\dots+T_n}{n}$ est donc elle aussi une variable aléatoire : une autre relève, avec $n$ nouvelles attentes, obtient une autre valeur. Le théorème central limite décrit la loi de $M$ quand $n$ est grand. Reste à savoir ce qu’il vaut quand $n$ est petit.",
     ],
   },
   etapes: [
     formule({
       id: "standardiser",
       titre: "Centrer et réduire",
-      question: "Écrivez une formule en $M$ et $n$ dont la loi s’approche de $\\mathcal N(0,1)$ quand $n$ grandit.",
+      question: "À partir de la variable aléatoire $M$, construisez la variable centrée réduite $Z$ : son espérance vaut $0$ et son écart type $1$, quel que soit $n$. Écrivez $Z$ en fonction de $M$ et de $n$. D’après le théorème central limite, sa loi s’approche de $\\mathcal N(0,1)$ quand $n$ grandit.",
       variable: "Mn",
       saisie: { lettres: ["M", "n"] },
       membre: "Z=",

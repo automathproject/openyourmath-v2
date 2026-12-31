@@ -11,8 +11,8 @@
 \organisation{AMSCC}
 \difficulte{3}
 \contenu{
-\texte{À un poste de contrôle, les attentes entre deux véhicules, en minutes, sont indépendantes et suivent la loi exponentielle de paramètre $\lambda=2$. On note $M$ la moyenne de $n$ attentes, avec $n\geq 1$.}
-\question{Déterminer une variable $Z$, fonction de $M$ et de $n$, qui converge en loi vers la loi $\mathcal N(0,1)$ quand $n$ tend vers $+\infty$.}
+\texte{À un poste de contrôle, une relève note $n$ attentes $T_1,\dots,T_n$, en minutes, où $n\geq 1$ est fixé. Ce sont des variables aléatoires indépendantes, de même loi exponentielle de paramètre $\lambda=2$. On note $M=\displaystyle\frac{T_1+\dots+T_n}{n}$ leur moyenne : c'est une variable aléatoire, dont la valeur change d'une relève à l'autre.}
+\question{Déterminer la variable centrée réduite $Z$ construite à partir de $M$, en fonction de $M$ et de $n$. Montrer qu'elle converge en loi vers la loi $\mathcal N(0,1)$ quand $n$ tend vers $+\infty$.}
 \indication{Calculer l'espérance et l'écart type d'une attente, puis ceux de $M$.}
 \reponse{Une attente a pour espérance $\mu=\frac1\lambda=0{,}5$ et pour variance $\sigma^2=\frac1{\lambda^2}=0{,}25$, donc pour écart type $\sigma=0{,}5$. Par indépendance, $\mathrm{E}(M)=0{,}5$ et $\mathrm{V}(M)=\frac{0{,}25}{n}$ : l'écart type de $M$ est $\frac{0{,}5}{\sqrt n}$. Les attentes sont indépendantes, de même loi et de variance finie non nulle. D'après le théorème central limite, $Z=\displaystyle\frac{M-0{,}5}{0{,}5/\sqrt n}=2\sqrt n\,(M-0{,}5)$ converge en loi vers $\mathcal N(0,1)$. Avec $S_n=nM$, on retrouve $Z=\displaystyle\frac{S_n-n\mu}{\sigma\sqrt n}$.}
 \question{On pose $Z=2\sqrt n\,(M-0{,}5)$. Déterminer le plus grand réel $b(n)$ tel que $Z>b(n)$ soit toujours vrai. Quelle probabilité la loi $\mathcal N(0,1)$ donne-t-elle à $]-\infty,b(n)]$ pour $n=1$, puis pour $n=10$ ?}

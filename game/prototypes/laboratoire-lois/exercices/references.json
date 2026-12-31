@@ -1,4 +1,15 @@
 {
+  "premieres": {
+    "uuid": "Pr5u",
+    "bornes": [15, 40],
+    "p": 0.2,
+    "etapes": {
+      "uniforme": "la loi uniforme sur $[15,40]$",
+      "bernoulli": "Quelles équipes simulent la bonne loi",
+      "proportion": "l'écart type de la proportion $K/n$",
+      "aberrantes": "loi de Cauchy"
+    }
+  },
   "attente": {
     "uuid": "Lb2x",
     "taux": 2,
@@ -24,6 +35,29 @@
       "estimateur": "dont l'espérance est $I$",
       "intervalle": "la demi-largeur $e$",
       "rejet": "Méthode du rejet"
+    }
+  },
+  "largage": {
+    "uuid": "Bx3m",
+    "sigma": 40,
+    "rayon": 60,
+    "etapes": {
+      "distance": "$G(r)=\\mathrm{P}(D\\leq r)$",
+      "impact": "la même loi que le couple $(X,Y)$",
+      "couple": "les deux écarts avec le cosinus"
+    }
+  },
+  "programme": {
+    "uuid": "Pc8k",
+    "etapes": {
+      "graine": "\\texttt{seed(1)}",
+      "boucle": "Il n'obtient que $0$ ou $50$",
+      "tableau": "\\texttt{p = mean(rand(10000) < 0.2)}",
+      "logarithme": "peut renvoyer $0$, jamais $1$",
+      "normalisation": "\\texttt{density=True}",
+      "cumul": "moyennes successives",
+      "fonction": "Comment définir \\texttt{Y}",
+      "appels": "de nouveaux tirages pour le second écart"
     }
   }
 }

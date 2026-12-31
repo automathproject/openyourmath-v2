@@ -1,14 +1,15 @@
 // Repère SVG et figures de l’atelier. Les couleurs sont dans style.css.
-const L = 460, H = 270, M = { g: 38, d: 12, h: 10, b: 36 };
-const fr = (x) => (Math.abs(x) < 1e-9 ? 0 : x).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+const L = 460, HAUT = 270, M = { g: 38, d: 12, h: 10, b: 36 };
+const fr = (x) => (Math.abs(x) < 1e-9 ? 0 : x).toLocaleString("fr-FR", { maximumFractionDigits: 3 });
 
-function repere({ x: [x0, x1], y: [y0, y1], pasX, pasY, texteX = fr, nom, description }, dessin) {
+function repere({ x: [x0, x1], y: [y0, y1], pasX, pasY, texteX = fr, nom, haut: H = HAUT, description }, dessin) {
   const X = (x) => M.g + ((x - x0) / (x1 - x0)) * (L - M.g - M.d);
   const Y = (y) => H - M.b - ((y - y0) / (y1 - y0)) * (H - M.h - M.b);
   let s = "";
   for (let x = Math.ceil(x0 / pasX) * pasX; x <= x1 + 1e-9; x += pasX)
     s += `<text x="${X(x)}" y="${H - M.b + 17}" text-anchor="middle">${texteX(x)}</text>`;
-  for (let y = Math.ceil(y0 / pasY) * pasY; y <= y1 + 1e-9; y += pasY)
+  // Sans pasY, l’axe vertical n’a pas de graduation.
+  for (let y = pasY ? Math.ceil(y0 / pasY) * pasY : Infinity; y <= y1 + 1e-9; y += pasY)
     s += `<path class="grille" d="M${M.g} ${Y(y)}H${L - M.d}"/><text x="${M.g - 6}" y="${Y(y) + 4}" text-anchor="end">${fr(y)}</text>`;
   s += dessin(X, Y);
   s += `<path class="axe" d="M${M.g} ${Y(Math.max(0, y0))}H${L - M.d}"/>`;
@@ -28,6 +29,19 @@ function graphe(f, [a, b], [c, d], X, Y, classe) {
     }
   }
   return `<path class="${classe}" d="${chemin}"/>`;
+}
+
+// Les mêmes tirages de U, sur une ligne par test. lignes : [nom, test].
+export function tests(tirages, lignes) {
+  const n = lignes.length;
+  return repere({ x: [0, 1], y: [0, n], pasX: 0.2, haut: 170, nom: "U", description: `${tirages.length} tirages de U et les véhicules contrôlés par chaque équipe` }, (X, Y) =>
+    lignes
+      .map(([nom, test], k) => {
+        const y = Y(n - k - 0.5);
+        return `<path class="grille" d="M${X(0)} ${y}H${X(1)}"/><text x="${X(0) - 10}" y="${y + 4}" text-anchor="end">${nom}</text>` +
+          tirages.map((u) => `<circle class="${test(u) ? "dessous" : "dessus"}" cx="${X(u).toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`).join("");
+      })
+      .join(""));
 }
 
 const TEMPS = { x: [0, 3], pasX: 0.5, nom: "t, en minutes" };
@@ -68,7 +82,7 @@ export function histogramme(valeurs, cadre) {
   const hauteurs = effectifs.map((n) => n / ((valeurs?.length || 1) * largeur));
   // Trois à six graduations, quelle que soit l’échelle.
   const vu = Math.min(cadre.plafond ?? Infinity, Math.max(cadre.hauteur, Math.max(...hauteurs) * 1.08));
-  const pasY = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find((pas) => vu / pas <= 6) ?? 20;
+  const pasY = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find((pas) => vu / pas <= 6) ?? 20;
   const pasX = cadre.pasX ?? 1;
   return repere({ x: [debut, fin], y: [0, vu], pasX, pasY, nom: cadre.nom, description: cadre.description }, (X, Y) =>
     hauteurs
@@ -79,11 +93,12 @@ export function histogramme(valeurs, cadre) {
       .join("") +
     (densite ? graphe(densite, support, [0, vu], X, Y, "reference") : "") +
     (support[0] > debut ? `<path class="reference" d="M${X(debut)} ${Y(0)}H${X(support[0])}"/>` : "") +
+    (support[1] < fin ? `<path class="reference" d="M${X(support[1])} ${Y(0)}H${X(fin)}"/>` : "") +
     (trait >= debut && trait <= fin ? `<path class="lu" d="M${X(trait)} ${Y(0)}V${Y(vu)}"/>` : ""));
 }
 export const horsCadre = (valeurs, { debut, fin }) => valeurs.filter((v) => v < debut || v >= fin).length;
 
-// ---- Atelier 3 ------------------------------------------------------------
+// ---- Atelier 4 ------------------------------------------------------------
 
 const aire = (h, [a, b], X, Y) => {
   const points = Array.from({ length: 101 }, (_, k) => a + ((b - a) * k) / 100);
@@ -132,3 +147,16 @@ export const nuage = (points, h, bornes, m) =>
     points.map(([x, y]) => `<circle class="${y <= h(x) ? "dessous" : "dessus"}" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.2"/>`).join("") +
     `<path class="cadre" d="M${X(bornes[0])} ${Y(0)}V${Y(m)}H${X(bornes[1])}V${Y(0)}"/>` +
     graphe(h, bornes, [0, 6], X, Y, "reference"));
+
+// ---- Atelier 5 ------------------------------------------------------------
+
+// Impacts autour du but, à la même échelle sur les deux axes. rayon : cercle à atteindre.
+export function impacts(points, rayon, description) {
+  const bord = 150, cadre = { x: [-bord, bord], y: [-bord, bord], pasX: 50, pasY: 50, haut: L - M.g - M.d + M.h + M.b };
+  return repere({ ...cadre, nom: "X vers l’est, Y vers le nord (m)", description }, (X, Y) =>
+    points
+      .filter(([x, y]) => Math.abs(x) <= bord && Math.abs(y) <= bord)
+      .map(([x, y]) => `<circle class="${Math.hypot(x, y) <= rayon ? "dessous" : "dessus"}" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="1.9"/>`)
+      .join("") +
+    `<circle class="courbe" cx="${X(0)}" cy="${Y(0)}" r="${(X(rayon) - X(0)).toFixed(1)}"/><path class="axe" d="M${X(0) - 6} ${Y(0)}h12M${X(0)} ${Y(0) - 6}v12"/>`);
+}

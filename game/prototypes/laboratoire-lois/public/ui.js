@@ -1,6 +1,7 @@
 import { call } from "./kit/access.js";
 import { esc } from "./kit/forms.js";
-import { math } from "./kit/math.js";
+import { blocPython, texteEtCode } from "./kit/code.js";
+import { math as formules } from "./kit/math.js";
 import { library } from "./kit/platform/library.js";
 import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
@@ -10,6 +11,9 @@ import { vues } from "./vues.js";
 
 const $ = (s) => document.querySelector(s);
 const book = library("oym.laboratoire-lois.");
+// Textes de la page : $…$ entoure une formule, `…` du code.
+const math = (texte) => texteEtCode(texte, formules);
+const codeDe = (e) => (e.code ? blocPython(e.code) : "");
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 // essais : par étape, la dernière formule expérimentée et ce qu’elle a produit.
 // choisi : l’atelier affiché.
@@ -38,11 +42,14 @@ function home() {
   $("output").textContent = "";
   const recent = [...book.list(), ...book.credentials().filter((a) => a.teacher)];
   $("#game").innerHTML = `<div class="accueil">
- <h1>Trois ateliers de probabilités</h1>
+ <h1>Six ateliers de probabilités</h1>
  <p>Écrivez une formule, tirez des milliers de valeurs et regardez si elles se comportent comme prévu. Prévoyez du papier.</p>
- <ol><li><b>Fabriquer une attente.</b> Simuler une loi exponentielle à partir d’un nombre au hasard.</li>
+ <ol><li><b>Premières lois.</b> Fabriquer une heure d’arrivée, un tirage au sort et des mesures aberrantes.</li>
+ <li><b>Fabriquer une attente.</b> Simuler une loi exponentielle à partir d’un nombre au hasard.</li>
  <li><b>Moyennes d’attentes.</b> Mettre le théorème central limite à l’épreuve.</li>
- <li><b>Estimer une intégrale.</b> Calculer une aire par simulation et mesurer la précision obtenue.</li></ol>
+ <li><b>Estimer une intégrale.</b> Calculer une aire par simulation et mesurer la précision obtenue.</li>
+ <li><b>Viser juste.</b> Simuler un largage autour d’un but, avec deux lois normales.</li>
+ <li><b>Lire un programme.</b> Prévoir ce que fait un code Python et trouver ses erreurs.</li></ol>
  <button class="primary" id="solo">Commencer seul</button>
  <label class="memo"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil</label>
  ${recent.length ? "<h2>Mes parties</h2>" : ""}<div id="recent"></div>
@@ -136,7 +143,7 @@ function player() {
   const points = etapes.reduce((n, e) => n + (e.points ?? 0), 0);
   $("#game").innerHTML = `${onglets(ateliers)}
  <div class="situation"><div><h1>${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div>
- <p class="points"><b id="score">${points}</b> / ${10 * etapes.length} points</p></div>
+ <p class="points"><b id="score">${points}</b> / ${atelier.sur} points</p></div>
  ${etapes.map((e, k) => section(e, k + 1, jouable)).join("")}
  ${atelier.bilan ? `<section class="etape" id="bilan"><h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p></section>` : ""}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
@@ -166,16 +173,16 @@ function section(e, n, jouable) {
   if (e.etat === "finie") {
     const reponse = e.reponse === undefined ? "" : e.type === "choix" ? math(e.reponse) : math(`$${e.membre}${e.reponse}$`);
     return `<section class="etape" data-id="${e.id}">${titre(e.points ? `${e.points} points` : "Corrigée, 0 point")}
- <p>${math(e.question)}</p>
+ <p>${math(e.question)}</p>${codeDe(e)}
  ${reponse ? `<p>Votre réponse : ${reponse}</p>` : e.type === "choix" && e.refus ? `<p class="refus"><b>Refusée.</b> ${math(e.refus.texte)}<br>${math(e.refus.message)}</p>` : ""}
- <div class="bon"><p>${math(e.correction.texte)}</p></div></section>`;
+ <div class="bon"><p>${math(e.correction.texte)}</p>${e.correction.python ? `<p>En Python :</p>${blocPython(e.correction.python)}` : ""}</div></section>`;
   }
-  if (!jouable) return `<section class="etape">${titre()}<p>${math(e.question)}</p></section>`;
+  if (!jouable) return `<section class="etape">${titre()}<p>${math(e.question)}</p>${codeDe(e)}</section>`;
   const refus = e.refus
     ? `<p class="refus" id="refus"><b>Refusée :</b> ${e.type === "choix" ? math(e.refus.texte) + "<br>" : `${math(`$${e.membre}${e.refus.texte}$`)}. `}${math(e.refus.message)}</p>`
     : "";
   if (e.type === "choix")
-    return `<section class="etape" data-id="${e.id}">${titre(`${e.enJeu} points en jeu`)}<p>${math(e.question)}</p><div id="figures"></div>${refus}
+    return `<section class="etape" data-id="${e.id}">${titre(`${e.enJeu} points en jeu`)}<p>${math(e.question)}</p>${codeDe(e)}<div id="figures"></div>${refus}
  <form id="choix"><fieldset><legend class="gris">Une seule réponse, deux essais au plus.</legend>${e.options
    .map((o, k) => `<label><input type="radio" name="x" value="${k}" required><span>${math(o)}</span></label>`)
    .join("")}</fieldset><button class="primary">Valider</button></form></section>`;
@@ -200,7 +207,7 @@ const AIDES = {
   texte: "Champ simplifié. Exemple d’écriture : 3*sqrt(n)/2 ou e^(n+1).",
 };
 async function brancherFormule(e, vue, dessiner) {
-  const libelle = "Votre formule, " + { t: "en fonction de t", U: "en fonction de U", Mn: "en fonction de M et n", Sn: "en fonction de S et n", n: "en fonction de n" }[e.variable];
+  const libelle = "Votre formule, " + { t: "en fonction de t", U: "en fonction de U", Mn: "en fonction de M et n", Sn: "en fonction de S et n", n: "en fonction de n", K: "en fonction de n", r: "en fonction de r", UV: "en fonction de U et V" }[e.variable];
   let texte = cache.read(auth.token + "." + e.id)?.x ?? "";
   const dire = (message) => ($("#lecture").innerHTML = message ? `<p class="refus"><b>À reprendre.</b> ${math(message)}</p>` : "");
   // On valide ce que l’on a regardé : la formule doit avoir été essayée telle quelle.

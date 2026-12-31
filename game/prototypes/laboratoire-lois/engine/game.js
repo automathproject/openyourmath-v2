@@ -32,6 +32,7 @@ function publier(p, e) {
     ...base,
     etat: result ? "finie" : "ouverte",
     question: e.question,
+    ...(e.code && { code: e.code }),
     ...(e.type === "choix"
       ? { options: ordreDe(p, e).map((k) => e.propositions[k].texte) }
       : { variable: e.variable, membre: e.membre, saisie: e.saisie }),
@@ -125,6 +126,7 @@ export const scenario = {
         ateliers: ateliers.map((a) => ({
           id: a.id,
           titre: a.titre,
+          sur: a.etapes.reduce((n, e) => n + e.bareme(0), 0),
           situation: a.situation,
           etapes: a.etapes.map((e) => publier(who, e)),
           ...(!courante(who, a) && { bilan: a.bilan }),

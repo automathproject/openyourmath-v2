@@ -10,7 +10,7 @@ export function repartitionNormale(x) {
 }
 
 // Une attente de paramètre 1, par comparaisons (von Neumann). La page ne contient ainsi
-// ni logarithme ni formule d’inversion, que l’atelier 1 demande de trouver.
+// ni logarithme ni formule d’inversion, que l’atelier 2 demande de trouver.
 export function attente(r = Math.random) {
   for (let entier = 0; ; entier++) {
     const premier = r();
@@ -22,7 +22,14 @@ export function attente(r = Math.random) {
     if (rang % 2) return entier + premier;
   }
 }
-export const cauchy = (r = Math.random) => Math.tan(Math.PI * (r() - 0.5));
+// Rapport des coordonnées d’un point uniforme du disque : la page ne contient pas la formule
+// d’inversion, que l’atelier 1 demande de trouver.
+export function cauchy(r = Math.random) {
+  for (;;) {
+    const x = 2 * r() - 1, y = 2 * r() - 1;
+    if (y && x * x + y * y < 1) return x / y;
+  }
+}
 
 export function moyennes(nombre, n, tirer) {
   return Float64Array.from({ length: nombre }, () => {
@@ -51,7 +58,7 @@ export function largeurCentrale(valeurs) {
   return v[Math.floor(0.75 * v.length)] - v[Math.floor(0.25 * v.length)];
 }
 
-// Intégrale de f sur [a, b] par la méthode de Simpson : la valeur de contrôle de l’atelier 3.
+// Intégrale de f sur [a, b] par la méthode de Simpson : la valeur de contrôle de l’atelier 4.
 export function integrale(f, a, b, n = 200) {
   const pas = (b - a) / n;
   let s = f(a) + f(b);
@@ -74,4 +81,13 @@ export function resumes(nombre, tailles, tirer) {
     }
   }
   return res;
+}
+
+// Un tirage de N(0,1) par rejet, à partir de deux attentes : la page ne contient pas
+// la méthode de Box-Müller, que l’atelier 5 demande de retrouver.
+export function normale(r = Math.random) {
+  for (;;) {
+    const z = attente(r);
+    if ((z - 1) ** 2 / 2 <= attente(r)) return r() < 0.5 ? -z : z;
+  }
 }
