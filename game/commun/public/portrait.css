@@ -1,0 +1,49 @@
+/* Un personnage parle : portrait à gauche, mots qui s’éclairent. Avec kit/portrait.js. */
+.parle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding: 8px 14px 8px 8px;
+  background: #ffffff0d;
+  border-radius: 8px;
+  outline: none;
+}
+.parle b {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.parle.sans-visage {
+  display: block;
+  padding-left: 14px;
+}
+.portrait {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 10px;
+  background: #cdc6c1;
+  cursor: pointer;
+}
+.en-cours .portrait {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.paroles .mot {
+  transition: opacity 0.15s;
+}
+.en-cours .mot:not(.dit) {
+  opacity: 0.5;
+}
+@media (max-width: 500px) {
+  .portrait {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait {
+    cursor: default;
+  }
+}
