@@ -1,0 +1,38 @@
+# Laboratoire des lois
+
+**Prototype local, ni publié ni inscrit au catalogue.** L’élève écrit une formule dans un champ mathématique (fractions, racines, exposants), tire des milliers de valeurs, compare l’histogramme à la loi visée, puis valide. Deux ateliers indépendants :
+
+1. **Fabriquer une attente :** simuler la loi exponentielle de paramètre 2 par inversion.
+2. **Moyennes d’attentes :** centrer et réduire, voir ce que la loi normale ignore pour $n$ petit, puis constater l’échec avec la loi de Cauchy.
+
+Depuis `game/` :
+
+```bash
+npm run labo        # http://127.0.0.1:3240/laboratoire-lois/
+npm test            # moteur et serveur, avec les autres jeux
+npm run test:labo   # parcours dans Chromium
+```
+
+| Fichier | Rôle |
+|---|---|
+| `exercices/dossiers/Lb2x.tex`, `Mc2n.tex` | Énoncés et corrigés de référence, un par atelier |
+| `engine/ateliers/` | Questions, erreurs prévues, corrections (privé) |
+| `engine/etapes.js`, `engine/types.js` | Registre des ateliers ; barème des deux sortes d’étape (privé) |
+| `engine/jugement.js` | Une formule a-t-elle la bonne loi ? (privé) |
+| `engine/game.js` | Règles, vues élève et enseignant (privé) |
+| `public/vendor/` | Moteur de saisie du site et MathLive : **généré, ne pas modifier** |
+| `public/formule.js` | Lettres permises et conseils ; la lecture est celle du moteur. Commun au navigateur et au serveur |
+| `public/saisie.js` | Champ mathématique, ou champ de texte si MathLive ne se charge pas |
+| `public/lois.js` | Loi normale, tirages exponentiels et de Cauchy |
+| `public/vues.js`, `public/figures.js` | Expérience et graphiques de chaque étape |
+| `public/ui.js` | Écrans élève et enseignant |
+
+La fonction de répartition et la borne sont comparées à la réponse par le moteur du site, quelle que soit l’écriture. Le simulateur et la variable centrée réduite sont jugés sur leur **loi** : leurs valeurs sur 10 000 points réguliers de $]0,1[$ sont comparées à la loi visée. Pour le théorème central limite, la comparaison se fait pour $n=2\,500$ et $n=250\,000$, avec un écart permis qui décroît en $1/\sqrt n$. Ce contrôle est sans hasard : une formule juste n’est jamais refusée par malchance. Seuls les essais de l’élève sont aléatoires.
+
+Après une modification de `src/lib/maths`, régénérer le moteur depuis la racine du dépôt ([documentation](../../../docs/saisie-mathematiques.md)) :
+
+```bash
+node scripts/build-maths-jeu.js game/prototypes/laboratoire-lois/public/vendor --saisie
+```
+
+Reprise : [cahier des charges](conception/cahier-des-charges.md), [décisions](conception/decisions.md), [fiche pédagogique](pedagogie/README.md).

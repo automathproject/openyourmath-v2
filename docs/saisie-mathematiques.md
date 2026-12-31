@@ -1,9 +1,11 @@
 # Saisie et vérification de réponses mathématiques
 
 Un étudiant écrit sa réponse comme sur une copie, le site la lit et dit si elle
-est juste. Le moteur sert aux exercices et aux jeux. Pour l'instant, seule une
-page de démonstration l'utilise : `/prototype/questions` (18 questions, aucun
-lien n'y mène, non indexée). Les exercices et les jeux existants ne changent pas.
+est juste. Le moteur sert aux exercices et aux jeux. Deux
+prototypes l'utilisent : la page `/prototype/questions` (18 questions, aucun lien
+n'y mène, non indexée) et le jeu local
+[Laboratoire des lois](../game/prototypes/laboratoire-lois/README.md). Les
+exercices et les jeux publiés ne changent pas.
 
 Le choix des questions et la suite sont dans le
 [plan des exercices interactifs](plan-exercices-interactifs.md).
@@ -158,13 +160,26 @@ socle refuse l'action sans compter de tentative. Un
 [test](../tests/build/maths-questions.test.js) le vérifie avec le vrai `activity()`.
 
 Avec `--saisie`, la commande ajoute `champ.js` et MathLive, à placer dans le
-`public/` du jeu. Restent à faire le jour venu : `readFields` du socle convertit
-tout champ en nombre et ne lit pas un `math-field`.
+`public/` du jeu. Le [Laboratoire des lois](../game/prototypes/laboratoire-lois/public/saisie.js)
+montre comment monter le champ, avec un champ de texte en secours. Pour un jeu
+bâti sur `activity()`, reste à faire : `readFields` du socle convertit tout champ
+en nombre et ne lit pas un `math-field`.
+
+Pour tracer ou simuler ce que l'élève a écrit, `compiler` transforme la saisie en
+fonction :
+
+```js
+import { compiler } from './vendor/maths.min.js';
+
+const f = compiler('2\\sqrt{n}(M-0{,}5)', ['M', 'n']);
+f.en(0.7, 9); // 1,2 ; NaN si la formule n'a pas de valeur en ce point
+f.contient('n'); // true
+```
 
 ## Tests
 
 ```bash
-npx vitest run tests/build/maths-verifier.test.js tests/build/maths-questions.test.js
+npx vitest run tests/build/maths-
 npx playwright test questions-interactives
 ```
 

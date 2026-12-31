@@ -1,0 +1,133 @@
+// Règles du laboratoire : ateliers indépendants, étapes ouvertes une à une dans chacun,
+// essais, points et vues.
+import { createGame, must, rank, setDraft, shuffled, totalScore } from "../../../commun/engine/index.js";
+import { atelierDe, ateliers, etape, etapes } from "./etapes.js";
+
+const route = etapes.map((e) => e.id);
+const GARDES = 20;
+const courante = (p, atelier) => atelier.etapes.find((e) => !p.etapes[e.id].result)?.id;
+const ouverte = (p, id) => route.includes(id) && courante(p, atelierDe(id)) === id;
+const points = (_, p) =>
+  totalScore([...(p.adjustments ?? []), ...route.flatMap((id) => p.etapes[id].result ?? [])]);
+const summary = (p) => ({
+  id: p.id,
+  name: p.name,
+  score: points(null, p),
+  done: route.filter((id) => p.etapes[id].result).length,
+  errors: route.reduce((n, id) => n + p.etapes[id].errors, 0),
+  time: 0,
+});
+
+// Une étape à venir n’a que son titre. La correction n’est jointe qu’une fois l’étape finie.
+function publier(p, e) {
+  const { errors, essais, result } = p.etapes[e.id];
+  const base = { id: e.id, titre: e.titre, type: e.type };
+  if (!result && !ouverte(p, e.id)) return { ...base, etat: "fermee" };
+  return {
+    ...base,
+    etat: result ? "finie" : "ouverte",
+    question: e.question,
+    ...(e.type === "choix"
+      ? { options: p.ordres[e.id].map((k) => e.propositions[k].texte) }
+      : { variable: e.variable, membre: e.membre, saisie: e.saisie }),
+    errors,
+    refus: essais.at(-1),
+    enJeu: e.bareme(errors),
+    correctionPossible: !result && errors >= (e.correctionApres ?? Infinity),
+    ...(result && { points: result.delta, reponse: result.texte, correction: e.correction }),
+  };
+}
+const sommaire = (a) => ({
+  id: a.id,
+  titre: a.titre,
+  etapes: a.etapes.map(({ id, titre, type }) => ({ id, titre, type })),
+});
+const suivi = (p) => ({
+  ...summary(p),
+  etapes: route.map((id) => {
+    const { errors, essais, result } = p.etapes[id];
+    return {
+      id,
+      errors,
+      etat: result ? (result.delta ? "reussie" : "corrigee") : ouverte(p, id) ? "ouverte" : "fermee",
+      dernier: result?.texte ?? essais.at(-1)?.texte,
+    };
+  }),
+});
+// Les réponses refusées les plus fréquentes, pour la discussion en classe.
+function refus(joueurs) {
+  const compte = new Map();
+  for (const p of joueurs)
+    for (const id of route)
+      for (const { texte, message } of p.etapes[id].essais) {
+        const cle = id + "\n" + (message ?? texte);
+        const vu = compte.get(cle) ?? { id, texte, message, joueurs: new Set() };
+        vu.joueurs.add(p.id);
+        compte.set(cle, vu);
+      }
+  return [...compte.values()]
+    .map(({ joueurs, ...r }) => ({ ...r, n: joueurs.size }))
+    .sort((a, b) => b.n - a.n);
+}
+
+export const scenario = {
+  format: { gameId: "laboratoire-lois", schemaVersion: 1, scenarioVersion: 2 },
+  soloName: "Solo",
+  setup(s) {
+    s.timing = "none";
+  },
+  initialize(_, p) {
+    p.etapes = Object.fromEntries(route.map((id) => [id, { errors: 0, essais: [] }]));
+    p.ordres = Object.fromEntries(
+      etapes.filter((e) => e.type === "choix").map((e) => [e.id, shuffled(Math.random, [...e.propositions.keys()])]),
+    );
+  },
+  points,
+  complete: (_, p) => route.every((id) => p.etapes[id].result),
+  draftFields(_, p, i) {
+    if (ouverte(p, i) && etape(i).type === "formule") return ["x"];
+  },
+  act(_, p, q, now) {
+    must(["answer", "correction"].includes(q.action) && ouverte(p, q.i), "Cette étape n’est pas ouverte.");
+    const e = etape(q.i), suivi = p.etapes[q.i];
+    const finir = (delta, texte) => {
+      suivi.result = { at: now, delta, ...(texte !== undefined && { texte }) };
+      if (e.type === "formule") setDraft(p, e.id, {});
+    };
+    if (q.action === "correction") {
+      must(suivi.errors >= (e.correctionApres ?? Infinity), "La correction n’est pas encore disponible.");
+      return finir(0);
+    }
+    const x = q.values?.x;
+    must(e.type === "choix" || typeof x === "string", "Saisissez une formule.");
+    const { juste, message } = e.juger(p.ordres[e.id], x);
+    const texte = e.ecrire(p.ordres[e.id], x);
+    if (juste) return finir(e.bareme(suivi.errors), texte);
+    must(!suivi.essais.some((r) => r.texte === texte), "Vous avez déjà essayé cette réponse.");
+    suivi.errors++;
+    suivi.essais = [...suivi.essais, { texte, message }].slice(-GARDES);
+    if (suivi.errors >= (e.essais ?? Infinity)) finir(0);
+  },
+  view(s, who) {
+    const teacher = who === s;
+    const board = rank(s.players.map(summary));
+    const base = { code: s.code, solo: s.solo, teacher, status: s.status, route, board };
+    if (teacher)
+      return { ...base, players: s.players.map(suivi), refus: refus(s.players), ateliers: ateliers.map(sommaire), log: s.log };
+    return {
+      ...base,
+      me: summary(who),
+      progress: who.progress,
+      ...(s.status !== "waiting" && {
+        ateliers: ateliers.map((a) => ({
+          id: a.id,
+          titre: a.titre,
+          situation: a.situation,
+          etapes: a.etapes.map((e) => publier(who, e)),
+          ...(!courante(who, a) && { bilan: a.bilan }),
+        })),
+      }),
+    };
+  },
+};
+export const play = createGame(scenario);

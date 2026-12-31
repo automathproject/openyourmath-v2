@@ -1,0 +1,24 @@
+\uuid{Lb2x}
+\titre{Fabriquer une attente exponentielle}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, méthode d'inversion, loi exponentielle, fonction de répartition}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-30}
+\datecreate{2026-12-30}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{À un poste de contrôle, l'attente $T$ avant le prochain véhicule, en minutes, suit la loi exponentielle de paramètre $\lambda=2$, de densité $f(t)=2e^{-2t}$ pour $t\geq 0$ et $f(t)=0$ pour $t<0$. On dispose d'une variable $U$ de loi uniforme sur $]0,1[$, et l'on veut simuler $T$.}
+\question{Calculer la fonction de répartition $F$ de $T$ pour $t\geq 0$.}
+\indication{Intégrer la densité entre $0$ et $t$.}
+\reponse{Pour $t\geq 0$, $F(t)=\displaystyle\int_0^t 2e^{-2s}\,\mathrm{d}s=\left[-e^{-2s}\right]_0^t=1-e^{-2t}$. On vérifie que $F(0)=0$ et que $F(t)$ tend vers $1$ quand $t$ tend vers $+\infty$.}
+\question{En déduire une fonction de $U$ qui a la même loi que $T$.}
+\indication{Résoudre $F(t)=U$ d'inconnue $t$.}
+\reponse{Pour $u\in\,]0,1[$, $1-e^{-2t}=u$ équivaut à $e^{-2t}=1-u$, donc à $t=-\frac12\ln(1-u)$. On pose $G(U)=-\frac12\ln(1-U)$. Pour $t\geq 0$, $G(U)\leq t$ équivaut à $U\leq 1-e^{-2t}$, donc $\mathrm{P}(G(U)\leq t)=1-e^{-2t}=F(t)$. Pour $t<0$, cette probabilité est nulle, car $G(U)>0$. Donc $G(U)$ a la même loi que $T$.}
+\question{Un autre élève utilise $-\frac12\ln(U)$. Pour un même tirage $U$, il n'obtient pas la même valeur. Son simulateur est-il correct ?}
+\indication{Quelle est la loi de $1-U$ ?}
+\reponse{Oui. La variable $1-U$ est uniforme sur $]0,1[$, comme $U$. En appliquant la même fonction à deux variables de même loi, on obtient deux variables de même loi. Donc $-\frac12\ln(U)$ et $-\frac12\ln(1-U)$ suivent toutes deux la loi exponentielle de paramètre $2$. Un histogramme proche de la densité le suggère, mais ne le démontre pas.}
+}

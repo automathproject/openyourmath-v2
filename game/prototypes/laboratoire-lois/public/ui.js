@@ -1,0 +1,307 @@
+import { call } from "./kit/access.js";
+import { esc } from "./kit/forms.js";
+import { math } from "./kit/math.js";
+import { library } from "./kit/platform/library.js";
+import { syncProgress } from "./kit/platform/progress.js";
+import { liveSession } from "./kit/controllers/live.js";
+import { ecriture, lire, LONGUEUR, VARIABLES } from "./formule.js";
+import { fermerClavier, monterChamp } from "./saisie.js";
+import { vues } from "./vues.js";
+
+const $ = (s) => document.querySelector(s);
+const book = library("oym.laboratoire-lois.");
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+// essais : par étape, la dernière formule expérimentée et ce qu’elle a produit.
+// choisi : l’atelier affiché.
+const essais = new Map();
+let auth, data, sync, cache, affiche, choisi, champ;
+const demonter = () => {
+  champ?.detruire();
+  champ = undefined;
+};
+
+const notify = (texte) => ($("#notice").innerHTML = math(texte));
+const flush = () => sync?.flush();
+const live = liveSession({ state: () => ({ auth, data }), call, apply, flush, disconnect: home, toast: notify, error: notify });
+const command = (fn) =>
+  live.run(async () => {
+    notify("");
+    await fn();
+  });
+
+function home() {
+  if (auth?.temporary) book.remove(auth);
+  auth = data = sync = cache = affiche = choisi = undefined;
+  essais.clear();
+  demonter();
+  $("footer").hidden = $("#secret").hidden = true;
+  $("output").textContent = "";
+  const recent = [...book.list(), ...book.credentials().filter((a) => a.teacher)];
+  $("#game").innerHTML = `<div class="accueil">
+ <h1>Deux ateliers de probabilités</h1>
+ <p>Écrivez une formule, tirez des milliers de valeurs et regardez si elles suivent la loi demandée. Prévoyez du papier.</p>
+ <ol><li><b>Fabriquer une attente.</b> Simuler une loi exponentielle à partir d’un nombre au hasard.</li>
+ <li><b>Moyennes d’attentes.</b> Mettre le théorème central limite à l’épreuve.</li></ol>
+ <button class="primary" id="solo">Commencer seul</button>
+ <label class="memo"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil</label>
+ ${recent.length ? "<h2>Mes parties</h2>" : ""}<div id="recent"></div>
+ <details><summary>Rejoindre une séance</summary>
+ <form id="join"><label>Code de séance<input name="code" required maxlength="6" autocomplete="off"></label>
+ <label>Pseudonyme<input name="name" required maxlength="32"></label><button>Rejoindre</button></form></details>
+ <details><summary>Reprendre avec un code</summary>
+ <form id="resumePlayer"><label>Code de reprise<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
+ <details><summary>Espace enseignant</summary>
+ <p><button id="create">Créer une séance</button></p>
+ <form id="resumeTeacher"><label>Code de séance<input name="code" required maxlength="6" autocomplete="off"></label>
+ <label>Code confidentiel<input name="secret" autocomplete="off" required></label><button>Reprendre la séance</button></form></details></div>`;
+  for (const cle of recent) {
+    const ligne = document.createElement("div");
+    const ouvrir = document.createElement("button"), oublier = document.createElement("button");
+    ouvrir.textContent = `${cle.teacher ? "Enseignant" : `${cle.name} · ${pluriel(cle.score, "point")}`} · ${cle.code}`;
+    ouvrir.onclick = () => enter({ action: "state", code: cle.code, token: cle.token });
+    oublier.textContent = "Oublier";
+    oublier.onclick = () => {
+      book.remove(cle);
+      home();
+    };
+    ligne.append(ouvrir, oublier);
+    $("#recent").append(ligne);
+  }
+  for (const action of ["solo", "create"]) $("#" + action).onclick = () => enter({ action });
+  for (const form of document.forms)
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const q = Object.fromEntries(new FormData(form));
+      if (q.code) q.code = q.code.trim().toUpperCase();
+      enter({ ...q, action: form.id });
+    };
+}
+
+function enter(q) {
+  command(async () => {
+    const fresh = await call(q);
+    auth = {
+      code: fresh.code,
+      token: fresh.token ?? q.token,
+      teacher: fresh.teacher,
+      temporary: !q.token && !$("#remember").checked,
+    };
+    cache = auth.temporary ? book.temporary : book.local;
+    if (!auth.teacher)
+      sync = syncProgress({
+        auth, data: fresh, ...cache, call, notify,
+        steps: (d) =>
+          (d.ateliers ?? [])
+            .flatMap((a) => a.etapes)
+            .filter((e) => e.type === "formule")
+            .map((e) => ({ id: e.id, fields: ["x"], editable: e.etat === "ouverte", complete: e.etat === "finie" })),
+      });
+    $("footer").hidden = false;
+    apply(fresh);
+    scrollTo(0, 0);
+  });
+}
+
+function apply(fresh) {
+  const premier = !data;
+  data = fresh;
+  if (!premier) sync?.update(data);
+  book.remember(auth, data);
+  // Un sondage de classe ne redessine la page que si son contenu a changé.
+  const { progress, board, ...contenu } = data;
+  const signature = JSON.stringify(contenu);
+  if (signature === affiche) return;
+  affiche = signature;
+  if (data.teacher) return dashboard();
+  if (data.status === "waiting") {
+    $("#game").innerHTML = "<h1>Laboratoire des lois</h1><p>En attente du démarrage par l’enseignant.</p>";
+    return;
+  }
+  player();
+}
+
+// ---- Élève ----------------------------------------------------------------
+
+const lecture = (texte, e) => lire(texte, VARIABLES[e.variable]);
+function player() {
+  demonter();
+  const { ateliers, status } = data;
+  const jouable = status === "live";
+  // À l’arrivée : le premier atelier commencé et non terminé, sinon le premier à faire.
+  const fini = (a) => a.etapes.every((e) => e.etat === "finie");
+  choisi ??= (ateliers.find((a) => !fini(a) && a.etapes.some((e) => e.etat === "finie" || e.errors)) ?? ateliers.find((a) => !fini(a)) ?? ateliers[0]).id;
+  const atelier = ateliers.find((a) => a.id === choisi), { situation, etapes } = atelier;
+  const ouverte = etapes.find((e) => e.etat === "ouverte");
+  const points = etapes.reduce((n, e) => n + (e.points ?? 0), 0);
+  $("#game").innerHTML = `${onglets(ateliers)}
+ <div class="situation"><div><h1>${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div>
+ <p class="points"><b id="score">${points}</b> / ${10 * etapes.length} points</p></div>
+ ${etapes.map((e, k) => section(e, k + 1, jouable)).join("")}
+ ${atelier.bilan ? `<section class="etape" id="bilan"><h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p></section>` : ""}
+ ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
+  brancherOnglets(player);
+  if (!ouverte || !jouable) return;
+  const vue = vues[ouverte.id], zone = $("#figures");
+  const dessiner = () => vue?.dessiner(zone, essais.get(ouverte.id), atelier);
+  ouverte.type === "choix" ? brancherChoix(ouverte) : brancherFormule(ouverte, vue, dessiner);
+  dessiner();
+}
+
+const onglets = (ateliers) =>
+  `<nav aria-label="Ateliers">${ateliers.map((a, k) => `<button data-atelier="${a.id}"${a.id === choisi ? ' aria-current="true"' : ""}>${k + 1}. ${esc(a.titre)}</button>`).join("")}</nav>`;
+function brancherOnglets(afficher) {
+  for (const b of document.querySelectorAll("[data-atelier]"))
+    b.onclick = () => {
+      choisi = b.dataset.atelier;
+      notify("");
+      afficher();
+      $("[aria-current]").focus();
+    };
+}
+
+function section(e, n, jouable) {
+  const titre = (droite = "") => `<div class="titre"><h2>${n}. ${esc(e.titre)}</h2><span class="gris">${droite}</span></div>`;
+  if (e.etat === "fermee") return `<section class="etape fermee">${titre()}</section>`;
+  if (e.etat === "finie") {
+    const reponse = e.reponse === undefined ? "" : e.type === "choix" ? math(e.reponse) : math(`$${e.membre}${e.reponse}$`);
+    return `<section class="etape" data-id="${e.id}">${titre(e.points ? `${e.points} points` : "Corrigée, 0 point")}
+ <p>${math(e.question)}</p>
+ ${reponse ? `<p>Votre réponse : ${reponse}</p>` : e.type === "choix" && e.refus ? `<p class="refus"><b>Refusée.</b> ${math(e.refus.texte)}<br>${math(e.refus.message)}</p>` : ""}
+ <div class="bon"><p>${math(e.correction.texte)}</p></div></section>`;
+  }
+  if (!jouable) return `<section class="etape">${titre()}<p>${math(e.question)}</p></section>`;
+  const refus = e.refus
+    ? `<p class="refus" id="refus"><b>Refusée :</b> ${e.type === "choix" ? math(e.refus.texte) + "<br>" : `${math(`$${e.membre}${e.refus.texte}$`)}. `}${math(e.refus.message)}</p>`
+    : "";
+  if (e.type === "choix")
+    return `<section class="etape" data-id="${e.id}">${titre(`${e.enJeu} points en jeu`)}<p>${math(e.question)}</p><div id="figures"></div>${refus}
+ <form id="choix"><fieldset><legend class="gris">Une seule réponse, deux essais au plus.</legend>${e.options
+   .map((o, k) => `<label><input type="radio" name="x" value="${k}" required><span>${math(o)}</span></label>`)
+   .join("")}</fieldset><button class="primary">Valider</button></form></section>`;
+  return `<section class="etape" data-id="${e.id}">${titre(`${e.enJeu} points en jeu`)}
+ <div class="colonnes"><div>
+ <p>${math(e.question)}</p>
+ ${vues[e.id].rappel ? `<p>${math(vues[e.id].rappel(data.ateliers.find((a) => a.id === choisi)))}</p>` : ""}
+ <form id="formule"><p class="gris">Votre formule</p>
+ <div class="saisie">${math(`$${e.membre}$`)}<div id="champ" class="champ">Chargement du champ…</div></div>
+ <p id="aide"><small></small></p>
+ <div role="status" id="lecture"></div>
+ <div class="actions"><button id="essayer">${vues[e.id].bouton}</button>
+ <button type="button" class="primary" id="valider">Valider</button></div></form>
+ <p id="regle"><small>Essayer est libre. Une validation refusée coûte 2 points.</small></p>
+ <div role="status">${refus}</div>
+ ${e.correctionPossible ? '<p><button id="correction">Voir la correction (0 point)</button></p>' : ""}
+ </div><div id="figures"></div></div></section>`;
+}
+
+const AIDES = {
+  maths: "Au clavier : / pour une fraction, ^ pour un exposant, « racine » pour une racine. Les flèches font sortir d’une case.",
+  texte: "Champ simplifié. Exemple d’écriture : 3*sqrt(n)/2 ou e^(n+1).",
+};
+async function brancherFormule(e, vue, dessiner) {
+  const libelle = "Votre formule, " + { t: "en fonction de t", U: "en fonction de U", Mn: "en fonction de M et n", n: "en fonction de n" }[e.variable];
+  let texte = cache.read(auth.token + "." + e.id)?.x ?? "";
+  const dire = (message) => ($("#lecture").innerHTML = message ? `<p class="refus"><b>À reprendre.</b> ${math(message)}</p>` : "");
+  // On valide ce que l’on a regardé : la formule doit avoir été essayée telle quelle.
+  const actualiser = () => {
+    const vu = Boolean(texte) && essais.get(e.id)?.texte === texte;
+    $("#valider").disabled = !vu || e.refus?.texte === ecriture(texte);
+    $("#valider").title = vu ? "" : "Essayez d’abord cette formule.";
+  };
+  const essayer = () => {
+    try {
+      const f = lecture(texte, e);
+      if (vue.exige && !f.contient(vue.exige[0])) throw Error(vue.exige[1]);
+      essais.set(e.id, { texte, tex: `$${f.tex}$`, f: f.evaluer, ...vue.essayer?.(f.evaluer) });
+    } catch (err) {
+      return dire(err.message);
+    }
+    dire("");
+    fermerClavier();
+    actualiser();
+    dessiner();
+  };
+  $("#formule").onsubmit = (ev) => {
+    ev.preventDefault();
+    essayer();
+  };
+  $("#valider").onclick = () => envoyer(e.id, texte);
+  if ($("#correction"))
+    $("#correction").onclick = () => command(async () => apply(await call({ ...auth, action: "correction", i: e.id })));
+  actualiser();
+  const pose = await monterChamp($("#champ"), {
+    saisie: e.saisie,
+    libelle,
+    valeur: texte,
+    surSaisie(nouveau) {
+      if (nouveau === texte) return;
+      texte = nouveau;
+      dire("");
+      if (texte.length <= LONGUEUR) sync.draft(e.id, { x: texte });
+      actualiser();
+    },
+    surValidation: essayer,
+  });
+  if (!pose) return;
+  champ = pose;
+  $("#aide small").textContent = AIDES[pose.texte ? "texte" : "maths"];
+}
+
+function brancherChoix(e) {
+  $("#choix").onsubmit = (ev) => {
+    ev.preventDefault();
+    envoyer(e.id, Number(new FormData(ev.target).get("x")));
+  };
+}
+function envoyer(i, x) {
+  command(async () => {
+    if ((await flush()) === false) return;
+    apply(await call({ ...auth, action: "answer", i, values: { x } }));
+    const suite = $(`#refus`) ?? $(`section[data-id="${i}"]`);
+    suite?.scrollIntoView({ block: "nearest" });
+  });
+}
+
+// ---- Enseignant -----------------------------------------------------------
+
+function dashboard() {
+  demonter();
+  choisi ??= data.ateliers[0].id;
+  const action = data.status === "waiting" ? "start" : "close";
+  const { etapes } = data.ateliers.find((a) => a.id === choisi);
+  const etape = (id) => etapes.find((e) => e.id === id);
+  const reponse = (id, texte) => math(etape(id).type === "choix" ? texte : `$${texte}$`);
+  const cellule = ({ id, etat, errors, dernier }) => {
+    const erreurs = errors ? `, ${pluriel(errors, "erreur")}` : "";
+    if (etat === "fermee") return "";
+    if (etat === "reussie") return `Réussie${erreurs}`;
+    if (etat === "corrigee") return `Correction vue${erreurs}`;
+    return `${dernier ? "En cours" : "À faire"}${erreurs}${dernier ? `<br><small>${reponse(id, dernier)}</small>` : ""}`;
+  };
+  const refus = data.refus.filter((r) => etape(r.id)).slice(0, 8);
+  $("#game").innerHTML = `<h1>Séance <span id="code">${data.code}</span></h1>
+ ${data.status === "closed" ? "<p>Séance terminée.</p>" : `<p><button id="manage" class="primary">${action === "start" ? "Démarrer" : "Clôturer"}</button></p>`}
+ ${onglets(data.ateliers)}
+ <div class="tableau"><table><thead><tr><th>Élève</th>${etapes.map((e) => `<th>${esc(e.titre)}</th>`).join("")}<th>Total des ateliers</th></tr></thead>
+ <tbody>${data.players.map((p) => `<tr><td>${esc(p.name)}</td>${p.etapes.filter((e) => etape(e.id)).map((e) => `<td>${cellule(e)}</td>`).join("")}<td>${pluriel(p.score, "point")}</td></tr>`).join("") || `<tr><td colspan="${etapes.length + 2}">Aucun élève pour l’instant.</td></tr>`}</tbody></table></div>
+ ${refus.length ? `<h2>Réponses refusées, à discuter</h2><div class="tableau"><table><thead><tr><th>Élèves</th><th>Étape</th><th>Réponse</th><th>Commentaire reçu</th></tr></thead><tbody>${refus
+   .map((r) => `<tr><td>${r.n}</td><td>${esc(etape(r.id).titre)}</td><td>${reponse(r.id, r.texte)}</td><td>${math(r.message)}</td></tr>`)
+   .join("")}</tbody></table></div>` : ""}`;
+  brancherOnglets(dashboard);
+  if ($("#manage")) $("#manage").onclick = () => command(async () => apply(await call({ ...auth, action })));
+}
+
+$("#home").onclick = () =>
+  command(async () => {
+    if ((await flush()) !== false) home();
+  });
+$("#personal").onclick = () =>
+  command(async () => {
+    const zone = $("#secret");
+    if (!zone.hidden) return void (zone.hidden = true);
+    if ((await flush()) === false) return;
+    const { secret } = await call({ ...auth, action: auth.teacher ? "teacherCode" : "playerCode" });
+    $("output").textContent = secret;
+    zone.hidden = false;
+  });
+home();

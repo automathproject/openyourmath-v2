@@ -1,0 +1,20 @@
+{
+  "attente": {
+    "uuid": "Lb2x",
+    "taux": 2,
+    "etapes": {
+      "repartition": "fonction de répartition $F$",
+      "simulateur": "fonction de $U$ qui a la même loi",
+      "preuve": "Un autre élève utilise"
+    }
+  },
+  "moyenne": {
+    "uuid": "Mc2n",
+    "taux": 2,
+    "etapes": {
+      "standardiser": "converge en loi vers la loi $\\mathcal N(0,1)$",
+      "borne": "le plus grand réel $b(n)$",
+      "cauchy": "loi de Cauchy"
+    }
+  }
+}
