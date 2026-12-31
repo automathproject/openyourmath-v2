@@ -6,7 +6,7 @@
 ## Déroulement
 
 1. Accueil, « Espace enseignant », « Créer une séance ». Les élèves entrent le code et un pseudonyme.
-2. « Démarrer ». Demander d’écrire le calcul sur papier avant d’essayer une formule.
+2. « Démarrer ». Demander d’écrire le calcul sur papier avant d’essayer une formule. Montrer le champ : `/` ouvre une fraction, `^` un exposant, « racine » une racine ; les flèches font sortir d’une case. Au téléphone, un clavier mathématique s’ouvre.
 3. Le tableau de suivi montre l’étape de chacun et les réponses refusées, regroupées par erreur.
 4. « Clôturer », puis discuter deux ou trois erreurs. Ramasser la preuve rédigée.
 

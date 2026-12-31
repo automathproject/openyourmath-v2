@@ -22,7 +22,7 @@ const etapes = [
     titre: "Fonction de répartition",
     question: "Calculez $F(t)=\\mathrm{P}(T\\le t)$ pour $t\\ge 0$.",
     variable: "t",
-    exemples: "3t+1, exp(-t), ln(t), t^2",
+    saisie: { lettres: ["t"] },
     membre: "F(t)=",
     juger: (x) =>
       jugerRepartition(x, {
@@ -45,7 +45,7 @@ const etapes = [
     titre: "Simulateur",
     question: "Écrivez une formule en $U$ qui a la même loi que l’attente $T$.",
     variable: "U",
-    exemples: "3U+1, exp(-U), ln(U), U^2",
+    saisie: { lettres: ["U"] },
     membre: "T=",
     juger: (x) =>
       jugerSimulateur(x, {

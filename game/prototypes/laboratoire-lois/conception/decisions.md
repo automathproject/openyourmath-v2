@@ -14,6 +14,7 @@
 | D11 | Les deux ateliers sont ouverts dès le départ, notés chacun sur 30 | Proposition de l’IA | Hypothèse |
 | D12 | Toute formule de loi limite $\mathcal N(0,1)$ est acceptée, même $-Z$ ou une division par $M$ | Proposition de l’IA | Proposé |
 | D13 | La page tire les attentes par comparaisons (von Neumann) : elle ne contient pas la réponse de l’atelier 1 | Proposition de l’IA | Proposé |
+| D14 | Les réponses s’écrivent dans le champ mathématique du site, lu par le même moteur : valeurs exactes, fractions, racines, expressions littérales. L’analyseur propre au prototype est supprimé | Demande du concepteur | Validé |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

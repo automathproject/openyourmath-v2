@@ -1,11 +1,13 @@
 // Les deux sortes d’étape, avec leur barème.
+import { ecriture } from "../public/formule.js";
+
 export const formule = ({ juger, ...reste }) => ({
   type: "formule",
   bareme: (erreurs) => Math.max(2, 10 - 2 * erreurs),
   // La correction se demande, et ne rapporte rien.
   correctionApres: 3,
   juger: (_, x) => juger(x),
-  ecrire: (_, x) => x.trim(),
+  ecrire: (_, x) => ecriture(x),
   ...reste,
 });
 

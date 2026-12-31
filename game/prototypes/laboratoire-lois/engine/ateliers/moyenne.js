@@ -19,7 +19,7 @@ export default {
       titre: "Centrer et réduire",
       question: "Écrivez une formule en $M$ et $n$ dont la loi s’approche de $\\mathcal N(0,1)$ quand $n$ grandit.",
       variable: "Mn",
-      exemples: "3M+1, n^2, racine(n), M/n",
+      saisie: { lettres: ["M", "n"] },
       membre: "Z=",
       juger: (x) =>
         jugerStandardisation(x, [
@@ -44,7 +44,7 @@ export default {
       titre: "Ce que la loi normale ignore",
       question: "On garde $Z=2\\sqrt n\\,(M-0{,}5)$. Pour $n$ petit, l’histogramme s’arrête net à gauche. Écrivez la plus grande borne $b(n)$ telle que $Z>b(n)$ soit toujours vrai.",
       variable: "n",
-      exemples: "3n+1, n^2, racine(n), -1/n",
+      saisie: { lettres: ["n"] },
       membre: "b(n)=",
       juger: (x) =>
         jugerBorne(x, [

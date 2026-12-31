@@ -4,7 +4,7 @@
 import { lire, VARIABLES } from "./formule.js";
 import { courbeRepartition, histogramme, horsCadre, inverser, lectureInverse } from "./figures.js";
 import { attente, cauchy, densiteNormale, ecartNormal, largeurCentrale, moyennes, repartitionNormale } from "./lois.js";
-import { esc } from "./kit/forms.js";
+import { math } from "./kit/math.js";
 
 const TIRAGES = 10_000;
 const entier = (n) => n.toLocaleString("fr-FR");
@@ -30,7 +30,7 @@ const repartition = {
   bouton: "Tracer la courbe",
   rappel: ({ situation }) => `Densité : $${situation.densiteTex}$`,
   dessiner(zone, essai) {
-    zone.innerHTML = `<figure><figcaption>${essai ? `Votre courbe : ${esc(essai.texte)}` : "Votre courbe s’affichera ici"}</figcaption>${courbeRepartition(essai?.f)}</figure>
+    zone.innerHTML = `<figure><figcaption>${essai ? `Votre courbe : ${math(essai.tex)}` : "Votre courbe s’affichera ici"}</figcaption>${courbeRepartition(essai?.f)}</figure>
  ${essai ? tableau(null, [0, 3].map((t) => [`Valeur en t = ${t}`, fr(essai.f(t), 3)])) : ""}`;
   },
 };
@@ -38,13 +38,13 @@ const repartition = {
 let u = 0.6;
 const simulateur = {
   bouton: `Tirer ${entier(TIRAGES)} attentes`,
-  exige: ["U", "Votre formule ne contient pas U : elle donnerait toujours la même valeur."],
+  exige: ["U", "Votre formule ne contient pas $U$ : elle donnerait toujours la même valeur."],
   essayer: (f) => ({ valeurs: Array.from({ length: TIRAGES }, () => f(Math.random())) }),
   dessiner(zone, essai, atelier) {
     const { densite, esperance } = atelier.situation;
     const F = lire(formuleDe(atelier, "repartition"), VARIABLES.t).evaluer;
     const cadre = { debut: -1, fin: 3, classes: 40, pasX: 0.5, hauteur: 2.25, plafond: 6, support: [0, 3], densite: lire(densite, VARIABLES.t).evaluer, nom: "t, en minutes", description: "Histogramme de vos attentes et densité à obtenir" };
-    zone.innerHTML = `<figure><figcaption>${essai ? `Vos attentes : ${esc(essai.texte)}` : "Vos attentes s’afficheront ici"}</figcaption>
+    zone.innerHTML = `<figure><figcaption>${essai ? `Vos attentes : ${math(essai.tex)}` : "Vos attentes s’afficheront ici"}</figcaption>
  ${histogramme(essai?.valeurs, cadre)}${legende(["", "densité à obtenir"], essai && ["b", "vos tirages"])}${essai ? mesuresAttente(essai.valeurs, esperance, F, cadre) : ""}</figure>
  <figure><figcaption>Lire un tirage sur la courbe de F</figcaption><div id="inverse"></div>
  <label for="u" id="valeurU"></label><input id="u" type="range" min="0.01" max="0.99" step="0.01" value="${u}"></figure>`;
@@ -90,11 +90,11 @@ const simulerMoyennes = () => new Map(TAILLES.map((n) => [n, moyennes(TIRAGES, n
 let nZ = 5;
 const standardiser = {
   bouton: "Simuler",
-  exige: ["M", "Votre formule ne contient pas M : elle ne dépend pas des attentes observées."],
+  exige: ["M", "Votre formule ne contient pas $M$ : elle ne dépend pas des attentes observées."],
   essayer: (f) => ({ lois: new Map([...simulerMoyennes()].map(([n, ms]) => [n, Array.from(ms, (m) => f(m, n))])) }),
   dessiner(zone, essai, atelier) {
     const valeurs = essai?.lois.get(nZ).filter(Number.isFinite);
-    zone.innerHTML = `<figure><figcaption>${essai ? `${entier(TIRAGES)} valeurs de Z : ${esc(essai.texte)}` : "Vos valeurs de Z s’afficheront ici"}</figcaption>
+    zone.innerHTML = `<figure><figcaption>${essai ? `${entier(TIRAGES)} valeurs de Z : ${math(essai.tex)}` : "Vos valeurs de Z s’afficheront ici"}</figcaption>
  ${choisirN(TAILLES, nZ)}${histogramme(valeurs, CADRE_Z)}${legende(["", "densité de la loi normale N(0, 1)"], essai && ["b", `Z pour n = ${nZ}`])}
  ${essai ? tableau(["n", "Moyenne", "Écart type", "Hors de ±1,96"], TAILLES.map((n) => {
    const toutes = essai.lois.get(n), v = toutes.filter(Number.isFinite);

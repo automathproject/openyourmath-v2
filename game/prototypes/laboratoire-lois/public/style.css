@@ -166,19 +166,41 @@ section.etape {
   align-items: center;
   gap: 0.6rem;
 }
-.saisie input {
+.champ {
   flex: 1;
   min-width: 0;
-  font-size: 1.15rem;
+  min-height: 3.1rem;
+  color: var(--gris);
 }
-.lecture {
-  min-height: 3.4rem;
-  display: flex;
-  align-items: center;
-  margin: 0.5rem 0;
+.champ input,
+.champ math-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #8a97a6;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--encre);
+  font-size: 1.25rem;
+  --caret-color: var(--accent);
+  --selection-background-color: #d5dfee;
+  --placeholder-color: var(--gris);
 }
-.lecture .katex {
-  font-size: 1.15rem;
+/* Un élément interne de MathLive dépasse de deux pixels sur téléphone. */
+.champ math-field {
+  overflow: hidden;
+}
+.champ math-field:focus-within {
+  outline: 3px solid #d08a00;
+  outline-offset: 2px;
+}
+.champ math-field::part(menu-toggle) {
+  display: none;
+}
+#aide {
+  margin: 0.3rem 0 0.6rem;
 }
 .actions {
   margin-bottom: 0.8rem;

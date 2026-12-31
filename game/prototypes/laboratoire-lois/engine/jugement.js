@@ -2,6 +2,7 @@
 // une formule juste ne peut pas être refusée par malchance.
 import { lire, VARIABLES } from "../public/formule.js";
 import { repartitionNormale } from "../public/lois.js";
+import { verifier } from "../public/vendor/maths.min.js";
 
 const N = 10_000;
 const uniformes = Float64Array.from({ length: N }, (_, k) => (k + 0.5) / N);
@@ -30,16 +31,25 @@ export function ecart(valeurs, F) {
   }
   return max;
 }
-const proches = (a, b, tolerance) => a.every((x, k) => Math.abs(x - b[k]) <= tolerance);
+
+// Égalité de deux expressions, par le moteur du site. Rend le verdict, ou undefined si la
+// réponse est fausse sans être une erreur prévue : à l’appelant de dire ce qui ne va pas.
+function comparer(texte, { attendue, variables, erreurs }) {
+  const { statut, message } = verifier(
+    { type: "expression", valeur: attendue, variables, pieges: erreurs.map((e) => ({ valeur: e.formule, message: e.message })) },
+    texte,
+  );
+  if (statut === "juste") return { juste: true };
+  if (statut !== "faux") throw Error(message);
+  if (erreurs.some((e) => e.message === message)) return { juste: false, message };
+}
 
 export function jugerRepartition(texte, { attendue, erreurs }) {
   const formule = lire(texte, VARIABLES.t);
   const valeurs = instants.map(formule.evaluer);
   if (!valeurs.every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certains instants t ≥ 0.");
-  const table = (f) => instants.map(lire(f, VARIABLES.t).evaluer);
-  if (proches(valeurs, table(attendue), 0.001)) return { juste: true };
-  const connue = erreurs.find((e) => proches(valeurs, table(e.formule), 0.001));
-  if (connue) return { juste: false, message: connue.message };
+  const verdict = comparer(texte, { attendue, erreurs, variables: { t: [0, 5] } });
+  if (verdict) return verdict;
   if (Math.abs(valeurs[0]) > 0.001) return { juste: false, message: "Une attente est toujours positive. Que doit valoir $F(0)$ ? Et votre formule en $t=0$ ?" };
   if (valeurs.some((y, k) => k && y < valeurs[k - 1] - 1e-9)) return { juste: false, message: "Votre courbe descend. Une fonction de répartition est croissante." };
   if (valeurs.some((y) => y > 1.001)) return { juste: false, message: "Votre courbe dépasse $1$. Or $F(t)$ est une probabilité." };
@@ -127,10 +137,9 @@ export function jugerBorne(texte, erreurs) {
   const ns = [1, 2, 3, 5, 10, 30, 100, 1000];
   const valeurs = ns.map((n) => formule.evaluer(n));
   if (!valeurs.every(Number.isFinite)) throw Error("Cette formule n’a pas de valeur pour certains n.");
+  const verdict = comparer(texte, { attendue: "-\\sqrt{n}", erreurs, variables: { n: { entier: true, min: 1, max: 200 } } });
+  if (verdict) return verdict;
   const bornes = ns.map((n) => -Math.sqrt(n));
-  if (valeurs.every((b, k) => Math.abs(b - bornes[k]) <= 0.001 * -bornes[k])) return { juste: true };
-  const connue = erreurs.find((e) => egales(valeurs, ns.map((n) => lire(e.formule, VARIABLES.n).evaluer(n))));
-  if (connue) return { juste: false, message: connue.message };
   const k = valeurs.findIndex((b, k) => b > bornes[k] * 0.999);
   if (k >= 0) return { juste: false, message: `Pour $n=${ns[k]}$, $Z$ peut passer sous votre borne, qui vaut ${texteNombre(valeurs[k])}.` };
   return { juste: false, message: "$Z$ reste toujours au-dessus de votre borne, mais une borne plus grande conviendrait aussi. Jusqu’où $M$ peut-elle descendre ?" };

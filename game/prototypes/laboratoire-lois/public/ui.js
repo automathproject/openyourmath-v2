@@ -4,7 +4,8 @@ import { math } from "./kit/math.js";
 import { library } from "./kit/platform/library.js";
 import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
-import { lire, VARIABLES, LONGUEUR } from "./formule.js";
+import { ecriture, lire, LONGUEUR, VARIABLES } from "./formule.js";
+import { fermerClavier, monterChamp } from "./saisie.js";
 import { vues } from "./vues.js";
 
 const $ = (s) => document.querySelector(s);
@@ -13,9 +14,13 @@ const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 // essais : par étape, la dernière formule expérimentée et ce qu’elle a produit.
 // choisi : l’atelier affiché.
 const essais = new Map();
-let auth, data, sync, cache, affiche, choisi;
+let auth, data, sync, cache, affiche, choisi, champ;
+const demonter = () => {
+  champ?.detruire();
+  champ = undefined;
+};
 
-const notify = (texte) => ($("#notice").textContent = texte);
+const notify = (texte) => ($("#notice").innerHTML = math(texte));
 const flush = () => sync?.flush();
 const live = liveSession({ state: () => ({ auth, data }), call, apply, flush, disconnect: home, toast: notify, error: notify });
 const command = (fn) =>
@@ -28,6 +33,7 @@ function home() {
   if (auth?.temporary) book.remove(auth);
   auth = data = sync = cache = affiche = choisi = undefined;
   essais.clear();
+  demonter();
   $("footer").hidden = $("#secret").hidden = true;
   $("output").textContent = "";
   const recent = [...book.list(), ...book.credentials().filter((a) => a.teacher)];
@@ -117,16 +123,8 @@ function apply(fresh) {
 // ---- Élève ----------------------------------------------------------------
 
 const lecture = (texte, e) => lire(texte, VARIABLES[e.variable]);
-const saisieLue = (e, texte) => {
-  if (!texte.trim()) return `<span class="gris">Exemples d’écriture : ${esc(e.exemples)}</span>`;
-  try {
-    return `<span class="gris">Lu :&nbsp;</span>${math(`$\\displaystyle ${e.membre}${lecture(texte, e).tex}$`)}`;
-  } catch (err) {
-    return `<span class="gris">${esc(err.message)}</span>`;
-  }
-};
-
 function player() {
+  demonter();
   const { ateliers, status } = data;
   const jouable = status === "live";
   // À l’arrivée : le premier atelier commencé et non terminé, sinon le premier à faire.
@@ -165,7 +163,7 @@ function section(e, n, jouable) {
   const titre = (droite = "") => `<div class="titre"><h2>${n}. ${esc(e.titre)}</h2><span class="gris">${droite}</span></div>`;
   if (e.etat === "fermee") return `<section class="etape fermee">${titre()}</section>`;
   if (e.etat === "finie") {
-    const reponse = e.reponse === undefined ? "" : e.type === "choix" ? math(e.reponse) : math(`$${e.membre}${lecture(e.reponse, e).tex}$`);
+    const reponse = e.reponse === undefined ? "" : e.type === "choix" ? math(e.reponse) : math(`$${e.membre}${e.reponse}$`);
     return `<section class="etape" data-id="${e.id}">${titre(e.points ? `${e.points} points` : "Corrigée, 0 point")}
  <p>${math(e.question)}</p>
  ${reponse ? `<p>Votre réponse : ${reponse}</p>` : e.type === "choix" && e.refus ? `<p class="refus"><b>Refusée.</b> ${math(e.refus.texte)}<br>${math(e.refus.message)}</p>` : ""}
@@ -173,7 +171,7 @@ function section(e, n, jouable) {
   }
   if (!jouable) return `<section class="etape">${titre()}<p>${math(e.question)}</p></section>`;
   const refus = e.refus
-    ? `<p class="refus" id="refus"><b>Refusée :</b> ${e.type === "choix" ? math(e.refus.texte) + "<br>" : `${esc(e.refus.texte)}. `}${math(e.refus.message)}</p>`
+    ? `<p class="refus" id="refus"><b>Refusée :</b> ${e.type === "choix" ? math(e.refus.texte) + "<br>" : `${math(`$${e.membre}${e.refus.texte}$`)}. `}${math(e.refus.message)}</p>`
     : "";
   if (e.type === "choix")
     return `<section class="etape" data-id="${e.id}">${titre(`${e.enJeu} points en jeu`)}<p>${math(e.question)}</p><div id="figures"></div>${refus}
@@ -184,9 +182,10 @@ function section(e, n, jouable) {
  <div class="colonnes"><div>
  <p>${math(e.question)}</p>
  ${vues[e.id].rappel ? `<p>${math(vues[e.id].rappel(data.ateliers.find((a) => a.id === choisi)))}</p>` : ""}
- <form id="formule"><label for="x" class="gris">Votre formule</label>
- <div class="saisie">${math(`$${e.membre}$`)}<input id="x" name="x" maxlength="${LONGUEUR}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="lecture"></div>
- <div class="lecture" id="lecture"></div>
+ <form id="formule"><p class="gris">Votre formule</p>
+ <div class="saisie">${math(`$${e.membre}$`)}<div id="champ" class="champ">Chargement du champ…</div></div>
+ <p id="aide"><small></small></p>
+ <div role="status" id="lecture"></div>
  <div class="actions"><button id="essayer">${vues[e.id].bouton}</button>
  <button type="button" class="primary" id="valider">Valider</button></div></form>
  <p id="regle"><small>Essayer est libre. Une validation refusée coûte 2 points.</small></p>
@@ -195,37 +194,57 @@ function section(e, n, jouable) {
  </div><div id="figures"></div></div></section>`;
 }
 
-function brancherFormule(e, vue, dessiner) {
-  const champ = $("#x");
-  champ.value = cache.read(auth.token + "." + e.id)?.x ?? "";
+const AIDES = {
+  maths: "Au clavier : / pour une fraction, ^ pour un exposant, « racine » pour une racine. Les flèches font sortir d’une case.",
+  texte: "Champ simplifié. Exemple d’écriture : 3*sqrt(n)/2 ou e^(n+1).",
+};
+async function brancherFormule(e, vue, dessiner) {
+  const libelle = "Votre formule, " + { t: "en fonction de t", U: "en fonction de U", Mn: "en fonction de M et n", n: "en fonction de n" }[e.variable];
+  let texte = cache.read(auth.token + "." + e.id)?.x ?? "";
+  const dire = (message) => ($("#lecture").innerHTML = message ? `<p class="refus"><b>À reprendre.</b> ${math(message)}</p>` : "");
   // On valide ce que l’on a regardé : la formule doit avoir été essayée telle quelle.
   const actualiser = () => {
-    $("#lecture").innerHTML = saisieLue(e, champ.value);
-    const vu = essais.get(e.id)?.texte === champ.value;
-    $("#valider").disabled = !vu || e.refus?.texte === champ.value.trim();
+    const vu = Boolean(texte) && essais.get(e.id)?.texte === texte;
+    $("#valider").disabled = !vu || e.refus?.texte === ecriture(texte);
     $("#valider").title = vu ? "" : "Essayez d’abord cette formule.";
   };
-  champ.oninput = () => {
-    sync.draft(e.id, { x: champ.value });
-    actualiser();
-  };
-  $("#formule").onsubmit = (ev) => {
-    ev.preventDefault();
-    notify("");
+  const essayer = () => {
     try {
-      const f = lecture(champ.value, e);
+      const f = lecture(texte, e);
       if (vue.exige && !f.contient(vue.exige[0])) throw Error(vue.exige[1]);
-      essais.set(e.id, { texte: champ.value, f: f.evaluer, ...vue.essayer?.(f.evaluer) });
+      essais.set(e.id, { texte, tex: `$${f.tex}$`, f: f.evaluer, ...vue.essayer?.(f.evaluer) });
     } catch (err) {
-      return notify(err.message);
+      return dire(err.message);
     }
+    dire("");
+    fermerClavier();
     actualiser();
     dessiner();
   };
-  $("#valider").onclick = () => envoyer(e.id, champ.value);
+  $("#formule").onsubmit = (ev) => {
+    ev.preventDefault();
+    essayer();
+  };
+  $("#valider").onclick = () => envoyer(e.id, texte);
   if ($("#correction"))
     $("#correction").onclick = () => command(async () => apply(await call({ ...auth, action: "correction", i: e.id })));
   actualiser();
+  const pose = await monterChamp($("#champ"), {
+    saisie: e.saisie,
+    libelle,
+    valeur: texte,
+    surSaisie(nouveau) {
+      if (nouveau === texte) return;
+      texte = nouveau;
+      dire("");
+      if (texte.length <= LONGUEUR) sync.draft(e.id, { x: texte });
+      actualiser();
+    },
+    surValidation: essayer,
+  });
+  if (!pose) return;
+  champ = pose;
+  $("#aide small").textContent = AIDES[pose.texte ? "texte" : "maths"];
 }
 
 function brancherChoix(e) {
@@ -246,11 +265,12 @@ function envoyer(i, x) {
 // ---- Enseignant -----------------------------------------------------------
 
 function dashboard() {
+  demonter();
   choisi ??= data.ateliers[0].id;
   const action = data.status === "waiting" ? "start" : "close";
   const { etapes } = data.ateliers.find((a) => a.id === choisi);
   const etape = (id) => etapes.find((e) => e.id === id);
-  const reponse = (id, texte) => (etape(id).type === "choix" ? math(texte) : esc(texte));
+  const reponse = (id, texte) => math(etape(id).type === "choix" ? texte : `$${texte}$`);
   const cellule = ({ id, etat, errors, dernier }) => {
     const erreurs = errors ? `, ${pluriel(errors, "erreur")}` : "";
     if (etat === "fermee") return "";

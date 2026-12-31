@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import references from "../exercices/references.json" with { type: "json" };
-import { lire, LONGUEUR, VARIABLES } from "../public/formule.js";
+import { ecriture, lire, LONGUEUR, VARIABLES } from "../public/formule.js";
 import { ecart, loi, moyenne } from "../engine/jugement.js";
 import { atelierDe, ateliers, etape } from "../engine/etapes.js";
 import { attente, cauchy, ecartNormal, largeurCentrale, moyennes, repartitionNormale, repartitionSomme } from "../public/lois.js";
@@ -15,34 +15,26 @@ const { situation } = atelierDe("repartition");
 const juger = (id, x) => etape(id).juger([0, 1, 2, 3], x);
 const pres = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} au lieu de ${b}`);
 
-test("Lecture : priorités, virgule, produit sous-entendu et formule réécrite", () => {
-  pres(u("2+3*4^2").evaluer(0), 50);
-  pres(u("-2^2").evaluer(0), -4);
-  pres(u("2^-1").evaluer(0), 0.5);
-  pres(u("8/4/2").evaluer(0), 1);
-  pres(u("5-2-1").evaluer(0), 2);
+test("Lecture : LaTeX du champ, texte de secours et écriture affichée", () => {
+  pres(u("-\\frac{\\ln\\left(1-U\\right)}{2}").evaluer(0.3), -0.5 * Math.log(0.7));
   pres(u("-0,5ln(1−U)").evaluer(0.3), -0.5 * Math.log(0.7));
-  pres(u("2(1-U)").evaluer(0.25), 1.5);
-  pres(t("e^(-2x)").evaluer(0.7), Math.exp(-1.4));
-  assert.equal(u("-ln(1-U)/2").tex, "\\dfrac{-\\ln\\left(1-U\\right)}{2}");
-  assert.equal(u("2-(1-U)").tex, "2-\\left(1-U\\right)");
-  assert.equal(u("-(1-U)").tex, "-\\left(1-U\\right)");
-  assert.equal(u("(1-U)^2").tex, "\\left(1-U\\right)^{2}");
+  pres(t("e^{-2t}").evaluer(0.7), Math.exp(-1.4));
+  pres(t("e^(-2t)").evaluer(0.7), Math.exp(-1.4));
+  assert.equal(u("1-e^(-2U)").tex, "1-e^{-2U}");
+  assert.equal(ecriture("\\exponentialE^{ 2 }"), "e^{ 2 }");
 });
 test("Lecture : aucun code exécuté, messages utiles", () => {
   const refuse = (texte, motif, variable = VARIABLES.U) => assert.throws(() => lire(texte, variable), motif);
-  for (const x of ["", " "]) refuse(x, /Saisissez/);
-  for (const x of ["alert(1)", "constructor", "u.constructor", "__proto__", "tostring(U)"]) refuse(x, /inconnu|non reconnu/);
-  refuse("log(U)", /Écrivez ln/);
-  refuse("ln U", /parenthèses après ln/);
-  refuse("rand()", /Écrivez U/);
-  refuse("-ln(1-U", /parenthèse fermante/);
-  refuse("U)", /en trop/);
-  refuse("U*", /incomplète/);
-  refuse("2 3", /mal placé/);
-  refuse("exp(-2t)", /ne connaît que U/);
-  refuse("1-U", /variable est t/, VARIABLES.t);
-  refuse("(".repeat(LONGUEUR + 1), /trop longue/);
+  refuse("", /Saisissez/);
+  for (const x of ["alert(1)", "constructor", "u.constructor", "__proto__", "$U$<b>", "\\href{x}{U}"]) refuse(x, /./);
+  refuse("\\log(U)", /Écrivez ln/);
+  refuse("-\\ln(1-U", /parenthèse fermante/);
+  refuse("\\frac{U}{\\placeholder{}}", /cases vides/);
+  refuse("1/2U", /deux façons/);
+  refuse("e^{-2t}", /ne connaît que \$U/);
+  refuse("1-e^{-\\lambda t}", /valeurs/, VARIABLES.t);
+  refuse("1-u", /variable est \$t/, VARIABLES.t);
+  refuse("1".repeat(LONGUEUR + 1), /trop longue/);
 });
 test("Le TeX porte les questions, les données et les réponses du jeu", () => {
   assert.deepEqual(Object.keys(references), ateliers.map((a) => a.id));
@@ -77,9 +69,9 @@ test("Contrôle indépendant : intégrale de la densité, équation F(t)=U, mome
   pres(moyenne(loi(u("-ln(1-U)/2"))), situation.esperance, 1e-3);
 });
 test("Toutes les écritures justes passent", () => {
-  for (const x of ["1-exp(-2t)", "1-e^(-2t)", "1 - exp(-2*x)", "1-1/exp(2t)", "1-exp(-t)^2", "-(exp(-2t)-1)"])
+  for (const x of ["1-exp(-2t)", "1-e^(-2t)", "1 - exp(-2*t)", "1-1/exp(2t)", "1-exp(-t)^2", "-(exp(-2t)-1)"])
     assert.equal(juger("repartition", x).juste, true, x);
-  for (const x of ["-ln(1-U)/2", "-ln(U)/2", "-0,5*ln(1-u)", "-1/2 ln(U)", "ln(1/U)/2", "ln(1/racine(U))", "-ln(racine(1-U))"])
+  for (const x of ["-ln(1-U)/2", "-ln(U)/2", "-0,5*ln(1-u)", "-\\frac12\\ln(U)", "ln(1/U)/2", "ln(1/racine(U))", "-ln(racine(1-U))"])
     assert.equal(juger("simulateur", x).juste, true, x);
 });
 test("Chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
@@ -109,17 +101,13 @@ test("Le seuil sépare des paramètres voisins, y compris pour une loi à valeur
 });
 
 // ---- Atelier 2 ------------------------------------------------------------
-test("Deux variables : lecture, radical et messages", () => {
+test("Deux variables : ordre des valeurs, lettres présentes et conseils", () => {
   const f = (x) => lire(x, VARIABLES.Mn);
-  pres(f("2√n(M-0,5)").evaluer(0.7, 9), 1.2);
-  pres(f("√(n+7)M").evaluer(2, 9), 8);
-  pres(f("(M-0,5)/(0,5/racine(n))").evaluer(0.7, 9), 1.2);
-  assert.equal(f("2√n(M-0,5)").tex, "2\\,\\sqrt{n}\\,\\left(M-0{,}5\\right)");
-  assert.deepEqual(["M", "n"].map(f("√n").contient), [false, true]);
-  assert.throws(() => f("mn"), /M\*n/);
-  assert.throws(() => f("sigma*M"), /valeur/);
-  assert.throws(() => f("√"), /incomplète/);
-  assert.throws(() => lire("-M", VARIABLES.n), /que de n/);
+  pres(f("\\frac{M-0{,}5}{\\frac{0{,}5}{\\sqrt n}}").evaluer(0.7, 9), 1.2);
+  pres(f("2racine(n)(m-0,5)").evaluer(0.7, 9), 1.2);
+  assert.deepEqual(["M", "n"].map(f("\\sqrt n").contient), [false, true]);
+  assert.throws(() => f("\\sigma M"), /valeurs/);
+  assert.throws(() => lire("-M", VARIABLES.n), /que de \$n/);
 });
 test("Lois : table normale, somme d’attentes et tirages", () => {
   for (const [x, p] of [[0, 0.5], [1, 0.841344746], [1.96, 0.975002105], [-3, 0.001349898]]) pres(repartitionNormale(x), p, 1e-9);
@@ -139,7 +127,7 @@ test("Lois : table normale, somme d’attentes et tirages", () => {
   pres(largeurCentrale(moyennes(20_000, 50, () => cauchy(r))), 2, 0.1);
 });
 test("Centrer et réduire : toute formule de même loi limite passe", () => {
-  for (const x of ["2√n(M-0,5)", "(M-0,5)/(0,5/racine(n))", "(n*M-0,5n)/(0,5√n)", "2√n*M-√n", "2n^0,5*(M-1/2)", "√n(M-0,5)/M", "2√n(0,5-M)"])
+  for (const x of ["2√n(M-0,5)", "(M-0,5)/(0,5/racine(n))", "(n*M-0,5n)/(0,5√n)", "2√n*M-√n", "2n^{0,5}*(M-1/2)", "√n(M-0,5)/M", "2√n(0,5-M)"])
     assert.equal(juger("standardiser", x).juste, true, x);
   for (const x of ["2√30(M-0,5)", "20(M-0,5)", "2√n(M-0,5)*1,02", "2√n(M-0,501)", "2√n(M-0,5)+0,05"])
     assert.equal(juger("standardiser", x).juste, false, x);
@@ -147,7 +135,7 @@ test("Centrer et réduire : toute formule de même loi limite passe", () => {
   for (const x of ["n", "ln(M-0,5)"]) assert.throws(() => juger("standardiser", x));
 });
 test("Borne : seule la plus grande convient", () => {
-  for (const x of ["-√n", "-racine(n)", "-n^0,5", "2√n(0-0,5)", "-n/√n"]) assert.equal(juger("borne", x).juste, true, x);
+  for (const x of ["-√n", "-racine(n)", "-n^{0,5}", "2√n(0-0,5)", "-n/√n"]) assert.equal(juger("borne", x).juste, true, x);
   assert.match(juger("borne", "-√n+0,1").message, /n=1.*\$-0\{,\}9\$/);
   assert.match(juger("borne", "-√n-1").message, /plus grande/);
   assert.throws(() => juger("borne", "ln(-n)"));

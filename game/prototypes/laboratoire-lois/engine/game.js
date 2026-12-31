@@ -29,7 +29,7 @@ function publier(p, e) {
     question: e.question,
     ...(e.type === "choix"
       ? { options: p.ordres[e.id].map((k) => e.propositions[k].texte) }
-      : { variable: e.variable, membre: e.membre, exemples: e.exemples }),
+      : { variable: e.variable, membre: e.membre, saisie: e.saisie }),
     errors,
     refus: essais.at(-1),
     enJeu: e.bareme(errors),
