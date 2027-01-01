@@ -2,11 +2,15 @@
 
 Chaque version correspond à une image `convoi-probabilites:<version>` installée sur le serveur, de la plus récente à la plus ancienne. Pour une nouvelle version, ajouter une entrée en tête et mettre à jour la date de l’accueil dans [public/ui.js](public/ui.js). Suivre le [guide de livraison](../docs/livraison.md#mettre-à-jour-un-jeu).
 
-## À livrer
+## 2027.01.01-1, 1er janvier 2027
 
 **Personnages dans le socle commun.** Les dessins, le tirage et la boîte pour les composer servent maintenant à d’autres jeux. Rien ne change à l’écran.
 
+**Vue 3D.** Les matières sont préparées avant la première image, avec le moteur commun.
+
 **Compatibilité.** Aucun changement de données.
+
+**Retour arrière.** Revenir à l’image 2026.12.29-1 et recharger les onglets suffit.
 
 ## 2026.12.29-1, 29 décembre 2026
 
