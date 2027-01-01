@@ -138,4 +138,6 @@ Le défi 3 est le plus difficile. Il utilise la caractérisation de la convergen
 
 ## Ordre conseillé
 
+**Si le temps manque :** les ateliers 2, 3 et 4, dans cet ordre et sans leurs défis, soit 100 points. Ils couvrent l’inversion, le théorème central limite et l’estimation d’une intégrale. La page les marque « Prioritaire ». S’il ne reste du temps que pour deux, garder les ateliers 2 et 4 : le théorème central limite vient alors du cours. La liste se change dans `public/suivi.js`.
+
 Les ateliers sont tous ouverts dès le départ. L’ordre 1 à 7 suit les besoins : l’atelier 4 utilise le théorème de l’atelier 3, et les ateliers 5 et 6 utilisent l’inversion de l’atelier 2 et l’intervalle de l’atelier 4. L’atelier 7 montre du code qui contient les formules des autres : le garder pour la fin.

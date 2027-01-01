@@ -4,7 +4,7 @@ import { executeSession } from "../../../commun/engine/index.js";
 import { openStore } from "../../../commun/engine/server.js";
 import { play } from "../engine/game.js";
 import { ateliers, etape, etapes } from "../engine/etapes.js";
-import { barre, detail } from "../public/suivi.js";
+import { barre, detail, PRIORITAIRES, suivantDe } from "../public/suivi.js";
 import { statSync } from "node:fs";
 
 const PROGRAMMES = etapes.filter((e) => !e.defi).filter((e) => e.code || ["logarithme", "cumul"].includes(e.id)).map((e) => e.id);
@@ -352,4 +352,20 @@ test("Barre de suivi : étapes, points, défis à part et indications", async (t
   for (const k of [1, 2]) vue = await repondre("lecture", rang(vue, "lecture", k));
   assert.match(texte("attente"), /– 2 3 4 ★ Points de l’atelier 0 \/ 40/);
   assert.match(texte(), /^Ateliers terminés 1 \/ 7 Total des points 27/);
+});
+
+test("Parcours prioritaire : ces ateliers passent d’abord, puis les autres dans l’ordre", () => {
+  const fait = (ids) => ateliers.map((a) => ({ id: a.id, etapes: a.etapes.map((e) => ({ defi: e.defi, etat: !e.defi && ids.includes(a.id) ? "finie" : "ouverte" })) }));
+  const apres = (id, ids = [id]) => {
+    const liste = fait(ids);
+    return suivantDe(liste, liste.find((a) => a.id === id))?.id;
+  };
+  assert(PRIORITAIRES.every((id) => ateliers.some((a) => a.id === id)));
+  assert.equal(apres("premieres"), "attente");
+  assert.equal(apres("attente"), "moyenne");
+  assert.equal(apres("integrale"), "attente");
+  assert.equal(apres("programme"), "attente");
+  assert.equal(apres("integrale", PRIORITAIRES), "tirages");
+  assert.equal(apres("programme", [...PRIORITAIRES, "programme"]), "premieres");
+  assert.equal(apres("programme", ateliers.map((a) => a.id)), undefined);
 });

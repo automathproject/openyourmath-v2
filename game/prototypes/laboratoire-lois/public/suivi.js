@@ -12,6 +12,15 @@ export const finies = (a) => requises(a).filter((e) => e.etat === "finie").lengt
 export const fini = (a) => finies(a) === requises(a).length;
 export const gagnes = (a) => requises(a).reduce((n, e) => n + (e.points ?? 0), 0);
 
+// Quand le temps manque : les trois idées centrales du cours, dans cet ordre.
+export const PRIORITAIRES = ["attente", "moyenne", "integrale"];
+export const aFaireDabord = (a) => PRIORITAIRES.includes(a.id) && !fini(a);
+// Après un atelier : le prochain à finir, les prioritaires d’abord, en reprenant au début après le dernier.
+export function suivantDe(ateliers, atelier) {
+  const rang = ateliers.indexOf(atelier), autres = [...ateliers.slice(rang + 1), ...ateliers.slice(0, rang)];
+  return autres.find(aFaireDabord) ?? autres.find((a) => !fini(a));
+}
+
 // D’où viennent les points d’une étape finie : « 7 points · 1 erreur · 2 indications ».
 export const detail = ({ points, errors, indicationsVues: aides }) =>
   [points ? pluriel(points, "point") : "Corrigée, 0 point", errors && pluriel(errors, "erreur"), aides && pluriel(aides, "indication")].filter(Boolean).join(" · ");

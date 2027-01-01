@@ -73,6 +73,7 @@ try {
 
   // Élève seul, grand écran : erreur, correction, réussite.
   const a = await page({ width: 1200, height: 800 });
+  assert.deepEqual(await a.locator(".carte:has(.priorite)").evaluateAll((l) => l.map((b) => b.dataset.atelier)), ["attente", "moyenne", "integrale"]);
   await capture(a, "accueil");
   await ouvrir(a, "attente");
   await a.waitForSelector("#choix");
@@ -197,9 +198,13 @@ try {
   await c.getByText("Terminé", { exact: true }).waitFor();
   assert.equal(await c.locator(".cartes .carte").count(), 7);
   await c.waitForFunction(() => [...document.querySelectorAll(".carte img")].every((i) => i.naturalWidth > 0));
+  assert.equal(await c.locator(".priorite").count(), 2, "Un atelier prioritaire terminé perd sa marque");
   await capture(c, "cartes");
   await c.goForward();
   await c.waitForSelector("#bilan");
+  assert.equal(await c.locator("#suite .carte").getAttribute("data-atelier"), "integrale");
+  assert(await c.evaluate(() => Boolean(document.querySelector("#suite").compareDocumentPosition(document.querySelector("[data-id=maximum]")) & 4)), "L’atelier prioritaire passe avant le défi");
+  await capture(c, "suite");
 
   // Atelier 4, sur grand écran puis au téléphone.
   const { suivante: d, code: cleD } = await (async () => {

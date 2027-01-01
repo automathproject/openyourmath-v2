@@ -602,7 +602,7 @@ nav button[aria-current] {
   border-color: var(--accent);
   font-weight: 700;
 }
-/* Les six ateliers : une carte illustrée chacun. */
+/* Les ateliers : une carte illustrée chacun. */
 .cartes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
@@ -648,6 +648,15 @@ nav button[aria-current] {
   font-family: Cond, sans-serif;
   font-size: 1.3rem;
   line-height: 1.2;
+}
+.priorite {
+  align-self: flex-start;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .etat {
   display: flex;

@@ -2,6 +2,14 @@
 
 Chaque version correspond à une image `laboratoire-lois:<version>` installée sur le serveur. Suivre le [guide de livraison](../../docs/livraison.md#mettre-à-jour-un-jeu).
 
+## À livrer
+
+**Parcours prioritaire.** Les ateliers 2, 3 et 4 portent la marque « Prioritaire » tant qu’ils ne sont pas terminés. À la fin d’un atelier, la page propose d’abord le prochain prioritaire, avant le défi. Tous les ateliers restent ouverts et les points ne changent pas.
+
+**Correction.** Une indication de « Lire un programme » renvoyait à l’atelier 1 pour la loi de Cauchy, qui se simule désormais dans l’atelier 2.
+
+**Reprise.** Aucun changement dans les parties enregistrées.
+
 ## 2027.01.01-1, sept ateliers et barre de suivi
 
 **Nouvel atelier, « Choisir ses tirages ».** Il vient en cinquième place, après « Estimer une intégrale » ; « Viser juste » et « Lire un programme » deviennent les ateliers 6 et 7. Une intégrale jusqu’à l’infini, une intégrale double, un intervalle de confiance trompeur, et en défi l’échantillonnage préférentiel. Le total passe à 230 points, plus 70 pour les défis.

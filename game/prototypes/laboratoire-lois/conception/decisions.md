@@ -53,6 +53,8 @@
 | D50 | L’échantillonnage préférentiel devient le défi de l’atelier, pour garder un défi par atelier (D43) | Proposition de l’IA | À valider à l’écran |
 | D51 | Intervalle trompeur sur $\int_0^1 x^{-2/3}\,\mathrm dx$, et non $\int_0^1 x^{-1/2}\,\mathrm dx$ : avec ce dernier, la part d’intervalles justes remonte lentement vers $95$ %, et la réponse « il faut plus de tirages » serait défendable | Correction de l’IA après simulation | À valider à l’écran |
 | D52 | Image de l’atelier : un terrain jalonné de fanions, plus serrés d’un côté | Dessin fourni par le concepteur, d’après une description de l’IA | Validé |
+| D53 | Aider les élèves les plus lents à choisir leurs ateliers | Demande du concepteur | Validé |
+| D54 | Ateliers 2, 3 et 4 prioritaires, sans leurs défis : inversion, théorème central limite, Monte-Carlo. Une marque et un conseil, sans rien verrouiller | Proposition de l’IA, acceptée par le concepteur | Validé |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

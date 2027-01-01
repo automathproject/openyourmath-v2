@@ -141,7 +141,7 @@ export const indications = {
     "Une attente exponentielle est positive et peut être aussi longue que l’on veut. Quelles lignes ne respectent pas cela ?",
   ],
   normalisation: [
-    "Dans l’atelier 1, vous avez vu la part des valeurs d’une loi de Cauchy qui sortent de $[-20,20]$. Que deviennent-elles sur ce graphique ?",
+    "Une loi de Cauchy donne parfois des valeurs énormes : vous en avez simulé dans l’atelier 2. Que deviennent, sur ce graphique, celles qui sortent de $[-20,20]$ ?",
     "L’aire sous la courbe entre $-20$ et $20$ est la probabilité de tomber dans cet intervalle. Comparez-la à l’aire totale des barres.",
   ],
   cumul: [

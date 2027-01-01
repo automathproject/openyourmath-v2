@@ -8,7 +8,7 @@ import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
 import { ecriture, lire, LONGUEUR, VARIABLES } from "./formule.js";
 import { fermerClavier, monterChamp } from "./saisie.js";
-import { barre, defiDe, detail, fini, finies, gagnes, nombre, pluriel, requises } from "./suivi.js";
+import { aFaireDabord, barre, defiDe, detail, fini, finies, gagnes, nombre, pluriel, PRIORITAIRES, requises, suivantDe } from "./suivi.js";
 import { vues } from "./vues.js";
 
 const $ = (s) => document.querySelector(s);
@@ -35,10 +35,11 @@ const CARTES = {
   largage: ["Viser juste", "Simuler un largage autour d’un but."],
   programme: ["Lire un programme", "Trouver les erreurs d’un code Python. À faire en dernier."],
 };
-const carte = (id, etat = "", classe = "") => {
+const carte = (id, etat = "", classe = "", prioritaire = PRIORITAIRES.includes(id)) => {
   const [titre, promesse] = CARTES[id];
-  return `<button type="button" class="carte ${classe}" data-atelier="${id}"><img src="decors/${id}-carte.webp" alt="" width="720" height="480" /><span class="corps"><b>${Object.keys(CARTES).indexOf(id) + 1}. ${titre}</b><span>${promesse}</span>${etat && `<span class="etat">${etat}</span>`}</span></button>`;
+  return `<button type="button" class="carte ${classe}" data-atelier="${id}"><img src="decors/${id}-carte.webp" alt="" width="720" height="480" /><span class="corps">${prioritaire ? '<span class="priorite">Prioritaire</span>' : ""}<b>${Object.keys(CARTES).indexOf(id) + 1}. ${titre}</b><span>${promesse}</span>${etat && `<span class="etat">${etat}</span>`}</span></button>`;
 };
+const CONSEIL = "Si le temps vous manque, faites d’abord les trois ateliers prioritaires, dans l’ordre, sans leurs défis.";
 const cartes = (boutons) => `<ul class="cartes">${boutons.map((b) => `<li>${b}</li>`).join("")}</ul>`;
 const codeDe = (e) => (e.code ? blocPython(e.code) : "");
 // essais : par étape, la dernière formule expérimentée et ce qu’elle a produit.
@@ -75,6 +76,7 @@ function home() {
  ${recent.length ? '<h2>Mes parties</h2><div id="recent"></div>' : ""}
  <h2>${recent.length ? "Nouvelle partie : choisissez un atelier" : "Choisissez un atelier"}</h2>
  <label class="memo"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil</label>
+ <p>${CONSEIL}</p>
  ${cartes(Object.keys(CARTES).map((id) => carte(id)))}
  <details><summary>Rejoindre une séance</summary>
  <form id="join"><label>Code de séance<input name="code" required maxlength="6" autocomplete="off"></label>
@@ -166,16 +168,15 @@ function player() {
   if (!atelier) return choix();
   const { situation, etapes } = atelier;
   const ouverte = etapes.find((e) => e.etat === "ouverte");
-  // Une fois l’atelier fini : le prochain qui ne l’est pas, en reprenant au début après le dernier.
-  const rang = ateliers.indexOf(atelier);
-  const suivant = [...ateliers.slice(rang + 1), ...ateliers.slice(0, rang)].find((a) => !fini(a));
+  // Tant qu’il reste un atelier prioritaire, il passe avant le défi.
+  const suivant = suivantDe(ateliers, atelier), presse = suivant && aFaireDabord(suivant);
+  const suite = atelier.bilan && suivant ? `<section class="etape" id="suite"><h2>Atelier suivant</h2>${presse && defiDe(atelier).etat !== "finie" ? "<p>Il est prioritaire : le défi ci-dessous peut attendre.</p>" : ""}${carte(suivant.id, avancement(suivant), "seule", presse)}</section>` : "";
   $("#game").innerHTML = `${barre(data, atelier)}${decor(atelier.id)}
  <div class="situation"><div><h1 tabindex="-1">${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div></div>
  ${atelier.ouverture ? parler(atelier.ouverture) : ""}
  ${requises(atelier).map((e, k) => section(e, k + 1, jouable)).join("")}
  ${atelier.bilan ? `<section class="etape" id="bilan">${atelier.cloture ? parler(atelier.cloture) : ""}<h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p></section>` : ""}
- ${section(defiDe(atelier), 0, jouable)}
- ${atelier.bilan && suivant ? `<section class="etape"><h2>Atelier suivant</h2>${carte(suivant.id, avancement(suivant), "seule")}</section>` : ""}
+ ${presse ? suite : ""}${section(defiDe(atelier), 0, jouable)}${presse ? "" : suite}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
   $("#tous").onclick = () => ouvrir();
   for (const b of document.querySelectorAll("[data-etape]")) b.onclick = () => rejoindre(b.dataset.etape);
@@ -213,8 +214,8 @@ const avancement = (a) => {
 function choix() {
   const { ateliers, status } = data, n = ateliers.filter(fini).length;
   $("#game").innerHTML = `${barre(data)}<div class="situation"><div><h1 tabindex="-1">Avant le départ du convoi</h1>
- <p>${n === ateliers.length ? "Les sept ateliers sont terminés : le simulateur est prêt." : "Chaque atelier ajoute une pièce au simulateur. Commencez par celui que vous voulez ; le dernier relit le travail des autres."}</p></div></div>
- ${cartes(ateliers.map((a) => carte(a.id, avancement(a), fini(a) ? "finie" : "")))}
+ <p>${n === ateliers.length ? "Les sept ateliers sont terminés : le simulateur est prêt." : ateliers.some(aFaireDabord) ? `Chaque atelier ajoute une pièce au simulateur. ${CONSEIL}` : "Les ateliers prioritaires sont terminés. Choisissez un autre atelier ou relevez un défi ; le dernier atelier relit le travail des autres."}</p></div></div>
+ ${cartes(ateliers.map((a) => carte(a.id, avancement(a), fini(a) ? "finie" : "", aFaireDabord(a))))}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
   brancherCartes();
 }
