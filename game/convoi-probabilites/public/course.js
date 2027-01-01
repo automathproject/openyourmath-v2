@@ -2,7 +2,7 @@
 // Un camion avance avec les points, comme le classement : répondre vite et faux ne le
 // fait pas avancer.
 import { esc } from "./kit/forms.js";
-import { camion, CHOIX, dessinCamion, grade, tete } from "./personnage.js";
+import { camion, CHOIX, dessinCamion, grade, tete } from "./kit/personnage.js";
 
 const MONTRES = 6;
 const points = (n) => n.toLocaleString("fr-FR").replace("-", "−");

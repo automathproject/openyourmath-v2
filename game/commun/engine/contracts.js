@@ -5,7 +5,7 @@
  * @typedef {{gameId:string, schemaVersion:number, scenarioVersion:number, legacy?:(state:any)=>boolean}} Format
  * @typedef {{version:number, values:Record<string,string>}} Draft
  * @typedef {{drafts?:Record<StepId,Draft>, clues?:Record<StepId,string[]>}} Progress
- * @typedef {{id:string,name:string,token:string,seen:number,started:number|null,progress?:Progress}} Player
+ * @typedef {{id:string,name:string,token:string,seen:number,started:number|null,classe?:string,progress?:Progress}} Player
  * @typedef {{code:string, solo:boolean, status:string, players:Player[], log:object[], timing?:string, teachers?:string[], challenge?:any, gameId?:string, schemaVersion?:number, scenarioVersion?:number}} GameState
  * @typedef {{id:string,name:string,score:number,done:number,errors:number,time:number,avatar?:string}} Summary
  * @typedef {{code:string,solo:boolean,status:string,route:StepId[],board:Summary[],teacher:boolean,token?:string}} PublicView
@@ -28,6 +28,7 @@
  * @property {(state:GameState,player:Player,id:StepId)=>boolean} [canCollect]
  * @property {(state:GameState,player:Player,id:StepId)=>string[]|undefined} [draftFields]
  * @property {(state:GameState,player:Player,q:Command)=>void} [setAvatar] Contrôle (type, longueur, valeurs permises) et enregistre l’apparence choisie : elle s’affiche chez les autres joueurs d’un défi, qui la reçoivent dans le classement par summary. Sans effet sur la partie. Absente, l’action est refusée.
+ * @property {boolean} [classes] Accepte une classe facultative, à l’inscription (champ classe) ou par l’action « classe ». À rendre dans view : player.classe.
  * @property {ChallengeRules} [challenge] Présent si le jeu accepte des défis à durée limitée.
  *
  * Un défi est une séance dont state.challenge est défini avant setup. content liste les

@@ -1,8 +1,9 @@
 // Le personnage d’un joueur, sans effet sur le jeu. Il voyage en treize signes, un par
 // réglage : le rang du choix en base 36, dans l’ordre de CHOIX (public/personnage.js).
-// Un test compare les deux listes. Une liste ne peut que s’allonger : les parties
+// Un test compare les deux listes. Un jeu le branche avec setAvatar (voir contracts.js). Une liste ne peut que s’allonger : les parties
 // enregistrées gardent leurs rangs.
-import { must, random } from "../../commun/engine/index.js";
+import { random } from "./random.js";
+import { must } from "./platform/sessions.js";
 
 export const tailles = {
   indicatif: 12, visage: 6, coiffure: 9, couleur: 6, yeux: 6, teint: 6,

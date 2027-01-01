@@ -381,4 +381,5 @@ test("Une apparence se choisit dès l’attente, contrôlée par le jeu et vue d
   // Un jeu sans personnages refuse l’action.
   const g = table(), max = g.do(undefined, "join", { name: "Max" });
   assert.throws(() => g.do(max.token, "avatar", { avatar: "bleu" }), /pas de personnages/);
+  assert.throws(() => g.do(max.token, "classe", { classe: "1A" }), /ne demande pas la classe/);
 });

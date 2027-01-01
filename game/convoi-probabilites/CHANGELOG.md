@@ -2,6 +2,12 @@
 
 Chaque version correspond à une image `convoi-probabilites:<version>` installée sur le serveur, de la plus récente à la plus ancienne. Pour une nouvelle version, ajouter une entrée en tête et mettre à jour la date de l’accueil dans [public/ui.js](public/ui.js). Suivre le [guide de livraison](../docs/livraison.md#mettre-à-jour-un-jeu).
 
+## À livrer
+
+**Personnages dans le socle commun.** Les dessins, le tirage et la boîte pour les composer servent maintenant à d’autres jeux. Rien ne change à l’écran.
+
+**Compatibilité.** Aucun changement de données.
+
 ## 2026.12.29-1, 29 décembre 2026
 
 **Retrouver sa partie.** Qui rejoint un défi sans mémoriser sa partie reçoit aussitôt son code de reprise, à copier ou à noter. Le lien du défi propose « J’ai déjà une partie ». Quitter une partie non mémorisée, même en solo ou en classe, rappelle le code et demande confirmation. Une partie peut être mémorisée après coup.

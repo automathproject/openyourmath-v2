@@ -1,7 +1,7 @@
 import { checkState, stamp } from "./versions.js";
 import { administer } from "./administration.js";
 import { must, createSession } from "./sessions.js";
-import { join, addPlayer, findPlayer } from "./players.js";
+import { join, addPlayer, findPlayer, setClass } from "./players.js";
 import { pulse } from "./timing.js";
 import { collect, saveDraft } from "./progress.js";
 import { isTeacher } from "../teacher.js";
@@ -69,6 +69,8 @@ export function createGame(scenario) {
       );
       const known = findPlayer(state, token);
       who = join(state, q, now, scenario.initialize);
+      if (scenario.classes && q.classe !== undefined)
+        setClass(state, who, q.classe);
       if (contest && known !== who) {
         challenge.enroll(state, who, q.team);
         challenge.tell(state, now, "join", { who: who.id });
@@ -112,6 +114,9 @@ export function createGame(scenario) {
           if (action === "avatar") {
             must(scenario.setAvatar, "Ce jeu n’a pas de personnages.");
             scenario.setAvatar(state, who, q);
+          } else if (action === "classe") {
+            must(scenario.classes, "Ce jeu ne demande pas la classe.");
+            setClass(state, who, q.classe);
           } else {
             must(
               state.status === "live",

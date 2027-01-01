@@ -1,0 +1,4 @@
+/* La classe du joueur (classe.js). Couleurs de base.css. */
+.classe,p.ma-classe {color:var(--muted)} .classe {font-weight:400}
+.ma-classe {margin:0} .ma-classe summary {cursor:pointer}
+.ma-classe form {display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;margin-top:.4rem} .ma-classe input {display:block;width:11rem;max-width:100%}

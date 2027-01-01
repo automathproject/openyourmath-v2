@@ -29,6 +29,21 @@ export function addPlayer(s, name, now, initialize) {
   return player;
 }
 
+// Facultative. « 1 a » rejoint « 1A » si un autre joueur l’a déjà écrit ainsi.
+const memeClasse = (a, b) => norm(a).replace(/\s/g, "") === norm(b).replace(/\s/g, "");
+export function setClass(s, player, text) {
+  must(
+    typeof text === "string" && text.length <= 24 && !/[\x00-\x1f]/.test(text),
+    "Classe invalide.",
+  );
+  const classe = text.normalize("NFC").trim().replace(/\s+/g, " ");
+  if (!classe) return void delete player.classe;
+  const autre = s.players.find(
+    (p) => p !== player && p.classe && memeClasse(p.classe, classe),
+  );
+  player.classe = autre?.classe ?? classe;
+}
+
 export function join(s, { name, token }, now, initialize) {
   must(!s.solo && s.status !== "closed", "Cette partie est terminée.");
   must(typeof name === "string", "Nom requis.");

@@ -19,8 +19,8 @@ import { ecranEnseignant } from "./classe.js";
 import { challenges, linked, unlink } from "./kit/platform/challenge.js";
 import { MISSIONS, MOTS } from "./defi.js";
 import { creerCourse } from "./course.js";
-import { composer } from "./composer.js";
-import { camion, grade, indicatif, tete, valide } from "./personnage.js";
+import { composer, retrouver } from "./kit/composer.js";
+import { camion, grade, indicatif, tete } from "./kit/personnage.js";
 import { vue3d } from "./vue3d.js";
 import { essais } from "./essais.js";
 import { ecran } from "./ecran.js";
@@ -76,14 +76,11 @@ const organise = () => data?.challenge?.me.spectator;
 // Les autres joueurs du défi, en camions : dans la salle de veille ou au-dessus du classement.
 const course = creerCourse();
 const enJeu = () => data.missions.filter((m) => !m.hors);
-// Le personnage du joueur, sans effet sur la partie. L’appareil se souvient du dernier
-// choix et le propose à la partie suivante.
-const PERSONNAGE = "oym.proba.personnage";
+// Le personnage du joueur, sans effet sur la partie.
 const composerPersonnage = composer({
   boite: $("#composer"),
   async garder(code) {
     const vue = await call({ ...auth, action: "avatar", avatar: code });
-    localStorage.setItem(PERSONNAGE, code);
     data = vue;
     sync.update(vue);
     salle(true);
@@ -93,12 +90,6 @@ const composerPersonnage = composer({
 document.addEventListener("click", (ev) => {
   if (ev.target.closest?.("[data-perso]") && data?.me) composerPersonnage(data.me.avatar, data.solo ? "" : data.me.name);
 });
-async function retrouver(vue) {
-  const garde = localStorage.getItem(PERSONNAGE);
-  if (!vue.token || vue.teacher || vue.challenge?.me.spectator || vue.status === "closed" || !valide(garde) || garde === vue.me.avatar) return vue;
-  // Une apparence : la partie s’ouvre même si cet envoi échoue.
-  return { ...(await call({ code: vue.code, token: vue.token, action: "avatar", avatar: garde }).catch(() => vue)), token: vue.token };
-}
 const fiche = ({ avatar, name }) => `<div class="fiche-perso"><p><b>${data.solo ? `${grade(avatar).nom} ${indicatif(avatar).nom}` : `${grade(avatar).abrege} ${esc(name)}`}</b><small>${data.solo ? "" : `${indicatif(avatar).nom}, `}${indicatif(avatar).metier}</small></p>${camion(avatar)}<button type="button" data-perso>Changer</button></div>`;
 
 // Deux présentations du même jeu : la vallée en relief ou la carte dessinée.
@@ -303,7 +294,7 @@ ${parties.length ? `<section class="carte" id="parties"><h2>Mes parties</h2><ul 
 const entrer = (q, garder = "#remember") =>
   commande(() => entree(q, !!q.token || $(garder).checked));
 async function entree(q, garde) {
-    const vue = await retrouver(await call(q));
+    const vue = await retrouver(await call(q), call);
     unlink();
     notify("");
     auth = {

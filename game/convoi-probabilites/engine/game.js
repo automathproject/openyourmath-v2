@@ -12,7 +12,7 @@ import { fiches } from "./fiches.js";
 import { appeler, radio } from "./indices.js";
 import { rejouer } from "./nuit.js";
 import { regles } from "./defi.js";
-import { choisir, personnage } from "./personnage.js";
+import { choisir, personnage } from "../../commun/engine/personnage.js";
 import { accessible, bonusActif, bonusEnJeu, chronometrer, crediter, ouvrir, partir, regleBonus, suivi, tableau } from "./classe.js";
 
 // Barème validé (D18) : tous les points au premier essai, la moitié au
