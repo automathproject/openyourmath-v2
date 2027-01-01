@@ -31,12 +31,12 @@ export function barre({ ateliers }, atelier) {
   const defis = toutes.filter((e) => e.defi && e.etat === "finie");
   const faits = `${ateliers.filter(fini).length} / ${ateliers.length}`;
   const mesures = [
-    atelier ? ["Atelier", `<b id="score">${nombre(gagnes(atelier))}</b> / ${atelier.sur}`] : ["Ateliers terminés", `<b>${faits}</b>`],
-    ["Total", `<b id="total">${nombre(somme(ateliers, gagnes))}</b> / ${somme(ateliers, (a) => a.sur)}`],
-    defis.length && ["Défis", `<b>${nombre(somme(defis, (e) => e.points))}</b> / ${10 * defis.length}`],
+    atelier ? ["Points de l’atelier", `<b id="score">${nombre(gagnes(atelier))}</b> / ${atelier.sur}`] : ["Ateliers terminés", `<b>${faits}</b>`],
+    ["Total des points", `<b id="total">${nombre(somme(ateliers, gagnes))}</b> / ${somme(ateliers, (a) => a.sur)}`],
+    defis.length && ["Points des défis", `<b>${nombre(somme(defis, (e) => e.points))}</b> / ${10 * defis.length}`],
     ["Indications", `<b id="vues">${somme(toutes, (e) => e.indicationsVues)}</b>`],
   ].filter(Boolean);
   return `<div class="suivi" role="navigation" aria-label="Ma progression">${
     atelier ? `<button type="button" id="tous" aria-label="Tous les ateliers">←<span> Tous les ateliers</span></button><ol>${atelier.etapes.map(puce).join("")}</ol>` : ""
-  }<dl>${mesures.map(([nom, valeur]) => `<div${nom === "Défis" ? ' class="defis"' : ""}><dt>${nom}</dt><dd>${valeur}</dd></div>`).join("")}</dl></div>`;
+  }<dl>${mesures.map(([nom, valeur]) => `<div${nom === "Points des défis" ? ' class="defis"' : ""}><dt>${nom}</dt><dd>${valeur}</dd></div>`).join("")}</dl></div>`;
 }

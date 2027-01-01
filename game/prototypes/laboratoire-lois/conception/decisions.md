@@ -48,6 +48,7 @@
 | D45 | Trois indications par défi, 2 points chacune : l’idée, l’équation, puis le dernier calcul. Réussir rapporte toujours au moins 1 point | Proposition de l’IA | Hypothèse, à éprouver en classe |
 | D46 | Une barre de suivi pour l’élève : avancement, points, indications | Demande du concepteur | Validé |
 | D47 | Elle reprend les cases par étape du Convoi (réussie, corrigée, en cours) et remplace le score placé près du titre. Les défis y sont comptés à part. Pas de rang ni de comparaison entre élèves | Proposition de l’IA | À valider à l’écran |
+| D48 | Les libellés de la barre disent ce qui est compté : « Points de l’atelier », « Total des points », « Points des défis », et « Ateliers terminés » sur la page des ateliers | Remarque du concepteur : deux « atelier » prêtaient à confusion | À valider à l’écran |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

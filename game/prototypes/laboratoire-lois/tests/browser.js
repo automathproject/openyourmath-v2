@@ -374,7 +374,7 @@ try {
   assert.equal(await e.locator("pre.python .py-fonction").count(), 5);
   await e.getByText("coûte 0,5 point, une seule fois").waitFor();
   await capture(e, "graine-mobile");
-  assert((await e.locator(".suivi").boundingBox()).height < 100, "barre trop haute sur téléphone");
+  assert((await e.locator(".suivi").boundingBox()).height < 120, "barre trop haute sur téléphone");
   const repondre = async (texte, suivante) => {
     await e.locator("#choix label", { hasText: texte }).click();
     await e.click("#choix button.primary");

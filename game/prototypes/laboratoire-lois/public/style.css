@@ -150,7 +150,7 @@ footer {
 }
 /* Barre de suivi : elle reste en haut pendant le défilement. */
 html {
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 8rem;
 }
 .suivi {
   position: sticky;

@@ -319,21 +319,21 @@ test("Barre de suivi : étapes, points, défis à part et indications", async (t
   let vue = await send("solo");
   const { code, token } = vue, { repondre } = joueur(send, vue);
   const texte = (a) => barre(vue, a && vue.ateliers.find((x) => x.id === a)).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  assert.equal(texte(), "Ateliers terminés 0 / 6 Total 0 / 200 Indications 0");
-  assert.match(texte("premieres"), /1 2 3 ★ Atelier 0 \/ 30 Total 0 \/ 200 Indications 0$/);
+  assert.equal(texte(), "Ateliers terminés 0 / 6 Total des points 0 / 200 Indications 0");
+  assert.match(texte("premieres"), /1 2 3 ★ Points de l’atelier 0 \/ 30 Total des points 0 \/ 200 Indications 0$/);
   for (const n of [0, 1]) await send("indication", { code, token, i: "uniforme", rang: n });
   await repondre("uniforme", "15+40U");
   vue = await repondre("uniforme", "15+25U");
   // Le nombre d’indications reste affiché une fois l’étape finie.
   assert.equal(detail(vue.ateliers[0].etapes[0]), "7 points · 1 erreur · 2 indications");
-  assert.match(texte("premieres"), /✓ 2 3 ★ Atelier 7 \/ 30 Total 7 \/ 200 Indications 2$/);
+  assert.match(texte("premieres"), /✓ 2 3 ★ Points de l’atelier 7 \/ 30 Total des points 7 \/ 200 Indications 2$/);
   assert.match(barre(vue, vue.ateliers[0]), /aria-label="Étape 2 : à faire, 10 points en jeu"/);
   assert.match(barre(vue, vue.ateliers[0]), /aria-label="Étape 3 : pas encore ouverte"[^>]* disabled/);
   vue = await repondre("bernoulli", rang(vue, "bernoulli"));
   vue = await repondre("proportion", "0,4/√n");
   vue = await repondre("dernier", "15+25racine(U)");
-  assert.match(texte("premieres"), /✓ ✓ ✓ ✓ Atelier 27 \/ 30 Total 27 \/ 200 Défis 10 \/ 10 Indications 2$/);
+  assert.match(texte("premieres"), /✓ ✓ ✓ ✓ Points de l’atelier 27 \/ 30 Total des points 27 \/ 200 Points des défis 10 \/ 10 Indications 2$/);
   for (const k of [1, 2]) vue = await repondre("lecture", rang(vue, "lecture", k));
-  assert.match(texte("attente"), /– 2 3 4 ★ Atelier 0 \/ 40/);
-  assert.match(texte(), /^Ateliers terminés 1 \/ 6 Total 27/);
+  assert.match(texte("attente"), /– 2 3 4 ★ Points de l’atelier 0 \/ 40/);
+  assert.match(texte(), /^Ateliers terminés 1 \/ 6 Total des points 27/);
 });
