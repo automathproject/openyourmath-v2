@@ -51,6 +51,11 @@ jeu.openyourmath.org {
     handle @laboratoire_lois {
         reverse_proxy laboratoire-lois:3240
     }
+    # Prototypes à l'essai : adresse communiquée aux seuls testeurs, sans fiche au catalogue.
+    @essai path /essai/*
+    handle @essai {
+        reverse_proxy jeu-essai:3250
+    }
     handle {
         reverse_proxy jeu-catalogue:3300
     }
