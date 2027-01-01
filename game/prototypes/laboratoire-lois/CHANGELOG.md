@@ -2,7 +2,7 @@
 
 Chaque version correspond à une image `laboratoire-lois:<version>` installée sur le serveur. Suivre le [guide de livraison](../../docs/livraison.md#mettre-à-jour-un-jeu).
 
-## À livrer
+## 2027.01.01-2, parcours prioritaire
 
 **Parcours prioritaire.** Les ateliers 2, 3 et 4 portent la marque « Prioritaire » tant qu’ils ne sont pas terminés. À la fin d’un atelier, la page propose d’abord le prochain prioritaire, avant le défi. Tous les ateliers restent ouverts et les points ne changent pas.
 
