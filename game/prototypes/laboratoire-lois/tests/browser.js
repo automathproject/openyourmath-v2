@@ -98,13 +98,34 @@ try {
   await taper(a, "-ln(1-U)/2");
   const saisi = await contenu(a);
   assert.match(saisi, /^-\\frac\{\\ln.*\}\{?2\}?$/, "Fraction : " + saisi);
+  // Le personnage se change en cours d’étape : la formule en cours reste là.
+  assert.deepEqual(await (async () => { await a.click(".suivi [data-perso]"); return a.locator("#composer [data-onglet]").allInnerTexts(); })(), ["Visage", "Tenue"]);
+  assert(await a.evaluate(() => { const d = document.querySelector("#composer"); return d.scrollHeight <= d.clientHeight + 1 && d.scrollWidth <= d.clientWidth + 1; }), "La boîte déborde");
+  await capture(a, "personnage");
+  await a.click('#composer [data-cle=coiffure][data-rang="7"]');
+  await a.click("#composer [data-onglet=Tenue]");
+  await a.click('#composer [data-cle=grade][data-rang="12"]');
+  await a.click('#composer [data-cle=indicatif][data-rang="4"]');
+  await capture(a, "personnage-tenue");
+  await a.click("#composer [data-geste=garder]");
+  await a.locator("#composer").waitFor({ state: "hidden" });
+  await a.waitForFunction(() => document.querySelector("math-field")?.value);
+  assert.equal(await contenu(a), saisi);
+  const choisi = await a.evaluate(() => localStorage.getItem("oym.proba.personnage"));
+  assert.match(choisi, /^4.7/);
   const cle = await secret(a);
   const b = await page({ width: 375, height: 760 });
   await b.getByText("Reprendre avec un code").click();
   await b.fill("#resumePlayer input", cle);
   await b.click("#resumePlayer button");
   await b.getByText("En cours, étape 2 sur 4").waitFor();
+  // Repris sur un autre appareil : le personnage suit la partie.
+  assert.match(await b.locator(".fiche-perso").innerText(), /Capitaine Chrono\s+logistique/);
   await capture(b, "cartes-mobile");
+  await b.click(".fiche-perso [data-perso]");
+  assert(await b.locator("#composer [data-geste=garder]").evaluate((x) => x.getBoundingClientRect().bottom <= innerHeight), "Bouton hors de l’écran");
+  await capture(b, "personnage-mobile");
+  await b.click("#composer [data-geste=annuler]");
   await ouvrir(b, "attente");
   await b.waitForSelector("math-field");
   assert.equal(await contenu(b), saisi);
@@ -470,14 +491,25 @@ try {
     await p.getByText("Rejoindre une séance").click();
     await p.fill("#join [name=code]", code);
     await p.fill("#join [name=name]", ["Lou", "Sam"][k]);
+    if (!k) await p.fill("#join [name=classe]", "1re brigade");
     await p.click("#join button");
     await p.getByText(/En attente/).waitFor();
+    await p.locator(".fiche-perso").waitFor();
   }
+  await capture(eleves[0], "attente-classe");
+  // La classe, oubliée à l’entrée, s’ajoute ensuite.
+  await eleves[1].getByText("Indiquer ma classe").click();
+  await eleves[1].fill(".ma-classe input", "1RE Brigade");
+  await capture(eleves[1], "attente-classe-mobile");
+  await eleves[1].press(".ma-classe input", "Enter");
+  await eleves[1].getByText("Classe : 1re brigade").waitFor();
+  await prof.locator("small", { hasText: "1re brigade" }).nth(1).waitFor();
   await prof.getByText("Sam").waitFor();
   await prof.click("#manage");
   await prof.click("[data-atelier=attente]");
   await eleves[1].locator(".cartes").waitFor();
   await capture(eleves[1], "cartes-classe-mobile");
+  await eleves[1].locator("#classement", { hasText: "premiers points" }).waitFor();
   for (const p of eleves) await ouvrir(p, "attente");
   for (const p of eleves) {
     await p.getByText(/le simulateur doit savoir y faire attendre/).waitFor();
@@ -500,6 +532,33 @@ try {
   const brouillon = await contenu(eleves[1]);
   await eleves[1].waitForTimeout(3500);
   assert.equal(await contenu(eleves[1]), brouillon);
+  // Le classement : chez les élèves, puis projeté. Il suit les points sans redessiner la page.
+  await eleves[1].click("#tous");
+  // Sans les dessins : certaines coiffes portent un numéro.
+  const rangs = (p) => p.evaluate(() => [...document.querySelectorAll("#classement li")].map((li) => [".rang", ".nom", "b"].map((c) => li.querySelector(c).innerText.replace(/\s+/g, " ").trim()).join(" ")));
+  // Lou n’a pas de point : lui seul se voit, sans rang.
+  const attendre = async (p, motif) => {
+    for (let k = 0; !new RegExp(motif).test((await rangs(p)).join(" ")); k++) {
+      assert(k < 45, `classement attendu : ${motif}, affiché : ${await rangs(p)}`);
+      await p.waitForTimeout(200);
+    }
+  };
+  await attendre(eleves[1], "^1 Sam 1re brigade \\(vous\\) [\\d,]+ points?$");
+  await capture(eleves[1], "classement-mobile");
+  await eleves[0].click("#tous");
+  await attendre(eleves[0], "^1 Sam 1re brigade [\\d,]+ points? – Lou 1re brigade \\(vous\\) 0 point$");
+  await capture(eleves[0], "classement");
+  await prof.click("#projeter");
+  assert.equal((await rangs(prof)).length, 1);
+  await eleves[1].evaluate(() => (document.querySelector("h1").id = "temoin"));
+  await ouvrir(eleves[0], "premieres");
+  await essayer(eleves[0], "15+25*U");
+  await eleves[0].click("#valider");
+  await eleves[0].locator("[data-id=bernoulli] #choix").waitFor();
+  for (const p of [eleves[1], prof]) await attendre(p, "Lou 1re brigade 10 points");
+  await capture(prof, "classement-projete");
+  assert.equal(await eleves[1].locator("#temoin").count(), 1, "la page n’est pas redessinée");
+  await prof.click("#suivi-classe");
   await prof.getByText(/aucune valeur n’est favorisée/).waitFor();
   await prof.getByText(/1 erreur, 1 indication/).waitFor();
   await capture(prof, "enseignant");

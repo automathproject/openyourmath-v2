@@ -4,7 +4,8 @@ import { executeSession } from "../../../commun/engine/index.js";
 import { openStore } from "../../../commun/engine/server.js";
 import { play } from "../engine/game.js";
 import { ateliers, etape, etapes } from "../engine/etapes.js";
-import { barre, detail, PRIORITAIRES, suivantDe } from "../public/suivi.js";
+import { barre, detail, places, PRIORITAIRES, suivantDe } from "../public/suivi.js";
+import { changer, rang as reglage, valide } from "../../../commun/public/personnage.js";
 import { statSync } from "node:fs";
 
 const PROGRAMMES = etapes.filter((e) => !e.defi).filter((e) => e.code || ["logarithme", "cumul"].includes(e.id)).map((e) => e.id);
@@ -368,4 +369,53 @@ test("Parcours prioritaire : ces ateliers passent d’abord, puis les autres dan
   assert.equal(apres("integrale", PRIORITAIRES), "tirages");
   assert.equal(apres("programme", [...PRIORITAIRES, "programme"]), "premieres");
   assert.equal(apres("programme", ateliers.map((a) => a.id)), undefined);
+});
+
+test("Personnage : tiré au sort, modifiable dès la salle d’attente, vu par l’enseignant, sans effet sur les points", () => {
+  let { state, response } = play(undefined, { action: "create" }, 1e12);
+  const prof = response.token;
+  const faire = (token, action, plus) => {
+    const r = play(structuredClone(state), { action, token, ...plus }, 1e12);
+    if (r.write) state = r.state;
+    return r.response;
+  };
+  const lou = faire(undefined, "join", { name: "Lou" }), depart = lou.me.avatar;
+  assert(valide(depart));
+  assert.equal(state.players[0].avatar, undefined, "Une partie sans choix enregistré reste lisible");
+  const choix = changer(depart, "coiffure", (reglage(depart, "coiffure") + 1) % 9);
+  const vue = faire(lou.token, "avatar", { avatar: choix });
+  assert.equal(vue.me.avatar, choix);
+  assert.equal(vue.me.score, 0);
+  assert.equal(faire(prof, "state").players[0].avatar, choix);
+  assert.throws(() => faire(lou.token, "avatar", { avatar: "<b>" }), /Personnage inconnu/);
+  assert.deepEqual(vue.board, [{ id: vue.me.id, name: "Lou", score: 0, avatar: choix }], "Le classement ne dit rien d’autre");
+  faire(prof, "start");
+  faire(prof, "close");
+  assert.throws(() => faire(lou.token, "avatar", { avatar: depart }), /terminée/);
+  assert.equal(faire(lou.token, "state").me.avatar, choix);
+});
+
+test("Classement : les premiers et soi-même, ex aequo, sans montrer qui est dernier", () => {
+  const classe = (...scores) => scores.map((score, k) => ({ id: "e" + k, score }));
+  const vus = (board, moi, n) => {
+    const { lignes, autres } = places({ board, me: moi && { id: moi } }, n);
+    return [lignes.map((p) => `${p.rang ?? "–"}${p.id}${p.moi ? "*" : ""}`).join(" "), autres];
+  };
+  assert.deepEqual(vus(classe(0, 0), "e0"), ["", 0]);
+  assert.deepEqual(vus(classe(30, 20, 20, 10), "e2"), ["1e0 2e1 2e2* 4e3", 0]);
+  assert.deepEqual(vus(classe(9, 8, 7, 6, 5, 4, 3, 2), "e6"), ["1e0 2e1 3e2 4e3 5e4 7e6*", 2]);
+  assert.deepEqual(vus(classe(9, 8, 7, 6, 5, 4, 0, 0), "e7"), ["1e0 2e1 3e2 4e3 5e4 –e7*", 2]);
+  assert.deepEqual(vus(classe(9, 8, 0), undefined, 10), ["1e0 2e1", 1]);
+  assert.deepEqual(vus(classe(9, 0, 0), "e2"), ["1e0 –e2*", 1]);
+});
+
+test("Classe : rendue à l’élève, au classement et à l’enseignant ; absente si elle n’est pas donnée", () => {
+  const cree = play(undefined, { action: "create" }, 1e12);
+  const lou = play(cree.state, { action: "join", name: "Lou", classe: "1re brigade" }, 1e12);
+  const sam = play(lou.state, { action: "join", name: "Sam" }, 1e12);
+  assert.equal(lou.response.me.classe, "1re brigade");
+  assert(!("classe" in sam.response.me));
+  assert.deepEqual(sam.response.board.map((p) => p.classe), ["1re brigade", undefined]);
+  const prof = play(sam.state, { action: "state", token: cree.response.token }, 1e12).response;
+  assert.deepEqual(prof.players.map((p) => p.classe), ["1re brigade", undefined]);
 });

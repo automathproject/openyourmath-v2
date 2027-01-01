@@ -3,12 +3,15 @@ import { esc } from "./kit/forms.js";
 import { blocPython, texteEtCode } from "./kit/code.js";
 import { math as formules } from "./kit/math.js";
 import { personnages } from "./kit/portrait.js";
+import { avecClasse, brancherClasse, champClasse, maClasse } from "./kit/classe.js";
+import { composer, retrouver } from "./kit/composer.js";
+import { grade, indicatif, tete } from "./kit/personnage.js";
 import { library } from "./kit/platform/library.js";
 import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
 import { ecriture, lire, LONGUEUR, VARIABLES } from "./formule.js";
 import { fermerClavier, monterChamp } from "./saisie.js";
-import { aFaireDabord, barre, defiDe, detail, fini, finies, gagnes, nombre, pluriel, PRIORITAIRES, requises, suivantDe } from "./suivi.js";
+import { aFaireDabord, barre, defiDe, detail, fini, finies, gagnes, nombre, places, pluriel, PRIORITAIRES, requises, suivantDe } from "./suivi.js";
 import { vues } from "./vues.js";
 
 const $ = (s) => document.querySelector(s);
@@ -24,6 +27,41 @@ const { parler, animer, oublier } = personnages(
   },
   { rendre: math },
 );
+// Le personnage de l’élève, sans effet sur la partie. Pas de camion ici : ce réglage n’est pas proposé.
+const visage = (code) => tete(code).replace('role="img"', 'aria-hidden="true"');
+const composerPersonnage = composer({
+  boite: $("#composer"),
+  onglets: ["Visage", "Tenue"],
+  async garder(code) {
+    apply(await call({ ...auth, action: "avatar", avatar: code }));
+    $("[data-perso]")?.focus({ preventScroll: true });
+  },
+});
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest?.("[data-perso]") && data?.me) composerPersonnage(data.me.avatar, data.solo ? "" : data.me.name);
+});
+// Séance close : le personnage reste affiché, mais ne change plus.
+const pastille = () => `<button type="button" class="avatar" data-perso aria-label="Changer de personnage" title="Changer de personnage"${data.status === "closed" ? " disabled" : ""}>${visage(data.me.avatar)}</button>`;
+brancherClasse((classe) =>
+  command(async () => apply(await call({ ...auth, action: "classe", classe }))),
+);
+const fiche = () => {
+  const { avatar, name } = data.me, { nom, metier } = indicatif(avatar);
+  return `<div class="fiche-perso"><span class="avatar">${visage(avatar)}</span><p><b>${data.solo ? `${grade(avatar).nom} ${nom}` : `${grade(avatar).abrege} ${esc(name)}`}</b><small>${data.solo ? "" : `${nom}, `}${metier}</small></p>${data.status === "closed" ? "" : '<button type="button" data-perso>Changer</button>'}${data.solo ? "" : maClasse(data.me, data.status === "closed")}</div>`;
+};
+// Le classement se met à jour à part : il change sans cesse, et la page ne doit pas être redessinée pour lui.
+const PROJETES = 10;
+const classement = () => {
+  const { lignes, autres } = places(data, data.teacher ? PROJETES : undefined);
+  if (!lignes.length) return "<p>Il commencera avec les premiers points.</p>";
+  return `<ol>${lignes.map((p) => `<li${p.moi ? ' class="moi"' : ""}><span class="rang">${p.rang ?? "–"}</span><span class="avatar">${visage(p.avatar)}</span><span class="nom">${avecClasse(p)}${p.moi ? " (vous)" : ""}</span><b>${pluriel(p.score, "point")}</b></li>`).join("")}</ol>
+ <p class="gris">${autres ? `Et ${pluriel(autres, "autre")} ${autres > 1 ? "élèves" : "élève"}. ` : ""}Points des ateliers et des défis réunis.</p>`;
+};
+function majClassement() {
+  const zone = $("#classement div"), html = classement();
+  if (!zone || zone.rendu === html) return;
+  zone.innerHTML = zone.rendu = html;
+}
 const decor = (nom) => `<img class="decor" src="decors/${nom}.webp" alt="" />`;
 // Les cartes d’accès : titre et promesse de chaque atelier. Image : decors/<id>-carte.webp.
 const CARTES = {
@@ -45,7 +83,7 @@ const codeDe = (e) => (e.code ? blocPython(e.code) : "");
 // essais : par étape, la dernière formule expérimentée et ce qu’elle a produit.
 // choisi : l’atelier affiché.
 const essais = new Map();
-let auth, data, sync, cache, affiche, choisi, champ;
+let auth, data, sync, cache, affiche, choisi, champ, projete;
 const demonter = () => {
   champ?.detruire();
   champ = undefined;
@@ -62,7 +100,7 @@ const command = (fn) =>
 
 function home() {
   if (auth?.temporary) book.remove(auth);
-  auth = data = sync = cache = affiche = choisi = undefined;
+  auth = data = sync = cache = affiche = choisi = projete = undefined;
   essais.clear();
   oublier();
   demonter();
@@ -80,7 +118,8 @@ function home() {
  ${cartes(Object.keys(CARTES).map((id) => carte(id)))}
  <details><summary>Rejoindre une séance</summary>
  <form id="join"><label>Code de séance<input name="code" required maxlength="6" autocomplete="off"></label>
- <label>Pseudonyme<input name="name" required maxlength="32"></label><button>Rejoindre</button></form></details>
+ <label>Pseudonyme<input name="name" required maxlength="32"></label>
+ ${champClasse()}<button>Rejoindre</button></form></details>
  <details><summary>Reprendre avec un code</summary>
  <form id="resumePlayer"><label>Code de reprise<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
  <details><summary>Espace enseignant</summary>
@@ -114,7 +153,8 @@ function home() {
 
 function enter(q, atelier) {
   command(async () => {
-    const fresh = await call(q);
+    // Le personnage retenu par l’appareil ne sert qu’à une nouvelle partie.
+    const recue = await call(q), fresh = ["solo", "join"].includes(q.action) ? await retrouver(recue, call) : recue;
     auth = {
       code: fresh.code,
       token: fresh.token ?? q.token,
@@ -147,11 +187,11 @@ function apply(fresh) {
   // Un sondage de classe ne redessine la page que si son contenu a changé.
   const { progress, board, ...contenu } = data;
   const signature = JSON.stringify(contenu);
-  if (signature === affiche) return;
+  if (signature === affiche) return void (data.solo || majClassement());
   affiche = signature;
   if (data.teacher) return dashboard();
   if (data.status === "waiting") {
-    $("#game").innerHTML = "<h1>Laboratoire des lois</h1><p>En attente du démarrage par l’enseignant.</p>";
+    $("#game").innerHTML = `<h1>Laboratoire des lois</h1><p>En attente du démarrage par l’enseignant.</p>${fiche()}`;
     return;
   }
   player();
@@ -171,7 +211,7 @@ function player() {
   // Tant qu’il reste un atelier prioritaire, il passe avant le défi.
   const suivant = suivantDe(ateliers, atelier), presse = suivant && aFaireDabord(suivant);
   const suite = atelier.bilan && suivant ? `<section class="etape" id="suite"><h2>Atelier suivant</h2>${presse && defiDe(atelier).etat !== "finie" ? "<p>Il est prioritaire : le défi ci-dessous peut attendre.</p>" : ""}${carte(suivant.id, avancement(suivant), "seule", presse)}</section>` : "";
-  $("#game").innerHTML = `${barre(data, atelier)}${decor(atelier.id)}
+  $("#game").innerHTML = `${barre(data, atelier, pastille())}${decor(atelier.id)}
  <div class="situation"><div><h1 tabindex="-1">${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div></div>
  ${atelier.ouverture ? parler(atelier.ouverture) : ""}
  ${requises(atelier).map((e, k) => section(e, k + 1, jouable)).join("")}
@@ -214,10 +254,12 @@ const avancement = (a) => {
 function choix() {
   const { ateliers, status } = data, n = ateliers.filter(fini).length;
   $("#game").innerHTML = `${barre(data)}<div class="situation"><div><h1 tabindex="-1">Avant le départ du convoi</h1>
- <p>${n === ateliers.length ? "Les sept ateliers sont terminés : le simulateur est prêt." : ateliers.some(aFaireDabord) ? `Chaque atelier ajoute une pièce au simulateur. ${CONSEIL}` : "Les ateliers prioritaires sont terminés. Choisissez un autre atelier ou relevez un défi ; le dernier atelier relit le travail des autres."}</p></div></div>
+ <p>${n === ateliers.length ? "Les sept ateliers sont terminés : le simulateur est prêt." : ateliers.some(aFaireDabord) ? `Chaque atelier ajoute une pièce au simulateur. ${CONSEIL}` : "Les ateliers prioritaires sont terminés. Choisissez un autre atelier ou relevez un défi ; le dernier atelier relit le travail des autres."}</p></div>${fiche()}</div>
  ${cartes(ateliers.map((a) => carte(a.id, avancement(a), fini(a) ? "finie" : "", aFaireDabord(a))))}
+ ${data.solo ? "" : '<section id="classement"><h2>Classement</h2><div></div></section>'}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
   brancherCartes();
+  majClassement();
 }
 function brancherCartes() {
   for (const b of document.querySelectorAll("[data-atelier]")) b.onclick = () => ouvrir(b.dataset.atelier);
@@ -377,8 +419,21 @@ function envoyer(i, x) {
 
 // ---- Enseignant -----------------------------------------------------------
 
+// À projeter : les premiers seulement, sans le détail du suivi ni les réponses refusées.
+function projection() {
+  if (!$("#suivi-classe")) {
+    $("#game").innerHTML = `<section id="classement" class="projete"><h1>Classement</h1><div></div></section><p><button id="suivi-classe">Revenir au suivi</button></p>`;
+    $("#suivi-classe").onclick = () => {
+      projete = false;
+      dashboard();
+      $("#projeter").focus();
+    };
+  }
+  majClassement();
+}
 function dashboard() {
   demonter();
+  if (projete) return projection();
   choisi ??= data.ateliers[0].id;
   const action = data.status === "waiting" ? "start" : "close";
   const { etapes } = data.ateliers.find((a) => a.id === choisi);
@@ -394,13 +449,20 @@ function dashboard() {
   const refus = data.refus.filter((r) => etape(r.id)).slice(0, 8);
   $("#game").innerHTML = `<h1>Séance <span id="code">${data.code}</span></h1>
  ${data.status === "closed" ? "<p>Séance terminée.</p>" : `<p><button id="manage" class="primary">${action === "start" ? "Démarrer" : "Clôturer"}</button></p>`}
+ <p><button id="projeter">Projeter le classement</button></p>
  ${onglets(data.ateliers)}
- <div class="tableau"><table><thead><tr><th>Élève</th>${etapes.map((e) => `<th>${e.defi ? "Défi : " : ""}${esc(e.titre)}</th>`).join("")}<th>Total des ateliers</th></tr></thead>
- <tbody>${data.players.map((p) => `<tr><td>${esc(p.name)}</td>${p.etapes.filter((e) => etape(e.id)).map((e) => `<td>${cellule(e)}</td>`).join("")}<td>${pluriel(p.score, "point")}</td></tr>`).join("") || `<tr><td colspan="${etapes.length + 2}">Aucun élève pour l’instant.</td></tr>`}</tbody></table></div>
+ <div class="tableau"><table><thead><tr><th>Élève</th>${etapes.map((e) => `<th>${e.defi ? "Défi : " : ""}${esc(e.titre)}</th>`).join("")}<th>Total, défis compris</th></tr></thead>
+ <tbody>${data.players.map((p) => `<tr><td><span class="eleve"><span class="avatar">${visage(p.avatar)}</span><span>${avecClasse(p)}</span></span></td>${p.etapes.filter((e) => etape(e.id)).map((e) => `<td>${cellule(e)}</td>`).join("")}<td>${pluriel(p.score, "point")}</td></tr>`).join("") || `<tr><td colspan="${etapes.length + 2}">Aucun élève pour l’instant.</td></tr>`}</tbody></table></div>
  ${refus.length ? `<h2>Réponses refusées, à discuter</h2><div class="tableau"><table><thead><tr><th>Élèves</th><th>Étape</th><th>Réponse</th><th>Commentaire reçu</th></tr></thead><tbody>${refus
    .map((r) => `<tr><td>${r.n}</td><td>${esc(etape(r.id).titre)}</td><td>${reponse(r.id, r.texte)}</td><td>${math(r.message)}</td></tr>`)
    .join("")}</tbody></table></div>` : ""}`;
   brancherOnglets(dashboard);
+  $("#projeter").onclick = () => {
+    projete = true;
+    dashboard();
+    $("#suivi-classe").focus({ preventScroll: true });
+    scrollTo(0, 0);
+  };
   if ($("#manage")) $("#manage").onclick = () => command(async () => apply(await call({ ...auth, action })));
 }
 

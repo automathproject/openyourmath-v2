@@ -193,9 +193,11 @@ html {
 }
 .suivi dl {
   display: flex;
+  flex: 1 1 22rem;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0 1.1rem;
-  margin: 0 0 0 auto;
+  margin: 0;
   font-variant-numeric: tabular-nums;
 }
 .suivi dl div {
@@ -230,7 +232,8 @@ html {
     display: none;
   }
   .suivi dl {
-    margin: 0;
+    flex-basis: 100%;
+    justify-content: flex-start;
     font-size: 0.9rem;
     gap: 0 0.8rem;
   }
@@ -239,6 +242,118 @@ html {
 @media (max-height: 26rem) {
   .suivi {
     position: static;
+  }
+}
+.avatar {
+  flex: none;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.fiche-perso {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  align-self: start;
+  gap: 0.5rem 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--filet);
+  border-radius: 10px;
+}
+.fiche-perso p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.fiche-perso small {
+  display: block;
+}
+.fiche-perso .ma-classe {
+  flex: 1 0 100%;
+}
+.eleve .classe {
+  display: block;
+  white-space: nowrap;
+}
+.fiche-perso .avatar {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+.eleve {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.eleve .avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-width: 1px;
+  border-color: var(--filet);
+}
+/* Le classement de la classe. */
+#classement ol {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 34rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+#classement li {
+  display: grid;
+  grid-template-columns: 2.2rem auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid transparent;
+  border-bottom-color: var(--filet);
+  font-variant-numeric: tabular-nums;
+}
+#classement .moi {
+  border-color: var(--accent);
+  border-radius: 8px;
+}
+#classement .rang {
+  color: var(--accent);
+  font-weight: 700;
+  text-align: right;
+}
+#classement .nom {
+  overflow-wrap: anywhere;
+}
+#classement .avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-width: 1px;
+  border-color: var(--filet);
+}
+#classement.projete ol {
+  max-width: none;
+  font-size: 1.5rem;
+}
+#classement.projete .avatar {
+  width: 3rem;
+  height: 3rem;
+}
+/* Au téléphone, la barre reste compacte : le personnage est sur la page des ateliers. */
+@media (max-width: 40rem) {
+  .suivi .avatar {
+    display: none;
+  }
+  .situation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fiche-perso {
+    width: auto;
   }
 }
 section.etape {

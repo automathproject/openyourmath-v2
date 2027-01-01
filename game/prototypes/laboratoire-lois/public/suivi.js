@@ -21,6 +21,16 @@ export function suivantDe(ateliers, atelier) {
   return autres.find(aFaireDabord) ?? autres.find((a) => !fini(a));
 }
 
+// Le classement : les premiers, puis l’élève lui-même s’il est plus loin. Il ne montre pas qui est dernier.
+// À égalité de points, même rang. Sans point, pas de rang.
+export function places({ board, me }, montres = 6) {
+  const classes = board.filter((p) => p.score > 0).map((p) => ({ ...p, rang: 1 + board.filter((q) => q.score > p.score).length, moi: p.id === me?.id }));
+  const moi = classes.find((p) => p.moi) ?? board.filter((p) => p.id === me?.id).map((p) => ({ ...p, moi: true }))[0];
+  const lignes = classes.slice(0, montres);
+  if (moi && lignes.length && !lignes.includes(moi)) lignes.splice(montres - 1, 1, moi);
+  return { lignes, autres: lignes.length ? board.length - lignes.length : 0 };
+}
+
 // D’où viennent les points d’une étape finie : « 7 points · 1 erreur · 2 indications ».
 export const detail = ({ points, errors, indicationsVues: aides }) =>
   [points ? pluriel(points, "point") : "Corrigée, 0 point", errors && pluriel(errors, "erreur"), aides && pluriel(aides, "indication")].filter(Boolean).join(" · ");
@@ -35,7 +45,8 @@ function puce(e, k) {
 }
 
 // atelier : celui qui est affiché ; sans lui, le bilan de tous les ateliers.
-export function barre({ ateliers }, atelier) {
+// pastille : le personnage de l’élève, en bout de barre.
+export function barre({ ateliers }, atelier, pastille = "") {
   const toutes = ateliers.flatMap((a) => a.etapes), somme = (liste, f) => liste.reduce((n, x) => n + (f(x) ?? 0), 0);
   const defis = toutes.filter((e) => e.defi && e.etat === "finie");
   const faits = `${ateliers.filter(fini).length} / ${ateliers.length}`;
@@ -47,5 +58,5 @@ export function barre({ ateliers }, atelier) {
   ].filter(Boolean);
   return `<div class="suivi" role="navigation" aria-label="Ma progression">${
     atelier ? `<button type="button" id="tous" aria-label="Tous les ateliers">←<span> Tous les ateliers</span></button><ol>${atelier.etapes.map(puce).join("")}</ol>` : ""
-  }<dl>${mesures.map(([nom, valeur]) => `<div${nom === "Points des défis" ? ' class="defis"' : ""}><dt>${nom}</dt><dd>${valeur}</dd></div>`).join("")}</dl></div>`;
+  }<dl>${mesures.map(([nom, valeur]) => `<div${nom === "Points des défis" ? ' class="defis"' : ""}><dt>${nom}</dt><dd>${valeur}</dd></div>`).join("")}</dl>${pastille}</div>`;
 }

@@ -2,6 +2,16 @@
 
 Chaque version correspond à une image `laboratoire-lois:<version>` installée sur le serveur. Suivre le [guide de livraison](../../docs/livraison.md#mettre-à-jour-un-jeu).
 
+## À livrer
+
+**Un personnage par élève.** Tiré au sort à l’entrée, il se change à tout moment, dès la salle d’attente : visage, coiffure, tenue, grade. Il s’affiche sur la page des ateliers, dans la barre de suivi et dans le tableau de l’enseignant. Sans effet sur les points. Un personnage gardé dans un autre jeu du site, sur le même navigateur, est repris à la partie suivante.
+
+**Une classe facultative.** L’élève peut l’indiquer en rejoignant la séance, puis la corriger jusqu’à la clôture. Elle s’affiche près de son pseudonyme, au classement et dans le tableau de l’enseignant.
+
+**Un classement en classe.** Sous les cartes des ateliers, l’élève voit les premiers et sa propre place ; l’enseignant peut projeter les dix premiers. Points des ateliers et des défis réunis, même rang à égalité, pas de rang sans point. La colonne de l’enseignant s’appelle désormais « Total, défis compris ».
+
+**Reprise.** Une partie commencée s’ouvre avec un personnage tiré au sort. Retour arrière sans perte : l’ancienne version ignore ce choix.
+
 ## 2027.01.01-2, parcours prioritaire
 
 **Parcours prioritaire.** Les ateliers 2, 3 et 4 portent la marque « Prioritaire » tant qu’ils ne sont pas terminés. À la fin d’un atelier, la page propose d’abord le prochain prioritaire, avant le défi. Tous les ateliers restent ouverts et les points ne changent pas.

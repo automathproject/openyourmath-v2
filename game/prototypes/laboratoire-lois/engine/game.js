@@ -1,6 +1,7 @@
 // Règles du laboratoire : ateliers indépendants, étapes ouvertes une à une dans chacun,
 // essais, points et vues.
 import { createGame, must, random, rank, setDraft, shuffled, totalScore } from "../../../commun/engine/index.js";
+import { choisir, personnage } from "../../../commun/engine/personnage.js";
 import { indications } from "./indications.js";
 import { atelierDe, ateliers, etape, etapes } from "./etapes.js";
 
@@ -23,6 +24,7 @@ const points = (_, p) =>
 const summary = (p) => ({
   id: p.id,
   name: p.name,
+  ...(p.classe && { classe: p.classe }),
   score: points(null, p),
   done: requises.filter((id) => suiviDe(p, id).result).length,
   errors: route.reduce((n, id) => n + suiviDe(p, id).errors, 0),
@@ -63,6 +65,7 @@ const sommaire = (a) => ({
 });
 const suivi = (p) => ({
   ...summary(p),
+  avatar: personnage(p),
   etapes: route.map((id) => {
     const { errors, essais, result, indications: vues = 0 } = suiviDe(p, id);
     return {
@@ -93,6 +96,7 @@ function refus(joueurs) {
 export const scenario = {
   format: { gameId: "laboratoire-lois", schemaVersion: 1, scenarioVersion: 2 },
   soloName: "Solo",
+  classes: true,
   setup(s) {
     s.timing = "none";
   },
@@ -105,6 +109,7 @@ export const scenario = {
   draftFields(_, p, i) {
     if (ouverte(p, i) && etape(i).type === "formule") return ["x"];
   },
+  setAvatar: (_, p, q) => choisir(p, q.avatar),
   act(_, p, q, now) {
     must(["answer", "correction", "indication"].includes(q.action) && ouverte(p, q.i), "Cette étape n’est pas ouverte.");
     const e = etape(q.i), ordre = ordreDe(p, e), suivi = (p.etapes[q.i] ??= suiviDe(p, q.i));
@@ -135,13 +140,14 @@ export const scenario = {
   },
   view(s, who) {
     const teacher = who === s;
-    const board = rank(s.players.map(summary));
+    // Le classement, commun à la classe : ni erreurs ni réponses des autres élèves.
+    const board = rank(s.players.map(summary)).map(({ id, name, classe, score }) => ({ id, name, ...(classe && { classe }), score, avatar: personnage(s.players.find((p) => p.id === id)) }));
     const base = { code: s.code, solo: s.solo, teacher, status: s.status, route, board };
     if (teacher)
       return { ...base, players: s.players.map(suivi), refus: refus(s.players), ateliers: ateliers.map(sommaire), log: s.log };
     return {
       ...base,
-      me: summary(who),
+      me: { ...summary(who), avatar: personnage(who) },
       progress: who.progress,
       ...(s.status !== "waiting" && {
         ateliers: ateliers.map((a) => ({

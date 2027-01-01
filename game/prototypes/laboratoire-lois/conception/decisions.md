@@ -55,6 +55,12 @@
 | D52 | Image de l’atelier : un terrain jalonné de fanions, plus serrés d’un côté | Dessin fourni par le concepteur, d’après une description de l’IA | Validé |
 | D53 | Aider les élèves les plus lents à choisir leurs ateliers | Demande du concepteur | Validé |
 | D54 | Ateliers 2, 3 et 4 prioritaires, sans leurs défis : inversion, théorème central limite, Monte-Carlo. Une marque et un conseil, sans rien verrouiller | Proposition de l’IA, acceptée par le concepteur | Validé |
+| D55 | Un personnage à composer pour chaque élève, le même que dans le Convoi | Demande du concepteur | Validé |
+| D56 | Le tableau de l’enseignant montre la tête et le pseudonyme, sans le grade du personnage, pour ne pas le confondre avec celui de l’élève. Pas de réglage du camion : le laboratoire ne l’affiche pas | Proposition de l’IA | À valider à l’écran |
+| D57 | Un classement des élèves d’une même séance | Demande du concepteur | Validé |
+| D58 | L’élève voit les six premiers, ou les cinq premiers et lui-même ; dix à la projection. Le nombre des autres est donné, sans montrer qui est dernier. Ateliers et défis comptent ensemble. Rien dans la barre de suivi, pour ne pas presser les plus lents | Proposition de l’IA | À valider à l’écran |
+| D59 | Une classe facultative pour chaque joueur, option du socle commun | Demande du concepteur | Validé |
+| D60 | Texte libre de 24 caractères, saisi par l’élève et visible de toute la séance ; les écritures qui ne diffèrent que par les majuscules ou les espaces sont réunies. Ni liste imposée, ni classement par classe | Proposition de l’IA | À valider à l’écran |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |
