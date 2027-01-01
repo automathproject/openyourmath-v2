@@ -148,12 +148,98 @@ footer {
 .situation > div {
   max-width: 44rem;
 }
-.points {
-  text-align: right;
+/* Barre de suivi : elle reste en haut pendant le défilement. */
+html {
+  scroll-padding-top: 6.5rem;
+}
+.suivi {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: -1.4rem -1.25rem 1.2rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--filet);
+}
+.suivi ol {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.suivi li button {
+  width: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0;
+  border-radius: 6px;
+}
+.suivi .ok {
+  color: var(--juste);
+  border-color: var(--juste);
+}
+.suivi .ko {
+  color: var(--alerte);
+  border-color: var(--alerte);
+}
+.suivi .ici:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--sur-accent);
+}
+.suivi dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin: 0 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.suivi dl div {
+  display: flex;
+  gap: 0.35rem;
   white-space: nowrap;
 }
-.points b {
-  font-size: 1.5rem;
+.suivi dt {
+  color: var(--gris);
+}
+.suivi dd {
+  margin: 0;
+}
+@media (max-width: 40rem) {
+  .suivi {
+    gap: 0.4rem 0.5rem;
+  }
+  .suivi ol {
+    flex: 1;
+    gap: 0.2rem;
+  }
+  .suivi li {
+    flex: 1;
+    max-width: 2.6rem;
+  }
+  .suivi li button {
+    width: 100%;
+  }
+  /* Le défi de l’atelier a déjà sa case ; le total des défis reste sur la page des ateliers. */
+  .suivi #tous span,
+  .suivi ol + dl .defis {
+    display: none;
+  }
+  .suivi dl {
+    margin: 0;
+    font-size: 0.9rem;
+    gap: 0 0.8rem;
+  }
+}
+/* Téléphone couché : toute la hauteur au contenu. */
+@media (max-height: 26rem) {
+  .suivi {
+    position: static;
+  }
 }
 section.etape {
   border-top: 1px solid var(--filet);
@@ -172,8 +258,9 @@ section.etape {
 }
 .titre {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0 1rem;
 }
 .colonnes {
   display: grid;

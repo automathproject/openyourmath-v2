@@ -36,7 +36,7 @@ try {
     // Une capture pleine page redimensionne l’écran : si le champ garde le clavier, la page
     // défile au clic suivant, qui tombe à côté du bouton.
     await p.evaluate(() => document.activeElement?.blur());
-    await p.screenshot({ path: join(process.env.CAPTURE, nom + ".png"), fullPage: true });
+    await p.screenshot({ path: join(process.env.CAPTURE, nom + ".png"), fullPage: true, style: ".suivi { position: static !important }" });
   };
   // Frappe réelle dans MathLive : « / » ouvre une fraction, « ^ » un exposant ; > sort d’une case.
   const taper = async (p, touches) => {
@@ -151,7 +151,7 @@ try {
   assert(Math.abs(await nombre(b, "[data-id=sachant] .mesures tbody tr:nth-child(2) td:last-child") - 1) < 0.02);
   await capture(b, "defi-sachant");
   await b.click("#valider");
-  await b.getByText("6 points", { exact: true }).waitFor();
+  await b.getByText("6 points · 1 erreur · 1 indication").waitFor();
   assert.equal(await b.innerText("#score"), "30");
   await b.setViewportSize({ width: 375, height: 760 });
 
@@ -321,6 +321,7 @@ try {
   await valider(e, "15+40U");
   await e.getByText(/finissent trop tard/).waitFor();
   await capture(e, "uniforme-refus");
+  assert.equal(await e.innerText("#vues"), "2");
   await essayer(e, "15+25U");
   const heure = await nombre(e, ".mesures tbody tr:nth-child(3) td:nth-child(2)");
   assert(Math.abs(heure - 27.5) < 0.4, String(heure));
@@ -350,6 +351,15 @@ try {
   assert.equal(await e.innerText("#score"), "25");
   assert.match(await e.locator("[data-id=uniforme] pre").innerText(), /^U = rand\(\)\nX = 15 \+ 25\*U$/);
   assert.equal(await e.locator(".bon pre").count(), 3);
+  // La barre reste en haut, dit d’où viennent les points et mène à une étape, sans la cacher.
+  await e.getByText("7 points · 1 erreur · 2 indications").waitFor();
+  await e.evaluate(() => scrollTo(0, 9e9));
+  assert.equal(await e.locator(".suivi").evaluate((x) => x.getBoundingClientRect().top), 0);
+  await e.click("[data-etape=bernoulli]");
+  const [barre, titre] = [await e.locator(".suivi").boundingBox(), await e.locator("[data-id=bernoulli] h2").boundingBox()];
+  assert(titre.y >= barre.y + barre.height && titre.y < 260, `${titre.y} sous ${barre.height}`);
+  assert(await e.locator("[data-id=bernoulli] h2").evaluate((x) => x === document.activeElement));
+  if (process.env.CAPTURE) await e.screenshot({ path: join(process.env.CAPTURE, "suivi-mobile.png") });
   await capture(e, "bilan1-mobile");
   await essayer(e, "15+25U");
   await capture(e, "defi-dernier-mobile");
@@ -364,6 +374,7 @@ try {
   assert.equal(await e.locator("pre.python .py-fonction").count(), 5);
   await e.getByText("coûte 0,5 point, une seule fois").waitFor();
   await capture(e, "graine-mobile");
+  assert((await e.locator(".suivi").boundingBox()).height < 100, "barre trop haute sur téléphone");
   const repondre = async (texte, suivante) => {
     await e.locator("#choix label", { hasText: texte }).click();
     await e.click("#choix button.primary");
@@ -390,7 +401,7 @@ try {
   await capture(e, "appels-mobile");
   await repondre("leurs tirages le sont", "#bilan");
   assert.equal(await e.innerText("#score"), "36,5");
-  await e.getByText("1,5 point", { exact: true }).waitFor();
+  await e.getByText("1,5 point · 1 erreur · 1 indication").waitFor();
   await capture(e, "bilan6-mobile");
   for (const n of [1, 2, 3]) {
     await e.click("#indication");

@@ -35,6 +35,7 @@ npm run test:labo   # parcours dans Chromium
 | `public/saisie.js` | Champ mathématique, ou champ de texte si MathLive ne se charge pas |
 | `public/lois.js` | Loi normale, tirages exponentiels, normaux et de Cauchy, résumés de séries, intégrale de contrôle |
 | `public/vues.js`, `public/figures.js` | Expérience et graphiques de chaque étape |
+| `public/suivi.js` | Barre de suivi de l’élève et calcul de l’avancement |
 | `public/ui.js` | Écrans élève et enseignant ; `CARTES` : titre et promesse de chaque atelier |
 
 La borne $b(n)$ et la répartition de la distance sont comparées à la réponse par le moteur du site, quelle que soit l’écriture. Le simulateur et la variable centrée réduite sont jugés sur leur **loi** : leurs valeurs sur 10 000 points réguliers de $]0,1[$ sont comparées à la loi visée. Pour le théorème central limite, la comparaison se fait pour $n=2\,500$ et $n=250\,000$, avec un écart permis qui décroît en $1/\sqrt n$. Pour l’intégrale, seule compte l’**espérance** de la formule : toute variable d’espérance $I$ convient. La demi-largeur est jugée sur la probabilité que l’intervalle contienne $I$ pour $n$ grand ($0{,}95$ à $0{,}005$ près : $1{,}96$ et $2$ conviennent). L’écart de largage, fonction de deux tirages, est jugé sur 17 711 points réguliers du carré (réseau de Fibonacci). Ce contrôle est sans hasard : une formule juste n’est jamais refusée par malchance. Seuls les essais de l’élève sont aléatoires.

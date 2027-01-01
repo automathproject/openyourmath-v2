@@ -8,6 +8,7 @@ import { syncProgress } from "./kit/platform/progress.js";
 import { liveSession } from "./kit/controllers/live.js";
 import { ecriture, lire, LONGUEUR, VARIABLES } from "./formule.js";
 import { fermerClavier, monterChamp } from "./saisie.js";
+import { barre, defiDe, detail, fini, finies, gagnes, nombre, pluriel, requises } from "./suivi.js";
 import { vues } from "./vues.js";
 
 const $ = (s) => document.querySelector(s);
@@ -39,9 +40,6 @@ const carte = (id, etat = "", classe = "") => {
 };
 const cartes = (boutons) => `<ul class="cartes">${boutons.map((b) => `<li>${b}</li>`).join("")}</ul>`;
 const codeDe = (e) => (e.code ? blocPython(e.code) : "");
-// En français, le pluriel commence à 2 : « 1,5 point ».
-const nombre = (n) => String(n).replace(".", ",");
-const pluriel = (n, mot) => `${nombre(n)} ${mot}${n >= 2 ? "s" : ""}`;
 // essais : par étape, la dernière formule expérimentée et ce qu’elle a produit.
 // choisi : l’atelier affiché.
 const essais = new Map();
@@ -170,9 +168,8 @@ function player() {
   // Une fois l’atelier fini : le prochain qui ne l’est pas, en reprenant au début après le dernier.
   const rang = ateliers.indexOf(atelier);
   const suivant = [...ateliers.slice(rang + 1), ...ateliers.slice(0, rang)].find((a) => !fini(a));
-  $("#game").innerHTML = `<p class="retour"><button type="button" id="tous">← Tous les ateliers</button></p>${decor(atelier.id)}
- <div class="situation"><div><h1 tabindex="-1">${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div>
- <p class="points"><b id="score">${nombre(gagnes(atelier))}</b> / ${atelier.sur} points</p></div>
+  $("#game").innerHTML = `${barre(data, atelier)}${decor(atelier.id)}
+ <div class="situation"><div><h1 tabindex="-1">${esc(atelier.titre)}</h1>${situation.texte.map((p) => `<p>${math(p)}</p>`).join("")}</div></div>
  ${atelier.ouverture ? parler(atelier.ouverture) : ""}
  ${requises(atelier).map((e, k) => section(e, k + 1, jouable)).join("")}
  ${atelier.bilan ? `<section class="etape" id="bilan">${atelier.cloture ? parler(atelier.cloture) : ""}<h2>À rédiger maintenant</h2><p>${math(atelier.bilan)}</p></section>` : ""}
@@ -180,6 +177,7 @@ function player() {
  ${atelier.bilan && suivant ? `<section class="etape"><h2>Atelier suivant</h2>${carte(suivant.id, avancement(suivant), "seule")}</section>` : ""}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
   $("#tous").onclick = () => ouvrir();
+  for (const b of document.querySelectorAll("[data-etape]")) b.onclick = () => rejoindre(b.dataset.etape);
   brancherCartes();
   animer($("#game"));
   if (!ouverte || !jouable) return;
@@ -198,12 +196,13 @@ function player() {
 
 // ---- Choix de l’atelier ---------------------------------------------------
 
-// Le défi, facultatif, ne compte ni dans l’avancement ni dans les points de l’atelier.
-const requises = (a) => a.etapes.filter((e) => !e.defi);
-const defiDe = (a) => a.etapes.find((e) => e.defi);
-const finies = (a) => requises(a).filter((e) => e.etat === "finie").length;
-const fini = (a) => finies(a) === requises(a).length;
-const gagnes = (a) => requises(a).reduce((n, e) => n + (e.points ?? 0), 0);
+// Depuis la barre de suivi : aller à une étape, au clavier aussi.
+function rejoindre(id) {
+  const titre = $(`section[data-id="${id}"] h2`);
+  titre.tabIndex = -1;
+  titre.focus({ preventScroll: true });
+  titre.closest("section").scrollIntoView();
+}
 const avancement = (a) => {
   const commence = requises(a).some((e) => e.etat === "finie" || e.errors || e.indications?.length), defi = defiDe(a), n = requises(a).length;
   const ou = fini(a) ? '<b class="fait">Terminé</b>' : commence ? `En cours, étape ${finies(a) + 1} sur ${n}` : pluriel(n, "étape") + " et un défi";
@@ -212,9 +211,8 @@ const avancement = (a) => {
 };
 function choix() {
   const { ateliers, status } = data, n = ateliers.filter(fini).length;
-  $("#game").innerHTML = `<div class="situation"><div><h1 tabindex="-1">Avant le départ du convoi</h1>
- <p>${n === ateliers.length ? "Les six ateliers sont terminés : le simulateur est prêt." : "Chaque atelier ajoute une pièce au simulateur. Commencez par celui que vous voulez ; le dernier relit le travail des autres."}</p></div>
- <p class="points"><b>${n}</b> / ${ateliers.length} ateliers terminés</p></div>
+  $("#game").innerHTML = `${barre(data)}<div class="situation"><div><h1 tabindex="-1">Avant le départ du convoi</h1>
+ <p>${n === ateliers.length ? "Les six ateliers sont terminés : le simulateur est prêt." : "Chaque atelier ajoute une pièce au simulateur. Commencez par celui que vous voulez ; le dernier relit le travail des autres."}</p></div></div>
  ${cartes(ateliers.map((a) => carte(a.id, avancement(a), fini(a) ? "finie" : "")))}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
   brancherCartes();
@@ -276,12 +274,12 @@ function section(e, n, jouable) {
   if (e.etat === "fermee") return `<section class="etape fermee">${titre(e.defi ? "après les autres étapes" : "")}</section>`;
   if (e.etat === "finie") {
     const reponse = e.reponse === undefined ? "" : e.type === "choix" ? math(e.reponse) : math(`$${e.membre}${e.reponse}$`);
-    return `<section class="etape" data-id="${e.id}">${titre(e.points ? pluriel(e.points, "point") : "Corrigée, 0 point")}
+    return `<section class="etape" data-id="${e.id}">${titre(detail(e))}
  <p>${math(e.question)}</p>${codeDe(e)}
  ${reponse ? `<p>Votre réponse : ${reponse}</p>` : e.type === "choix" && e.refus ? `<p class="refus"><b>Refusée.</b> ${math(e.refus.texte)}<br>${math(e.refus.message)}</p>` : ""}
  <div class="bon"><p>${math(e.correction.texte)}</p>${e.correction.python ? `<p>En Python :</p>${blocPython(e.correction.python)}` : ""}</div></section>`;
   }
-  if (!jouable) return `<section class="etape">${titre()}<p>${math(e.question)}</p>${codeDe(e)}</section>`;
+  if (!jouable) return `<section class="etape" data-id="${e.id}">${titre()}<p>${math(e.question)}</p>${codeDe(e)}</section>`;
   const refus = e.refus
     ? `<p class="refus" id="refus"><b>Refusée :</b> ${e.type === "choix" ? math(e.refus.texte) + "<br>" : `${math(`$${e.membre}${e.refus.texte}$`)}. `}${math(e.refus.message)}</p>`
     : "";

@@ -4,6 +4,7 @@ import { executeSession } from "../../../commun/engine/index.js";
 import { openStore } from "../../../commun/engine/server.js";
 import { play } from "../engine/game.js";
 import { ateliers, etape, etapes } from "../engine/etapes.js";
+import { barre, detail } from "../public/suivi.js";
 import { statSync } from "node:fs";
 
 const PROGRAMMES = etapes.filter((e) => !e.defi).filter((e) => e.code || ["logarithme", "cumul"].includes(e.id)).map((e) => e.id);
@@ -312,4 +313,27 @@ test("Défi : facultatif, compté à part, jouable une fois tout le reste fini",
   // Question à choix : deux erreurs ferment le défi, sans point.
   for (const k of [1, 2]) vue = await repondre("memoire", rang(vue, "memoire", k));
   assert.deepEqual([vue.me.score, defi(5).etat, defi(5).points], [202, "finie", 0]);
+});
+test("Barre de suivi : étapes, points, défis à part et indications", async (t) => {
+  const send = setup(t);
+  let vue = await send("solo");
+  const { code, token } = vue, { repondre } = joueur(send, vue);
+  const texte = (a) => barre(vue, a && vue.ateliers.find((x) => x.id === a)).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  assert.equal(texte(), "Ateliers terminés 0 / 6 Total 0 / 200 Indications 0");
+  assert.match(texte("premieres"), /1 2 3 ★ Atelier 0 \/ 30 Total 0 \/ 200 Indications 0$/);
+  for (const n of [0, 1]) await send("indication", { code, token, i: "uniforme", rang: n });
+  await repondre("uniforme", "15+40U");
+  vue = await repondre("uniforme", "15+25U");
+  // Le nombre d’indications reste affiché une fois l’étape finie.
+  assert.equal(detail(vue.ateliers[0].etapes[0]), "7 points · 1 erreur · 2 indications");
+  assert.match(texte("premieres"), /✓ 2 3 ★ Atelier 7 \/ 30 Total 7 \/ 200 Indications 2$/);
+  assert.match(barre(vue, vue.ateliers[0]), /aria-label="Étape 2 : à faire, 10 points en jeu"/);
+  assert.match(barre(vue, vue.ateliers[0]), /aria-label="Étape 3 : pas encore ouverte"[^>]* disabled/);
+  vue = await repondre("bernoulli", rang(vue, "bernoulli"));
+  vue = await repondre("proportion", "0,4/√n");
+  vue = await repondre("dernier", "15+25racine(U)");
+  assert.match(texte("premieres"), /✓ ✓ ✓ ✓ Atelier 27 \/ 30 Total 27 \/ 200 Défis 10 \/ 10 Indications 2$/);
+  for (const k of [1, 2]) vue = await repondre("lecture", rang(vue, "lecture", k));
+  assert.match(texte("attente"), /– 2 3 4 ★ Atelier 0 \/ 40/);
+  assert.match(texte(), /^Ateliers terminés 1 \/ 6 Total 27/);
 });

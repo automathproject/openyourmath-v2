@@ -2,6 +2,12 @@
 
 Chaque version correspond à une image `laboratoire-lois:<version>` installée sur le serveur. Suivre le [guide de livraison](../../docs/livraison.md#mettre-à-jour-un-jeu).
 
+## À livrer
+
+**Barre de suivi.** En haut de l’écran de l’élève, elle reste visible pendant le défilement : une case par étape, les points de l’atelier, le total, les défis et le nombre d’indications ouvertes. Une case mène à son étape. Le titre d’une étape finie rappelle les erreurs et les indications.
+
+**Reprise.** Aucun changement dans les parties enregistrées.
+
 ## 2026.12.31-2, six ateliers et leurs défis
 
 **Contenu.** Quatre ateliers de plus : « Premières lois », placé en tête, « Estimer une intégrale », « Viser juste » et « Lire un programme ». Les ateliers déjà en ligne avancent donc d’un numéro. Les corrections des étapes de simulation donnent aussi le code Python, sur fond noir et coloré. L’énoncé de « Moyennes d’attentes » nomme les variables aléatoires en jeu. Chaque question a deux ou trois indications, à ouvrir une par une ; elles coûtent en tout 10 % des points de la question.

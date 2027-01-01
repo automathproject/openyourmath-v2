@@ -48,6 +48,7 @@ function publier(p, e) {
       ? { options: ordreDe(p, e).map((k) => e.propositions[k].texte) }
       : { variable: e.variable, membre: e.membre, saisie: e.saisie }),
     errors,
+    indicationsVues: vues,
     refus: essais.at(-1),
     ...(!result && { indications: indications[e.id].slice(0, vues), indicationsRestantes: indications[e.id].length - vues, coutIndication: enJeu(e, { errors, indications: vues }) - enJeu(e, { errors, indications: vues + 1 }) }),
     enJeu: enJeu(e, { errors, indications: vues }),
