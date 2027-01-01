@@ -2,6 +2,12 @@
 
 Chaque version correspond à une image `laboratoire-lois:<version>` installée sur le serveur. Suivre le [guide de livraison](../../docs/livraison.md#mettre-à-jour-un-jeu).
 
+## 2027.01.01-4, au catalogue
+
+**Au catalogue.** Le jeu a sa fiche, et sa page peut être indexée par les moteurs de recherche. Le lien « Mes parties » du catalogue ouvre la liste des parties mémorisées ou, à défaut, la reprise par code. L’accueil renvoie au catalogue.
+
+**Reprise.** Aucun changement dans les parties enregistrées.
+
 ## 2027.01.01-3, personnages, classement et classe
 
 **Un personnage par élève.** Tiré au sort à l’entrée, il se change à tout moment, dès la salle d’attente : visage, coiffure, tenue, grade. Il s’affiche sur la page des ateliers, dans la barre de suivi et dans le tableau de l’enseignant. Sans effet sur les points. Un personnage gardé dans un autre jeu du site, sur le même navigateur, est repris à la partie suivante.

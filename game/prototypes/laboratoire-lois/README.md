@@ -1,13 +1,14 @@
 # Laboratoire des lois
 
-**Non terminé : hors du catalogue, mais prévu pour servir en production par lien direct**, https://jeu.openyourmath.org/laboratoire-lois/ (page non indexée). Versions installées : [journal](CHANGELOG.md). L’élève écrit une formule dans un champ mathématique (fractions, racines, exposants), tire des milliers de valeurs, compare l’histogramme à la loi visée, puis valide. Six ateliers indépendants :
+En ligne depuis le [catalogue des jeux](https://jeu.openyourmath.org/) : https://jeu.openyourmath.org/laboratoire-lois/. Versions installées : [journal](CHANGELOG.md). L’élève écrit une formule dans un champ mathématique (fractions, racines, exposants), tire des milliers de valeurs, compare l’histogramme à la loi visée, puis valide. Sept ateliers indépendants :
 
 1. **Premières lois :** uniforme sur un intervalle, Bernoulli, écart acceptable d’une proportion observée.
 2. **Fabriquer une attente :** comprendre pourquoi inverser une fonction de répartition donne la bonne loi, puis simuler ainsi la loi exponentielle et la loi de Cauchy.
 3. **Moyennes d’attentes :** centrer et réduire, voir ce que la loi normale ignore pour $n$ petit, puis constater l’échec avec la loi de Cauchy.
 4. **Estimer une intégrale :** écrire une variable d’espérance $I$, construire un intervalle de confiance, comparer le calcul simple et le rejet.
-5. **Viser juste :** probabilité de tomber à moins de $r$ mètres d’un but, méthode de Box-Müller, puis rôle de la loi du couple.
-6. **Lire un programme :** huit questions à choix sur de courts programmes Python (graine, boucle, tableau, histogramme, fonction).
+5. **Choisir ses tirages :** estimer d’autres intégrales, repérer un intervalle de confiance trompeur.
+6. **Viser juste :** probabilité de tomber à moins de $r$ mètres d’un but, méthode de Box-Müller, puis rôle de la loi du couple.
+7. **Lire un programme :** huit questions à choix sur de courts programmes Python (graine, boucle, tableau, histogramme, fonction).
 
 Chaque atelier se termine par un **défi facultatif**, plus difficile, sur 10 points comptés à part : dernier de deux convois, attente conditionnée, loi limite d’un maximum, variables antithétiques, deux colis sur trois, absence de mémoire.
 

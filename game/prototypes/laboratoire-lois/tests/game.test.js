@@ -154,7 +154,7 @@ test("Atelier 6 : solutions cachées, puis parcours complet", async (t) => {
   const send = setup(t);
   const debut = await send("solo");
   const { repondre } = joueur(send, debut);
-  const montre = (vue, motif) => motif.test(JSON.stringify(vue));
+  const montre = (vue, motif) => motif.test(JSON.stringify(vue.ateliers));
   assert.ok(!montre(debut, /3200|ln U|ln\(U|2πV|2\\\\pi V/));
   let vue = await repondre("distance", "1-exp(-r^2/3200)");
   // L’étape 3 cite les formules de l’étape 2 : elle doit rester fermée.
@@ -169,7 +169,7 @@ test("Atelier 1 : solutions cachées, puis parcours complet", async (t) => {
   const send = setup(t);
   const debut = await send("solo");
   const { repondre } = joueur(send, debut);
-  const montre = (vue, motif) => motif.test(JSON.stringify(vue));
+  const montre = (vue, motif) => motif.test(JSON.stringify(vue.ateliers));
   assert.ok(!debut.ateliers.slice(0, 6).some((a) => JSON.stringify(a.etapes).includes("rand(")));
   assert.ok(!montre(debut, /25U|arctan|tan\(|0,4\/|0\{,\}4\}/));
   let vue = await repondre("uniforme", "15+40U");

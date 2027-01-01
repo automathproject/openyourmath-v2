@@ -2,9 +2,9 @@
 
 | À lire à la reprise | |
 |---|---|
-| État | Sept ateliers et leurs défis en ligne (2027.01.01-3), par lien direct, hors catalogue ; essai par des élèves **à faire** |
-| Prochaine décision | Mettre les quatre nouveaux ateliers en ligne ; faire essayer la série, puis décider de l’inscription au catalogue |
-| Interdit sans accord | Inscription au catalogue ; accord à demander avant chaque mise en ligne |
+| État | Sept ateliers et leurs défis en ligne (2027.01.01-4), au catalogue des jeux ; essai par des élèves **à faire** |
+| Prochaine décision | Faire essayer la série par des élèves, puis ajuster |
+| Interdit sans accord | Accord à demander avant chaque mise en ligne |
 
 | N° | Décision | Origine | État |
 |---|---|---|---|
@@ -61,6 +61,7 @@
 | D58 | L’élève voit les six premiers, ou les cinq premiers et lui-même ; dix à la projection. Le nombre des autres est donné, sans montrer qui est dernier. Ateliers et défis comptent ensemble. Rien dans la barre de suivi, pour ne pas presser les plus lents | Proposition de l’IA | À valider à l’écran |
 | D59 | Une classe facultative pour chaque joueur, option du socle commun | Demande du concepteur | Validé |
 | D60 | Texte libre de 24 caractères, saisi par l’élève et visible de toute la séance ; les écritures qui ne diffèrent que par les majuscules ou les espaces sont réunies. Ni liste imposée, ni classement par classe | Proposition de l’IA | À valider à l’écran |
+| D61 | Inscription au catalogue, sans attendre l’essai par des élèves. Remplace D15 | Demande du concepteur | Validé |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

@@ -20,8 +20,6 @@ Les jeux ne passent ni par `pnpm release:content` ni par `scripts/deploy-server.
 | Utilisateur dans le conteneur | 11220 | 11222 | 11221 | 11223 |
 | Données | volume `enquete-base_donnees` | volume `convoi-probabilites_donnees` | aucune | volume `laboratoire-lois_donnees` |
 
-Le laboratoire n’est pas terminé : il s’ouvre par lien direct et n’a pas de fiche au catalogue.
-
 Dans le répertoire `deploy/` du serveur, `.version` contient la version en service et `.previous` celle que `rollback` remettra. Le dépôt openyourmath se trouve dans `~/automathproject/openyourmath-v2`.
 
 Les commandes utilisent l’alias SSH `oym-vps`, à déclarer une fois dans `~/.ssh/config` avec les accès fournis par l’administrateur du serveur. Ne pas écrire ces accès dans le dépôt.

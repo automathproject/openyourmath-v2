@@ -210,6 +210,10 @@ body {
   object-position: 76% center;
   transition: transform 0.45s;
 }
+/* Sujet au centre du dessin, et non à droite. */
+.decor.centre {
+  object-position: left center;
+}
 .fiche::after {
   content: "";
   background: linear-gradient(
@@ -345,6 +349,9 @@ body {
   .decor {
     object-position: 81% center;
   }
+  .decor.centre {
+    object-position: 33% center;
+  }
 }
 @media (max-width: 700px) {
   .catalogue header .cadre {
@@ -400,6 +407,9 @@ body {
   .decor {
     height: clamp(235px, 60vw, 330px);
     object-position: 89% center;
+  }
+  .decor.centre {
+    object-position: 63% center;
   }
   .fiche::after {
     background: linear-gradient(transparent 25%, #04152b 92%) top/100%

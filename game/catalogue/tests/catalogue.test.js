@@ -26,10 +26,12 @@ test("Chaque fiche ouvre un jeu du dépôt sous son propre préfixe", () => {
   assert.deepEqual(prefixes, [
     "/enquete-statistique/",
     "/convoi-probabilites/",
+    "/laboratoire-lois/",
   ]);
   for (const prefix of prefixes) {
     assert(links.includes(prefix + "#parties"), "Accès à Mes parties");
-    const dir = join(games, prefix.slice(1, -1));
+    const nom = prefix.slice(1, -1);
+    const dir = [nom, join("prototypes", nom)].map((d) => join(games, d)).find(existsSync) ?? nom;
     assert(existsSync(join(dir, "server.js")), prefix + " : serveur absent");
     assert(
       existsSync(join(dir, "pedagogie", "README.md")),

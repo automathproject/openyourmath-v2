@@ -111,7 +111,7 @@ function home() {
  <h1>Sept ateliers de probabilités</h1>
  <p>Le convoi part cette nuit. Avant le départ, l’équipe veut rejouer la nuit sur ordinateur : à vous de programmer le simulateur.</p>
  <p>Écrivez une formule, tirez des milliers de valeurs et regardez si elles se comportent comme prévu. Prévoyez du papier.</p>
- ${recent.length ? '<h2>Mes parties</h2><div id="recent"></div>' : ""}
+ ${recent.length ? '<h2 id="parties">Mes parties</h2><div id="recent"></div>' : ""}
  <h2>${recent.length ? "Nouvelle partie : choisissez un atelier" : "Choisissez un atelier"}</h2>
  <label class="memo"><input id="remember" type="checkbox"> Mémoriser ma partie sur cet appareil</label>
  <p>${CONSEIL}</p>
@@ -120,12 +120,13 @@ function home() {
  <form id="join"><label>Code de séance<input name="code" required maxlength="6" autocomplete="off"></label>
  <label>Pseudonyme<input name="name" required maxlength="32"></label>
  ${champClasse()}<button>Rejoindre</button></form></details>
- <details><summary>Reprendre avec un code</summary>
+ <details id="reprendre"><summary>Reprendre avec un code</summary>
  <form id="resumePlayer"><label>Code de reprise<input name="secret" autocomplete="off" required></label><button>Reprendre</button></form></details>
  <details><summary>Espace enseignant</summary>
  <p><button id="create">Créer une séance</button></p>
  <form id="resumeTeacher"><label>Code de séance<input name="code" required maxlength="6" autocomplete="off"></label>
- <label>Code confidentiel<input name="secret" autocomplete="off" required></label><button>Reprendre la séance</button></form></details></div>`;
+ <label>Code confidentiel<input name="secret" autocomplete="off" required></label><button>Reprendre la séance</button></form></details>
+ <p class="gris"><a href="/">Catalogue des jeux</a> · <a href="https://openyourmath.org/">openyourmath.org</a></p></div>`;
   for (const cle of recent) {
     const ligne = document.createElement("div");
     const ouvrir = document.createElement("button"), oublier = document.createElement("button");
@@ -480,3 +481,8 @@ $("#personal").onclick = () =>
     zone.hidden = false;
   });
 home();
+// Lien « Mes parties » du catalogue. Sans partie mémorisée, la reprise par code s’ouvre.
+if (location.hash === "#parties") {
+  if (!$("#parties")) $("#reprendre").open = true;
+  ($("#parties") ?? $("#reprendre")).scrollIntoView();
+}

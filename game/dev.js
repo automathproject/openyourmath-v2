@@ -11,7 +11,6 @@ import { extname, join, normalize, sep } from "node:path";
 const games = {
   "enquete-statistique": "enquete-statistique/server.js",
   "convoi-probabilites": "convoi-probabilites/server.js",
-  // Non terminé : accessible par lien direct, sans fiche au catalogue.
   "laboratoire-lois": "prototypes/laboratoire-lois/server.js",
 };
 // Anciens préfixes, transmis au jeu qui les redirige vers le nouveau.
