@@ -190,22 +190,21 @@ export function esperance(formule) {
 }
 
 // Toute formule d’espérance I convient, quelle que soit sa loi.
-export function jugerEstimateur(texte, { reference, erreurs }) {
+// nom : l’intégrale à estimer ; sinon : la fin du message quand l’erreur n’est pas prévue.
+const loin = "au lieu de $6{,}23$. Construisez d’abord un point $X$ uniforme sur $[1,3]$, puis calculez l’espérance de $h(X)$.";
+export function jugerEstimateur(texte, { reference, erreurs, nom = "I", sinon = loin }) {
   const formule = lire(texte, VARIABLES.U);
   const valeurs = loi(formule);
   if (!formule.contient("U") || valeurs[N - 1] - valeurs[0] < 1e-9)
     throw Error("Votre formule donne la même valeur à chaque tirage. Elle doit dépendre de $U$.");
   const I = esperance(lire(reference, VARIABLES.U)), m = esperance(formule);
   if (Math.abs(m - I) < 1e-6) return { juste: true };
-  const connue = erreurs.find((e) => ecartRelatif(valeurs, loi(lire(e.formule, VARIABLES.U))) < 0.002);
-  if (connue) return { juste: false, message: connue.message };
-  if (Math.abs(m - I) < 0.005 * I)
-    return { juste: false, message: "La moyenne est très proche de $I$, mais pas égale. Remplacez les valeurs arrondies par des valeurs exactes." };
-  return {
-    juste: false,
-    message: `En moyenne, votre formule donne ${texteNombre(m)} au lieu de $6{,}23$. Construisez d’abord un point $X$ uniforme sur $[1,3]$, puis calculez l’espérance de $h(X)$.`,
-  };
+  return { juste: false, message: erreurDeLoi(valeurs, erreurs)?.message ?? autreMoyenne(m, I, nom, sinon) };
 }
+const autreMoyenne = (m, I, nom, sinon) =>
+  Math.abs(m - I) < 0.005 * I
+    ? `La moyenne est très proche de $${nom}$, mais pas égale. Remplacez les valeurs arrondies par des valeurs exactes.`
+    : `En moyenne, votre formule donne ${texteNombre(m)} ${sinon}`;
 
 // L’intervalle est jugé pour n grand, par la probabilité 2Φ(e√n/S)-1. On regarde d’abord
 // comment e varie avec n et avec S : cela suffit à nommer les confusions courantes.
@@ -239,7 +238,7 @@ export function jugerDemiLargeur(texte, messages) {
   return refus("La demi-largeur doit être proportionnelle à $S$ : si les valeurs sont deux fois plus dispersées, l’intervalle est deux fois plus large.");
 }
 
-// ---- Atelier 5 ------------------------------------------------------------
+// ---- Ateliers 5 et 6 : deux tirages ---------------------------------------
 
 const distances = Array.from({ length: 101 }, (_, k) => 2 * k);
 export function jugerRepartitionDistance(texte, { attendue, erreurs }) {
@@ -278,6 +277,25 @@ export function jugerImpact(texte, { sigma, degres, erreurs }) {
   if (Math.abs(m) > 0.02 * sigma || Math.abs(s - sigma) > 0.01 * sigma)
     return { juste: false, message: `Votre formule a pour moyenne ${texteNombre(m)} et pour écart type ${texteNombre(s)}, au lieu de $0$ et $${sigma}$. Reprenez la distance, puis l’angle.` };
   return { juste: false, message: "La moyenne et l’écart type sont bons, mais la loi n’est pas normale. Comparez la forme de l’histogramme à la densité." };
+}
+
+// Espérance d’une formule à deux tirages, sur une grille. Le changement de variable, nul aux bords
+// avec sa dérivée, garde une précision meilleure que 1e-7 avec 160 points par axe.
+const COTE = 160;
+const noeuds = Array.from({ length: COTE }, (_, k) => (k + 0.5) / COTE).map((v) => [v ** 3 * (10 - 15 * v + 6 * v * v), (30 * (v * (1 - v)) ** 2) / COTE]);
+export function esperanceCouple(formule) {
+  let somme = 0;
+  for (const [u, pu] of noeuds) for (const [v, pv] of noeuds) somme += formule.evaluer(u, v) * pu * pv;
+  return somme;
+}
+export function jugerEstimateurCouple(texte, { reference, erreurs, nom, sinon }) {
+  const formule = lire(texte, VARIABLES.UV);
+  const valeurs = loiCouple(formule);
+  if (valeurs.at(-1) - valeurs[0] < 1e-9) throw Error("Votre formule donne la même valeur à chaque tirage. Elle doit dépendre de $U$ et de $V$.");
+  const I = esperanceCouple(lire(reference, VARIABLES.UV)), m = esperanceCouple(formule);
+  if (Math.abs(m - I) < 1e-5) return { juste: true };
+  const connue = erreurs.find((e) => ecartRelatif(valeurs, loiCouple(lire(e.formule, VARIABLES.UV))) < 0.002);
+  return { juste: false, message: connue?.message ?? autreMoyenne(m, I, nom, sinon) };
 }
 
 // ---- Défis ----------------------------------------------------------------
@@ -326,4 +344,12 @@ export function jugerReussite(texte, { attendue, erreurs }) {
   if (valeurs.some((y) => y < -0.001 || y > 1.001)) return { juste: false, message: "Votre formule sort de $[0,1]$ pour certaines valeurs de $G$. Or c’est une probabilité." };
   if (Math.abs(valeurs[100] - 1) > 0.001) return { juste: false, message: "Si $G=1$, les trois colis tombent assez près et la mission réussit toujours. Que donne votre formule ?" };
   return { juste: false, message: "Ce n’est pas la bonne probabilité. Dressez la liste des cas de réussite, puis ajoutez leurs probabilités." };
+}
+
+// La loi des points est imposée : une autre formule d’espérance I ne suffit pas.
+export function jugerPreferentiel(texte, { attendue, erreurs, autreLoi }) {
+  const formule = lireU(texte), valeurs = loi(formule), cible = lire(attendue, VARIABLES.U);
+  const I = esperance(cible), m = esperance(formule);
+  if (Math.abs(m - I) < 1e-6) return ecartRelatif(valeurs, loi(cible)) < 0.002 ? { juste: true } : { juste: false, message: autreLoi };
+  return { juste: false, message: erreurDeLoi(valeurs, erreurs)?.message ?? autreMoyenne(m, I, "I", "au lieu de $6{,}23$. Simulez d’abord $X$ à partir de $U$, puis cherchez par quoi corriger $h(X)$.") };
 }

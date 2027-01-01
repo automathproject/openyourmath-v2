@@ -1,4 +1,4 @@
-// Atelier 6, la lecture de programmes Python. Référence : exercice Pc8k.
+// Atelier 7, la lecture de programmes Python. Référence : exercice Pc8k.
 // Entre `…` : du code. Les fonctions sont celles du notebook (from pylab import *).
 import { choix } from "../types.js";
 

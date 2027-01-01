@@ -31,6 +31,7 @@ const CARTES = {
   attente: ["Fabriquer une attente", "Lire une fonction de répartition à l’envers pour simuler un temps d’attente."],
   moyenne: ["Moyennes d’attentes", "Mettre le théorème central limite à l’épreuve."],
   integrale: ["Estimer une intégrale", "Compter les véhicules attendus et dire à combien près."],
+  tirages: ["Choisir ses tirages", "Estimer d’autres intégrales et repérer un intervalle trompeur."],
   largage: ["Viser juste", "Simuler un largage autour d’un but."],
   programme: ["Lire un programme", "Trouver les erreurs d’un code Python. À faire en dernier."],
 };
@@ -68,7 +69,7 @@ function home() {
   $("output").textContent = "";
   const recent = [...book.list(), ...book.credentials().filter((a) => a.teacher)];
   $("#game").innerHTML = `${decor("simulateur")}<div class="accueil">
- <h1>Six ateliers de probabilités</h1>
+ <h1>Sept ateliers de probabilités</h1>
  <p>Le convoi part cette nuit. Avant le départ, l’équipe veut rejouer la nuit sur ordinateur : à vous de programmer le simulateur.</p>
  <p>Écrivez une formule, tirez des milliers de valeurs et regardez si elles se comportent comme prévu. Prévoyez du papier.</p>
  ${recent.length ? '<h2>Mes parties</h2><div id="recent"></div>' : ""}
@@ -212,7 +213,7 @@ const avancement = (a) => {
 function choix() {
   const { ateliers, status } = data, n = ateliers.filter(fini).length;
   $("#game").innerHTML = `${barre(data)}<div class="situation"><div><h1 tabindex="-1">Avant le départ du convoi</h1>
- <p>${n === ateliers.length ? "Les six ateliers sont terminés : le simulateur est prêt." : "Chaque atelier ajoute une pièce au simulateur. Commencez par celui que vous voulez ; le dernier relit le travail des autres."}</p></div></div>
+ <p>${n === ateliers.length ? "Les sept ateliers sont terminés : le simulateur est prêt." : "Chaque atelier ajoute une pièce au simulateur. Commencez par celui que vous voulez ; le dernier relit le travail des autres."}</p></div></div>
  ${cartes(ateliers.map((a) => carte(a.id, avancement(a), fini(a) ? "finie" : "")))}
  ${status === "closed" ? "<p>Séance terminée. La partie reste consultable.</p>" : ""}`;
   brancherCartes();

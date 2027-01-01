@@ -117,15 +117,15 @@ const aire = (h, [a, b], X, Y) => {
 };
 const HEURES = { x: [0, 4], pasX: 1, nom: "x, en heures" };
 
-export const aireSousCourbe = (h, bornes) =>
-  repere({ ...HEURES, y: [0, 6], pasY: 1, description: `Courbe de h ; l’aire entre ${bornes.join(" et ")} est l’intégrale I` }, (X, Y) =>
-    aire(h, bornes, X, Y) + graphe(h, HEURES.x, [0, 6], X, Y, "reference"));
+const DEBIT = { ...HEURES, y: [0, 6], pasY: 1, description: "Courbe de h ; l’aire entre 1 et 3 est l’intégrale I" };
+export const aireSousCourbe = (h, bornes, cadre = DEBIT) =>
+  repere(cadre, (X, Y) => aire(h, bornes, X, Y) + graphe(h, cadre.x, cadre.y, X, Y, "reference"));
 
 // suites : moyennes des n premières valeurs, relevées à des n régulièrement espacés en échelle logarithmique.
-export function moyennesCourantes(suites, rangs, I) {
+export function moyennesCourantes(suites, rangs, I, { haut = 12, pasY = 2, nom = "I" } = {}) {
   // Un peu de place à droite pour la dernière graduation.
-  const cadre = { x: [1, 4.15], y: [0, 12] };
-  return repere({ ...cadre, pasX: 1, pasY: 2, texteX: (x) => (10 ** x).toLocaleString("fr-FR"), nom: "nombre n de tirages", description: "Moyenne des n premiers tirages, pour trois séries, et valeur de I" }, (X, Y) =>
+  const cadre = { x: [1, 4.15], y: [0, haut] };
+  return repere({ ...cadre, pasX: 1, pasY, texteX: (x) => (10 ** x).toLocaleString("fr-FR"), nom: "nombre n de tirages", description: `Moyenne des n premiers tirages, pour trois séries, et valeur de ${nom}` }, (X, Y) =>
     `<path class="lu" d="M${X(1)} ${Y(I)}H${X(4)}"/>` +
     suites
       .map((s) => {
@@ -160,6 +160,22 @@ export const nuage = (points, h, bornes, m) =>
     graphe(h, bornes, [0, 6], X, Y, "reference"));
 
 // ---- Atelier 5 ------------------------------------------------------------
+
+// Le terrain vu de dessus : plus la case est claire, plus g est grande. Même échelle sur les deux axes.
+export function terrain(g, [a, b]) {
+  const pas = 0.1, [bas, haut] = [g(0, 0), g(a, b)];
+  return repere({ x: [0, 2.5], y: [0, b], pasX: 0.5, pasY: 0.5, haut: M.h + M.b + ((L - M.g - M.d) * b) / 2.5, nom: "x, en hm ; y vers le haut", description: `Terrain de ${a} sur ${b} hectomètres ; épaisseur de terre de ${fr(bas)} à ${fr(haut)} décimètres` }, (X, Y) => {
+    let s = "";
+    for (let i = 0; i < Math.round(a / pas); i++)
+      for (let j = 0; j < Math.round(b / pas); j++) {
+        const part = (g((i + 0.5) * pas, (j + 0.5) * pas) - bas) / (haut - bas);
+        s += `<rect class="terre" fill-opacity="${(0.15 + 0.85 * part).toFixed(2)}" x="${X(i * pas).toFixed(1)}" y="${Y((j + 1) * pas).toFixed(1)}" width="${(X(pas) - X(0)).toFixed(1)}" height="${(Y(0) - Y(pas)).toFixed(1)}"/>`;
+      }
+    return s + `<path class="cadre" d="M${X(0)} ${Y(0)}V${Y(b)}H${X(a)}V${Y(0)}"/><text x="${X(a) + 10}" y="${Y(b) + 14}">${fr(haut)} dm dans ce coin</text><text x="${X(a) + 10}" y="${Y(0) - 8}">${fr(bas)} dm au coin x = 0, y = 0</text>`;
+  });
+}
+
+// ---- Atelier 6 ------------------------------------------------------------
 
 // Impacts autour du but, à la même échelle sur les deux axes. rayon : cercle à atteindre.
 export function impacts(points, rayon, description) {

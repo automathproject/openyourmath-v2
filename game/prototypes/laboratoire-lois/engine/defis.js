@@ -1,6 +1,6 @@
 // Un défi facultatif à la fin de chaque atelier : 10 points à part, sans la loi visée à l’écran.
 // Références : dernière question de l’exercice de chaque atelier. Contient les solutions.
-import { jugerAntithetique, jugerLimite, jugerLoi, jugerReussite } from "./jugement.js";
+import { jugerAntithetique, jugerLimite, jugerLoi, jugerPreferentiel, jugerReussite } from "./jugement.js";
 import { choix, formule } from "./types.js";
 
 const defi = (etape) => ({ ...etape, defi: true });
@@ -119,6 +119,38 @@ U = rand(n)
 A = sqrt(1 + (1 + 2*U)**3) + sqrt(1 + (3 - 2*U)**3)
 M = mean(A)`,
       texte: "$2\\,h(1+2U)$ et $2\\,h(1+2(1-U))=2\\,h(3-2U)$ ont la même espérance $I$, donc leur moyenne $A=h(1+2U)+h(3-2U)$ aussi. Comme $h$ est croissante, l’une est trop grande quand l’autre est trop petite : les erreurs se compensent. L’écart type passe de $2{,}28$ à $0{,}21$. Pour le même nombre de calculs de $h$, la variance de l’estimation est divisée par $60$ environ. C’est la méthode des variables antithétiques.",
+    },
+  })),
+
+  tirages: defi(formule({
+    id: "preferentiel",
+    titre: "Tirer là où ça compte",
+    question: "On revient à $I=\\displaystyle\\int_1^3 h(x)\\,\\mathrm dx\\approx 6{,}23$, avec $h(x)=\\sqrt{1+x^3}$. Comme $h$ est croissante, on veut plus de points du côté de $3$ : on tire $X$ de densité $\\dfrac x4$ sur $[1,3]$. Écrivez en fonction de $U$ une variable $W$, calculée à partir de ce point $X$, dont l’espérance est exactement $I$.",
+    variable: "U",
+    saisie: { lettres: ["U"] },
+    membre: "W=",
+    juger: (x) =>
+      jugerPreferentiel(x, {
+        attendue: "4racine(1+(1+8U)^(3/2))/racine(1+8U)",
+        autreLoi: "L’espérance est la bonne, mais vos points $X$ n’ont pas la densité $\\dfrac x4$ demandée. Calculez la fonction de répartition de $X$, puis inversez-la.",
+        erreurs: [
+          { formule: "racine(1+(1+8U)^(3/2))", message: "Vos points ont la bonne loi. Mais l’espérance de $h(X)$ est $\\displaystyle\\int_1^3 h(x)\\,\\frac x4\\,\\mathrm dx$ : comment se débarrasser de la densité ?" },
+          { formule: "2racine(1+(1+8U)^(3/2))", message: "Vos points ont la bonne loi. Mais multiplier par la longueur $2$ ne convient qu’à des points uniformes. Ici, la densité change d’un point à l’autre." },
+          { formule: "racine(1+8U)racine(1+(1+8U)^(3/2))/4", message: "Vous avez multiplié par la densité, alors qu’elle est déjà dans l’espérance." },
+          { formule: "racine(1+(1+8U)^(3/2))/racine(1+8U)", message: "Vos points ont la bonne loi et vous corrigez en divisant par $X$. Mais la densité n’est pas $x$ : il manque un facteur." },
+          { formule: "4racine(1+(1+8U)^3)/(1+8U)", message: "Vos points vont de $1$ à $9$. Reprenez l’équation $F(x)=U$ : elle contient $x^2$." },
+          { formule: "4racine(1+(8U)^(3/2))/racine(8U)", message: "Vos points partent de $0$. La fonction de répartition de $X$ est nulle en $1$, pas en $0$." },
+          { formule: "4racine(1+(1+2U)^3)/(1+2U)", message: "Vous corrigez bien pour la densité $\\dfrac x4$, mais vos points sont uniformes sur $[1,3]$." },
+        ],
+      }),
+    correction: {
+      formule: "4racine(1+(1+8U)^(3/2))/racine(1+8U)",
+      python: `# n tirages d’un seul coup
+U = rand(n)
+X = sqrt(1 + 8*U)
+W = 4*sqrt(1 + X**3)/X
+M = mean(W)`,
+      texte: "Sur $[1,3]$, $F(x)=\\displaystyle\\int_1^x\\frac s4\\,\\mathrm ds=\\frac{x^2-1}8$. L’équation $F(x)=U$ donne $X=\\sqrt{1+8U}$. On divise ensuite par la densité : $\\mathrm E\\left(\\dfrac{4\\,h(X)}X\\right)=\\displaystyle\\int_1^3\\frac{4\\,h(x)}x\\,\\frac x4\\,\\mathrm dx=I$. L’écart type d’un tirage passe de $2{,}28$, avec des points uniformes, à $0{,}50$ : $\\frac{4\\,h(x)}x$ varie beaucoup moins que $h(x)$. À précision égale, il faut environ $21$ fois moins de tirages. C’est l’échantillonnage préférentiel.",
     },
   })),
 

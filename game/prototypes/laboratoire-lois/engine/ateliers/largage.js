@@ -1,4 +1,4 @@
-// Atelier 5, le point de largage. Référence mathématique : exercice Bx3m.
+// Atelier 6, le point de largage. Référence mathématique : exercice Bx3m.
 import references from "../../exercices/references.json" with { type: "json" };
 import { jugerImpact, jugerRepartitionDistance } from "../jugement.js";
 import { choix, formule } from "../types.js";

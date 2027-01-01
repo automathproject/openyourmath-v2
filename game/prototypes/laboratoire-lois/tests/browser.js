@@ -195,7 +195,7 @@ try {
   // Le bouton Retour ramène aux cartes, sans perdre la partie ; Suivant revient à l’atelier.
   await c.goBack();
   await c.getByText("Terminé", { exact: true }).waitFor();
-  assert.equal(await c.locator(".cartes .carte").count(), 6);
+  assert.equal(await c.locator(".cartes .carte").count(), 7);
   await c.waitForFunction(() => [...document.querySelectorAll(".carte img")].every((i) => i.naturalWidth > 0));
   await capture(c, "cartes");
   await c.goForward();
@@ -255,7 +255,43 @@ try {
   await d.click("#valider");
   await d.getByText(/méthode des variables antithétiques/).waitFor();
 
-  // Atelier 5 : distance au téléphone, le reste sur grand écran.
+  // Atelier 5 : intégrales sur grand écran, intervalle trompeur aussi au téléphone.
+  await ouvrir(d, "tirages");
+  await d.waitForSelector("math-field");
+  await capture(d, "infini-vide");
+  await valider(d, "racine1-ln(1-U)/2");
+  await d.locator("#refus").waitFor();
+  await essayer(d, "1/2>racine1-1/2>ln(1-U)");
+  assert(Math.abs((await nombre(d, ".mesures tbody td:nth-child(2)")) - 0.605) < 0.01);
+  await capture(d, "infini");
+  await d.click("#valider");
+  await d.locator("[data-id=double] math-field").waitFor();
+  await capture(d, "double-vide");
+  await essayer(d, "2racine1+U+2V");
+  assert(Math.abs((await nombre(d, "[data-id=double] .mesures tbody td:nth-child(2)")) - 3.135) < 0.03);
+  await capture(d, "double");
+  await d.setViewportSize({ width: 375, height: 760 });
+  await capture(d, "double-mobile");
+  await d.click("#valider");
+  await d.waitForSelector("#choix");
+  for (const n of [10, 10000]) await d.click(`[data-n='${n}']`);
+  assert((await nombre(d, "[data-id=variance] .mesures tr.vue td:nth-child(2)")) < 88);
+  assert((await nombre(d, "[data-id=variance] .mesures tr.vue td:nth-child(4)")) > 90);
+  await capture(d, "variance-mobile");
+  await d.setViewportSize({ width: 1200, height: 800 });
+  await capture(d, "variance");
+  await d.locator("#choix label", { hasText: "sa variance est infinie" }).click();
+  await d.click("#choix button.primary");
+  await d.waitForSelector("#bilan");
+  assert.equal(await d.innerText("#score"), "28");
+  await capture(d, "bilan-tirages");
+  await essayer(d, "4racine1+racine1+8U>^3>>/racine1+8U");
+  await capture(d, "defi-preferentiel");
+  assert(Math.abs((await nombre(d, "[data-id=preferentiel] .mesures tbody tr:nth-child(2) td:nth-child(2)")) - 0.5) < 0.03);
+  await d.click("#valider");
+  await d.getByText(/échantillonnage préférentiel/).waitFor();
+
+  // Atelier 6 : distance au téléphone, le reste sur grand écran.
   await d.setViewportSize({ width: 375, height: 760 });
   await ouvrir(d, "largage");
   await d.waitForSelector("math-field");
@@ -366,7 +402,7 @@ try {
   await valider(e, "15+25racineU");
   await e.getByText(/Un seul tirage suffit donc/).waitFor();
 
-  // Atelier 6 : programmes lus au téléphone, puis sur grand écran.
+  // Atelier 7 : programmes lus au téléphone, puis sur grand écran.
   await ouvrir(e, "programme");
   await e.waitForSelector("#choix");
   const fond = await e.locator("pre.python").evaluate((x) => getComputedStyle(x).backgroundColor);

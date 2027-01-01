@@ -4,9 +4,11 @@ Chaque version correspond à une image `laboratoire-lois:<version>` installée s
 
 ## À livrer
 
+**Nouvel atelier, « Choisir ses tirages ».** Il vient en cinquième place, après « Estimer une intégrale » ; « Viser juste » et « Lire un programme » deviennent les ateliers 6 et 7. Une intégrale jusqu’à l’infini, une intégrale double, un intervalle de confiance trompeur, et en défi l’échantillonnage préférentiel. Le total passe à 230 points, plus 70 pour les défis.
+
 **Barre de suivi.** En haut de l’écran de l’élève, elle reste visible pendant le défilement : une case par étape, les points de l’atelier, le total, les défis et le nombre d’indications ouvertes. Une case mène à son étape. Le titre d’une étape finie rappelle les erreurs et les indications.
 
-**Reprise.** Aucun changement dans les parties enregistrées.
+**Reprise.** Une partie commencée s’ouvre encore ; le nouvel atelier y est vierge, et une partie terminée redevient à compléter.
 
 ## 2026.12.31-2, six ateliers et leurs défis
 

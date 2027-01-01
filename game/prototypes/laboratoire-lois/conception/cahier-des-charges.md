@@ -1,7 +1,7 @@
 # Cahier des charges
 
 - **Public :** élèves du cours ALEA (L3), après la loi exponentielle et la fonction de répartition.
-- **Objectifs :** construire un simulateur par inversion ; centrer et réduire une moyenne ; connaître les hypothèses et la portée du théorème central limite ; estimer une intégrale par simulation et en donner la précision ; simuler un couple normal et distinguer la loi du couple de ses lois marginales.
+- **Objectifs :** construire un simulateur par inversion ; centrer et réduire une moyenne ; connaître les hypothèses et la portée du théorème central limite ; estimer une intégrale par simulation, choisir la loi des tirages et donner une précision quand les hypothèses le permettent ; simuler un couple normal et distinguer la loi du couple de ses lois marginales.
 - **Geste central :** écrire une formule, voir la loi qu’elle produit, corriger.
 - **Difficulté :** le jeu guide plus que le notebook, donc les élèves vont plus vite. Un défi facultatif par atelier occupe les plus rapides.
 - **Cadre supposé :** en classe, sans compte ni installation ; ordinateur ou téléphone ; papier à côté.
@@ -39,12 +39,19 @@
 
 ## Atelier 5
 
+1. Écrire $W$, fonction de $U$, d’espérance $J=\int_0^{+\infty}\sqrt{1+t}\,e^{-2t}\,\mathrm dt$ : reconnaître une densité dans l’intégrale, réutiliser l’inversion de l’atelier 2. L’oubli du facteur $\frac12$ se voit sur les moyennes.
+2. Écrire $W$ avec $U$ et $V$ pour une intégrale double sur un rectangle : un tirage par variable, l’aire pour facteur.
+3. Expliquer pourquoi l’intervalle de confiance habituel manque $L=\int_0^1 x^{-2/3}\,\mathrm dx$ bien trop souvent : espérance finie, variance infinie.
+4. Rédiger sur papier $J$ et $K$ comme des espérances, puis compter les calculs d’une grille à deux et à dix variables.
+
+## Atelier 6
+
 1. Calculer $G(r)=\mathrm P(D\le r)$ en coordonnées polaires. Un cercle réglable compte les impacts ; un tableau compare la formule aux 10 000 largages.
 2. Écrire $X$ avec $U$ (distance) et $V$ (direction) : méthode de Box-Müller, en réinvestissant l’inversion de l’atelier 2.
 3. Expliquer pourquoi l’équipe qui écrit deux cosinus obtient deux bons histogrammes et une probabilité fausse. L’intervalle de confiance de l’atelier 4 se resserre alors autour d’une mauvaise valeur.
 4. Rédiger sur papier le calcul polaire, puis dire quand la simulation devient nécessaire.
 
-## Atelier 6
+## Atelier 7
 
 Huit questions à choix, à 5 points, pour remplacer les questions de programmation du TP. Chacune porte sur une erreur qui ne provoque aucun message : graine remise au début, tirage placé hors de la boucle, proportion écrite avec `mean`, logarithme de $0$, histogramme mal normalisé, moyennes successives, facteur $b-a$ oublié, tirages réutilisés ou non. L’élève lit du code, il n’en écrit pas.
 
@@ -58,7 +65,8 @@ Un par atelier, en dernière étape, ouvert quand les autres sont finies. L’at
 | 2 | Simuler $T$ sachant $T\le 1$, sans rejet | Loi conditionnelle, puis inversion |
 | 3 | Loi limite de $2L_n-\ln n$, où $L_n$ est la plus longue attente | Convergence des fonctions de répartition, limite non normale |
 | 4 | Variable d’espérance $I$ construite avec $U$ et $1-U$, cinq fois moins dispersée | Erreurs qui se compensent |
-| 5 | Au moins deux colis sur trois à moins de $r$ mètres | Loi binomiale |
-| 6 | Loi de $T-1$ après une boucle `while T < 1` | Absence de mémoire |
+| 5 | Variable d’espérance $I$ à partir de points de densité $\frac x4$ | Diviser par la densité, puis inversion |
+| 6 | Au moins deux colis sur trois à moins de $r$ mètres | Loi binomiale |
+| 7 | Loi de $T-1$ après une boucle `while T < 1` | Absence de mémoire |
 
-**Barème :** 10 points, moins 2 par erreur (minimum 2, question 6 : 4 après une erreur) et moins 2 par indication. Réussir rapporte au moins 1 point.
+**Barème :** 10 points, moins 2 par erreur (minimum 2, défi 7 : 4 après une erreur) et moins 2 par indication. Réussir rapporte au moins 1 point.

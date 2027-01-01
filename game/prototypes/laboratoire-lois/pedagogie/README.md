@@ -1,6 +1,6 @@
 # Fiche pédagogique
 
-**Prérequis, atelier 1 :** loi uniforme, variance d’une somme de variables indépendantes. **Atelier 2 :** densité, fonction de répartition, loi exponentielle, logarithme, primitive de $\frac{1}{1+x^2}$. **Atelier 3 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement). **Atelier 4 :** théorème de transfert, loi des grands nombres, théorème central limite, table de la loi normale. **Atelier 5 :** densité d’un couple, coordonnées polaires, inversion (atelier 2), intervalle de confiance (atelier 4).
+**Prérequis, atelier 1 :** loi uniforme, variance d’une somme de variables indépendantes. **Atelier 2 :** densité, fonction de répartition, loi exponentielle, logarithme, primitive de $\frac{1}{1+x^2}$. **Atelier 3 :** espérance et variance d’une moyenne, théorème central limite, fonction caractéristique (correction seulement). **Atelier 4 :** théorème de transfert, loi des grands nombres, théorème central limite, table de la loi normale. **Atelier 5 :** théorème de transfert, inversion (atelier 2), intégrale double, hypothèses des théorèmes limites. **Atelier 6 :** densité d’un couple, coordonnées polaires, inversion (atelier 2), intervalle de confiance (atelier 4).
 **Matériel :** un écran par élève ou par binôme, du papier. **Durée prévue :** 15 à 20 min par atelier (non mesurée).
 
 ## Déroulement
@@ -68,6 +68,20 @@
 
 | Réponse | Ce qu’elle révèle |
 |---|---|
+| $\sqrt{1-\frac12\ln(1-U)}$ | Densité $2e^{-2t}$ confondue avec $e^{-2t}$ : facteur $\frac12$ oublié |
+| $(1-U)\sqrt{1-\frac12\ln(1-U)}$ | $e^{-2t}$ compté deux fois : dans la loi des points et dans la fonction |
+| $\sqrt{1+U+2V}$ | Épaisseur moyenne au lieu du volume : aire du domaine oubliée |
+| $2\sqrt{1+3U}$ | Même tirage pour les deux variables : les points restent sur une diagonale |
+| « Il faut plus de tirages » | Confiance dans le nombre, sans vérifier les hypothèses du théorème |
+
+**Point à faire remarquer :** à l’étape 3, les intervalles fautifs sont presque tous trop bas et étroits. Tant qu’aucune valeur très grande n’est sortie, rien dans les données ne signale le problème : seul le calcul de $\mathrm E(W^2)$ le montre.
+
+**À retenir :** on peut choisir la loi des points, à condition de diviser par sa densité. La loi des grands nombres demande une espérance finie ; l’intervalle de confiance demande aussi une variance finie.
+
+## Erreurs à discuter, atelier 6
+
+| Réponse | Ce qu’elle révèle |
+|---|---|
 | $\frac{r}{1600}e^{-r^2/3200}$ | Densité de $D$ donnée au lieu de sa fonction de répartition |
 | $1-e^{-r/40}$ | Loi exponentielle appliquée à $D$ ; c’est $D^2$ qui la suit |
 | $40\sqrt{-2\ln U}$ | Distance confondue avec l’écart vers l’est : la projection manque |
@@ -78,7 +92,7 @@
 
 **À retenir :** contrôler chaque variable ne suffit pas. Pour un couple, il faut aussi regarder le nuage de points.
 
-## Erreurs à discuter, atelier 6
+## Erreurs à discuter, atelier 7
 
 | Question | À faire dire |
 |---|---|
@@ -116,11 +130,12 @@ Chaque atelier se termine par une question facultative, sur 10 points comptés �
 | 2 | $-\frac12\ln\left(1-(1-e^{-2})U\right)$ | $-\frac12\ln(1-U)$ : condition oubliée |
 | 3 | $e^{-e^{-x}}$ | Attendre une loi normale : le théorème central limite parle de sommes, pas de maximums |
 | 4 | $h(1+2U)+h(3-2U)$ | Somme de deux estimateurs de $I$ au lieu de leur moyenne |
-| 5 | $3G^2-2G^3$ | $3G^2(1-G)$ : le cas des trois réussites oublié |
-| 6 | Loi exponentielle de paramètre $2$ | « Plus étalée, car on ne garde que les longues attentes » |
+| 5 | $\dfrac{4\,h(X)}{X}$ avec $X=\sqrt{1+8U}$ | $2\,h(X)$ : facteur des points uniformes, alors que la densité varie |
+| 6 | $3G^2-2G^3$ | $3G^2(1-G)$ : le cas des trois réussites oublié |
+| 7 | Loi exponentielle de paramètre $2$ | « Plus étalée, car on ne garde que les longues attentes » |
 
 Le défi 3 est le plus difficile. Il utilise la caractérisation de la convergence en loi par les fonctions de répartition.
 
 ## Ordre conseillé
 
-Les ateliers sont tous ouverts dès le départ. L’ordre 1 à 6 suit les besoins : l’atelier 4 utilise le théorème de l’atelier 3, et l’atelier 5 utilise l’inversion de l’atelier 2 et l’intervalle de l’atelier 4. L’atelier 6 montre du code qui contient les formules des autres : le garder pour la fin.
+Les ateliers sont tous ouverts dès le départ. L’ordre 1 à 7 suit les besoins : l’atelier 4 utilise le théorème de l’atelier 3, et les ateliers 5 et 6 utilisent l’inversion de l’atelier 2 et l’intervalle de l’atelier 4. L’atelier 7 montre du code qui contient les formules des autres : le garder pour la fin.

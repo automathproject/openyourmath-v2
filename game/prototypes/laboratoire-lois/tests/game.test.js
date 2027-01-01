@@ -100,7 +100,7 @@ test("Atelier 3 : ouvert dès le départ, indépendant, solutions cachées", asy
   const send = setup(t);
   const debut = await send("solo");
   const { repondre } = joueur(send, debut);
-  assert.deepEqual(debut.ateliers.map((a) => a.etapes[0].etat), ["ouverte", "ouverte", "ouverte", "ouverte", "ouverte", "ouverte"]);
+  assert.deepEqual(debut.ateliers.map((a) => a.etapes[0].etat), ["ouverte", "ouverte", "ouverte", "ouverte", "ouverte", "ouverte", "ouverte"]);
   assert.ok(!/√n\(M|sqrt n/.test(JSON.stringify(debut)));
   await assert.rejects(repondre("borne", "-√n"), /pas ouverte/);
   await assert.rejects(repondre("inconnue", "1"), /pas ouverte/);
@@ -137,6 +137,22 @@ test("Atelier 5 : solutions cachées, puis parcours complet", async (t) => {
   const send = setup(t);
   const debut = await send("solo");
   const { repondre } = joueur(send, debut);
+  const montre = (vue, motif) => motif.test(JSON.stringify(vue.ateliers[4]));
+  assert.ok(!montre(debut, /ln\(|1\+U\+2V|variance est infinie|1\+8U/));
+  let vue = await repondre("infini", "racine(1-ln(1-U)/2)");
+  assert.match(vue.ateliers[4].etapes[0].refus.message, /densité est \$2e/);
+  vue = await repondre("infini", "racine(1-ln(1-U)/2)/2");
+  assert.ok(!montre(vue, /1\+U\+2V/));
+  vue = await repondre("double", "2racine(1+U+2V)");
+  vue = await repondre("variance", rang(vue, "variance"));
+  assert.ok(!montre(vue, /1\+8U|préférentiel/));
+  assert.deepEqual([vue.me.score, vue.me.done], [28, 3]);
+  assert.match(vue.ateliers[4].bilan, /Sur papier/);
+});
+test("Atelier 6 : solutions cachées, puis parcours complet", async (t) => {
+  const send = setup(t);
+  const debut = await send("solo");
+  const { repondre } = joueur(send, debut);
   const montre = (vue, motif) => motif.test(JSON.stringify(vue));
   assert.ok(!montre(debut, /3200|ln U|ln\(U|2πV|2\\\\pi V/));
   let vue = await repondre("distance", "1-exp(-r^2/3200)");
@@ -144,16 +160,16 @@ test("Atelier 5 : solutions cachées, puis parcours complet", async (t) => {
   assert.ok(!montre(vue, /ln U|ln\(U|2πV|2\\\\pi V/));
   vue = await repondre("impact", "40racine(-2ln(U))cos(2πV)");
   assert.ok(!montre(vue, /0\{,\}711/));
-  vue = await repondre("couple", vue.ateliers[4].etapes[2].options.indexOf(etape("couple").propositions[0].texte));
+  vue = await repondre("couple", vue.ateliers[5].etapes[2].options.indexOf(etape("couple").propositions[0].texte));
   assert.deepEqual([vue.me.score, vue.me.done], [30, 3]);
-  assert.match(vue.ateliers[4].bilan, /Sur papier/);
+  assert.match(vue.ateliers[5].bilan, /Sur papier/);
 });
 test("Atelier 1 : solutions cachées, puis parcours complet", async (t) => {
   const send = setup(t);
   const debut = await send("solo");
   const { repondre } = joueur(send, debut);
   const montre = (vue, motif) => motif.test(JSON.stringify(vue));
-  assert.ok(!debut.ateliers.slice(0, 5).some((a) => JSON.stringify(a.etapes).includes("rand(")));
+  assert.ok(!debut.ateliers.slice(0, 6).some((a) => JSON.stringify(a.etapes).includes("rand(")));
   assert.ok(!montre(debut, /25U|arctan|tan\(|0,4\/|0\{,\}4\}/));
   let vue = await repondre("uniforme", "15+40U");
   assert.match(vue.ateliers[0].etapes[0].refus.message, /longueur/);
@@ -164,11 +180,11 @@ test("Atelier 1 : solutions cachées, puis parcours complet", async (t) => {
   assert.deepEqual([vue.me.score, vue.me.done], [28, 3]);
   assert.match(vue.ateliers[0].bilan, /Sur papier/);
 });
-test("Atelier 6 : programmes visibles, corrections cachées, barème sur 40", async (t) => {
+test("Atelier 7 : programmes visibles, corrections cachées, barème sur 40", async (t) => {
   const send = setup(t);
   let vue = await send("solo");
   const { repondre } = joueur(send, vue);
-  const atelier = () => vue.ateliers[5];
+  const atelier = () => vue.ateliers[6];
   assert.deepEqual([PROGRAMMES.length, atelier().sur, vue.ateliers[0].sur, vue.ateliers[1].sur], [8, 40, 30, 40]);
   assert.match(atelier().etapes[0].code, /^seed/);
   for (const [k, id] of PROGRAMMES.entries()) {
@@ -286,9 +302,9 @@ test("Défi : facultatif, compté à part, jouable une fois tout le reste fini",
   // Toutes les étapes obligatoires, sans aucun défi.
   for (const { etapes: liste } of ateliers)
     for (const e of liste.filter((x) => !x.defi)) vue = await repondre(e.id, e.type === "choix" ? rang(vue, e.id) : e.correction.formule);
-  assert.deepEqual([vue.me.score, vue.me.done], [200, 24]);
+  assert.deepEqual([vue.me.score, vue.me.done], [230, 27]);
   assert.ok(vue.ateliers.every((a) => a.bilan && a.cloture));
-  assert.deepEqual(vue.ateliers.map((a) => a.sur), [30, 40, 30, 30, 30, 40]);
+  assert.deepEqual(vue.ateliers.map((a) => a.sur), [30, 40, 30, 30, 30, 30, 40]);
   assert.ok(vue.ateliers.every((a) => a.etapes.at(-1).etat === "ouverte"));
   // Chaque indication coûte 2 points ; après une erreur et trois indications, il en reste 2.
   assert.deepEqual([defi(0).enJeu, defi(0).coutIndication, defi(0).indicationsRestantes], [10, 2, 3]);
@@ -299,7 +315,7 @@ test("Défi : facultatif, compté à part, jouable une fois tout le reste fini",
   vue = await repondre("dernier", "15+25U");
   assert.equal(defi(0).enJeu, 2);
   vue = await repondre("dernier", "15+25racine(U)");
-  assert.deepEqual([vue.me.score, defi(0).points, vue.me.done], [202, 2, 24]);
+  assert.deepEqual([vue.me.score, defi(0).points, vue.me.done], [232, 2, 27]);
   // Réussir rapporte toujours 1 point, et le coût annoncé s’arrête là.
   for (const x of ["U", "2U", "3U"]) vue = await repondre("sachant", x);
   assert.equal(defi(1).enJeu, 4);
@@ -309,31 +325,31 @@ test("Défi : facultatif, compté à part, jouable une fois tout le reste fini",
   await demander("sachant", 2);
   assert.deepEqual([defi(1).enJeu, defi(1).coutIndication], [1, 0]);
   vue = await corriger("sachant");
-  assert.deepEqual([vue.me.score, defi(1).points], [202, 0]);
+  assert.deepEqual([vue.me.score, defi(1).points], [232, 0]);
   // Question à choix : deux erreurs ferment le défi, sans point.
   for (const k of [1, 2]) vue = await repondre("memoire", rang(vue, "memoire", k));
-  assert.deepEqual([vue.me.score, defi(5).etat, defi(5).points], [202, "finie", 0]);
+  assert.deepEqual([vue.me.score, defi(6).etat, defi(6).points], [232, "finie", 0]);
 });
 test("Barre de suivi : étapes, points, défis à part et indications", async (t) => {
   const send = setup(t);
   let vue = await send("solo");
   const { code, token } = vue, { repondre } = joueur(send, vue);
   const texte = (a) => barre(vue, a && vue.ateliers.find((x) => x.id === a)).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  assert.equal(texte(), "Ateliers terminés 0 / 6 Total des points 0 / 200 Indications 0");
-  assert.match(texte("premieres"), /1 2 3 ★ Points de l’atelier 0 \/ 30 Total des points 0 \/ 200 Indications 0$/);
+  assert.equal(texte(), "Ateliers terminés 0 / 7 Total des points 0 / 230 Indications 0");
+  assert.match(texte("premieres"), /1 2 3 ★ Points de l’atelier 0 \/ 30 Total des points 0 \/ 230 Indications 0$/);
   for (const n of [0, 1]) await send("indication", { code, token, i: "uniforme", rang: n });
   await repondre("uniforme", "15+40U");
   vue = await repondre("uniforme", "15+25U");
   // Le nombre d’indications reste affiché une fois l’étape finie.
   assert.equal(detail(vue.ateliers[0].etapes[0]), "7 points · 1 erreur · 2 indications");
-  assert.match(texte("premieres"), /✓ 2 3 ★ Points de l’atelier 7 \/ 30 Total des points 7 \/ 200 Indications 2$/);
+  assert.match(texte("premieres"), /✓ 2 3 ★ Points de l’atelier 7 \/ 30 Total des points 7 \/ 230 Indications 2$/);
   assert.match(barre(vue, vue.ateliers[0]), /aria-label="Étape 2 : à faire, 10 points en jeu"/);
   assert.match(barre(vue, vue.ateliers[0]), /aria-label="Étape 3 : pas encore ouverte"[^>]* disabled/);
   vue = await repondre("bernoulli", rang(vue, "bernoulli"));
   vue = await repondre("proportion", "0,4/√n");
   vue = await repondre("dernier", "15+25racine(U)");
-  assert.match(texte("premieres"), /✓ ✓ ✓ ✓ Points de l’atelier 27 \/ 30 Total des points 27 \/ 200 Points des défis 10 \/ 10 Indications 2$/);
+  assert.match(texte("premieres"), /✓ ✓ ✓ ✓ Points de l’atelier 27 \/ 30 Total des points 27 \/ 230 Points des défis 10 \/ 10 Indications 2$/);
   for (const k of [1, 2]) vue = await repondre("lecture", rang(vue, "lecture", k));
   assert.match(texte("attente"), /– 2 3 4 ★ Points de l’atelier 0 \/ 40/);
-  assert.match(texte(), /^Ateliers terminés 1 \/ 6 Total des points 27/);
+  assert.match(texte(), /^Ateliers terminés 1 \/ 7 Total des points 27/);
 });

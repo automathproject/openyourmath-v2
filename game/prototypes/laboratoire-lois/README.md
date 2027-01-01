@@ -21,7 +21,7 @@ npm run test:labo   # parcours dans Chromium
 
 | Fichier | Rôle |
 |---|---|
-| `exercices/dossiers/Pr5u.tex`, `Lb2x.tex`, `Mc2n.tex`, `Ig7m.tex`, `Bx3m.tex`, `Pc8k.tex` | Énoncés et corrigés de référence, un par atelier |
+| `exercices/dossiers/Pr5u.tex`, `Lb2x.tex`, `Mc2n.tex`, `Ig7m.tex`, `Tc6v.tex`, `Bx3m.tex`, `Pc8k.tex` | Énoncés et corrigés de référence, un par atelier |
 | `engine/ateliers/` | Questions, erreurs prévues, corrections (privé) |
 | `conception/decors/` | Dessins d’origine du concepteur, 1536 × 1024. Ceux de l’accueil et de « Fabriquer une attente » sont dans le [Convoi](../../convoi-probabilites/conception/references-3d/README.md) |
 | `public/decors/` | Deux recadrages par atelier : `<id>.webp` (bandeau, 1536 × 520) et `<id>-carte.webp` (carte d’accès, 720 × 480), moins de 150 Ko chacun. Les répliques, `ouverture` et `cloture`, sont dans le fichier de l’atelier |

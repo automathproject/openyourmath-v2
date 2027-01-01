@@ -84,7 +84,7 @@ export function resumes(nombre, tailles, tirer) {
 }
 
 // Un tirage de N(0,1) par rejet, à partir de deux attentes : la page ne contient pas
-// la méthode de Box-Müller, que l’atelier 5 demande de retrouver.
+// la méthode de Box-Müller, que l’atelier « Viser juste » demande de retrouver.
 export function normale(r = Math.random) {
   for (;;) {
     const z = attente(r);

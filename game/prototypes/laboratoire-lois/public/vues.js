@@ -2,7 +2,7 @@
 // bouton : son essai. exige : [variable indispensable, message]. rappel(atelier) : une ligne d’énoncé.
 // essayer(f) : l’expérience ; dessiner(zone, essai, atelier) : ses figures.
 import { lire, VARIABLES } from "./formule.js";
-import { aireSousCourbe, courbeEssai, histogramme, horsCadre, impacts, intervalles, inverser, lectureInverse, lectureReguliere, moyennesCourantes, nuage, tests } from "./figures.js";
+import { aireSousCourbe, courbeEssai, histogramme, horsCadre, impacts, intervalles, inverser, lectureInverse, lectureReguliere, moyennesCourantes, nuage, terrain, tests } from "./figures.js";
 import { attente, cauchy, densiteNormale, ecartNormal, integrale, largeurCentrale, moyennes, normale, repartitionNormale, resumes } from "./lois.js";
 import { math } from "./kit/math.js";
 
@@ -251,22 +251,19 @@ const cibleDe = ({ situation: { h: texte, bornes } }) => {
 };
 // Une vingtaine de relevés entre deux puissances de 10.
 const RANGS = [...new Set(Array.from({ length: 61 }, (_, k) => Math.round(10 ** (1 + k / 20))))];
+// Trois séries : la moyenne des n premiers tirages, pour chaque n de RANGS.
+const troisSuites = (tirer) =>
+  Array.from({ length: 3 }, () => {
+    let s = 0, k = 0;
+    return RANGS.map((n) => {
+      for (; k < n; k++) s += tirer();
+      return s / n;
+    });
+  });
 const estimateur = {
   bouton: `Tirer ${entier(TIRAGES)} valeurs`,
   exige: simulateur.exige,
-  essayer: (f) => {
-    const suites = Array.from({ length: 3 }, () => {
-      let s = 0, k = 0;
-      return RANGS.map((n) => {
-        while (k < n) {
-          s += f(Math.random());
-          k++;
-        }
-        return s / n;
-      });
-    });
-    return { suites };
-  },
+  essayer: (f) => ({ suites: troisSuites(() => f(Math.random())) }),
   dessiner(zone, essai, atelier) {
     const { h, bornes, I } = cibleDe(atelier);
     zone.innerHTML = `<figure><figcaption>${essai ? `Moyenne des n premiers tirages : ${math(essai.tex)}` : "Vos moyennes s’afficheront ici"}</figcaption>
@@ -340,6 +337,59 @@ const rejet = {
 };
 
 // ---- Atelier 5 ------------------------------------------------------------
+
+// Une variable dont on connaît l’espérance voulue : trois moyennes courantes, puis ce que l’on calcule.
+const moyenneVers = ({ nom, unite, cadre, tirer, exige, figure }) => ({
+  bouton: estimateur.bouton,
+  exige,
+  essayer: (f) => ({ suites: troisSuites(() => tirer(f)) }),
+  dessiner(zone, essai, atelier) {
+    const but = atelier.situation.valeurs[nom];
+    zone.innerHTML = `<figure><figcaption>${essai ? `Moyenne des n premiers tirages : ${math(essai.tex)}` : "Vos moyennes s’afficheront ici"}</figcaption>
+ ${moyennesCourantes(essai?.suites ?? [], RANGS, but, { ...cadre, nom })}${legende(["c", `${nom} ≈ ${fr(but, 3)} ${unite}`], essai && ["a", "trois séries de tirages"])}
+ ${essai ? tableau(["Série", "1", "2", "3", nom], [[`n = ${entier(TIRAGES)}`, ...essai.suites.map((s) => fr(s.at(-1), 3)), fr(but, 3)]]) : ""}</figure>
+ ${figure(atelier)}`;
+  },
+});
+const infini = moyenneVers({
+  nom: "J",
+  unite: "Ah",
+  cadre: { haut: 1.2, pasY: 0.2 },
+  tirer: (f) => f(Math.random()),
+  exige: simulateur.exige,
+  figure: ({ situation: { courant } }) =>
+    `<figure><figcaption>L’aire à estimer : elle continue jusqu’à l’infini</figcaption>${aireSousCourbe(lire(courant, VARIABLES.t).evaluer, [0, 4], { x: [0, 4], y: [0, 1.2], pasX: 1, pasY: 0.2, nom: "t, en heures", description: "Courant en fonction du temps ; l’aire sous la courbe est la charge J" })}</figure>`,
+});
+const double = moyenneVers({
+  nom: "K",
+  unite: "milliers de m³",
+  cadre: { haut: 6, pasY: 1 },
+  tirer: (f) => f(Math.random(), Math.random()),
+  figure: () => `<figure class="etroite"><figcaption>Le terrain vu de dessus : plus c’est clair, plus il y a de terre à enlever</figcaption>${terrain((x, y) => Math.sqrt(1 + x + y), [1, 2])}</figure>`,
+});
+
+const TAILLES_L = [10, 100, 1000, 10_000], SERIES_L = 500;
+let trompeurs, suitesL, nL = 1000;
+const variance = {
+  dessiner(zone, essai, atelier) {
+    const { K, L } = atelier.situation.valeurs, rare = () => (1 - Math.random()) ** (-2 / 3);
+    const sage = lire(formuleDe(atelier, "double"), VARIABLES.UV).evaluer;
+    suitesL ??= troisSuites(rare);
+    trompeurs ??= [rare, () => sage(Math.random(), Math.random())].map((tirer) => resumes(SERIES_L, TAILLES_L, tirer));
+    const avec = (r, n) => r.get(n).map(({ m, s }) => ({ m, e: (1.96 * s) / Math.sqrt(n) }));
+    const part = (r, but, n) => pourcent(avec(r, n).filter(({ m, e }) => Math.abs(m - but) <= e).length / SERIES_L, 0);
+    const vus = avec(trompeurs[0], nL).slice(0, VUES), manques = vus.filter(({ m, e }) => Math.abs(m - L) > e).length;
+    zone.innerHTML = `<div class="deux"><figure><figcaption>Trois séries : moyenne des n premiers tirages</figcaption>${moyennesCourantes(suitesL, RANGS, L, { haut: 6, pasY: 1, nom: "L" })}${legende(["c", "L = 3"], ["a", "trois séries de tirages"])}</figure>
+ <figure><figcaption>${VUES} intervalles de confiance « à 95 % », n = ${entier(nL)}</figcaption>${intervalles(vus, L, 3)}${legende(["c", "L = 3"], ["r", "contient L"], ["d", `manque L : ${manques} sur ${VUES}`])}</figure></div>
+ ${choisirN(TAILLES_L, nL)}<p>Sur ${entier(SERIES_L)} séries : part des intervalles qui contiennent L, et écart type observé, en moyenne. Pour comparer, la même part pour le terrain de l’étape 2.</p>${tableau(["n", "L", "Écart type", "Terrain"], TAILLES_L.map((n) => [entier(n), part(trompeurs[0], L, n), fr(moyenne(trompeurs[0].get(n).map(({ s }) => s)), 1), part(trompeurs[1], K, n)]), { vue: TAILLES_L.indexOf(nL) })}`;
+    brancherN(zone, (n) => {
+      nL = n;
+      variance.dessiner(zone, essai, atelier);
+    });
+  },
+};
+
+// ---- Atelier 6 ------------------------------------------------------------
 
 const RAYONS = [20, 40, 60, 80, 100, 120], TRACES = 1000;
 let largages, cercle = 60;
@@ -452,6 +502,14 @@ const antithetique = essaiSeul({
     return [["", "Votre formule", "W"], [["Moyenne", fr(moyenne(v)), fr(moyenne(w))], ["Écart type", fr(ecartType(v)), fr(ecartType(w))], ["Valeur cherchée", fr(I), fr(I)]]];
   },
 });
+const preferentiel = essaiSeul({
+  bouton: estimateur.bouton,
+  vide: "Vos valeurs s’afficheront ici",
+  titre: "Vos valeurs",
+  note: "Avec des points uniformes sur [1, 3], l’écart type d’un tirage vaut 2,28.",
+  cadre: { debut: 0, fin: 14, classes: 56, pasX: 2, hauteur: 0.3, plafond: 5, nom: "valeur de W", description: "Histogramme de vos valeurs" },
+  lignes: (v) => [["", "Votre formule"], [["Moyenne", fr(moyenne(v))], ["Écart type", fr(ecartType(v))], ["Valeur cherchée", fr(6.23)]]],
+});
 const maximum = {
   bouton: "Tracer la courbe",
   exige: ["x", "Votre formule ne contient pas $x$ : elle donnerait toujours la même valeur."],
@@ -473,4 +531,4 @@ const deux = {
   },
 };
 
-export const vues = { uniforme, bernoulli, proportion, lecture, simulateur, aberrantes, standardiser, borne, cauchy: duel, estimateur, intervalle, rejet, distance, impact, couple, dernier, sachant, maximum, antithetique, deux };
+export const vues = { uniforme, bernoulli, proportion, lecture, simulateur, aberrantes, standardiser, borne, cauchy: duel, estimateur, intervalle, rejet, infini, double, variance, distance, impact, couple, dernier, sachant, maximum, antithetique, preferentiel, deux };

@@ -84,7 +84,26 @@ export const indications = {
     "Notez $W'$ la variable obtenue en remplaçant $U$ par $1-U$ dans $W$. $W$ et $W'$ ont la même espérance $I$, et l’une est grande quand l’autre est petite. Quelle combinaison des deux garde l’espérance $I$ ?",
     "Prenez la moyenne : $A=\\dfrac{W+W'}{2}$. Pour $W'$, le point de calcul est $1+2(1-U)=3-2U$. Il reste à remplacer $h$ par son expression.",
   ],
-  // Atelier 5, Viser juste
+  // Atelier 5, Choisir ses tirages
+  infini: [
+    "Quelle loi sur $[0,+\\infty[$ a une densité proportionnelle à $e^{-2t}$ ? Vous savez la simuler depuis l’atelier 2.",
+    "Écrivez la densité complète de cette loi, avec son facteur. Faites-la apparaître dans l’intégrale : par quoi faut-il multiplier et diviser ?",
+    "Vous obtenez $J=\\mathrm E(g(T))$, où $T$ suit cette loi. Il reste à remplacer $T$ par son expression en fonction de $U$.",
+  ],
+  double: [
+    "Construisez d’abord un point au hasard dans le rectangle : $x$ va de $0$ à $1$, $y$ de $0$ à $2$. Utilisez un tirage pour chacun.",
+    "La moyenne de l’épaisseur en ces points est une épaisseur moyenne. Comment passe-t-on d’une épaisseur moyenne à un volume ?",
+  ],
+  variance: [
+    "Quelles hypothèses faut-il pour utiliser la loi des grands nombres ? Et pour le théorème central limite ?",
+    "Calculez $\\displaystyle\\int_0^1 u^{-2/3}\\,\\mathrm du$, puis la même intégrale avec le carré de la fonction. Regardez la limite de chaque primitive en $0$.",
+  ],
+  preferentiel: [
+    "Pour un point $X$ de densité $f$, $\\mathrm E\\left(\\dfrac{h(X)}{f(X)}\\right)=\\displaystyle\\int_1^3\\frac{h(x)}{f(x)}\\,f(x)\\,\\mathrm dx$. Simplifiez : que reste-t-il ? Ici, $f(x)=\\dfrac x4$.",
+    "Pour simuler $X$, calculez sa fonction de répartition : $F(x)=\\displaystyle\\int_1^x\\frac s4\\,\\mathrm ds=\\frac{x^2-1}8$. Résolvez ensuite $F(x)=U$.",
+    "L’équation donne $x^2=1+8U$. Prenez $X$ positif, puis remplacez $X$ par son expression dans $\\dfrac{4\\,h(X)}X$, avec $h(x)=\\sqrt{1+x^3}$.",
+  ],
+  // Atelier 6, Viser juste
   distance: [
     "$X$ et $Y$ sont indépendants : la densité du couple est le produit des deux densités. Elle ne dépend que de $x^2+y^2$.",
     "Intégrez sur le disque en coordonnées polaires : $x^2+y^2=s^2$, et $\\mathrm dx\\,\\mathrm dy$ devient $s\\,\\mathrm ds\\,\\mathrm d\\theta$.",
@@ -104,7 +123,7 @@ export const indications = {
     "« Au moins deux », c’est exactement deux ou exactement trois. Calculez les deux probabilités, puis ajoutez-les.",
     "Exactement deux : trois choix pour le colis manqué, donc $3G^2(1-G)$. Il reste à ajouter la probabilité que les trois réussissent.",
   ],
-  // Atelier 6, Lire un programme
+  // Atelier 7, Lire un programme
   graine: [
     "`rand()` avance dans une suite entièrement fixée par la graine. Notez $u_1,u_2,u_3,\\dots$ les nombres qui suivent `seed(1)`.",
     "Exécutez le programme à la main : quel terme de la suite chaque variable reçoit-elle ?",

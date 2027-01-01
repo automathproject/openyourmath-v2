@@ -317,6 +317,10 @@ section.etape {
 .aides {
   margin: 0 0 1rem;
 }
+.terre {
+  fill: var(--accent);
+  shape-rendering: crispEdges;
+}
 .decor {
   display: block;
   width: 100%;
@@ -535,6 +539,7 @@ input[type="range"] {
 }
 .tableau {
   overflow-x: auto;
+  margin-bottom: 0.9rem;
 }
 table {
   border-collapse: collapse;

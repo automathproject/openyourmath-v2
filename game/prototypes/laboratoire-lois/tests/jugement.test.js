@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import references from "../exercices/references.json" with { type: "json" };
 import { ecriture, lire, LONGUEUR, VARIABLES } from "../public/formule.js";
-import { ecart, esperance, loi, loiCouple, moyenne } from "../engine/jugement.js";
+import { ecart, esperance, esperanceCouple, loi, loiCouple, moyenne } from "../engine/jugement.js";
 import { atelierDe, ateliers, etape, etapes } from "../engine/etapes.js";
 import { indications } from "../engine/indications.js";
 import { attente, cauchy, ecartNormal, integrale, largeurCentrale, moyennes, normale, repartitionNormale, repartitionSomme, resumes } from "../public/lois.js";
@@ -45,13 +45,14 @@ test("Le TeX porte les questions, les données et les réponses du jeu", () => {
     attente: ["$F(b)-F(a)=\\mathrm{P}(a<T\\leq b)$", "$G(U)=-\\frac12\\ln(1-U)$", "$1-U$ est uniforme", "$x=\\tan\\left(\\pi\\left(U-\\frac12\\right)\\right)$", "$t=-\\frac12\\ln\\left(1-(1-e^{-2})\\,U\\right)$"],
     moyenne: ["2\\sqrt n\\,(M-0{,}5)$", "$b(n)=-\\sqrt n$", "n'a donc pas d'espérance", "$H(x)=e^{-e^{-x}}$"],
     integrale: ["$W=2\\,h(1+2U)=2\\sqrt{1+(1+2U)^3}$", "$e=1{,}96\\,\\displaystyle\\frac{S}{\\sqrt n}$", "environ $5{,}2$ fois plus de points", "$A=\\frac{W+W'}{2}=h(1+2U)+h(3-2U)$"],
+    tirages: ["$W=\\frac12\\sqrt{1-\\frac12\\ln(1-U)}$", "$W=2\\sqrt{1+U+2V}$", "la variance est infinie", "$X=\\sqrt{1+8U}$"],
     largage: ["$G(r)=1-e^{-r^2/3200}$", "$X=40\\sqrt{-2\\ln U}\\,\\cos(2\\pi V)$", "\\approx 0{,}711$", "=3G^2-2G^3$"],
   };
   for (const { id, etapes } of ateliers) {
     const { uuid, taux, bornes, sigma, rayon, etapes: ancres } = references[id];
     const tex = readFileSync(new URL(`../exercices/dossiers/${uuid}.tex`, import.meta.url), "utf8");
     assert.ok(tex.includes(`\\uuid{${uuid}}`));
-    const donnees = { programme: ["\\texttt{from pylab import *}"], premieres: [`$[${bornes}]$`, "la probabilité $0{,}2$"], attente: [`$\\lambda=${taux}$`, "$F(t)=1-e^{-2t}$"], moyenne: [`$\\lambda=${taux}$`], integrale: [`\\int_${bornes?.[0]}^${bornes?.[1]}`], largage: [`$\\sigma=${sigma}$`, `\\mathrm{P}(D\\leq ${rayon})`] };
+    const donnees = { programme: ["\\texttt{from pylab import *}"], premieres: [`$[${bornes}]$`, "la probabilité $0{,}2$"], attente: [`$\\lambda=${taux}$`, "$F(t)=1-e^{-2t}$"], moyenne: [`$\\lambda=${taux}$`], integrale: [`\\int_${bornes?.[0]}^${bornes?.[1]}`], tirages: ["\\sqrt{1+t}\\,e^{-2t}", "\\sqrt{1+x+y}"], largage: [`$\\sigma=${sigma}$`, `\\mathrm{P}(D\\leq ${rayon})`] };
     for (const d of donnees[id]) assert.ok(tex.includes(d), d);
     assert.deepEqual(Object.keys(ancres), etapes.map((e) => e.id));
     const questions = tex.split("\\question{").slice(1);
@@ -230,6 +231,51 @@ test("Atelier 4 : chaque erreur prévue reçoit son commentaire, sans la répons
 });
 
 // ---- Atelier 5 ------------------------------------------------------------
+test("Choisir ses tirages : valeurs annoncées, par des calculs indépendants", () => {
+  const { courant, valeurs: { J, K, L } } = atelierDe("infini").situation, deux = (x) => lire(x, VARIABLES.UV);
+  const [WJ, WK, WI] = ["infini", "double", "preferentiel"].map((id) => etape(id).correction.formule);
+  const exact = integrale(t(courant).evaluer, 0, 30, 20_000);
+  // Seconde écriture, après le changement de variable t = s² - 1.
+  pres(exact, integrale((s) => 2 * s * s * Math.exp(-2 * (s * s - 1)), 1, 6, 4000), 1e-8);
+  pres(J, exact, 5e-6);
+  pres(esperance(u(WJ)), exact, 1e-7);
+  // Primitive de √(1+x+y) en x et y : (4/15)(1+x+y)^(5/2), prise aux quatre coins.
+  const volume = (4 / 15) * (4 ** 2.5 - 2 ** 2.5 - 3 ** 2.5 + 1);
+  pres(K, volume, 5e-6);
+  pres(esperanceCouple(deux(WK)), volume, 1e-7);
+  pres(L, 3);
+  const WU = etape("estimateur").correction.formule, I = esperance(u(WU)), sigma = (x) => Math.sqrt(moyenne(loi(u(x)).map((y) => (y - I) ** 2)));
+  pres(esperance(u(WI)), I, 1e-7);
+  pres(sigma(WI), 0.5, 0.005);
+  pres((sigma(WU) / sigma(WI)) ** 2, 21, 0.5);
+  // Variance infinie : l’intervalle manque L bien trop souvent, et 10 000 tirages n’y changent rien.
+  const r = random("trompeur"), part = (tirer, but, n, series) => resumes(series, [n], tirer).get(n).filter(({ m, s }) => Math.abs(m - but) <= (1.96 * s) / Math.sqrt(n)).length / series;
+  const rare = () => (1 - r()) ** (-2 / 3), sage = deux(WK).evaluer;
+  for (const [n, series] of [[1000, 2000], [10_000, 600]]) pres(part(rare, L, n, series), 0.77, 0.06);
+  pres(part(() => sage(r(), r()), K, 100, 4000), 0.945, 0.015);
+});
+test("Atelier 5 : toutes les écritures justes passent", () => {
+  for (const x of ["racine(1-ln(1-U)/2)/2", "racine(1-ln(U)/2)/2", "(1-U)racine(1-ln(1-U))", "\\frac{1}{2}\\sqrt{1-\\frac{\\ln\\left(1-U\\right)}{2}}", "racine(1+U/(1-U))exp(-2U/(1-U))/(1-U)^2"]) assert.equal(juger("infini", x).juste, true, x);
+  for (const x of ["2racine(1+U+2V)", "2racine(1+V+2U)", "2racine(4-U-2V)", "racine(4+4U+8V)", "racine(1+U+2V)+racine(1+U+2(1-V))", "(2/3)((3+U)^(3/2)-(1+U)^(3/2))"]) assert.equal(juger("double", x).juste, true, x);
+  for (const [id, x] of [["infini", "0,605"], ["infini", "racine(1+ln(1-U)/2)/2"], ["infini", "racine(1+T)/2"], ["double", "3,13"], ["double", "2racine(1+x+y)"]]) assert.throws(() => juger(id, x), x);
+});
+test("Atelier 5 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
+  const cas = {
+    infini: { "racine(1-ln(1-U)/2)": /densité est \$2e/, "2racine(1-ln(1-U)/2)": /déjà dans/, "(1-U)racine(1-ln(1-U)/2)": /deux fois/, "(1-U)racine(1-ln(1-U)/2)/2": /deux fois/, "racine(1-ln(U))": /paramètre \$1/, "racine(1-ln(1-U))/2": /paramètre \$1/, "racine(1-2ln(1-U))/2": /\$2\$ en moyenne/, "racine(1+U)exp(-2U)": /manque une partie/, "racine(1+U)/2": /dépasser/, "0,605+U-0,5": /valeurs exactes/, U: /ressemble/ },
+    double: { "racine(1+U+2V)": /épaisseur moyenne/, "racine(1+U+2V)/2": /densité/, "3racine(1+U+2V)": /ajouté/, "4racine(1+U+2V)": /aire du rectangle/, "racine(1+U+V)": /carré/, "2racine(1+U+V)": /carré/, "2racine(1+3U)": /diagonale/, "racine(1+3V)": /diagonale/, "2racine(1+2U+2V)": /sortent/, "3,13+U-0,5": /valeurs exactes/, "U+V": /Placez d’abord/ },
+  };
+  for (const [id, liste] of Object.entries(cas))
+    for (const [x, motif] of Object.entries(liste)) {
+      const { juste, message } = juger(id, x);
+      assert.equal(juste, false, x);
+      assert.match(message, motif, x);
+      assert.ok(!/\\ln|1\+U|2V/.test(message), "réponse donnée : " + x);
+    }
+  // La page ne contient pas les formules cherchées.
+  for (const nom of ["vues", "figures", "ui"]) assert.ok(!/2 \* Math\.random\(\)|Math\.log\(1|-ln\(/.test(readFileSync(new URL(`../public/${nom}.js`, import.meta.url), "utf8").replace(/.*aire à estimer.*/g, "")), nom);
+});
+
+// ---- Atelier 6 ------------------------------------------------------------
 const uv = (texte) => lire(texte, VARIABLES.UV);
 test("Largage : valeurs annoncées, par des calculs indépendants", () => {
   const G = lire(etape("distance").correction.formule, VARIABLES.r).evaluer;
@@ -260,7 +306,7 @@ test("Tirage normal de la page : bonne loi, sans formule d’inversion", () => {
   for (const nom of ["lois", "vues", "figures", "ui"])
     assert.ok(!/Math\.log\(|cos\(2|3200/.test(readFileSync(new URL(`../public/${nom}.js`, import.meta.url), "utf8").replace("Math.log(x / k)", "")), nom);
 });
-test("Atelier 5 : toutes les écritures justes passent", () => {
+test("Atelier 6 : toutes les écritures justes passent", () => {
   for (const x of ["1-exp(-r^2/3200)", "1-e^{-\\frac{r^2}{2\\cdot 40^2}}", "1-exp(-(r/40)^2/2)", "1-1/exp(r^2/3200)"]) assert.equal(juger("distance", x).juste, true, x);
   for (const x of ["40racine(-2ln(U))cos(2πV)", "40\\sqrt{-2\\ln U}\\cos(2\\pi V)", "40racine(-2ln(V))sin(2πU)", "-40racine(-2ln(1-U))cos(2πV)", "racine(-3200ln(U))cos(2πV)", "40racine(2ln(1/U))sin(2πV)"])
     assert.equal(juger("impact", x).juste, true, x);
@@ -269,7 +315,7 @@ test("Atelier 5 : toutes les écritures justes passent", () => {
   for (const x of ["40", "40racine(2ln(U))cos(2πV)", "40racine(-2ln(U))cos(θ)"]) assert.throws(() => juger("impact", x), x);
   assert.throws(() => juger("distance", "1-exp(-r^2/(2\\sigma^2))"), /valeurs/);
 });
-test("Atelier 5 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
+test("Atelier 6 : chaque erreur prévue reçoit son commentaire, sans la réponse", () => {
   const cas = {
     distance: { "exp(-r^2/3200)": /contraire/, "1-exp(-r^2/1600)": /devenu le/, "1-exp(-r^2/80)": /variance/, "1-exp(-r^2/2)": /\$1\$ m/, "1-exp(-r/40)": /exponentielle/, "1-exp(-r/3200)": /pas \$r/, "r/1600*exp(-r^2/3200)": /densité de \$D/, "exp(-r^2/3200)/(3200π)": /densité du couple/, "r^2/3200": /petit seulement/, "0,5": /G\(0\)/, r: /dépasse/, "r/200": /suit pas/, "sin(r)^2/2": /diminue/ },
     impact: { "racine(-2ln(U))cos(2πV)": /écart type \$1/, "1600racine(-2ln(U))cos(2πV)": /variance/, "40racine(-ln(U))cos(2πV)": /28/, "racine(-80ln(U))cos(2πV)": /divisé/, "40racine(-2ln(U))": /distance \$D/, "-80ln(U)cos(2πV)": /revenir/, "40cos(2πV)": /seule la direction/, "40racine(-2ln(U))cos(V)": /même côté/, "40racine(-2ln(U))cos(360V)": /radians/, "40racine(-2ln(U))cos(2πU)": /même nombre/, "69,282(2U-1)": /pas normale/, U: /0\{,\}289/ },
@@ -311,7 +357,7 @@ test("Ateliers 1 et 2 : chaque erreur prévue reçoit son commentaire, sans la r
 });
 test("Indications : au moins deux par question, sans la réponse", () => {
   assert.deepEqual(Object.keys(indications), etapes.map((e) => e.id));
-  const reponses = { uniforme: /15|25/, proportion: /0\{,\}4|0\{,\}16|0\{,\}8/, simulateur: /\\ln/, aberrantes: /\\tan/, standardiser: /0\{,\}5|\\sqrt/, borne: /\\sqrt/, estimateur: /1\+2U|2\\,h/, intervalle: /1\{,\}96/, distance: /1-e|3200/, impact: /\\sqrt|2\\pi/, dernier: /15\+25/, sachant: /\\ln/, maximum: /e\^\{-e/, antithetique: /h\(1\+2U\)\+/, deux: /2G\^3/ };
+  const reponses = { uniforme: /15|25/, proportion: /0\{,\}4|0\{,\}16|0\{,\}8/, simulateur: /\\ln/, aberrantes: /\\tan/, standardiser: /0\{,\}5|\\sqrt/, borne: /\\sqrt/, estimateur: /1\+2U|2\\,h/, intervalle: /1\{,\}96/, distance: /1-e|3200/, impact: /\\sqrt|2\\pi/, dernier: /15\+25/, sachant: /\\ln/, maximum: /e\^\{-e/, antithetique: /h\(1\+2U\)\+/, deux: /2G\^3/, infini: /\\ln|\\frac12/, double: /1\+U|2V/, preferentiel: /\\sqrt\{1\+8U\}/ };
   for (const [id, liste] of Object.entries(indications)) {
     assert.ok(liste.length >= 2 && new Set(liste).size === liste.length, id);
     for (const t of liste) {
@@ -328,7 +374,7 @@ test("Indications : au moins deux par question, sans la réponse", () => {
 test("Python : dans les étapes de simulation, jamais avant la correction", () => {
   for (const e of atelierDe("graine").etapes) assert.ok(e.propositions.length === 4 && e.propositions.slice(1).every((p) => p.message), e.id);
   const avec = ateliers.flatMap((a) => a.etapes).filter((e) => e.correction.python).map((e) => e.id);
-  assert.deepEqual(avec, ["uniforme", "bernoulli", "proportion", "dernier", "simulateur", "aberrantes", "sachant", "estimateur", "intervalle", "antithetique", "impact", "boucle", "normalisation", "appels"]);
+  assert.deepEqual(avec, ["uniforme", "bernoulli", "proportion", "dernier", "simulateur", "aberrantes", "sachant", "estimateur", "intervalle", "antithetique", "infini", "double", "preferentiel", "impact", "boucle", "normalisation", "appels"]);
   for (const id of avec) assert.ok(!/[−’^π√]|\d,\d/.test(etape(id).correction.python.replace(/#.*/g, "")), id);
 });
 test("Ateliers 1 et 2 : valeurs annoncées et tirages de la page", () => {
@@ -358,6 +404,7 @@ test("Défis : toutes les écritures justes passent", () => {
     sachant: ["-ln(1-(1-exp(-2))U)/2", "-ln(U+(1-U)exp(-2))/2", "-0,5*ln(1-0,8647U)"],
     maximum: ["exp(-exp(-x))", "e^{-e^{-x}}", "1/exp(exp(-x))"],
     antithetique: ["racine(1+(1+2U)^3)+racine(1+(3-2U)^3)", "(2racine(1+(1+2U)^3)+2racine(1+(1+2(1-U))^3))/2", "racine(1+(1+U)^3)+racine(1+(3-U)^3)"],
+    preferentiel: ["4racine(1+(1+8U)^(3/2))/racine(1+8U)", "\\frac{4\\sqrt{1+\\sqrt{1+8U}^3}}{\\sqrt{1+8U}}", "4racine(1+racine(9-8U)^3)/racine(9-8U)", "4racine(1/(1+8U)+racine(1+8U))"],
     deux: ["3G^2-2G^3", "G^3+3G^2(1-G)", "1-(1-G)^3-3G(1-G)^2"],
   };
   for (const [id, liste] of Object.entries(justes)) for (const x of liste) assert.equal(juger(id, x).juste, true, id + " " + x);
@@ -367,11 +414,12 @@ test("Défis : chaque erreur prévue reçoit son commentaire, sans la réponse",
   const cas = {
     dernier: { "15+25U": /un seul convoi/, "15+25U^2": /au carré/, "15+25(1-racine(U))": /premier arrivé/, "40-25racine(U)": /premier arrivé/, "40racine(U)": /sortent/, "15+U": /À quelle condition/ },
     sachant: { "-ln(1-U)/2": /sans condition/, U: /uniformes/, "(1-exp(-2U))/(1-exp(-2))": /l’inverse/, "1-exp(-2U)": /appliqué \$F/, "-ln(1-exp(-2)U)/2": /divisé par/, "-(1-exp(-2))ln(1-U)/2": /même proportion/, "-ln(1-(1-exp(-2))U)": /jusqu’à \$2/, "-U": /négatives/, "3U": /dépassent/, "U^2": /quotient/ },
+    preferentiel: { "2racine(1+(1+2U)^3)": /pas la densité/, "racine(1+(1+2U)^3)+racine(1+(3-2U)^3)": /pas la densité/, "racine(1+racine(1+8U)^3)": /se débarrasser/, "2racine(1+racine(1+8U)^3)": /points uniformes/, "racine(1+8U)racine(1+racine(1+8U)^3)/4": /multiplié par la densité/, "racine(1+racine(1+8U)^3)/racine(1+8U)": /manque un facteur/, "4racine(1+(1+8U)^3)/(1+8U)": /de \$1\$ à \$9/, "4racine(1+racine(8U)^3)/racine(8U)": /partent de \$0/, "4racine(1+(1+2U)^3)/(1+2U)": /uniformes sur/, U: /Simulez d’abord/ },
     maximum: { "exp(-x)": /dépasse/, "1-exp(-x)": /une seule attente/, "1-exp(-2x)": /une seule attente/, "1-exp(-exp(-x))": /contraire/, "exp(-exp(-2x))": /facteur/, "exp(-exp(x))": /signes/, "exp(exp(-x))": /signes/, x: /sort de/, "1/(1+exp(x))": /diminue/, "1/(1+exp(-x))": /bonne limite/ },
     antithetique: { "2racine(1+(1+2U)^3)": /l’écart type vaut/, "2racine(1+(1+2U)^3)+2racine(1+(3-2U)^3)": /2I/, "2racine(1+(1+2U)^3)-2racine(1+(3-2U)^3)": /nulle/, "(racine(1+(1+2U)^3)+racine(1+(3-2U)^3))/2": /hauteur moyenne/, "6,23+0,01(U-0,5)": /arrondie/, U: /En moyenne/ },
     deux: { "G^2": /d’avance/, "G^3": /Un seul échec/, "1-(1-G)^3": /au moins un/, "3G^2(1-G)": /exactement/, "G^2(1-G)": /choix/, "3G^2": /plusieurs fois/, "2G^2": /sort de/, "G/2": /réussit toujours/, G: /liste des cas/ },
   };
-  const reponses = { dernier: /15\+25/, sachant: /\\ln/, maximum: /e\^\{-e/, antithetique: /3-2U/, deux: /2G\^3/ };
+  const reponses = { dernier: /15\+25/, sachant: /\\ln/, maximum: /e\^\{-e/, antithetique: /3-2U/, preferentiel: /1\+8U|dfrac\{4/, deux: /2G\^3/ };
   for (const [id, liste] of Object.entries(cas))
     for (const [x, motif] of Object.entries(liste)) {
       const { juste, message } = juger(id, x);
@@ -398,7 +446,7 @@ test("Défis : corrections comparées à une simulation directe", () => {
   });
   const H = lire(etape("maximum").correction.formule, VARIABLES.x).evaluer;
   for (const x of [-1, 0, 1, 3]) pres((1 - Math.exp(-x) / 1e6) ** 1e6, H(x), 1e-5);
-  // Programme de l’atelier 6 : sans mémoire.
+  // Programme de l’atelier 7 : sans mémoire.
   assert.ok(ks(() => {
     let t = 0;
     while (t < 1) t = T();

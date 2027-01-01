@@ -49,6 +49,10 @@
 | D46 | Une barre de suivi pour l’élève : avancement, points, indications | Demande du concepteur | Validé |
 | D47 | Elle reprend les cases par étape du Convoi (réussie, corrigée, en cours) et remplace le score placé près du titre. Les défis y sont comptés à part. Pas de rang ni de comparaison entre élèves | Proposition de l’IA | À valider à l’écran |
 | D48 | Les libellés de la barre disent ce qui est compté : « Points de l’atelier », « Total des points », « Points des défis », et « Ateliers terminés » sur la page des ateliers | Remarque du concepteur : deux « atelier » prêtaient à confusion | À valider à l’écran |
+| D49 | Un atelier de plus sur la méthode de Monte-Carlo, « Choisir ses tirages », après « Estimer une intégrale » : loi non uniforme, deux variables, variance infinie, choix de la densité | Demande de questions plus variées par le concepteur ; les quatre questions proposées par l’IA, acceptées | Validé |
+| D50 | L’échantillonnage préférentiel devient le défi de l’atelier, pour garder un défi par atelier (D43) | Proposition de l’IA | À valider à l’écran |
+| D51 | Intervalle trompeur sur $\int_0^1 x^{-2/3}\,\mathrm dx$, et non $\int_0^1 x^{-1/2}\,\mathrm dx$ : avec ce dernier, la part d’intervalles justes remonte lentement vers $95$ %, et la réponse « il faut plus de tirages » serait défendable | Correction de l’IA après simulation | À valider à l’écran |
+| D52 | Image de l’atelier : un terrain jalonné de fanions, plus serrés d’un côté | Dessin fourni par le concepteur, d’après une description de l’IA | Validé |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |
