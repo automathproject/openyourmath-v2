@@ -2,7 +2,7 @@
 
 Chaque version correspond à une image `laboratoire-lois:<version>` installée sur le serveur. Suivre le [guide de livraison](../../docs/livraison.md#mettre-à-jour-un-jeu).
 
-## À livrer
+## 2027.01.01-3, personnages, classement et classe
 
 **Un personnage par élève.** Tiré au sort à l’entrée, il se change à tout moment, dès la salle d’attente : visage, coiffure, tenue, grade. Il s’affiche sur la page des ateliers, dans la barre de suivi et dans le tableau de l’enseignant. Sans effet sur les points. Un personnage gardé dans un autre jeu du site, sur le même navigateur, est repris à la partie suivante.
 
