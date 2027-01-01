@@ -2,7 +2,7 @@
 
 | À lire à la reprise | |
 |---|---|
-| État | Six ateliers et leurs défis en ligne (2026.12.31-2), par lien direct, hors catalogue ; essai par des élèves **à faire** |
+| État | Sept ateliers et leurs défis en ligne (2027.01.01-1), par lien direct, hors catalogue ; essai par des élèves **à faire** |
 | Prochaine décision | Mettre les quatre nouveaux ateliers en ligne ; faire essayer la série, puis décider de l’inscription au catalogue |
 | Interdit sans accord | Inscription au catalogue ; accord à demander avant chaque mise en ligne |
 
