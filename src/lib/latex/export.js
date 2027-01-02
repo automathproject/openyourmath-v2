@@ -580,10 +580,21 @@ function buildPreamble(body, docTitle, options) {
   const has = (re) => re.test(scan);
 
   const lines = [`\\documentclass[${paperSize},${fontSize}]{${documentClass}}`];
-  lines.push('\\usepackage[utf8]{inputenc}');
-  lines.push('\\usepackage[T1]{fontenc}');
+  // Le site compile avec lualatex, le .tex téléchargé l'est souvent avec
+  // pdflatex. L'encodage T1 ne convient qu'au second : LuaLaTeX y lit chaque
+  // caractère Unicode comme un numéro de case, si bien que « devient ń, »
+  // devient ż, ° devient ř, et que œ, —, … ou € disparaissent sans erreur.
+  // Sans fontenc, il garde son encodage Unicode natif (TU).
+  lines.push('\\usepackage{iftex}');
+  lines.push('\\ifPDFTeX');
+  lines.push('  \\usepackage[utf8]{inputenc}');
+  lines.push('  \\usepackage[T1]{fontenc}');
+  lines.push('\\fi');
   lines.push('\\usepackage{lmodern}');
   lines.push(`\\usepackage[${language}]{babel}`);
+  // Guillemets saisis directement : mêmes espaces insécables que \og et \fg,
+  // sans les doubler, et sans toucher au texte des blocs de code.
+  if (language === 'french') lines.push('\\frenchsetup{og=«, fg=»}');
   lines.push('\\usepackage{amsmath,amssymb}');
   const theorems = THEOREM_ENVIRONMENTS.filter(({ name }) => has(new RegExp(`\\\\begin\\{${name}\\}`)));
   // amsthm fournit aussi \qed et l'environnement proof.
