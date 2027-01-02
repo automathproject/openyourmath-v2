@@ -1,0 +1,32 @@
+{
+  "uuid": "Bx3m",
+  "source_path": "amscc/Bx3m.tex",
+  "summary": "L'exercice demande de calculer la probabilité qu'un colis largué tombe à une distance inférieure à un rayon donné d'un but, en utilisant des variables aléatoires normales indépendantes pour modéliser les écarts est et nord. Il explore aussi la simulation de ces variables via la méthode de Box-Müller et l'impact d'une erreur de programmation sur les résultats.",
+  "concepts": [
+    "loi normale",
+    "variable aléatoire indépendante",
+    "densité conjointe",
+    "coordonnées polaires",
+    "méthode de Box-Müller",
+    "loi binomiale",
+    "probabilité conditionnelle",
+    "espérance mathématique"
+  ],
+  "methods": [
+    "intégration en coordonnées polaires",
+    "standardisation",
+    "simulation de variables aléatoires",
+    "calcul de probabilité conditionnelle",
+    "résolution d'équation de loi uniforme"
+  ],
+  "objects": [
+    "couple de variables aléatoires",
+    "distance aléatoire",
+    "variable aléatoire uniforme",
+    "loi binomiale",
+    "densité de probabilité conjointe"
+  ],
+  "content_hash": "5b65e45fc3fe1631a2a763d165b014f758dfc82ac81fa5c5b93c742720ad8db8",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:58:46.867Z"
+}

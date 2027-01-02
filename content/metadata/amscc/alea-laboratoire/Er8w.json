@@ -1,0 +1,26 @@
+{
+  "uuid": "Er8w",
+  "source_path": "amscc/alea-laboratoire/Er8w.tex",
+  "summary": "L'exercice demande de déterminer la loi de probabilité d'une variable aléatoire générée par une fonction Python utilisant une boucle conditionnelle. La fonction simule un temps d'attente en utilisant une transformation d'une variable uniforme.",
+  "concepts": [
+    "loi exponentielle",
+    "absence de mémoire",
+    "conditionnement de probabilité",
+    "transformation de variable aléatoire",
+    "loi uniforme",
+    "simulation de loi"
+  ],
+  "methods": [
+    "conditionnement",
+    "transformation inverse",
+    "simulation par rejet"
+  ],
+  "objects": [
+    "variable aléatoire",
+    "fonction de densité de probabilité",
+    "loi conditionnelle"
+  ],
+  "content_hash": "2a90b4e7e9936b2f030418e128c6611b51f11a034862679ee2c49365ad0caad6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:59:09.509Z"
+}

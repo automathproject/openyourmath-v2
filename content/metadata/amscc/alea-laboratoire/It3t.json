@@ -1,0 +1,27 @@
+{
+  "uuid": "It3t",
+  "source_path": "amscc/alea-laboratoire/It3t.tex",
+  "summary": "L'exercice demande d'analyser l'application du théorème central limite à la moyenne de n tirages indépendants d'une loi de Cauchy, et de déterminer si ce théorème s'applique lorsque n tend vers l'infini.",
+  "concepts": [
+    "théorème central limite",
+    "loi de Cauchy",
+    "espérance",
+    "variance",
+    "intégrale impropre",
+    "tirages indépendants",
+    "densité de probabilité"
+  ],
+  "methods": [
+    "analyse de convergence",
+    "calcul d'intégrale",
+    "étude de symétrie"
+  ],
+  "objects": [
+    "moyenne de variables aléatoires",
+    "loi de probabilité",
+    "densité de probabilité"
+  ],
+  "content_hash": "2eabb853ed9d8cdb32fde2435e3510cf50bc7abf77163adb941e3512db3934f7",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:59:41.124Z"
+}

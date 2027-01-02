@@ -1,0 +1,27 @@
+{
+  "uuid": "Ft5r",
+  "source_path": "amscc/alea-laboratoire/Ft5r.tex",
+  "summary": "L'exercice analyse pourquoi un intervalle de confiance à 95% construit par la méthode de Monte-Carlo échoue à contenir la valeur vraie d'une intégrale, même avec un grand nombre de tirages. Il s'agit d'étudier les propriétés statistiques d'une variable aléatoire dérivée d'une loi uniforme.",
+  "concepts": [
+    "loi des grands nombres",
+    "théorème central limite",
+    "espérance mathématique",
+    "variance infinie",
+    "méthode de Monte-Carlo",
+    "intervalle de confiance"
+  ],
+  "methods": [
+    "calcul d'espérance",
+    "calcul de variance",
+    "analyse de convergence"
+  ],
+  "objects": [
+    "variable aléatoire",
+    "intégrale",
+    "moyenne empirique",
+    "écart type empirique"
+  ],
+  "content_hash": "40e9dc7b1409b7704aaff9af2fdff73772a028c850ff2a6c076dd5481e66c8c1",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:59:16.848Z"
+}

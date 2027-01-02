@@ -1,0 +1,32 @@
+{
+  "uuid": "Mc2n",
+  "source_path": "amscc/Mc2n.tex",
+  "summary": "L'exercice étudie la moyenne d'attentes indépendantes de loi exponentielle et sa convergence vers une loi normale via le théorème central limite. Il explore aussi des cas particuliers comme la loi de Cauchy et le comportement de la plus longue attente.",
+  "concepts": [
+    "théorème central limite",
+    "convergence en loi",
+    "loi exponentielle",
+    "loi de Cauchy",
+    "fonction caractéristique",
+    "variable centrée réduite",
+    "loi normale",
+    "loi de Gumbel"
+  ],
+  "methods": [
+    "standardisation",
+    "approximation gaussienne",
+    "calcul de fonction caractéristique",
+    "calcul de probabilité conditionnelle",
+    "transformation de variable"
+  ],
+  "objects": [
+    "moyenne d'attentes",
+    "variable aléatoire exponentielle",
+    "variable aléatoire de Cauchy",
+    "plus longue attente",
+    "variable centrée réduite"
+  ],
+  "content_hash": "91b8c0a24052ddd28dfc4f91080d88a2c2172fed32f0ff5724316e1a4adafc9e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:19.647Z"
+}

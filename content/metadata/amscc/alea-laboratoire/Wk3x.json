@@ -1,0 +1,27 @@
+{
+  "uuid": "Wk3x",
+  "source_path": "amscc/alea-laboratoire/Wk3x.tex",
+  "summary": "L'exercice demande de comprendre pourquoi les barres d'un histogramme de la loi de Cauchy dépassent la densité théorique, même avec un grand nombre de tirages. Il s'agit d'analyser l'impact des valeurs hors de l'intervalle d'affichage sur la normalisation de l'histogramme.",
+  "concepts": [
+    "densité de probabilité",
+    "loi de Cauchy",
+    "normalisation",
+    "aire sous la courbe",
+    "estimation par histogramme",
+    "tirages indépendants"
+  ],
+  "methods": [
+    "analyse de la normalisation",
+    "comparaison aire empirique/aire théorique",
+    "poids de correction"
+  ],
+  "objects": [
+    "histogramme",
+    "densité de probabilité",
+    "tirages aléatoires",
+    "intervalle de troncature"
+  ],
+  "content_hash": "8e92c313a903f799beb65c635afda497106d48ea68b95be889adca6bef123199",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:01:34.476Z"
+}

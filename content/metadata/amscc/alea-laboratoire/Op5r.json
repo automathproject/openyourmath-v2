@@ -1,0 +1,26 @@
+{
+  "uuid": "Op5r",
+  "source_path": "amscc/alea-laboratoire/Op5r.tex",
+  "summary": "L'exercice demande d'analyser si un couple de variables aléatoires (X,Y) simulant des écarts d'impact suit bien deux lois normales indépendantes d'écart type 40, en discutant l'utilisation correcte de la méthode de Box-Müller.",
+  "concepts": [
+    "loi normale",
+    "indépendance de variables aléatoires",
+    "méthode de Box-Müller",
+    "simulation de lois continues",
+    "écart type",
+    "tirages indépendants"
+  ],
+  "methods": [
+    "simulation par transformation inverse",
+    "utilisation de variables uniformes",
+    "vérification d'indépendance"
+  ],
+  "objects": [
+    "variables aléatoires normales",
+    "tirages uniformes",
+    "couple de variables aléatoires"
+  ],
+  "content_hash": "37956ae156fd6c503ccb42a502d3f88e034b841c99e1b16eb4cbcae7552961a5",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:40.085Z"
+}

@@ -1,0 +1,22 @@
+{
+  "uuid": "Sr4z",
+  "source_path": "amscc/alea-laboratoire/Sr4z.tex",
+  "summary": "L'exercice demande de comprendre l'effet de la commande seed() sur les tirages aléatoires successifs générés par rand() dans un programme Python.",
+  "concepts": [
+    "générateur pseudo-aléatoire",
+    "graine de tirage aléatoire",
+    "indépendance des tirages",
+    "répétabilité des résultats"
+  ],
+  "methods": [
+    "fixation de graine",
+    "analyse de séquence de tirages"
+  ],
+  "objects": [
+    "suite de nombres pseudo-aléatoires",
+    "variable aléatoire uniforme"
+  ],
+  "content_hash": "9b6d0690122a246ad56c25f283d1248a6b31c0ea14550bf89e46c4ec91660d5e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:54.494Z"
+}

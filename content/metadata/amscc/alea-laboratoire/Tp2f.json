@@ -1,0 +1,25 @@
+{
+  "uuid": "Tp2f",
+  "source_path": "amscc/alea-laboratoire/Tp2f.tex",
+  "summary": "L'exercice demande d'identifier l'erreur dans une fonction Python simulant une loi binomiale, où dix appels de la fonction donnent des résultats anormaux (huit fois 0 et deux fois 50).",
+  "concepts": [
+    "loi binomiale",
+    "tirages indépendants",
+    "probabilité de succès",
+    "simulation de variables aléatoires",
+    "erreur de programmation"
+  ],
+  "methods": [
+    "simulation par inversion",
+    "test de comparaison",
+    "analyse de dispersion"
+  ],
+  "objects": [
+    "fonction de simulation",
+    "tableau de tirages",
+    "nombre de succès"
+  ],
+  "content_hash": "1f7eff1c77f30810bca4184b9d330a1af8fd10328f55eb673f0846bf2527f5ad",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:01:14.493Z"
+}

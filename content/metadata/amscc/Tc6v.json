@@ -1,0 +1,29 @@
+{
+  "uuid": "Tc6v",
+  "source_path": "amscc/Tc6v.tex",
+  "summary": "L'exercice demande de déterminer une variable aléatoire W, fonction de tirages uniformes U et V, dont l'espérance correspond à une intégrale donnée. Le contexte concerne l'estimation d'intégrales par la méthode de Monte-Carlo.",
+  "concepts": [
+    "théorème de transfert",
+    "loi exponentielle",
+    "loi uniforme",
+    "intégrale impropre",
+    "espérance mathématique",
+    "échantillonnage préférentiel",
+    "théorème central limite"
+  ],
+  "methods": [
+    "inversion de la fonction de répartition",
+    "approximation par Monte-Carlo",
+    "échantillonnage préférentiel",
+    "standardisation"
+  ],
+  "objects": [
+    "variable aléatoire",
+    "intégrale",
+    "densité de probabilité",
+    "fonction de répartition"
+  ],
+  "content_hash": "2fc10941b38f710a95b82f719cae52f6a55093180d0c714a98972190e977d439",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:01:02.619Z"
+}

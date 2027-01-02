@@ -1,0 +1,28 @@
+{
+  "uuid": "Mm2h",
+  "source_path": "amscc/alea-laboratoire/Mm2h.tex",
+  "summary": "Estimer une intégrale par la méthode de Monte-Carlo et calculer la demi-largeur de l'intervalle de confiance à 95%. L'exercice porte sur l'implémentation correcte de la transformation des variables aléatoires uniformes en échantillons pour l'intégration numérique.",
+  "concepts": [
+    "loi uniforme",
+    "espérance conditionnelle",
+    "théorème central limite",
+    "intervalle de confiance",
+    "méthode de Monte-Carlo",
+    "estimation par échantillonnage"
+  ],
+  "methods": [
+    "simulation de variables aléatoires",
+    "calcul d'espérance empirique",
+    "approximation gaussienne",
+    "standardisation"
+  ],
+  "objects": [
+    "intégrale",
+    "variable aléatoire uniforme",
+    "échantillon indépendant",
+    "fonction de densité"
+  ],
+  "content_hash": "7ccb5931bd74f13cb346630b5c982f8065c9c26af519bb7fc8ab709f17548dca",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:27.328Z"
+}

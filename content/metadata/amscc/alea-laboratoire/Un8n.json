@@ -1,0 +1,24 @@
+{
+  "uuid": "Un8n",
+  "source_path": "amscc/alea-laboratoire/Un8n.tex",
+  "summary": "L'exercice demande de calculer et tracer les moyennes successives de n tirages indépendants d'une loi uniforme sur [0,1[ en utilisant Python. Il s'agit de déterminer la ligne de code correcte pour obtenir ces moyennes.",
+  "concepts": [
+    "loi uniforme",
+    "moyenne empirique",
+    "tirages indépendants",
+    "loi des grands nombres",
+    "théorème central limite"
+  ],
+  "methods": [
+    "calcul de moyenne successive",
+    "utilisation de fonctions Python (cumsum, arange)"
+  ],
+  "objects": [
+    "tableau de tirages aléatoires",
+    "somme cumulative",
+    "moyenne successive"
+  ],
+  "content_hash": "4242f888018cf2732e232fa994ec7546aa7ca1daf75a659e16ff8f5a0573baa0",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:01:20.679Z"
+}

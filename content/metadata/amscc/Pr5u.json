@@ -1,0 +1,29 @@
+{
+  "uuid": "Pr5u",
+  "source_path": "amscc/Pr5u.tex",
+  "summary": "L'exercice demande de transformer une variable uniforme sur [0,1] en une variable uniforme sur [15,40] pour modéliser l'heure d'arrivée d'un convoi, puis d'étudier la loi binomiale du nombre de véhicules contrôlés et la loi du maximum de deux variables uniformes indépendantes.",
+  "concepts": [
+    "loi uniforme",
+    "loi de Bernoulli",
+    "loi binomiale",
+    "fonction de répartition",
+    "transformation de variable aléatoire",
+    "variable maximale de deux variables indépendantes",
+    "écart type d'une proportion"
+  ],
+  "methods": [
+    "transformation affine de variable aléatoire",
+    "calcul de la fonction de répartition",
+    "calcul de l'espérance et de la variance d'une loi binomiale",
+    "approximation par la loi normale"
+  ],
+  "objects": [
+    "variable aléatoire uniforme",
+    "variable aléatoire de Bernoulli",
+    "variable aléatoire binomiale",
+    "variable aléatoire maximale"
+  ],
+  "content_hash": "4e79c502ebe418959087469d64f1f16dbac04e3ca17dcb49f321f7e5106faee6",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:49.557Z"
+}

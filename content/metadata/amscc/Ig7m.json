@@ -1,0 +1,31 @@
+{
+  "uuid": "Ig7m",
+  "source_path": "amscc/Ig7m.tex",
+  "summary": "L'exercice demande d'estimer une intégrale non calculable analytiquement en utilisant la méthode de Monte-Carlo. Il s'agit de modéliser le débit de véhicules à un poste de contrôle et d'estimer le nombre total de véhicules entre la première et la troisième heure.",
+  "concepts": [
+    "loi uniforme",
+    "théorème de transfert",
+    "espérance conditionnelle",
+    "loi forte des grands nombres",
+    "théorème central limite",
+    "intervalle de confiance",
+    "méthode du rejet",
+    "variables antithétiques"
+  ],
+  "methods": [
+    "simulation de Monte-Carlo",
+    "standardisation",
+    "approximation gaussienne",
+    "méthode des variables antithétiques"
+  ],
+  "objects": [
+    "intégrale impropre",
+    "variable aléatoire uniforme",
+    "moyenne empirique",
+    "écart type empirique",
+    "intervalle de confiance"
+  ],
+  "content_hash": "b29c17e2777699857566564436b7fd38d7d408f3ac86193baad7696a13c4e41d",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:59:34.311Z"
+}

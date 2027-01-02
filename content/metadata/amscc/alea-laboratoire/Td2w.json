@@ -1,0 +1,26 @@
+{
+  "uuid": "Td2w",
+  "source_path": "amscc/alea-laboratoire/Td2w.tex",
+  "summary": "L'exercice demande d'interpréter le résultat d'une simulation Monte-Carlo en Python pour estimer une probabilité à partir de tirages uniformes.",
+  "concepts": [
+    "loi uniforme",
+    "probabilité",
+    "espérance d'une variable indicatrice",
+    "simulation Monte-Carlo",
+    "lois des grands nombres",
+    "théorème central limite"
+  ],
+  "methods": [
+    "simulation numérique",
+    "calcul de moyenne empirique",
+    "utilisation de la fonction indicatrice"
+  ],
+  "objects": [
+    "variable aléatoire uniforme",
+    "tableau booléen",
+    "proportion empirique"
+  ],
+  "content_hash": "4541d53471eb955fb58c9a944ee349da6d934255deebb4c80aac606cfe68f2a4",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:01:08.416Z"
+}

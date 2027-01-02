@@ -1,0 +1,23 @@
+{
+  "uuid": "Kc9v",
+  "source_path": "amscc/alea-laboratoire/Kc9v.tex",
+  "summary": "L'exercice demande d'expliquer pourquoi deux formules différentes pour simuler une loi exponentielle à partir d'une loi uniforme donnent des résultats différents pour un même tirage aléatoire, mais restent correctes.",
+  "concepts": [
+    "loi exponentielle",
+    "loi uniforme",
+    "égalité en loi",
+    "fonction de répartition",
+    "simulation de variables aléatoires"
+  ],
+  "methods": [
+    "transformation inverse",
+    "propriété de symétrie de la loi uniforme"
+  ],
+  "objects": [
+    "variable aléatoire exponentielle",
+    "variable aléatoire uniforme"
+  ],
+  "content_hash": "7dd4ea2c31087f1db191fec691f98865656ddf6d51046c98702aad4269bae006",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:59:55.386Z"
+}

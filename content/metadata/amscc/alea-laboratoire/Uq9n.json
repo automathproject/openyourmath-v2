@@ -1,0 +1,25 @@
+{
+  "uuid": "Uq9n",
+  "source_path": "amscc/alea-laboratoire/Uq9n.tex",
+  "summary": "L'exercice explique pourquoi la méthode de l'inversion permet de simuler une loi exponentielle à partir d'une variable uniforme. Il s'appuie sur la fonction de répartition de la loi exponentielle et la propriété de conservation de la probabilité.",
+  "concepts": [
+    "fonction de répartition",
+    "loi exponentielle",
+    "loi uniforme",
+    "méthode de simulation",
+    "conservation de la probabilité",
+    "croissance stricte"
+  ],
+  "methods": [
+    "inversion de la fonction de répartition",
+    "comparaison des probabilités"
+  ],
+  "objects": [
+    "variable aléatoire exponentielle",
+    "variable aléatoire uniforme",
+    "fonction de répartition"
+  ],
+  "content_hash": "f6361483ab0c07d62a8ff2f48367429aa08c34ee9684095ff3567d837a6aad5e",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:01:26.872Z"
+}

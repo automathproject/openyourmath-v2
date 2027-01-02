@@ -1,0 +1,27 @@
+{
+  "uuid": "Lb2x",
+  "source_path": "amscc/Lb2x.tex",
+  "summary": "L'exercice demande de simuler une variable aléatoire exponentielle et une variable de Cauchy à partir d'une variable uniforme, en utilisant la méthode d'inversion de la fonction de répartition. Il aborde aussi la simulation conditionnelle d'une loi exponentielle tronquée.",
+  "concepts": [
+    "loi exponentielle",
+    "loi de Cauchy",
+    "fonction de répartition",
+    "simulation de variables aléatoires",
+    "conditionnement de variables aléatoires",
+    "méthode d'inversion"
+  ],
+  "methods": [
+    "inversion de la fonction de répartition",
+    "calcul de probabilités conditionnelles",
+    "intégration pour calculer la fonction de répartition"
+  ],
+  "objects": [
+    "variable aléatoire exponentielle",
+    "variable aléatoire de Cauchy",
+    "variable aléatoire uniforme",
+    "fonction de répartition"
+  ],
+  "content_hash": "9ca5455a37effaf83e19dfa09792d3525dbb51ddc53be14b897d29e14539411f",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:03.112Z"
+}

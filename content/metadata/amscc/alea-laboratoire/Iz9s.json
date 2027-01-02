@@ -1,0 +1,27 @@
+{
+  "uuid": "Iz9s",
+  "source_path": "amscc/alea-laboratoire/Iz9s.tex",
+  "summary": "Un colis est largué avec des écarts X et Y indépendants suivant une loi normale centrée d'écart type 40 m. Deux équipes simulent ces écarts avec des méthodes différentes (méthode de Box-Müller pour l'équipe A, erreur de cosinus pour l'équipe B). On demande pourquoi la probabilité de tomber à moins de 60m du but est fausse pour l'équipe B.",
+  "concepts": [
+    "loi conjointe",
+    "lois marginales",
+    "indépendance de variables aléatoires",
+    "loi normale",
+    "densité de probabilité",
+    "simulation de variables aléatoires"
+  ],
+  "methods": [
+    "méthode de Box-Müller",
+    "analyse de la loi conjointe",
+    "calcul de probabilité conditionnelle"
+  ],
+  "objects": [
+    "variables aléatoires indépendantes",
+    "écarts X et Y",
+    "loi normale centrée réduite",
+    "densité de probabilité conjointe"
+  ],
+  "content_hash": "9543dcfc862bf7fd0992e4b2f44155e90ad1e917492ab5f05559a8bf4bd0dd70",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:59:50.060Z"
+}

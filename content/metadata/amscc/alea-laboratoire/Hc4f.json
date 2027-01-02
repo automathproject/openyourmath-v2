@@ -1,0 +1,24 @@
+{
+  "uuid": "Hc4f",
+  "source_path": "amscc/alea-laboratoire/Hc4f.tex",
+  "summary": "L'exercice demande de déterminer quelles équipes de contrôle simulent correctement une loi de Bernoulli de paramètre 0,2 en utilisant des tirages uniformes sur [0,1].",
+  "concepts": [
+    "loi uniforme",
+    "loi de Bernoulli",
+    "probabilité conditionnelle",
+    "simulation de lois",
+    "densité de probabilité"
+  ],
+  "methods": [
+    "comparaison d'intervalles",
+    "calcul de probabilités élémentaires"
+  ],
+  "objects": [
+    "variable aléatoire uniforme",
+    "intervalle de probabilité",
+    "loi de Bernoulli"
+  ],
+  "content_hash": "f24e6c63421a4100bab74f4cecf56a1a0d9797a16334ca22927a949c92cfab64",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T13:59:22.511Z"
+}

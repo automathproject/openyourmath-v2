@@ -1,0 +1,26 @@
+{
+  "uuid": "Nq6c",
+  "source_path": "amscc/alea-laboratoire/Nq6c.tex",
+  "summary": "L'exercice demande de simuler une variable aléatoire exponentielle de paramètre 2 en utilisant une fonction de tirage uniforme sur [0,1[ et de déterminer quelle méthode évite les erreurs de calcul.",
+  "concepts": [
+    "loi exponentielle",
+    "loi uniforme",
+    "transformation de variable",
+    "simulation de variables aléatoires",
+    "fonction logarithme",
+    "variable aléatoire continue"
+  ],
+  "methods": [
+    "transformation inverse",
+    "simulation par rejet",
+    "correction de biais"
+  ],
+  "objects": [
+    "variable aléatoire exponentielle",
+    "tirage uniforme",
+    "fonction logarithme"
+  ],
+  "content_hash": "1bd2b98b3ab8ad81822a28e23d6ca378acfadadf348eda92ac01a8f6c139d352",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:33.154Z"
+}

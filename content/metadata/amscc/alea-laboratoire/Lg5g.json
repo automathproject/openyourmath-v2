@@ -1,0 +1,28 @@
+{
+  "uuid": "Lg5g",
+  "source_path": "amscc/alea-laboratoire/Lg5g.tex",
+  "summary": "L'exercice compare deux méthodes d'estimation d'une intégrale par Monte-Carlo : le calcul simple utilisant la moyenne des valeurs de la fonction et la méthode du rejet. Il demande d'expliquer pourquoi la méthode du rejet a une variance plus élevée pour un même nombre de tirages.",
+  "concepts": [
+    "loi uniforme",
+    "intégrale par méthode de Monte-Carlo",
+    "variance d'un estimateur",
+    "théorème central limite",
+    "loi des grands nombres",
+    "estimation par rejet"
+  ],
+  "methods": [
+    "méthode de Monte-Carlo",
+    "méthode du rejet",
+    "calcul de variance",
+    "comparaison d'estimateurs"
+  ],
+  "objects": [
+    "intégrale",
+    "variable aléatoire uniforme",
+    "estimateur de Monte-Carlo",
+    "rectangle d'échantillonnage"
+  ],
+  "content_hash": "82b91be0752b6017c7217c9cd01fbd5f77499d4709f712e30796ed0da4cb0d89",
+  "model": "mistral-small3.2:24b",
+  "indexed_at": "2027-01-02T14:00:10.794Z"
+}
