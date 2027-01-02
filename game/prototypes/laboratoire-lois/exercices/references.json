@@ -5,7 +5,6 @@
     "p": 0.2,
     "etapes": {
       "uniforme": "la loi uniforme sur $[15,40]$",
-      "bernoulli": "Quelles équipes simulent la bonne loi",
       "proportion": "l'écart type de la proportion $K/n$",
       "dernier": "l'heure d'arrivée du dernier des deux"
     }
@@ -14,9 +13,7 @@
     "uuid": "Lb2x",
     "taux": 2,
     "etapes": {
-      "lecture": "la même loi que $T$",
       "simulateur": "fonction de $U$ qui a la même loi",
-      "preuve": "Un autre élève utilise",
       "aberrantes": "loi de Cauchy",
       "sachant": "la loi de $T$ sachant que $T\\leq 1$"
     }
@@ -49,7 +46,6 @@
     "etapes": {
       "infini": "dont l'espérance est $J$",
       "double": "dont l'espérance est $K$",
-      "variance": "la variance de $W$ est-elle finie",
       "preferentiel": "de densité $\\frac x4$"
     }
   },
@@ -62,20 +58,6 @@
       "impact": "la même loi que le couple $(X,Y)$",
       "couple": "les deux écarts avec le cosinus",
       "deux": "au moins deux d'entre eux"
-    }
-  },
-  "programme": {
-    "uuid": "Pc8k",
-    "etapes": {
-      "graine": "\\texttt{seed(1)}",
-      "boucle": "Il n'obtient que $0$ ou $50$",
-      "tableau": "\\texttt{p = mean(rand(10000) < 0.2)}",
-      "logarithme": "peut renvoyer $0$, jamais $1$",
-      "normalisation": "\\texttt{density=True}",
-      "cumul": "moyennes successives",
-      "fonction": "Comment définir \\texttt{Y}",
-      "appels": "de nouveaux tirages pour le second écart",
-      "memoire": "tant que $T<1$"
     }
   }
 }

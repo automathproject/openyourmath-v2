@@ -12,15 +12,9 @@
 \difficulte{2}
 \contenu{
 \texte{À un poste de contrôle, l'attente $T$ avant le prochain véhicule, en minutes, suit la loi exponentielle de paramètre $\lambda=2$, de fonction de répartition $F(t)=1-e^{-2t}$ pour $t\geq 0$ et $F(t)=0$ pour $t<0$. On dispose d'une variable $U$ de loi uniforme sur $]0,1[$, et l'on veut simuler $T$.}
-\question{À chaque valeur de $U$, on associe l'instant $t\geq 0$ tel que $F(t)=U$. Pourquoi cet instant a-t-il la même loi que $T$ ?}
-\indication{Quand l'instant tombe-t-il entre $a$ et $b$ ? Traduire cette condition sur $U$.}
-\reponse{La fonction $F$ est continue et strictement croissante de $[0,+\infty[$ sur $[0,1[$ : l'équation $F(t)=U$ a une solution unique, et cette solution est entre $a$ et $b$ exactement quand $U$ est entre $F(a)$ et $F(b)$. Comme $U$ est uniforme sur $]0,1[$, cela arrive avec la probabilité $F(b)-F(a)=\mathrm{P}(a<T\leq b)$, pour tous $0\leq a<b$. L'instant a donc la loi de $T$. Des valeurs de $U$ régulièrement espacées donnent des instants serrés là où $F$ croît vite, donc là où la densité est grande.}
-\question{En déduire une fonction de $U$ qui a la même loi que $T$.}
-\indication{Résoudre $F(t)=U$ d'inconnue $t$.}
+\question{Déterminer une fonction de $U$ qui a la même loi que $T$.}
+\indication{Résoudre l'équation $F(t)=U$, d'inconnue $t$.}
 \reponse{Pour $u\in\,]0,1[$, $1-e^{-2t}=u$ équivaut à $e^{-2t}=1-u$, donc à $t=-\frac12\ln(1-u)$. On pose $G(U)=-\frac12\ln(1-U)$. Pour $t\geq 0$, $G(U)\leq t$ équivaut à $U\leq 1-e^{-2t}$, donc $\mathrm{P}(G(U)\leq t)=1-e^{-2t}=F(t)$. Pour $t<0$, cette probabilité est nulle, car $G(U)>0$. Donc $G(U)$ a la même loi que $T$.}
-\question{Un autre élève utilise $-\frac12\ln(U)$. Pour un même tirage $U$, il n'obtient pas la même valeur. Son simulateur est-il correct ?}
-\indication{Quelle est la loi de $1-U$ ?}
-\reponse{Oui. La variable $1-U$ est uniforme sur $]0,1[$, comme $U$. En appliquant la même fonction à deux variables de même loi, on obtient deux variables de même loi. Donc $-\frac12\ln(U)$ et $-\frac12\ln(1-U)$ suivent toutes deux la loi exponentielle de paramètre $2$. Un histogramme proche de la densité le suggère, mais ne le démontre pas.}
 \question{On veut aussi simuler des mesures parfois énormes, de loi de Cauchy : leur densité est $f(x)=\displaystyle\frac{1}{\pi(1+x^2)}$ pour $x\in\mathbb{R}$. Déterminer, par la même méthode, une fonction de $U$ qui a cette loi. Quelle proportion des valeurs sort de $[-20,20]$ ?}
 \indication{Calculer d'abord la fonction de répartition.}
 \reponse{$F(x)=\displaystyle\int_{-\infty}^x\frac{\mathrm{d}s}{\pi(1+s^2)}=\frac1\pi\arctan(x)+\frac12$. La fonction $F$ est continue et strictement croissante de $\mathbb{R}$ sur $]0,1[$. L'équation $F(x)=U$ donne $\arctan(x)=\pi\left(U-\frac12\right)$, donc $x=\tan\left(\pi\left(U-\frac12\right)\right)$. Cette variable a pour fonction de répartition $F$, car $\mathrm{P}(F^{-1}(U)\leq x)=\mathrm{P}(U\leq F(x))=F(x)$. Enfin, $\mathrm{P}(|X|>20)=1-\frac2\pi\arctan(20)\approx 0{,}032$ : environ $3{,}2$ \% des valeurs sortent de $[-20,20]$.}

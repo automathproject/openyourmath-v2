@@ -62,6 +62,8 @@
 | D59 | Une classe facultative pour chaque joueur, option du socle commun | Demande du concepteur | Validé |
 | D60 | Texte libre de 24 caractères, saisi par l’élève et visible de toute la séance ; les écritures qui ne diffèrent que par les majuscules ou les espaces sont réunies. Ni liste imposée, ni classement par classe | Proposition de l’IA | À valider à l’écran |
 | D61 | Inscription au catalogue, sans attendre l’essai par des élèves. Remplace D15 | Demande du concepteur | Validé |
+| D62 | Exporter toutes les énigmes vers la banque OpenYourMath, avec une fiche, comme pour le Convoi ; le format QCM quand il convient | Demande du concepteur | Validé |
+| D63 | Seize QCM (les questions à choix, réécrites pour se lire sans le jeu) et six exercices (formules et calculs, défis compris). Une question n’est pas posée deux fois ; « loi de Cauchy », « rejet » et « couple » gardent un calcul dans l’exercice. L’exercice `Pc8k` est remplacé par les neuf QCM de l’atelier 7 | Proposition de l’IA | À valider à la lecture |
 | D02 | L’élève écrit une formule, pas du code : la politique de sécurité du serveur interdit d’exécuter du code saisi | Proposition de l’IA | Proposé |
 | D03 | On juge la loi, par un calcul sans hasard ; toute formule de même loi est acceptée | Proposition de l’IA | Proposé |
 | D04 | Essais libres, validation refusée : −2 points (minimum 2 sur 10) | Proposition de l’IA | Hypothèse |

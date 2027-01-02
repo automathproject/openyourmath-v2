@@ -2,7 +2,7 @@
 \titre{Moyennes d'attentes et théorème central limite}
 \niveau{L3}
 \module{Probabilité}
-\chapitre{Théorèmes limites}
+\chapitre{Probabilité continue}
 \sousChapitre{Théorème central limite}
 \theme{théorème central limite, convergence en loi, loi exponentielle, loi de Cauchy, fonction caractéristique}
 \auteur{Maxime Nguyen}
@@ -18,9 +18,9 @@
 \question{On pose $Z=2\sqrt n\,(M-0{,}5)$. Déterminer le plus grand réel $b(n)$ tel que $Z>b(n)$ soit toujours vrai. Quelle probabilité la loi $\mathcal N(0,1)$ donne-t-elle à $]-\infty,b(n)]$ pour $n=1$, puis pour $n=10$ ?}
 \indication{Une moyenne d'attentes est strictement positive.}
 \reponse{Comme $M>0$, $Z>2\sqrt n\,(0-0{,}5)=-\sqrt n$. Aucune borne plus grande ne convient : si $b>-\sqrt n$, alors $\mathrm{P}(Z\leq b)=\mathrm{P}\left(M\leq 0{,}5+\frac{b}{2\sqrt n}\right)>0$, car $0{,}5+\frac{b}{2\sqrt n}>0$ et $M$ a une densité strictement positive sur $]0,+\infty[$. Donc $b(n)=-\sqrt n$. La loi normale donne à $]-\infty,-\sqrt n]$ la probabilité $\Phi(-1)\approx 0{,}159$ pour $n=1$, et $\Phi(-\sqrt{10})\approx 0{,}0008$ pour $n=10$, alors que $Z$ n'y prend jamais de valeur. L'approximation est donc mauvaise pour $n=1$, et ce défaut disparaît quand $n$ augmente.}
-\question{On remplace les attentes par des variables indépendantes de loi de Cauchy, de densité $f(x)=\displaystyle\frac{1}{\pi(1+x^2)}$. Le théorème central limite s'applique-t-il ? On admet que la fonction caractéristique de cette loi est $\varphi(t)=e^{-|t|}$. En déduire la loi de $M$.}
-\indication{Étudier la convergence de $\displaystyle\int_{-\infty}^{+\infty}|x|f(x)\,\mathrm{d}x$, puis calculer la fonction caractéristique de $M$.}
-\reponse{Pour $A>0$, $\displaystyle\int_0^A xf(x)\,\mathrm{d}x=\frac{\ln(1+A^2)}{2\pi}$, qui tend vers $+\infty$ avec $A$. La loi de Cauchy n'a donc pas d'espérance, ni de variance : les hypothèses du théorème central limite ne sont pas vérifiées. Par indépendance, la fonction caractéristique de $M$ est $t\mapsto\varphi\left(\frac tn\right)^n=\left(e^{-|t|/n}\right)^n=e^{-|t|}$. C'est celle d'une seule variable : $M$ suit la même loi de Cauchy pour tout $n$. Prendre la moyenne de nombreux tirages n'apporte donc aucune précision.}
+\question{On remplace les attentes par des variables indépendantes de loi de Cauchy, de densité $f(x)=\displaystyle\frac{1}{\pi(1+x^2)}$. Cette loi n'a pas d'espérance : le théorème central limite ne s'applique pas. On admet que sa fonction caractéristique est $\varphi(t)=e^{-|t|}$. Déterminer la loi de $M$. La moyenne devient-elle plus précise quand on augmente $n$ ?}
+\indication{Calculer la fonction caractéristique de $M$ à partir de $\varphi$.}
+\reponse{Par indépendance, la fonction caractéristique de $M$ est $t\mapsto\varphi\left(\frac tn\right)^n=\left(e^{-|t|/n}\right)^n=e^{-|t|}$. C'est celle d'une seule variable : $M$ suit la même loi de Cauchy pour tout $n$. Non : prendre la moyenne de nombreux tirages n'apporte aucune précision.}
 \question{On revient aux attentes de loi exponentielle de paramètre $2$, et on note $L_n$ la plus longue des $n$ attentes $T_1,\dots,T_n$. Montrer que $2L_n-\ln n$ converge en loi quand $n$ tend vers $+\infty$, et donner la fonction de répartition de la loi limite.}
 \indication{Calculer $\mathrm{P}(L_n\leq s)$, puis poser $s=\frac{x+\ln n}{2}$.}
 \reponse{Par indépendance, $\mathrm{P}(L_n\leq s)=(1-e^{-2s})^n$ pour $s\geq 0$. Soit $x\in\mathbb{R}$. Pour $n\geq e^{-x}$, le réel $s=\frac{x+\ln n}{2}$ est positif et $\mathrm{P}(2L_n-\ln n\leq x)=\left(1-\frac{e^{-x}}{n}\right)^n$, qui tend vers $H(x)=e^{-e^{-x}}$. La fonction $H$ est continue, croissante, de limites $0$ en $-\infty$ et $1$ en $+\infty$ : c'est une fonction de répartition, celle de la loi de Gumbel. Donc $2L_n-\ln n$ converge en loi vers cette loi, qui n'est pas normale : le théorème central limite porte sur les sommes, pas sur les maximums.}

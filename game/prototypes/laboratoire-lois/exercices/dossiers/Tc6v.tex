@@ -2,9 +2,9 @@
 \titre{Choisir la loi des tirages dans la méthode de Monte-Carlo}
 \niveau{L3}
 \module{Probabilité}
-\chapitre{Théorèmes limites}
-\sousChapitre{Méthode de Monte-Carlo}
-\theme{méthode de Monte-Carlo, théorème de transfert, intégrale double, échantillonnage préférentiel, variance infinie}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte-Carlo, théorème de transfert, intégrale double, échantillonnage préférentiel}
 \auteur{Maxime Nguyen}
 \ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2027-01-01}
 \datecreate{2027-01-01}
@@ -18,9 +18,6 @@
 \question{On doit aplanir un terrain rectangulaire de $1$ hm sur $2$ hm. Au point $(x,y)$, avec $0\leq x\leq 1$ et $0\leq y\leq 2$, l'épaisseur de terre à enlever est $\sqrt{1+x+y}$ décimètres. Le volume total, en milliers de mètres cubes, est $K=\displaystyle\int_0^1\!\!\int_0^2\sqrt{1+x+y}\,\mathrm{d}y\,\mathrm{d}x\approx 3{,}13$. Déterminer une variable $W$, fonction de $U$ et $V$, dont l'espérance est $K$.}
 \indication{Construire un point de loi uniforme sur le rectangle. Quelle est sa densité ?}
 \reponse{Le point $(U,2V)$ suit la loi uniforme sur le rectangle $[0,1]\times[0,2]$, d'aire $2$ : sa densité vaut $\frac12$ sur ce rectangle. D'après le théorème de transfert, $\mathrm{E}\left(\sqrt{1+U+2V}\right)=\displaystyle\int_0^1\!\!\int_0^2\sqrt{1+x+y}\,\frac12\,\mathrm{d}y\,\mathrm{d}x=\frac K2$. On prend donc $W=2\sqrt{1+U+2V}$ : le facteur est l'aire du domaine. La même méthode s'étend à un nombre quelconque de variables, avec un tirage par variable.}
-\question{On pose $L=\displaystyle\int_0^1\frac{\mathrm{d}x}{x^{2/3}}$ et $W=\displaystyle\frac1{U^{2/3}}$. Calculer l'espérance de $W$. La moyenne de $n$ tirages indépendants de $W$ converge-t-elle vers $L$ ? Enfin, la variance de $W$ est-elle finie, et peut-on utiliser l'intervalle de confiance asymptotique habituel ?}
-\indication{Vérifier séparément les hypothèses de la loi des grands nombres et du théorème central limite.}
-\reponse{On a $\mathrm{E}(W)=\displaystyle\int_0^1u^{-2/3}\,\mathrm{d}u=\left[3u^{1/3}\right]_0^1=3=L$. La variable $W$ est donc intégrable et, d'après la loi forte des grands nombres, la moyenne de $n$ tirages converge presque sûrement vers $L$. En revanche, $\mathrm{E}(W^2)=\displaystyle\int_0^1u^{-4/3}\,\mathrm{d}u=+\infty$ : la variance est infinie, le théorème central limite ne s'applique pas et rien ne justifie l'intervalle de confiance. Par simulation, l'intervalle construit avec la moyenne et l'écart type observés contient $L$ environ $79$ fois sur $100$ seulement pour $n=10\,000$ : tant qu'aucun tirage de $U$ n'est très proche de $0$, la moyenne et l'écart type observés sont tous les deux trop petits.}
 \question{On revient à une intégrale sur un segment : $I=\displaystyle\int_1^3h(x)\,\mathrm{d}x$ avec $h(x)=\sqrt{1+x^3}$. Soit $X$ une variable de densité $\frac x4$ sur $[1,3]$. Exprimer $X$ en fonction de $U$, puis déterminer une variable $W$, calculée à partir de $X$, dont l'espérance est $I$. Quel est l'intérêt de cette densité ?}
 \indication{Si $X$ a pour densité $f$, calculer l'espérance de $\displaystyle\frac{h(X)}{f(X)}$.}
 \reponse{La fonction $x\mapsto\frac x4$ est positive sur $[1,3]$, d'intégrale $\frac{9-1}8=1$ : c'est bien une densité. Pour $x\in[1,3]$, $F(x)=\displaystyle\int_1^x\frac s4\,\mathrm{d}s=\frac{x^2-1}8$. L'équation $F(x)=U$ donne $X=\sqrt{1+8U}$. On pose $W=\displaystyle\frac{4\,h(X)}X=\frac{4\sqrt{1+(1+8U)^{3/2}}}{\sqrt{1+8U}}$, et $\mathrm{E}(W)=\displaystyle\int_1^3\frac{4\,h(x)}x\,\frac x4\,\mathrm{d}x=I$. La fonction $x\mapsto\frac{4h(x)}x$ varie beaucoup moins que $h$ sur $[1,3]$ : l'écart type de $W$ vaut environ $0{,}50$, contre $2{,}28$ avec des points uniformes. À précision égale, il faut environ $21$ fois moins de tirages. C'est l'échantillonnage préférentiel : on tire plus souvent là où la fonction est grande.}

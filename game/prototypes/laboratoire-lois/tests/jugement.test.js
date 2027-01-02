@@ -37,25 +37,28 @@ test("Lecture : aucun code exécuté, messages utiles", () => {
   refuse("1-u", /variable est \$t/, VARIABLES.t);
   refuse("1".repeat(LONGUEUR + 1), /trop longue/);
 });
-test("Le TeX porte les questions, les données et les réponses du jeu", () => {
-  assert.deepEqual(Object.keys(references), ateliers.map((a) => a.id));
+test("Le TeX porte les calculs, les données et les réponses du jeu", () => {
+  // « Lire un programme » n’a que des questions à choix : voir exercices.test.js.
+  const avecCalculs = ateliers.filter((a) => a.etapes.some((e) => e.type === "formule"));
+  assert.deepEqual(Object.keys(references), avecCalculs.map((a) => a.id));
   const cles = {
-    programme: ["\\texttt{a} et \\texttt{c} sont égaux", "appelé qu'une fois", "la proportion des tirages", "toujours dans $]0,1]$", "sont ignorés", "\\texttt{M = cumsum(X)/arange(1, n + 1)}", "\\texttt{Y = (b - a)*g(X)}", "Oui. Chaque écart", "sans mémoire"],
-    premieres: ["$15+25U$", "Les trois", "$\\displaystyle\\frac{0{,}4}{\\sqrt n}$", "$x=15+25\\sqrt U$"],
-    attente: ["$F(b)-F(a)=\\mathrm{P}(a<T\\leq b)$", "$G(U)=-\\frac12\\ln(1-U)$", "$1-U$ est uniforme", "$x=\\tan\\left(\\pi\\left(U-\\frac12\\right)\\right)$", "$t=-\\frac12\\ln\\left(1-(1-e^{-2})\\,U\\right)$"],
-    moyenne: ["2\\sqrt n\\,(M-0{,}5)$", "$b(n)=-\\sqrt n$", "n'a donc pas d'espérance", "$H(x)=e^{-e^{-x}}$"],
+    premieres: ["$15+25U$", "$\\displaystyle\\frac{0{,}4}{\\sqrt n}$", "$x=15+25\\sqrt U$"],
+    attente: ["$G(U)=-\\frac12\\ln(1-U)$", "$x=\\tan\\left(\\pi\\left(U-\\frac12\\right)\\right)$", "$t=-\\frac12\\ln\\left(1-(1-e^{-2})\\,U\\right)$"],
+    moyenne: ["2\\sqrt n\\,(M-0{,}5)$", "$b(n)=-\\sqrt n$", "$M$ suit la même loi de Cauchy", "$H(x)=e^{-e^{-x}}$"],
     integrale: ["$W=2\\,h(1+2U)=2\\sqrt{1+(1+2U)^3}$", "$e=1{,}96\\,\\displaystyle\\frac{S}{\\sqrt n}$", "environ $5{,}2$ fois plus de points", "$A=\\frac{W+W'}{2}=h(1+2U)+h(3-2U)$"],
-    tirages: ["$W=\\frac12\\sqrt{1-\\frac12\\ln(1-U)}$", "$W=2\\sqrt{1+U+2V}$", "la variance est infinie", "$X=\\sqrt{1+8U}$"],
+    tirages: ["$W=\\frac12\\sqrt{1-\\frac12\\ln(1-U)}$", "$W=2\\sqrt{1+U+2V}$", "$X=\\sqrt{1+8U}$"],
     largage: ["$G(r)=1-e^{-r^2/3200}$", "$X=40\\sqrt{-2\\ln U}\\,\\cos(2\\pi V)$", "\\approx 0{,}711$", "=3G^2-2G^3$"],
   };
-  for (const { id, etapes } of ateliers) {
+  for (const { id, etapes } of avecCalculs) {
     const { uuid, taux, bornes, sigma, rayon, etapes: ancres } = references[id];
     const tex = readFileSync(new URL(`../exercices/dossiers/${uuid}.tex`, import.meta.url), "utf8");
     assert.ok(tex.includes(`\\uuid{${uuid}}`));
-    const donnees = { programme: ["\\texttt{from pylab import *}"], premieres: [`$[${bornes}]$`, "la probabilité $0{,}2$"], attente: [`$\\lambda=${taux}$`, "$F(t)=1-e^{-2t}$"], moyenne: [`$\\lambda=${taux}$`], integrale: [`\\int_${bornes?.[0]}^${bornes?.[1]}`], tirages: ["\\sqrt{1+t}\\,e^{-2t}", "\\sqrt{1+x+y}"], largage: [`$\\sigma=${sigma}$`, `\\mathrm{P}(D\\leq ${rayon})`] };
+    const donnees = { premieres: [`$[${bornes}]$`, "la probabilité $0{,}2$"], attente: [`$\\lambda=${taux}$`, "$F(t)=1-e^{-2t}$"], moyenne: [`$\\lambda=${taux}$`], integrale: [`\\int_${bornes?.[0]}^${bornes?.[1]}`], tirages: ["\\sqrt{1+t}\\,e^{-2t}", "\\sqrt{1+x+y}"], largage: [`$\\sigma=${sigma}$`, `\\mathrm{P}(D\\leq ${rayon})`] };
     for (const d of donnees[id]) assert.ok(tex.includes(d), d);
-    assert.deepEqual(Object.keys(ancres), etapes.map((e) => e.id));
+    // Toute formule a sa question ; une question à choix n’y est que si elle donne aussi lieu à un calcul.
+    assert.deepEqual(Object.keys(ancres), etapes.filter((e) => e.type === "formule" || ["cauchy", "rejet", "couple"].includes(e.id)).map((e) => e.id));
     const questions = tex.split("\\question{").slice(1);
+    assert.equal(questions.length, Object.keys(ancres).length);
     Object.values(ancres).forEach((ancre, k) => assert.ok(questions[k].split("\n")[0].includes(ancre), ancre));
     cles[id].forEach((cle, k) => assert.ok(questions[k].includes(cle), cle));
   }
